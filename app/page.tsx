@@ -1,5 +1,6 @@
 import { ExploreApp } from '@/components/explore-app'
 import { createClient } from '@/lib/supabase/server'
+import { isUserAdmin } from '@/lib/auth-admin'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,7 +39,7 @@ export default async function Page() {
   })
 
   const user = userResp?.user
-  const isAdmin = user?.id === process.env.ADMIN_USER_ID
+  const isAdmin = isUserAdmin(user)
 
   return <ExploreApp 
     initialImages={formattedImages} 

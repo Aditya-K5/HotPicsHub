@@ -3,12 +3,13 @@
 import { useEffect, useState, useRef } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { logout, updateDisplayName } from '@/lib/actions/auth-actions'
-import { Loader2, LogOut, Edit2, Check, X } from 'lucide-react'
+import { Loader2, LogOut, Edit2, Check, X, Shield } from 'lucide-react'
 
 export function UserIcon() {
   const [initial, setInitial] = useState<string | null>(null)
   const [displayName, setDisplayName] = useState<string>('')
   const [email, setEmail] = useState<string>('')
+  const [isAdmin, setIsAdmin] = useState(false)
   
   const [isOpen, setIsOpen] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
@@ -47,6 +48,12 @@ export function UserIcon() {
       setEditName(name || '')
       setEmail(user.email || '')
       setInitial(displayString.charAt(0).toUpperCase())
+      setIsAdmin(
+        profile?.role === 'admin' ||
+        profile?.role === 'creator' ||
+        user.id === 'c5c76a1f-9fe7-4a03-a8c2-a850c4522454' ||
+        user.email === 'aditya007.g1@gmail.com'
+      )
     }
     fetchUser()
   }, [])
@@ -110,6 +117,16 @@ export function UserIcon() {
             )}
             {!isEditing && <p className="text-xs text-muted-foreground truncate">{email}</p>}
           </div>
+
+          {isAdmin && (
+            <a 
+              href="/admin" 
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground py-2.5 text-sm font-medium transition hover:opacity-90 mb-2"
+            >
+              <Shield className="size-4" />
+              Admin Dashboard
+            </a>
+          )}
 
           <form action={logout}>
             <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-destructive/10 text-destructive py-2.5 text-sm font-medium transition hover:bg-destructive/20">

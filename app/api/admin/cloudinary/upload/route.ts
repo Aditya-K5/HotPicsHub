@@ -2,18 +2,15 @@ import { createHash } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
+import { isUserAdmin } from '@/lib/auth-admin'
 
 export const runtime = 'nodejs'
-
-function isCreator(userId: string) {
-  return Boolean(process.env.ADMIN_USER_ID && userId === process.env.ADMIN_USER_ID)
-}
 
 export async function POST(request: Request) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  if (!user || !isCreator(user.id)) {
+  if (!user || !isUserAdmin(user)) {
     return NextResponse.json({ error: 'Access denied' }, { status: 403 })
   }
 

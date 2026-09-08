@@ -3,6 +3,7 @@
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { v2 as cloudinary } from 'cloudinary'
 import { revalidatePath } from 'next/cache'
+import { isUserAdmin } from '@/lib/auth-admin'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -13,10 +14,10 @@ cloudinary.config({
 async function checkAdmin() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user || user.id !== process.env.ADMIN_USER_ID) {
+  if (!isUserAdmin(user)) {
     throw new Error('Unauthorized')
   }
-  return user.id
+  return user!.id
 }
 
 export async function uploadImage(formData: FormData) {

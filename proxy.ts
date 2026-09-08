@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isUserAdmin } from '@/lib/auth-admin'
 
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -42,7 +43,7 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(url)
     }
 
-    if (user.id !== process.env.ADMIN_USER_ID) {
+    if (!isUserAdmin(user)) {
       // Logged in but not admin, return 403 or redirect
       const url = request.nextUrl.clone()
       url.pathname = '/' // Redirect to home for now

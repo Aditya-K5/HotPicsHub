@@ -37,17 +37,17 @@ async function main() {
     return
   }
 
-  // Get the most recently created user
-  const latestUser = allUsers.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0]
-  console.log(`Latest user: ${latestUser.email} (ID: ${latestUser.id})`)
+  // Find designated admin or keep existing
+  const designatedAdmin = allUsers.find(u => u.email === 'aditya007.g1@gmail.com') || allUsers.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0]
+  console.log(`Admin user: ${designatedAdmin.email} (ID: ${designatedAdmin.id})`)
 
-  if (!latestUser.confirmed_at) {
+  if (!designatedAdmin.confirmed_at) {
     console.log('Email not confirmed. Confirming now...')
-    await supabase.auth.admin.updateUserById(latestUser.id, { email_confirm: true })
+    await supabase.auth.admin.updateUserById(designatedAdmin.id, { email_confirm: true })
     console.log('Email confirmed.')
   }
 
-  updateEnv(latestUser.id)
+  updateEnv(designatedAdmin.id)
 }
 
 function updateEnv(adminId: string) {

@@ -3,6 +3,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { isUserAdmin } from '@/lib/auth-admin'
 
 export async function login(formData: FormData) {
   const email = formData.get('email') as string
@@ -14,7 +15,7 @@ export async function login(formData: FormData) {
 
   const supabase = await createClient()
 
-  const { error } = await supabase.auth.signInWithPassword({
+  const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
   })
@@ -24,6 +25,11 @@ export async function login(formData: FormData) {
   }
 
   revalidatePath('/', 'layout')
+
+  if (isUserAdmin(data?.user)) {
+    redirect('/admin')
+  }
+
   redirect('/')
 }
 

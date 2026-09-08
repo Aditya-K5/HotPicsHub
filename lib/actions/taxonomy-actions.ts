@@ -2,11 +2,12 @@
 
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
+import { isUserAdmin } from '@/lib/auth-admin'
 
 async function checkAdmin() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user || user.id !== process.env.ADMIN_USER_ID) {
+  if (!isUserAdmin(user)) {
     throw new Error('Unauthorized')
   }
 }
