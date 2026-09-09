@@ -1,14 +1,40 @@
 'use client'
 
-import { Sparkles, Upload, Images, Tags, Trash2, Eye, EyeOff, Loader2 } from 'lucide-react'
-import { useState } from 'react'
+import { Sparkles, Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X } from 'lucide-react'
+import { useState, useEffect } from 'react'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
-import { deleteImage, togglePublishImage } from '@/lib/actions/image-actions'
+import { deleteImage, togglePublishImage, updateImageMetadata } from '@/lib/actions/image-actions'
+import { TagCombobox, type TagItem } from '@/components/tag-combobox'
+import { Button } from '@/components/ui/button'
+
+type Category = { id: string; name: string }
+type Tag = TagItem
+
+type ImageTagRow = { tag: Tag | null }
+
+type AdminImage = {
+  id: string
+  title: string | null
+  description: string | null
+  image_url: string
+  cloudinary_public_id: string
+  category_id: string | null
+  category: Category | null
+  image_tags: ImageTagRow[] | null
+  is_published: boolean
+  created_at?: string
+}
+
+/** Display-only label for untitled images (stored value stays empty). */
+function displayTitle(image: Pick<AdminImage, 'title'>): string {
+  return image.title?.trim() || 'Untitled'
+}
 
 const adminNav = [
   { href: '/admin', label: 'Overview' },
   { href: '/admin/upload', label: 'Upload images', icon: Upload },
+  { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
 ]
@@ -47,17 +73,104 @@ function AdminMobileNav({ active }: { active: string }) {
   )
 }
 
-export function AdminImagesLibrary({ initialImages = [] }: { initialImages: any[] }) {
-  const [images, setImages] = useState(initialImages)
+export function AdminImagesLibrary({ initialImages = [], categories = [] }: { initialImages: AdminImage[], categories?: Category[] }) {
+  const [images, setImages] = useState<AdminImage[]>(initialImages)
   const [loading, setLoading] = useState<Record<string, boolean>>({})
   const { resolvedTheme } = useTheme()
+
+  // Edit modal state
+  const [editing, setEditing] = useState<AdminImage | null>(null)
+  const [editTitle, setEditTitle] = useState('')
+  const [editDescription, setEditDescription] = useState('')
+  const [editCategoryId, setEditCategoryId] = useState('')
+  const [editTags, setEditTags] = useState<Tag[]>([])
+  const [allTags, setAllTags] = useState<Tag[]>([])
+  const [saving, setSaving] = useState(false)
+
+  // Lock page scroll while the edit modal is open
+  useEffect(() => {
+    if (!editing) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeEdit()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKeyDown)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editing])
+
+  function openEdit(image: AdminImage) {
+    setEditing(image)
+    setEditTitle(image.title || '')
+    setEditDescription(image.description || '')
+    setEditCategoryId(image.category_id || '')
+    setEditTags((image.image_tags || []).map(row => row.tag).filter((t): t is Tag => Boolean(t)))
+    // Seed the tag pool with every tag already known across the library
+    const pool = new Map<string, Tag>()
+    for (const img of images) {
+      for (const row of img.image_tags || []) {
+        if (row.tag) pool.set(row.tag.id, row.tag)
+      }
+    }
+    setAllTags(Array.from(pool.values()))
+  }
+
+  function closeEdit() {
+    if (saving) return
+    setEditing(null)
+  }
+
+  async function handleSaveEdit() {
+    if (!editing || saving) return
+    setSaving(true)
+    const res = await updateImageMetadata(editing.id, {
+      title: editTitle,
+      description: editDescription,
+      categoryId: editCategoryId || null,
+      tagIds: editTags.map(t => t.id),
+    })
+    setSaving(false)
+    if (res.error) {
+      toast.error(res.error)
+      return
+    }
+    // Update the card immediately — no browser refresh needed
+    const newCategory = categories.find(c => c.id === editCategoryId) || null
+    const serverTags: Tag[] = res.tags ?? editTags
+    setImages(current =>
+      current.map(img =>
+        img.id === editing.id
+          ? {
+              ...img,
+              title: editTitle.trim(),
+              description: editDescription.trim() || null,
+              category_id: editCategoryId || null,
+              category: newCategory,
+              image_tags: editTags.map(t => ({ tag: t })),
+            }
+          : img
+      )
+    )
+    // Grow the shared tag pool with any tags created during editing
+    setAllTags(prev => {
+      const pool = new Map(prev.map(t => [t.id, t]))
+      for (const t of serverTags) pool.set(t.id, t)
+      return Array.from(pool.values())
+    })
+    toast.success(`“${displayTitle({ title: editTitle })}” updated`)
+    setEditing(null)
+  }
 
   function setBusy(id: string, busy: boolean) {
     setLoading(prev => ({ ...prev, [id]: busy }))
   }
 
-  async function handleDelete(image: any) {
-    if (!confirm(`Are you sure you want to delete “${image.title}”?`)) return
+  async function handleDelete(image: AdminImage) {
+    if (!confirm(`Are you sure you want to delete “${displayTitle(image)}”?`)) return
 
     setBusy(image.id, true)
     const res = await deleteImage(image.id, image.cloudinary_public_id)
@@ -66,18 +179,18 @@ export function AdminImagesLibrary({ initialImages = [] }: { initialImages: any[
       setBusy(image.id, false)
     } else {
       setImages(current => current.filter(img => img.id !== image.id))
-      toast.success(`“${image.title}” deleted`)
+      toast.success(`“${displayTitle(image)}” deleted`)
     }
   }
 
-  async function handleTogglePublish(image: any) {
+  async function handleTogglePublish(image: AdminImage) {
     setBusy(image.id, true)
     const res = await togglePublishImage(image.id, image.is_published)
     if (res.error) {
       toast.error(res.error)
     } else {
       setImages(current => current.map(img => img.id === image.id ? { ...img, is_published: !image.is_published } : img))
-      toast.success(image.is_published ? `“${image.title}” unpublished` : `“${image.title}” published`)
+      toast.success(image.is_published ? `“${displayTitle(image)}” unpublished` : `“${displayTitle(image)}” published`)
     }
     setBusy(image.id, false)
   }
@@ -97,16 +210,28 @@ export function AdminImagesLibrary({ initialImages = [] }: { initialImages: any[
           {images.map(image => (
             <div key={image.id} className="overflow-hidden rounded-xl border border-border bg-card">
               <div className="aspect-square bg-muted">
-                <img src={image.image_url} alt={image.title} className="h-full w-full object-cover" />
+                <img src={image.image_url} alt={displayTitle(image)} className="h-full w-full object-cover" />
               </div>
               <div className="p-4">
-                <h3 className="font-semibold truncate">{image.title}</h3>
-                <p className="mt-1 text-xs text-muted-foreground truncate">{image.description || 'No description'}</p>
+                <h3 className="font-semibold truncate">{displayTitle(image)}</h3>
+                <p className="mt-1 text-xs text-muted-foreground truncate">{image.description?.trim() || 'No description'}</p>
+                {image.category && (
+                  <p className="mt-1 text-xs text-muted-foreground truncate">Category: {image.category.name}</p>
+                )}
                 <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
                   <span className="text-xs text-muted-foreground">
                     {image.is_published ? <span className="text-green-500">Published</span> : 'Draft'}
                   </span>
                   <div className="flex gap-2">
+                    <button
+                      disabled={loading[image.id]}
+                      onClick={() => openEdit(image)}
+                      aria-label={`Edit ${displayTitle(image)}`}
+                      className="grid size-8 place-items-center rounded-lg bg-muted transition hover:bg-accent disabled:opacity-50"
+                      title="Edit image"
+                    >
+                      <Pencil className="size-4" />
+                    </button>
                     <button
                       disabled={loading[image.id]}
                       onClick={() => handleTogglePublish(image)}
@@ -137,6 +262,104 @@ export function AdminImagesLibrary({ initialImages = [] }: { initialImages: any[
           )}
         </div>
       </main>
+
+      {/* Edit image modal */}
+      {editing && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4"
+          onClick={closeEdit}
+          role="presentation"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Edit image ${displayTitle(editing)}`}
+            className="max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl border border-border bg-card p-5 shadow-lg sm:max-w-lg sm:rounded-2xl sm:p-6"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-start justify-between gap-4">
+              <div>
+                <h2 className="text-lg font-semibold">Edit image</h2>
+                <p className="mt-1 text-sm text-muted-foreground">Update the metadata for this image.</p>
+              </div>
+              <button
+                type="button"
+                onClick={closeEdit}
+                aria-label="Close edit image dialog"
+                title="Close"
+                className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted transition hover:bg-accent"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              <div className="overflow-hidden rounded-xl border border-border bg-muted">
+                <img src={editing.image_url} alt={displayTitle(editing)} className="max-h-48 w-full object-contain" />
+              </div>
+
+              <label className="flex flex-col gap-2 text-sm">
+                <span>Title <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                <input
+                  autoFocus
+                  value={editTitle}
+                  onChange={e => setEditTitle(e.target.value)}
+                  className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10"
+                  placeholder="A quiet place"
+                />
+              </label>
+
+              <label className="flex flex-col gap-2 text-sm">
+                <span>Category</span>
+                <select
+                  value={editCategoryId}
+                  onChange={e => setEditCategoryId(e.target.value)}
+                  className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10"
+                >
+                  <option value="">No category</option>
+                  {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                </select>
+              </label>
+
+              <div className="flex flex-col gap-2 text-sm">
+                <span>Search Tags <span className="text-muted-foreground font-normal">(Private — used only for search, never shown to visitors)</span></span>
+                <TagCombobox
+                  allTags={allTags}
+                  selected={editTags}
+                  onChange={setEditTags}
+                  onTagCreated={tag =>
+                    setAllTags(prev => (prev.some(t => t.id === tag.id) ? prev : [...prev, tag]))
+                  }
+                  placeholder="Add search tag..."
+                />
+              </div>
+
+              <label className="flex flex-col gap-2 text-sm">
+                <span>Description / Details <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                <textarea
+                  value={editDescription}
+                  onChange={e => setEditDescription(e.target.value)}
+                  className="min-h-24 rounded-xl border border-input bg-background p-3 outline-none focus:ring-4 focus:ring-ring/10"
+                  placeholder="Add additional details about this image..."
+                />
+              </label>
+
+              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                <Button type="button" variant="outline" onClick={closeEdit} disabled={saving} className="h-11 rounded-xl">
+                  Cancel
+                </Button>
+                <Button type="button" onClick={handleSaveEdit} disabled={saving} className="h-11 rounded-xl">
+                  {saving ? (
+                    <><Loader2 className="mr-2 size-4 animate-spin" /> Saving...</>
+                  ) : (
+                    'Save changes'
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   </div>
 }

@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { logout, updateDisplayName } from '@/lib/actions/auth-actions'
 import { Loader2, LogOut, Edit2, Check, X, Shield } from 'lucide-react'
 
-export function UserIcon() {
+export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean } = {}) {
   const [initial, setInitial] = useState<string | null>(null)
   const [displayName, setDisplayName] = useState<string>('')
   const [email, setEmail] = useState<string>('')
@@ -48,12 +48,9 @@ export function UserIcon() {
       setEditName(name || '')
       setEmail(user.email || '')
       setInitial(displayString.charAt(0).toUpperCase())
-      setIsAdmin(
-        profile?.role === 'admin' ||
-        profile?.role === 'creator' ||
-        user.id === 'c5c76a1f-9fe7-4a03-a8c2-a850c4522454' ||
-        user.email === 'aditya007.g1@gmail.com'
-      )
+      // Admin status comes from the server (which checks ADMIN_USER_ID)
+      // or from the user's profile role in the database — never hardcoded.
+      setIsAdmin(isAdminProp || profile?.role === 'admin')
     }
     fetchUser()
   }, [])

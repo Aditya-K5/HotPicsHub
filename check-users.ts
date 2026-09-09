@@ -1,8 +1,14 @@
 import { createClient } from '@supabase/supabase-js'
-import dotenv from 'dotenv'
 import fs from 'fs'
 
-dotenv.config({ path: '.env.local' })
+// Minimal .env.local loader (avoids the dotenv dependency).
+// Run with: npx tsx check-users.ts
+for (const line of fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)) {
+  if (line.trim().startsWith('#')) continue
+  const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/)
+  if (!m) continue
+  if (!(m[1] in process.env)) process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '')
+}
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!

@@ -103,6 +103,11 @@ create table if not exists public.tags (
     created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
+-- Tags are internal search metadata only (never rendered in the public UI).
+-- Names are stored normalized: lowercase, trimmed, single-spaced. The
+-- application layer (createTag) enforces this on every write.
+create index if not exists tags_name_lower_idx on public.tags (lower(name));
+
 -- RLS for tags
 alter table public.tags enable row level security;
 
@@ -161,6 +166,10 @@ create index if not exists images_category_id_idx on public.images(category_id);
 create index if not exists images_creator_id_idx on public.images(creator_id);
 create index if not exists images_is_published_idx on public.images(is_published);
 create index if not exists images_created_at_idx on public.images(created_at desc);
+
+-- Search indexes (case-insensitive matching on title/description)
+create index if not exists images_title_lower_idx on public.images (lower(title));
+create index if not exists images_description_lower_idx on public.images (lower(description));
 
 -- RLS for images
 alter table public.images enable row level security;
@@ -223,6 +232,9 @@ create table if not exists public.image_tags (
     tag_id uuid not null references public.tags(id) on delete cascade,
     primary key (image_id, tag_id)
 );
+
+-- Reverse lookup index so tag-based search does not scan the whole table
+create index if not exists image_tags_tag_id_idx on public.image_tags(tag_id);
 
 -- RLS for image_tags
 alter table public.image_tags enable row level security;
@@ -386,20 +398,25 @@ insert into public.categories (name, slug) values
     ('People', 'people')
 on conflict (slug) do nothing;
 
--- Insert default tags
+-- Insert default search tags (normalized: lowercase, trimmed)
 insert into public.tags (name, slug) values
-    ('Landscape', 'landscape'),
-    ('Sunset', 'sunset'),
-    ('Night', 'night'),
-    ('Fantasy', 'fantasy'),
-    ('Minimal', 'minimal'),
-    ('Dark', 'dark'),
-    ('Colorful', 'colorful'),
-    ('4K', '4k'),
-    ('Wallpaper', 'wallpaper'),
-    ('Illustration', 'illustration'),
-    ('Digital Art', 'digital-art'),
-    ('Photography', 'photography'),
-    ('Portrait', 'portrait'),
-    ('Anime', 'anime')
+    ('anime', 'anime'),
+    ('naruto', 'naruto'),
+    ('character', 'character'),
+    ('action', 'action'),
+    ('red', 'red'),
+    ('black', 'black'),
+    ('landscape', 'landscape'),
+    ('sunset', 'sunset'),
+    ('night', 'night'),
+    ('fantasy', 'fantasy'),
+    ('minimal', 'minimal'),
+    ('dark', 'dark'),
+    ('colorful', 'colorful'),
+    ('4k', '4k'),
+    ('wallpaper', 'wallpaper'),
+    ('illustration', 'illustration'),
+    ('digital art', 'digital-art'),
+    ('photography', 'photography'),
+    ('portrait', 'portrait')
 on conflict (slug) do nothing;

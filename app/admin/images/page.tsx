@@ -3,7 +3,11 @@ import { createAdminClient } from '@/lib/supabase/server'
 
 export default async function ImagesPage() {
   const supabase = await createAdminClient()
-  const { data: images } = await supabase.from('images').select('*').order('created_at', { ascending: false })
+  const { data: images } = await supabase
+    .from('images')
+    .select('*, category:categories(id, name), image_tags(tag:tags(id, name, slug))')
+    .order('created_at', { ascending: false })
+  const { data: categories } = await supabase.from('categories').select('id, name').order('name')
 
-  return <AdminImagesLibrary initialImages={images || []} />
+  return <AdminImagesLibrary initialImages={images || []} categories={categories || []} />
 }

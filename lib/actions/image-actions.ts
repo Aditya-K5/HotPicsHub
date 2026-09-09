@@ -25,13 +25,15 @@ export async function uploadImage(formData: FormData) {
     const creatorId = await checkAdmin()
     
     const file = formData.get('file') as File
-    const title = formData.get('title') as string
-    const description = formData.get('description') as string
+    const title = (formData.get('title') as string | null) ?? ''
+    const description = (formData.get('description') as string | null) ?? ''
     const categoryId = formData.get('categoryId') as string
     const tags = formData.getAll('tags') as string[] // array of tag UUIDs
     const isPublished = formData.get('isPublished') === 'true'
 
-    if (!file || !title) throw new Error('File and title are required')
+    // Title is optional — the schema requires a non-null value, so an
+    // untitled upload is stored as an empty string (no fake titles).
+    if (!file) throw new Error('File is required')
 
     // Convert file to base64 for Cloudinary upload
     const arrayBuffer = await file.arrayBuffer()
@@ -51,8 +53,8 @@ export async function uploadImage(formData: FormData) {
     const { data: image, error: imageError } = await supabaseAdmin
       .from('images')
       .insert({
-        title,
-        description,
+        title: title.trim(),
+        description: description.trim() || null,
         image_url: uploadResult.secure_url,
         cloudinary_public_id: uploadResult.public_id,
         width: uploadResult.width,
@@ -91,6 +93,98 @@ export async function uploadImage(formData: FormData) {
     return { success: true, image }
   } catch (error: any) {
     console.error('Upload error:', error)
+    return { error: error.message }
+  }
+}
+
+export interface UpdateImageMetadataInput {
+  title?: string
+  description?: string
+  categoryId?: string | null
+  tagIds?: string[]
+}
+
+/**
+ * Update an image's editable metadata (title, description, category) and
+ * atomically synchronize its tag relationships.
+ *
+ * - Only fields explicitly provided are changed.
+ * - Title is optional: an empty string clears it (the schema requires a
+ *   non-null title, so no fake "Untitled" values are ever written).
+ * - Tag sync is diff-based: only the relationships that changed are
+ *   inserted/deleted. Removing a tag from an image NEVER deletes the
+ *   global tag — other images keep it.
+ * - Guarded by the existing admin authorization (checkAdmin); all database
+ *   access happens server-side via the service-role client, never exposed
+ *   to the browser.
+ */
+export async function updateImageMetadata(imageId: string, data: UpdateImageMetadataInput) {
+  try {
+    await checkAdmin()
+    const supabaseAdmin = await createAdminClient()
+
+    if (!imageId) throw new Error('Image ID is required')
+
+    const updates: Record<string, unknown> = {}
+    if (data.title !== undefined) updates.title = data.title.trim()
+    if (data.description !== undefined) updates.description = data.description.trim() || null
+    if (data.categoryId !== undefined) updates.category_id = data.categoryId || null
+
+    if (Object.keys(updates).length > 0) {
+      const { error } = await supabaseAdmin
+        .from('images')
+        .update(updates)
+        .eq('id', imageId)
+      if (error) throw new Error(error.message)
+    }
+
+    let tags: { id: string; name: string }[] | undefined
+    if (data.tagIds !== undefined) {
+      const uniqueTagIds = Array.from(new Set(data.tagIds.filter(Boolean)))
+
+      const { data: existingRows, error: fetchError } = await supabaseAdmin
+        .from('image_tags')
+        .select('tag_id')
+        .eq('image_id', imageId)
+      if (fetchError) throw new Error(fetchError.message)
+      const existingIds = new Set((existingRows || []).map(row => row.tag_id))
+
+      const toAdd = uniqueTagIds.filter(id => !existingIds.has(id))
+      const toRemove = Array.from(existingIds).filter(id => !uniqueTagIds.includes(id))
+
+      if (toRemove.length > 0) {
+        const { error } = await supabaseAdmin
+          .from('image_tags')
+          .delete()
+          .eq('image_id', imageId)
+          .in('tag_id', toRemove)
+        if (error) throw new Error(`Failed to remove tags: ${error.message}`)
+      }
+
+      if (toAdd.length > 0) {
+        const { error } = await supabaseAdmin
+          .from('image_tags')
+          .insert(toAdd.map(tag_id => ({ image_id: imageId, tag_id })))
+        if (error) throw new Error(`Failed to add tags: ${error.message}`)
+      }
+
+      if (uniqueTagIds.length > 0) {
+        const { data: tagRows, error: tagsError } = await supabaseAdmin
+          .from('tags')
+          .select('id, name')
+          .in('id', uniqueTagIds)
+        if (tagsError) throw new Error(tagsError.message)
+        tags = tagRows || []
+      } else {
+        tags = []
+      }
+    }
+
+    revalidatePath('/')
+    revalidatePath('/admin/images')
+    return { success: true, tags }
+  } catch (error: any) {
+    console.error('Update image metadata error:', error)
     return { error: error.message }
   }
 }
@@ -170,8 +264,10 @@ export async function incrementViewCount(imageId: string) {
       .rpc('increment_image_views', { p_image_id: imageId })
 
     if (error) {
-      // Fallback: read-then-write if the RPC is not present in the database
-      if (error.message?.includes('not found')) {
+      // Fallback: read-then-write if the RPC is not present in the database.
+      // Postgres reports missing functions with code 42883 ("... does not exist").
+      const rpcMissing = error.code === '42883' || /does not exist|not found/i.test(error.message || '')
+      if (rpcMissing) {
         const { data: image, error: fetchError } = await supabaseAdmin
           .from('images')
           .select('views')

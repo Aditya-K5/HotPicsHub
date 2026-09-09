@@ -1,4 +1,12 @@
-﻿require('dotenv').config({ path: '.env.local' })
+﻿// Minimal .env.local loader (avoids the dotenv dependency). Run with: node verify-fix.cjs
+const fs = require('fs')
+for (const line of fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)) {
+  if (line.trim().startsWith('#')) continue
+  const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/)
+  if (!m) continue
+  if (!(m[1] in process.env)) process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '')
+}
+// (dotenv removed — env is loaded above)
 const { createClient } = require('@supabase/supabase-js')
 const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL

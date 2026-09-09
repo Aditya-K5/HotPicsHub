@@ -1,21 +1,22 @@
 'use client'
 
-import { useState, useMemo, useEffect } from 'react'
-import { CheckCircle2, ImagePlus, Loader2, UploadCloud, X, Plus, Sparkles, Upload, Images, Tags } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { CheckCircle2, ImagePlus, Layers, Loader2, UploadCloud, Sparkles, Upload, Images, Tags } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
 import { uploadImage } from '@/lib/actions/image-actions'
-import { createTag } from '@/lib/actions/taxonomy-actions'
+import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 
 type Category = { id: string; name: string }
-type Tag = { id: string; name: string }
+type Tag = TagItem
 
 const MAX_FILE_SIZE_MB = 15
 
 const adminNav = [
   { href: '/admin', label: 'Overview' },
   { href: '/admin/upload', label: 'Upload images', icon: Upload },
+  { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
 ]
@@ -66,12 +67,9 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
   const [uploading, setUploading] = useState(false)
   const { resolvedTheme } = useTheme()
 
-  // Tag state
-  const [availableTags, setAvailableTags] = useState<Tag[]>(allTags)
-  const [selectedTagIds, setSelectedTagIds] = useState<string[]>([])
-  const [tagSearch, setTagSearch] = useState('')
-  const [showTagDropdown, setShowTagDropdown] = useState(false)
-  const [creatingTag, setCreatingTag] = useState(false)
+  // Tag state (selection handled by the shared TagCombobox)
+  const [tagPool, setTagPool] = useState<Tag[]>(allTags)
+  const [selectedTags, setSelectedTags] = useState<Tag[]>([])
 
   // Manage the object URL lifecycle to avoid memory leaks
   useEffect(() => {
@@ -83,17 +81,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     setPreviewUrl(url)
     return () => URL.revokeObjectURL(url)
   }, [files])
-
-  // Filter tags based on search
-  const filteredTags = useMemo(() => {
-    if (!tagSearch.trim()) return availableTags.filter(t => !selectedTagIds.includes(t.id))
-    const lowerSearch = tagSearch.toLowerCase().trim()
-    return availableTags.filter(t =>
-      t.name.toLowerCase().includes(lowerSearch) && !selectedTagIds.includes(t.id)
-    )
-  }, [tagSearch, availableTags, selectedTagIds])
-
-  const exactMatch = availableTags.find(t => t.name.toLowerCase() === tagSearch.toLowerCase().trim())
 
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
@@ -114,35 +101,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     setFiles([file])
   }
 
-  async function handleCreateTag() {
-    if (!tagSearch.trim() || creatingTag) return
-    setCreatingTag(true)
-    const res = await createTag(tagSearch)
-    setCreatingTag(false)
-    if (res.error || !res.tag) {
-      toast.error(res.error || 'Failed to create tag')
-      return
-    }
-    // Add to available if not already there (backend dedupes by slug)
-    if (!availableTags.find(t => t.id === res.tag.id)) {
-      setAvailableTags(prev => [...prev, res.tag])
-    }
-    setSelectedTagIds(prev => [...prev, res.tag.id])
-    setTagSearch('')
-    setShowTagDropdown(false)
-  }
-
-  function selectTag(id: string) {
-    if (!selectedTagIds.includes(id)) {
-      setSelectedTagIds(prev => [...prev, id])
-    }
-    setTagSearch('')
-  }
-
-  function removeTag(id: string) {
-    setSelectedTagIds(prev => prev.filter(tId => tId !== id))
-  }
-
   async function submit(event: React.FormEvent) {
     event.preventDefault()
     if (!files[0]) {
@@ -155,11 +113,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
       setStatusType('error')
       return
     }
-    if (!title.trim()) {
-      setStatus('Please add a title.')
-      setStatusType('error')
-      return
-    }
+    // Title is optional — no validation on empty title.
 
     setUploading(true)
     setStatus('')
@@ -171,8 +125,8 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     form.append('categoryId', categoryId)
     form.append('isPublished', isPublished.toString())
 
-    selectedTagIds.forEach(tagId => {
-      form.append('tags', tagId)
+    selectedTags.forEach(tag => {
+      form.append('tags', tag.id)
     })
 
     const result = await uploadImage(form)
@@ -189,7 +143,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     setFiles([])
     setTitle('')
     setDescription('')
-    setSelectedTagIds([])
+    setSelectedTags([])
     setCategoryId('')
   }
 
@@ -229,8 +183,8 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
             <div className="rounded-3xl border border-border bg-card p-6">
               <div className="flex flex-col gap-6">
                 <label className="flex flex-col gap-2 text-sm">
-                  <span>Title</span>
-                  <input required value={title} onChange={(event) => setTitle(event.target.value)} className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10" placeholder="A quiet place" />
+                  <span>Title <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                  <input value={title} onChange={(event) => setTitle(event.target.value)} className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10" placeholder="A quiet place" />
                 </label>
 
                 <div className="space-y-5 rounded-2xl border border-border bg-muted/20 p-5">
@@ -251,70 +205,19 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
                   </label>
 
                   <div className="flex flex-col gap-2 text-sm">
-                    <span>Tags</span>
-                    <div className="relative">
-                      <input
-                        value={tagSearch}
-                        onChange={e => { setTagSearch(e.target.value); setShowTagDropdown(true); }}
-                        onFocus={() => setShowTagDropdown(true)}
-                        onBlur={() => setTimeout(() => setShowTagDropdown(false), 200)}
-                        className="w-full h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10"
-                        placeholder="Search or add tags..."
-                      />
-                      {showTagDropdown && (tagSearch || filteredTags.length > 0) && (
-                        <div className="absolute top-full left-0 z-10 mt-1 w-full overflow-hidden rounded-xl border border-border bg-popover shadow-md">
-                          <div className="max-h-60 overflow-y-auto p-1">
-                            {filteredTags.map(tag => (
-                              <button
-                                key={tag.id}
-                                type="button"
-                                onClick={() => selectTag(tag.id)}
-                                className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-muted"
-                              >
-                                {tag.name}
-                              </button>
-                            ))}
-                            {tagSearch.trim() && !exactMatch && (
-                              <button
-                                type="button"
-                                onClick={handleCreateTag}
-                                disabled={creatingTag}
-                                className="w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-primary hover:bg-primary/10 flex items-center gap-2"
-                              >
-                                {creatingTag ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
-                                Create '{tagSearch.trim()}'
-                              </button>
-                            )}
-                            {filteredTags.length === 0 && (!tagSearch.trim() || exactMatch) && (
-                              <div className="px-3 py-2 text-sm text-muted-foreground">No matching tags found.</div>
-                            )}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Selected Tags Chips */}
-                    {selectedTagIds.length > 0 && (
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {selectedTagIds.map(id => {
-                          const tag = availableTags.find(t => t.id === id)
-                          if (!tag) return null
-                          return (
-                            <span key={id} className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 pl-3 pr-1 py-1 text-xs font-medium text-primary">
-                              {tag.name}
-                              <button
-                                type="button"
-                                onClick={() => removeTag(id)}
-                                aria-label={`Remove tag ${tag.name}`}
-                                className="grid size-4 place-items-center rounded-full hover:bg-primary/20"
-                              >
-                                <X className="size-3" />
-                              </button>
-                            </span>
-                          )
-                        })}
-                      </div>
-                    )}
+                    <span id="upload-tags-label">Search Tags <span className="text-muted-foreground font-normal">(Private — used only for search, never shown to visitors)</span></span>
+                    <TagCombobox
+                      allTags={tagPool}
+                      selected={selectedTags}
+                      onChange={setSelectedTags}
+                      onTagCreated={(tag) => {
+                        if (!tagPool.some(t => t.id === tag.id)) {
+                          setTagPool(prev => [...prev, tag])
+                        }
+                      }}
+                      inputId="upload-tags-input"
+                      placeholder="Add search tag..."
+                    />
                   </div>
 
                   <label className="flex flex-col gap-2 text-sm">
@@ -345,7 +248,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
                   </p>
                 )}
 
-                <Button type="submit" disabled={uploading || creatingTag} className="h-11 rounded-xl">
+                <Button type="submit" disabled={uploading} className="h-11 rounded-xl">
                   {uploading ? (
                     <><Loader2 className="mr-2 size-4 animate-spin" /> Uploading to Cloudinary...</>
                   ) : (

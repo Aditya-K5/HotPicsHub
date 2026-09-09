@@ -6,17 +6,18 @@ export const dynamic = 'force-dynamic'
 
 export default async function Page() {
   const supabase = await createClient()
-  
+
+  // Search tags are internal admin metadata — they are deliberately NOT
+  // selected here so tag data is never sent to the browser. The public
+  // search box matches against them server-side via /api/images.
   const [
     { data: userResp },
     { data: imagesResp },
     { data: categoriesResp },
-    { data: tagsResp },
   ] = await Promise.all([
     supabase.auth.getUser(),
-    supabase.from('images').select('*, category:categories(name), image_tags(tags(name))').eq('is_published', true).order('created_at', { ascending: false }),
-    supabase.from('categories').select('*').order('name'),
-    supabase.from('tags').select('*').order('name')
+    supabase.from('images').select('*, category:categories(name)').eq('is_published', true).order('created_at', { ascending: false }),
+    supabase.from('categories').select('*').order('name')
   ])
 
   let favorites: string[] = []
@@ -32,7 +33,6 @@ export default async function Page() {
       title: img.title,
       description: img.description || '',
       category: img.category?.name || 'Uncategorized',
-      tags: img.image_tags?.map((it: any) => it.tags?.name).filter(Boolean) || [],
       src: img.image_url,
       ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
     }
@@ -44,7 +44,6 @@ export default async function Page() {
   return <ExploreApp 
     initialImages={formattedImages} 
     initialCategories={categoriesResp || []} 
-    initialTags={tagsResp || []}
     initialFavorites={favorites}
     isLoggedIn={!!user}
     isAdmin={isAdmin}

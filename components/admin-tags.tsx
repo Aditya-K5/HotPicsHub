@@ -1,6 +1,6 @@
 'use client'
 
-import { Sparkles, Upload, Images, Tags, Plus, Trash2, Loader2 } from 'lucide-react'
+import { Sparkles, Upload, Images, Tags, Layers, Plus, Trash2, Loader2 } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
@@ -12,6 +12,7 @@ type Taxonomy = { id: string, name: string, slug: string }
 const adminNav = [
   { href: '/admin', label: 'Overview' },
   { href: '/admin/upload', label: 'Upload images', icon: Upload },
+  { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
 ]
@@ -189,14 +190,15 @@ export function AdminTags({
           {/* Tags Section */}
           <section>
             <div className="rounded-3xl border border-border bg-card p-6">
-              <h2 className="font-semibold text-lg mb-4">Tags</h2>
+              <h2 className="font-semibold text-lg mb-1">Search tags</h2>
+              <p className="mb-4 text-sm text-muted-foreground">Internal search metadata — hidden from site visitors and used only by the public search box.</p>
 
               <form onSubmit={handleAddTag} className="flex gap-2 mb-6">
                 <input
                   value={tagName}
                   onChange={e => setTagName(e.target.value)}
                   className="flex-1 h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
-                  placeholder="New tag name"
+                  placeholder="New search tag (e.g. anime, naruto)"
                 />
                 <Button type="submit" disabled={loading['add-tag'] || !tagName.trim()} className="h-11 px-4 rounded-xl shrink-0">
                   {loading['add-tag'] ? <Loader2 className="animate-spin size-4" /> : <><Plus className="size-4 mr-2" />Add</>}

@@ -64,11 +64,19 @@ export async function createTag(name: string) {
   try {
     await checkAdmin()
     const supabaseAdmin = await createAdminClient()
-    
-    const trimmedName = name.trim()
-    const slug = trimmedName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
-    
-    // Check if tag already exists
+
+    // Tags are internal search metadata, so every tag is stored in one
+    // canonical form: lowercase, trimmed, with internal whitespace collapsed
+    // to single spaces. This keeps searches reliable ("Naruto" and "naruto"
+    // are the same tag) and prevents duplicates.
+    const normalizedName = name.trim().toLowerCase().replace(/\s+/g, ' ')
+    if (!normalizedName) return { error: 'Tag name cannot be empty' }
+
+    const slug = normalizedName.replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
+    if (!slug) return { error: 'Tag must contain letters or numbers' }
+
+    // Check if tag already exists (by slug — the canonical form, so
+    // case/format variants of the same word resolve to the existing tag)
     const { data: existingTag, error: existingError } = await supabaseAdmin
       .from('tags')
       .select('*')
@@ -83,7 +91,7 @@ export async function createTag(name: string) {
     
     const { data: newTag, error } = await supabaseAdmin
       .from('tags')
-      .insert({ name: trimmedName, slug })
+      .insert({ name: normalizedName, slug })
       .select()
       .single()
       
