@@ -1,12 +1,13 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { CheckCircle2, ImagePlus, Layers, Loader2, UploadCloud, Sparkles, Upload, Images, Tags } from 'lucide-react'
+import { CheckCircle2, ImagePlus, Layers, Loader2, UploadCloud, Sparkles, Upload, Images, Tags, User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
 import { uploadImage } from '@/lib/actions/image-actions'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
+import { ModelSelector, type ModelOption } from '@/components/model-selector'
 
 type Category = { id: string; name: string }
 type Tag = TagItem
@@ -19,6 +20,7 @@ const adminNav = [
   { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
+  { href: '/admin/models', label: 'Models', icon: User },
 ]
 
 function AdminSidebar() {
@@ -65,6 +67,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
   const [status, setStatus] = useState('')
   const [statusType, setStatusType] = useState<'success' | 'error'>('success')
   const [uploading, setUploading] = useState(false)
+  const [selectedModel, setSelectedModel] = useState<ModelOption | null>(null)
   const { resolvedTheme } = useTheme()
 
   // Tag state (selection handled by the shared TagCombobox)
@@ -124,6 +127,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     form.append('description', description)
     form.append('categoryId', categoryId)
     form.append('isPublished', isPublished.toString())
+    if (selectedModel) form.append('modelId', selectedModel.id)
 
     selectedTags.forEach(tag => {
       form.append('tags', tag.id)
@@ -144,6 +148,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     setTitle('')
     setDescription('')
     setSelectedTags([])
+    setSelectedModel(null)
     setCategoryId('')
   }
 
@@ -189,6 +194,15 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
 
                 <div className="space-y-5 rounded-2xl border border-border bg-muted/20 p-5">
                   <h2 className="font-semibold text-base">Add Metadata</h2>
+
+                  <div className="flex flex-col gap-2 text-sm">
+                    <span>Model <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                    <ModelSelector
+                      value={selectedModel}
+                      onChange={setSelectedModel}
+                      placeholder="Select model"
+                    />
+                  </div>
 
                   <label className="flex flex-col gap-2 text-sm">
                     <span>Category</span>

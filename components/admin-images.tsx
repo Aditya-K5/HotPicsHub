@@ -1,12 +1,13 @@
 'use client'
 
-import { Sparkles, Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X } from 'lucide-react'
+import { Sparkles, Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
 import { deleteImage, togglePublishImage, updateImageMetadata } from '@/lib/actions/image-actions'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { Button } from '@/components/ui/button'
+import { ModelSelector, type ModelOption } from '@/components/model-selector'
 
 type Category = { id: string; name: string }
 type Tag = TagItem
@@ -21,6 +22,8 @@ type AdminImage = {
   cloudinary_public_id: string
   category_id: string | null
   category: Category | null
+  model_id?: string | null
+  model?: { id: string; name: string; slug: string; thumbnail_url: string | null } | null
   image_tags: ImageTagRow[] | null
   is_published: boolean
   created_at?: string
@@ -37,6 +40,7 @@ const adminNav = [
   { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
+  { href: '/admin/models', label: 'Models', icon: User },
 ]
 
 function AdminSidebar({ active }: { active: string }) {
@@ -83,6 +87,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   const [editTitle, setEditTitle] = useState('')
   const [editDescription, setEditDescription] = useState('')
   const [editCategoryId, setEditCategoryId] = useState('')
+  const [editModel, setEditModel] = useState<ModelOption | null>(null)
   const [editTags, setEditTags] = useState<Tag[]>([])
   const [allTags, setAllTags] = useState<Tag[]>([])
   const [saving, setSaving] = useState(false)
@@ -108,6 +113,12 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
     setEditTitle(image.title || '')
     setEditDescription(image.description || '')
     setEditCategoryId(image.category_id || '')
+    setEditModel(image.model ? {
+      id: image.model.id,
+      name: image.model.name,
+      slug: image.model.slug,
+      thumbnail_url: image.model.thumbnail_url,
+    } : null)
     setEditTags((image.image_tags || []).map(row => row.tag).filter((t): t is Tag => Boolean(t)))
     // Seed the tag pool with every tag already known across the library
     const pool = new Map<string, Tag>()
@@ -131,6 +142,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
       title: editTitle,
       description: editDescription,
       categoryId: editCategoryId || null,
+      modelId: editModel?.id || null,
       tagIds: editTags.map(t => t.id),
     })
     setSaving(false)
@@ -150,6 +162,8 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
               description: editDescription.trim() || null,
               category_id: editCategoryId || null,
               category: newCategory,
+              model_id: editModel?.id || null,
+              model: editModel ? { id: editModel.id, name: editModel.name, slug: editModel.slug, thumbnail_url: editModel.thumbnail_url } : null,
               image_tags: editTags.map(t => ({ tag: t })),
             }
           : img
@@ -320,6 +334,15 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                   {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </label>
+
+              <div className="flex flex-col gap-2 text-sm">
+                <span>Model <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                <ModelSelector
+                  value={editModel}
+                  onChange={setEditModel}
+                  placeholder="No model"
+                />
+              </div>
 
               <div className="flex flex-col gap-2 text-sm">
                 <span>Search Tags <span className="text-muted-foreground font-normal">(Private — used only for search, never shown to visitors)</span></span>

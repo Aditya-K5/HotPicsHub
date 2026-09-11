@@ -1,8 +1,18 @@
 import { AdminDashboard } from '@/components/explore-app'
 import { createAdminClient } from '@/lib/supabase/server'
+import { Upload, Layers, Images, User } from 'lucide-react'
 
 export default async function AdminPage() { 
   const supabase = await createAdminClient()
+  
+  const adminLinks = [
+    { href: '/admin', label: 'Overview' },
+    { href: '/admin/upload', label: 'Upload images' },
+    { href: '/admin/bulk-upload', label: 'Bulk upload' },
+    { href: '/admin/images', label: 'Image library' },
+    { href: '/admin/tags', label: 'Categories & tags' },
+    { href: '/admin/models', label: 'Models' },
+  ]
   
   // Fetch stats concurrently
   const [
@@ -50,6 +60,49 @@ export default async function AdminPage() {
     pending: pendingCount || 0
   }
 
-  return <AdminDashboard stats={stats} libraryActivity={libraryActivity} /> 
-}
+  return (
+    <AdminDashboard stats={stats} libraryActivity={libraryActivity} adminLinks={adminLinks}>
+      <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+        <a href="/admin/upload" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
+          <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+            <Upload className="size-5" />
+          </div>
+          <div>
+            <p className="font-medium">Upload</p>
+            <p className="text-xs text-muted-foreground">Add new image</p>
+          </div>
+        </a>
+        
+        <a href="/admin/bulk-upload" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
+          <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-blue-500/10 text-blue-500">
+            <Layers className="size-5" />
+          </div>
+          <div>
+            <p className="font-medium">Bulk Upload</p>
+            <p className="text-xs text-muted-foreground">Multiple images</p>
+          </div>
+        </a>
 
+        <a href="/admin/images" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
+          <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-500">
+            <Images className="size-5" />
+          </div>
+          <div>
+            <p className="font-medium">Library</p>
+            <p className="text-xs text-muted-foreground">Manage images</p>
+          </div>
+        </a>
+
+        <a href="/admin/models" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
+          <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-purple-500/10 text-purple-500">
+            <User className="size-5" />
+          </div>
+          <div>
+            <p className="font-medium">Models</p>
+            <p className="text-xs text-muted-foreground">Manage models</p>
+          </div>
+        </a>
+      </div>
+    </AdminDashboard>
+  )
+}

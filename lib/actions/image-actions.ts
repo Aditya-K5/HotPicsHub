@@ -28,6 +28,7 @@ export async function uploadImage(formData: FormData) {
     const title = (formData.get('title') as string | null) ?? ''
     const description = (formData.get('description') as string | null) ?? ''
     const categoryId = formData.get('categoryId') as string
+    const modelId = (formData.get('modelId') as string | null) || null
     const tags = formData.getAll('tags') as string[] // array of tag UUIDs
     const isPublished = formData.get('isPublished') === 'true'
 
@@ -60,6 +61,7 @@ export async function uploadImage(formData: FormData) {
         width: uploadResult.width,
         height: uploadResult.height,
         category_id: categoryId || null,
+        model_id: modelId || null,
         creator_id: creatorId,
         is_published: isPublished,
       })
@@ -90,6 +92,11 @@ export async function uploadImage(formData: FormData) {
 
     revalidatePath('/')
     revalidatePath('/admin/images')
+    // Revalidate model page if image was assigned to one
+    if (modelId) {
+      revalidatePath('/models')
+      revalidatePath('/models/[slug]', 'page')
+    }
     return { success: true, image }
   } catch (error: any) {
     console.error('Upload error:', error)
@@ -101,6 +108,7 @@ export interface UpdateImageMetadataInput {
   title?: string
   description?: string
   categoryId?: string | null
+  modelId?: string | null
   tagIds?: string[]
 }
 
@@ -129,6 +137,7 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     if (data.title !== undefined) updates.title = data.title.trim()
     if (data.description !== undefined) updates.description = data.description.trim() || null
     if (data.categoryId !== undefined) updates.category_id = data.categoryId || null
+    if (data.modelId !== undefined) updates.model_id = data.modelId || null
 
     if (Object.keys(updates).length > 0) {
       const { error } = await supabaseAdmin
@@ -182,6 +191,8 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
 
     revalidatePath('/')
     revalidatePath('/admin/images')
+    revalidatePath('/models')
+    revalidatePath('/models/[slug]', 'page')
     return { success: true, tags }
   } catch (error: any) {
     console.error('Update image metadata error:', error)

@@ -17,6 +17,7 @@ import {
   UploadCloud,
   X,
   XCircle,
+  User,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
@@ -54,6 +55,7 @@ const adminNav = [
   { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
+  { href: '/admin/models', label: 'Models', icon: User },
 ]
 
 function AdminSidebar() {

@@ -1,6 +1,6 @@
 'use client'
 
-import { Sparkles, Upload, Images, Tags, Layers, Plus, Trash2, Loader2 } from 'lucide-react'
+import { Sparkles, Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
@@ -15,6 +15,7 @@ const adminNav = [
   { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
+  { href: '/admin/models', label: 'Models', icon: User },
 ]
 
 function AdminSidebar({ active }: { active: string }) {
