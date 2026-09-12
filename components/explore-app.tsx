@@ -86,7 +86,6 @@ export function ExploreApp({
   const [copied, setCopied] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
   const [mobileSidebar, setMobileSidebar] = useState(false)
-  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true)
   const [kbdHint, setKbdHint] = useState('⌘K')
 
   // Refs
@@ -477,6 +476,8 @@ export function ExploreApp({
         isLoggedIn={isLoggedIn}
         open={mobileSidebar}
         onClose={() => setMobileSidebar(false)}
+        isFavoritesActive={showFavorites}
+        onFavoritesClick={() => setShowFavorites(!showFavorites)}
       />
 
       {/* ================================================================
@@ -489,16 +490,6 @@ export function ExploreApp({
             onClick={() => setMobileSidebar(true)}
             className="shrink-0"
           />
-
-          {/* Hamburger for desktop sidebar */}
-          <button
-            type="button"
-            onClick={() => setDesktopSidebarOpen(!desktopSidebarOpen)}
-            className="hidden md:grid size-9 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition hover:bg-muted hover:text-foreground"
-            aria-label="Toggle sidebar"
-          >
-            <Menu className="size-4" />
-          </button>
 
           {/* Logo */}
           <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Gooner Hub home">
@@ -597,29 +588,8 @@ export function ExploreApp({
 
           {/* ── Right-side actions ──────────────────────────────────── */}
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-              className="grid size-10 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
-              aria-label="Toggle theme"
-            >
-              {mounted ? (
-                resolvedTheme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />
-              ) : (
-                <span className="size-4" />
-              )}
-            </button>
-
             {isLoggedIn ? (
               <>
-                <button
-                  onClick={() => setShowFavorites(!showFavorites)}
-                  className={`grid size-10 place-items-center rounded-full transition hover:bg-muted ${
-                    showFavorites ? 'text-destructive bg-muted' : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                  aria-label="Toggle favorites view"
-                >
-                  <Heart className={`size-4 ${showFavorites ? 'fill-current' : ''}`} />
-                </button>
                 {isAdmin && (
                   <a
                     href="/admin"
@@ -678,18 +648,17 @@ export function ExploreApp({
           SIDEBAR + CONTENT WRAPPER
       ================================================================ */}
       <div className="mx-auto flex max-w-[1500px]">
-        {/* Desktop Sidebar */}
+        {/* Desktop Sidebar (Permanently Collapsed) */}
         <div 
-          className={`hidden md:block transition-all duration-300 ease-in-out overflow-hidden border-r border-border/60 bg-background shrink-0 ${
-            desktopSidebarOpen ? 'w-[240px]' : 'w-[72px]'
-          }`}
+          className="hidden md:block transition-all duration-300 ease-in-out border-r border-border/60 bg-background shrink-0 sticky top-16 h-[calc(100vh-64px)] z-30 w-[72px]"
         >
           <Sidebar
             categories={initialCategories}
             isLoggedIn={isLoggedIn}
             activePath="/"
-            isCollapsed={!desktopSidebarOpen}
-            onExpand={() => setDesktopSidebarOpen(true)}
+            isCollapsed={true}
+            isFavoritesActive={showFavorites}
+            onFavoritesClick={() => setShowFavorites(!showFavorites)}
           />
         </div>
 

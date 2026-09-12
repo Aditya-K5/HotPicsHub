@@ -14,6 +14,8 @@ interface SidebarProps {
   onMobileClose?: () => void
   isCollapsed?: boolean
   onExpand?: () => void
+  isFavoritesActive?: boolean
+  onFavoritesClick?: () => void
 }
 
 // ---------------------------------------------------------------------------
@@ -31,23 +33,31 @@ function NavItem({
   icon: React.ElementType
   label: string
   active?: boolean
-  onClick?: () => void
+  onClick?: (e: React.MouseEvent) => void
   isCollapsed?: boolean
 }) {
   return (
     <a
       href={href}
       onClick={onClick}
-      title={isCollapsed ? label : undefined}
       aria-current={active ? 'page' : undefined}
-      className={`flex items-center gap-3 rounded-lg py-2.5 text-sm font-medium transition-colors duration-150 ${
+      className={`group relative flex items-center rounded-xl py-3 text-[15px] font-medium transition-colors duration-200 overflow-hidden ${
         active
           ? 'bg-muted text-foreground'
-          : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
-      } ${isCollapsed ? 'justify-center px-0' : 'px-3'}`}
+          : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+      } ${isCollapsed ? 'w-12 h-12 justify-center px-0 mx-auto' : 'w-full px-4'}`}
     >
-      <Icon className="size-5 shrink-0" />
-      {!isCollapsed && <span>{label}</span>}
+      <Icon className={`shrink-0 ${isCollapsed ? 'size-[22px]' : 'size-[18px]'}`} />
+      <span className={`whitespace-nowrap transition-all duration-200 ${isCollapsed ? 'opacity-0 w-0 ml-0 hidden' : 'opacity-100 ml-3.5'}`}>
+        {label}
+      </span>
+      
+      {/* Tooltip for collapsed mode */}
+      {isCollapsed && (
+        <div className="absolute left-[52px] z-50 rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-sm transition-opacity group-hover:opacity-100 pointer-events-none whitespace-nowrap">
+          {label}
+        </div>
+      )}
     </a>
   )
 }
@@ -61,92 +71,145 @@ function CategoryDropdown({
   defaultOpen,
   onNavClick,
   isCollapsed,
-  onExpand,
 }: {
   categories: SidebarCategory[]
   activePath?: string
   defaultOpen?: boolean
   onNavClick?: () => void
   isCollapsed?: boolean
-  onExpand?: () => void
 }) {
   const [open, setOpen] = useState(defaultOpen ?? true)
-
+  const [popoverOpen, setPopoverOpen] = useState(false)
   const isCategoryActive = activePath?.startsWith('/categories')
+  const displayCats = categories.slice(0, 6)
+  
+  const popoverRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!popoverOpen) return
+    function handleClickOutside(event: MouseEvent) {
+      if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
+        setPopoverOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [popoverOpen])
 
   return (
-    <div>
+    <div className="relative" ref={popoverRef}>
       <button
         type="button"
-        title={isCollapsed ? 'Categories' : undefined}
-        aria-expanded={open}
+        aria-expanded={isCollapsed ? popoverOpen : open}
         onClick={() => {
-          if (isCollapsed && onExpand) {
-            onExpand()
-            setOpen(true)
+          if (isCollapsed) {
+            setPopoverOpen(!popoverOpen)
           } else {
             setOpen(!open)
           }
         }}
-        className={`flex w-full items-center gap-3 rounded-lg py-2.5 text-sm font-medium transition-colors duration-150 ${
-          isCategoryActive
+        className={`group relative flex items-center rounded-xl py-3 text-[15px] font-medium transition-colors duration-200 overflow-hidden ${
+          isCategoryActive || (isCollapsed && popoverOpen)
             ? 'bg-muted text-foreground'
-            : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
-        } ${isCollapsed ? 'justify-center px-0' : 'px-3'}`}
+            : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+        } ${isCollapsed ? 'w-12 h-12 justify-center px-0 mx-auto' : 'w-full px-4'}`}
       >
-        <Grid3x3 className="size-5 shrink-0" />
+        <Grid3x3 className={`shrink-0 ${isCollapsed ? 'size-[22px]' : 'size-[18px]'}`} />
+        <span className={`flex-1 text-left whitespace-nowrap transition-all duration-200 ${isCollapsed ? 'opacity-0 w-0 ml-0 hidden' : 'opacity-100 ml-3.5'}`}>
+          Categories
+        </span>
         {!isCollapsed && (
-          <>
-            <span className="flex-1 text-left">Categories</span>
-            <ChevronDown
-              className={`size-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-            />
-          </>
+          <ChevronDown
+            className={`size-4 shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          />
+        )}
+        
+        {/* Tooltip for collapsed mode */}
+        {isCollapsed && !popoverOpen && (
+          <div className="absolute left-[52px] z-50 rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-sm transition-opacity group-hover:opacity-100 pointer-events-none whitespace-nowrap">
+            Categories
+          </div>
         )}
       </button>
 
-      <div
-        className={`grid transition-all duration-300 ease-in-out ${
-          open && !isCollapsed ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-        }`}
-      >
-        <div className="overflow-hidden">
-          <div className="mt-0.5 ml-3 pl-4 border-l border-border/50 flex flex-col">
-            {categories.map((cat) => {
-              const slug = cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')
-              const href = `/categories/${slug}`
-              const active = activePath === href
-              return (
-                <a
-                  key={cat.id}
-                  href={href}
-                  onClick={onNavClick}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-2 rounded-md px-2.5 py-2 text-sm transition-colors duration-150 ${
-                    active
-                      ? 'bg-muted text-foreground font-medium'
-                      : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
-                  }`}
-                >
-                  {cat.name}
-                </a>
-              )
-            })}
-            <a
-              href="/categories"
-              onClick={onNavClick}
-              aria-current={activePath === '/categories' ? 'page' : undefined}
-              className={`mt-1 flex items-center gap-2 rounded-md px-2.5 py-2 text-xs font-medium transition-colors duration-150 ${
-                activePath === '/categories'
-                  ? 'text-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              View all categories →
-            </a>
+      {/* Expanded Inline Accordion */}
+      {!isCollapsed && (
+        <div
+          className={`grid transition-all duration-300 ease-in-out ${
+            open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="mt-1 ml-4 pl-4 border-l border-border/50 flex flex-col gap-0.5">
+              {displayCats.map((cat) => {
+                const slug = cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')
+                const href = `/categories/${slug}`
+                const active = activePath === href
+                return (
+                  <a
+                    key={cat.id}
+                    href={href}
+                    onClick={onNavClick}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex items-center rounded-lg px-3 py-2 text-[14px] transition-colors duration-150 ${
+                      active
+                        ? 'bg-muted text-foreground font-medium'
+                        : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                    }`}
+                  >
+                    {cat.name}
+                  </a>
+                )
+              })}
+              <a
+                href="/categories"
+                onClick={onNavClick}
+                aria-current={activePath === '/categories' ? 'page' : undefined}
+                className={`mt-1 flex items-center rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
+                  activePath === '/categories'
+                    ? 'text-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                View all categories →
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      )}
+
+      {/* Collapsed Popover Submenu */}
+      {isCollapsed && popoverOpen && (
+        <div className="absolute left-[60px] top-0 z-50 w-[220px] rounded-xl border border-border bg-popover shadow-xl p-1.5 animate-in fade-in slide-in-from-left-2">
+          {displayCats.map((cat) => {
+            const slug = cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')
+            const href = `/categories/${slug}`
+            const active = activePath === href
+            return (
+              <a
+                key={cat.id}
+                href={href}
+                onClick={() => { setPopoverOpen(false); onNavClick?.(); }}
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center rounded-lg px-3 py-2.5 text-[14px] transition-colors duration-150 ${
+                  active
+                    ? 'bg-muted text-foreground font-medium'
+                    : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
+                }`}
+              >
+                {cat.name}
+              </a>
+            )
+          })}
+          <a
+            href="/categories"
+            onClick={() => { setPopoverOpen(false); onNavClick?.(); }}
+            className="mt-1 flex items-center rounded-lg px-3 py-2.5 text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors duration-150"
+          >
+            View all categories →
+          </a>
+        </div>
+      )}
     </div>
   )
 }
@@ -159,14 +222,15 @@ export function Sidebar({
   activePath,
   isLoggedIn,
   isCollapsed,
-  onExpand,
+  isFavoritesActive,
+  onFavoritesClick,
 }: SidebarProps) {
   return (
     <aside
-      className="hidden md:flex w-full shrink-0 flex-col bg-background"
+      className="hidden md:flex w-full shrink-0 flex-col bg-background h-full"
       aria-label="Main navigation"
     >
-      <div className={`flex flex-col gap-1 py-6 ${isCollapsed ? 'px-3 items-center' : 'px-4'}`}>
+      <div className={`flex flex-col gap-1.5 py-4 ${isCollapsed ? 'px-3' : 'px-3'}`}>
         <NavItem
           href="/"
           icon={Home}
@@ -180,7 +244,6 @@ export function Sidebar({
           activePath={activePath}
           defaultOpen={activePath?.startsWith('/categories') ?? true}
           isCollapsed={isCollapsed}
-          onExpand={onExpand}
         />
 
         <NavItem
@@ -193,11 +256,17 @@ export function Sidebar({
 
         {isLoggedIn && (
           <NavItem
-            href="/favorites"
+            href="#"
             icon={Heart}
             label="Favorites"
-            active={activePath === '/favorites'}
+            active={isFavoritesActive || activePath === '/favorites'}
             isCollapsed={isCollapsed}
+            onClick={(e) => {
+              if (onFavoritesClick) {
+                e.preventDefault()
+                onFavoritesClick()
+              }
+            }}
           />
         )}
       </div>
@@ -220,6 +289,8 @@ export function MobileSidebarDrawer({
   isLoggedIn?: boolean
   open: boolean
   onClose: () => void
+  isFavoritesActive?: boolean
+  onFavoritesClick?: () => void
 }) {
   const drawerRef = useRef<HTMLDivElement>(null)
 
@@ -310,11 +381,17 @@ export function MobileSidebarDrawer({
 
           {isLoggedIn && (
             <NavItem
-              href="/favorites"
+              href="#"
               icon={Heart}
               label="Favorites"
-              active={activePath === '/favorites'}
-              onClick={onClose}
+              active={isFavoritesActive || activePath === '/favorites'}
+              onClick={(e) => {
+                if (onFavoritesClick) {
+                  e.preventDefault()
+                  onFavoritesClick()
+                }
+                onClose()
+              }}
             />
           )}
         </nav>

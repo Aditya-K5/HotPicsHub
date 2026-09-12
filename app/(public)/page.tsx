@@ -43,9 +43,8 @@ export default async function Page() {
 
   return <ExploreApp 
     initialImages={formattedImages} 
-    initialCategories={categoriesResp || []} 
     initialFavorites={favorites}
     isLoggedIn={!!user}
-    isAdmin={isAdmin}
+    initialCategories={categoriesResp || []}
   />
 }
