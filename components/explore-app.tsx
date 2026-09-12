@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
+import { useRouter, usePathname } from 'next/navigation'
 import { Search, Heart, Moon, Sun, X, Download, Share2, ChevronDown, Menu, Sparkles, Upload, Images, Tags, LayoutGrid, BarChart3, Copy, Check, ImageOff, Loader2 } from 'lucide-react'
 import { UserIcon } from '@/components/user-icon'
 import { Toaster, toast } from 'sonner'
@@ -40,15 +41,21 @@ export function ExploreApp({
   initialImages = [],
   initialCategories = [],
   initialFavorites = [],
+  initialShowFavorites = false,
   isLoggedIn = false,
-  isAdmin = false
+  isAdmin = false,
+  children,
 }: {
   initialImages?: GalleryImage[];
   initialCategories?: Array<{ id: string; name: string; slug?: string }>;
   initialFavorites?: string[];
+  initialShowFavorites?: boolean;
   isLoggedIn?: boolean;
   isAdmin?: boolean;
+  children?: React.ReactNode;
 }) {
+  const router = useRouter()
+  const pathname = usePathname()
   // ------------------------------------------------------------------
   // State
   // ------------------------------------------------------------------
@@ -56,7 +63,7 @@ export function ExploreApp({
   const [input, setInput] = useState('')           // live input value
   const [category, setCategory] = useState('')
   const [favorites, setFavorites] = useState<string[]>(initialFavorites)
-  const [showFavorites, setShowFavorites] = useState(false)
+  const [showFavorites, setShowFavorites] = useState(initialShowFavorites)
 
   // Search results from the server (null = use client-side filter)
   const [searchResults, setSearchResults] = useState<GalleryImage[] | null>(null)
@@ -256,8 +263,17 @@ export function ExploreApp({
   function commitSearch(term: string) {
     const trimmed = term.replace(/\s+/g, ' ').trim()
     setQuery(trimmed)
-    pushSearchUrl(trimmed)
-    if (!trimmed) setSearchResults(null)
+    
+    if (pathname !== '/') {
+      if (trimmed) {
+        router.push(`/?q=${encodeURIComponent(trimmed)}`)
+      } else {
+        router.push('/')
+      }
+    } else {
+      pushSearchUrl(trimmed)
+      if (!trimmed) setSearchResults(null)
+    }
   }
 
   function submitSearch(event: React.FormEvent) {
@@ -655,7 +671,7 @@ export function ExploreApp({
           <Sidebar
             categories={initialCategories}
             isLoggedIn={isLoggedIn}
-            activePath="/"
+            activePath={pathname}
             isCollapsed={true}
             isFavoritesActive={showFavorites}
             onFavoritesClick={() => setShowFavorites(!showFavorites)}
@@ -663,14 +679,11 @@ export function ExploreApp({
         </div>
 
         <div className="min-w-0 flex-1">
-
-
-
-      {/* ================================================================
-          MAIN CONTENT
-      ================================================================ */}
-      <main className="px-4 pb-16 pt-4 md:px-6 md:pt-6">
-        {/* ── Results header ─────────────────────────────────────── */}
+          {children ? (
+            children
+          ) : (
+            <main className="px-4 pb-16 pt-4 md:px-6 md:pt-6">
+              {/* ── Results header ─────────────────────────────────────── */}
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
           {(query || category || showFavorites) && (
             <div>
@@ -706,7 +719,7 @@ export function ExploreApp({
                   "{query}"<X className="size-3" />
                 </button>
               )}
-              {showFavorites && (
+              {showFavorites && pathname !== '/favorites' && (
                 <button
                   onClick={() => setShowFavorites(false)}
                   className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-xs"
@@ -793,6 +806,7 @@ export function ExploreApp({
           </div>
         )}
       </main>
+          )}
         </div>{/* end flex-1 */}
       </div>{/* end sidebar wrapper */}
 

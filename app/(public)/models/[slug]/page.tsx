@@ -1,11 +1,39 @@
+import { ModelGallery } from '@/components/model-gallery'
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
-import { ModelGallery } from '@/components/model-gallery'
+import { ExploreApp } from '@/components/explore-app'
+import { isUserAdmin } from '@/lib/auth-admin'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
 
 type Props = { params: Promise<{ slug: string }> }
+
+function parseDescription(description: string) {
+  if (!description) return { stats: {}, text: '' }
+  const lines = description.split('\n')
+  const stats: Record<string, string> = {}
+  const textLines: string[] = []
+
+  const statKeys = ['Height', 'Weight', 'Ass', 'Breast']
+
+  for (const line of lines) {
+    let matched = false
+    for (const key of statKeys) {
+      if (line.trim().startsWith(key + ':')) {
+        const val = line.substring(line.indexOf(':') + 1).trim()
+        if (val) stats[key] = val
+        matched = true
+        break
+      }
+    }
+    if (!matched) {
+      textLines.push(line)
+    }
+  }
+
+  return { stats, text: textLines.join('\n').trim() }
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
@@ -18,15 +46,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!model) return { title: 'Model not found — Gooner Hub' }
 
+  const { stats, text } = parseDescription(model.description || '')
+  let seoDescription = text || `View all images of ${model.name} on Gooner Hub.`
+  
+  if (Object.keys(stats).length > 0) {
+    const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
+    seoDescription = `${model.name} stats - ${statsStr}. ${seoDescription}`
+  }
+
   return {
     title: `${model.name} — Gooner Hub`,
-    description: model.description || `View all images of ${model.name} on Gooner Hub.`,
+    description: seoDescription.slice(0, 160),
   }
 }
 
 export default async function ModelPage({ params }: Props) {
   const { slug } = await params
   const supabase = await createClient()
+  const { data: userResp } = await supabase.auth.getUser()
+  const user = userResp?.user
+  const isAdmin = isUserAdmin(user)
+
+  // Fetch all categories for sidebar
+  const { data: categories } = await supabase
+    .from('categories')
+    .select('id, name, slug')
+    .order('name')
 
   // Fetch model
   const { data: model, error: modelError } = await supabase
@@ -36,6 +81,8 @@ export default async function ModelPage({ params }: Props) {
     .single()
 
   if (modelError || !model) notFound()
+
+  const { stats, text } = parseDescription(model?.description || '')
 
   // Fetch first page of images (24)
   const { data: images, count } = await supabase
@@ -66,7 +113,11 @@ export default async function ModelPage({ params }: Props) {
   const hasMore = totalImages > 24
 
   return (
-    <div className="min-h-screen bg-canvas text-foreground">
+    <ExploreApp 
+      initialCategories={categories || []} 
+      isLoggedIn={!!user} 
+      isAdmin={isAdmin}
+    >
       {/* Model header */}
       <header className="border-b border-border/60 bg-background">
         <div className="mx-auto max-w-[1500px] px-4 py-6 md:px-8">
@@ -74,31 +125,45 @@ export default async function ModelPage({ params }: Props) {
             ← All models
           </a>
 
-          <div className="mt-4 flex items-center gap-5">
-            {/* Thumbnail */}
-            <div
-              className="shrink-0 overflow-hidden rounded-xl border border-border bg-muted"
-              style={{ width: 80, height: 80 }}
-            >
-              {model.thumbnail_url ? (
-                <img
-                  src={model.thumbnail_url}
-                  alt={model.name}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center">
-                  <span className="text-2xl text-muted-foreground/40">👤</span>
-                </div>
-              )}
+          <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="flex items-center gap-5">
+              {/* Thumbnail */}
+              <div
+                className="shrink-0 overflow-hidden rounded-xl border border-border bg-muted"
+                style={{ width: 80, height: 80 }}
+              >
+                {model.thumbnail_url ? (
+                  <img
+                    src={model.thumbnail_url}
+                    alt={model.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <span className="text-2xl text-muted-foreground/40">👤</span>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{model.name}</h1>
+                {text && (
+                  <p className="mt-1 max-w-prose text-sm text-muted-foreground whitespace-pre-line">{text}</p>
+                )}
+              </div>
             </div>
 
-            <div>
-              <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{model.name}</h1>
-              {model.description && (
-                <p className="mt-1 max-w-prose text-sm text-muted-foreground">{model.description}</p>
-              )}
-            </div>
+            {/* Stats block */}
+            {Object.keys(stats).length > 0 && (
+              <div className="flex flex-col gap-1 text-sm shrink-0 sm:ml-auto bg-muted/20 p-4 rounded-xl border border-border/40 min-w-[200px]">
+                {Object.entries(stats).map(([key, val]) => (
+                  <div key={key} className="flex items-center justify-between gap-6">
+                    <span className="font-medium text-left">{val}</span>
+                    <span className="font-bold text-foreground text-right">{key}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -111,6 +176,6 @@ export default async function ModelPage({ params }: Props) {
           hasMore={hasMore}
         />
       </main>
-    </div>
+    </ExploreApp>
   )
 }

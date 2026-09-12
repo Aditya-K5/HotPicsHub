@@ -20,7 +20,10 @@ create table if not exists public.models (
 
 -- Constraints
 alter table public.models
-    add constraint if not exists models_name_not_empty
+    drop constraint if exists models_name_not_empty;
+
+alter table public.models
+    add constraint models_name_not_empty
     check (char_length(trim(name)) > 0);
 
 -- Indexes

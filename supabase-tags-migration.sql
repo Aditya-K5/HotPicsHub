@@ -7,6 +7,7 @@
 -- 1. Merge duplicate tags that normalize to the same canonical form
 --    (case-insensitive, trimmed, single-spaced). The oldest tag is kept and
 --    all image associations are re-pointed to it.
+create temp table dups_temp as
 with normalized as (
     select
         id,
@@ -31,19 +32,23 @@ ranked as (
 dups as (
     select id, keep_id from ranked where rn > 1
 )
+select id, keep_id from dups;
+
 -- Move duplicate associations onto the kept tag (skip pairs that already exist)
 insert into public.image_tags (image_id, tag_id)
 select it.image_id, d.keep_id
 from public.image_tags it
-join dups d on d.id = it.tag_id
+join dups_temp d on d.id = it.tag_id
 on conflict do nothing;
 
 -- Remove the now-merged duplicate associations and tags
 delete from public.image_tags
-where tag_id in (select id from dups);
+where tag_id in (select id from dups_temp);
 
 delete from public.tags
-where id in (select id from dups);
+where id in (select id from dups_temp);
+
+drop table dups_temp;
 
 -- Drop empty tags (names with no letters/numbers after normalization)
 delete from public.tags

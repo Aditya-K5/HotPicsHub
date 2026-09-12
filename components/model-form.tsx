@@ -32,7 +32,7 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
   const isEdit = !!initial?.id
   const [name, setName] = useState(initial?.name || '')
   const [slug, setSlug] = useState(initial?.slug || '')
-  const [description, setDescription] = useState(initial?.description || '')
+  const [description, setDescription] = useState(initial?.description || (!isEdit ? 'Height: \nWeight: \nAss: \nBreast: ' : ''))
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
   const [removeThumbnail, setRemoveThumbnail] = useState(false)

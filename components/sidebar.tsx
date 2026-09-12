@@ -256,17 +256,11 @@ export function Sidebar({
 
         {isLoggedIn && (
           <NavItem
-            href="#"
+            href="/favorites"
             icon={Heart}
             label="Favorites"
             active={isFavoritesActive || activePath === '/favorites'}
             isCollapsed={isCollapsed}
-            onClick={(e) => {
-              if (onFavoritesClick) {
-                e.preventDefault()
-                onFavoritesClick()
-              }
-            }}
           />
         )}
       </div>
@@ -381,17 +375,11 @@ export function MobileSidebarDrawer({
 
           {isLoggedIn && (
             <NavItem
-              href="#"
+              href="/favorites"
               icon={Heart}
               label="Favorites"
               active={isFavoritesActive || activePath === '/favorites'}
-              onClick={(e) => {
-                if (onFavoritesClick) {
-                  e.preventDefault()
-                  onFavoritesClick()
-                }
-                onClose()
-              }}
+              onClick={onClose}
             />
           )}
         </nav>

@@ -1,5 +1,7 @@
 import { ModelGrid } from '@/components/model-grid'
 import { createClient } from '@/lib/supabase/server'
+import { ExploreApp } from '@/components/explore-app'
+import { isUserAdmin } from '@/lib/auth-admin'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -11,6 +13,15 @@ export const dynamic = 'force-dynamic'
 
 export default async function ModelsPage() {
   const supabase = await createClient()
+  const { data: userResp } = await supabase.auth.getUser()
+  const user = userResp?.user
+  const isAdmin = isUserAdmin(user)
+  
+  // Fetch all categories for sidebar
+  const { data: categories } = await supabase
+    .from('categories')
+    .select('id, name, slug')
+    .order('name')
 
   // Fetch all models
   const { data: models } = await supabase
@@ -42,22 +53,15 @@ export default async function ModelsPage() {
   }))
 
   return (
-    <div className="min-h-screen bg-canvas text-foreground">
-      <header className="border-b border-border/60 bg-background px-4 py-6 md:px-8">
-        <div className="mx-auto max-w-[1500px]">
-          <a href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition">
-            ← Back
-          </a>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">Models</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            {enrichedModels.length} {enrichedModels.length === 1 ? 'model' : 'models'}
-          </p>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-[1500px] px-4 pb-16 pt-8 md:px-8">
+    <ExploreApp 
+      initialCategories={categories || []} 
+      isLoggedIn={!!user} 
+      isAdmin={isAdmin}
+    >
+      <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 md:py-8">
+        <h1 className="mb-6 text-3xl font-semibold tracking-tight md:text-4xl">Models</h1>
         <ModelGrid models={enrichedModels} />
       </main>
-    </div>
+    </ExploreApp>
   )
 }

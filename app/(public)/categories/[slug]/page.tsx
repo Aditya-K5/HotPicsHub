@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
+import { isUserAdmin } from '@/lib/auth-admin'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
@@ -27,6 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params
   const supabase = await createClient()
+  const { data: userResp } = await supabase.auth.getUser()
+  const user = userResp?.user
+  const isAdmin = isUserAdmin(user)
 
   // Fetch the category by slug
   const { data: category, error: catError } = await supabase
@@ -69,7 +73,11 @@ export default async function CategoryPage({ params }: Props) {
   })
 
   return (
-    <div className="min-h-screen bg-canvas text-foreground">
+    <ExploreApp 
+      initialCategories={allCategories.data || []} 
+      isLoggedIn={!!user} 
+      isAdmin={isAdmin}
+    >
       <header className="border-b border-border/60 bg-background px-4 py-6 md:px-8">
         <div className="mx-auto max-w-[1500px]">
           <a href="/categories" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition">
@@ -105,6 +113,6 @@ export default async function CategoryPage({ params }: Props) {
           </div>
         )}
       </main>
-    </div>
+    </ExploreApp>
   )
 }
