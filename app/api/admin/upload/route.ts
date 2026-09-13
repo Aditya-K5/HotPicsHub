@@ -48,6 +48,7 @@ export async function POST(request: Request) {
     const title = ((formData.get('title') as string | null) ?? '').trim()
     const description = ((formData.get('description') as string | null) ?? '').trim()
     const categoryId = ((formData.get('categoryId') as string | null) ?? '').trim()
+    const modelId = ((formData.get('modelId') as string | null) ?? '').trim()
     const isPublished = formData.get('isPublished') === 'true'
     // Array of existing tag UUIDs (deduped)
     const tagIds = Array.from(new Set(formData.getAll('tags').map(String).filter(Boolean)))
@@ -92,6 +93,7 @@ export async function POST(request: Request) {
         width: uploadResult.width,
         height: uploadResult.height,
         category_id: categoryId || null,
+        model_id: modelId || null,
         creator_id: user!.id,
         is_published: isPublished,
       })

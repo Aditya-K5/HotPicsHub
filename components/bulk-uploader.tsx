@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
+import { ModelSelector, type ModelOption } from '@/components/model-selector'
 
 type Category = { id: string; name: string }
 type Tag = TagItem
@@ -42,6 +43,7 @@ type QueueItem = {
   descriptionOverride: string
   tags: Tag[]
   categoryId: string
+  model: ModelOption | null
 }
 
 const MAX_FILE_SIZE_MB = 15
@@ -204,6 +206,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   const [bulkDescription, setBulkDescription] = useState('')
   const [bulkTags, setBulkTags] = useState<Tag[]>([])
   const [bulkCategoryId, setBulkCategoryId] = useState('')
+  const [bulkModel, setBulkModel] = useState<ModelOption | null>(null)
   const [applyTitle, setApplyTitle] = useState(true)
   const [applyDescription, setApplyDescription] = useState(false)
   const [applyTags, setApplyTags] = useState(true)
@@ -225,9 +228,9 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   const folderInputRef = useRef<HTMLInputElement>(null)
 
   // Latest bulk-metadata values for the async workers (avoids stale closures)
-  const metaRef = useRef({ titlePrefix, bulkDescription, bulkTags, bulkCategoryId, applyTitle, applyDescription, applyTags, isPublished })
+  const metaRef = useRef({ titlePrefix, bulkDescription, bulkTags, bulkCategoryId, bulkModel, applyTitle, applyDescription, applyTags, isPublished })
   useEffect(() => {
-    metaRef.current = { titlePrefix, bulkDescription, bulkTags, bulkCategoryId, applyTitle, applyDescription, applyTags, isPublished }
+    metaRef.current = { titlePrefix, bulkDescription, bulkTags, bulkCategoryId, bulkModel, applyTitle, applyDescription, applyTags, isPublished }
   })
 
   // ── Derived stats ────────────────────────────────────────────────────────
@@ -298,6 +301,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
         descriptionOverride: '',
         tags: [],
         categoryId: '',
+        model: null,
       })
     }
 
@@ -354,6 +358,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       const title = (meta.applyTitle ? `${meta.titlePrefix} ${baseName}` : item.titleOverride).replace(/\s+/g, ' ').trim()
       const description = (meta.applyDescription ? meta.bulkDescription : item.descriptionOverride).trim()
       const categoryId = item.categoryId || meta.bulkCategoryId
+      const modelId = item.model?.id || meta.bulkModel?.id || ''
 
       // Tags: bulk tags (when "apply to all") merged with per-item tags —
       // union by id, so an admin can still add content-specific tags per image
@@ -366,6 +371,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       form.append('title', title)
       form.append('description', description)
       form.append('categoryId', categoryId)
+      form.append('modelId', modelId)
       form.append('isPublished', String(meta.isPublished))
       tagMap.forEach(t => form.append('tags', t.id))
 
@@ -627,6 +633,15 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                     ))}
                   </select>
                 </label>
+
+                <div className="flex flex-col gap-2 text-sm">
+                  <span>Model <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                  <ModelSelector
+                    value={bulkModel}
+                    onChange={setBulkModel}
+                    placeholder="Select model"
+                  />
+                </div>
 
                 <label className="flex flex-col gap-2 text-sm md:col-span-2">
                   <span>Description <span className="text-muted-foreground font-normal">(Optional)</span></span>
@@ -945,6 +960,15 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                   ))}
                 </select>
               </label>
+
+              <div className="flex flex-col gap-2 text-sm">
+                <span>Model <span className="font-normal text-muted-foreground">(Optional — overrides the bulk model)</span></span>
+                <ModelSelector
+                  value={editing.model}
+                  onChange={model => patchItem(editing.id, { model })}
+                  placeholder="Use bulk model"
+                />
+              </div>
 
               <Button type="button" className="mt-1 rounded-xl" onClick={() => setEditingId(null)}>
                 Done
