@@ -1,8 +1,15 @@
 'use server'
 
 import { createClient, createAdminClient } from '@/lib/supabase/server'
+import { v2 as cloudinary } from 'cloudinary'
 import { revalidatePath } from 'next/cache'
 import { isUserAdmin } from '@/lib/auth-admin'
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+})
 
 async function checkAdmin() {
   const supabase = await createClient()
@@ -12,7 +19,7 @@ async function checkAdmin() {
   }
 }
 
-export async function createCategory(name: string, slug: string) {
+export async function createCategory(name: string, slug: string, isTopCategory: boolean = false) {
   try {
     await checkAdmin()
     const supabaseAdmin = await createAdminClient()
@@ -33,15 +40,120 @@ export async function createCategory(name: string, slug: string) {
 
     const { data: category, error } = await supabaseAdmin
       .from('categories')
-      .insert({ name: trimmedName, slug })
+      .insert({ name: trimmedName, slug, is_top_category: isTopCategory })
       .select()
       .single()
 
     if (error) throw new Error(error.message)
     revalidatePath('/admin/tags')
+    revalidatePath('/admin/categories')
+    revalidatePath('/categories')
     revalidatePath('/')
     return { success: true, category }
   } catch (error: any) {
+    return { error: error.message }
+  }
+}
+
+export async function updateCategory(id: string, name: string, slug: string, isTopCategory: boolean = false) {
+  try {
+    await checkAdmin()
+    const supabaseAdmin = await createAdminClient()
+
+    const trimmedName = name.trim()
+
+    // Check if slug is taken by another category
+    const { data: existing, error: existingError } = await supabaseAdmin
+      .from('categories')
+      .select('id, name')
+      .eq('slug', slug)
+      .neq('id', id)
+      .maybeSingle()
+
+    if (existingError) throw new Error(existingError.message)
+    if (existing) {
+      return { error: `Category “${existing.name}” already uses this slug` }
+    }
+
+    const { data: category, error } = await supabaseAdmin
+      .from('categories')
+      .update({ name: trimmedName, slug, is_top_category: isTopCategory })
+      .eq('id', id)
+      .select()
+      .single()
+
+    if (error) throw new Error(error.message)
+    revalidatePath('/admin/tags')
+    revalidatePath('/admin/categories')
+    revalidatePath('/categories')
+    revalidatePath('/')
+    return { success: true, category }
+  } catch (error: any) {
+    return { error: error.message }
+  }
+}
+
+export async function uploadCategoryThumbnail(categoryId: string, formData: FormData) {
+  try {
+    await checkAdmin()
+    const file = formData.get('file') as File
+    if (!file) throw new Error('File is required')
+
+    // Convert file to base64 for Cloudinary upload
+    const arrayBuffer = await file.arrayBuffer()
+    const buffer = Buffer.from(arrayBuffer)
+    const base64Data = buffer.toString('base64')
+    const fileUri = `data:${file.type};base64,${base64Data}`
+
+    // Upload to Cloudinary
+    const uploadFolder = process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls'
+    const uploadResult = await cloudinary.uploader.upload(fileUri, {
+      folder: `${uploadFolder}/categories`,
+    })
+
+    const supabaseAdmin = await createAdminClient()
+
+    // First get existing category to delete old thumbnail if it exists
+    const { data: existingCat, error: fetchError } = await supabaseAdmin
+      .from('categories')
+      .select('cloudinary_public_id')
+      .eq('id', categoryId)
+      .single()
+
+    if (fetchError) throw new Error(`Database error: ${fetchError.message}`)
+
+    // Update category record
+    const { data: category, error: updateError } = await supabaseAdmin
+      .from('categories')
+      .update({
+        thumbnail_url: uploadResult.secure_url,
+        cloudinary_public_id: uploadResult.public_id,
+      })
+      .eq('id', categoryId)
+      .select()
+      .single()
+
+    if (updateError) {
+      // Cleanup Cloudinary if DB update fails
+      await cloudinary.uploader.destroy(uploadResult.public_id)
+      throw new Error(`Database error: ${updateError.message}`)
+    }
+
+    // Delete old thumbnail from Cloudinary
+    if (existingCat?.cloudinary_public_id) {
+      try {
+        await cloudinary.uploader.destroy(existingCat.cloudinary_public_id)
+      } catch (e) {
+        console.error('Failed to delete old category thumbnail:', e)
+      }
+    }
+
+    revalidatePath('/admin/categories')
+    revalidatePath('/categories')
+    revalidatePath('/')
+    return { success: true, category }
+  } catch (error: any) {
+    console.error('Upload error:', error)
     return { error: error.message }
   }
 }
@@ -50,9 +162,28 @@ export async function deleteCategory(id: string) {
   try {
     await checkAdmin()
     const supabaseAdmin = await createAdminClient()
+
+    const { data: cat, error: fetchError } = await supabaseAdmin
+      .from('categories')
+      .select('cloudinary_public_id')
+      .eq('id', id)
+      .single()
+
+    if (fetchError) throw new Error(fetchError.message)
+
+    if (cat?.cloudinary_public_id) {
+      try {
+        await cloudinary.uploader.destroy(cat.cloudinary_public_id)
+      } catch (e) {
+        console.error('Failed to delete old category thumbnail:', e)
+      }
+    }
+
     const { error } = await supabaseAdmin.from('categories').delete().eq('id', id)
     if (error) throw new Error(error.message)
     revalidatePath('/admin/tags')
+    revalidatePath('/admin/categories')
+    revalidatePath('/categories')
     revalidatePath('/')
     return { success: true }
   } catch (error: any) {

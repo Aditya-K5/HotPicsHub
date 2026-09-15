@@ -51,12 +51,15 @@ const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'])
 const MAX_CONCURRENT_UPLOADS = 3
 
+import { Grid3x3 } from 'lucide-react'
+
 const adminNav = [
   { href: '/admin', label: 'Overview' },
   { href: '/admin/upload', label: 'Upload images', icon: Upload },
   { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
-  { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
+  { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
+  { href: '/admin/tags', label: 'Search Tags', icon: Tags },
   { href: '/admin/models', label: 'Models', icon: User },
 ]
 
@@ -355,7 +358,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
 
       // Effective metadata: bulk "apply to all" fields combined with per-item overrides
       const baseName = item.file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim()
-      const title = (meta.applyTitle ? `${meta.titlePrefix} ${baseName}` : item.titleOverride).replace(/\s+/g, ' ').trim()
+      const title = (meta.applyTitle ? meta.titlePrefix : item.titleOverride).replace(/\s+/g, ' ').trim()
       const description = (meta.applyDescription ? meta.bulkDescription : item.descriptionOverride).trim()
       const categoryId = item.categoryId || meta.bulkCategoryId
       const modelId = item.model?.id || meta.bulkModel?.id || ''
@@ -617,7 +620,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                     disabled={!applyTitle}
                     className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 disabled:opacity-50"
                   />
-                  <span className="text-xs text-muted-foreground">Each image becomes “prefix + its filename”.</span>
+                  <span className="text-xs text-muted-foreground">Each image becomes this prefix.</span>
                 </label>
 
                 <label className="flex flex-col gap-2 text-sm">

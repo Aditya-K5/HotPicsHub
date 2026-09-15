@@ -277,6 +277,7 @@ export function MobileSidebarDrawer({
   isLoggedIn,
   open,
   onClose,
+  isFavoritesActive,
 }: {
   categories?: SidebarCategory[]
   activePath?: string

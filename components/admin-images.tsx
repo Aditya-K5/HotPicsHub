@@ -34,12 +34,15 @@ function displayTitle(image: Pick<AdminImage, 'title'>): string {
   return image.title?.trim() || 'Untitled'
 }
 
+import { Grid3x3 } from 'lucide-react'
+
 const adminNav = [
   { href: '/admin', label: 'Overview' },
   { href: '/admin/upload', label: 'Upload images', icon: Upload },
   { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
-  { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
+  { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
+  { href: '/admin/tags', label: 'Search Tags', icon: Tags },
   { href: '/admin/models', label: 'Models', icon: User },
 ]
 

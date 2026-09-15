@@ -1,102 +1,119 @@
 import { createClient } from '@/lib/supabase/server'
+import { Flame } from 'lucide-react'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
-import type { Metadata } from 'next'
 
-export const metadata: Metadata = {
-  title: 'Categories — Gooner Hub',
-  description: 'Browse all categories in the Gooner Hub image gallery.',
+export const metadata = {
+  title: 'All Categories | Gooner Hub Studio',
+  description: 'Browse all categories of images.',
 }
-
-export const dynamic = 'force-dynamic'
 
 export default async function CategoriesPage() {
   const supabase = await createClient()
-  const { data: userResp } = await supabase.auth.getUser()
+  
+  const [
+    { data: userResp },
+    { data: categories, error }
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.from('categories').select('*, images(count)').order('name')
+  ])
+
+  if (error) {
+    console.error('Error fetching categories:', error)
+  }
+
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)
 
-  // Fetch all categories
-  const { data: categories } = await supabase
-    .from('categories')
-    .select('id, name, slug, description')
-    .order('name')
-
-  // Fetch image counts per category
-  const catIds = (categories || []).map(c => c.id)
-  let countMap: Record<string, number> = {}
-
-  if (catIds.length > 0) {
-    const { data: counts } = await supabase
-      .from('images')
-      .select('category_id')
-      .in('category_id', catIds)
-      .eq('is_published', true)
-
-    for (const row of counts || []) {
-      if (row.category_id) {
-        countMap[row.category_id] = (countMap[row.category_id] || 0) + 1
-      }
-    }
-  }
-
-  const enriched = (categories || []).map(c => ({
-    ...c,
-    image_count: countMap[c.id] || 0,
-  }))
+  // Fallback in case of error
+  const allCategories = categories || []
+  
+  const topCategories = allCategories.filter(c => c.is_top_category)
 
   return (
-    <ExploreApp 
-      initialCategories={categories || []} 
-      isLoggedIn={!!user} 
+    <ExploreApp
+      initialCategories={allCategories}
+      isLoggedIn={!!user}
       isAdmin={isAdmin}
     >
-      <header className="border-b border-border/60 bg-background px-4 py-6 md:px-8">
-        <div className="mx-auto max-w-[1500px]">
-          <a href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition">
-            ← Back
-          </a>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">Categories</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            {enriched.length} {enriched.length === 1 ? 'category' : 'categories'}
-          </p>
-        </div>
-      </header>
+      <div className="w-full max-w-7xl mx-auto p-4 md:p-8 flex flex-col gap-12">
+      {/* Top Categories Section */}
+      {topCategories.length > 0 && (
+        <section>
+          <div className="mb-6 flex items-center gap-3">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Top Categories</h2>
+            <Flame className="size-6 text-orange-500" fill="currentColor" />
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            {topCategories.map((category) => (
+              <CategoryCard key={category.id} category={category} />
+            ))}
+          </div>
+        </section>
+      )}
 
-      <main className="mx-auto max-w-[1500px] px-4 pb-16 pt-8 md:px-8">
-        {enriched.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border py-16 text-center">
-            <p className="font-medium">No categories yet</p>
-            <p className="text-sm text-muted-foreground">Categories will appear here once they're created.</p>
-          </div>
-        ) : (
-          <div
-            className="grid gap-3 md:gap-4"
-            style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}
-          >
-            {enriched.map(cat => {
-              const slug = cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')
-              return (
-                <a
-                  key={cat.id}
-                  href={`/categories/${slug}`}
-                  className="group flex flex-col gap-2 rounded-xl border border-border/60 bg-card p-4 transition hover:border-foreground/15 hover:shadow-md"
-                >
-                  <p className="font-semibold text-foreground group-hover:text-foreground">
-                    {cat.name}
-                  </p>
-                  {cat.description && (
-                    <p className="text-xs text-muted-foreground line-clamp-2">{cat.description}</p>
-                  )}
-                  <p className="mt-auto text-xs text-muted-foreground pt-2">
-                    {cat.image_count} {cat.image_count === 1 ? 'image' : 'images'}
-                  </p>
-                </a>
-              )
-            })}
-          </div>
-        )}
-      </main>
+      {/* All Categories Section */}
+      <section>
+        <div className="mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+            All Categories
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+          {allCategories.map((category) => (
+            <CategoryCard key={category.id} category={category} />
+          ))}
+
+          {allCategories.length === 0 && (
+            <div className="col-span-full py-12 text-center border rounded-2xl bg-card border-dashed">
+              <h3 className="text-lg font-medium">No Categories Found</h3>
+              <p className="text-muted-foreground text-sm mt-1">Check back later for new content.</p>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
     </ExploreApp>
+  )
+}
+
+function CategoryCard({ category }: { category: any }) {
+  const imageCount = category.images?.[0]?.count ?? 0
+
+  return (
+    <a 
+      href={`/categories/${category.slug}`}
+      className="group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[16/10] transition-transform hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    >
+      {category.thumbnail_url ? (
+        <img 
+          src={category.thumbnail_url} 
+          alt={category.name} 
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          loading="lazy"
+        />
+      ) : (
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground/50 bg-card border border-border/50">
+          <span className="text-xs uppercase tracking-widest font-medium opacity-50">No Image</span>
+        </div>
+      )}
+      
+      {/* Gradient overlay for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
+      
+      {/* Content at the bottom left */}
+      <div className="absolute bottom-0 left-0 p-4 w-full">
+        <h2 className="text-white font-bold text-lg md:text-xl truncate drop-shadow-sm flex items-center gap-2">
+          {category.name}
+          {category.is_top_category && <Flame className="size-4 text-orange-500 shrink-0" fill="currentColor" />}
+        </h2>
+        <p className="text-white/80 text-sm font-medium mt-0.5">
+          {imageCount.toLocaleString()} {imageCount === 1 ? 'Image' : 'Images'}
+        </p>
+      </div>
+    </a>
   )
 }
