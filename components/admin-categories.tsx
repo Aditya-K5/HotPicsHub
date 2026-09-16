@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
 import { createCategory, updateCategory, uploadCategoryThumbnail, deleteCategory } from '@/lib/actions/taxonomy-actions'
+import { CldImage } from '@/components/ui/cld-image'
 
 type Category = { id: string, name: string, slug: string, thumbnail_url: string | null, is_top_category: boolean }
 
@@ -263,7 +264,7 @@ export function AdminCategories({
                     <input type="file" accept="image/*" className="sr-only" onChange={handleFileChange} />
                     {previewUrl ? (
                       <>
-                        <img src={previewUrl} alt="Preview" className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity" />
+                        <CldImage src={previewUrl} alt="Preview" fill sizes="(max-width: 768px) 100vw, 33vw" className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity" />
                         <div className="z-10 bg-background/80 backdrop-blur px-3 py-1.5 rounded-lg border border-border shadow-sm font-medium text-sm">
                           Click to replace
                         </div>
@@ -335,7 +336,7 @@ export function AdminCategories({
                       onClick={() => startEdit(category)}
                     >
                       {category.thumbnail_url ? (
-                        <img src={category.thumbnail_url} alt={category.name} className="w-full h-full object-cover" />
+                        <CldImage src={category.thumbnail_url} alt={category.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center text-muted-foreground bg-muted/50">
                           <Grid3x3 className="size-6 mb-2 opacity-50" />

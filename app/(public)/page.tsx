@@ -1,6 +1,7 @@
 import { ExploreApp } from '@/components/explore-app'
 import { createClient } from '@/lib/supabase/server'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { shuffleArray } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,8 +42,13 @@ export default async function Page() {
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)
 
+  // Shuffle once per page load so the gallery order is randomized on every
+  // refresh (Fisher–Yates, ephemeral — never persisted). This runs after the
+  // query/filter above, so the full published set is what gets randomized.
+  const shuffledImages = shuffleArray(formattedImages)
+
   return <ExploreApp 
-    initialImages={formattedImages} 
+    initialImages={shuffledImages} 
     initialFavorites={favorites}
     isLoggedIn={!!user}
     initialCategories={categoriesResp || []}

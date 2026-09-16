@@ -3,14 +3,18 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
-import { Search, Heart, Moon, Sun, X, Download, Share2, ChevronDown, Menu, Sparkles, Upload, Images, Tags, LayoutGrid, BarChart3, Copy, Check, ImageOff, Loader2 } from 'lucide-react'
+import { Search, Heart, X, Menu, Sparkles, Upload, Images, Tags, BarChart3, ImageOff, Loader2 } from 'lucide-react'
+import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { UserIcon } from '@/components/user-icon'
 import { Toaster, toast } from 'sonner'
 import { Sidebar, MobileSidebarDrawer, HamburgerButton } from '@/components/sidebar'
 
 import { toggleFavorite, incrementViewCount } from '@/lib/actions/image-actions'
+import { CldImage } from 'next-cloudinary'
+import { ImageGridSkeleton } from '@/components/image-skeleton'
+import { shuffleArray } from '@/lib/utils'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description: string }
+export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description: string; width?: number; height?: number }
 
 // ---------------------------------------------------------------------------
 // Utility: read the current ?q= from the browser URL (client-side only)
@@ -44,6 +48,7 @@ export function ExploreApp({
   initialShowFavorites = false,
   isLoggedIn = false,
   isAdmin = false,
+  headerContent,
   children,
 }: {
   initialImages?: GalleryImage[];
@@ -52,6 +57,8 @@ export function ExploreApp({
   initialShowFavorites?: boolean;
   isLoggedIn?: boolean;
   isAdmin?: boolean;
+  /** Rendered above the gallery (e.g. model/category header) */
+  headerContent?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   const router = useRouter()
@@ -79,18 +86,17 @@ export function ExploreApp({
   const suggestDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Image viewer
-  const [viewer, setViewer] = useState<GalleryImage | null>(null)
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null)
   const [viewerClosing, setViewerClosing] = useState(false)
   const viewerCloseTimer = useRef<number | null>(null)
+  const [visualOrder, setVisualOrder] = useState<number[]>([])
+  const galleryRef = useRef<HTMLDivElement>(null)
 
   // Theme
   const { setTheme, resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
-  // Other UI
-  const [shareOpen, setShareOpen] = useState(false)
-  const [copied, setCopied] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
   const [mobileSidebar, setMobileSidebar] = useState(false)
   const [kbdHint, setKbdHint] = useState('⌘K')
@@ -142,23 +148,7 @@ export function ExploreApp({
 
 
 
-  // Image viewer: close on Escape + lock body scroll while open
-  useEffect(() => {
-    if (!viewer) return
-    function handleKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        if (shareOpen) setShareOpen(false)
-        else closeViewer()
-      }
-    }
-    document.addEventListener('keydown', handleKey)
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', handleKey)
-      document.body.style.overflow = previousOverflow
-    }
-  }, [viewer, shareOpen])
+  // Body scroll lock + Escape / arrow keys are now handled inside ImageViewerModal.
 
   // Close the search dropdown when clicking outside the search form
   useEffect(() => {
@@ -320,7 +310,7 @@ export function ExploreApp({
         for (const data of payloads) {
           for (const img of (data.images ?? []) as Array<{
             id: string; title: string | null; description: string | null;
-            image_url: string; ratio: string; category: string
+            image_url: string; ratio: string; category: string; width?: number; height?: number
           }>) {
             if (!byId.has(img.id)) {
               byId.set(img.id, {
@@ -330,13 +320,21 @@ export function ExploreApp({
                 src: img.image_url,
                 ratio: img.ratio,
                 description: img.description ?? '',
+                width: img.width,
+                height: img.height,
               })
             }
           }
         }
 
         if (seq !== searchSeq.current) return // superseded
-        setSearchResults(Array.from(byId.values()))
+        // Randomize the matched results (Fisher–Yates) AFTER the server-side
+        // matching/ranking has selected them. This runs exactly once per
+        // search — never while scrolling or navigating the viewer — so the
+        // order stays consistent for the rest of the session. While this
+        // fetch is in flight the existing `searching` skeleton is shown, so
+        // users never see the unshuffled order first.
+        setSearchResults(shuffleArray(Array.from(byId.values())))
       } catch (err: any) {
         if (controller.signal.aborted) return // intentionally cancelled
         if (seq !== searchSeq.current) return
@@ -410,9 +408,26 @@ export function ExploreApp({
       viewerCloseTimer.current = null
     }
     setViewerClosing(false)
-    setViewer(image)
-    setShareOpen(false)
-    setCopied(false)
+    const idx = displayed.findIndex((img) => img.id === image.id)
+    setViewerIndex(idx >= 0 ? idx : 0)
+
+    // Compute visual left-to-right, top-to-bottom order from DOM positions
+    if (galleryRef.current) {
+      const articles = Array.from(galleryRef.current.querySelectorAll('article[data-idx]'))
+      const positions = articles.map((el) => ({
+        idx: parseInt((el as HTMLElement).dataset.idx ?? '0', 10),
+        rect: el.getBoundingClientRect(),
+      }))
+      // Sort by top first (row), then by left (column)
+      positions.sort((a, b) => {
+        const rowDiff = a.rect.top - b.rect.top
+        // treat items within 20px vertical distance as the same row
+        if (Math.abs(rowDiff) < 20) return a.rect.left - b.rect.left
+        return rowDiff
+      })
+      setVisualOrder(positions.map((p) => p.idx))
+    }
+
     await incrementViewCount(image.id)
   }
 
@@ -459,21 +474,12 @@ export function ExploreApp({
     }
   }
 
-  function copyLink(image: GalleryImage) {
-    navigator.clipboard
-      ?.writeText(image.src)
-      .then(() => {
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1600)
-      })
-      .catch(() => toast.error('Could not copy the link'))
-  }
 
   function closeViewer() {
     if (viewerCloseTimer.current !== null) return
     setViewerClosing(true)
     viewerCloseTimer.current = window.setTimeout(() => {
-      setViewer(null)
+      setViewerIndex(null)
       setViewerClosing(false)
       viewerCloseTimer.current = null
     }, 180)
@@ -508,7 +514,7 @@ export function ExploreApp({
           />
 
           {/* Logo */}
-          <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Gooner Hub home">
+          <a href="/" title="Gooner Hub home" className="flex shrink-0 items-center gap-2.5" aria-label="Gooner Hub home">
             <span
               className="hidden text-lg font-semibold tracking-tight uppercase sm:inline"
               style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
@@ -682,7 +688,14 @@ export function ExploreApp({
           {children ? (
             children
           ) : (
-            <main className="px-4 pb-16 pt-4 md:px-6 md:pt-6">
+            <>
+              {/* Optional header slot (model page, category page, etc.) */}
+              {headerContent}
+
+              <main className={headerContent
+                ? 'mx-auto max-w-[1500px] px-4 pb-16 pt-6 md:px-8'
+                : 'px-4 pb-16 pt-4 md:px-6 md:pt-6'
+              }>
               {/* ── Results header ─────────────────────────────────────── */}
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
           {(query || category || showFavorites) && (
@@ -740,38 +753,47 @@ export function ExploreApp({
         </div>
 
         {/* ── Masonry gallery ────────────────────────────────────── */}
-        <div className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4">
-          {displayed.map((image) => (
-            <article
-              key={image.id}
-              className="group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 transition-colors duration-200 hover:border-foreground/15 md:mb-4"
-            >
-              <button
-                onClick={() => handleOpenImage(image)}
-                aria-label={`View ${image.title}`}
-                className="block w-full p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
+        {searching ? (
+          <ImageGridSkeleton count={12} />
+        ) : (
+          <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4">
+            {displayed.map((image, idx) => (
+              <article
+                key={image.id}
+                data-idx={idx}
+                className="group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 transition-colors duration-200 hover:border-foreground/15 md:mb-4"
               >
-                <img
-                  src={image.src}
-                  alt={image.title}
-                  loading="lazy"
-                  className="h-auto w-full object-contain transition duration-200 ease-out group-hover:scale-[1.02]"
-                />
-              </button>
-              <button
-                onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
-                aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
-                className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/85 backdrop-blur transition duration-200 focus-visible:opacity-100 ${
-                  favorites.includes(image.id)
-                    ? 'text-destructive opacity-100'
-                    : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
-                }`}
-              >
-                <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
-              </button>
-            </article>
-          ))}
-        </div>
+                <button
+                  onClick={() => handleOpenImage(image)}
+                  aria-label={`View ${image.title}`}
+                  className="block w-full p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
+                >
+                  <CldImage
+                    src={image.src}
+                    alt={image.title}
+                    width={image.width || 600}
+                    height={image.height || 800}
+                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                    className="h-auto w-full object-contain transition duration-200 ease-out group-hover:scale-[1.02]"
+                    priority={idx === 0}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                  />
+                </button>
+                <button
+                  onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
+                  aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
+                  className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/85 backdrop-blur transition duration-200 focus-visible:opacity-100 ${
+                    favorites.includes(image.id)
+                      ? 'text-destructive opacity-100'
+                      : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
+                  }`}
+                >
+                  <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
+                </button>
+              </article>
+            ))}
+          </div>
+        )}
 
         {/* ── Empty state ─────────────────────────────────────────── */}
         {displayed.length === 0 && !searching && (
@@ -806,6 +828,7 @@ export function ExploreApp({
           </div>
         )}
       </main>
+            </>
           )}
         </div>{/* end flex-1 */}
       </div>{/* end sidebar wrapper */}
@@ -813,92 +836,23 @@ export function ExploreApp({
       {/* ================================================================
           IMAGE VIEWER MODAL
       ================================================================ */}
-      {viewer && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image viewer"
-          onClick={(event) => { if (event.target === event.currentTarget) closeViewer() }}
-          className={`fixed inset-0 z-50 flex items-center justify-center bg-foreground/85 p-4 backdrop-blur-sm md:p-8 dark:bg-black/80 dark:backdrop-blur-md ${
-            viewerClosing
-              ? 'animate-out fade-out-0 duration-200 ease-in'
-              : 'animate-in fade-in-0 duration-200 ease-out'
-          }`}
-        >
-          <button
-            onClick={() => setViewer(null)}
-            className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-background/15 text-background transition hover:bg-background/25 dark:border dark:border-white/12 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
-            aria-label="Close viewer"
-          >
-            <X className="size-5" />
-          </button>
-
-          <div
-            className={`flex max-h-full w-full max-w-5xl flex-col items-center gap-5 ${
-              viewerClosing
-                ? 'animate-out zoom-out-95 duration-200 ease-in'
-                : 'animate-in zoom-in-95 duration-200 ease-out'
-            }`}
-          >
-            <img
-              src={viewer.src}
-              alt={viewer.title}
-              className="max-h-[68vh] w-auto max-w-full rounded-[16px] object-contain shadow-2xl"
-            />
-            <div className="w-full max-w-2xl rounded-2xl border border-transparent bg-background p-4 dark:border-white/10 dark:shadow-[0_24px_80px_rgba(0,0,0,0.55)] md:p-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h2 className="text-lg font-semibold">{viewer.title}</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">{viewer.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-muted px-2.5 py-1 text-xs">{viewer.category}</span>
-                  </div>
-                </div>
-                <div className="relative flex shrink-0 gap-1">
-                  <button
-                    onClick={() => handleToggleFavorite(viewer.id)}
-                    className={`grid size-9 place-items-center rounded-full transition hover:bg-muted ${favorites.includes(viewer.id) ? 'text-destructive' : ''}`}
-                    aria-label="Favorite"
-                  >
-                    <Heart className={`size-4 ${favorites.includes(viewer.id) ? 'fill-current' : ''}`} />
-                  </button>
-                  <button
-                    onClick={() => handleDownload(viewer)}
-                    className="grid size-9 place-items-center rounded-full transition hover:bg-muted"
-                    aria-label="Download"
-                  >
-                    <Download className="size-4" />
-                  </button>
-                  <button
-                    aria-expanded={shareOpen}
-                    onClick={() => setShareOpen(!shareOpen)}
-                    className="grid size-9 place-items-center rounded-full transition hover:bg-muted"
-                    aria-label="Share"
-                  >
-                    <Share2 className="size-4" />
-                  </button>
-                  {shareOpen && (
-                    <div className="absolute right-0 top-11 z-10 w-36 rounded-xl border border-border bg-popover p-1 shadow-xl">
-                      <button
-                        onClick={() => copyLink(viewer)}
-                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs hover:bg-muted"
-                      >
-                        {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
-                        {copied ? 'Copied' : 'Copy link'}
-                      </button>
-                      <button
-                        onClick={() => navigator.share?.({ title: viewer.title, url: window.location.href })}
-                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs hover:bg-muted"
-                      >
-                        <Share2 className="size-3" />Native share
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      {viewerIndex !== null && (
+        <ImageViewerModal
+          images={displayed}
+          currentIndex={viewerIndex}
+          visualOrder={visualOrder.length > 0 ? visualOrder : undefined}
+          onNavigate={async (idx) => {
+            setViewerClosing(false)
+            setViewerIndex(idx)
+            await incrementViewCount(displayed[idx].id)
+          }}
+          onClose={closeViewer}
+          favorites={favorites}
+          isLoggedIn={isLoggedIn}
+          onToggleFavorite={handleToggleFavorite}
+          onDownload={handleDownload}
+          isClosing={viewerClosing}
+        />
       )}
     </div>
   )

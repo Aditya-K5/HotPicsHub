@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { isUserAdmin } from '@/lib/auth-admin'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
+import { shuffleArray } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,7 +57,11 @@ export default async function FavoritesPage() {
   const isAdmin = isUserAdmin(user)
 
   return <ExploreApp 
-    initialImages={formattedImages} 
+    // Shuffle after the favorites filter so the user's favorited images are
+    // randomized on every page load (Fisher–Yates, never persisted). The
+    // gallery UX here is identical to the other galleries, so a random order
+    // is fine.
+    initialImages={shuffleArray(formattedImages)} 
     initialFavorites={favorites}
     initialShowFavorites={true}
     isLoggedIn={!!user}

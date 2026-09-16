@@ -59,7 +59,12 @@ export default async function ModelsPage() {
       isAdmin={isAdmin}
     >
       <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 md:py-8">
-        <h1 className="mb-6 text-3xl font-semibold tracking-tight md:text-4xl">Models</h1>
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Models</h1>
+          <p className="text-sm text-muted-foreground">
+            {enrichedModels.length} {enrichedModels.length === 1 ? 'model' : 'models'}
+          </p>
+        </div>
         <ModelGrid models={enrichedModels} />
       </main>
     </ExploreApp>

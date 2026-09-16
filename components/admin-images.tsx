@@ -8,6 +8,7 @@ import { deleteImage, togglePublishImage, updateImageMetadata } from '@/lib/acti
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { Button } from '@/components/ui/button'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
+import { CldImage } from '@/components/ui/cld-image'
 
 type Category = { id: string; name: string }
 type Tag = TagItem
@@ -226,8 +227,8 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {images.map(image => (
             <div key={image.id} className="overflow-hidden rounded-xl border border-border bg-card">
-              <div className="aspect-square bg-muted">
-                <img src={image.image_url} alt={displayTitle(image)} className="h-full w-full object-cover" />
+              <div className="aspect-square bg-muted relative">
+                <CldImage src={image.image_url} alt={displayTitle(image)} fill className="h-full w-full object-cover" />
               </div>
               <div className="p-4">
                 <h3 className="font-semibold truncate">{displayTitle(image)}</h3>
@@ -311,8 +312,8 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
             </div>
 
             <div className="flex flex-col gap-5">
-              <div className="overflow-hidden rounded-xl border border-border bg-muted">
-                <img src={editing.image_url} alt={displayTitle(editing)} className="max-h-48 w-full object-contain" />
+              <div className="overflow-hidden rounded-xl border border-border bg-muted relative h-48">
+                <CldImage src={editing.image_url} alt={displayTitle(editing)} fill className="object-contain" />
               </div>
 
               <label className="flex flex-col gap-2 text-sm">

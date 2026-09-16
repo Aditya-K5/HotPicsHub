@@ -22,9 +22,9 @@ export function ModelGrid({ models }: { models: ModelCardData[] }) {
 
   return (
     <div
-      className="grid gap-3 md:gap-4"
+      className="grid gap-4 sm:gap-5"
       style={{
-        gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
       }}
     >
       {models.map((model) => (

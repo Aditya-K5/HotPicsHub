@@ -1,6 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Michroma } from 'next/font/google'
+import { cookies } from 'next/headers'
+import { AgeGate } from '@/components/age-gate'
 
 const bankGothicFallback = Michroma({
   subsets: ['latin'],
@@ -10,6 +12,7 @@ const bankGothicFallback = Michroma({
 })
 import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
+
 
 export const metadata: Metadata = {
   title: 'Gooner Hub — Visual inspiration, curated',
@@ -39,11 +42,17 @@ export const viewport: Viewport = {
   themeColor: '#000000',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // Read the age-verification cookie on the server so the decision is made
+  // before any HTML is sent — unverified visitors never receive rendered
+  // gallery content, which prevents any content flash behind the gate.
+  const cookieStore = await cookies()
+  const ageVerified = cookieStore.get('age_verified')?.value === 'true'
+
   return (
     <html lang="en" suppressHydrationWarning className="dark">
       <body className={`antialiased ${bankGothicFallback.variable}`}>
@@ -53,7 +62,7 @@ export default function RootLayout({
           forcedTheme="dark"
           disableTransitionOnChange
         >
-          {children}
+          <AgeGate verified={ageVerified}>{children}</AgeGate>
           {process.env.NODE_ENV === 'production' && <Analytics />}
         </ThemeProvider>
       </body>

@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-import { Home, Grid3x3, User, Heart, ChevronDown, X, Menu } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { Home, Grid3x3, User, Heart, X, Menu } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -40,6 +40,7 @@ function NavItem({
     <a
       href={href}
       onClick={onClick}
+      title={label}
       aria-current={active ? 'page' : undefined}
       className={`group relative flex items-center rounded-xl py-3 text-[15px] font-medium transition-colors duration-200 overflow-hidden ${
         active
@@ -62,161 +63,6 @@ function NavItem({
   )
 }
 
-// ---------------------------------------------------------------------------
-// Category dropdown inside sidebar
-// ---------------------------------------------------------------------------
-function CategoryDropdown({
-  categories,
-  activePath,
-  defaultOpen,
-  onNavClick,
-  isCollapsed,
-}: {
-  categories: SidebarCategory[]
-  activePath?: string
-  defaultOpen?: boolean
-  onNavClick?: () => void
-  isCollapsed?: boolean
-}) {
-  const [open, setOpen] = useState(defaultOpen ?? true)
-  const [popoverOpen, setPopoverOpen] = useState(false)
-  const isCategoryActive = activePath?.startsWith('/categories')
-  const displayCats = categories.slice(0, 6)
-  
-  const popoverRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!popoverOpen) return
-    function handleClickOutside(event: MouseEvent) {
-      if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
-        setPopoverOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [popoverOpen])
-
-  return (
-    <div className="relative" ref={popoverRef}>
-      <button
-        type="button"
-        aria-expanded={isCollapsed ? popoverOpen : open}
-        onClick={() => {
-          if (isCollapsed) {
-            setPopoverOpen(!popoverOpen)
-          } else {
-            setOpen(!open)
-          }
-        }}
-        className={`group relative flex items-center rounded-xl py-3 text-[15px] font-medium transition-colors duration-200 overflow-hidden ${
-          isCategoryActive || (isCollapsed && popoverOpen)
-            ? 'bg-muted text-foreground'
-            : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-        } ${isCollapsed ? 'w-12 h-12 justify-center px-0 mx-auto' : 'w-full px-4'}`}
-      >
-        <Grid3x3 className={`shrink-0 ${isCollapsed ? 'size-[22px]' : 'size-[18px]'}`} />
-        <span className={`flex-1 text-left whitespace-nowrap transition-all duration-200 ${isCollapsed ? 'opacity-0 w-0 ml-0 hidden' : 'opacity-100 ml-3.5'}`}>
-          Categories
-        </span>
-        {!isCollapsed && (
-          <ChevronDown
-            className={`size-4 shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-          />
-        )}
-        
-        {/* Tooltip for collapsed mode */}
-        {isCollapsed && !popoverOpen && (
-          <div className="absolute left-[52px] z-50 rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-sm transition-opacity group-hover:opacity-100 pointer-events-none whitespace-nowrap">
-            Categories
-          </div>
-        )}
-      </button>
-
-      {/* Expanded Inline Accordion */}
-      {!isCollapsed && (
-        <div
-          className={`grid transition-all duration-300 ease-in-out ${
-            open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-          }`}
-        >
-          <div className="overflow-hidden">
-            <div className="mt-1 ml-4 pl-4 border-l border-border/50 flex flex-col gap-0.5">
-              {displayCats.map((cat) => {
-                const slug = cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')
-                const href = `/categories/${slug}`
-                const active = activePath === href
-                return (
-                  <a
-                    key={cat.id}
-                    href={href}
-                    onClick={onNavClick}
-                    aria-current={active ? 'page' : undefined}
-                    className={`flex items-center rounded-lg px-3 py-2 text-[14px] transition-colors duration-150 ${
-                      active
-                        ? 'bg-muted text-foreground font-medium'
-                        : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                    }`}
-                  >
-                    {cat.name}
-                  </a>
-                )
-              })}
-              <a
-                href="/categories"
-                onClick={onNavClick}
-                aria-current={activePath === '/categories' ? 'page' : undefined}
-                className={`mt-1 flex items-center rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
-                  activePath === '/categories'
-                    ? 'text-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                View all categories →
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Collapsed Popover Submenu */}
-      {isCollapsed && popoverOpen && (
-        <div className="absolute left-[60px] top-0 z-50 w-[220px] rounded-xl border border-border bg-popover shadow-xl p-1.5 animate-in fade-in slide-in-from-left-2">
-          {displayCats.map((cat) => {
-            const slug = cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')
-            const href = `/categories/${slug}`
-            const active = activePath === href
-            return (
-              <a
-                key={cat.id}
-                href={href}
-                onClick={() => { setPopoverOpen(false); onNavClick?.(); }}
-                aria-current={active ? 'page' : undefined}
-                className={`flex items-center rounded-lg px-3 py-2.5 text-[14px] transition-colors duration-150 ${
-                  active
-                    ? 'bg-muted text-foreground font-medium'
-                    : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
-                }`}
-              >
-                {cat.name}
-              </a>
-            )
-          })}
-          <a
-            href="/categories"
-            onClick={() => { setPopoverOpen(false); onNavClick?.(); }}
-            className="mt-1 flex items-center rounded-lg px-3 py-2.5 text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors duration-150"
-          >
-            View all categories →
-          </a>
-        </div>
-      )}
-    </div>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Desktop sidebar (persistent)
-// ---------------------------------------------------------------------------
 export function Sidebar({
   categories = [],
   activePath,
@@ -239,10 +85,11 @@ export function Sidebar({
           isCollapsed={isCollapsed}
         />
 
-        <CategoryDropdown
-          categories={categories}
-          activePath={activePath}
-          defaultOpen={activePath?.startsWith('/categories') ?? true}
+        <NavItem
+          href="/categories"
+          icon={Grid3x3}
+          label="Categories"
+          active={activePath?.startsWith('/categories') ?? false}
           isCollapsed={isCollapsed}
         />
 
@@ -359,11 +206,12 @@ export function MobileSidebarDrawer({
             onClick={onClose}
           />
 
-          <CategoryDropdown
-            categories={categories}
-            activePath={activePath}
-            defaultOpen={activePath?.startsWith('/categories') ?? false}
-            onNavClick={onClose}
+          <NavItem
+            href="/categories"
+            icon={Grid3x3}
+            label="Categories"
+            active={activePath?.startsWith('/categories') ?? false}
+            onClick={onClose}
           />
 
           <NavItem

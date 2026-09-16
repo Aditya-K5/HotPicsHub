@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { Flame } from 'lucide-react'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { CldImage } from '@/components/ui/cld-image'
 
 export const metadata = {
   title: 'All Categories | Gooner Hub Studio',
@@ -89,11 +90,12 @@ function CategoryCard({ category }: { category: any }) {
       className="group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[16/10] transition-transform hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       {category.thumbnail_url ? (
-        <img 
+        <CldImage 
           src={category.thumbnail_url} 
           alt={category.name} 
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          loading="lazy"
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground/50 bg-card border border-border/50">
