@@ -259,12 +259,32 @@ export async function toggleFavorite(imageId: string) {
       throw new Error(error.message)
     }
 
+    // The RPC returns a boolean (true = favorited). Support the composite
+    // shape too in case the RPC is later widened to return the count.
+    const isFavorited =
+      typeof data === 'boolean' ? data : !!data?.is_favorited
+
+    // Read the authoritative favorite counter for this image. The count is
+    // maintained by the favorites_count_sync trigger (see
+    // favorites-counter-migration.sql) and is publicly readable on published
+    // images, so this works for every logged-in user.
+    const { data: image } = await supabase
+      .from('images')
+      .select('favorites_count')
+      .eq('id', imageId)
+      .maybeSingle()
+
     revalidatePath('/')
-    return { success: true, isFavorited: data }
+    return {
+      success: true,
+      isFavorited,
+      favoritesCount: image?.favorites_count ?? null,
+    }
   } catch (error: any) {
     return { error: error.message }
   }
 }
+
 
 export async function incrementViewCount(imageId: string) {
   try {

@@ -89,7 +89,6 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   // Edit modal state
   const [editing, setEditing] = useState<AdminImage | null>(null)
   const [editTitle, setEditTitle] = useState('')
-  const [editDescription, setEditDescription] = useState('')
   const [editCategoryId, setEditCategoryId] = useState('')
   const [editModel, setEditModel] = useState<ModelOption | null>(null)
   const [editTags, setEditTags] = useState<Tag[]>([])
@@ -115,7 +114,6 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   function openEdit(image: AdminImage) {
     setEditing(image)
     setEditTitle(image.title || '')
-    setEditDescription(image.description || '')
     setEditCategoryId(image.category_id || '')
     setEditModel(image.model ? {
       id: image.model.id,
@@ -144,7 +142,6 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
     setSaving(true)
     const res = await updateImageMetadata(editing.id, {
       title: editTitle,
-      description: editDescription,
       categoryId: editCategoryId || null,
       modelId: editModel?.id || null,
       tagIds: editTags.map(t => t.id),
@@ -163,7 +160,6 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
           ? {
               ...img,
               title: editTitle.trim(),
-              description: editDescription.trim() || null,
               category_id: editCategoryId || null,
               category: newCategory,
               model_id: editModel?.id || null,
@@ -360,16 +356,6 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                   placeholder="Add search tag..."
                 />
               </div>
-
-              <label className="flex flex-col gap-2 text-sm">
-                <span>Description / Details <span className="text-muted-foreground font-normal">(Optional)</span></span>
-                <textarea
-                  value={editDescription}
-                  onChange={e => setEditDescription(e.target.value)}
-                  className="min-h-24 rounded-xl border border-input bg-background p-3 outline-none focus:ring-4 focus:ring-ring/10"
-                  placeholder="Add additional details about this image..."
-                />
-              </label>
 
               <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <Button type="button" variant="outline" onClick={closeEdit} disabled={saving} className="h-11 rounded-xl">

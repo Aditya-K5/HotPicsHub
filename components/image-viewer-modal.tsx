@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { CldImage } from 'next-cloudinary'
 import { DotsRing } from '@/components/dots-ring'
+import { formatFavoriteCount } from '@/components/favorite-count-badge'
 import { toast } from 'sonner'
 
 export type ViewerImage = {
@@ -21,9 +22,10 @@ export type ViewerImage = {
   category: string
   src: string
   ratio: string
-  description: string
+  description?: string
   width?: number
   height?: number
+  favorites_count?: number
 }
 
 interface ImageViewerModalProps {
@@ -37,6 +39,11 @@ interface ImageViewerModalProps {
   onClose: () => void
   /** IDs of images the user has favorited */
   favorites: string[]
+  /**
+   * Live favorite counters (image id -> count of users who favorited it).
+   * Falls back to the image's own favorites_count when not provided.
+   */
+  favoriteCounts?: Record<string, number>
   /** Whether the user is logged in */
   isLoggedIn: boolean
   /** Toggle favorite for a given image id */
@@ -81,7 +88,7 @@ function getRelated(images: ViewerImage[], currentIndex: number): ViewerImage[] 
     }
   }
 
-  return [...sameCategory, ...other].slice(0, 24)
+  return [...sameCategory, ...other].slice(0, 48)
 }
 
 // ---------------------------------------------------------------------------
@@ -94,6 +101,7 @@ export function ImageViewerModal({
   onNavigate,
   onClose,
   favorites,
+  favoriteCounts,
   isLoggedIn,
   onToggleFavorite,
   onDownload,
@@ -101,6 +109,11 @@ export function ImageViewerModal({
   visualOrder,
 }: ImageViewerModalProps) {
   const image = images[currentIndex]
+
+  // Instagram-style favorite counter for the currently viewed image
+  const favoriteCount = image
+    ? favoriteCounts?.[image.id] ?? image.favorites_count ?? 0
+    : 0
 
   // Resolve position within the visual order (for counter + boundary detection)
   const visualPos = visualOrder
@@ -117,6 +130,8 @@ export function ImageViewerModal({
   const [isZoomed, setIsZoomed] = useState(false)
 
   const imageWrapperRef = useRef<HTMLDivElement>(null)
+  // Scroll-to-top whenever the viewed image changes (see effect below)
+  const relatedPanelRef = useRef<HTMLDivElement>(null)
 
   // Reset zoom + loaded state when image changes
   useEffect(() => {
@@ -125,6 +140,8 @@ export function ImageViewerModal({
     setIsZoomed(false)
     setShareOpen(false)
     setCopied(false)
+    // Bring the related-images panel back to the top for the new image
+    relatedPanelRef.current?.scrollTo({ top: 0, behavior: 'auto' })
   }, [currentIndex])
 
   // Lock body scroll while viewer is open
@@ -292,6 +309,15 @@ export function ImageViewerModal({
               className={`size-4 ${favorites.includes(image.id) ? 'fill-current text-rose-400' : ''}`}
             />
           </button>
+          {/* Favorite counter */}
+          {favoriteCount > 0 && (
+            <span
+              className="mr-1 select-none pr-1 text-xs font-medium text-white/70 tabular-nums"
+              aria-label={`${favoriteCount} ${favoriteCount === 1 ? 'favorite' : 'favorites'}`}
+            >
+              {formatFavoriteCount(favoriteCount)}
+            </span>
+          )}
 
           {/* Download */}
           <button
@@ -345,126 +371,127 @@ export function ImageViewerModal({
         </div>
       </div>
 
-      {/* ── Main image area ─────────────────────────────────────────── */}
-      <div
-        className={`relative flex min-h-0 flex-1 items-center justify-center overflow-hidden ${contentClass}`}
-      >
-        {/* Previous button */}
-        <button
-          onClick={goPrev}
-          disabled={!hasPrev}
-          aria-label="Previous image"
-          className={`absolute left-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:left-4 md:size-12 ${
-            hasPrev ? 'opacity-100' : 'pointer-events-none opacity-0'
-          }`}
-        >
-          <ChevronLeft className="size-6" />
-        </button>
+      {/* ── Split layout: current image (left) + related masonry (right) ─ */}
+      <div className={`flex min-h-0 flex-1 flex-col md:flex-row ${contentClass}`}>
+        {/* LEFT — current image (~45% of the screen on desktop) */}
+        <div className="relative flex h-[48vh] shrink-0 items-center justify-center overflow-hidden border-b border-white/10 bg-black/40 md:h-auto md:w-[46%] md:border-b-0 md:border-r">
+          {/* Previous button */}
+          <button
+            onClick={goPrev}
+            disabled={!hasPrev}
+            aria-label="Previous image"
+            className={`absolute left-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:left-4 md:size-12 ${
+              hasPrev ? 'opacity-100' : 'pointer-events-none opacity-0'
+            }`}
+          >
+            <ChevronLeft className="size-6" />
+          </button>
 
-        {/* Image wrapper (zoom container) */}
-        <div
-          ref={imageWrapperRef}
-          className="relative flex max-h-full max-w-full items-center justify-center overflow-hidden"
-          // Prevent wheel events from scrolling the page behind
-          onWheel={handleWheel}
-          style={{ touchAction: 'none' }}
-        >
-          {/* Loading spinner */}
-          {!imageLoaded && (
-            <span className="absolute inset-0 flex items-center justify-center">
-              <DotsRing className="size-16 text-white" />
-            </span>
-          )}
+          {/* Image wrapper (zoom container) */}
+          <div
+            ref={imageWrapperRef}
+            className="relative flex max-h-full max-w-full items-center justify-center overflow-hidden"
+            // Prevent wheel events from scrolling the page behind
+            onWheel={handleWheel}
+            style={{ touchAction: 'none' }}
+          >
+            {/* Loading spinner */}
+            {!imageLoaded && (
+              <span className="absolute inset-0 flex items-center justify-center">
+                <DotsRing className="size-16 text-white" />
+              </span>
+            )}
 
-          <CldImage
-            key={image.id}
-            src={image.src}
-            alt={image.title}
-            width={image.width || 1920}
-            height={image.height || 1080}
-            sizes="100vw"
-            priority
-            className={`block max-h-[calc(100vh-260px)] w-auto max-w-[calc(100vw-80px)] select-none rounded-lg object-contain shadow-2xl transition-all duration-200 ease-out ${
-              imageLoaded ? 'opacity-100' : 'opacity-0'
-            } ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
-            style={{
-              transform: `scale(${zoomLevel})`,
-              transformOrigin: 'center center',
-            }}
-            onClick={handleImageClick}
-            onLoad={() => setImageLoaded(true)}
-          />
-        </div>
+            <CldImage
+              key={image.id}
+              src={image.src}
+              alt={image.title}
+              width={image.width || 1920}
+              height={image.height || 1080}
+              sizes="(max-width: 768px) 100vw, 46vw"
+              priority
+              className={`block max-h-[calc(48vh-56px)] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl transition-all duration-200 ease-out md:max-h-[calc(100vh-130px)] ${
+                imageLoaded ? 'opacity-100' : 'opacity-0'
+              } ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+              style={{
+                transform: `scale(${zoomLevel})`,
+                transformOrigin: 'center center',
+              }}
+              onClick={handleImageClick}
+              onLoad={() => setImageLoaded(true)}
+            />
+          </div>
 
-        {/* Next button */}
-        <button
-          onClick={goNext}
-          disabled={!hasNext}
-          aria-label="Next image"
-          className={`absolute right-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-4 md:size-12 ${
-            hasNext ? 'opacity-100' : 'pointer-events-none opacity-0'
-          }`}
-        >
-          <ChevronRight className="size-6" />
-        </button>
-      </div>
+          {/* Next button */}
+          <button
+            onClick={goNext}
+            disabled={!hasNext}
+            aria-label="Next image"
+            className={`absolute right-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-4 md:size-12 ${
+              hasNext ? 'opacity-100' : 'pointer-events-none opacity-0'
+            }`}
+          >
+            <ChevronRight className="size-6" />
+          </button>
 
-      {/* ── Info + More Like This panel ─────────────────────────────── */}
-      <div className="shrink-0 overflow-y-auto bg-black/60 backdrop-blur-md">
-        {/* Image title & metadata */}
-        <div className="mx-auto flex max-w-4xl flex-col gap-1.5 px-4 pb-3 pt-3 md:px-8">
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <h2 className="truncate text-sm font-semibold text-white">
+          {/* Title + category overlay (replaces the old bottom info panel) */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-3 pt-10 md:px-6">
+            <div className="flex items-end justify-between gap-3">
+              <h2 className="min-w-0 truncate text-sm font-semibold text-white">
                 {image.title}
               </h2>
-              {image.description && (
-                <p className="mt-0.5 truncate text-xs text-white/50">
-                  {image.description}
-                </p>
-              )}
+              <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70">
+                {image.category}
+              </span>
             </div>
-            <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70">
-              {image.category}
-            </span>
           </div>
         </div>
 
-        {/* More Like This strip */}
-        {related.length > 0 && (
-          <div className="border-t border-white/8 pb-4 pt-3">
-            <p className="mb-2.5 px-4 text-xs font-medium uppercase tracking-widest text-white/40 md:px-8">
-              More Like This
-            </p>
-            <div
-              className="flex gap-2 overflow-x-auto px-4 pb-1 md:px-8"
-              style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.15) transparent' }}
-            >
-              {related.map((rel) => {
-                const relIdx = images.findIndex((img) => img.id === rel.id)
-                return (
-                  <button
-                    key={rel.id}
-                    onClick={() => goTo(relIdx)}
-                    className="group relative shrink-0 overflow-hidden rounded-lg focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:outline-none"
-                    aria-label={`View ${rel.title}`}
-                    style={{ width: 80, height: 80 }}
-                  >
-                    <CldImage
-                      src={rel.src}
-                      alt={rel.title}
-                      width={160}
-                      height={160}
-                      sizes="80px"
-                      className="h-full w-full object-cover transition duration-200 group-hover:scale-110 group-hover:opacity-80"
-                      loading="lazy"
-                    />
-                  </button>
-                )
-              })}
+        {/* RIGHT — related images in a masonry layout (~55% of the screen) */}
+        <div
+          ref={relatedPanelRef}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+          style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.2) transparent' }}
+        >
+          {related.length > 0 ? (
+            <div className="p-4 md:p-5">
+              <p className="mb-3 text-xs font-medium uppercase tracking-widest text-white/40">
+                More Like This
+              </p>
+              <div className="columns-2 gap-3 lg:columns-3">
+                {related.map((rel) => {
+                  const relIdx = images.findIndex((img) => img.id === rel.id)
+                  return (
+                    <button
+                      key={rel.id}
+                      onClick={() => goTo(relIdx)}
+                      aria-label={`View ${rel.title}`}
+                      title={rel.title}
+                      className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 outline-none transition hover:border-white/40 focus-visible:ring-2 focus-visible:ring-white/50"
+                    >
+                      <CldImage
+                        src={rel.src}
+                        alt={rel.title}
+                        width={rel.width || 600}
+                        height={rel.height || 800}
+                        sizes="(max-width: 768px) 45vw, 18vw"
+                        className="h-auto w-full object-cover transition duration-200 group-hover:scale-[1.03] group-hover:opacity-90"
+                        loading="lazy"
+                      />
+                      <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/80 to-transparent px-2 pb-1.5 pt-6 text-left text-[11px] text-white/85 opacity-0 transition group-hover:opacity-100">
+                        {rel.title}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
             </div>
-          </div>
-        )}
+          ) : (
+            <div className="flex h-full items-center justify-center p-8 text-center">
+              <p className="text-sm text-white/50">No related images yet</p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )

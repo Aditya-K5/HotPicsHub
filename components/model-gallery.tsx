@@ -1,12 +1,15 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Heart, ImageOff, Loader2 } from 'lucide-react'
+import { Heart, ImageOff, Loader2, Shuffle } from 'lucide-react'
+import { shuffleArray } from '@/lib/utils'
 import { toast } from 'sonner'
 import { toggleFavorite, incrementViewCount } from '@/lib/actions/image-actions'
 import { CldImage } from 'next-cloudinary'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
+import { FavoriteCountBadge } from '@/components/favorite-count-badge'
+import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
 
 export type GalleryImage = {
   id: string
@@ -14,9 +17,10 @@ export type GalleryImage = {
   category: string
   src: string
   ratio: string
-  description: string
+  description?: string
   width?: number
   height?: number
+  favorites_count?: number
 }
 
 interface ModelGalleryProps {
@@ -38,9 +42,24 @@ export function ModelGallery({
 }: ModelGalleryProps) {
   const [images, setImages] = useState<GalleryImage[]>(initialImages)
   const [favorites, setFavorites] = useState<string[]>(initialFavorites)
+
+  // Realtime favorite counters (Instagram-style like count per image)
+  const {
+    counts: favoriteCounts,
+    applyDelta: applyFavoriteDelta,
+    setCount: setFavoriteCount,
+  } = useFavoriteCounts(images)
   const [page, setPage] = useState(1)
   const [loadingMore, setLoadingMore] = useState(false)
   const [hasMore, setHasMore] = useState(initialHasMore)
+
+  // "Surprise Me" shuffle state
+  const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
+  const renderedImages = shuffledImages ?? images
+
+  function handleSurpriseMe() {
+    setShuffledImages(shuffleArray(images))
+  }
 
   // Image viewer
   const [viewerIndex, setViewerIndex] = useState<number | null>(null)
@@ -67,6 +86,7 @@ export function ModelGallery({
         description: img.description ?? '',
         width: img.width,
         height: img.height,
+        favorites_count: img.favorites_count ?? 0,
       }))
       setImages(prev => {
         const ids = new Set(prev.map(i => i.id))
@@ -125,15 +145,26 @@ export function ModelGallery({
       })
       return
     }
+    // Optimistic UI
+    const wasFavorited = favorites.includes(id)
     setFavorites(cur => cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id])
+    // Optimistic counter (Instagram-style ±1)
+    applyFavoriteDelta(id, wasFavorited ? -1 : 1)
+
     const res = await toggleFavorite(id)
     if (res.error) {
       setFavorites(cur => cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id])
+      applyFavoriteDelta(id, wasFavorited ? 1 : -1)
       toast.error(res.error)
+      return
+    }
+    // Reconcile with the authoritative count from the server
+    if (typeof res.favoritesCount === 'number') {
+      setFavoriteCount(id, res.favoritesCount)
     }
   }
 
-  async function handleDownload(image: GalleryImage) {
+  async function handleDownload(image: { src: string; title?: string }) {
     try {
       const response = await fetch(image.src)
       if (!response.ok) throw new Error('Download failed')
@@ -165,14 +196,24 @@ export function ModelGallery({
   return (
     <>
 
-      {/* Count */}
-      <p className="mb-5 text-sm text-muted-foreground">
-        {totalImages} {totalImages === 1 ? 'image' : 'images'}
-      </p>
+      {/* Count + Surprise Me */}
+      <div className="mb-5 flex items-center gap-3">
+        <button
+          onClick={handleSurpriseMe}
+          className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
+          title="Shuffle the gallery order"
+        >
+          <Shuffle className="size-3.5" />
+          Surprise me
+        </button>
+        <p className="text-sm text-muted-foreground">
+          {totalImages} {totalImages === 1 ? 'image' : 'images'}
+        </p>
+      </div>
 
       {/* Masonry gallery — identical to ExploreApp */}
       <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-5 xl:columns-4">
-        {images.map((image, idx) => (
+        {renderedImages.map((image, idx) => (
           <article
             key={image.id}
             data-idx={idx}
@@ -205,6 +246,11 @@ export function ModelGallery({
             >
               <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
             </button>
+            {/* Instagram-style favorite counter */}
+            <FavoriteCountBadge
+              count={favoriteCounts[image.id] ?? 0}
+              className="absolute bottom-3 left-3"
+            />
           </article>
         ))}
       </div>
@@ -241,6 +287,7 @@ export function ModelGallery({
           }}
           onClose={closeViewer}
           favorites={favorites}
+          favoriteCounts={favoriteCounts}
           isLoggedIn={isLoggedIn}
           onToggleFavorite={handleToggleFavorite}
           onDownload={handleDownload}

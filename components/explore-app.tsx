@@ -3,8 +3,10 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
-import { Search, Heart, X, Menu, Sparkles, Upload, Images, Tags, BarChart3, ImageOff, Loader2 } from 'lucide-react'
+import { Search, Heart, X, Menu, Sparkles, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
+import { FavoriteCountBadge } from '@/components/favorite-count-badge'
+import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
 import { UserIcon } from '@/components/user-icon'
 import { Toaster, toast } from 'sonner'
 import { Sidebar, MobileSidebarDrawer, HamburgerButton } from '@/components/sidebar'
@@ -14,7 +16,7 @@ import { CldImage } from 'next-cloudinary'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { shuffleArray } from '@/lib/utils'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description: string; width?: number; height?: number }
+export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description?: string; width?: number; height?: number; favorites_count?: number }
 
 // ---------------------------------------------------------------------------
 // Utility: read the current ?q= from the browser URL (client-side only)
@@ -76,6 +78,17 @@ export function ExploreApp({
   const [searchResults, setSearchResults] = useState<GalleryImage[] | null>(null)
   const [searching, setSearching] = useState(false)
   const searchSeq = useRef(0)
+
+  // Realtime favorite counters (Instagram-style like count per image)
+  const allImages = useMemo(
+    () => [...initialImages, ...(searchResults ?? [])],
+    [initialImages, searchResults]
+  )
+  const {
+    counts: favoriteCounts,
+    applyDelta: applyFavoriteDelta,
+    setCount: setFavoriteCount,
+  } = useFavoriteCounts(allImages)
 
   // Suggestion state
   const [suggestions, setSuggestions] = useState<string[]>([])
@@ -310,7 +323,8 @@ export function ExploreApp({
         for (const data of payloads) {
           for (const img of (data.images ?? []) as Array<{
             id: string; title: string | null; description: string | null;
-            image_url: string; ratio: string; category: string; width?: number; height?: number
+            image_url: string; ratio: string; category: string; width?: number; height?: number;
+            favorites_count?: number
           }>) {
             if (!byId.has(img.id)) {
               byId.set(img.id, {
@@ -322,6 +336,7 @@ export function ExploreApp({
                 description: img.description ?? '',
                 width: img.width,
                 height: img.height,
+                favorites_count: img.favorites_count ?? 0,
               })
             }
           }
@@ -388,6 +403,20 @@ export function ExploreApp({
     [query, searchResults, category, showFavorites, favorites, visibleImages]
   )
 
+  // "Surprise Me" shuffle state — null means use the natural `displayed` order
+  const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
+
+  // Reset shuffle whenever the base displayed list changes (new filter/search)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { setShuffledImages(null) }, [displayed])
+
+  // The list actually rendered in the grid
+  const renderedImages = shuffledImages ?? displayed
+
+  function handleSurpriseMe() {
+    setShuffledImages(shuffleArray(displayed))
+  }
+
   const hasActiveFilters = !!(query || category || showFavorites)
   const showSuggestionDropdown = searchOpen && (suggestionsLoading || suggestions.length > 0)
 
@@ -442,20 +471,30 @@ export function ExploreApp({
       return
     }
     // Optimistic UI
+    const wasFavorited = favorites.includes(id)
     setFavorites((current) =>
       current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
     )
+    // Optimistic counter (Instagram-style ±1)
+    applyFavoriteDelta(id, wasFavorited ? -1 : 1)
+
     const res = await toggleFavorite(id)
     if (res.error) {
       // Revert on error
       setFavorites((current) =>
         current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
       )
+      applyFavoriteDelta(id, wasFavorited ? 1 : -1)
       toast.error(res.error)
+      return
+    }
+    // Reconcile with the authoritative count from the server
+    if (typeof res.favoritesCount === 'number') {
+      setFavoriteCount(id, res.favoritesCount)
     }
   }
 
-  async function handleDownload(image: GalleryImage) {
+  async function handleDownload(image: { src: string; title?: string }) {
     try {
       const response = await fetch(image.src)
       if (!response.ok) throw new Error('Download failed')
@@ -697,7 +736,7 @@ export function ExploreApp({
                 : 'px-4 pb-16 pt-4 md:px-6 md:pt-6'
               }>
               {/* ── Results header ─────────────────────────────────────── */}
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
           {(query || category || showFavorites) && (
             <div>
               {query && (
@@ -711,15 +750,27 @@ export function ExploreApp({
             </div>
           )}
 
-          <p className="ml-auto text-sm text-muted-foreground">
-            {searching ? (
-              <span className="flex items-center gap-1.5">
-                <Loader2 className="size-3.5 animate-spin" /> Searching…
-              </span>
-            ) : (
-              `${displayed.length} ${displayed.length === 1 ? 'image' : 'images'}`
-            )}
-          </p>
+          <div className="ml-auto flex items-center gap-3">
+            {/* Surprise Me button */}
+            <button
+              onClick={handleSurpriseMe}
+              className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
+              title="Shuffle the gallery order"
+            >
+              <Shuffle className="size-3.5" />
+              Surprise me
+            </button>
+
+            <p className="text-sm text-muted-foreground">
+              {searching ? (
+                <span className="flex items-center gap-1.5">
+                  <Loader2 className="size-3.5 animate-spin" /> Searching…
+                </span>
+              ) : (
+                `${displayed.length} ${displayed.length === 1 ? 'image' : 'images'}`
+              )}
+            </p>
+          </div>
 
           {/* Active filter chips */}
           {hasActiveFilters && (
@@ -757,7 +808,7 @@ export function ExploreApp({
           <ImageGridSkeleton count={12} />
         ) : (
           <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4">
-            {displayed.map((image, idx) => (
+            {renderedImages.map((image, idx) => (
               <article
                 key={image.id}
                 data-idx={idx}
@@ -790,6 +841,11 @@ export function ExploreApp({
                 >
                   <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
                 </button>
+                {/* Instagram-style favorite counter */}
+                <FavoriteCountBadge
+                  count={favoriteCounts[image.id] ?? 0}
+                  className="absolute bottom-3 left-3"
+                />
               </article>
             ))}
           </div>
@@ -848,6 +904,7 @@ export function ExploreApp({
           }}
           onClose={closeViewer}
           favorites={favorites}
+          favoriteCounts={favoriteCounts}
           isLoggedIn={isLoggedIn}
           onToggleFavorite={handleToggleFavorite}
           onDownload={handleDownload}

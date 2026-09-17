@@ -64,7 +64,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
   const [files, setFiles] = useState<File[]>([])
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [isPublished, setIsPublished] = useState(true)
   const [status, setStatus] = useState('')
@@ -127,7 +126,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     const form = new FormData()
     form.append('file', files[0])
     form.append('title', title.trim())
-    form.append('description', description)
     form.append('categoryId', categoryId)
     form.append('isPublished', isPublished.toString())
     if (selectedModel) form.append('modelId', selectedModel.id)
@@ -149,7 +147,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     setStatusType('success')
     setFiles([])
     setTitle('')
-    setDescription('')
     setSelectedTags([])
     setSelectedModel(null)
     setCategoryId('')
@@ -237,15 +234,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
                     />
                   </div>
 
-                  <label className="flex flex-col gap-2 text-sm">
-                    <span>Description / Details <span className="text-muted-foreground font-normal">(Optional)</span></span>
-                    <textarea
-                      value={description}
-                      onChange={(event) => setDescription(event.target.value)}
-                      className="min-h-24 rounded-xl border border-input bg-background p-3 outline-none focus:ring-4 focus:ring-ring/10"
-                      placeholder="Add additional details about this image..."
-                    />
-                  </label>
                 </div>
 
                 <label className="flex items-center gap-2 text-sm cursor-pointer">

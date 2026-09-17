@@ -42,6 +42,7 @@ export async function GET(
         cloudinary_public_id,
         width,
         height,
+        favorites_count,
         category:categories(id, name, slug)
         `,
         { count: 'exact' }
@@ -68,6 +69,7 @@ export async function GET(
         category: category?.name ?? 'Uncategorized',
         category_slug: category?.slug,
         ratio: (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
+        favorites_count: img.favorites_count ?? 0,
       }
     })
 

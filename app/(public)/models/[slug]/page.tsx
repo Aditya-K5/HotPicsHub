@@ -4,7 +4,7 @@ import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
-import { shuffleArray } from '@/lib/utils'
+
 
 export const dynamic = 'force-dynamic'
 
@@ -89,7 +89,7 @@ export default async function ModelPage({ params }: Props) {
   const { data: images } = await supabase
     .from('images')
     .select(
-      `id, title, description, image_url, width, height,
+      `id, title, description, image_url, width, height, favorites_count,
        category:categories(id, name, slug)`
     )
     .eq('model_id', model.id)
@@ -121,6 +121,7 @@ export default async function ModelPage({ params }: Props) {
       description: img.description ?? '',
       width: img.width,
       height: img.height,
+      favorites_count: img.favorites_count ?? 0,
     }
   })
 
@@ -190,9 +191,7 @@ export default async function ModelPage({ params }: Props) {
 
   return (
     <ExploreApp
-      // Shuffle after the model filter so the model's images are randomized
-      // on every page load (Fisher–Yates, never persisted).
-      initialImages={shuffleArray(formattedImages)}
+      initialImages={formattedImages}
       initialFavorites={initialFavorites}
       initialCategories={categories || []}
       isLoggedIn={!!user}

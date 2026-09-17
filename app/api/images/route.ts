@@ -62,6 +62,7 @@ export async function GET(request: Request) {
         is_published,
         created_at,
         updated_at,
+        favorites_count,
         category:categories (id, name, slug),
         model:models (id, name, slug),
         image_tags (tag:tags (id, name))
@@ -311,6 +312,7 @@ function formatImage(img: any) {
     model_name: model?.name ?? null,
     model_slug: model?.slug ?? null,
     ratio: (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
+    favorites_count: img.favorites_count ?? 0,
     created_at: img.created_at,
     // NOTE: image_tags / tags intentionally excluded
   }

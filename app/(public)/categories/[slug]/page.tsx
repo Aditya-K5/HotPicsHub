@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
 import type { Metadata } from 'next'
-import { shuffleArray } from '@/lib/utils'
+
 
 export const dynamic = 'force-dynamic'
 
@@ -47,7 +47,7 @@ export default async function CategoryPage({ params }: Props) {
   // Fetch ALL published images for this category
   const { data: images } = await supabase
     .from('images')
-    .select('id, title, description, image_url, width, height, category:categories(id, name, slug)')
+    .select('id, title, description, image_url, width, height, favorites_count, category:categories(id, name, slug)')
     .eq('category_id', category.id)
     .eq('is_published', true)
     .order('created_at', { ascending: false })
@@ -77,6 +77,7 @@ export default async function CategoryPage({ params }: Props) {
       description: img.description ?? '',
       width: img.width,
       height: img.height,
+      favorites_count: img.favorites_count ?? 0,
     }
   })
 
@@ -102,9 +103,7 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <ExploreApp
-      // Shuffle after the category filter so the category's images are
-      // randomized on every page load (Fisher–Yates, never persisted).
-      initialImages={shuffleArray(formattedImages)}
+      initialImages={formattedImages}
       initialFavorites={initialFavorites}
       initialCategories={allCategoriesData || []}
       isLoggedIn={!!user}

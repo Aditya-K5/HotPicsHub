@@ -55,7 +55,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning className="dark">
-      <body className={`antialiased ${bankGothicFallback.variable}`}>
+      <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

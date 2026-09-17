@@ -40,7 +40,6 @@ type QueueItem = {
   progress: number // 0–100
   error?: string
   titleOverride: string
-  descriptionOverride: string
   tags: Tag[]
   categoryId: string
   model: ModelOption | null
@@ -206,12 +205,10 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
 
   // ── Bulk metadata ("apply to all") ──────────────────────────────────────
   const [titlePrefix, setTitlePrefix] = useState('')
-  const [bulkDescription, setBulkDescription] = useState('')
   const [bulkTags, setBulkTags] = useState<Tag[]>([])
   const [bulkCategoryId, setBulkCategoryId] = useState('')
   const [bulkModel, setBulkModel] = useState<ModelOption | null>(null)
   const [applyTitle, setApplyTitle] = useState(true)
-  const [applyDescription, setApplyDescription] = useState(false)
   const [applyTags, setApplyTags] = useState(true)
   const [isPublished, setIsPublished] = useState(true)
 
@@ -231,9 +228,9 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   const folderInputRef = useRef<HTMLInputElement>(null)
 
   // Latest bulk-metadata values for the async workers (avoids stale closures)
-  const metaRef = useRef({ titlePrefix, bulkDescription, bulkTags, bulkCategoryId, bulkModel, applyTitle, applyDescription, applyTags, isPublished })
+  const metaRef = useRef({ titlePrefix, bulkTags, bulkCategoryId, bulkModel, applyTitle, applyTags, isPublished })
   useEffect(() => {
-    metaRef.current = { titlePrefix, bulkDescription, bulkTags, bulkCategoryId, bulkModel, applyTitle, applyDescription, applyTags, isPublished }
+    metaRef.current = { titlePrefix, bulkTags, bulkCategoryId, bulkModel, applyTitle, applyTags, isPublished }
   })
 
   // ── Derived stats ────────────────────────────────────────────────────────
@@ -301,7 +298,6 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
         progress: 0,
         error: error ?? undefined,
         titleOverride: '',
-        descriptionOverride: '',
         tags: [],
         categoryId: '',
         model: null,
@@ -359,7 +355,6 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       // Effective metadata: bulk "apply to all" fields combined with per-item overrides
       const baseName = item.file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim()
       const title = (meta.applyTitle ? meta.titlePrefix : item.titleOverride).replace(/\s+/g, ' ').trim()
-      const description = (meta.applyDescription ? meta.bulkDescription : item.descriptionOverride).trim()
       const categoryId = item.categoryId || meta.bulkCategoryId
       const modelId = item.model?.id || meta.bulkModel?.id || ''
 
@@ -372,7 +367,6 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       const form = new FormData()
       form.append('file', item.file)
       form.append('title', title)
-      form.append('description', description)
       form.append('categoryId', categoryId)
       form.append('modelId', modelId)
       form.append('isPublished', String(meta.isPublished))
@@ -646,17 +640,6 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                   />
                 </div>
 
-                <label className="flex flex-col gap-2 text-sm md:col-span-2">
-                  <span>Description <span className="text-muted-foreground font-normal">(Optional)</span></span>
-                  <textarea
-                    value={bulkDescription}
-                    onChange={event => setBulkDescription(event.target.value)}
-                    placeholder="Optional description applied to every image..."
-                    disabled={!applyDescription}
-                    className="min-h-20 rounded-xl border border-input bg-background p-3 outline-none focus:ring-4 focus:ring-ring/10 disabled:opacity-50"
-                  />
-                </label>
-
                 <div className="flex flex-col gap-2 text-sm md:col-span-2">
                   <span>Search Tags <span className="text-muted-foreground font-normal">(Private — used only for search, never shown to visitors)</span></span>
                   <TagCombobox
@@ -680,15 +663,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                   />
                   Apply title prefix to all
                 </label>
-                <label className="flex items-center gap-2 text-sm cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={applyDescription}
-                    onChange={event => setApplyDescription(event.target.checked)}
-                    className="rounded border-input text-primary focus:ring-primary"
-                  />
-                  Apply description to all
-                </label>
+
                 <label className="flex items-center gap-2 text-sm cursor-pointer">
                   <input
                     type="checkbox"
@@ -765,7 +740,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                         </p>
                       )}
 
-                      {item.status === 'ready' && (item.tags.length > 0 || item.titleOverride || item.descriptionOverride || item.categoryId) && (
+                      {item.status === 'ready' && (item.tags.length > 0 || item.titleOverride || item.categoryId) && (
                         <p className="mt-1 text-xs text-muted-foreground">Custom metadata set — edit to review</p>
                       )}
                     </div>
@@ -925,16 +900,6 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                   onChange={event => patchItem(editing.id, { titleOverride: event.target.value })}
                   placeholder="Custom title for this image"
                   className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10"
-                />
-              </label>
-
-              <label className="flex flex-col gap-2 text-sm">
-                <span>Description <span className="font-normal text-muted-foreground">(used only when “Apply description to all” is off)</span></span>
-                <textarea
-                  value={editing.descriptionOverride}
-                  onChange={event => patchItem(editing.id, { descriptionOverride: event.target.value })}
-                  placeholder="Description for this image"
-                  className="min-h-20 rounded-xl border border-input bg-background p-3 outline-none focus:ring-4 focus:ring-ring/10"
                 />
               </label>
 
