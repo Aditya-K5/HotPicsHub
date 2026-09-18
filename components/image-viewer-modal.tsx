@@ -79,6 +79,18 @@ function preloadSrc(src: string) {
   img.src = src
 }
 
+/** Dark shimmer placeholders shown while the related-images RPC loads */
+const RELATED_SKELETON_HEIGHTS = [260, 350, 290, 390, 230, 320, 370, 250, 310]
+
+function RelatedImageSkeleton({ index }: { index: number }) {
+  return (
+    <div
+      className="mb-3 w-full break-inside-avoid animate-pulse rounded-xl border border-white/10 bg-white/[0.06]"
+      style={{ height: RELATED_SKELETON_HEIGHTS[index % RELATED_SKELETON_HEIGHTS.length] }}
+    />
+  )
+}
+
 /** Find images related to `current` — same category first, then others */
 function getRelated(images: ViewerImage[], currentIndex: number): ViewerImage[] {
   const current = images[currentIndex]
@@ -266,15 +278,18 @@ export function ImageViewerModal({
   // ---------------------------------------------------------------------------
   // "More Like This" — server-side with client-side fallback
   // ---------------------------------------------------------------------------
-  const [related, setRelated] = useState<ViewerImage[]>(() => getRelated(images, currentIndex))
+  const [related, setRelated] = useState<ViewerImage[]>([])
   const [relatedLoading, setRelatedLoading] = useState(false)
 
   useEffect(() => {
     if (!image) return
     let cancelled = false
 
-    // Show client-side results immediately while server loads
-    setRelated(getRelated(images, currentIndex))
+    // Clear the previous image's panel and show skeleton placeholders while
+    // the server ranks related images. The already-loaded feed images (which
+    // are usually just the next items in navigation order) must NOT appear
+    // here as "related" during loading.
+    setRelated([])
     setRelatedLoading(true)
 
     fetch(`/api/images/related?imageId=${image.id}&limit=48`)
@@ -299,7 +314,8 @@ export function ImageViewerModal({
         }
       })
       .catch(() => {
-        // Keep client-side fallback — already set above
+        // Server unavailable — fall back to the in-memory related guess
+        if (!cancelled) setRelated(getRelated(images, currentIndex))
       })
       .finally(() => {
         if (!cancelled) setRelatedLoading(false)
@@ -533,7 +549,22 @@ export function ImageViewerModal({
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
           style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.2) transparent' }}
         >
-          {related.length > 0 ? (
+          {relatedLoading && related.length === 0 ? (
+            /* Skeleton masonry while the server ranks related images */
+            <div className="p-4 md:p-5">
+              <div className="mb-3 flex items-center gap-2">
+                <p className="text-xs font-medium uppercase tracking-widest text-white/40">
+                  More Like This
+                </p>
+                <Loader2 className="size-3 animate-spin text-white/30" />
+              </div>
+              <div className="columns-2 gap-3 lg:columns-3">
+                {Array.from({ length: 9 }).map((_, i) => (
+                  <RelatedImageSkeleton key={i} index={i} />
+                ))}
+              </div>
+            </div>
+          ) : related.length > 0 ? (
             <div className="p-4 md:p-5">
               <div className="mb-3 flex items-center gap-2">
                 <p className="text-xs font-medium uppercase tracking-widest text-white/40">
