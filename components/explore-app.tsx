@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
-import { Search, Heart, X, Menu, Sparkles, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle } from 'lucide-react'
+import { Search, Heart, X, Sparkles, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -51,6 +51,7 @@ export function ExploreApp({
   isLoggedIn = false,
   isAdmin = false,
   headerContent,
+  compactHeader = false,
   children,
 }: {
   initialImages?: GalleryImage[];
@@ -61,6 +62,9 @@ export function ExploreApp({
   isAdmin?: boolean;
   /** Rendered above the gallery (e.g. model/category header) */
   headerContent?: React.ReactNode;
+  /** Tighter spacing when a compact header is used (e.g. category detail page).
+   *  Defaults to false so existing pages keep their current layout. */
+  compactHeader?: boolean;
   children?: React.ReactNode;
 }) {
   const router = useRouter()
@@ -110,7 +114,6 @@ export function ExploreApp({
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
-  const [mobileMenu, setMobileMenu] = useState(false)
   const [mobileSidebar, setMobileSidebar] = useState(false)
   const [kbdHint, setKbdHint] = useState('⌘K')
 
@@ -535,6 +538,7 @@ export function ExploreApp({
       <MobileSidebarDrawer
         categories={initialCategories}
         isLoggedIn={isLoggedIn}
+        isAdmin={isAdmin}
         open={mobileSidebar}
         onClose={() => setMobileSidebar(false)}
         isFavoritesActive={showFavorites}
@@ -671,38 +675,8 @@ export function ExploreApp({
                 </a>
               </>
             )}
-
-            <button
-              onClick={() => setMobileMenu(!mobileMenu)}
-              className="grid size-10 place-items-center rounded-full border border-border md:hidden"
-              aria-label="Open menu"
-            >
-              {mobileMenu ? <X className="size-4" /> : <Menu className="size-4" />}
-            </button>
           </div>
         </div>
-
-        {/* Mobile menu */}
-        {mobileMenu && (
-          <div className="border-t border-border px-4 py-4 md:hidden animate-in slide-in-from-top-2 fade-in duration-200">
-            <div className="flex flex-col gap-2">
-              {isLoggedIn ? (
-                <>
-                  {isAdmin && (
-                    <a href="/admin" className="w-full rounded-full border border-border py-2 text-center text-sm">
-                      Admin Dashboard
-                    </a>
-                  )}
-                </>
-              ) : (
-                <div className="flex gap-2">
-                  <a href="/login" className="flex-1 rounded-full border border-border py-2 text-center text-sm">Log in</a>
-                  <a href="/register" className="flex-1 rounded-full bg-primary py-2 text-center text-sm text-primary-foreground">Register</a>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
       </header>
 
       {/* ================================================================
@@ -731,12 +705,17 @@ export function ExploreApp({
               {/* Optional header slot (model page, category page, etc.) */}
               {headerContent}
 
-              <main className={headerContent
+              <main className={compactHeader
+                ? 'mx-auto max-w-[1500px] px-4 pb-10 pt-3 md:px-8'
+                : headerContent
                 ? 'mx-auto max-w-[1500px] px-4 pb-16 pt-6 md:px-8'
                 : 'px-4 pb-16 pt-4 md:px-6 md:pt-6'
               }>
               {/* ── Results header ─────────────────────────────────────── */}
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+          <div className={compactHeader
+            ? 'mb-3 flex flex-wrap items-end justify-between gap-3'
+            : 'mb-4 flex flex-wrap items-end justify-between gap-4'
+          }>
           {(query || category || showFavorites) && (
             <div>
               {query && (

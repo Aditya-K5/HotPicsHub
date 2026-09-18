@@ -83,20 +83,16 @@ export default async function CategoryPage({ params }: Props) {
 
   const categoryHeader = (
     <header className="border-b border-border/60 bg-background">
-      <div className="mx-auto max-w-[1500px] px-4 py-6 md:px-8">
+      <div className="mx-auto max-w-[1500px] px-4 py-3 md:px-8">
         <a
           href="/categories"
-          className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition"
+          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition"
         >
           ← All categories
         </a>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+        <h1 className="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
           {category.name}
         </h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">
-          {formattedImages.length}{' '}
-          {formattedImages.length === 1 ? 'image' : 'images'}
-        </p>
       </div>
     </header>
   )
@@ -109,6 +105,7 @@ export default async function CategoryPage({ params }: Props) {
       isLoggedIn={!!user}
       isAdmin={isAdmin}
       headerContent={categoryHeader}
+      compactHeader
     />
   )
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Home, Grid3x3, User, Heart, X, Menu } from 'lucide-react'
+import { Home, Grid3x3, User, Heart, X, Menu, Shield, LogIn, UserPlus } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -122,6 +122,7 @@ export function MobileSidebarDrawer({
   categories = [],
   activePath,
   isLoggedIn,
+  isAdmin,
   open,
   onClose,
   isFavoritesActive,
@@ -129,6 +130,7 @@ export function MobileSidebarDrawer({
   categories?: SidebarCategory[]
   activePath?: string
   isLoggedIn?: boolean
+  isAdmin?: boolean
   open: boolean
   onClose: () => void
   isFavoritesActive?: boolean
@@ -230,6 +232,34 @@ export function MobileSidebarDrawer({
               active={isFavoritesActive || activePath === '/favorites'}
               onClick={onClose}
             />
+          )}
+
+          {/* Admin dashboard (mobile) */}
+          {isLoggedIn && isAdmin && (
+            <NavItem
+              href="/admin"
+              icon={Shield}
+              label="Admin Dashboard"
+              onClick={onClose}
+            />
+          )}
+
+          {/* Auth links (mobile) — moved here from the removed header hamburger menu */}
+          {!isLoggedIn && (
+            <div className="mt-2 flex flex-col gap-2 border-t border-border/60 pt-4">
+              <NavItem
+                href="/login"
+                icon={LogIn}
+                label="Log in"
+                onClick={onClose}
+              />
+              <NavItem
+                href="/register"
+                icon={UserPlus}
+                label="Register"
+                onClick={onClose}
+              />
+            </div>
           )}
         </nav>
       </div>
