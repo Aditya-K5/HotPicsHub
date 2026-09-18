@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { Michroma } from 'next/font/google'
 import { cookies } from 'next/headers'
@@ -64,6 +65,7 @@ export default async function RootLayout({
         >
           <AgeGate verified={ageVerified}>{children}</AgeGate>
           {process.env.NODE_ENV === 'production' && <Analytics />}
+          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>
