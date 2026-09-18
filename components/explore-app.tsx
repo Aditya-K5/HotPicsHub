@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
-import { Search, Heart, X, Sparkles, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle } from 'lucide-react'
+import { Search, Heart, X, Sparkles, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle, Clock } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -11,7 +11,19 @@ import { UserIcon } from '@/components/user-icon'
 import { Toaster, toast } from 'sonner'
 import { Sidebar, MobileSidebarDrawer, HamburgerButton } from '@/components/sidebar'
 
-import { toggleFavorite, incrementViewCount, recordSearchClick } from '@/lib/actions/image-actions'
+import {
+  toggleFavorite,
+  incrementViewCount,
+  recordSearchClick,
+  recordSearchQuery,
+  getSearchHistory,
+  deleteSearchHistoryItem,
+} from '@/lib/actions/image-actions'
+import {
+  readLocalSearchHistory,
+  addLocalSearchHistory,
+  removeLocalSearchHistory,
+} from '@/lib/search-history'
 import { CldImage } from 'next-cloudinary'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { shuffleArray } from '@/lib/utils'
@@ -147,6 +159,10 @@ export function ExploreApp({
   const suggestAbortRef = useRef<AbortController | null>(null)
   const suggestDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
+  // Search history — previous queries shown when the search box is clicked
+  // while empty. DB-backed for logged-in users, localStorage for guests.
+  const [history, setHistory] = useState<string[]>([])
+
   // Image viewer
   const [viewerIndex, setViewerIndex] = useState<number | null>(null)
   const [viewerClosing, setViewerClosing] = useState(false)
@@ -206,6 +222,20 @@ export function ExploreApp({
   useEffect(() => {
     setKbdHint(/mac|iphone|ipad|ipod/i.test(navigator.userAgent) ? '⌘K' : 'Ctrl K')
   }, [])
+
+  // Load search history once: DB for logged-in users, localStorage for guests.
+  // Best-effort — an empty history simply means no dropdown on empty focus.
+  useEffect(() => {
+    if (isLoggedIn) {
+      getSearchHistory(8)
+        .then((res) => {
+          if (!res.error && Array.isArray(res.queries)) setHistory(res.queries)
+        })
+        .catch(() => {})
+    } else {
+      setHistory(readLocalSearchHistory())
+    }
+  }, [isLoggedIn])
 
 
 
@@ -294,17 +324,17 @@ export function ExploreApp({
       return
     }
 
-    if (!searchOpen || suggestions.length === 0) return
+    if (!searchOpen || dropdownItems.length === 0) return
 
     if (event.key === 'ArrowDown') {
       event.preventDefault()
-      setActiveIdx((i) => (i + 1) % suggestions.length)
+      setActiveIdx((i) => (i + 1) % dropdownItems.length)
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
-      setActiveIdx((i) => (i <= 0 ? suggestions.length - 1 : i - 1))
-    } else if (event.key === 'Enter' && activeIdx >= 0 && activeIdx < suggestions.length) {
+      setActiveIdx((i) => (i <= 0 ? dropdownItems.length - 1 : i - 1))
+    } else if (event.key === 'Enter' && activeIdx >= 0 && activeIdx < dropdownItems.length) {
       event.preventDefault()
-      selectSuggestion(suggestions[activeIdx])
+      selectSuggestion(dropdownItems[activeIdx])
     }
   }
 
@@ -314,6 +344,21 @@ export function ExploreApp({
   function commitSearch(term: string) {
     const trimmed = term.replace(/\s+/g, ' ').trim()
     setQuery(trimmed)
+
+    // Remember the search for the history dropdown (most-recent-first,
+    // case-insensitive dedupe). DB for logged-in users, localStorage for
+    // guests. Fire-and-forget — history must never block or break search.
+    if (trimmed) {
+      if (isLoggedIn) {
+        setHistory((prev) => [
+          trimmed,
+          ...prev.filter((q) => q.toLowerCase() !== trimmed.toLowerCase()),
+        ].slice(0, 20))
+        recordSearchQuery(trimmed).catch(() => {})
+      } else {
+        setHistory(addLocalSearchHistory(trimmed))
+      }
+    }
     
     if (pathname !== '/') {
       if (trimmed) {
@@ -324,6 +369,18 @@ export function ExploreApp({
     } else {
       pushSearchUrl(trimmed)
       if (!trimmed) setSearchResults(null)
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Remove one entry from the search history (✕ in the dropdown)
+  // ------------------------------------------------------------------
+  function removeHistoryItem(term: string) {
+    if (isLoggedIn) {
+      setHistory((prev) => prev.filter((q) => q !== term))
+      deleteSearchHistoryItem(term).catch(() => {})
+    } else {
+      setHistory(removeLocalSearchHistory(term))
     }
   }
 
@@ -507,7 +564,14 @@ export function ExploreApp({
   }
 
   const hasActiveFilters = !!(query || category || showFavorites)
-  const showSuggestionDropdown = searchOpen && (suggestionsLoading || suggestions.length > 0)
+  // Dropdown content: previous searches when the box is clicked while empty,
+  // live server suggestions while typing.
+  const inputEmpty = !input.trim()
+  const visibleHistory = history.slice(0, 8)
+  const dropdownItems = inputEmpty ? visibleHistory : suggestions
+  const showSuggestionDropdown =
+    searchOpen &&
+    (inputEmpty ? visibleHistory.length > 0 : suggestionsLoading || suggestions.length > 0)
 
   // ------------------------------------------------------------------
   // Actions
@@ -704,7 +768,10 @@ export function ExploreApp({
                 setActiveIdx(-1)
               }}
               onFocus={() => {
-                if (input.trim()) setSearchOpen(true)
+                // Clicking the search box always opens the dropdown —
+                // recent searches when empty, suggestions while typing.
+                setSearchOpen(true)
+                setActiveIdx(-1)
               }}
               onKeyDown={handleSearchKeyDown}
               placeholder="Search images..."
@@ -716,15 +783,58 @@ export function ExploreApp({
               {kbdHint}
             </kbd>
 
-            {/* ── Suggestion dropdown ─────────────────────────────── */}
+            {/* ── History / suggestion dropdown ───────────────────── */}
             {showSuggestionDropdown && (
               <div
                 id="search-suggestions"
                 role="listbox"
-                aria-label="Search suggestions"
+                aria-label={inputEmpty ? 'Recent searches' : 'Search suggestions'}
                 className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-border bg-popover shadow-xl"
               >
-                {suggestionsLoading && suggestions.length === 0 ? (
+                {inputEmpty ? (
+                  /* Recent searches — previous 8 queries */
+                  <>
+                    <div className="px-4 pb-1 pt-2.5">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Recent searches
+                      </span>
+                    </div>
+                    <ul className="max-h-72 overflow-y-auto pb-1.5">
+                      {visibleHistory.map((item, i) => {
+                        const active = i === activeIdx
+                        return (
+                          <li key={item} className="relative">
+                            <button
+                              type="button"
+                              role="option"
+                              aria-selected={active}
+                              onClick={() => selectSuggestion(item)}
+                              onMouseEnter={() => setActiveIdx(i)}
+                              className={`flex w-full items-center gap-3 py-2.5 pl-3.5 pr-10 text-left text-sm transition-colors ${
+                                active ? 'bg-muted' : 'hover:bg-muted/70'
+                              }`}
+                            >
+                              <Clock className="size-4 shrink-0 text-muted-foreground" />
+                              <span className="min-w-0 flex-1 truncate">{item}</span>
+                            </button>
+                            {/* Sibling (not nested) button so the HTML stays valid */}
+                            <button
+                              type="button"
+                              aria-label={`Remove "${item}" from search history`}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                removeHistoryItem(item)
+                              }}
+                              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-muted-foreground/60 transition hover:bg-muted hover:text-foreground"
+                            >
+                              <X className="size-3.5" />
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </>
+                ) : suggestionsLoading && suggestions.length === 0 ? (
                   /* Loading state */
                   <div className="flex items-center gap-3 px-4 py-3 text-sm text-muted-foreground">
                     <Loader2 className="size-4 shrink-0 animate-spin" />

@@ -489,3 +489,110 @@ export async function resetRecommendations() {
   }
 }
 
+/**
+ * Record a committed search query (powers the search-history dropdown).
+ *
+ * Stores the query with clicked = false. Unlike recordSearchClick this row
+ * carries no image_id, so it never feeds the short-term-intent tag
+ * aggregation in the profile builder — it exists purely so the search box
+ * can offer the user's previous queries.
+ */
+export async function recordSearchQuery(query: string) {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      return { error: 'Must be logged in' }
+    }
+
+    const trimmed = (query ?? '').trim().slice(0, 200)
+    if (!trimmed) {
+      return { error: 'Missing query' }
+    }
+
+    const adminClient = await createAdminClient()
+    const { error } = await adminClient.from('search_events').insert({
+      user_id: user.id,
+      query: trimmed,
+      clicked: false,
+    })
+    if (error) throw new Error(error.message)
+
+    return { success: true }
+  } catch (error: any) {
+    console.error('Failed to record search query:', error)
+    return { error: error.message }
+  }
+}
+
+/**
+ * Return the user's previous searches (most recent first, deduplicated
+ * case-insensitively, capped at `limit` — the dropdown shows 8).
+ */
+export async function getSearchHistory(limit = 8) {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      return { error: 'Must be logged in' }
+    }
+
+    const adminClient = await createAdminClient()
+    const { data, error } = await adminClient
+      .from('search_events')
+      .select('query')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(60)
+    if (error) throw new Error(error.message)
+
+    const seen = new Set<string>()
+    const queries: string[] = []
+    for (const row of data ?? []) {
+      const q = (row.query ?? '').trim()
+      const key = q.toLowerCase()
+      if (!q || seen.has(key)) continue
+      seen.add(key)
+      queries.push(q)
+      if (queries.length >= limit) break
+    }
+
+    return { queries }
+  } catch (error: any) {
+    console.error('Failed to load search history:', error)
+    return { error: error.message }
+  }
+}
+
+/**
+ * Remove one query from the user's search history (the ✕ in the dropdown).
+ * Deletes every stored occurrence of the exact query string.
+ */
+export async function deleteSearchHistoryItem(query: string) {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      return { error: 'Must be logged in' }
+    }
+
+    const trimmed = (query ?? '').trim()
+    if (!trimmed) {
+      return { error: 'Missing query' }
+    }
+
+    const adminClient = await createAdminClient()
+    const { error } = await adminClient
+      .from('search_events')
+      .delete()
+      .eq('user_id', user.id)
+      .eq('query', trimmed)
+    if (error) throw new Error(error.message)
+
+    return { success: true }
+  } catch (error: any) {
+    console.error('Failed to delete search history item:', error)
+    return { error: error.message }
+  }
+}
+
