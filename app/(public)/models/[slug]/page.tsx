@@ -90,7 +90,7 @@ export default async function ModelPage({ params }: Props) {
     .from('images')
     .select(
       `id, title, description, image_url, width, height, favorites_count,
-       category:categories(id, name, slug)`
+       category:categories(id, name, slug), model:models(id, name, slug)`
     )
     .eq('model_id', model.id)
     .eq('is_published', true)
@@ -116,6 +116,9 @@ export default async function ModelPage({ params }: Props) {
       id: img.id,
       title: img.title ?? '',
       category: cat?.name ?? 'Uncategorized',
+      category_slug: cat?.slug ?? undefined,
+      model_name: model?.name ?? undefined,
+      model_slug: model?.slug ?? undefined,
       src: img.image_url,
       ratio: (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       description: img.description ?? '',

@@ -35,7 +35,7 @@ export default async function FavoritesPage() {
   let imagesResp: any[] = []
   if (favorites.length > 0) {
     const { data } = await supabase.from('images')
-      .select('*, category:categories(name)')
+      .select('*, category:categories(name, slug), model:models(name, slug)')
       .in('id', favorites)
       .eq('is_published', true)
       .order('created_at', { ascending: false })
@@ -49,6 +49,9 @@ export default async function FavoritesPage() {
       title: img.title,
       description: img.description || '',
       category: img.category?.name || 'Uncategorized',
+      category_slug: img.category?.slug || undefined,
+      model_name: img.model?.name || undefined,
+      model_slug: img.model?.slug || undefined,
       src: img.image_url,
       ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       favorites_count: img.favorites_count ?? 0,

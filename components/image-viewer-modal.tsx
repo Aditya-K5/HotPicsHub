@@ -10,11 +10,14 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Loader2,
 } from 'lucide-react'
 import { CldImage } from 'next-cloudinary'
 import { DotsRing } from '@/components/dots-ring'
 import { formatFavoriteCount } from '@/components/favorite-count-badge'
 import { toast } from 'sonner'
+import { useDwellTracker } from '@/lib/hooks/use-dwell-tracker'
+import { queueEvent } from '@/lib/event-buffer'
 
 export type ViewerImage = {
   id: string
@@ -26,6 +29,11 @@ export type ViewerImage = {
   width?: number
   height?: number
   favorites_count?: number
+  /** Category slug for linking to the category page */
+  category_slug?: string
+  /** Model (pornstar) name + slug for linking to the model page */
+  model_name?: string
+  model_slug?: string
 }
 
 interface ImageViewerModalProps {
@@ -125,19 +133,13 @@ export function ImageViewerModal({
   const [shareOpen, setShareOpen] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  // Zoom state
-  const [zoomLevel, setZoomLevel] = useState(1)
-  const [isZoomed, setIsZoomed] = useState(false)
-
   const imageWrapperRef = useRef<HTMLDivElement>(null)
   // Scroll-to-top whenever the viewed image changes (see effect below)
   const relatedPanelRef = useRef<HTMLDivElement>(null)
 
-  // Reset zoom + loaded state when image changes
+  // Reset loaded state when image changes
   useEffect(() => {
     setImageLoaded(false)
-    setZoomLevel(1)
-    setIsZoomed(false)
     setShareOpen(false)
     setCopied(false)
     // Bring the related-images panel back to the top for the new image
@@ -222,29 +224,6 @@ export function ImageViewerModal({
   }, [onClose, goPrev, goNext, shareOpen])
 
   // ---------------------------------------------------------------------------
-  // Zoom — mouse wheel
-  // ---------------------------------------------------------------------------
-  const handleWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
-    e.preventDefault()
-    e.stopPropagation()
-    setZoomLevel((prev) => {
-      const delta = e.deltaY > 0 ? -0.15 : 0.15
-      const next = Math.min(3, Math.max(1, prev + delta))
-      setIsZoomed(next > 1)
-      return next
-    })
-  }, [])
-
-  // Zoom — click image to toggle
-  const handleImageClick = useCallback(() => {
-    setIsZoomed((prev) => {
-      const next = !prev
-      setZoomLevel(next ? 2 : 1)
-      return next
-    })
-  }, [])
-
-  // ---------------------------------------------------------------------------
   // Share / copy link
   // ---------------------------------------------------------------------------
   function copyLink() {
@@ -253,14 +232,81 @@ export function ImageViewerModal({
       .then(() => {
         setCopied(true)
         setTimeout(() => setCopied(false), 1600)
+        // Record share event for the recommendation system (spec §1c: weight 0.6)
+        if (isLoggedIn && image.id) {
+          queueEvent({ image_id: image.id, event_type: 'share' })
+        }
       })
       .catch(() => toast.error('Could not copy the link'))
   }
 
   // ---------------------------------------------------------------------------
-  // "More Like This" data
+  // Dwell time tracking
   // ---------------------------------------------------------------------------
-  const related = getRelated(images, currentIndex)
+  useDwellTracker(image?.id, isLoggedIn)
+
+  // ---------------------------------------------------------------------------
+  // Skip detection: track rapid navigation (<2s = implicit skip signal)
+  // ---------------------------------------------------------------------------
+  const lastNavTime = useRef<number>(Date.now())
+  useEffect(() => {
+    const now = Date.now()
+    const elapsed = now - lastNavTime.current
+    // If the user moved away from the previous image in <2s, record a skip
+    if (elapsed < 2000 && elapsed > 100 && isLoggedIn && currentIndex > 0) {
+      const prevIdx = currentIndex - 1
+      const prevImage = images[prevIdx]
+      if (prevImage) {
+        queueEvent({ image_id: prevImage.id, event_type: 'skip' })
+      }
+    }
+    lastNavTime.current = now
+  }, [currentIndex, images, isLoggedIn])
+
+  // ---------------------------------------------------------------------------
+  // "More Like This" — server-side with client-side fallback
+  // ---------------------------------------------------------------------------
+  const [related, setRelated] = useState<ViewerImage[]>(() => getRelated(images, currentIndex))
+  const [relatedLoading, setRelatedLoading] = useState(false)
+
+  useEffect(() => {
+    if (!image) return
+    let cancelled = false
+
+    // Show client-side results immediately while server loads
+    setRelated(getRelated(images, currentIndex))
+    setRelatedLoading(true)
+
+    fetch(`/api/images/related?imageId=${image.id}&limit=48`)
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data) => {
+        if (cancelled) return
+        const serverImages: ViewerImage[] = (data.images ?? []).map((img: any) => ({
+          id: img.id,
+          title: img.title ?? '',
+          category: img.category ?? 'Uncategorized',
+          category_slug: img.category_slug,
+          model_name: img.model_name,
+          model_slug: img.model_slug,
+          src: img.src,
+          ratio: img.ratio,
+          width: img.width,
+          height: img.height,
+          favorites_count: img.favorites_count ?? 0,
+        }))
+        if (serverImages.length > 0) {
+          setRelated(serverImages)
+        }
+      })
+      .catch(() => {
+        // Keep client-side fallback — already set above
+      })
+      .finally(() => {
+        if (!cancelled) setRelatedLoading(false)
+      })
+
+    return () => { cancelled = true }
+  }, [image?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------------------------------------------------------------------------
   // Render
@@ -274,6 +320,86 @@ export function ImageViewerModal({
   const contentClass = isClosing
     ? 'animate-out zoom-out-95 duration-200 ease-in'
     : 'animate-in zoom-in-95 duration-200 ease-out'
+
+  // Action buttons shared between the mobile top bar (horizontal) and the
+  // desktop Instagram-style vertical rail on the left of the image.
+  const actionButtons = (rail: boolean) => (
+    <>
+      {/* Favorite */}
+      <button
+        onClick={() => onToggleFavorite(image.id)}
+        className="grid size-11 place-items-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-white"
+        aria-label="Favorite"
+      >
+        <Heart
+          className={`size-5 ${favorites.includes(image.id) ? 'fill-current text-rose-400' : ''}`}
+        />
+      </button>
+      {/* Favorite counter */}
+      {favoriteCount > 0 && (
+        <span
+          className={`select-none text-xs font-medium text-white/70 tabular-nums ${
+            rail ? '-mt-1' : 'mr-1 -ml-1 pr-1'
+          }`}
+          aria-label={`${favoriteCount} ${favoriteCount === 1 ? 'favorite' : 'favorites'}`}
+        >
+          {formatFavoriteCount(favoriteCount)}
+        </span>
+      )}
+
+      {/* Download */}
+      <button
+        onClick={() => onDownload(image)}
+        className="grid size-11 place-items-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-white"
+        aria-label="Download"
+      >
+        <Download className="size-5" />
+      </button>
+
+      {/* Share */}
+      <button
+        aria-expanded={shareOpen}
+        onClick={() => setShareOpen(!shareOpen)}
+        className="grid size-11 place-items-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-white"
+        aria-label="Share"
+      >
+        <Share2 className="size-5" />
+      </button>
+
+      {/* Share dropdown — opens to the LEFT of the share button so it never
+          overflows the right edge or covers the nav arrows */}
+      {shareOpen && (
+        <div
+          className={`absolute z-30 w-36 rounded-xl border border-white/10 bg-neutral-900 p-1 shadow-xl ${
+            rail
+              ? 'right-full top-1/2 mr-2 -translate-y-1/2'
+              : 'right-0 top-12'
+          }`}
+        >
+          <button
+            onClick={copyLink}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+            {copied ? 'Copied' : 'Copy link'}
+          </button>
+          <button
+            onClick={() => {
+              // Record share event for the recommendation system (spec §1c: weight 0.6)
+              if (isLoggedIn && image.id) {
+                queueEvent({ image_id: image.id, event_type: 'share' })
+              }
+              navigator.share?.({ title: image.title, url: window.location.href })
+            }}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            <Share2 className="size-3" />
+            Native share
+          </button>
+        </div>
+      )}
+    </>
+  )
 
   return (
     <div
@@ -295,86 +421,31 @@ export function ImageViewerModal({
             : ''}
         </span>
 
-        {/* Action buttons */}
-        <div className="relative flex items-center gap-1">
-          {/* Favorite */}
-          <button
-            onClick={() => onToggleFavorite(image.id)}
-            className={`grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white ${
-              favorites.includes(image.id) ? 'text-rose-400' : ''
-            }`}
-            aria-label="Favorite"
-          >
-            <Heart
-              className={`size-4 ${favorites.includes(image.id) ? 'fill-current text-rose-400' : ''}`}
-            />
-          </button>
-          {/* Favorite counter */}
-          {favoriteCount > 0 && (
-            <span
-              className="mr-1 select-none pr-1 text-xs font-medium text-white/70 tabular-nums"
-              aria-label={`${favoriteCount} ${favoriteCount === 1 ? 'favorite' : 'favorites'}`}
-            >
-              {formatFavoriteCount(favoriteCount)}
-            </span>
-          )}
-
-          {/* Download */}
-          <button
-            onClick={() => onDownload(image)}
-            className="grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
-            aria-label="Download"
-          >
-            <Download className="size-4" />
-          </button>
-
-          {/* Share */}
-          <button
-            aria-expanded={shareOpen}
-            onClick={() => setShareOpen(!shareOpen)}
-            className="grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
-            aria-label="Share"
-          >
-            <Share2 className="size-4" />
-          </button>
-
-          {/* Share dropdown */}
-          {shareOpen && (
-            <div className="absolute right-0 top-11 z-10 w-36 rounded-xl border border-white/10 bg-neutral-900 p-1 shadow-xl">
-              <button
-                onClick={copyLink}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
-              >
-                {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
-                {copied ? 'Copied' : 'Copy link'}
-              </button>
-              <button
-                onClick={() =>
-                  navigator.share?.({ title: image.title, url: window.location.href })
-                }
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
-              >
-                <Share2 className="size-3" />
-                Native share
-              </button>
-            </div>
-          )}
-
-          {/* Close */}
-          <button
-            onClick={onClose}
-            className="ml-1 grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
-            aria-label="Close image viewer"
-          >
-            <X className="size-5" />
-          </button>
+        {/* Action buttons — horizontal row on mobile; on desktop they live in the
+            vertical rail beside the image instead */}
+        <div className="relative flex items-center gap-1 md:hidden">
+          {actionButtons(false)}
         </div>
+
+        {/* Close */}
+        <button
+          onClick={onClose}
+          className="grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
+          aria-label="Close image viewer"
+        >
+          <X className="size-5" />
+        </button>
       </div>
 
       {/* ── Split layout: current image (left) + related masonry (right) ─ */}
       <div className={`flex min-h-0 flex-1 flex-col md:flex-row ${contentClass}`}>
         {/* LEFT — current image (~45% of the screen on desktop) */}
         <div className="relative flex h-[48vh] shrink-0 items-center justify-center overflow-hidden border-b border-white/10 bg-black/40 md:h-auto md:w-[46%] md:border-b-0 md:border-r">
+          {/* Instagram-style vertical action rail (desktop, right side) */}
+          <div className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full bg-black/40 py-2 backdrop-blur-sm md:flex md:right-4">
+            {actionButtons(true)}
+          </div>
+
           {/* Previous button */}
           <button
             onClick={goPrev}
@@ -387,13 +458,10 @@ export function ImageViewerModal({
             <ChevronLeft className="size-6" />
           </button>
 
-          {/* Image wrapper (zoom container) */}
+          {/* Image wrapper */}
           <div
             ref={imageWrapperRef}
             className="relative flex max-h-full max-w-full items-center justify-center overflow-hidden"
-            // Prevent wheel events from scrolling the page behind
-            onWheel={handleWheel}
-            style={{ touchAction: 'none' }}
           >
             {/* Loading spinner */}
             {!imageLoaded && (
@@ -410,14 +478,9 @@ export function ImageViewerModal({
               height={image.height || 1080}
               sizes="(max-width: 768px) 100vw, 46vw"
               priority
-              className={`block max-h-[calc(48vh-56px)] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl transition-all duration-200 ease-out md:max-h-[calc(100vh-130px)] ${
+              className={`block max-h-[calc(48vh-56px)] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl md:max-h-[calc(100vh-130px)] ${
                 imageLoaded ? 'opacity-100' : 'opacity-0'
-              } ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
-              style={{
-                transform: `scale(${zoomLevel})`,
-                transformOrigin: 'center center',
-              }}
-              onClick={handleImageClick}
+              }`}
               onLoad={() => setImageLoaded(true)}
             />
           </div>
@@ -427,22 +490,39 @@ export function ImageViewerModal({
             onClick={goNext}
             disabled={!hasNext}
             aria-label="Next image"
-            className={`absolute right-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-4 md:size-12 ${
+            className={`absolute right-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-24 md:size-12 ${
               hasNext ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
           >
             <ChevronRight className="size-6" />
           </button>
 
-          {/* Title + category overlay (replaces the old bottom info panel) */}
+          {/* Title + category/model overlay (replaces the old bottom info panel) */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-3 pt-10 md:px-6">
             <div className="flex items-end justify-between gap-3">
               <h2 className="min-w-0 truncate text-sm font-semibold text-white">
                 {image.title}
               </h2>
-              <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70">
-                {image.category}
-              </span>
+              <div className="pointer-events-auto flex shrink-0 items-center gap-2">
+                {image.model_name && image.model_slug && (
+                  <a
+                    href={`/models/${image.model_slug}`}
+                    className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70 transition hover:bg-white/25 hover:text-white"
+                    aria-label={`View all ${image.model_name} images`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {image.model_name}
+                  </a>
+                )}
+                <a
+                  href={image.category_slug ? `/categories/${image.category_slug}` : '/categories'}
+                  className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70 transition hover:bg-white/25 hover:text-white"
+                  aria-label={`View all images in ${image.category}`}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {image.category}
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -455,9 +535,14 @@ export function ImageViewerModal({
         >
           {related.length > 0 ? (
             <div className="p-4 md:p-5">
-              <p className="mb-3 text-xs font-medium uppercase tracking-widest text-white/40">
-                More Like This
-              </p>
+              <div className="mb-3 flex items-center gap-2">
+                <p className="text-xs font-medium uppercase tracking-widest text-white/40">
+                  More Like This
+                </p>
+                {relatedLoading && (
+                  <Loader2 className="size-3 animate-spin text-white/30" />
+                )}
+              </div>
               <div className="columns-2 gap-3 lg:columns-3">
                 {related.map((rel) => {
                   const relIdx = images.findIndex((img) => img.id === rel.id)

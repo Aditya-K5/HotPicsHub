@@ -17,7 +17,7 @@ export default async function Page() {
     { data: categoriesResp },
   ] = await Promise.all([
     supabase.auth.getUser(),
-    supabase.from('images').select('*, category:categories(name)').eq('is_published', true).order('created_at', { ascending: false }),
+    supabase.from('images').select('*, category:categories(name, slug), model:models(name, slug)').eq('is_published', true).order('created_at', { ascending: false }),
     supabase.from('categories').select('*').order('name')
   ])
 
@@ -34,6 +34,9 @@ export default async function Page() {
       title: img.title,
       description: img.description || '',
       category: img.category?.name || 'Uncategorized',
+      category_slug: img.category?.slug || undefined,
+      model_name: img.model?.name || undefined,
+      model_slug: img.model?.slug || undefined,
       src: img.image_url,
       ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       favorites_count: img.favorites_count ?? 0,
@@ -48,5 +51,6 @@ export default async function Page() {
     initialFavorites={favorites}
     isLoggedIn={!!user}
     initialCategories={categoriesResp || []}
+    personalizedFeed
   />
 }

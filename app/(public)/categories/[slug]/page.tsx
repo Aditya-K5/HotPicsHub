@@ -47,7 +47,7 @@ export default async function CategoryPage({ params }: Props) {
   // Fetch ALL published images for this category
   const { data: images } = await supabase
     .from('images')
-    .select('id, title, description, image_url, width, height, favorites_count, category:categories(id, name, slug)')
+    .select('id, title, description, image_url, width, height, favorites_count, category:categories(id, name, slug), model:models(id, name, slug)')
     .eq('category_id', category.id)
     .eq('is_published', true)
     .order('created_at', { ascending: false })
@@ -68,10 +68,14 @@ export default async function CategoryPage({ params }: Props) {
 
   const formattedImages = (images || []).map((img: any) => {
     const cat = Array.isArray(img.category) ? img.category[0] : img.category
+    const mdl = Array.isArray(img.model) ? img.model[0] : img.model
     return {
       id: img.id,
       title: img.title ?? '',
       category: cat?.name ?? category.name,
+      category_slug: cat?.slug ?? category.slug,
+      model_name: mdl?.name ?? undefined,
+      model_slug: mdl?.slug ?? undefined,
       src: img.image_url,
       ratio: (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       description: img.description ?? '',

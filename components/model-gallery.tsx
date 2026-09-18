@@ -21,6 +21,9 @@ export type GalleryImage = {
   width?: number
   height?: number
   favorites_count?: number
+  category_slug?: string
+  model_name?: string
+  model_slug?: string
 }
 
 interface ModelGalleryProps {
@@ -81,6 +84,9 @@ export function ModelGallery({
         id: img.id,
         title: img.title ?? '',
         category: img.category ?? 'Uncategorized',
+        category_slug: img.category_slug ?? undefined,
+        model_name: data.model?.name ?? undefined,
+        model_slug: data.model?.slug ?? undefined,
         src: img.image_url,
         ratio: img.ratio,
         description: img.description ?? '',

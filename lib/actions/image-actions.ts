@@ -286,6 +286,64 @@ export async function toggleFavorite(imageId: string) {
 }
 
 
+// ===========================================================================
+// Recommendation event actions (spec §1, §9, §10)
+// The user_id is always derived server-side from the auth session —
+// client-supplied user ids are never trusted.
+// ===========================================================================
+
+/**
+ * Record a dwell event directly from the server (spec §10).
+ *
+ * The client normally reports dwell time in batches via /api/events
+ * (see lib/hooks/use-dwell-tracker.ts + lib/event-buffer.ts); this action
+ * is the direct server-side path for callers that already have a server
+ * round-trip in flight.
+ */
+export async function reportDwell(imageId: string, dwellMs: number) {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      return { error: 'Must be logged in' }
+    }
+    if (!imageId || typeof dwellMs !== 'number' || Number.isNaN(dwellMs)) {
+      return { error: 'Invalid dwell payload' }
+    }
+
+    // Mirrors the spec's dwell lifecycle: minimum 2s to be meaningful,
+    // capped at 30s so idling provides no extra signal
+    const MIN_DWELL_MS = 2_000
+    const MAX_DWELL_MS = 30_000
+    const capped = Math.min(Math.max(0, Math.round(dwellMs)), MAX_DWELL_MS)
+    if (capped < MIN_DWELL_MS) {
+      return { success: true, skipped: true }
+    }
+
+    const adminClient = await createAdminClient()
+    const { error } = await adminClient
+      .from('user_events')
+      .upsert(
+        {
+          user_id: user.id,
+          image_id: imageId,
+          event_type: 'dwell',
+          payload: { dwell_ms: capped },
+        },
+        {
+          onConflict: 'user_id,image_id,event_type,event_date',
+          ignoreDuplicates: true, // same-day duplicate dwell = no-op
+        }
+      )
+
+    if (error) throw new Error(error.message)
+    return { success: true }
+  } catch (error: any) {
+    console.error('Failed to record dwell:', error)
+    return { error: error.message }
+  }
+}
+
 export async function incrementViewCount(imageId: string) {
   try {
     const supabaseAdmin = await createAdminClient()
@@ -320,6 +378,113 @@ export async function incrementViewCount(imageId: string) {
     return { success: true, views: data }
   } catch (error: any) {
     console.error('Failed to increment view count:', error)
+    return { error: error.message }
+  }
+}
+
+/**
+ * Record a search → click pair (spec §1b, §10).
+ *
+ * Writes both the structured search event (short-term intent, 7-day window,
+ * read by rebuild_user_profile) and the corresponding search_click
+ * engagement event used by the long-term profile builder.
+ */
+export async function recordSearchClick(imageId: string, query: string) {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      return { error: 'Must be logged in' }
+    }
+
+    const trimmed = (query ?? '').trim().slice(0, 200)
+    if (!trimmed || !imageId) {
+      return { error: 'Missing query or image' }
+    }
+
+    const adminClient = await createAdminClient()
+
+    // Short-term intent (7-day sliding window)
+    const { error: searchError } = await adminClient
+      .from('search_events')
+      .insert({
+        user_id: user.id,
+        query: trimmed,
+        image_id: imageId,
+        clicked: true,
+      })
+    if (searchError) throw new Error(searchError.message)
+
+    // Engagement event (weighted 0.3 with 7-day decay in the profile builder).
+    // A same-day duplicate search_click is a no-op, not a failure.
+    const { error: eventError } = await adminClient
+      .from('user_events')
+      .upsert(
+        {
+          user_id: user.id,
+          image_id: imageId,
+          event_type: 'search_click',
+          payload: { query: trimmed },
+        },
+        {
+          onConflict: 'user_id,image_id,event_type,event_date',
+          ignoreDuplicates: true,
+        }
+      )
+    if (eventError) throw new Error(eventError.message)
+
+    return { success: true }
+  } catch (error: any) {
+    console.error('Failed to record search click:', error)
+    return { error: error.message }
+  }
+}
+
+/**
+ * Privacy control (spec §9): "Reset my recommendations".
+ *
+ * Deletes all recommendation signals for the current user and clears the
+ * cached preference profile. Explicit user data (favorites) is NOT touched.
+ */
+export async function resetRecommendations() {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      return { error: 'Must be logged in' }
+    }
+
+    const adminClient = await createAdminClient()
+
+    // Raw engagement events + short-term intent + quality metrics
+    const { error: eventsError } = await adminClient
+      .from('user_events')
+      .delete()
+      .eq('user_id', user.id)
+    if (eventsError) throw new Error(eventsError.message)
+
+    const { error: searchError } = await adminClient
+      .from('search_events')
+      .delete()
+      .eq('user_id', user.id)
+    if (searchError) throw new Error(searchError.message)
+
+    // Impressions are best-effort; failure is non-fatal
+    await adminClient
+      .from('recommendation_impressions')
+      .delete()
+      .eq('user_id', user.id)
+
+    // Clear the cached profile so the next request rebuilds from scratch
+    const { error: profileError } = await adminClient
+      .from('profiles')
+      .update({ recommendation_profile: {}, profile_updated_at: null })
+      .eq('id', user.id)
+    if (profileError) throw new Error(profileError.message)
+
+    return { success: true }
+  } catch (error: any) {
+    console.error('Failed to reset recommendations:', error)
     return { error: error.message }
   }
 }

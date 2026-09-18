@@ -11,12 +11,13 @@ import { UserIcon } from '@/components/user-icon'
 import { Toaster, toast } from 'sonner'
 import { Sidebar, MobileSidebarDrawer, HamburgerButton } from '@/components/sidebar'
 
-import { toggleFavorite, incrementViewCount } from '@/lib/actions/image-actions'
+import { toggleFavorite, incrementViewCount, recordSearchClick } from '@/lib/actions/image-actions'
 import { CldImage } from 'next-cloudinary'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { shuffleArray } from '@/lib/utils'
+import { queueEvent } from '@/lib/event-buffer'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description?: string; width?: number; height?: number; favorites_count?: number }
+export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string }
 
 // ---------------------------------------------------------------------------
 // Utility: read the current ?q= from the browser URL (client-side only)
@@ -52,6 +53,7 @@ export function ExploreApp({
   isAdmin = false,
   headerContent,
   compactHeader = false,
+  personalizedFeed = false,
   children,
 }: {
   initialImages?: GalleryImage[];
@@ -60,6 +62,10 @@ export function ExploreApp({
   initialShowFavorites?: boolean;
   isLoggedIn?: boolean;
   isAdmin?: boolean;
+  /** Seamlessly interleave personalized recommendations into the feed
+   *  (no separate "For You" section). Only enable on the unscoped home
+   *  feed — category/model pages keep their scoped galleries. */
+  personalizedFeed?: boolean;
   /** Rendered above the gallery (e.g. model/category header) */
   headerContent?: React.ReactNode;
   /** Tighter spacing when a compact header is used (e.g. category detail page).
@@ -83,10 +89,49 @@ export function ExploreApp({
   const [searching, setSearching] = useState(false)
   const searchSeq = useRef(0)
 
+  // Seamless personalized recommendations (logged-in home feed). Fetched
+  // once and interleaved directly into the masonry grid — there is no
+  // separate "For You" section. Best-effort: the feed works without them.
+  const [recommendations, setRecommendations] = useState<GalleryImage[]>([])
+  useEffect(() => {
+    if (!isLoggedIn || !personalizedFeed) return
+    let cancelled = false
+
+    async function fetchRecommendations() {
+      try {
+        const res = await fetch('/api/recommendations?limit=12')
+        if (!res.ok) return
+        const data = await res.json()
+        if (!cancelled && Array.isArray(data.images)) {
+          setRecommendations(
+            data.images.map((img: GalleryImage) => ({
+              id: img.id,
+              title: img.title ?? '',
+              category: img.category ?? 'Uncategorized',
+              src: img.src,
+              ratio: img.ratio ?? 'aspect-[3/4]',
+              width: img.width,
+              height: img.height,
+              favorites_count: img.favorites_count ?? 0,
+              category_slug: img.category_slug,
+              model_name: img.model_name,
+              model_slug: img.model_slug,
+            }))
+          )
+        }
+      } catch {
+        // Recommendations are best-effort — ignore
+      }
+    }
+
+    fetchRecommendations()
+    return () => { cancelled = true }
+  }, [isLoggedIn, personalizedFeed])
+
   // Realtime favorite counters (Instagram-style like count per image)
   const allImages = useMemo(
-    () => [...initialImages, ...(searchResults ?? [])],
-    [initialImages, searchResults]
+    () => [...initialImages, ...(searchResults ?? []), ...recommendations],
+    [initialImages, searchResults, recommendations]
   )
   const {
     counts: favoriteCounts,
@@ -327,7 +372,7 @@ export function ExploreApp({
           for (const img of (data.images ?? []) as Array<{
             id: string; title: string | null; description: string | null;
             image_url: string; ratio: string; category: string; width?: number; height?: number;
-            favorites_count?: number
+            favorites_count?: number; category_slug?: string; model_name?: string | null; model_slug?: string | null
           }>) {
             if (!byId.has(img.id)) {
               byId.set(img.id, {
@@ -340,6 +385,9 @@ export function ExploreApp({
                 width: img.width,
                 height: img.height,
                 favorites_count: img.favorites_count ?? 0,
+                category_slug: img.category_slug ?? undefined,
+                model_name: img.model_name ?? undefined,
+                model_slug: img.model_slug ?? undefined,
               })
             }
           }
@@ -394,17 +442,55 @@ export function ExploreApp({
 
   // When a search is active, use server results (includes tag matches).
   // Category + favorites filters still apply on top of server results.
-  const displayed = useMemo(
-    () =>
+  // Otherwise (unscoped home feed), personalized recommendations are
+  // seamlessly interleaved into the grid — one recommendation after every
+  // 4 organic images — so the feed stays personal without a dedicated section.
+  const displayed = useMemo(() => {
+    const base =
       query.trim() && searchResults
         ? searchResults.filter(
             (image) =>
               (!category || image.category === category) &&
               (!showFavorites || favorites.includes(image.id))
           )
-        : visibleImages,
-    [query, searchResults, category, showFavorites, favorites, visibleImages]
-  )
+        : visibleImages
+
+    if (
+      query.trim() ||
+      category ||
+      showFavorites ||
+      !personalizedFeed ||
+      recommendations.length === 0
+    ) {
+      return base
+    }
+
+    const organicIds = new Set(base.map((image) => image.id))
+    const recs = recommendations.filter((rec) => !organicIds.has(rec.id))
+    if (recs.length === 0) return base
+
+    const RECOMMENDATION_CADENCE = 4
+    const merged: GalleryImage[] = []
+    let recIdx = 0
+    for (let i = 0; i < base.length; i++) {
+      merged.push(base[i])
+      if ((i + 1) % RECOMMENDATION_CADENCE === 0 && recIdx < recs.length) {
+        merged.push(recs[recIdx++])
+      }
+    }
+    // Append any remaining recommendations after the organic feed
+    while (recIdx < recs.length) merged.push(recs[recIdx++])
+    return merged
+  }, [
+    query,
+    searchResults,
+    category,
+    showFavorites,
+    favorites,
+    visibleImages,
+    personalizedFeed,
+    recommendations,
+  ])
 
   // "Surprise Me" shuffle state — null means use the natural `displayed` order
   const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
@@ -461,6 +547,18 @@ export function ExploreApp({
     }
 
     await incrementViewCount(image.id)
+
+    // Record view event for the recommendation system
+    if (isLoggedIn) {
+      queueEvent({ image_id: image.id, event_type: 'view' })
+
+      // Record search → click for the recommendation system's short-term
+      // intent profile (7-day window, spec §1b). Fire-and-forget — the
+      // server action never throws into the UI flow.
+      if (query.trim()) {
+        recordSearchClick(image.id, query.trim()).catch(() => {})
+      }
+    }
   }
 
   async function handleToggleFavorite(id: string) {
@@ -495,9 +593,14 @@ export function ExploreApp({
     if (typeof res.favoritesCount === 'number') {
       setFavoriteCount(id, res.favoritesCount)
     }
+
+    // Record favorite event for the recommendation system
+    if (isLoggedIn) {
+      queueEvent({ image_id: id, event_type: wasFavorited ? 'unfavorite' : 'favorite' })
+    }
   }
 
-  async function handleDownload(image: { src: string; title?: string }) {
+  async function handleDownload(image: { id?: string; src: string; title?: string }) {
     try {
       const response = await fetch(image.src)
       if (!response.ok) throw new Error('Download failed')
@@ -513,6 +616,11 @@ export function ExploreApp({
       URL.revokeObjectURL(url)
     } catch {
       window.open(image.src, '_blank')
+    }
+
+    // Record download event for the recommendation system
+    if (isLoggedIn && image.id) {
+      queueEvent({ image_id: image.id, event_type: 'download' })
     }
   }
 
@@ -782,7 +890,8 @@ export function ExploreApp({
           )}
         </div>
 
-        {/* ── Masonry gallery ────────────────────────────────────── */}
+        {/* ── Masonry gallery (personalized recommendations are
+            interleaved seamlessly — no separate section) ─────────── */}
         {searching ? (
           <ImageGridSkeleton count={12} />
         ) : (

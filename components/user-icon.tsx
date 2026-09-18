@@ -3,18 +3,21 @@
 import { useEffect, useState, useRef } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { logout, updateDisplayName } from '@/lib/actions/auth-actions'
-import { Loader2, LogOut, Edit2, Check, X, Shield } from 'lucide-react'
+import { resetRecommendations } from '@/lib/actions/image-actions'
+import { toast } from 'sonner'
+import { Loader2, LogOut, Edit2, Check, X, Shield, RotateCcw } from 'lucide-react'
 
 export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean } = {}) {
   const [initial, setInitial] = useState<string | null>(null)
   const [displayName, setDisplayName] = useState<string>('')
   const [email, setEmail] = useState<string>('')
   const [isAdmin, setIsAdmin] = useState(false)
-  
+
   const [isOpen, setIsOpen] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
   const [editName, setEditName] = useState('')
   const [loading, setLoading] = useState(false)
+  const [isResetting, setIsResetting] = useState(false)
 
   const dropdownRef = useRef<HTMLDivElement>(null)
 
@@ -66,6 +69,24 @@ export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean }
       setIsEditing(false)
     }
     setLoading(false)
+  }
+
+  // Privacy control (spec §9): clears all recommendation signals and the
+  // cached preference profile. Favorites are explicit user data and untouched.
+  async function handleResetRecommendations() {
+    if (isResetting) return
+    setIsResetting(true)
+    try {
+      const res = await resetRecommendations()
+      if (res?.error) {
+        toast.error(res.error)
+      } else {
+        toast.success('Recommendations reset')
+        setIsOpen(false)
+      }
+    } finally {
+      setIsResetting(false)
+    }
   }
 
   if (!initial) return null
@@ -124,6 +145,19 @@ export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean }
               Admin Dashboard
             </a>
           )}
+
+          <button
+            onClick={handleResetRecommendations}
+            disabled={isResetting}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-muted text-foreground py-2.5 text-sm font-medium transition hover:bg-muted/80 mb-2 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isResetting ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <RotateCcw className="size-4" />
+            )}
+            Reset recommendations
+          </button>
 
           <form action={logout}>
             <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-destructive/10 text-destructive py-2.5 text-sm font-medium transition hover:bg-destructive/20">
