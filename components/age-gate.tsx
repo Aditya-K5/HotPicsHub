@@ -87,75 +87,77 @@ export function AgeGate({
     window.location.replace(LEAVE_SITE_URL)
   }, [])
 
-  if (status === 'verified') return <>{children}</>
-
-  // Blank themed screen while reconciling — prevents any content flash and
-  // avoids showing the modal if a persisted flag is about to be honored.
-  if (status === 'checking') {
-    return <div className="fixed inset-0 z-[100] bg-background" aria-hidden="true" />
-  }
-
-  if (status === 'denied') {
-    return (
-      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background p-4">
-        <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center shadow-2xl sm:p-8">
-          <span className="mx-auto mb-4 grid size-12 place-items-center rounded-2xl bg-destructive/10 text-destructive">
-            <Shield className="size-6" />
-          </span>
-          <h1 className="text-xl font-semibold tracking-tight">Access restricted</h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            This website contains adult content and is restricted to visitors who are 18
-            years of age or older.
-          </p>
-          <Button variant="destructive" className="mt-6 h-10 w-full" onClick={leaveSite}>
-            Leave Site
-          </Button>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="age-gate-title"
-      aria-describedby="age-gate-description"
-    >
-      {/* Dimmed + blurred backdrop — intentionally has no dismiss handler */}
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" aria-hidden="true" />
-
-      <div className="relative z-10 w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center shadow-2xl sm:p-8">
-        <span
-          className="text-sm font-semibold tracking-tight uppercase text-muted-foreground"
-          style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
-        >
-          Gooner Hub
-        </span>
-
-        <h1 id="age-gate-title" className="mt-4 text-xl font-semibold tracking-tight">
-          Are you 18 years old or older?
-        </h1>
-        <p id="age-gate-description" className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          This website contains adult content intended only for adults. Please confirm
-          your age to continue.
-        </p>
-
-        <div className="mt-6 flex flex-col gap-2.5">
-          <Button className="h-10 w-full" onClick={confirmAge} autoFocus>
-            Yes, I am 18+
-          </Button>
-          <Button variant="outline" className="h-10 w-full" onClick={denyAge}>
-            No, I am under 18
-          </Button>
-        </div>
-
-        <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-          This is a self-declared age check, not proof of age. By entering, you confirm
-          you are of legal age in your jurisdiction.
-        </p>
+    <>
+      <div className={status !== 'verified' ? 'pointer-events-none select-none' : undefined}>
+        {children}
       </div>
-    </div>
+
+      {status === 'checking' && (
+        <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm" aria-hidden="true" />
+      )}
+
+      {status === 'denied' && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background p-4">
+          <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center shadow-2xl sm:p-8">
+            <span className="mx-auto mb-4 grid size-12 place-items-center rounded-2xl bg-destructive/10 text-destructive">
+              <Shield className="size-6" />
+            </span>
+            <h2 className="text-xl font-semibold tracking-tight">Access restricted</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              This website contains adult content and is restricted to visitors who are 18
+              years of age or older.
+            </p>
+            <Button variant="destructive" className="mt-6 h-10 w-full" onClick={leaveSite}>
+              Leave Site
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {status === 'gate' && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="age-gate-title"
+          aria-describedby="age-gate-description"
+        >
+          {/* Dimmed + blurred backdrop — intentionally has no dismiss handler */}
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" aria-hidden="true" />
+
+          <div className="relative z-10 w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center shadow-2xl sm:p-8">
+            <span
+              className="text-sm font-semibold tracking-tight uppercase text-muted-foreground"
+              style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
+            >
+              Gooner Hub
+            </span>
+
+            <h2 id="age-gate-title" className="mt-4 text-xl font-semibold tracking-tight">
+              Are you 18 years old or older?
+            </h2>
+            <p id="age-gate-description" className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              This website contains adult content intended only for adults. Please confirm
+              your age to continue.
+            </p>
+
+            <div className="mt-6 flex flex-col gap-2.5">
+              <Button className="h-10 w-full" onClick={confirmAge} autoFocus>
+                Yes, I am 18+
+              </Button>
+              <Button variant="outline" className="h-10 w-full" onClick={denyAge}>
+                No, I am under 18
+              </Button>
+            </div>
+
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+              This is a self-declared age check, not proof of age. By entering, you confirm
+              you are of legal age in your jurisdiction.
+            </p>
+          </div>
+        </div>
+      )}
+    </>
   )
 }

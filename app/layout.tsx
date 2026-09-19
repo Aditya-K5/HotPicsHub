@@ -60,9 +60,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  // Read the age-verification cookie on the server so the decision is made
-  // before any HTML is sent — unverified visitors never receive rendered
-  // gallery content, which prevents any content flash behind the gate.
+  // Read the age-verification cookie on the server so returning verified
+  // users experience zero overlay or flash, while allowing search engine
+  // crawlers to index the underlying page content.
   const cookieStore = await cookies()
   const ageVerified = cookieStore.get('age_verified')?.value === 'true'
 
