@@ -2,6 +2,7 @@ import { ModelGrid } from '@/components/model-grid'
 import { createClient } from '@/lib/supabase/server'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { getModelsWithCounts, getCategoryList } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -13,44 +14,13 @@ export const dynamic = 'force-dynamic'
 
 export default async function ModelsPage() {
   const supabase = await createClient()
-  const { data: userResp } = await supabase.auth.getUser()
+  const [{ data: userResp }, categories, enrichedModels] = await Promise.all([
+    supabase.auth.getUser(),
+    getCategoryList(),
+    getModelsWithCounts(),
+  ])
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)
-  
-  // Fetch all categories for sidebar
-  const { data: categories } = await supabase
-    .from('categories')
-    .select('id, name, slug')
-    .order('name')
-
-  // Fetch all models
-  const { data: models } = await supabase
-    .from('models')
-    .select('id, name, slug, thumbnail_url, description')
-    .order('name')
-
-  const modelIds = (models || []).map(m => m.id)
-
-  // Fetch image counts in one query
-  let countMap: Record<string, number> = {}
-  if (modelIds.length > 0) {
-    const { data: imageCounts } = await supabase
-      .from('images')
-      .select('model_id')
-      .in('model_id', modelIds)
-      .eq('is_published', true)
-
-    for (const row of imageCounts || []) {
-      if (row.model_id) {
-        countMap[row.model_id] = (countMap[row.model_id] || 0) + 1
-      }
-    }
-  }
-
-  const enrichedModels = (models || []).map(m => ({
-    ...m,
-    image_count: countMap[m.id] || 0,
-  }))
 
   return (
     <ExploreApp 

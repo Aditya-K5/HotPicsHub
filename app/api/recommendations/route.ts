@@ -1,4 +1,5 @@
 import { createClient, createAdminClient } from '@/lib/supabase/server'
+import { jsonNoStore } from '@/lib/cache/http'
 import { NextResponse } from 'next/server'
 import { diversifyFeed } from '@/lib/recommendation/diversity'
 import type { ScoredImage, FormattedRecommendation, RecommendationProfile } from '@/lib/recommendation/types'
@@ -144,7 +145,8 @@ export async function GET(request: Request) {
 
     const nextCursor = hasMore ? page[page.length - 1].image_id : null
 
-    return NextResponse.json({ images, nextCursor, hasMore })
+    // Personalised output: never cached anywhere (see header note above)
+    return jsonNoStore({ images, nextCursor, hasMore })
   } catch (err: any) {
     console.error('[/api/recommendations] unexpected error:', err)
     return trendingFallback(30)
@@ -253,8 +255,8 @@ async function trendingFallback(limit: number) {
       }
     })
 
-    return NextResponse.json({ images, nextCursor: null, hasMore: false })
+    return jsonNoStore({ images, nextCursor: null, hasMore: false })
   } catch {
-    return NextResponse.json({ images: [], nextCursor: null, hasMore: false })
+    return jsonNoStore({ images: [], nextCursor: null, hasMore: false })
   }
 }

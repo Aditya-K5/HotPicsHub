@@ -3,6 +3,7 @@ import { Flame } from 'lucide-react'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
 import { CldImage } from '@/components/ui/cld-image'
+import { getCategoriesWithCounts } from '@/lib/data/public-gallery'
 
 export const metadata = {
   title: 'All Categories | Gooner Hub Studio',
@@ -14,22 +15,14 @@ export default async function CategoriesPage() {
   
   const [
     { data: userResp },
-    { data: categories, error }
+    allCategories,
   ] = await Promise.all([
     supabase.auth.getUser(),
-    supabase.from('categories').select('*, images(count)').order('name')
+    getCategoriesWithCounts(),
   ])
-
-  if (error) {
-    console.error('Error fetching categories:', error)
-  }
 
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)
-
-  // Fallback in case of error
-  const allCategories = categories || []
-  
   const topCategories = allCategories.filter(c => c.is_top_category)
 
   return (
@@ -82,7 +75,7 @@ export default async function CategoriesPage() {
 }
 
 function CategoryCard({ category }: { category: any }) {
-  const imageCount = category.images?.[0]?.count ?? 0
+  const imageCount = category.image_count ?? category.images?.[0]?.count ?? 0
 
   return (
     <a 

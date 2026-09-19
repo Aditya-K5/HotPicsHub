@@ -3,6 +3,7 @@ import { v2 as cloudinary } from 'cloudinary'
 import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -127,6 +128,24 @@ export async function POST(request: Request) {
 
     revalidatePath('/')
     revalidatePath('/admin/images')
+
+    // Invalidate Redis caches
+    let categorySlug: string | undefined
+    let modelSlug: string | undefined
+    if (categoryId) {
+      const { data: cat } = await supabaseAdmin.from('categories').select('slug').eq('id', categoryId).maybeSingle()
+      categorySlug = cat?.slug
+    }
+    if (modelId) {
+      const { data: mdl } = await supabaseAdmin.from('models').select('slug').eq('id', modelId).maybeSingle()
+      modelSlug = mdl?.slug
+    }
+    await invalidateAfterImageChange({
+      categorySlugs: [categorySlug],
+      modelSlugs: [modelSlug],
+      relatedChanged: false,
+      searchChanged: true,
+    })
 
     return NextResponse.json({ success: true, image })
   } catch (error: any) {

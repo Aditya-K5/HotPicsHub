@@ -4,6 +4,7 @@ import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { v2 as cloudinary } from 'cloudinary'
 import { revalidatePath } from 'next/cache'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -97,6 +98,25 @@ export async function uploadImage(formData: FormData) {
       revalidatePath('/models')
       revalidatePath('/models/[slug]', 'page')
     }
+
+    // Invalidate Redis caches
+    let categorySlug: string | undefined
+    let modelSlug: string | undefined
+    if (categoryId) {
+      const { data: cat } = await supabaseAdmin.from('categories').select('slug').eq('id', categoryId).maybeSingle()
+      categorySlug = cat?.slug
+    }
+    if (modelId) {
+      const { data: mdl } = await supabaseAdmin.from('models').select('slug').eq('id', modelId).maybeSingle()
+      modelSlug = mdl?.slug
+    }
+    await invalidateAfterImageChange({
+      categorySlugs: [categorySlug],
+      modelSlugs: [modelSlug],
+      relatedChanged: false,
+      searchChanged: true,
+    })
+
     return { success: true, image }
   } catch (error: any) {
     console.error('Upload error:', error)
@@ -132,6 +152,18 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     const supabaseAdmin = await createAdminClient()
 
     if (!imageId) throw new Error('Image ID is required')
+
+    const { data: currentImage } = await supabaseAdmin
+      .from('images')
+      .select('category:categories(slug), model:models(slug)')
+      .eq('id', imageId)
+      .maybeSingle()
+    const oldCatSlug = Array.isArray(currentImage?.category)
+      ? (currentImage?.category[0] as any)?.slug
+      : (currentImage?.category as any)?.slug
+    const oldModelSlug = Array.isArray(currentImage?.model)
+      ? (currentImage?.model[0] as any)?.slug
+      : (currentImage?.model as any)?.slug
 
     const updates: Record<string, unknown> = {}
     if (data.title !== undefined) updates.title = data.title.trim()
@@ -193,6 +225,38 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     revalidatePath('/admin/images')
     revalidatePath('/models')
     revalidatePath('/models/[slug]', 'page')
+
+    // Invalidate Redis caches
+    let newCatSlug = oldCatSlug
+    if (data.categoryId !== undefined) {
+      if (data.categoryId) {
+        const { data: cat } = await supabaseAdmin.from('categories').select('slug').eq('id', data.categoryId).maybeSingle()
+        newCatSlug = cat?.slug
+      } else {
+        newCatSlug = undefined
+      }
+    }
+    let newModelSlug = oldModelSlug
+    if (data.modelId !== undefined) {
+      if (data.modelId) {
+        const { data: mdl } = await supabaseAdmin.from('models').select('slug').eq('id', data.modelId).maybeSingle()
+        newModelSlug = mdl?.slug
+      } else {
+        newModelSlug = undefined
+      }
+    }
+    const catChanged = oldCatSlug !== newCatSlug
+    const modelChanged = oldModelSlug !== newModelSlug
+    const tagsChanged = data.tagIds !== undefined
+    const textChanged = data.title !== undefined || data.description !== undefined
+
+    await invalidateAfterImageChange({
+      categorySlugs: [oldCatSlug, newCatSlug],
+      modelSlugs: [oldModelSlug, newModelSlug],
+      relatedChanged: catChanged || modelChanged || tagsChanged,
+      searchChanged: textChanged || tagsChanged,
+    })
+
     return { success: true, tags }
   } catch (error: any) {
     console.error('Update image metadata error:', error)
@@ -205,6 +269,18 @@ export async function deleteImage(imageId: string, cloudinaryPublicId: string) {
     await checkAdmin()
     const supabaseAdmin = await createAdminClient()
 
+    const { data: currentImage } = await supabaseAdmin
+      .from('images')
+      .select('category:categories(slug), model:models(slug)')
+      .eq('id', imageId)
+      .maybeSingle()
+    const catSlug = Array.isArray(currentImage?.category)
+      ? (currentImage?.category[0] as any)?.slug
+      : (currentImage?.category as any)?.slug
+    const modelSlug = Array.isArray(currentImage?.model)
+      ? (currentImage?.model[0] as any)?.slug
+      : (currentImage?.model as any)?.slug
+
     // Delete from Cloudinary
     await cloudinary.uploader.destroy(cloudinaryPublicId)
 
@@ -214,6 +290,14 @@ export async function deleteImage(imageId: string, cloudinaryPublicId: string) {
 
     revalidatePath('/')
     revalidatePath('/admin/images')
+
+    await invalidateAfterImageChange({
+      categorySlugs: [catSlug],
+      modelSlugs: [modelSlug],
+      relatedChanged: true,
+      searchChanged: true,
+    })
+
     return { success: true }
   } catch (error: any) {
     return { error: error.message }
@@ -224,6 +308,18 @@ export async function togglePublishImage(imageId: string, currentStatus: boolean
   try {
     await checkAdmin()
     const supabaseAdmin = await createAdminClient()
+
+    const { data: currentImage } = await supabaseAdmin
+      .from('images')
+      .select('category:categories(slug), model:models(slug)')
+      .eq('id', imageId)
+      .maybeSingle()
+    const catSlug = Array.isArray(currentImage?.category)
+      ? (currentImage?.category[0] as any)?.slug
+      : (currentImage?.category as any)?.slug
+    const modelSlug = Array.isArray(currentImage?.model)
+      ? (currentImage?.model[0] as any)?.slug
+      : (currentImage?.model as any)?.slug
     
     const { error } = await supabaseAdmin
       .from('images')
@@ -234,6 +330,14 @@ export async function togglePublishImage(imageId: string, currentStatus: boolean
     
     revalidatePath('/')
     revalidatePath('/admin/images')
+
+    await invalidateAfterImageChange({
+      categorySlugs: [catSlug],
+      modelSlugs: [modelSlug],
+      relatedChanged: false,
+      searchChanged: true,
+    })
+
     return { success: true }
   } catch (error: any) {
     return { error: error.message }

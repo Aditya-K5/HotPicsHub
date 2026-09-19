@@ -4,6 +4,7 @@ import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { v2 as cloudinary } from 'cloudinary'
 import { revalidatePath } from 'next/cache'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { invalidateAfterModelChange } from '@/lib/cache/invalidate'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -193,6 +194,9 @@ export async function createModel(data: CreateModelInput) {
     revalidatePath('/models')
     revalidatePath('/admin/models')
     revalidatePath('/')
+
+    await invalidateAfterModelChange([model.slug], { searchChanged: true })
+
     return { success: true, model }
   } catch (error: any) {
     return { error: error.message }
@@ -241,15 +245,15 @@ export async function updateModel(id: string, data: UpdateModelInput) {
       updates.description = data.description.trim() || null
     }
 
+    // Get current model info (slug and thumbnail)
+    const { data: current } = await supabaseAdmin
+      .from('models')
+      .select('slug, thumbnail_public_id')
+      .eq('id', id)
+      .maybeSingle()
+
     // Handle thumbnail
     if (data.thumbnailFile && data.thumbnailFile.size > 0) {
-      // Get old thumbnail to delete
-      const { data: current } = await supabaseAdmin
-        .from('models')
-        .select('thumbnail_public_id')
-        .eq('id', id)
-        .single()
-
       const arrayBuffer = await data.thumbnailFile.arrayBuffer()
       const buffer = Buffer.from(arrayBuffer)
       const base64Data = buffer.toString('base64')
@@ -267,11 +271,6 @@ export async function updateModel(id: string, data: UpdateModelInput) {
         await cloudinary.uploader.destroy(current.thumbnail_public_id).catch(() => {})
       }
     } else if (data.removeThumbnail) {
-      const { data: current } = await supabaseAdmin
-        .from('models')
-        .select('thumbnail_public_id')
-        .eq('id', id)
-        .single()
       if (current?.thumbnail_public_id) {
         await cloudinary.uploader.destroy(current.thumbnail_public_id).catch(() => {})
       }
@@ -298,6 +297,12 @@ export async function updateModel(id: string, data: UpdateModelInput) {
     if (updated?.slug) revalidatePath(`/models/${updated.slug}`)
     revalidatePath('/admin/models')
     revalidatePath('/')
+
+    await invalidateAfterModelChange([current?.slug, updated?.slug], {
+      relatedChanged: true,
+      searchChanged: true,
+    })
+
     return { success: true }
   } catch (error: any) {
     return { error: error.message }
@@ -354,6 +359,12 @@ export async function deleteModel(id: string, force = false) {
     if (model?.slug) revalidatePath(`/models/${model.slug}`)
     revalidatePath('/admin/models')
     revalidatePath('/')
+
+    await invalidateAfterModelChange([model?.slug], {
+      relatedChanged: true,
+      searchChanged: true,
+    })
+
     return { success: true }
   } catch (error: any) {
     return { error: error.message }

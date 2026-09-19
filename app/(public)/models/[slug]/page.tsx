@@ -2,9 +2,9 @@ import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { getModelDetail, getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
-
 
 export const dynamic = 'force-dynamic'
 
@@ -38,12 +38,7 @@ function parseDescription(description: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const supabase = await createClient()
-  const { data: model } = await supabase
-    .from('models')
-    .select('name, description')
-    .eq('slug', slug)
-    .single()
+  const model = await getModelDetail(slug)
 
   if (!model) return { title: 'Model not found — Gooner Hub' }
 
@@ -64,66 +59,55 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ModelPage({ params }: Props) {
   const { slug } = await params
   const supabase = await createClient()
-  const { data: userResp } = await supabase.auth.getUser()
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
 
-  // Parallel fetches
+  // Parallel fetches: user auth, categories, and model details from cache
   const [
-    { data: categories },
-    { data: model, error: modelError },
+    { data: userResp },
+    categories,
+    model,
   ] = await Promise.all([
-    supabase.from('categories').select('id, name, slug').order('name'),
-    supabase
-      .from('models')
-      .select('id, name, slug, thumbnail_url, description')
-      .eq('slug', slug)
-      .single(),
+    supabase.auth.getUser(),
+    getCategoryList(),
+    getModelDetail(slug),
   ])
 
-  if (modelError || !model) notFound()
+  if (!model) notFound()
 
+  const user = userResp?.user
+  const isAdmin = isUserAdmin(user)
   const { stats, text } = parseDescription(model.description || '')
 
-  // Load ALL published images for this model (ExploreApp handles the full viewer)
-  const { data: images } = await supabase
-    .from('images')
-    .select(
-      `id, title, description, image_url, width, height, favorites_count,
-       category:categories(id, name, slug), model:models(id, name, slug)`
-    )
-    .eq('model_id', model.id)
-    .eq('is_published', true)
-    .order('created_at', { ascending: false })
+  // Load published images for this model from cache
+  const images = await getGalleryImages({ modelId: model.id, modelSlug: slug })
 
   // Pre-load the user's existing favorites for this model's images
   let initialFavorites: string[] = []
   if (user) {
-    const imageIds = (images || []).map((img: any) => img.id)
+    const imageIds = images.map((img) => img.id)
     if (imageIds.length > 0) {
       const { data: favData } = await supabase
         .from('favorites')
         .select('image_id')
         .eq('user_id', user.id)
         .in('image_id', imageIds)
-      initialFavorites = (favData || []).map((f: any) => f.image_id)
+      initialFavorites = (favData || []).map((f) => f.image_id)
     }
   }
 
-  const formattedImages = (images || []).map((img: any) => {
+  const formattedImages = images.map((img) => {
     const cat = Array.isArray(img.category) ? img.category[0] : img.category
     return {
       id: img.id,
       title: img.title ?? '',
       category: cat?.name ?? 'Uncategorized',
       category_slug: cat?.slug ?? undefined,
-      model_name: model?.name ?? undefined,
-      model_slug: model?.slug ?? undefined,
+      model_name: model.name,
+      model_slug: model.slug,
       src: img.image_url,
       ratio: (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       description: img.description ?? '',
-      width: img.width,
-      height: img.height,
+      width: img.width ?? undefined,
+      height: img.height ?? undefined,
       favorites_count: img.favorites_count ?? 0,
     }
   })

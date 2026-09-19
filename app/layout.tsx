@@ -11,6 +11,7 @@ const bankGothicFallback = Michroma({
   display: 'swap',
 })
 import { ThemeProvider } from '@/components/theme-provider'
+import { QueryProvider } from '@/components/providers/query-provider'
 import './globals.css'
 
 
@@ -70,8 +71,10 @@ export default async function RootLayout({
           forcedTheme="dark"
           disableTransitionOnChange
         >
-          <AgeGate verified={ageVerified}>{children}</AgeGate>
-          {process.env.NODE_ENV === 'production' && <Analytics />}
+          <QueryProvider>
+            <AgeGate verified={ageVerified}>{children}</AgeGate>
+            {process.env.NODE_ENV === 'production' && <Analytics />}
+          </QueryProvider>
         </ThemeProvider>
       </body>
     </html>

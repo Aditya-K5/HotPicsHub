@@ -28,6 +28,7 @@ import { CldImage } from 'next-cloudinary'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { shuffleArray } from '@/lib/utils'
 import { queueEvent } from '@/lib/event-buffer'
+import { useSearchSuggestions, useRecommendations } from '@/lib/queries'
 
 export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string }
 
@@ -104,41 +105,26 @@ export function ExploreApp({
   // Seamless personalized recommendations (logged-in home feed). Fetched
   // once and interleaved directly into the masonry grid — there is no
   // separate "For You" section. Best-effort: the feed works without them.
-  const [recommendations, setRecommendations] = useState<GalleryImage[]>([])
-  useEffect(() => {
-    if (!isLoggedIn || !personalizedFeed) return
-    let cancelled = false
-
-    async function fetchRecommendations() {
-      try {
-        const res = await fetch('/api/recommendations?limit=12')
-        if (!res.ok) return
-        const data = await res.json()
-        if (!cancelled && Array.isArray(data.images)) {
-          setRecommendations(
-            data.images.map((img: GalleryImage) => ({
-              id: img.id,
-              title: img.title ?? '',
-              category: img.category ?? 'Uncategorized',
-              src: img.src,
-              ratio: img.ratio ?? 'aspect-[3/4]',
-              width: img.width,
-              height: img.height,
-              favorites_count: img.favorites_count ?? 0,
-              category_slug: img.category_slug,
-              model_name: img.model_name,
-              model_slug: img.model_slug,
-            }))
-          )
-        }
-      } catch {
-        // Recommendations are best-effort — ignore
-      }
-    }
-
-    fetchRecommendations()
-    return () => { cancelled = true }
-  }, [isLoggedIn, personalizedFeed])
+  const { data: recData } = useRecommendations({
+    limit: 12,
+    enabled: Boolean(isLoggedIn && personalizedFeed),
+  })
+  const recommendations: GalleryImage[] = useMemo(() => {
+    if (!recData || !Array.isArray(recData)) return []
+    return recData.map((img) => ({
+      id: img.id,
+      title: img.title ?? '',
+      category: img.category ?? 'Uncategorized',
+      src: img.src,
+      ratio: img.ratio ?? 'aspect-[3/4]',
+      width: img.width,
+      height: img.height,
+      favorites_count: img.favorites_count ?? 0,
+      category_slug: img.category_slug,
+      model_name: img.model_name,
+      model_slug: img.model_slug,
+    }))
+  }, [recData])
 
   // Realtime favorite counters (Instagram-style like count per image)
   const allImages = useMemo(
@@ -151,13 +137,11 @@ export function ExploreApp({
     setCount: setFavoriteCount,
   } = useFavoriteCounts(allImages)
 
-  // Suggestion state
-  const [suggestions, setSuggestions] = useState<string[]>([])
-  const [suggestionsLoading, setSuggestionsLoading] = useState(false)
+  // Suggestion state powered by React Query with 200ms debounce and client caching
+  const { data: suggestionData, isFetching: suggestionsLoading } = useSearchSuggestions(input, 200)
+  const suggestions = suggestionData ?? []
   const [searchOpen, setSearchOpen] = useState(false)
   const [activeIdx, setActiveIdx] = useState(-1)
-  const suggestAbortRef = useRef<AbortController | null>(null)
-  const suggestDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Search history — previous queries shown when the search box is clicked
   // while empty. DB-backed for logged-in users, localStorage for guests.
@@ -253,53 +237,6 @@ export function ExploreApp({
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  // ------------------------------------------------------------------
-  // Debounced server-side suggestions fetch
-  // ------------------------------------------------------------------
-  const fetchSuggestions = useCallback((term: string) => {
-    // Clear any pending debounce
-    if (suggestDebounceRef.current) {
-      clearTimeout(suggestDebounceRef.current)
-    }
-
-    const normalised = term.replace(/\s+/g, ' ').trim()
-    if (!normalised) {
-      setSuggestions([])
-      setSuggestionsLoading(false)
-      return
-    }
-
-    setSuggestionsLoading(true)
-
-    suggestDebounceRef.current = setTimeout(async () => {
-      // Cancel any in-flight suggestion request
-      if (suggestAbortRef.current) {
-        suggestAbortRef.current.abort()
-      }
-      const controller = new AbortController()
-      suggestAbortRef.current = controller
-
-      try {
-        const res = await fetch(
-          `/api/search/suggestions?q=${encodeURIComponent(normalised)}`,
-          { signal: controller.signal }
-        )
-        if (!res.ok) throw new Error(`Suggestions fetch failed (${res.status})`)
-        const data = await res.json()
-        setSuggestions(data.suggestions ?? [])
-      } catch (err: any) {
-        if (err.name === 'AbortError') return // stale request — ignore
-        setSuggestions([])
-      } finally {
-        setSuggestionsLoading(false)
-      }
-    }, 250)
-  }, [])
-
-  // Trigger suggestion fetch whenever the input changes
-  useEffect(() => {
-    fetchSuggestions(input)
-  }, [input, fetchSuggestions])
 
   // ------------------------------------------------------------------
   // Handle selecting a suggestion
@@ -729,12 +666,15 @@ export function ExploreApp({
           />
 
           {/* Logo */}
-          <a href="/" title="Gooner Hub home" className="flex shrink-0 items-center gap-2.5" aria-label="Gooner Hub home">
+          <a href="/" title="Gooner Hub home" className="flex shrink-0 items-center" aria-label="Gooner Hub home">
             <span
               className="hidden text-lg font-semibold tracking-tight uppercase sm:inline"
               style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
             >
               Gooner Hub
+            </span>
+            <span className="hidden sm:inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 -translate-y-1.5 leading-none">
+              BETA
             </span>
           </a>
 

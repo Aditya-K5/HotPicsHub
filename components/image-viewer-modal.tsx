@@ -18,6 +18,7 @@ import { formatFavoriteCount } from '@/components/favorite-count-badge'
 import { toast } from 'sonner'
 import { useDwellTracker } from '@/lib/hooks/use-dwell-tracker'
 import { queueEvent } from '@/lib/event-buffer'
+import { useRelatedImages } from '@/lib/queries'
 
 export type ViewerImage = {
   id: string
@@ -276,53 +277,12 @@ export function ImageViewerModal({
   }, [currentIndex, images, isLoggedIn])
 
   // ---------------------------------------------------------------------------
-  // "More Like This" — server-side with client-side fallback
+  // "More Like This" — cached via React Query with fallback
   // ---------------------------------------------------------------------------
-  const [related, setRelated] = useState<ViewerImage[]>([])
-  const [relatedLoading, setRelatedLoading] = useState(false)
-
-  useEffect(() => {
-    if (!image) return
-    let cancelled = false
-
-    // Clear the previous image's panel and show skeleton placeholders while
-    // the server ranks related images. The already-loaded feed images (which
-    // are usually just the next items in navigation order) must NOT appear
-    // here as "related" during loading.
-    setRelated([])
-    setRelatedLoading(true)
-
-    fetch(`/api/images/related?imageId=${image.id}&limit=48`)
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data) => {
-        if (cancelled) return
-        const serverImages: ViewerImage[] = (data.images ?? []).map((img: any) => ({
-          id: img.id,
-          title: img.title ?? '',
-          category: img.category ?? 'Uncategorized',
-          category_slug: img.category_slug,
-          model_name: img.model_name,
-          model_slug: img.model_slug,
-          src: img.src,
-          ratio: img.ratio,
-          width: img.width,
-          height: img.height,
-          favorites_count: img.favorites_count ?? 0,
-        }))
-        if (serverImages.length > 0) {
-          setRelated(serverImages)
-        }
-      })
-      .catch(() => {
-        // Server unavailable — fall back to the in-memory related guess
-        if (!cancelled) setRelated(getRelated(images, currentIndex))
-      })
-      .finally(() => {
-        if (!cancelled) setRelatedLoading(false)
-      })
-
-    return () => { cancelled = true }
-  }, [image?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const { data: relatedData, isLoading: relatedLoading } = useRelatedImages(image?.id, 48)
+  const related: ViewerImage[] = (relatedData && relatedData.length > 0)
+    ? relatedData
+    : (relatedLoading ? [] : getRelated(images, currentIndex))
 
   // ---------------------------------------------------------------------------
   // Render

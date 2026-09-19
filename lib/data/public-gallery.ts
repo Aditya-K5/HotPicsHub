@@ -1,0 +1,237 @@
+import 'server-only'
+
+import { getOrSetCache, getSearchVersion } from '@/lib/cache'
+import { cacheKeys, CACHE_TAG, type CacheKeyFilters } from '@/lib/cache/keys'
+import { CACHE_TTL } from '@/lib/cache/policy'
+import { normalizeSearchTerm } from '@/lib/normalize'
+import type { FormattedRecommendation } from '@/lib/recommendation/types'
+import * as queries from '@/lib/data/gallery-queries'
+
+// ---------------------------------------------------------------------------
+// Redis-backed public reads (phases 10, 12, 21, 23).
+//
+// Supabase stays the source of truth; Redis only mirrors what it is asked for.
+// Every entry carries the tags needed to invalidate it from an admin mutation,
+// every entry has a TTL, and nothing user-specific is ever cached here.
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Models (TTL: 10 minutes)
+// ---------------------------------------------------------------------------
+
+export function getModelsWithCounts(): Promise<queries.ModelListItem[]> {
+  return getOrSetCache(
+    cacheKeys.modelsList(),
+    CACHE_TTL.modelsList,
+    () => queries.fetchModelsWithCounts(),
+    { tags: [CACHE_TAG.models] }
+  )
+}
+
+export function getModelDetail(slug: string): Promise<queries.ModelDetailItem | null> {
+  return getOrSetCache(
+    cacheKeys.modelDetail(slug),
+    CACHE_TTL.modelDetail,
+    () => queries.fetchModelBySlug(slug),
+    { tags: [CACHE_TAG.models] }
+  )
+}
+
+export function getModelImagesPage(
+  slug: string,
+  modelId: string,
+  page: number,
+  limit: number
+): Promise<queries.PaginatedModelImages> {
+  return getOrSetCache(
+    cacheKeys.modelImages(slug, page, limit),
+    CACHE_TTL.imagesBrowse,
+    () => queries.fetchModelImagesPage(modelId, page, limit),
+    { tags: [CACHE_TAG.model(slug), CACHE_TAG.images] }
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Categories (TTL: 10 minutes)
+// ---------------------------------------------------------------------------
+
+export function getCategoryList(): Promise<queries.CategoryListItem[]> {
+  return getOrSetCache(
+    cacheKeys.categoriesList(),
+    CACHE_TTL.categories,
+    () => queries.fetchCategoryList(),
+    { tags: [CACHE_TAG.categories] }
+  )
+}
+
+export function getCategoriesWithCounts(): Promise<queries.CategoryWithCounts[]> {
+  return getOrSetCache(
+    cacheKeys.categoriesWithCounts(),
+    CACHE_TTL.categories,
+    () => queries.fetchCategoriesWithCounts(),
+    { tags: [CACHE_TAG.categories] }
+  )
+}
+
+export function getCategoryBySlug(slug: string): Promise<queries.CategoryRef | null> {
+  return getOrSetCache(
+    cacheKeys.categoryDetail(slug),
+    CACHE_TTL.categories,
+    () => queries.fetchCategoryBySlug(slug),
+    { tags: [CACHE_TAG.categories, CACHE_TAG.category(slug)] }
+  )
+}
+
+export function getCategoryForSeo(slug: string): Promise<{
+  name: string
+  description: string | null
+} | null> {
+  return getOrSetCache(
+    cacheKeys.categorySeo(slug),
+    CACHE_TTL.categories,
+    () => queries.fetchCategoryForSeo(slug),
+    { tags: [CACHE_TAG.categories] }
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Image lists (TTL: 60 seconds)
+// ---------------------------------------------------------------------------
+
+export interface GalleryImagesRequest {
+  categoryId?: string
+  modelId?: string
+  /** Used only to broaden invalidation, never as part of the payload. */
+  categorySlug?: string
+  modelSlug?: string
+}
+
+/**
+ * The unscoped home feed, or all published images of one category/model.
+ *
+ * The payload is unbounded by design (the gallery renders everything), so the
+ * cache store's size ceiling decides whether it can be parked in Redis: small
+ * galleries get cached, a gallery that grows past the ceiling degrades to
+ * querying Supabase on every request instead of failing.
+ */
+export function getGalleryImages(
+  request: GalleryImagesRequest = {}
+): Promise<queries.PublicImageRow[]> {
+  const tags: string[] = [CACHE_TAG.images]
+  if (request.categorySlug) tags.push(CACHE_TAG.category(request.categorySlug))
+  if (request.modelSlug) tags.push(CACHE_TAG.model(request.modelSlug))
+
+  const key = request.modelId
+    ? cacheKeys.imagesForModel(request.modelId)
+    : request.categoryId
+      ? cacheKeys.imagesForCategory(request.categoryId)
+      : cacheKeys.imagesHome()
+
+  return getOrSetCache(
+    key,
+    CACHE_TTL.imagesList,
+    () =>
+      queries.fetchPublishedImages({
+        categoryId: request.categoryId,
+        modelId: request.modelId,
+      }),
+    { tags }
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Paginated public image API (TTL: 60 seconds)
+// ---------------------------------------------------------------------------
+
+export interface ImagePageRequest {
+  page: number
+  limit: number
+  categorySlug?: string | null
+}
+
+export function getImageBrowsePage(request: ImagePageRequest): Promise<queries.PaginatedImages> {
+  const filters: CacheKeyFilters = {
+    page: request.page,
+    limit: request.limit,
+    category: request.categorySlug ?? '',
+  }
+  const tags: string[] = [CACHE_TAG.images]
+  if (request.categorySlug) tags.push(CACHE_TAG.category(request.categorySlug))
+
+  return getOrSetCache(
+    cacheKeys.imagesBrowse(filters),
+    CACHE_TTL.imagesBrowse,
+    () => queries.fetchBrowseImages(request),
+    { tags }
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Search (TTL: 60 seconds, namespaced by a bump-able version)
+// ---------------------------------------------------------------------------
+
+export interface SearchPageRequest extends ImagePageRequest {
+  query: string
+}
+
+export async function getSearchImagePage(
+  request: SearchPageRequest
+): Promise<queries.PaginatedImages> {
+  const normalized = normalizeSearchTerm(request.query)
+  if (!normalized) {
+    return getImageBrowsePage(request)
+  }
+
+  const version = await getSearchVersion()
+  const filters: CacheKeyFilters = {
+    q: normalized,
+    page: request.page,
+    limit: request.limit,
+    category: request.categorySlug ?? '',
+  }
+
+  return getOrSetCache(
+    cacheKeys.searchImages(version, filters),
+    CACHE_TTL.searchImages,
+    () => queries.fetchSearchImages({ ...request, query: normalized }),
+    { tags: [CACHE_TAG.images] }
+  )
+}
+
+export async function getSearchSuggestions(term: string): Promise<string[]> {
+  const normalized = normalizeSearchTerm(term)
+  if (!normalized) return []
+
+  const version = await getSearchVersion()
+  return getOrSetCache(
+    cacheKeys.searchSuggestions(version, normalized),
+    CACHE_TTL.searchSuggestions,
+    () => queries.fetchSearchSuggestions(normalized),
+    { tags: [CACHE_TAG.images] }
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Related images ("More like this") — TTL: 5 minutes
+// ---------------------------------------------------------------------------
+
+/**
+ * Cache the *non-personalised* related-image result.
+ *
+ * `/api/images/related` ranks results with the caller's affinity, so the
+ * authenticated variant must never be served from a shared cache: the fetcher
+ * decides whether it is cacheable (anonymous → cache, personalised → bypass)
+ * and this module stays responsible only for the key and the TTL.
+ */
+export function getRelatedImages(
+  imageId: string,
+  limit: number,
+  fetcher: () => Promise<FormattedRecommendation[]>
+): Promise<FormattedRecommendation[]> {
+  return getOrSetCache(
+    cacheKeys.relatedImages(imageId, limit),
+    CACHE_TTL.relatedImages,
+    fetcher,
+    { tags: [CACHE_TAG.related] }
+  )
+}

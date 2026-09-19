@@ -4,6 +4,11 @@ import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { v2 as cloudinary } from 'cloudinary'
 import { revalidatePath } from 'next/cache'
 import { isUserAdmin } from '@/lib/auth-admin'
+import {
+  invalidateAfterCategoryChange,
+  invalidateAfterCategoryThumbnailChange,
+  invalidateAfterTagChange,
+} from '@/lib/cache/invalidate'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -49,6 +54,9 @@ export async function createCategory(name: string, slug: string, isTopCategory: 
     revalidatePath('/admin/categories')
     revalidatePath('/categories')
     revalidatePath('/')
+
+    await invalidateAfterCategoryChange([slug], { searchChanged: true })
+
     return { success: true, category }
   } catch (error: any) {
     return { error: error.message }
@@ -75,6 +83,13 @@ export async function updateCategory(id: string, name: string, slug: string, isT
       return { error: `Category “${existing.name}” already uses this slug` }
     }
 
+    // Get current slug before update
+    const { data: currentCat } = await supabaseAdmin
+      .from('categories')
+      .select('slug')
+      .eq('id', id)
+      .maybeSingle()
+
     const { data: category, error } = await supabaseAdmin
       .from('categories')
       .update({ name: trimmedName, slug, is_top_category: isTopCategory })
@@ -87,6 +102,9 @@ export async function updateCategory(id: string, name: string, slug: string, isT
     revalidatePath('/admin/categories')
     revalidatePath('/categories')
     revalidatePath('/')
+
+    await invalidateAfterCategoryChange([currentCat?.slug, slug], { searchChanged: true })
+
     return { success: true, category }
   } catch (error: any) {
     return { error: error.message }
@@ -151,6 +169,9 @@ export async function uploadCategoryThumbnail(categoryId: string, formData: Form
     revalidatePath('/admin/categories')
     revalidatePath('/categories')
     revalidatePath('/')
+
+    await invalidateAfterCategoryThumbnailChange()
+
     return { success: true, category }
   } catch (error: any) {
     console.error('Upload error:', error)
@@ -165,7 +186,7 @@ export async function deleteCategory(id: string) {
 
     const { data: cat, error: fetchError } = await supabaseAdmin
       .from('categories')
-      .select('cloudinary_public_id')
+      .select('slug, cloudinary_public_id')
       .eq('id', id)
       .single()
 
@@ -185,6 +206,9 @@ export async function deleteCategory(id: string) {
     revalidatePath('/admin/categories')
     revalidatePath('/categories')
     revalidatePath('/')
+
+    await invalidateAfterCategoryChange([cat?.slug], { searchChanged: true })
+
     return { success: true }
   } catch (error: any) {
     return { error: error.message }
@@ -229,6 +253,9 @@ export async function createTag(name: string) {
     if (error) throw new Error(error.message)
     revalidatePath('/admin/tags')
     revalidatePath('/')
+
+    await invalidateAfterTagChange()
+
     return { success: true, tag: newTag }
   } catch (error: any) {
     return { error: error.message }
@@ -243,6 +270,9 @@ export async function deleteTag(id: string) {
     if (error) throw new Error(error.message)
     revalidatePath('/admin/tags')
     revalidatePath('/')
+
+    await invalidateAfterTagChange()
+
     return { success: true }
   } catch (error: any) {
     return { error: error.message }
