@@ -9,6 +9,7 @@ import type { Metadata } from 'next'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
+  title: 'Free Images of Your Favorite Model - XXX, Sexy, Hot | GoonerHub',
   alternates: {
     canonical: '/',
   },

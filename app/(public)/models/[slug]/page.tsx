@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: model.name,
+    title: `${model.name} Hot photos | GoonerHub`,
     description: seoDescription.slice(0, 160),
     alternates: {
       canonical: `/models/${slug}`,

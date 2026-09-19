@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: cat.name,
-    description: cat.description || `Browse ${cat.name} images on Gooner Hub.`,
+    title: `${cat.name} Porn Images - Free Full HD`,
+    description: cat.description || `Browse ${cat.name} porn images in free full HD on GoonerHub.`,
     alternates: {
       canonical: `/categories/${slug}`,
     },

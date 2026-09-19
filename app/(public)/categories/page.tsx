@@ -7,7 +7,7 @@ import { getCategoriesWithCounts } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Categories',
+  title: 'GoonerHub Categories: Find your Favorite Image Category',
   description: 'Browse all categories of images.',
   alternates: {
     canonical: '/categories',

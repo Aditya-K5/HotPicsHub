@@ -7,16 +7,28 @@ import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  title: 'Favorites',
-  description: 'Your favorite images.',
-  alternates: {
-    canonical: '/favorites',
-  },
-  robots: {
-    index: false,
-    follow: false,
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  const supabase = await createClient()
+  const { data: userResp } = await supabase.auth.getUser()
+  const user = userResp?.user
+  const userName =
+    user?.user_metadata?.full_name ||
+    user?.user_metadata?.name ||
+    user?.user_metadata?.username ||
+    user?.email?.split('@')[0] ||
+    'Your'
+
+  return {
+    title: `${userName} Favorite Images - Free Hot Photos, Sexy Models, Full HD | GoonerHub`,
+    description: `${userName} favorite images on GoonerHub.`,
+    alternates: {
+      canonical: '/favorites',
+    },
+    robots: {
+      index: false,
+      follow: false,
+    },
+  }
 }
 
 export default async function FavoritesPage() {

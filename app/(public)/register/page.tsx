@@ -2,7 +2,7 @@ import { AuthForm } from '@/components/auth-form'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Create Account',
+  title: 'Register to GoonerHub',
   description: 'Create a new Gooner Hub account.',
   alternates: {
     canonical: '/register',
