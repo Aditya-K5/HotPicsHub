@@ -4,8 +4,15 @@ import { isUserAdmin } from '@/lib/auth-admin'
 
 
 import { getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
+import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+}
 
 export default async function Page() {
   const supabase = await createClient()

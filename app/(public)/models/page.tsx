@@ -8,6 +8,9 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Models — Gooner Hub',
   description: 'Browse all models in the Gooner Hub gallery.',
+  alternates: {
+    canonical: '/models',
+  },
 }
 
 export const dynamic = 'force-dynamic'

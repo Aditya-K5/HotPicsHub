@@ -4,10 +4,14 @@ import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
 import { CldImage } from '@/components/ui/cld-image'
 import { getCategoriesWithCounts } from '@/lib/data/public-gallery'
+import type { Metadata } from 'next'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'All Categories | Gooner Hub Studio',
   description: 'Browse all categories of images.',
+  alternates: {
+    canonical: '/categories',
+  },
 }
 
 export default async function CategoriesPage() {

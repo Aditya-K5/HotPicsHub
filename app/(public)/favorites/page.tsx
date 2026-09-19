@@ -10,6 +10,13 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Favorites — Gooner Hub',
   description: 'Your favorite images.',
+  alternates: {
+    canonical: '/favorites',
+  },
+  robots: {
+    index: false,
+    follow: false,
+  },
 }
 
 export default async function FavoritesPage() {

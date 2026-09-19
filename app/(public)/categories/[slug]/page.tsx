@@ -18,11 +18,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const cat = await getCategoryForSeo(slug)
 
-  if (!cat) return { title: 'Category not found — Gooner Hub' }
+  if (!cat) {
+    return {
+      title: 'Category not found — Gooner Hub',
+      robots: { index: false, follow: false },
+    }
+  }
 
   return {
     title: `${cat.name} — Gooner Hub`,
     description: cat.description || `Browse ${cat.name} images on Gooner Hub.`,
+    alternates: {
+      canonical: `/categories/${slug}`,
+    },
   }
 }
 

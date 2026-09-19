@@ -40,7 +40,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const model = await getModelDetail(slug)
 
-  if (!model) return { title: 'Model not found — Gooner Hub' }
+  if (!model) {
+    return {
+      title: 'Model not found — Gooner Hub',
+      robots: { index: false, follow: false },
+    }
+  }
 
   const { stats, text } = parseDescription(model.description || '')
   let seoDescription = text || `View all images of ${model.name} on Gooner Hub.`
@@ -53,6 +58,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${model.name} — Gooner Hub`,
     description: seoDescription.slice(0, 160),
+    alternates: {
+      canonical: `/models/${slug}`,
+    },
   }
 }
 

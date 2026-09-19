@@ -17,6 +17,9 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'),
+  alternates: {
+    canonical: '/',
+  },
   title: 'Gooner Hub — Visual inspiration, curated',
   description: 'Discover, save, and share beautiful images with Gooner Hub.',
   generator: 'v0.app',
