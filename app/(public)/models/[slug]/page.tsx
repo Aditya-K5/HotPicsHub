@@ -55,11 +55,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     seoDescription = `${model.name} stats - ${statsStr}. ${seoDescription}`
   }
 
+  const title = `${model.name} Hot photos | GoonerHub`
+  const description = seoDescription.slice(0, 160)
+  const imageUrl = model.thumbnail_url || '/og-image.png'
+
   return {
-    title: `${model.name} Hot photos | GoonerHub`,
-    description: seoDescription.slice(0, 160),
+    title,
+    description,
     alternates: {
       canonical: `/models/${slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'profile',
+      url: `https://gooner-hub.vercel.app/models/${slug}`,
+      images: [
+        {
+          url: imageUrl,
+          alt: `${model.name} Hot photos | GoonerHub`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [imageUrl],
     },
   }
 }

@@ -327,11 +327,12 @@ export async function fetchCategoryBySlug(slug: string): Promise<CategoryRef | n
 export async function fetchCategoryForSeo(slug: string): Promise<{
   name: string
   description: string | null
+  thumbnail_url: string | null
 } | null> {
   const supabase = createPublicClient()
   const { data, error } = await supabase
     .from('categories')
-    .select('name')
+    .select('name, thumbnail_url')
     .eq('slug', slug)
     .single()
 
@@ -339,7 +340,7 @@ export async function fetchCategoryForSeo(slug: string): Promise<{
     if (error.code === 'PGRST116') return null
     throw new Error(`Failed to load category: ${error.message}`)
   }
-  return data ? { name: data.name, description: null } : null
+  return data ? { name: data.name, description: null, thumbnail_url: data.thumbnail_url ?? null } : null
 }
 
 // ---------------------------------------------------------------------------

@@ -25,11 +25,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
+  const title = `${cat.name} Porn Images - Free Full HD`
+  const description = cat.description || `Browse ${cat.name} porn images in free full HD on GoonerHub.`
+  const imageUrl = cat.thumbnail_url || '/og-image.png'
+
   return {
-    title: `${cat.name} Porn Images - Free Full HD`,
-    description: cat.description || `Browse ${cat.name} porn images in free full HD on GoonerHub.`,
+    title,
+    description,
     alternates: {
       canonical: `/categories/${slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: `https://gooner-hub.vercel.app/categories/${slug}`,
+      images: [
+        {
+          url: imageUrl,
+          alt: `${cat.name} Porn Images - Free Full HD`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [imageUrl],
     },
   }
 }

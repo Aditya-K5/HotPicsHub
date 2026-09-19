@@ -85,6 +85,7 @@ export function getCategoryBySlug(slug: string): Promise<queries.CategoryRef | n
 export function getCategoryForSeo(slug: string): Promise<{
   name: string
   description: string | null
+  thumbnail_url: string | null
 } | null> {
   return getOrSetCache(
     cacheKeys.categorySeo(slug),

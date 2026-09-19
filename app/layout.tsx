@@ -23,6 +23,28 @@ export const metadata: Metadata = {
   title: 'Free Images of Your Favorite Model - XXX, Sexy, Hot | GoonerHub',
   description: 'Discover, save, and share beautiful images with Gooner Hub.',
   generator: 'v0.app',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://gooner-hub.vercel.app',
+    siteName: 'GoonerHub',
+    title: 'Free Images of Your Favorite Model - XXX, Sexy, Hot | GoonerHub',
+    description: 'Discover, save, and share beautiful images with Gooner Hub.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'GoonerHub — Visual inspiration, curated',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free Images of Your Favorite Model - XXX, Sexy, Hot | GoonerHub',
+    description: 'Discover, save, and share beautiful images with Gooner Hub.',
+    images: ['/og-image.png'],
+  },
   icons: {
     icon: [
       {
