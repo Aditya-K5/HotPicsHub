@@ -44,6 +44,9 @@ export const metadata: Metadata = {
       },
     ],
   },
+  verification: {
+    google: 'J91uge7u66HcH8r8lvvektOtxzKgx4f4ntwjKTt7lf0',
+  },
 }
 
 export const viewport: Viewport = {
