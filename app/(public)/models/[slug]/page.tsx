@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
@@ -5,6 +6,7 @@ import { isUserAdmin } from '@/lib/auth-admin'
 import { getModelDetail, getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
+import { JsonLd } from '@/components/seo/json-ld'
 
 export const dynamic = 'force-dynamic'
 
@@ -142,15 +144,73 @@ export default async function ModelPage({ params }: Props) {
     }
   })
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `https://gooner-hub.vercel.app/models/${slug}#webpage`,
+        url: `https://gooner-hub.vercel.app/models/${slug}`,
+        name: `${model.name} Hot photos | GoonerHub`,
+        description: text || `View all images and photos of ${model.name} on GoonerHub.`,
+        mainEntity: {
+          '@type': 'Person',
+          name: model.name,
+          image: model.thumbnail_url || 'https://gooner-hub.vercel.app/og-image.png',
+          description: text || undefined,
+        },
+        breadcrumb: {
+          '@id': `https://gooner-hub.vercel.app/models/${slug}#breadcrumb`,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `https://gooner-hub.vercel.app/models/${slug}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://gooner-hub.vercel.app/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Models',
+            item: 'https://gooner-hub.vercel.app/models',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: model.name,
+            item: `https://gooner-hub.vercel.app/models/${slug}`,
+          },
+        ],
+      },
+      {
+        '@type': 'ImageGallery',
+        '@id': `https://gooner-hub.vercel.app/models/${slug}#gallery`,
+        name: `${model.name} Photo Gallery`,
+        url: `https://gooner-hub.vercel.app/models/${slug}`,
+        image: formattedImages.slice(0, 20).map((img) => ({
+          '@type': 'ImageObject',
+          name: img.title || `${model.name} photo`,
+          contentUrl: img.src,
+          caption: img.title || `${model.name} photo`,
+        })),
+      },
+    ],
+  }
+
   const modelHeader = (
     <header className="border-b border-border/60 bg-background">
       <div className="mx-auto max-w-[1500px] px-4 py-6 md:px-8">
-        <a
+        <Link
           href="/models"
           className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition"
         >
           ← All models
-        </a>
+        </Link>
 
         <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
@@ -207,13 +267,16 @@ export default async function ModelPage({ params }: Props) {
   )
 
   return (
-    <ExploreApp
-      initialImages={formattedImages}
-      initialFavorites={initialFavorites}
-      initialCategories={categories || []}
-      isLoggedIn={!!user}
-      isAdmin={isAdmin}
-      headerContent={modelHeader}
-    />
+    <>
+      <JsonLd data={jsonLd} />
+      <ExploreApp
+        initialImages={formattedImages}
+        initialFavorites={initialFavorites}
+        initialCategories={categories || []}
+        isLoggedIn={!!user}
+        isAdmin={isAdmin}
+        headerContent={modelHeader}
+      />
+    </>
   )
 }

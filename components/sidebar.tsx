@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Link from 'next/link'
 import { Home, Grid3x3, User, Heart, X, Menu, Shield, LogIn, UserPlus } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
@@ -37,7 +38,7 @@ function NavItem({
   isCollapsed?: boolean
 }) {
   return (
-    <a
+    <Link
       href={href}
       onClick={onClick}
       title={label}
@@ -59,7 +60,7 @@ function NavItem({
           {label}
         </div>
       )}
-    </a>
+    </Link>
   )
 }
 
@@ -180,7 +181,7 @@ export function MobileSidebarDrawer({
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/60 px-4 py-4">
-          <a
+          <Link
             href="/"
             className="flex items-center text-base font-semibold tracking-tight uppercase"
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
@@ -190,7 +191,7 @@ export function MobileSidebarDrawer({
             <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 -translate-y-1.5 leading-none">
               BETA
             </span>
-          </a>
+          </Link>
           <button
             type="button"
             onClick={onClose}

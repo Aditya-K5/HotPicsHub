@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { User } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
 
@@ -14,7 +15,7 @@ export type ModelCardData = {
 
 export function ModelCard({ model }: { model: ModelCardData }) {
   return (
-    <a
+    <Link
       href={`/models/${model.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-card transition-all duration-200 hover:border-foreground/15 hover:shadow-lg hover:-translate-y-0.5"
       aria-label={`${model.name} — ${model.image_count} images`}
@@ -54,6 +55,6 @@ export function ModelCard({ model }: { model: ModelCardData }) {
             : `${model.image_count} images`}
         </p>
       </div>
-    </a>
+    </Link>
   )
 }

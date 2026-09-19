@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
+import Link from 'next/link'
 import { Search, Heart, X, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle, Clock } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
@@ -666,7 +667,7 @@ export function ExploreApp({
           />
 
           {/* Logo */}
-          <a href="/" title="Gooner Hub home" className="flex shrink-0 items-center" aria-label="Gooner Hub home">
+          <Link href="/" title="Gooner Hub home" className="flex shrink-0 items-center" aria-label="Gooner Hub home">
             <span
               className="hidden text-lg font-semibold tracking-tight uppercase sm:inline"
               style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
@@ -676,7 +677,7 @@ export function ExploreApp({
             <span className="hidden sm:inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 -translate-y-1.5 leading-none">
               BETA
             </span>
-          </a>
+          </Link>
 
           {/* ── Search form ─────────────────────────────────────────── */}
           <form
@@ -825,12 +826,12 @@ export function ExploreApp({
               </>
             ) : (
               <>
-                <a href="/login" className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground md:inline">
+                <Link href="/login" className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground md:inline">
                   Log in
-                </a>
-                <a href="/register" className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90 md:inline">
+                </Link>
+                <Link href="/register" className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90 md:inline">
                   Register
-                </a>
+                </Link>
               </>
             )}
           </div>
@@ -965,7 +966,7 @@ export function ExploreApp({
                 >
                   <CldImage
                     src={image.src}
-                    alt={image.title}
+                    alt={image.title || `${image.category || 'GoonerHub'} model photo`}
                     width={image.width || 600}
                     height={image.height || 800}
                     sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"

@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   },
 }
 
+import { JsonLd } from '@/components/seo/json-ld'
+
 export default async function Page() {
   const supabase = await createClient()
 
@@ -54,11 +56,57 @@ export default async function Page() {
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)
 
-  return <ExploreApp 
-    initialImages={formattedImages} 
-    initialFavorites={favorites}
-    isLoggedIn={!!user}
-    initialCategories={categories || []}
-    personalizedFeed
-  />
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://gooner-hub.vercel.app/#website',
+        url: 'https://gooner-hub.vercel.app/',
+        name: 'GoonerHub',
+        description: 'Free Images of Your Favorite Model - XXX, Sexy, Hot',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: 'https://gooner-hub.vercel.app/?q={search_term_string}',
+          },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@type': 'Organization',
+        '@id': 'https://gooner-hub.vercel.app/#organization',
+        name: 'GoonerHub',
+        url: 'https://gooner-hub.vercel.app/',
+        logo: 'https://gooner-hub.vercel.app/icon.png',
+      },
+      {
+        '@type': 'ImageGallery',
+        '@id': 'https://gooner-hub.vercel.app/#gallery',
+        name: 'GoonerHub Image Gallery',
+        url: 'https://gooner-hub.vercel.app/',
+        description: 'Curated high definition gallery of models and themes',
+        image: formattedImages.slice(0, 20).map((img) => ({
+          '@type': 'ImageObject',
+          name: img.title || `${img.category} image`,
+          contentUrl: img.src,
+          caption: img.title || `${img.category} image`,
+        })),
+      },
+    ],
+  }
+
+  return (
+    <>
+      <JsonLd data={websiteJsonLd} />
+      <ExploreApp 
+        initialImages={formattedImages} 
+        initialFavorites={favorites}
+        isLoggedIn={!!user}
+        initialCategories={categories || []}
+        personalizedFeed
+      />
+    </>
+  )
 }

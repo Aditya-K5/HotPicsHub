@@ -1,7 +1,9 @@
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { JsonLd } from '@/components/seo/json-ld'
 import {
   getCategoryBySlug,
   getCategoryForSeo,
@@ -112,15 +114,67 @@ export default async function CategoryPage({ params }: Props) {
     }
   })
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `https://gooner-hub.vercel.app/categories/${slug}#webpage`,
+        url: `https://gooner-hub.vercel.app/categories/${slug}`,
+        name: `${category.name} Porn Images - Free Full HD`,
+        description: `Browse ${category.name} porn images in free full HD on GoonerHub.`,
+        breadcrumb: {
+          '@id': `https://gooner-hub.vercel.app/categories/${slug}#breadcrumb`,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `https://gooner-hub.vercel.app/categories/${slug}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://gooner-hub.vercel.app/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Categories',
+            item: 'https://gooner-hub.vercel.app/categories',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: category.name,
+            item: `https://gooner-hub.vercel.app/categories/${slug}`,
+          },
+        ],
+      },
+      {
+        '@type': 'ImageGallery',
+        '@id': `https://gooner-hub.vercel.app/categories/${slug}#gallery`,
+        name: `${category.name} Gallery`,
+        url: `https://gooner-hub.vercel.app/categories/${slug}`,
+        image: formattedImages.slice(0, 20).map((img) => ({
+          '@type': 'ImageObject',
+          name: img.title || `${category.name} image`,
+          contentUrl: img.src,
+          caption: img.title || `${category.name} image`,
+        })),
+      },
+    ],
+  }
+
   const categoryHeader = (
     <header className="border-b border-border/60 bg-background">
       <div className="mx-auto max-w-[1500px] px-4 py-3 md:px-8">
-        <a
+        <Link
           href="/categories"
           className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition"
         >
           ← All categories
-        </a>
+        </Link>
         <h1 className="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
           {category.name}
         </h1>
@@ -129,14 +183,17 @@ export default async function CategoryPage({ params }: Props) {
   )
 
   return (
-    <ExploreApp
-      initialImages={formattedImages}
-      initialFavorites={initialFavorites}
-      initialCategories={allCategoriesData || []}
-      isLoggedIn={!!user}
-      isAdmin={isAdmin}
-      headerContent={categoryHeader}
-      compactHeader
-    />
+    <>
+      <JsonLd data={jsonLd} />
+      <ExploreApp
+        initialImages={formattedImages}
+        initialFavorites={initialFavorites}
+        initialCategories={allCategoriesData || []}
+        isLoggedIn={!!user}
+        isAdmin={isAdmin}
+        headerContent={categoryHeader}
+        compactHeader
+      />
+    </>
   )
 }
