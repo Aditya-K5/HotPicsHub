@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Plus, Pencil, Trash2, User, Loader2, Search } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
-import { Sparkles, Upload, Images, Tags, Layers } from 'lucide-react'
+import { Upload, Images, Tags, Layers } from 'lucide-react'
 import { ModelForm, type ModelFormData } from '@/components/model-form'
 
 type Model = ModelFormData & {
@@ -30,7 +30,7 @@ function AdminSidebar() {
   return (
     <aside className="hidden min-h-screen w-64 shrink-0 border-r border-border p-6 md:block">
       <a href="/" className="flex items-center gap-2 font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-        <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-4" /></span>
+        <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
         Gooner Hub Studio
       </a>
       <nav className="mt-12 flex flex-col gap-2 text-sm">
@@ -49,7 +49,7 @@ function AdminMobileNav() {
     <div className="border-b border-border md:hidden">
       <div className="flex items-center p-4">
         <a href="/" className="flex items-center gap-2 text-sm font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-          <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-4" /></span>
+          <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
           Gooner Hub Studio
         </a>
       </div>

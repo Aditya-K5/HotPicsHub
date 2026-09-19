@@ -121,7 +121,8 @@ export async function uploadCategoryThumbnail(categoryId: string, formData: Form
     const arrayBuffer = await file.arrayBuffer()
     const buffer = Buffer.from(arrayBuffer)
     const base64Data = buffer.toString('base64')
-    const fileUri = `data:${file.type};base64,${base64Data}`
+    const mimeType = file.type || 'image/jpeg'
+    const fileUri = `data:${mimeType};base64,${base64Data}`
 
     // Upload to Cloudinary
     const uploadFolder = process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls'
@@ -136,7 +137,7 @@ export async function uploadCategoryThumbnail(categoryId: string, formData: Form
       .from('categories')
       .select('cloudinary_public_id')
       .eq('id', categoryId)
-      .single()
+      .maybeSingle()
 
     if (fetchError) throw new Error(`Database error: ${fetchError.message}`)
 
@@ -153,17 +154,13 @@ export async function uploadCategoryThumbnail(categoryId: string, formData: Form
 
     if (updateError) {
       // Cleanup Cloudinary if DB update fails
-      await cloudinary.uploader.destroy(uploadResult.public_id)
+      await cloudinary.uploader.destroy(uploadResult.public_id).catch(() => {})
       throw new Error(`Database error: ${updateError.message}`)
     }
 
     // Delete old thumbnail from Cloudinary
-    if (existingCat?.cloudinary_public_id) {
-      try {
-        await cloudinary.uploader.destroy(existingCat.cloudinary_public_id)
-      } catch (e) {
-        console.error('Failed to delete old category thumbnail:', e)
-      }
+    if (existingCat?.cloudinary_public_id && existingCat.cloudinary_public_id !== uploadResult.public_id) {
+      await cloudinary.uploader.destroy(existingCat.cloudinary_public_id).catch(() => {})
     }
 
     revalidatePath('/admin/categories')
@@ -175,6 +172,46 @@ export async function uploadCategoryThumbnail(categoryId: string, formData: Form
     return { success: true, category }
   } catch (error: any) {
     console.error('Upload error:', error)
+    return { error: error.message }
+  }
+}
+
+export async function removeCategoryThumbnail(categoryId: string) {
+  try {
+    await checkAdmin()
+    const supabaseAdmin = await createAdminClient()
+
+    const { data: existingCat } = await supabaseAdmin
+      .from('categories')
+      .select('cloudinary_public_id')
+      .eq('id', categoryId)
+      .maybeSingle()
+
+    if (existingCat?.cloudinary_public_id) {
+      await cloudinary.uploader.destroy(existingCat.cloudinary_public_id).catch(() => {})
+    }
+
+    const { data: category, error: updateError } = await supabaseAdmin
+      .from('categories')
+      .update({
+        thumbnail_url: null,
+        cloudinary_public_id: null,
+      })
+      .eq('id', categoryId)
+      .select()
+      .single()
+
+    if (updateError) throw new Error(`Database error: ${updateError.message}`)
+
+    revalidatePath('/admin/categories')
+    revalidatePath('/categories')
+    revalidatePath('/')
+
+    await invalidateAfterCategoryThumbnailChange()
+
+    return { success: true, category }
+  } catch (error: any) {
+    console.error('Remove category thumbnail error:', error)
     return { error: error.message }
   }
 }

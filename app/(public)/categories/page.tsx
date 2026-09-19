@@ -7,7 +7,7 @@ import { getCategoriesWithCounts } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'All Categories | Gooner Hub Studio',
+  title: 'Categories',
   description: 'Browse all categories of images.',
   alternates: {
     canonical: '/categories',
@@ -35,8 +35,18 @@ export default async function CategoriesPage() {
       isLoggedIn={!!user}
       isAdmin={isAdmin}
     >
-      <div className="w-full max-w-7xl mx-auto p-4 md:p-8 flex flex-col gap-12">
-      {/* Top Categories Section */}
+      <div className="w-full max-w-7xl mx-auto p-4 md:p-8 flex flex-col gap-10">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Categories</h1>
+            <p className="mt-1 text-sm text-muted-foreground">Browse all image categories and collections</p>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {allCategories.length} {allCategories.length === 1 ? 'category' : 'categories'}
+          </p>
+        </div>
+
+        {/* Top Categories Section */}
       {topCategories.length > 0 && (
         <section>
           <div className="mb-6 flex items-center gap-3">

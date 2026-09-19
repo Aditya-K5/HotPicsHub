@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
-import { Search, Heart, X, Sparkles, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle, Clock } from 'lucide-react'
+import { Search, Heart, X, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle, Clock } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -874,7 +874,7 @@ export function ExploreApp({
             ? 'mb-3 flex flex-wrap items-end justify-between gap-3'
             : 'mb-4 flex flex-wrap items-end justify-between gap-4'
           }>
-          {(query || category || showFavorites) && (
+          {(query || category || showFavorites) ? (
             <div>
               {query && (
                 <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
@@ -885,7 +885,13 @@ export function ExploreApp({
                 {showFavorites ? 'Your Favorites' : query ? `"${query}"` : category}
               </h1>
             </div>
-          )}
+          ) : !headerContent ? (
+            <div>
+              <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                Explore Gallery
+              </h1>
+            </div>
+          ) : null}
 
           <div className="ml-auto flex items-center gap-3">
             {/* Surprise Me button */}
@@ -1085,9 +1091,7 @@ export function AdminDashboard({
             className="flex items-center gap-2 text-sm font-semibold"
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
           >
-            <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-              <Sparkles className="size-4" />
-            </span>
+            <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
             Gooner Hub Studio
           </a>
         </div>
@@ -1114,9 +1118,7 @@ export function AdminDashboard({
             className="flex items-center gap-2 font-semibold"
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
           >
-            <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-              <Sparkles className="size-4" />
-            </span>
+            <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
             Gooner Hub Studio
           </a>
           <nav className="mt-12 flex flex-col gap-2 text-sm">

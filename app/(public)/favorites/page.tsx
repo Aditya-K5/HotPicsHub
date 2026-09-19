@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Favorites — Gooner Hub',
+  title: 'Favorites',
   description: 'Your favorite images.',
   alternates: {
     canonical: '/favorites',

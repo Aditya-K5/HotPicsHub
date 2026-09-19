@@ -1,6 +1,6 @@
 'use client'
 
-import { Sparkles, Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User } from 'lucide-react'
+import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
@@ -51,7 +51,7 @@ function AdminSidebar({ active }: { active: string }) {
   return (
     <aside className="hidden min-h-screen w-64 shrink-0 border-r border-border p-6 md:block">
       <a href="/" className="flex items-center gap-2 font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-        <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-4" /></span>Gooner Hub Studio
+        <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />Gooner Hub Studio
       </a>
       <nav className="mt-12 flex flex-col gap-2 text-sm">
         {adminNav.map((link) => (
@@ -69,7 +69,7 @@ function AdminMobileNav({ active }: { active: string }) {
     <div className="border-b border-border md:hidden">
       <div className="flex items-center p-4">
         <a href="/" className="flex items-center gap-2 text-sm font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-          <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-4" /></span>Gooner Hub Studio
+          <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />Gooner Hub Studio
         </a>
       </div>
       <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">

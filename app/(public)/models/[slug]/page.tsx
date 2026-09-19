@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!model) {
     return {
-      title: 'Model not found — Gooner Hub',
+      title: 'Model Not Found',
       robots: { index: false, follow: false },
     }
   }
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${model.name} — Gooner Hub`,
+    title: model.name,
     description: seoDescription.slice(0, 160),
     alternates: {
       canonical: `/models/${slug}`,

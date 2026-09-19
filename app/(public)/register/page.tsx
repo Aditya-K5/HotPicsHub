@@ -1,2 +1,14 @@
 import { AuthForm } from '@/components/auth-form'
-export default function RegisterPage() { return <AuthForm register /> }
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Create Account',
+  description: 'Create a new Gooner Hub account.',
+  alternates: {
+    canonical: '/register',
+  },
+}
+
+export default function RegisterPage() {
+  return <AuthForm register />
+}

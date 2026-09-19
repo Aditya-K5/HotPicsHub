@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!cat) {
     return {
-      title: 'Category not found — Gooner Hub',
+      title: 'Category Not Found',
       robots: { index: false, follow: false },
     }
   }
 
   return {
-    title: `${cat.name} — Gooner Hub`,
+    title: cat.name,
     description: cat.description || `Browse ${cat.name} images on Gooner Hub.`,
     alternates: {
       canonical: `/categories/${slug}`,

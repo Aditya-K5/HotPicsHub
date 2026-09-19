@@ -20,7 +20,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
-  title: 'Gooner Hub — Visual inspiration, curated',
+  title: {
+    default: 'Gooner Hub — Visual inspiration, curated',
+    template: '%s | Gooner Hub',
+  },
   description: 'Discover, save, and share beautiful images with Gooner Hub.',
   generator: 'v0.app',
   icons: {

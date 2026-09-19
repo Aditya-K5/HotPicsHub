@@ -1,2 +1,14 @@
 import { AuthForm } from '@/components/auth-form'
-export default function LoginPage() { return <AuthForm /> }
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Sign In',
+  description: 'Sign in to your Gooner Hub account.',
+  alternates: {
+    canonical: '/login',
+  },
+}
+
+export default function LoginPage() {
+  return <AuthForm />
+}

@@ -37,6 +37,11 @@ if (missingAdmin.length > 0) {
 }
 
 const nextConfig = {
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '15mb',
+    },
+  },
   images: {
     unoptimized: true,
   },

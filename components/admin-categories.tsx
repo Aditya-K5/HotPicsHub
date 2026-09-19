@@ -1,14 +1,16 @@
 'use client'
 
-import { Sparkles, Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, ImagePlus, CheckCircle2, Grid3x3 } from 'lucide-react'
+import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, ImagePlus, CheckCircle2, Grid3x3 } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
-import { createCategory, updateCategory, uploadCategoryThumbnail, deleteCategory } from '@/lib/actions/taxonomy-actions'
+import { createCategory, updateCategory, uploadCategoryThumbnail, removeCategoryThumbnail, deleteCategory } from '@/lib/actions/taxonomy-actions'
 import { CldImage } from '@/components/ui/cld-image'
 
 type Category = { id: string, name: string, slug: string, thumbnail_url: string | null, is_top_category: boolean }
+
+const MAX_FILE_SIZE_MB = 15
 
 const adminNav = [
   { href: '/admin', label: 'Overview' },
@@ -24,7 +26,7 @@ function AdminSidebar({ active }: { active: string }) {
   return (
     <aside className="hidden min-h-screen w-64 shrink-0 border-r border-border p-6 md:block">
       <a href="/" className="flex items-center gap-2 font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-        <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-4" /></span>Gooner Hub Studio
+        <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />Gooner Hub Studio
       </a>
       <nav className="mt-12 flex flex-col gap-2 text-sm">
         {adminNav.map((link) => (
@@ -42,7 +44,7 @@ function AdminMobileNav({ active }: { active: string }) {
     <div className="border-b border-border md:hidden">
       <div className="flex items-center p-4">
         <a href="/" className="flex items-center gap-2 text-sm font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-          <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-4" /></span>Gooner Hub Studio
+          <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />Gooner Hub Studio
         </a>
       </div>
       <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
@@ -70,23 +72,27 @@ export function AdminCategories({
   
   const [file, setFile] = useState<File | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [removeThumbnail, setRemoveThumbnail] = useState(false)
 
   const [loading, setLoading] = useState<Record<string, boolean>>({})
   const { resolvedTheme } = useTheme()
 
   useEffect(() => {
-    if (!file) {
-      if (editingCategory?.thumbnail_url) {
-        setPreviewUrl(editingCategory.thumbnail_url)
-      } else {
-        setPreviewUrl(null)
-      }
+    if (file) {
+      const url = URL.createObjectURL(file)
+      setPreviewUrl(url)
+      return () => URL.revokeObjectURL(url)
+    }
+    if (removeThumbnail) {
+      setPreviewUrl(null)
       return
     }
-    const url = URL.createObjectURL(file)
-    setPreviewUrl(url)
-    return () => URL.revokeObjectURL(url)
-  }, [file, editingCategory])
+    if (editingCategory?.thumbnail_url) {
+      setPreviewUrl(editingCategory.thumbnail_url)
+    } else {
+      setPreviewUrl(null)
+    }
+  }, [file, editingCategory, removeThumbnail])
 
   function setBusy(id: string, busy: boolean) {
     setLoading(prev => ({ ...prev, [id]: busy }))
@@ -100,7 +106,22 @@ export function AdminCategories({
       event.target.value = ''
       return
     }
+    if (selected.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+      toast.error(`File is too large. Maximum size is ${MAX_FILE_SIZE_MB}MB.`)
+      event.target.value = ''
+      return
+    }
     setFile(selected)
+    setRemoveThumbnail(false)
+    event.target.value = ''
+  }
+
+  function handleRemoveThumbnail(e: React.MouseEvent) {
+    e.preventDefault()
+    e.stopPropagation()
+    setFile(null)
+    setRemoveThumbnail(true)
+    setPreviewUrl(null)
   }
 
   function startEdit(cat: Category) {
@@ -109,6 +130,8 @@ export function AdminCategories({
     setEditSlug(cat.slug)
     setEditIsTopCategory(cat.is_top_category)
     setFile(null)
+    setRemoveThumbnail(false)
+    setPreviewUrl(cat.thumbnail_url || null)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -118,6 +141,8 @@ export function AdminCategories({
     setEditSlug('')
     setEditIsTopCategory(false)
     setFile(null)
+    setRemoveThumbnail(false)
+    setPreviewUrl(null)
   }
 
   async function handleCreate(e: React.FormEvent) {
@@ -127,20 +152,46 @@ export function AdminCategories({
     const id = 'add-category'
     setBusy(id, true)
     
-    // Auto-generate slug
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
-    const res = await createCategory(name, slug, isTopCategory)
-    
-    if (res.error) {
-      toast.error(res.error)
-    } else if (res.category) {
-      const newCat: Category = { ...res.category, thumbnail_url: null, is_top_category: isTopCategory }
-      setCategories(current => [...current, newCat])
-      setCategoryName('')
-      setIsTopCategory(false)
-      toast.success(`Category “${res.category.name}” created`)
+    try {
+      // Auto-generate slug
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
+      const res = await createCategory(name, slug, isTopCategory)
+      
+      if (res.error) {
+        toast.error(res.error)
+        setBusy(id, false)
+        return
+      }
+      
+      if (res.category) {
+        let newCat: Category = { ...res.category, thumbnail_url: null, is_top_category: isTopCategory }
+        
+        if (file) {
+          const form = new FormData()
+          form.append('file', file)
+          const uploadRes = await uploadCategoryThumbnail(res.category.id, form)
+          if (uploadRes.error) {
+            toast.error(`Category created, but thumbnail upload failed: ${uploadRes.error}`)
+          } else if (uploadRes.category) {
+            newCat = { ...newCat, ...uploadRes.category }
+            toast.success(`Category “${res.category.name}” created with thumbnail`)
+          }
+        } else {
+          toast.success(`Category “${res.category.name}” created`)
+        }
+
+        setCategories(current => [...current, newCat])
+        setCategoryName('')
+        setIsTopCategory(false)
+        setFile(null)
+        setRemoveThumbnail(false)
+        setPreviewUrl(null)
+      }
+    } catch (err: any) {
+      toast.error(err.message || 'An unexpected error occurred.')
+    } finally {
+      setBusy(id, false)
     }
-    setBusy(id, false)
   }
 
   async function handleUpdate(e: React.FormEvent) {
@@ -157,47 +208,60 @@ export function AdminCategories({
     const id = 'update-category'
     setBusy(id, true)
     
-    let updatedCat = editingCategory
+    try {
+      let updatedCat = editingCategory
 
-    // 1. Update text/boolean metadata if changed
-    if (name !== editingCategory.name || slug !== editingCategory.slug || editIsTopCategory !== editingCategory.is_top_category) {
-      const res = await updateCategory(editingCategory.id, name, slug, editIsTopCategory)
-      if (res.error) {
-        toast.error(res.error)
-        setBusy(id, false)
-        return
+      // 1. Update text/boolean metadata if changed
+      if (name !== editingCategory.name || slug !== editingCategory.slug || editIsTopCategory !== editingCategory.is_top_category) {
+        const res = await updateCategory(editingCategory.id, name, slug, editIsTopCategory)
+        if (res.error) {
+          toast.error(res.error)
+          setBusy(id, false)
+          return
+        }
+        if (res.category) {
+          updatedCat = { ...updatedCat, ...res.category }
+        }
       }
-      if (res.category) {
-        updatedCat = { ...updatedCat, ...res.category }
-      }
-    }
 
-    // 2. Upload new thumbnail if selected
-    if (file) {
-      const form = new FormData()
-      form.append('file', file)
-      const uploadRes = await uploadCategoryThumbnail(editingCategory.id, form)
-      
-      if (uploadRes.error) {
-        toast.error(uploadRes.error)
-      } else if (uploadRes.category) {
-        updatedCat = { ...updatedCat, ...uploadRes.category }
-        toast.success("Thumbnail uploaded successfully")
+      // 2. Remove thumbnail if requested
+      if (removeThumbnail && !file && editingCategory.thumbnail_url) {
+        const removeRes = await removeCategoryThumbnail(editingCategory.id)
+        if (removeRes.error) {
+          toast.error(`Failed to remove thumbnail: ${removeRes.error}`)
+          setBusy(id, false)
+          return
+        }
+        if (removeRes.category) {
+          updatedCat = { ...updatedCat, ...removeRes.category }
+        }
       }
-    }
 
-    // Update local state
-    setCategories(current => current.map(c => c.id === updatedCat.id ? updatedCat : c))
-    
-    if (!file && name === editingCategory.name && slug === editingCategory.slug && editIsTopCategory === editingCategory.is_top_category) {
-       // no-op
-    } else {
+      // 3. Upload new thumbnail if selected
+      if (file) {
+        const form = new FormData()
+        form.append('file', file)
+        const uploadRes = await uploadCategoryThumbnail(editingCategory.id, form)
+        
+        if (uploadRes.error) {
+          toast.error(`Thumbnail upload failed: ${uploadRes.error}`)
+          setBusy(id, false)
+          return
+        } else if (uploadRes.category) {
+          updatedCat = { ...updatedCat, ...uploadRes.category }
+        }
+      }
+
+      // Update local state
+      setCategories(current => current.map(c => c.id === updatedCat.id ? updatedCat : c))
       toast.success("Category updated successfully")
-    }
 
-    setEditingCategory(null)
-    setFile(null)
-    setBusy(id, false)
+      cancelEdit()
+    } catch (err: any) {
+      toast.error(err.message || 'An unexpected error occurred.')
+    } finally {
+      setBusy(id, false)
+    }
   }
 
   async function handleDeleteCategory(category: Category) {
@@ -237,12 +301,53 @@ export function AdminCategories({
 
               {!editingCategory ? (
                 <form onSubmit={handleCreate} className="flex flex-col gap-4">
-                  <input
-                    value={categoryName}
-                    onChange={e => setCategoryName(e.target.value)}
-                    className="w-full h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
-                    placeholder="New category name"
-                  />
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-sm font-medium text-muted-foreground">Name</label>
+                    <input
+                      value={categoryName}
+                      onChange={e => setCategoryName(e.target.value)}
+                      className="w-full h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
+                      placeholder="New category name"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-sm font-medium text-muted-foreground">Thumbnail (Optional)</label>
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-dashed border-border bg-muted/30">
+                      {previewUrl ? (
+                        <div className="relative w-full h-full group">
+                          <img
+                            src={previewUrl}
+                            alt="Category thumbnail preview"
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                            <label className="cursor-pointer bg-background/90 hover:bg-background text-foreground text-xs font-medium px-3 py-1.5 rounded-lg shadow transition">
+                              Change
+                              <input type="file" accept="image/*" className="sr-only" onChange={handleFileChange} />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={handleRemoveThumbnail}
+                              className="bg-destructive/90 hover:bg-destructive text-destructive-foreground text-xs font-medium px-3 py-1.5 rounded-lg shadow transition"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <label className="group flex h-full w-full cursor-pointer flex-col items-center justify-center p-4 text-center transition hover:bg-muted/60">
+                          <input type="file" accept="image/*" className="sr-only" onChange={handleFileChange} />
+                          <span className="mb-2 grid size-10 place-items-center rounded-2xl bg-background border border-border shadow-sm">
+                            <ImagePlus className="size-4 text-muted-foreground group-hover:text-foreground transition" />
+                          </span>
+                          <p className="font-medium text-sm">Add Thumbnail</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">JPG, PNG, WebP up to {MAX_FILE_SIZE_MB}MB</p>
+                        </label>
+                      )}
+                    </div>
+                  </div>
+
                   <label className="flex items-center gap-2 text-sm text-muted-foreground">
                     <input 
                       type="checkbox" 
@@ -255,29 +360,46 @@ export function AdminCategories({
                   <Button type="submit" disabled={loading['add-category'] || !categoryName.trim()} className="h-11 rounded-xl w-full">
                     {loading['add-category'] ? <Loader2 className="animate-spin size-4" /> : <><Plus className="size-4 mr-2" />Create</>}
                   </Button>
-                  <p className="text-xs text-muted-foreground mt-2 text-center">Select a category from the list to add a thumbnail.</p>
                 </form>
               ) : (
                 <form onSubmit={handleUpdate} className="flex flex-col gap-4">
                   
-                  <label className="group flex min-h-48 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/30 p-4 text-center transition hover:border-foreground/40 hover:bg-muted/60 overflow-hidden relative">
-                    <input type="file" accept="image/*" className="sr-only" onChange={handleFileChange} />
-                    {previewUrl ? (
-                      <>
-                        <CldImage src={previewUrl} alt="Preview" fill sizes="(max-width: 768px) 100vw, 33vw" className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity" />
-                        <div className="z-10 bg-background/80 backdrop-blur px-3 py-1.5 rounded-lg border border-border shadow-sm font-medium text-sm">
-                          Click to replace
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-sm font-medium text-muted-foreground">Thumbnail</label>
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-dashed border-border bg-muted/30">
+                      {previewUrl ? (
+                        <div className="relative w-full h-full group">
+                          <img
+                            src={previewUrl}
+                            alt="Category thumbnail preview"
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                            <label className="cursor-pointer bg-background/90 hover:bg-background text-foreground text-xs font-medium px-3 py-1.5 rounded-lg shadow transition">
+                              Change
+                              <input type="file" accept="image/*" className="sr-only" onChange={handleFileChange} />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={handleRemoveThumbnail}
+                              className="bg-destructive/90 hover:bg-destructive text-destructive-foreground text-xs font-medium px-3 py-1.5 rounded-lg shadow transition"
+                            >
+                              Remove
+                            </button>
+                          </div>
                         </div>
-                      </>
-                    ) : (
-                      <>
-                        <span className="mb-2 grid size-10 place-items-center rounded-2xl bg-background border border-border shadow-sm">
-                          <ImagePlus className="size-4" />
-                        </span>
-                        <p className="font-medium text-sm">Add Thumbnail</p>
-                      </>
-                    )}
-                  </label>
+                      ) : (
+                        <label className="group flex h-full w-full cursor-pointer flex-col items-center justify-center p-4 text-center transition hover:bg-muted/60">
+                          <input type="file" accept="image/*" className="sr-only" onChange={handleFileChange} />
+                          <span className="mb-2 grid size-10 place-items-center rounded-2xl bg-background border border-border shadow-sm">
+                            <ImagePlus className="size-4 text-muted-foreground group-hover:text-foreground transition" />
+                          </span>
+                          <p className="font-medium text-sm">Add Thumbnail</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">JPG, PNG, WebP up to {MAX_FILE_SIZE_MB}MB</p>
+                        </label>
+                      )}
+                    </div>
+                  </div>
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-sm font-medium text-muted-foreground">Name</label>
