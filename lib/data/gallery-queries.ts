@@ -111,6 +111,10 @@ export interface ModelListItem {
   thumbnail_url: string | null
   description: string | null
   image_count: number
+  pornhub_rank?: number | null
+  pornhub_views?: number | null
+  pornhub_slug?: string | null
+  rank_updated_at?: string | null
 }
 
 export interface ModelDetailItem {
@@ -120,6 +124,10 @@ export interface ModelDetailItem {
   thumbnail_url: string | null
   description: string | null
   created_at: string | null
+  pornhub_rank?: number | null
+  pornhub_views?: number | null
+  pornhub_slug?: string | null
+  rank_updated_at?: string | null
 }
 
 export interface CategoryListItem extends CategoryRef {
@@ -242,7 +250,7 @@ export async function fetchModelsWithCounts(): Promise<ModelListItem[]> {
 
   const { data: models, error } = await supabase
     .from('models')
-    .select('id, name, slug, thumbnail_url, description')
+    .select('id, name, slug, thumbnail_url, description, pornhub_rank, pornhub_views, pornhub_slug, rank_updated_at')
     .order('name')
   if (error) throw new Error(`Failed to load models: ${error.message}`)
   if (!models || models.length === 0) return []
@@ -266,7 +274,7 @@ export async function fetchModelBySlug(slug: string): Promise<ModelDetailItem | 
   const supabase = createPublicClient()
   const { data, error } = await supabase
     .from('models')
-    .select('id, name, slug, thumbnail_url, description, created_at')
+    .select('id, name, slug, thumbnail_url, description, created_at, pornhub_rank, pornhub_views, pornhub_slug, rank_updated_at')
     .eq('slug', slug)
     .single()
 

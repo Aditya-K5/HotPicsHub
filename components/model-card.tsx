@@ -11,7 +11,10 @@ export type ModelCardData = {
   thumbnail_url: string | null
   description?: string | null
   image_count: number
-  rank?: number
+  rank?: number | null
+  pornhub_rank?: number | null
+  pornhub_views?: number | null
+  pornhub_slug?: string | null
   is_verified?: boolean
 }
 
@@ -45,24 +48,44 @@ export function VerifiedBadge({ className = 'size-3.5 sm:size-4' }: { className?
 }
 
 export function ModelCard({ model }: { model: ModelCardData }) {
-  const isTopRank = typeof model.rank === 'number' && model.rank <= 3
+  const displayedRank = model.rank ?? model.pornhub_rank
+  const isGold = displayedRank === 1
+  const isSilver = displayedRank === 2
+  const isBronze = displayedRank === 3
 
   return (
     <Link
       href={`/models/${model.slug}`}
       className="group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[3/4] border border-border/40 transition-all duration-300 hover:border-foreground/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-      aria-label={`${model.name}${model.rank ? ` (Rank #${model.rank})` : ''} — ${model.image_count} photos`}
+      aria-label={`${model.name}${displayedRank ? ` (Rank #${displayedRank})` : ''} — ${model.image_count} photos`}
     >
-      {/* Rank Badge — frosted glass blur badge */}
-      {typeof model.rank === 'number' && (
-        <div
-          className={`absolute top-2 left-2 z-10 flex items-center rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold tracking-tight shadow-lg backdrop-blur-md border transition-transform group-hover:scale-105 ${
-            isTopRank
-              ? 'bg-black/80 text-white border-white/30 ring-1 ring-white/20 font-black'
-              : 'bg-black/65 text-white/90 border-white/15'
-          }`}
-        >
-          #{model.rank}
+      {/* Rank Badge — consecutive site rank with gold/silver/bronze medals + global PH rank tag */}
+      {typeof displayedRank === 'number' && (
+        <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
+          <div
+            className={`flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] tracking-tight backdrop-blur-md border transition-transform group-hover:scale-105 ${
+              isGold
+                ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-black border-yellow-200/90 font-black shadow-lg shadow-amber-500/25'
+                : isSilver
+                ? 'bg-gradient-to-r from-slate-200 to-gray-300 text-slate-950 border-white font-black shadow-lg shadow-slate-400/20'
+                : isBronze
+                ? 'bg-gradient-to-r from-amber-700 to-amber-600 text-white border-amber-400/70 font-black shadow-lg shadow-amber-900/25'
+                : 'bg-black/75 text-white/90 border-white/15 font-bold shadow-md'
+            }`}
+            title={`Site Rank #${displayedRank}${model.pornhub_rank ? ` (Pornhub #${model.pornhub_rank})` : ''}`}
+          >
+            {isGold && <span>👑</span>}
+            <span>#{displayedRank}</span>
+          </div>
+
+          {typeof model.pornhub_rank === 'number' && (
+            <div
+              className="flex items-center rounded-md px-1.5 py-0.5 text-[9px] font-semibold tracking-tight backdrop-blur-md bg-black/60 text-white/75 border border-white/10"
+              title={`Official Pornhub Leaderboard Rank #${model.pornhub_rank}`}
+            >
+              PH #{model.pornhub_rank}
+            </div>
+          )}
         </div>
       )}
 
@@ -93,7 +116,7 @@ export function ModelCard({ model }: { model: ModelCardData }) {
           </p>
           <VerifiedBadge className="size-3.5 sm:size-4" />
         </div>
-        <div className="flex items-center justify-between text-white/75 text-[11px] sm:text-xs font-medium mt-0.5 sm:mt-1">
+        <div className="text-white/75 text-[11px] sm:text-xs font-medium mt-0.5 sm:mt-1">
           <span>
             {model.image_count === 0
               ? 'No photos'
@@ -101,11 +124,6 @@ export function ModelCard({ model }: { model: ModelCardData }) {
               ? '1 Photo'
               : `${model.image_count.toLocaleString()} Photos`}
           </span>
-          {typeof model.rank === 'number' && (
-            <span className="text-[10px] sm:text-[11px] text-white/50 font-sans">
-              Rank #{model.rank}
-            </span>
-          )}
         </div>
       </div>
     </Link>

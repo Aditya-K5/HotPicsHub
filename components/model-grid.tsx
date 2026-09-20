@@ -13,11 +13,20 @@ export function ModelGrid({ models: initialModels }: { models: ModelCardData[] }
   const [selectedLetter, setSelectedLetter] = useState('ALL')
   const [sortBy, setSortBy] = useState<SortOption>('popular')
 
-  // Calculate base rankings based on image_count (Most Popular on PornHub)
+  // Calculate base rankings based on pornhub_rank, falling back to image_count
   const rankedModels = useMemo(() => {
-    // Sort copy by image_count descending to assign natural rank
-    const sortedByPopularity = [...initialModels].sort((a, b) => b.image_count - a.image_count)
-    return sortedByPopularity.map((model, idx) => ({
+    // Models with official pornhub_rank come first in numerical order (1..N)
+    // Followed by unranked models sorted by image_count descending
+    const sorted = [...initialModels].sort((a, b) => {
+      const aRank = a.pornhub_rank
+      const bRank = b.pornhub_rank
+      if (aRank != null && bRank != null) return aRank - bRank
+      if (aRank != null) return -1
+      if (bRank != null) return 1
+      return b.image_count - a.image_count
+    })
+
+    return sorted.map((model, idx) => ({
       ...model,
       rank: idx + 1,
     }))
@@ -48,12 +57,25 @@ export function ModelGrid({ models: initialModels }: { models: ModelCardData[] }
     // 3. Sorting
     switch (sortBy) {
       case 'popular':
-        // Default: ordered by rank (popularity)
-        result.sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
+        // Default: ordered by PornHub verified rank (ascending)
+        result.sort((a, b) => {
+          const aRank = a.pornhub_rank
+          const bRank = b.pornhub_rank
+          if (aRank != null && bRank != null) return aRank - bRank
+          if (aRank != null) return -1
+          if (bRank != null) return 1
+          return b.image_count - a.image_count
+        })
         break
       case 'trending':
-        // Trending: models with photos sorted by name length / pseudo-trending
-        result.sort((a, b) => (b.name.length * 3 + b.image_count) - (a.name.length * 3 + a.image_count))
+        // Trending: Models with high views or recent engagement + photo catalog
+        result.sort((a, b) => {
+          const aViews = a.pornhub_views ?? (a.pornhub_rank ? (1000 - a.pornhub_rank) * 1_000_000 : 0)
+          const bViews = b.pornhub_views ?? (b.pornhub_rank ? (1000 - b.pornhub_rank) * 1_000_000 : 0)
+          const aScore = (aViews / 10_000_000) + (a.image_count * 5)
+          const bScore = (bViews / 10_000_000) + (b.image_count * 5)
+          return bScore - aScore
+        })
         break
       case 'photos':
         result.sort((a, b) => b.image_count - a.image_count)

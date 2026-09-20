@@ -62,6 +62,9 @@ export default async function PornstarDirectoryPage() {
     description: m.description,
     thumbnail_url: m.thumbnail_url,
     image_count: m.image_count,
+    pornhub_rank: m.pornhub_rank,
+    pornhub_views: m.pornhub_views,
+    pornhub_slug: m.pornhub_slug,
   }))
 
   const jsonLd = {
