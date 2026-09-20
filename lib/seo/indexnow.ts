@@ -89,57 +89,63 @@ export async function submitUrlsToIndexNow(rawUrls: string[]): Promise<IndexNowR
     urlList: batch,
   }
 
-  try {
-    const response = await fetch(INDEXNOW_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-      },
-      body: JSON.stringify(payload),
-    })
+  const endpoints = [
+    { name: 'IndexNow Global', url: 'https://api.indexnow.org/indexnow' },
+    { name: 'Yandex IndexNow Gateway', url: 'https://yandex.com/indexnow' },
+  ]
 
-    // IndexNow responds with 200 (OK) or 202 (Accepted) on success
-    const isSuccess = response.status === 200 || response.status === 202
+  let lastError = ''
+  let lastStatus = 500
 
-    let responseBody = ''
+  for (const endpoint of endpoints) {
     try {
-      responseBody = await response.text()
-    } catch {
-      // Ignore text read error
-    }
+      const response = await fetch(endpoint.url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+        },
+        body: JSON.stringify(payload),
+      })
 
-    if (isSuccess) {
-      console.log(`[IndexNow] Successfully submitted ${batch.length} URLs (status ${response.status})`)
-      return {
-        success: true,
-        status: response.status,
-        submittedCount: batch.length,
-        message:
-          response.status === 200
-            ? `Successfully submitted ${batch.length} URLs to IndexNow.`
-            : `Accepted by IndexNow (${batch.length} URLs queued for indexing).`,
-        urls: batch,
+      const isSuccess = response.status === 200 || response.status === 202
+
+      let responseBody = ''
+      try {
+        responseBody = await response.text()
+      } catch {
+        // Ignore text read error
       }
-    } else {
-      console.warn(`[IndexNow] Submission returned status ${response.status}: ${responseBody}`)
-      return {
-        success: false,
-        status: response.status,
-        submittedCount: 0,
-        message: `IndexNow returned status ${response.status}: ${responseBody || 'Submission rejected'}`,
-        error: responseBody,
-        urls: batch,
+
+      if (isSuccess) {
+        console.log(`[IndexNow] Successfully submitted ${batch.length} URLs via ${endpoint.name} (status ${response.status})`)
+        return {
+          success: true,
+          status: response.status,
+          submittedCount: batch.length,
+          message:
+            response.status === 200
+              ? `Successfully submitted ${batch.length} URLs to IndexNow via ${endpoint.name}.`
+              : `Accepted by IndexNow via ${endpoint.name} (${batch.length} URLs queued for indexing across Bing, Yandex & Seznam).`,
+          urls: batch,
+        }
+      } else {
+        console.warn(`[IndexNow] ${endpoint.name} returned status ${response.status}: ${responseBody}`)
+        lastStatus = response.status
+        lastError = responseBody
       }
+    } catch (err: any) {
+      console.error(`[IndexNow] ${endpoint.name} submission failed:`, err)
+      lastError = err?.message || 'Network error'
     }
-  } catch (err: any) {
-    console.error('[IndexNow] Submission failed:', err)
-    return {
-      success: false,
-      status: 500,
-      submittedCount: 0,
-      message: err?.message || 'Network failure while submitting to IndexNow',
-      error: err?.message,
-    }
+  }
+
+  return {
+    success: false,
+    status: lastStatus,
+    submittedCount: 0,
+    message: `IndexNow returned status ${lastStatus}: ${lastError || 'Submission rejected'}`,
+    error: lastError,
+    urls: batch,
   }
 }
 

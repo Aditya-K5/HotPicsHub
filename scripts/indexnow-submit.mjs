@@ -57,7 +57,7 @@ async function run() {
     console.log(`   Fallback to core URLs: ${err.message}`)
   }
 
-  console.log(`\n3. Submitting ${urlList.length} URLs to IndexNow (${ENDPOINT})...`)
+  console.log(`\n3. Submitting ${urlList.length} URLs to IndexNow network...`)
   const payload = {
     host: HOST,
     key: INDEXNOW_KEY,
@@ -65,24 +65,34 @@ async function run() {
     urlList: urlList.slice(0, 10000),
   }
 
-  try {
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-      },
-      body: JSON.stringify(payload),
-    })
+  const endpoints = [
+    { name: 'IndexNow Global (api.indexnow.org)', url: 'https://api.indexnow.org/indexnow' },
+    { name: 'Yandex IndexNow Gateway (yandex.com)', url: 'https://yandex.com/indexnow' },
+  ]
 
-    const bodyText = await res.text()
-    console.log(`   HTTP Status: ${res.status}`)
-    if (res.status === 200 || res.status === 202) {
-      console.log(`   ✅ Success! URLs successfully accepted by IndexNow for indexing.`)
-    } else {
-      console.log(`   Response: ${bodyText}`)
+  for (const ep of endpoints) {
+    try {
+      console.log(`\n   Attempting ${ep.name}...`)
+      const res = await fetch(ep.url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+        },
+        body: JSON.stringify(payload),
+      })
+
+      const bodyText = await res.text()
+      console.log(`   HTTP Status: ${res.status}`)
+      if (res.status === 200 || res.status === 202) {
+        console.log(`   ✅ Success! URLs successfully accepted by ${ep.name}.`)
+        console.log(`   (IndexNow network shares submissions with Bing, Yandex, Seznam, and Naver).`)
+        break
+      } else {
+        console.log(`   Response: ${bodyText}`)
+      }
+    } catch (err) {
+      console.error(`   ❌ Failed: ${err.message}`)
     }
-  } catch (err) {
-    console.error(`   ❌ Failed: ${err.message}`)
   }
 
   console.log('='.repeat(60))
