@@ -105,7 +105,7 @@ export function AuthForm({ register = false }: AuthFormProps) {
                   <input
                     type={showPassword ? 'text' : 'password'}
                     name="password"
-                    className="h-11 rounded-xl border border-input bg-background px-3 pr-10 outline-none focus:ring-4 focus:ring-ring/10"
+                    className="h-11 w-full rounded-xl border border-input bg-background px-3 pr-10 outline-none focus:ring-4 focus:ring-ring/10"
                     placeholder="••••••••"
                     required
                     autoComplete={register ? 'new-password' : 'current-password'}

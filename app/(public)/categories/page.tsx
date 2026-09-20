@@ -99,7 +99,7 @@ export default async function CategoriesPage() {
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Categories' }]} />
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+              <h1 className="text-2xl font-semibold tracking-tight md:text-3xl lg:text-4xl">
                 Top Porn Categories & Nude Image Galleries
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -119,7 +119,7 @@ export default async function CategoriesPage() {
                 <Flame className="size-6 text-orange-500" fill="currentColor" />
               </div>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                 {topCategories.map((category) => (
                   <CategoryCard key={category.id} category={category} />
                 ))}
@@ -135,7 +135,7 @@ export default async function CategoriesPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
               {allCategories.map((category) => (
                 <CategoryCard key={category.id} category={category} />
               ))}

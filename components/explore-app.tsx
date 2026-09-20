@@ -768,7 +768,7 @@ export function ExploreApp({
               }}
               onKeyDown={handleSearchKeyDown}
               placeholder="Search images..."
-              className="h-10 w-full rounded-lg border border-border bg-muted/50 pl-10 pr-16 text-sm outline-none transition placeholder:text-muted-foreground/70 hover:border-foreground/15 focus:border-foreground/25 focus:bg-background focus:ring-4 focus:ring-ring/10"
+              className="h-10 w-full rounded-lg border border-border bg-muted/50 pl-10 pr-4 sm:pr-16 text-sm outline-none transition placeholder:text-muted-foreground/70 hover:border-foreground/15 focus:border-foreground/25 focus:bg-background focus:ring-4 focus:ring-ring/10"
             />
 
             {/* Keyboard shortcut hint (hidden on mobile) */}
@@ -924,8 +924,8 @@ export function ExploreApp({
               }>
               {/* ── Results header ─────────────────────────────────────── */}
           <div className={compactHeader
-            ? 'mb-3 flex flex-wrap items-end justify-between gap-3'
-            : 'mb-4 flex flex-wrap items-end justify-between gap-4'
+            ? 'mb-3 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-3'
+            : 'mb-4 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-3 sm:gap-4'
           }>
           {(query || category || showFavorites) ? (
             <div>
@@ -1057,7 +1057,7 @@ export function ExploreApp({
                         <Link
                           href={`/models/${image.model_slug}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="rounded-md bg-background/85 backdrop-blur px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[100px]"
+                          className="rounded-md bg-background/85 backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
                         >
                           {image.model_name}
                         </Link>

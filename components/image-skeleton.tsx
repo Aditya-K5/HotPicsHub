@@ -53,13 +53,7 @@ export function ImageGridSkeleton({ count = 12 }: { count?: number }) {
 // ---------------------------------------------------------------------------
 export function ModelCardSkeleton() {
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-border/30 bg-card">
-      <Skeleton className="w-full rounded-none rounded-t-2xl" style={{ aspectRatio: '3/4' }} />
-      <div className="flex flex-col gap-2 p-3">
-        <Skeleton className="h-4 w-3/4" />
-        <Skeleton className="h-3 w-1/3" />
-      </div>
-    </div>
+    <Skeleton className="w-full rounded-xl" style={{ aspectRatio: '3/4' }} />
   )
 }
 
@@ -68,10 +62,7 @@ export function ModelCardSkeleton() {
 // ---------------------------------------------------------------------------
 export function ModelGridSkeleton({ count = 12 }: { count?: number }) {
   return (
-    <div
-      className="grid gap-4 sm:gap-5"
-      style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))' }}
-    >
+    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
       {Array.from({ length: count }).map((_, i) => (
         <ModelCardSkeleton key={i} />
       ))}

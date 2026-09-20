@@ -440,7 +440,7 @@ export function ImageViewerModal({
         className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain md:flex-row md:overflow-y-hidden ${contentClass}`}
       >
         {/* LEFT — current image (~45% of the screen on desktop) */}
-        <div className="relative flex h-[48vh] shrink-0 items-center justify-center overflow-hidden border-b border-white/10 bg-black/40 md:h-auto md:w-[46%] md:border-b-0 md:border-r">
+        <div className="relative flex h-[55vh] shrink-0 items-center justify-center overflow-hidden border-b border-white/10 bg-black/40 md:h-auto md:w-[46%] md:border-b-0 md:border-r">
           {/* Instagram-style vertical action rail (desktop, right side) */}
           <div className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full bg-black/40 py-2 backdrop-blur-sm md:flex md:right-4">
             {actionButtons(true)}
@@ -451,7 +451,7 @@ export function ImageViewerModal({
             onClick={goPrev}
             disabled={!hasPrev}
             aria-label="Previous image"
-            className={`absolute left-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:left-4 md:size-12 ${
+            className={`absolute left-3 z-10 grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:left-4 ${
               hasPrev ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
           >
@@ -478,7 +478,7 @@ export function ImageViewerModal({
               height={image.height || 1080}
               sizes="(max-width: 768px) 100vw, 46vw"
               priority
-              className={`block max-h-[calc(48vh-56px)] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl md:max-h-[calc(100vh-130px)] ${
+              className={`block max-h-[calc(55vh-56px)] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl md:max-h-[calc(100vh-130px)] ${
                 imageLoaded ? 'opacity-100' : 'opacity-0'
               }`}
               onLoad={() => setImageLoaded(true)}
@@ -490,7 +490,7 @@ export function ImageViewerModal({
             onClick={goNext}
             disabled={!hasNext}
             aria-label="Next image"
-            className={`absolute right-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-24 md:size-12 ${
+            className={`absolute right-3 z-10 grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-24 ${
               hasNext ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
           >
@@ -500,7 +500,7 @@ export function ImageViewerModal({
           {/* Title + category/model overlay (replaces the old bottom info panel) */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-3 pt-10 md:px-6">
             <div className="flex items-end justify-between gap-3">
-              <h2 className="min-w-0 truncate text-sm font-semibold text-white">
+              <h2 className="min-w-0 line-clamp-2 md:truncate text-sm font-semibold text-white">
                 {image.title}
               </h2>
               <div className="pointer-events-auto flex shrink-0 items-center gap-2">

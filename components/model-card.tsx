@@ -17,42 +17,38 @@ export function ModelCard({ model }: { model: ModelCardData }) {
   return (
     <Link
       href={`/models/${model.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-card transition-all duration-200 hover:border-foreground/15 hover:shadow-lg hover:-translate-y-0.5"
+      className="group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[3/4] transition-transform hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       aria-label={`${model.name} — ${model.image_count} images`}
     >
-      {/* Thumbnail */}
-      <div
-        className="relative w-full overflow-hidden bg-muted"
-        style={{ aspectRatio: '3 / 4' }}
-      >
-        {model.thumbnail_url ? (
-          <CldImage
-            src={model.thumbnail_url}
-            alt={model.name}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.05]"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <User className="size-14 text-muted-foreground/30" />
-          </div>
-        )}
-        {/* Gradient overlay */}
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
-      </div>
+      {model.thumbnail_url ? (
+        <CldImage
+          src={model.thumbnail_url}
+          alt={model.name}
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground/50 bg-card border border-border/50">
+          <User className="size-10 mb-1" />
+          <span className="text-xs uppercase tracking-widest font-medium opacity-50">No Image</span>
+        </div>
+      )}
 
-      {/* Info */}
-      <div className="flex flex-col gap-0.5 p-3">
-        <p className="truncate text-sm font-semibold leading-snug text-foreground">
+      {/* Gradient overlay for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
+
+      {/* Content at the bottom — PornHub-style name overlay */}
+      <div className="absolute bottom-0 left-0 p-3 sm:p-4 w-full">
+        <p className="text-white font-bold text-sm sm:text-base truncate drop-shadow-sm">
           {model.name}
         </p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-white/80 text-xs font-medium mt-0.5">
           {model.image_count === 0
             ? 'No images'
             : model.image_count === 1
-            ? '1 image'
-            : `${model.image_count} images`}
+            ? '1 Image'
+            : `${model.image_count.toLocaleString()} Images`}
         </p>
       </div>
     </Link>

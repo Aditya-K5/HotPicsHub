@@ -290,7 +290,8 @@ export default async function ModelPage({ params }: Props) {
                 View all →
               </Link>
             </div>
-            <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none">
+            <div className="relative">
+              <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none" style={{ maskImage: 'linear-gradient(to right, black calc(100% - 48px), transparent)', WebkitMaskImage: 'linear-gradient(to right, black calc(100% - 48px), transparent)' }}>
               {relatedModels.map((rm) => (
                 <Link
                   key={rm.id}
@@ -316,6 +317,7 @@ export default async function ModelPage({ params }: Props) {
                   </span>
                 </Link>
               ))}
+            </div>
             </div>
           </div>
         )}

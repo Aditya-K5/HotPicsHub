@@ -218,12 +218,12 @@ export function ModelGallery({
       </div>
 
       {/* Masonry gallery — identical to ExploreApp */}
-      <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-5 xl:columns-4">
+      <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4">
         {renderedImages.map((image, idx) => (
           <article
             key={image.id}
             data-idx={idx}
-            className="group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 transition-colors duration-200 hover:border-foreground/15 md:mb-5"
+            className="group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 transition-colors duration-200 hover:border-foreground/15 md:mb-4"
           >
             <button
               onClick={() => handleOpenImage(image)}

@@ -21,12 +21,7 @@ export function ModelGrid({ models }: { models: ModelCardData[] }) {
   }
 
   return (
-    <div
-      className="grid gap-4 sm:gap-5"
-      style={{
-        gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
-      }}
-    >
+    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
       {models.map((model) => (
         <ModelCard key={model.id} model={model} />
       ))}
