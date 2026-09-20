@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
 import { JsonLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
-  title: 'Top Pornstars, Models & NSFW Babes - Nude Pics Directory | GoonerHub',
+  title: 'Top Pornstars, Models & NSFW Babes - Nude Pics Directory',
   description: 'Browse full profiles and high-resolution nude photos of top pornstars, erotic models, and influencers in full HD on GoonerHub.',
   alternates: {
     canonical: 'https://gooner-hub.vercel.app/models',

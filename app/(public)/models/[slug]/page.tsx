@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     seoDescription = `${model.name} nude pics & bio stats (${statsStr}). ${seoDescription}`
   }
 
-  const title = `${model.name} Nude Pics & Naked Photos - Hot XXX Galleries | GoonerHub`
+  const title = `${model.name} Nude Pics & Naked Photos - Hot XXX Galleries`
   const description = seoDescription.slice(0, 160)
   const imageUrl = model.thumbnail_url || '/og-image.png'
 

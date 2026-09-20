@@ -9,7 +9,7 @@ import type { Metadata } from 'next'
 import { JsonLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
-  title: 'Top Porn Categories & Nude Image Galleries | GoonerHub',
+  title: 'Top Porn Categories & Nude Image Galleries',
   description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
   alternates: {
     canonical: 'https://gooner-hub.vercel.app/categories',

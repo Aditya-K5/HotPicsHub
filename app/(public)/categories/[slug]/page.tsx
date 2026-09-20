@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
-  const title = `${cat.name} Porn Pics - Free ${cat.name} Sex Photos & Nude Images | GoonerHub`
+  const title = `${cat.name} Porn Pics - Free ${cat.name} Sex Photos & Nude Images`
   const description = cat.description || `Browse the best ${cat.name} porn pics and high-resolution sex photos for free on GoonerHub. Updated daily with top models and galleries.`
   const imageUrl = cat.thumbnail_url || '/og-image.png'
 

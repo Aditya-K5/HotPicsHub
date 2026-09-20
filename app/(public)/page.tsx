@@ -9,7 +9,9 @@ import type { Metadata } from 'next'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
+  title: {
+    absolute: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
+  },
   description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
   alternates: {
     canonical: 'https://gooner-hub.vercel.app/',
