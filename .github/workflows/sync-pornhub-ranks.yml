@@ -1,0 +1,49 @@
+name: Sync Pornhub Performer Rankings (Backup Runner)
+
+# Secondary / Backup Runner for Pornhub Performer Ranking Sync
+# Note: Primary weekly sync is scheduled via Vercel Cron (see vercel.json).
+# This GitHub Actions workflow provides an on-demand manual trigger and USA cloud runner backup
+# to prevent wasting GitHub Actions build minutes and avoid duplicate Sunday runs.
+
+on:
+  # Allow manual 1-click trigger from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      force_benchmark:
+        description: 'Force using static Top-100 seed fallback instead of live scrape'
+        type: boolean
+        default: false
+
+  # (Optional) Uncomment below if you ever wish to re-enable automated Sunday schedule on GitHub:
+  # schedule:
+  #   - cron: '0 3 * * 0' # Sunday at 03:00 UTC
+
+jobs:
+  sync:
+    name: Sync Pornhub Performer Rankings (USA Cloud Runner)
+    # GitHub hosted runner executes in USA Azure data centers (unblocked access to Pornhub)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Ranking Sync Script
+        run: |
+          if [ "${{ github.event.inputs.force_benchmark }}" = "true" ]; then
+            npm run sync:ranks -- --benchmark
+          else
+            npm run sync:ranks
+          fi
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
