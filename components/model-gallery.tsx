@@ -227,12 +227,12 @@ export function ModelGallery({
           >
             <button
               onClick={() => handleOpenImage(image)}
-              aria-label={`View ${image.title}`}
+              aria-label={`View ${image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} nude photo #${idx + 1}`}`}
               className="block w-full p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
             >
               <CldImage
                 src={image.src}
-                alt={image.title}
+                alt={image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} Nude Sex Photo #${idx + 1}`}
                 width={image.width || 600}
                 height={image.height || 800}
                 sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"

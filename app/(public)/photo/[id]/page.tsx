@@ -100,7 +100,8 @@ export default async function PhotoDetailPage({ params }: Props) {
 
   const breadcrumbItems = [
     { name: 'Home', href: '/' },
-    ...(catSlug ? [{ name: `${catName} Pics`, href: `/categories/${catSlug}` }] : []),
+    { name: 'Categories', href: '/categories' },
+    ...(catSlug ? [{ name: `${catName}`, href: `/categories/${catSlug}` }] : []),
     ...(modelSlug ? [{ name: modelName || 'Model', href: `/models/${modelSlug}` }] : []),
     { name: `Photo #${image.id.slice(0, 8)}` },
   ]
@@ -355,7 +356,7 @@ export default async function PhotoDetailPage({ params }: Props) {
                   >
                     <CldImage
                       src={rel.image_url}
-                      alt={rel.title || `${catName} photo`}
+                      alt={rel.title || `${modelName ? `${modelName} - ` : ''}${catName} Sex Photo & HD Nude Pic`}
                       width={rel.width || 400}
                       height={rel.height || 600}
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
@@ -364,7 +365,7 @@ export default async function PhotoDetailPage({ params }: Props) {
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2 opacity-0 transition group-hover:opacity-100">
                       <p className="text-[11px] font-medium text-white truncate">
-                        {rel.title || `${catName} photo`}
+                        {rel.title || `${modelName ? `${modelName} - ` : ''}${catName} Photo`}
                       </p>
                     </div>
                   </Link>

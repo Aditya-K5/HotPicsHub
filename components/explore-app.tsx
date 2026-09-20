@@ -1103,12 +1103,12 @@ export function ExploreApp({
                     event.preventDefault()
                     handleOpenImage(image)
                   }}
-                  aria-label={`View ${image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'GoonerHub'} porn photo`}`}
+                  aria-label={`View ${image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}`}
                   className="block w-full cursor-pointer p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
                 >
                   <CldImage
                     src={image.src}
-                    alt={image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'GoonerHub'} porn photo`}
+                    alt={image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
                     width={image.width || 600}
                     height={image.height || 800}
                     sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"

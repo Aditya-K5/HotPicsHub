@@ -135,5 +135,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }))
 
-  return [...staticRoutes, ...categoryRoutes, ...modelRoutes, ...tagRoutes]
+  const photoRoutes: MetadataRoute.Sitemap = (allImages || [])
+    .filter((img) => Boolean(img.id))
+    .map((img) => ({
+      url: `${baseUrl}/photo/${img.id}`,
+      lastModified: img.created_at ? new Date(img.created_at) : currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+      images: img.image_url ? [img.image_url] : undefined,
+    }))
+
+  return [
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...modelRoutes,
+    ...tagRoutes,
+    ...photoRoutes,
+  ]
 }

@@ -88,8 +88,22 @@ export const metadata: Metadata = {
       },
     ],
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+      'max-snippet': -1,
+    },
+  },
   verification: {
     google: 'J91uge7u66HcH8r8lvvektOtxzKgx4f4ntwjKTt7lf0',
+    other: {
+      'msvalidate.01': process.env.BING_SITE_VERIFICATION || '3e25a933780c41c1b84ffa40e20ff6f2',
+    },
   },
 }
 

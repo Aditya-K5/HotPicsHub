@@ -473,7 +473,7 @@ export function ImageViewerModal({
             <CldImage
               key={image.id}
               src={image.src}
-              alt={image.title}
+              alt={image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
               width={image.width || 1920}
               height={image.height || 1080}
               sizes="(max-width: 768px) 100vw, 46vw"
@@ -567,13 +567,13 @@ export function ImageViewerModal({
                     <button
                       key={rel.id}
                       onClick={() => goTo(relIdx)}
-                      aria-label={`View ${rel.title}`}
-                      title={rel.title}
+                      aria-label={`View ${rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} sex photo`}`}
+                      title={rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}
                       className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 outline-none transition hover:border-white/40 focus-visible:ring-2 focus-visible:ring-white/50"
                     >
                       <CldImage
                         src={rel.src}
-                        alt={rel.title}
+                        alt={rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}
                         width={rel.width || 600}
                         height={rel.height || 800}
                         sizes="(max-width: 768px) 45vw, 18vw"
@@ -581,7 +581,7 @@ export function ImageViewerModal({
                         loading="lazy"
                       />
                       <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/80 to-transparent px-2 pb-1.5 pt-6 text-left text-[11px] text-white/85 opacity-0 transition group-hover:opacity-100">
-                        {rel.title}
+                        {rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'}`}
                       </span>
                     </button>
                   )
