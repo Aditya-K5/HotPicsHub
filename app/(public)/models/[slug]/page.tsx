@@ -189,8 +189,8 @@ export default async function ModelPage({ params }: Props) {
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Models',
-            item: 'https://gooner-hub.vercel.app/models',
+            name: 'Pornstars',
+            item: 'https://gooner-hub.vercel.app/pornstar',
           },
           {
             '@type': 'ListItem',
@@ -223,7 +223,7 @@ export default async function ModelPage({ params }: Props) {
         <Breadcrumbs
           items={[
             { name: 'Home', href: '/' },
-            { name: 'Models', href: '/models' },
+            { name: 'Pornstars', href: '/pornstar' },
             { name: `${model.name} Nude Pics` },
           ]}
           className="mb-4"

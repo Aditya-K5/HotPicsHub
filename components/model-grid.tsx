@@ -142,7 +142,7 @@ export function ModelGrid({ models: initialModels }: { models: ModelCardData[] }
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search models..."
+              placeholder="Search pornstars..."
               className="h-9 w-full rounded-lg border border-border/70 bg-background/80 pl-8 pr-8 text-xs outline-none transition placeholder:text-muted-foreground/60 focus:border-foreground/30 focus:ring-2 focus:ring-ring/15"
             />
             {searchTerm && (
@@ -187,7 +187,7 @@ export function ModelGrid({ models: initialModels }: { models: ModelCardData[] }
       <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
         <div>
           Showing <span className="font-semibold text-foreground">{filteredModels.length}</span> of{' '}
-          <span className="font-semibold text-foreground">{initialModels.length}</span> models
+          <span className="font-semibold text-foreground">{initialModels.length}</span> pornstars
           {selectedLetter !== 'ALL' && (
             <span>
               {' '}
@@ -221,7 +221,7 @@ export function ModelGrid({ models: initialModels }: { models: ModelCardData[] }
             <User className="size-6" />
           </div>
           <div>
-            <p className="font-semibold text-foreground">No models found</p>
+            <p className="font-semibold text-foreground">No pornstars found</p>
             <p className="mt-1 text-xs text-muted-foreground max-w-sm">
               No performers matched your selected filters. Try changing your search query or alphabetical selection.
             </p>

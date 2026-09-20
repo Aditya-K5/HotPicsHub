@@ -95,10 +95,10 @@ export function Sidebar({
         />
 
         <NavItem
-          href="/models"
+          href="/pornstar"
           icon={User}
-          label="Models"
-          active={activePath?.startsWith('/models') ?? false}
+          label="Pornstars"
+          active={activePath?.startsWith('/pornstar') || activePath?.startsWith('/models') || false}
           isCollapsed={isCollapsed}
         />
 
@@ -221,10 +221,10 @@ export function MobileSidebarDrawer({
           />
 
           <NavItem
-            href="/models"
+            href="/pornstar"
             icon={User}
-            label="Models"
-            active={activePath?.startsWith('/models') ?? false}
+            label="Pornstars"
+            active={activePath?.startsWith('/pornstar') || activePath?.startsWith('/models') || false}
             onClick={onClose}
           />
 

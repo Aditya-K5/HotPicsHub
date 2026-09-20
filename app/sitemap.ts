@@ -77,7 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .slice(0, 50),
     },
     {
-      url: `${baseUrl}/models`,
+      url: `${baseUrl}/pornstar`,
       lastModified: currentDate,
       changeFrequency: 'daily',
       priority: 0.8,

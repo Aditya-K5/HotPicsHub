@@ -96,7 +96,7 @@ export function Footer() {
           {/* Col 3: Models */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-              Top Models & Pornstars
+              Top Pornstars
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 text-xs">
               {models.map((m) => (
@@ -111,10 +111,10 @@ export function Footer() {
               ))}
               <li className="col-span-full pt-1">
                 <Link
-                  href="/models"
+                  href="/pornstar"
                   className="font-semibold text-foreground/90 hover:text-foreground transition-colors"
                 >
-                  View All Models Directory →
+                  View All Pornstars Directory →
                 </Link>
               </li>
             </ul>
@@ -137,8 +137,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/models" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Models Directory
+                <Link href="/pornstar" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Pornstars Directory
                 </Link>
               </li>
               <li>

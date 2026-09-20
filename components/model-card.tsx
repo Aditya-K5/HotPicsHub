@@ -19,8 +19,8 @@ export function VerifiedBadge({ className = 'size-3.5 sm:size-4' }: { className?
   return (
     <span
       className="inline-flex items-center justify-center shrink-0 align-middle select-none"
-      title="Verified Model"
-      aria-label="Verified Model"
+      title="Verified Pornstar"
+      aria-label="Verified Pornstar"
     >
       <svg
         viewBox="0 0 24 24"

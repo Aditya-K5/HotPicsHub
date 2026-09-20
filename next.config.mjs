@@ -45,6 +45,28 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: '/models',
+        destination: '/pornstar',
+        permanent: true,
+      },
+      {
+        source: '/pornstars',
+        destination: '/pornstar',
+        permanent: true,
+      },
+    ]
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/pornstar/:slug',
+        destination: '/models/:slug',
+      },
+    ]
+  },
 }
 
 export default nextConfig
