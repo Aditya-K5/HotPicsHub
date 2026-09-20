@@ -1,6 +1,6 @@
 'use client'
 
-import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User } from 'lucide-react'
+import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, Grid3x3 } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
@@ -9,8 +9,6 @@ import { createCategory, deleteCategory, createTag, deleteTag } from '@/lib/acti
 
 type Taxonomy = { id: string, name: string, slug: string }
 
-import { Grid3x3 } from 'lucide-react'
-
 const adminNav = [
   { href: '/admin', label: 'Overview' },
   { href: '/admin/upload', label: 'Upload images', icon: Upload },
@@ -18,7 +16,8 @@ const adminNav = [
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
   { href: '/admin/tags', label: 'Search Tags', icon: Tags },
-  { href: '/admin/models', label: 'Models', icon: User },
+  { href: '/admin/pornstars', label: 'Pornstars', icon: User },
+  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
 ]
 
 function AdminSidebar({ active }: { active: string }) {

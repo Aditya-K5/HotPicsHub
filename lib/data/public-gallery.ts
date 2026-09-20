@@ -52,6 +52,28 @@ export function getModelImagesPage(
 }
 
 // ---------------------------------------------------------------------------
+// Celebrities (TTL: 10 minutes)
+// ---------------------------------------------------------------------------
+
+export function getCelebritiesWithCounts(): Promise<queries.CelebrityListItem[]> {
+  return getOrSetCache(
+    cacheKeys.celebritiesList(),
+    CACHE_TTL.modelsList,
+    () => queries.fetchCelebritiesWithCounts(),
+    { tags: [CACHE_TAG.celebrities] }
+  )
+}
+
+export function getCelebrityDetail(slug: string): Promise<queries.CelebrityDetailItem | null> {
+  return getOrSetCache(
+    cacheKeys.celebrityDetail(slug),
+    CACHE_TTL.modelDetail,
+    () => queries.fetchCelebrityBySlug(slug),
+    { tags: [CACHE_TAG.celebrities] }
+  )
+}
+
+// ---------------------------------------------------------------------------
 // Categories (TTL: 10 minutes)
 // ---------------------------------------------------------------------------
 
@@ -142,9 +164,11 @@ export function getImageDetail(id: string): Promise<queries.ImageDetailData | nu
 export interface GalleryImagesRequest {
   categoryId?: string
   modelId?: string
+  celebrityId?: string
   /** Used only to broaden invalidation, never as part of the payload. */
   categorySlug?: string
   modelSlug?: string
+  celebritySlug?: string
 }
 
 /**
@@ -161,12 +185,15 @@ export function getGalleryImages(
   const tags: string[] = [CACHE_TAG.images]
   if (request.categorySlug) tags.push(CACHE_TAG.category(request.categorySlug))
   if (request.modelSlug) tags.push(CACHE_TAG.model(request.modelSlug))
+  if (request.celebritySlug) tags.push(CACHE_TAG.celebrity(request.celebritySlug))
 
-  const key = request.modelId
-    ? cacheKeys.imagesForModel(request.modelId)
-    : request.categoryId
-      ? cacheKeys.imagesForCategory(request.categoryId)
-      : cacheKeys.imagesHome()
+  const key = request.celebrityId
+    ? cacheKeys.imagesForCelebrity(request.celebrityId)
+    : request.modelId
+      ? cacheKeys.imagesForModel(request.modelId)
+      : request.categoryId
+        ? cacheKeys.imagesForCategory(request.categoryId)
+        : cacheKeys.imagesHome()
 
   return getOrSetCache(
     key,
@@ -175,6 +202,7 @@ export function getGalleryImages(
       queries.fetchPublishedImages({
         categoryId: request.categoryId,
         modelId: request.modelId,
+        celebrityId: request.celebrityId,
       }),
     { tags }
   )

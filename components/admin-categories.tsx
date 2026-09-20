@@ -1,6 +1,6 @@
 'use client'
 
-import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, ImagePlus, CheckCircle2, Grid3x3 } from 'lucide-react'
+import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, ImagePlus, CheckCircle2, Grid3x3 } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
@@ -19,7 +19,8 @@ const adminNav = [
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
   { href: '/admin/tags', label: 'Search Tags', icon: Tags },
-  { href: '/admin/models', label: 'Models', icon: User },
+  { href: '/admin/pornstars', label: 'Pornstars', icon: User },
+  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
 ]
 
 function AdminSidebar({ active }: { active: string }) {

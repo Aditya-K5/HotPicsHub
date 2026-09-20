@@ -65,7 +65,7 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     const trimmedName = name.trim()
-    if (!trimmedName) { setError('Model name is required.'); return }
+    if (!trimmedName) { setError('Pornstar name is required.'); return }
 
     setSaving(true)
     setError('')
@@ -84,7 +84,7 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
       const data = await res.json()
 
       if (!res.ok) {
-        setError(data.error || 'Failed to create model.')
+        setError(data.error || 'Failed to create pornstar.')
         setSaving(false)
         return
       }
@@ -123,8 +123,8 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
         {/* Header */}
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <h2 id="add-model-title" className="text-lg font-semibold">Add New Model</h2>
-            <p className="mt-0.5 text-sm text-muted-foreground">Create a new model for the gallery.</p>
+            <h2 id="add-model-title" className="text-lg font-semibold">Add New Pornstar</h2>
+            <p className="mt-0.5 text-sm text-muted-foreground">Create a new pornstar for the gallery.</p>
           </div>
           <button
             type="button"
@@ -140,12 +140,12 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           {/* Name */}
           <label className="flex flex-col gap-2 text-sm">
-            <span>Model Name</span>
+            <span>Pornstar Name</span>
             <input
               ref={nameRef}
               value={name}
               onChange={e => setName(e.target.value)}
-              placeholder="Enter model name"
+              placeholder="Enter pornstar name"
               required
               className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 transition"
             />

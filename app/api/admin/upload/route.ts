@@ -51,6 +51,7 @@ export async function POST(request: Request) {
     const description = ((formData.get('description') as string | null) ?? '').trim()
     const categoryId = ((formData.get('categoryId') as string | null) ?? '').trim()
     const modelId = ((formData.get('modelId') as string | null) ?? '').trim()
+    const celebrityId = ((formData.get('celebrityId') as string | null) ?? '').trim()
     const isPublished = formData.get('isPublished') === 'true'
     // Array of existing tag UUIDs (deduped)
     const tagIds = Array.from(new Set(formData.getAll('tags').map(String).filter(Boolean)))
@@ -96,6 +97,7 @@ export async function POST(request: Request) {
         height: uploadResult.height,
         category_id: categoryId || null,
         model_id: modelId || null,
+        celebrity_id: celebrityId || null,
         creator_id: user!.id,
         is_published: isPublished,
       })
@@ -129,10 +131,20 @@ export async function POST(request: Request) {
 
     revalidatePath('/')
     revalidatePath('/admin/images')
+    if (modelId) {
+      revalidatePath('/models')
+      revalidatePath('/models/[slug]', 'page')
+      revalidatePath('/pornstar')
+    }
+    if (celebrityId) {
+      revalidatePath('/celebrity')
+      revalidatePath('/celebrity/[slug]', 'page')
+    }
 
     // Invalidate Redis caches
     let categorySlug: string | undefined
     let modelSlug: string | undefined
+    let celebritySlug: string | undefined
     if (categoryId) {
       const { data: cat } = await supabaseAdmin.from('categories').select('slug').eq('id', categoryId).maybeSingle()
       categorySlug = cat?.slug
@@ -141,9 +153,14 @@ export async function POST(request: Request) {
       const { data: mdl } = await supabaseAdmin.from('models').select('slug').eq('id', modelId).maybeSingle()
       modelSlug = mdl?.slug
     }
+    if (celebrityId) {
+      const { data: celeb } = await supabaseAdmin.from('celebrities').select('slug').eq('id', celebrityId).maybeSingle()
+      celebritySlug = celeb?.slug
+    }
     await invalidateAfterImageChange({
       categorySlugs: [categorySlug],
       modelSlugs: [modelSlug],
+      celebritySlugs: [celebritySlug],
       relatedChanged: false,
       searchChanged: true,
     })
@@ -154,6 +171,7 @@ export async function POST(request: Request) {
         '/',
         ...(categorySlug ? [`/categories/${categorySlug}`] : []),
         ...(modelSlug ? [`/models/${modelSlug}`] : []),
+        ...(celebritySlug ? [`/celebrity/${celebritySlug}`] : []),
       ]).catch((err) => console.error('[IndexNow] Bulk upload auto-ping failed:', err))
     }
 

@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Loader2,
   ExternalLink,
+  Sparkles,
 } from 'lucide-react'
 import { CldImage } from 'next-cloudinary'
 import { DotsRing } from '@/components/dots-ring'
@@ -36,6 +37,9 @@ export type ViewerImage = {
   /** Model (pornstar) name + slug for linking to the model page */
   model_name?: string
   model_slug?: string
+  /** Celebrity name + slug for linking to the celebrity page */
+  celebrity_name?: string
+  celebrity_slug?: string
 }
 
 interface ImageViewerModalProps {
@@ -504,6 +508,17 @@ export function ImageViewerModal({
                 {image.title}
               </h2>
               <div className="pointer-events-auto flex shrink-0 items-center gap-2">
+                {image.celebrity_name && image.celebrity_slug && (
+                  <a
+                    href={`/celebrity/${image.celebrity_slug}`}
+                    className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs text-amber-300 transition hover:bg-amber-500/30 hover:text-amber-200 border border-amber-500/30"
+                    aria-label={`View all ${image.celebrity_name} images`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <Sparkles className="size-3 shrink-0" />
+                    <span>{image.celebrity_name}</span>
+                  </a>
+                )}
                 {image.model_name && image.model_slug && (
                   <a
                     href={`/models/${image.model_slug}`}

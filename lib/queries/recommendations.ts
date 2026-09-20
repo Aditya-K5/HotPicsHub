@@ -10,6 +10,8 @@ export interface RecommendedImage {
   category_slug?: string
   model_name?: string
   model_slug?: string
+  celebrity_name?: string
+  celebrity_slug?: string
   src: string
   ratio: string
   width?: number

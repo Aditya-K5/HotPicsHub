@@ -3,6 +3,7 @@ import 'server-only'
 import { bumpSearchVersion, invalidateTags } from './index'
 import {
   categoryChangeTags,
+  celebrityChangeTags,
   imageChangeTags,
   modelChangeTags,
   shouldBumpSearchVersion,
@@ -42,6 +43,17 @@ export async function invalidateAfterModelChange(
 ): Promise<void> {
   await applyInvalidation(
     modelChangeTags(slugs, { relatedChanged: options.relatedChanged }),
+    options.searchChanged === true
+  )
+}
+
+/** Celebrity created, renamed or deleted. */
+export async function invalidateAfterCelebrityChange(
+  slugs: Array<string | null | undefined>,
+  options: { relatedChanged?: boolean; searchChanged?: boolean } = {}
+): Promise<void> {
+  await applyInvalidation(
+    celebrityChangeTags(slugs, { relatedChanged: options.relatedChanged }),
     options.searchChanged === true
   )
 }

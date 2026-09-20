@@ -21,7 +21,7 @@ interface ModelSelectorProps {
 export function ModelSelector({
   value,
   onChange,
-  placeholder = 'Select model',
+  placeholder = 'Select pornstar',
   required,
 }: ModelSelectorProps) {
   const [open, setOpen] = useState(false)
@@ -38,7 +38,7 @@ export function ModelSelector({
     setLoading(true)
     try {
       const res = await fetch(`/api/admin/models?q=${encodeURIComponent(q)}`)
-      if (!res.ok) throw new Error('Failed to fetch models')
+      if (!res.ok) throw new Error('Failed to fetch pornstars')
       const data = await res.json()
       setModels(data.models || [])
     } catch {
@@ -125,7 +125,7 @@ export function ModelSelector({
               type="button"
               onClick={handleClear}
               className="grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition"
-              aria-label="Clear model selection"
+              aria-label="Clear pornstar selection"
             >
               <X className="size-3" />
             </button>
@@ -150,7 +150,7 @@ export function ModelSelector({
               type="text"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              placeholder="Search models..."
+              placeholder="Search pornstars..."
               className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
             />
             {loading && <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" />}
@@ -160,7 +160,7 @@ export function ModelSelector({
           <ul className="max-h-56 overflow-y-auto py-1">
             {models.length === 0 && !loading ? (
               <li className="px-4 py-3 text-sm text-muted-foreground">
-                {query ? 'No models found.' : 'No models yet.'}
+                {query ? 'No pornstars found.' : 'No pornstars yet.'}
               </li>
             ) : (
               models.map(model => (
@@ -198,7 +198,7 @@ export function ModelSelector({
               className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
             >
               <Plus className="size-4 shrink-0" />
-              Add new model
+              Add new pornstar
             </button>
           </div>
         </div>

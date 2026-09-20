@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus, Pencil, Trash2, User, Loader2, Search } from 'lucide-react'
+import { Plus, Pencil, Trash2, User, Loader2, Search, Sparkles } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
 import { Upload, Images, Tags, Layers } from 'lucide-react'
@@ -23,7 +23,8 @@ const adminNav = [
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
   { href: '/admin/tags', label: 'Search Tags', icon: Tags },
-  { href: '/admin/models', label: 'Models', icon: User },
+  { href: '/admin/models', label: 'Pornstars', icon: User },
+  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
 ]
 
 function AdminSidebar() {
@@ -35,7 +36,7 @@ function AdminSidebar() {
       </a>
       <nav className="mt-12 flex flex-col gap-2 text-sm">
         {adminNav.map(link => (
-          <a key={link.href} href={link.href} className={`rounded-xl px-3 py-2.5 transition ${link.href === '/admin/models' ? 'bg-muted' : 'text-muted-foreground hover:bg-muted'}`}>
+          <a key={link.href} href={link.href} className={`rounded-xl px-3 py-2.5 transition ${link.href === '/admin/models' || link.href === '/admin/pornstars' ? 'bg-muted' : 'text-muted-foreground hover:bg-muted'}`}>
             {link.icon && <link.icon className="mr-2 inline size-4" />}{link.label}
           </a>
         ))}
@@ -55,7 +56,7 @@ function AdminMobileNav() {
       </div>
       <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
         {adminNav.map(link => (
-          <a key={link.href} href={link.href} className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${link.href === '/admin/models' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}>
+          <a key={link.href} href={link.href} className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${link.href === '/admin/models' || link.href === '/admin/pornstars' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}>
             {link.label}
           </a>
         ))}
@@ -148,9 +149,9 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
         <main className="min-w-0 flex-1 p-5 md:p-10">
           <div className="mb-8 flex items-center justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight">Models</h1>
+              <h1 className="text-3xl font-semibold tracking-tight">Pornstars</h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                Create and manage models for your image gallery.
+                Create and manage pornstars for your image gallery.
               </p>
             </div>
             <button
@@ -158,7 +159,7 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
               className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/80"
             >
               <Plus className="size-4" />
-              New model
+              New pornstar
             </button>
           </div>
 
@@ -168,7 +169,7 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
             <input
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search models..."
+              placeholder="Search pornstars..."
               className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition"
             />
           </div>
@@ -178,11 +179,11 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
             <div className="rounded-xl border border-dashed border-border py-16 text-center">
               <User className="mx-auto size-10 text-muted-foreground/40" />
               <p className="mt-4 font-medium">
-                {searchQuery ? 'No models match your search.' : 'No models yet.'}
+                {searchQuery ? 'No pornstars match your search.' : 'No pornstars yet.'}
               </p>
               {!searchQuery && (
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Create your first model to get started.
+                  Create your first pornstar to get started.
                 </p>
               )}
             </div>
@@ -191,7 +192,7 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/40">
-                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">Model</th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">Pornstar</th>
                     <th className="px-4 py-3 text-left font-medium text-muted-foreground hidden sm:table-cell">Slug</th>
                     <th className="px-4 py-3 text-right font-medium text-muted-foreground hidden md:table-cell">Images</th>
                     <th className="px-4 py-3 text-right font-medium text-muted-foreground">Actions</th>
@@ -282,11 +283,11 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setDeleteConfirm(null)} />
           <div className="relative z-10 w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl">
-            <h2 className="text-lg font-semibold">Delete model?</h2>
+            <h2 className="text-lg font-semibold">Delete pornstar?</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               <strong>"{deleteConfirm.name}"</strong> has{' '}
               <strong>{deleteConfirm.imageCount} image{deleteConfirm.imageCount !== 1 ? 's' : ''}</strong>{' '}
-              associated with it. Deleting this model will disassociate those images (they will not be deleted).
+              associated with it. Deleting this pornstar will disassociate those images (they will not be deleted).
             </p>
             <div className="mt-5 flex gap-2 justify-end">
               <button

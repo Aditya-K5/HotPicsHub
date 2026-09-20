@@ -122,7 +122,7 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
 
       const data = await res.json()
       if (!res.ok) {
-        setError(data.error || 'Failed to save model.')
+        setError(data.error || 'Failed to save pornstar.')
         setSaving(false)
         return
       }
@@ -160,10 +160,10 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h2 id="model-form-title" className="text-lg font-semibold">
-              {isEdit ? 'Edit Model' : 'Create Model'}
+              {isEdit ? 'Edit Pornstar' : 'Create Pornstar'}
             </h2>
             <p className="mt-0.5 text-sm text-muted-foreground">
-              {isEdit ? 'Update model information.' : 'Create a new model for the gallery.'}
+              {isEdit ? 'Update pornstar information.' : 'Create a new pornstar for the gallery.'}
             </p>
           </div>
           <button
@@ -180,12 +180,12 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           {/* Name */}
           <label className="flex flex-col gap-2 text-sm">
-            <span>Model Name</span>
+            <span>Pornstar Name</span>
             <input
               ref={nameRef}
               value={name}
               onChange={e => setName(e.target.value)}
-              placeholder="e.g. Gal Gadot"
+              placeholder="e.g. Angela White"
               required
               className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 transition"
             />

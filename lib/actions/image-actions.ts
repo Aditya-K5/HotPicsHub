@@ -31,6 +31,7 @@ export async function uploadImage(formData: FormData) {
     const description = (formData.get('description') as string | null) ?? ''
     const categoryId = formData.get('categoryId') as string
     const modelId = (formData.get('modelId') as string | null) || null
+    const celebrityId = (formData.get('celebrityId') as string | null) || null
     const tags = formData.getAll('tags') as string[] // array of tag UUIDs
     const isPublished = formData.get('isPublished') === 'true'
 
@@ -64,6 +65,7 @@ export async function uploadImage(formData: FormData) {
         height: uploadResult.height,
         category_id: categoryId || null,
         model_id: modelId || null,
+        celebrity_id: celebrityId || null,
         creator_id: creatorId,
         is_published: isPublished,
       })
@@ -98,11 +100,18 @@ export async function uploadImage(formData: FormData) {
     if (modelId) {
       revalidatePath('/models')
       revalidatePath('/models/[slug]', 'page')
+      revalidatePath('/pornstar')
+    }
+    // Revalidate celebrity page if image was assigned to one
+    if (celebrityId) {
+      revalidatePath('/celebrity')
+      revalidatePath('/celebrity/[slug]', 'page')
     }
 
     // Invalidate Redis caches
     let categorySlug: string | undefined
     let modelSlug: string | undefined
+    let celebritySlug: string | undefined
     if (categoryId) {
       const { data: cat } = await supabaseAdmin.from('categories').select('slug').eq('id', categoryId).maybeSingle()
       categorySlug = cat?.slug
@@ -111,9 +120,14 @@ export async function uploadImage(formData: FormData) {
       const { data: mdl } = await supabaseAdmin.from('models').select('slug').eq('id', modelId).maybeSingle()
       modelSlug = mdl?.slug
     }
+    if (celebrityId) {
+      const { data: celeb } = await supabaseAdmin.from('celebrities').select('slug').eq('id', celebrityId).maybeSingle()
+      celebritySlug = celeb?.slug
+    }
     await invalidateAfterImageChange({
       categorySlugs: [categorySlug],
       modelSlugs: [modelSlug],
+      celebritySlugs: [celebritySlug],
       relatedChanged: false,
       searchChanged: true,
     })
@@ -124,6 +138,7 @@ export async function uploadImage(formData: FormData) {
         '/',
         ...(categorySlug ? [`/categories/${categorySlug}`] : []),
         ...(modelSlug ? [`/models/${modelSlug}`] : []),
+        ...(celebritySlug ? [`/celebrity/${celebritySlug}`] : []),
       ]).catch((err) => console.error('[IndexNow] uploadImage auto-ping failed:', err))
     }
 
@@ -139,6 +154,7 @@ export interface UpdateImageMetadataInput {
   description?: string
   categoryId?: string | null
   modelId?: string | null
+  celebrityId?: string | null
   tagIds?: string[]
 }
 
@@ -165,7 +181,7 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
 
     const { data: currentImage } = await supabaseAdmin
       .from('images')
-      .select('category:categories(slug), model:models(slug)')
+      .select('category:categories(slug), model:models(slug), celebrity:celebrities(slug)')
       .eq('id', imageId)
       .maybeSingle()
     const oldCatSlug = Array.isArray(currentImage?.category)
@@ -174,12 +190,16 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     const oldModelSlug = Array.isArray(currentImage?.model)
       ? (currentImage?.model[0] as any)?.slug
       : (currentImage?.model as any)?.slug
+    const oldCelebritySlug = Array.isArray(currentImage?.celebrity)
+      ? (currentImage?.celebrity[0] as any)?.slug
+      : (currentImage?.celebrity as any)?.slug
 
     const updates: Record<string, unknown> = {}
     if (data.title !== undefined) updates.title = data.title.trim()
     if (data.description !== undefined) updates.description = data.description.trim() || null
     if (data.categoryId !== undefined) updates.category_id = data.categoryId || null
     if (data.modelId !== undefined) updates.model_id = data.modelId || null
+    if (data.celebrityId !== undefined) updates.celebrity_id = data.celebrityId || null
 
     if (Object.keys(updates).length > 0) {
       const { error } = await supabaseAdmin
@@ -235,6 +255,9 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     revalidatePath('/admin/images')
     revalidatePath('/models')
     revalidatePath('/models/[slug]', 'page')
+    revalidatePath('/pornstar')
+    revalidatePath('/celebrity')
+    revalidatePath('/celebrity/[slug]', 'page')
 
     // Invalidate Redis caches
     let newCatSlug = oldCatSlug
@@ -255,15 +278,26 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
         newModelSlug = undefined
       }
     }
+    let newCelebritySlug = oldCelebritySlug
+    if (data.celebrityId !== undefined) {
+      if (data.celebrityId) {
+        const { data: celeb } = await supabaseAdmin.from('celebrities').select('slug').eq('id', data.celebrityId).maybeSingle()
+        newCelebritySlug = celeb?.slug
+      } else {
+        newCelebritySlug = undefined
+      }
+    }
     const catChanged = oldCatSlug !== newCatSlug
     const modelChanged = oldModelSlug !== newModelSlug
+    const celebChanged = oldCelebritySlug !== newCelebritySlug
     const tagsChanged = data.tagIds !== undefined
     const textChanged = data.title !== undefined || data.description !== undefined
 
     await invalidateAfterImageChange({
       categorySlugs: [oldCatSlug, newCatSlug],
       modelSlugs: [oldModelSlug, newModelSlug],
-      relatedChanged: catChanged || modelChanged || tagsChanged,
+      celebritySlugs: [oldCelebritySlug, newCelebritySlug],
+      relatedChanged: catChanged || modelChanged || celebChanged || tagsChanged,
       searchChanged: textChanged || tagsChanged,
     })
 

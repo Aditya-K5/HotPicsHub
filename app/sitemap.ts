@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import {
   getCategoriesWithCounts,
   getModelsWithCounts,
+  getCelebritiesWithCounts,
   getTagsWithCounts,
   getGalleryImages,
 } from '@/lib/data/public-gallery'
@@ -12,14 +13,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'
   const currentDate = new Date()
 
-  // Fetch categories, models, tags, and published images in parallel
-  const [categories, models, tags, allImages] = await Promise.all([
+  // Fetch categories, models, celebrities, tags, and published images in parallel
+  const [categories, models, celebrities, tags, allImages] = await Promise.all([
     getCategoriesWithCounts().catch((err) => {
       console.error('Failed to fetch categories for sitemap:', err)
       return []
     }),
     getModelsWithCounts().catch((err) => {
       console.error('Failed to fetch models for sitemap:', err)
+      return []
+    }),
+    getCelebritiesWithCounts().catch((err) => {
+      console.error('Failed to fetch celebrities for sitemap:', err)
       return []
     }),
     getTagsWithCounts().catch((err) => {
@@ -32,9 +37,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   ])
 
-  // Map images by category ID and model ID for instant O(1) lookup
+  // Map images by category ID, model ID, and celebrity ID for instant O(1) lookup
   const imagesByCategoryId = new Map<string, string[]>()
   const imagesByModelId = new Map<string, string[]>()
+  const imagesByCelebrityId = new Map<string, string[]>()
   const homeImageUrls: string[] = []
 
   for (const img of allImages || []) {
@@ -54,6 +60,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (existing.length < 50) {
         existing.push(img.image_url)
         imagesByModelId.set(img.model_id, existing)
+      }
+    }
+    if (img.celebrity_id) {
+      const existing = imagesByCelebrityId.get(img.celebrity_id) || []
+      if (existing.length < 50) {
+        existing.push(img.image_url)
+        imagesByCelebrityId.set(img.celebrity_id, existing)
       }
     }
   }
@@ -83,6 +96,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       images: (models || [])
         .map((m) => m.thumbnail_url)
+        .filter((url): url is string => Boolean(url))
+        .slice(0, 50),
+    },
+    {
+      url: `${baseUrl}/celebrity`,
+      lastModified: currentDate,
+      changeFrequency: 'daily',
+      priority: 0.8,
+      images: (celebrities || [])
+        .map((c) => c.thumbnail_url)
         .filter((url): url is string => Boolean(url))
         .slice(0, 50),
     },
@@ -126,6 +149,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   })
 
+  const celebrityRoutes: MetadataRoute.Sitemap = (celebrities || []).map((celebrity) => {
+    const celebrityImages = imagesByCelebrityId.get(celebrity.id) || []
+    const combinedImages = [
+      ...(celebrity.thumbnail_url ? [celebrity.thumbnail_url] : []),
+      ...celebrityImages,
+    ].slice(0, 50)
+
+    return {
+      url: `${baseUrl}/celebrity/${celebrity.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      images: combinedImages.length > 0 ? combinedImages : undefined,
+    }
+  })
+
   const tagRoutes: MetadataRoute.Sitemap = (tags || [])
     .filter((t) => t.image_count > 0)
     .map((tag) => ({
@@ -149,6 +188,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     ...categoryRoutes,
     ...modelRoutes,
+    ...celebrityRoutes,
     ...tagRoutes,
     ...photoRoutes,
   ]

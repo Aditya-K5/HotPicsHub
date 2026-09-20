@@ -1,0 +1,319 @@
+'use client'
+
+import { useState, useEffect, useRef } from 'react'
+import { X, UploadCloud, Loader2, Sparkles, Trash2 } from 'lucide-react'
+
+function generateSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+export type CelebrityFormData = {
+  id?: string
+  name: string
+  slug: string
+  description: string
+  thumbnail_url?: string | null
+  thumbnail_public_id?: string | null
+}
+
+interface CelebrityFormProps {
+  initial?: CelebrityFormData
+  onClose: () => void
+  onSaved: (celebrity: CelebrityFormData & { id: string; thumbnail_url: string | null }) => void
+}
+
+export function CelebrityForm({ initial, onClose, onSaved }: CelebrityFormProps) {
+  const isEdit = !!initial?.id
+  const [name, setName] = useState(initial?.name || '')
+  const [slug, setSlug] = useState(initial?.slug || '')
+  const [description, setDescription] = useState(initial?.description || '')
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
+  const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
+  const [removeThumbnail, setRemoveThumbnail] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const [slugEdited, setSlugEdited] = useState(isEdit)
+  const nameRef = useRef<HTMLInputElement>(null)
+
+  // Auto-generate slug from name if not manually edited
+  useEffect(() => {
+    if (!slugEdited) {
+      setSlug(generateSlug(name))
+    }
+  }, [name, slugEdited])
+
+  useEffect(() => {
+    setTimeout(() => nameRef.current?.focus(), 50)
+  }, [])
+
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [])
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape' && !saving) onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [saving, onClose])
+
+  useEffect(() => {
+    if (!thumbnailFile) return
+    const url = URL.createObjectURL(thumbnailFile)
+    setThumbnailPreview(url)
+    return () => URL.revokeObjectURL(url)
+  }, [thumbnailFile])
+
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    if (!file.type.startsWith('image/')) { setError('Only image files allowed.'); return }
+    if (file.size > 10 * 1024 * 1024) { setError('Max 10MB file size.'); return }
+    setError('')
+    setThumbnailFile(file)
+    setRemoveThumbnail(false)
+  }
+
+  function handleRemoveThumbnail() {
+    setThumbnailFile(null)
+    setThumbnailPreview(null)
+    setRemoveThumbnail(true)
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    const trimmedName = name.trim()
+    const trimmedSlug = slug.trim()
+    if (!trimmedName) { setError('Name is required.'); return }
+    if (!trimmedSlug) { setError('Slug is required.'); return }
+
+    setSaving(true)
+    setError('')
+
+    try {
+      const formData = new FormData()
+      formData.append('name', trimmedName)
+      formData.append('slug', trimmedSlug)
+      formData.append('description', description.trim())
+      if (thumbnailFile) formData.append('thumbnail', thumbnailFile)
+      if (removeThumbnail) formData.append('removeThumbnail', 'true')
+
+      let res: Response
+      if (isEdit) {
+        res = await fetch(`/api/admin/celebrities/${initial!.id}`, {
+          method: 'PUT',
+          body: formData,
+        })
+      } else {
+        res = await fetch('/api/admin/celebrities', {
+          method: 'POST',
+          body: formData,
+        })
+      }
+
+      const data = await res.json()
+      if (!res.ok) {
+        setError(data.error || 'Failed to save celebrity.')
+        setSaving(false)
+        return
+      }
+
+      onSaved({
+        ...data.celebrity,
+        thumbnail_url: data.celebrity.thumbnail_url || null,
+      })
+    } catch {
+      setError('Network error. Please try again.')
+      setSaving(false)
+    }
+  }
+
+  const currentThumbnail = !removeThumbnail ? (thumbnailPreview || initial?.thumbnail_url) : null
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="celebrity-form-title"
+    >
+      <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={() => !saving && onClose()}
+        aria-hidden="true"
+      />
+
+      <div
+        className="relative z-10 w-full max-w-lg overflow-y-auto max-h-[90dvh] rounded-2xl border border-border bg-card p-5 shadow-2xl"
+        onClick={e => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="mb-5 flex items-start justify-between gap-4">
+          <div>
+            <h2 id="celebrity-form-title" className="text-lg font-semibold">
+              {isEdit ? 'Edit Celebrity' : 'Create Celebrity'}
+            </h2>
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              {isEdit ? 'Update celebrity profile.' : 'Create a new celebrity profile for the gallery.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={saving}
+            aria-label="Close dialog"
+            className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted transition hover:bg-accent disabled:opacity-50"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          {/* Name */}
+          <label className="flex flex-col gap-2 text-sm">
+            <span>Celebrity Name</span>
+            <input
+              ref={nameRef}
+              value={name}
+              onChange={e => setName(e.target.value)}
+              placeholder="e.g. Sydney Sweeney"
+              required
+              className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 transition"
+            />
+          </label>
+
+          {/* Slug */}
+          <label className="flex flex-col gap-2 text-sm">
+            <span>
+              Slug{' '}
+              <span className="text-muted-foreground font-normal">(URL-friendly identifier)</span>
+            </span>
+            <input
+              value={slug}
+              onChange={e => {
+                setSlugEdited(true)
+                setSlug(e.target.value)
+              }}
+              placeholder="e.g. sydney-sweeney"
+              required
+              className="h-11 rounded-xl border border-input bg-background px-3 font-mono text-sm outline-none focus:ring-4 focus:ring-ring/10 transition"
+            />
+          </label>
+
+          {/* Thumbnail */}
+          <div className="flex flex-col gap-2 text-sm">
+            <span>
+              Thumbnail Photo{' '}
+              <span className="text-muted-foreground font-normal">(Square recommended)</span>
+            </span>
+
+            {currentThumbnail ? (
+              <div className="flex items-center gap-4 rounded-xl border border-border bg-muted/20 p-3">
+                <img
+                  src={currentThumbnail}
+                  alt="Celebrity thumbnail"
+                  className="size-16 rounded-lg object-cover shrink-0"
+                />
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs font-medium text-foreground truncate">
+                    {thumbnailFile ? thumbnailFile.name : 'Current thumbnail'}
+                  </p>
+                  <label className="mt-1 inline-block cursor-pointer text-xs text-primary hover:underline">
+                    Change photo
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleFileChange}
+                      className="sr-only"
+                    />
+                  </label>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleRemoveThumbnail}
+                  aria-label="Remove thumbnail"
+                  className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition"
+                >
+                  <Trash2 className="size-4" />
+                </button>
+              </div>
+            ) : (
+              <label className="group flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/20 p-6 text-center transition hover:border-foreground/30 hover:bg-muted/40">
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  className="sr-only"
+                />
+                <span className="grid size-10 place-items-center rounded-xl bg-background shadow-xs">
+                  <UploadCloud className="size-5 text-muted-foreground" />
+                </span>
+                <p className="mt-2 text-sm font-medium">Upload thumbnail photo</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">PNG, JPG, WEBP up to 10MB</p>
+              </label>
+            )}
+          </div>
+
+          {/* Bio / Description */}
+          <label className="flex flex-col gap-2 text-sm">
+            <span>
+              Biography / Information{' '}
+              <span className="text-muted-foreground font-normal">(Optional)</span>
+            </span>
+            <textarea
+              value={description}
+              onChange={e => setDescription(e.target.value)}
+              placeholder="Biography, filmography notes, stats, etc."
+              rows={4}
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-none leading-relaxed"
+            />
+          </label>
+
+          {/* Error message */}
+          {error && (
+            <p className="rounded-xl bg-destructive/10 px-3.5 py-2.5 text-sm font-medium text-destructive">
+              {error}
+            </p>
+          )}
+
+          {/* Submit */}
+          <div className="mt-2 flex items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={saving}
+              className="h-11 rounded-xl border border-input px-5 text-sm font-medium transition hover:bg-muted disabled:opacity-50"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground transition hover:bg-primary/80 disabled:opacity-50"
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Saving...
+                </>
+              ) : isEdit ? (
+                'Save Changes'
+              ) : (
+                'Create Celebrity'
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}

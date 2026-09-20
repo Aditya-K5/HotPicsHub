@@ -1,6 +1,6 @@
 'use client'
 
-import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User } from 'lucide-react'
+import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Sparkles, Grid3x3 } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
@@ -8,6 +8,7 @@ import { deleteImage, togglePublishImage, updateImageMetadata } from '@/lib/acti
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { Button } from '@/components/ui/button'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
+import { CelebritySelector, type CelebrityOption } from '@/components/celebrity-selector'
 import { CldImage } from '@/components/ui/cld-image'
 
 type Category = { id: string; name: string }
@@ -25,6 +26,8 @@ type AdminImage = {
   category: Category | null
   model_id?: string | null
   model?: { id: string; name: string; slug: string; thumbnail_url: string | null } | null
+  celebrity_id?: string | null
+  celebrity?: { id: string; name: string; slug: string; thumbnail_url: string | null } | null
   image_tags: ImageTagRow[] | null
   is_published: boolean
   created_at?: string
@@ -35,8 +38,6 @@ function displayTitle(image: Pick<AdminImage, 'title'>): string {
   return image.title?.trim() || 'Untitled'
 }
 
-import { Grid3x3 } from 'lucide-react'
-
 const adminNav = [
   { href: '/admin', label: 'Overview' },
   { href: '/admin/upload', label: 'Upload images', icon: Upload },
@@ -44,7 +45,8 @@ const adminNav = [
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
   { href: '/admin/tags', label: 'Search Tags', icon: Tags },
-  { href: '/admin/models', label: 'Models', icon: User },
+  { href: '/admin/pornstars', label: 'Pornstars', icon: User },
+  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
 ]
 
 function AdminSidebar({ active }: { active: string }) {
@@ -91,6 +93,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   const [editTitle, setEditTitle] = useState('')
   const [editCategoryId, setEditCategoryId] = useState('')
   const [editModel, setEditModel] = useState<ModelOption | null>(null)
+  const [editCelebrity, setEditCelebrity] = useState<CelebrityOption | null>(null)
   const [editTags, setEditTags] = useState<Tag[]>([])
   const [allTags, setAllTags] = useState<Tag[]>([])
   const [saving, setSaving] = useState(false)
@@ -121,6 +124,12 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
       slug: image.model.slug,
       thumbnail_url: image.model.thumbnail_url,
     } : null)
+    setEditCelebrity(image.celebrity ? {
+      id: image.celebrity.id,
+      name: image.celebrity.name,
+      slug: image.celebrity.slug,
+      thumbnail_url: image.celebrity.thumbnail_url,
+    } : null)
     setEditTags((image.image_tags || []).map(row => row.tag).filter((t): t is Tag => Boolean(t)))
     // Seed the tag pool with every tag already known across the library
     const pool = new Map<string, Tag>()
@@ -144,6 +153,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
       title: editTitle,
       categoryId: editCategoryId || null,
       modelId: editModel?.id || null,
+      celebrityId: editCelebrity?.id || null,
       tagIds: editTags.map(t => t.id),
     })
     setSaving(false)
@@ -164,6 +174,8 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
               category: newCategory,
               model_id: editModel?.id || null,
               model: editModel ? { id: editModel.id, name: editModel.name, slug: editModel.slug, thumbnail_url: editModel.thumbnail_url } : null,
+              celebrity_id: editCelebrity?.id || null,
+              celebrity: editCelebrity ? { id: editCelebrity.id, name: editCelebrity.name, slug: editCelebrity.slug, thumbnail_url: editCelebrity.thumbnail_url } : null,
               image_tags: editTags.map(t => ({ tag: t })),
             }
           : img
@@ -336,11 +348,20 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
               </label>
 
               <div className="flex flex-col gap-2 text-sm">
-                <span>Model <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                <span>Pornstar <span className="text-muted-foreground font-normal">(Optional)</span></span>
                 <ModelSelector
                   value={editModel}
                   onChange={setEditModel}
-                  placeholder="No model"
+                  placeholder="No pornstar"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2 text-sm">
+                <span>Celebrity <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                <CelebritySelector
+                  value={editCelebrity}
+                  onChange={setEditCelebrity}
+                  placeholder="No celebrity"
                 />
               </div>
 

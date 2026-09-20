@@ -1,6 +1,6 @@
 import { AdminDashboard } from '@/components/explore-app'
 import { createAdminClient } from '@/lib/supabase/server'
-import { Upload, Layers, Images, User } from 'lucide-react'
+import { Upload, Layers, Images, User, Sparkles } from 'lucide-react'
 import { IndexNowAdminCard } from '@/components/seo/indexnow-admin-card'
 
 export default async function AdminPage() { 
@@ -58,7 +58,7 @@ export default async function AdminPage() {
       <div className="mt-8 space-y-6">
         <IndexNowAdminCard />
 
-        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <a href="/admin/upload" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
             <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
               <Upload className="size-5" />
@@ -89,13 +89,23 @@ export default async function AdminPage() {
             </div>
           </a>
 
-          <a href="/admin/models" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
+          <a href="/admin/pornstars" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
             <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-purple-500/10 text-purple-500">
               <User className="size-5" />
             </div>
             <div>
-              <p className="font-medium">Models</p>
-              <p className="text-xs text-muted-foreground">Manage models</p>
+              <p className="font-medium">Pornstars</p>
+              <p className="text-xs text-muted-foreground">Manage pornstars</p>
+            </div>
+          </a>
+
+          <a href="/admin/celebrities" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
+            <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-amber-500/10 text-amber-500">
+              <Sparkles className="size-5" />
+            </div>
+            <div>
+              <p className="font-medium">Celebrities</p>
+              <p className="text-xs text-muted-foreground">Manage celebrities</p>
             </div>
           </a>
         </div>

@@ -18,12 +18,15 @@ import {
   X,
   XCircle,
   User,
+  Sparkles,
+  Grid3x3,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
+import { CelebritySelector, type CelebrityOption } from '@/components/celebrity-selector'
 
 type Category = { id: string; name: string }
 type Tag = TagItem
@@ -43,14 +46,13 @@ type QueueItem = {
   tags: Tag[]
   categoryId: string
   model: ModelOption | null
+  celebrity: CelebrityOption | null
 }
 
 const MAX_FILE_SIZE_MB = 15
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'])
 const MAX_CONCURRENT_UPLOADS = 3
-
-import { Grid3x3 } from 'lucide-react'
 
 const adminNav = [
   { href: '/admin', label: 'Overview' },
@@ -59,7 +61,8 @@ const adminNav = [
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
   { href: '/admin/tags', label: 'Search Tags', icon: Tags },
-  { href: '/admin/models', label: 'Models', icon: User },
+  { href: '/admin/pornstars', label: 'Pornstars', icon: User },
+  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
 ]
 
 function AdminSidebar() {
@@ -208,6 +211,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   const [bulkTags, setBulkTags] = useState<Tag[]>([])
   const [bulkCategoryId, setBulkCategoryId] = useState('')
   const [bulkModel, setBulkModel] = useState<ModelOption | null>(null)
+  const [bulkCelebrity, setBulkCelebrity] = useState<CelebrityOption | null>(null)
   const [applyTitle, setApplyTitle] = useState(true)
   const [applyTags, setApplyTags] = useState(true)
   const [isPublished, setIsPublished] = useState(true)
@@ -228,9 +232,9 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   const folderInputRef = useRef<HTMLInputElement>(null)
 
   // Latest bulk-metadata values for the async workers (avoids stale closures)
-  const metaRef = useRef({ titlePrefix, bulkTags, bulkCategoryId, bulkModel, applyTitle, applyTags, isPublished })
+  const metaRef = useRef({ titlePrefix, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, applyTitle, applyTags, isPublished })
   useEffect(() => {
-    metaRef.current = { titlePrefix, bulkTags, bulkCategoryId, bulkModel, applyTitle, applyTags, isPublished }
+    metaRef.current = { titlePrefix, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, applyTitle, applyTags, isPublished }
   })
 
   // ── Derived stats ────────────────────────────────────────────────────────
@@ -301,6 +305,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
         tags: [],
         categoryId: '',
         model: null,
+        celebrity: null,
       })
     }
 
@@ -357,6 +362,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       const title = (meta.applyTitle ? meta.titlePrefix : item.titleOverride).replace(/\s+/g, ' ').trim()
       const categoryId = item.categoryId || meta.bulkCategoryId
       const modelId = item.model?.id || meta.bulkModel?.id || ''
+      const celebrityId = item.celebrity?.id || meta.bulkCelebrity?.id || ''
 
       // Tags: bulk tags (when "apply to all") merged with per-item tags —
       // union by id, so an admin can still add content-specific tags per image
@@ -369,6 +375,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       form.append('title', title)
       form.append('categoryId', categoryId)
       form.append('modelId', modelId)
+      form.append('celebrityId', celebrityId)
       form.append('isPublished', String(meta.isPublished))
       tagMap.forEach(t => form.append('tags', t.id))
 
@@ -632,11 +639,20 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                 </label>
 
                 <div className="flex flex-col gap-2 text-sm">
-                  <span>Model <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                  <span>Pornstar <span className="text-muted-foreground font-normal">(Optional)</span></span>
                   <ModelSelector
                     value={bulkModel}
                     onChange={setBulkModel}
-                    placeholder="Select model"
+                    placeholder="Select pornstar"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2 text-sm">
+                  <span>Celebrity <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                  <CelebritySelector
+                    value={bulkCelebrity}
+                    onChange={setBulkCelebrity}
+                    placeholder="Select celebrity"
                   />
                 </div>
 
@@ -930,11 +946,20 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
               </label>
 
               <div className="flex flex-col gap-2 text-sm">
-                <span>Model <span className="font-normal text-muted-foreground">(Optional — overrides the bulk model)</span></span>
+                <span>Pornstar <span className="font-normal text-muted-foreground">(Optional — overrides the bulk pornstar)</span></span>
                 <ModelSelector
                   value={editing.model}
                   onChange={model => patchItem(editing.id, { model })}
-                  placeholder="Use bulk model"
+                  placeholder="Use bulk pornstar"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2 text-sm">
+                <span>Celebrity <span className="font-normal text-muted-foreground">(Optional — overrides the bulk celebrity)</span></span>
+                <CelebritySelector
+                  value={editing.celebrity}
+                  onChange={celebrity => patchItem(editing.id, { celebrity })}
+                  placeholder="Use bulk celebrity"
                 />
               </div>
 
