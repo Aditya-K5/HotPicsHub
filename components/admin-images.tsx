@@ -249,7 +249,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                     <button
                       disabled={loading[image.id]}
                       onClick={() => handleTogglePublish(image)}
-                      aria-label={image.is_published ? `Unpublish ${image.title}` : `Publish ${image.title}`}
+                      aria-label={image.is_published ? `Unpublish ${displayTitle(image)}` : `Publish ${displayTitle(image)}`}
                       className="grid size-8 place-items-center rounded-lg bg-muted transition hover:bg-accent disabled:opacity-50"
                       title={image.is_published ? 'Unpublish' : 'Publish'}
                     >
@@ -258,7 +258,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                     <button
                       disabled={loading[image.id]}
                       onClick={() => handleDelete(image)}
-                      aria-label={`Delete ${image.title}`}
+                      aria-label={`Delete ${displayTitle(image)}`}
                       className="grid size-8 place-items-center rounded-lg bg-destructive/10 text-destructive transition hover:bg-destructive/20 disabled:opacity-50"
                       title="Delete image"
                     >

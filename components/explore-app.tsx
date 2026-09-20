@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Heart, X, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User } from 'lucide-react'
+import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -1238,23 +1238,26 @@ export function ExploreApp({
 // ---------------------------------------------------------------------------
 // Admin dashboard (unchanged from original)
 // ---------------------------------------------------------------------------
+const adminNav = [
+  { href: '/admin', label: 'Overview', active: true },
+  { href: '/admin/upload', label: 'Upload images', icon: Upload },
+  { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
+  { href: '/admin/images', label: 'Image library', icon: Images },
+  { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
+  { href: '/admin/tags', label: 'Search Tags', icon: Tags },
+  { href: '/admin/models', label: 'Models', icon: User },
+]
+
 const uploadButtonClass =
   'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition select-none hover:bg-primary/80'
 
 export function AdminDashboard({
   stats = { published: 0, views: '0', favorites: 0, pending: 0 },
-  libraryActivity = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  adminLinks = [
-    { href: '/admin', label: 'Overview', active: true },
-    { href: '/admin/upload', label: 'Upload images', icon: Upload },
-    { href: '/admin/images', label: 'Image library', icon: Images },
-    { href: '/admin/tags', label: 'Categories & tags', icon: Tags },
-  ],
+  libraryActivity = Array(30).fill(0),
   children,
 }: {
   stats?: { published: number; views: string; favorites: number; pending: number }
   libraryActivity?: number[]
-  adminLinks?: { href: string; label: string; icon?: React.ComponentType<{ className?: string }>; active?: boolean }[]
   children?: React.ReactNode
 }) {
   return (
@@ -1272,7 +1275,7 @@ export function AdminDashboard({
           </a>
         </div>
         <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
-          {adminLinks.map((link) => (
+          {adminNav.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -1298,16 +1301,15 @@ export function AdminDashboard({
             Gooner Hub Studio
           </a>
           <nav className="mt-12 flex flex-col gap-2 text-sm">
-            <a className="rounded-xl bg-muted px-3 py-2.5" href="/admin">Overview</a>
-            <a className="rounded-xl px-3 py-2.5 text-muted-foreground hover:bg-muted" href="/admin/upload">
-              <Upload className="mr-2 inline size-4" />Upload images
-            </a>
-            <a className="rounded-xl px-3 py-2.5 text-muted-foreground hover:bg-muted" href="/admin/images">
-              <Images className="mr-2 inline size-4" />Image library
-            </a>
-            <a className="rounded-xl px-3 py-2.5 text-muted-foreground hover:bg-muted" href="/admin/tags">
-              <Tags className="mr-2 inline size-4" />Categories & tags
-            </a>
+            {adminNav.map((link) => (
+              <a
+                key={link.href}
+                className={`rounded-xl px-3 py-2.5 transition ${link.active ? 'bg-muted' : 'text-muted-foreground hover:bg-muted'}`}
+                href={link.href}
+              >
+                {link.icon && <link.icon className="mr-2 inline size-4" />}{link.label}
+              </a>
+            ))}
           </nav>
           <div className="mt-auto flex items-center gap-3 pt-8">
             <UserIcon />
@@ -1358,7 +1360,7 @@ export function AdminDashboard({
                   <div
                     key={index}
                     className="flex-1 rounded-t-md bg-primary/80 transition hover:bg-primary"
-                    style={{ height: `${height}%` }}
+                    style={{ height: `${height}%`, minHeight: '2px' }}
                   />
                 ))}
               </div>
@@ -1372,6 +1374,9 @@ export function AdminDashboard({
                 </a>
                 <a href="/admin/images" className="flex items-center gap-3 rounded-xl bg-muted p-3 text-sm transition hover:bg-accent">
                   <Images className="size-4" />Manage image library
+                </a>
+                <a href="/admin/categories" className="flex items-center gap-3 rounded-xl bg-muted p-3 text-sm transition hover:bg-accent">
+                  <Grid3x3 className="size-4" />Manage categories
                 </a>
                 <a href="/admin/tags" className="flex items-center gap-3 rounded-xl bg-muted p-3 text-sm transition hover:bg-accent">
                   <Tags className="size-4" />Edit taxonomy

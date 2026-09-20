@@ -6,14 +6,6 @@ import { IndexNowAdminCard } from '@/components/seo/indexnow-admin-card'
 export default async function AdminPage() { 
   const supabase = await createAdminClient()
   
-  const adminLinks = [
-    { href: '/admin', label: 'Overview' },
-    { href: '/admin/upload', label: 'Upload images' },
-    { href: '/admin/bulk-upload', label: 'Bulk upload' },
-    { href: '/admin/images', label: 'Image library' },
-    { href: '/admin/tags', label: 'Categories & tags' },
-    { href: '/admin/models', label: 'Models' },
-  ]
   
   // Fetch stats concurrently
   const [
@@ -62,8 +54,8 @@ export default async function AdminPage() {
   }
 
   return (
-    <AdminDashboard stats={stats} libraryActivity={libraryActivity} adminLinks={adminLinks}>
-      <div className="space-y-6">
+    <AdminDashboard stats={stats} libraryActivity={libraryActivity}>
+      <div className="mt-8 space-y-6">
         <IndexNowAdminCard />
 
         <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
