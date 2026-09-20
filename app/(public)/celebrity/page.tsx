@@ -8,13 +8,13 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Celebrities - Nude Pics & Naked Photos Directory',
+  title: 'Celebrities - Hot & sexy Photos',
   description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
   alternates: {
     canonical: 'https://gooner-hub.vercel.app/celebrity',
   },
   openGraph: {
-    title: 'Celebrities - Nude Pics & Naked Photos Directory | GoonerHub',
+    title: 'Celebrities - Hot & sexy Photos | GoonerHub',
     description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
     type: 'website',
     url: 'https://gooner-hub.vercel.app/celebrity',
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Celebrity Directory — GoonerHub',
+        alt: 'Popular Celebrity — GoonerHub',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Celebrities - Nude Pics & Naked Photos Directory | GoonerHub',
-    description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
+    title: 'Celebrities - Hot & sexy Photos | GoonerHub',
+    description: 'Browse full profiles, high-resolution sexy photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
     images: ['/og-image.png'],
   },
 }
@@ -111,7 +111,7 @@ export default async function CelebrityDirectoryPage() {
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
-                  Celebrity Directory
+                  Popular Celebrity 
                 </h1>
                 <span className="inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-muted-foreground">
                   {enrichedCelebrities.length}

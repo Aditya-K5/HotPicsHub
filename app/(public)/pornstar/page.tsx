@@ -127,6 +127,16 @@ export default async function PornstarDirectoryPage() {
             </div>
           </div>
           <ModelGrid models={enrichedModels} isAdmin={isAdmin} />
+
+          {/* SEO Content Section / Page Footer */}
+          <section className="mt-10 sm:mt-12 rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 md:p-6 text-foreground" aria-label="About Pornstars on GoonerHub">
+            <h2 className="text-xs sm:text-sm font-semibold tracking-tight text-foreground mb-1.5">
+              Explore Free Pornstar Pictures &amp; Sexy Adult Galleries
+            </h2>
+            <p className="text-[11px] leading-relaxed text-muted-foreground">
+              Everyone loves a sizzling hot pornstar. That&apos;s why GoonerHub brings you thousands of the hottest girls in the adult industry in one place. Browse high-quality photos of the most beautiful women who love getting naked on camera and putting on an unforgettable show. From glamorous solo shots to hardcore scenes, our massive free image gallery captures every curve, every expression, and every wild moment in stunning detail. These luscious vixens are pure fire &mdash; explore the ultimate collection of free pornstar pictures and get lost in endless visual pleasure.
+            </p>
+          </section>
         </main>
       </ExploreApp>
     </>
