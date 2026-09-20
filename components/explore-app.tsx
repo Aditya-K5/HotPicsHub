@@ -11,6 +11,7 @@ import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
 import { UserIcon } from '@/components/user-icon'
 import { Toaster, toast } from 'sonner'
 import { Sidebar, MobileSidebarDrawer, HamburgerButton } from '@/components/sidebar'
+import { Footer } from '@/components/footer'
 
 import {
   toggleFavorite,
@@ -1038,11 +1039,35 @@ export function ExploreApp({
                 >
                   <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
                 </button>
-                {/* Instagram-style favorite counter */}
-                <FavoriteCountBadge
-                  count={favoriteCounts[image.id] ?? 0}
-                  className="absolute bottom-3 left-3"
-                />
+                {/* Instagram-style favorite counter + contextual model & category links */}
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
+                  <FavoriteCountBadge
+                    count={favoriteCounts[image.id] ?? 0}
+                    className="pointer-events-auto"
+                  />
+                  {(image.model_name || image.category) && (
+                    <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
+                      {image.model_name && image.model_slug && (
+                        <Link
+                          href={`/models/${image.model_slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="rounded-md bg-background/85 backdrop-blur px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[100px]"
+                        >
+                          {image.model_name}
+                        </Link>
+                      )}
+                      {image.category && image.category_slug && (
+                        <Link
+                          href={`/categories/${image.category_slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="hidden sm:inline-block rounded-md bg-background/85 backdrop-blur px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-background transition border border-border/50 truncate max-w-[85px]"
+                        >
+                          {image.category}
+                        </Link>
+                      )}
+                    </div>
+                  )}
+                </div>
               </article>
             ))}
           </div>
@@ -1085,6 +1110,9 @@ export function ExploreApp({
           )}
         </div>{/* end flex-1 */}
       </div>{/* end sidebar wrapper */}
+
+      {/* Site-wide crawlable SEO Footer */}
+      <Footer />
 
       {/* ================================================================
           IMAGE VIEWER MODAL

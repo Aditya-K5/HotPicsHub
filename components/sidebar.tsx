@@ -238,6 +238,29 @@ export function MobileSidebarDrawer({
             />
           )}
 
+          {/* Category links for crawler and mobile discovery */}
+          {categories.length > 0 && (
+            <div className="mt-2 flex flex-col gap-1 border-t border-border/60 pt-3">
+              <span className="px-4 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                Browse Categories
+              </span>
+              {categories.map((cat) => (
+                <Link
+                  key={cat.id}
+                  href={`/categories/${cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  onClick={onClose}
+                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
+                    activePath === `/categories/${cat.slug}`
+                      ? 'bg-muted text-foreground'
+                      : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                  }`}
+                >
+                  {cat.name}
+                </Link>
+              ))}
+            </div>
+          )}
+
           {/* Admin dashboard (mobile) */}
           {isLoggedIn && isAdmin && (
             <NavItem

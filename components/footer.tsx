@@ -1,0 +1,157 @@
+import Link from 'next/link'
+
+export function Footer() {
+  const categories = [
+    { name: 'Asian Porn Pics', slug: 'asian' },
+    { name: 'JAV Sex Photos', slug: 'jav' },
+    { name: 'Top Pornstars', slug: 'pornstars' },
+    { name: 'Anime & Hentai', slug: 'anime' },
+    { name: 'E-Girl Nude Galleries', slug: 'e-girl' },
+    { name: 'Desi Sex Photos', slug: 'desi-' },
+    { name: 'Hollywood Babes', slug: 'hollywood' },
+    { name: 'Bollywood Nudes', slug: 'bollywood' },
+  ]
+
+  const models = [
+    { name: 'Eva Elfie Nude Pics', slug: 'eva-elfie' },
+    { name: 'Lana Rhoades Photos', slug: 'lana-rhoades' },
+    { name: 'Alyx Star Sex Photos', slug: 'alyx-star' },
+    { name: 'Blake Blossom XXX', slug: 'blake-blossom' },
+    { name: 'Sweetie Fox Nudes', slug: 'sweetie-fox' },
+    { name: 'Mia Melano Galleries', slug: 'mia-melano' },
+    { name: 'Leah Gotti Hot Pics', slug: 'leah-gotti' },
+    { name: 'Rae Lil Black Naked', slug: 'rae-lil-black' },
+    { name: 'Savannah Bond Photos', slug: 'savannah-bond' },
+    { name: 'Scarlett Jones Nudes', slug: 'scarlett-jones' },
+    { name: 'Hikaru Nagi JAV', slug: 'hikaru-nagi' },
+    { name: 'Jewelz Blu XXX', slug: 'jewelz-blu' },
+    { name: 'Leana Lovings Pics', slug: 'leana-lovings' },
+    { name: 'Gigi Allens Galleries', slug: 'gigi-allens' },
+    { name: 'Comatozze Hot Photos', slug: 'comatozze' },
+  ]
+
+  return (
+    <footer className="mt-16 border-t border-border/60 bg-muted/20 text-foreground" aria-label="Site footer">
+      <div className="mx-auto max-w-[1500px] px-4 py-12 md:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Col 1: About & Compliance */}
+          <div className="flex flex-col gap-3">
+            <div
+              className="text-lg font-bold tracking-tight uppercase"
+              style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
+            >
+              Gooner Hub
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              GoonerHub is a free adult photo directory and nude model archive. Browse thousands of high-definition porn pics, naked adult models, and curated erotic galleries updated daily.
+            </p>
+            <div className="mt-2 rounded-lg border border-border/60 bg-background/60 p-3 text-[11px] text-muted-foreground leading-normal">
+              <span className="font-semibold text-foreground block mb-1">18+ Adult Content Notice</span>
+              This website contains sexually explicit material intended solely for consenting adults aged 18 and older (or legal age in your jurisdiction). Labeled with RTA (Restricted to Adults) website classification.
+            </div>
+          </div>
+
+          {/* Col 2: Categories */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+              Popular Categories
+            </h3>
+            <ul className="flex flex-col gap-2 text-xs">
+              {categories.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/categories/${c.slug}`}
+                    className="text-muted-foreground hover:text-foreground transition-colors hover:underline"
+                  >
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-1">
+                <Link
+                  href="/categories"
+                  className="font-semibold text-foreground/90 hover:text-foreground transition-colors"
+                >
+                  View All Categories →
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 3: Models */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+              Top Models & Pornstars
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 text-xs">
+              {models.map((m) => (
+                <li key={m.slug}>
+                  <Link
+                    href={`/models/${m.slug}`}
+                    className="text-muted-foreground hover:text-foreground transition-colors hover:underline truncate block"
+                  >
+                    {m.name}
+                  </Link>
+                </li>
+              ))}
+              <li className="col-span-full pt-1">
+                <Link
+                  href="/models"
+                  className="font-semibold text-foreground/90 hover:text-foreground transition-colors"
+                >
+                  View All Models Directory →
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Quick Links & Legal */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+              Directory & Legal
+            </h3>
+            <ul className="flex flex-col gap-2 text-xs">
+              <li>
+                <Link href="/" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Home Feed
+                </Link>
+              </li>
+              <li>
+                <Link href="/categories" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Categories Directory
+                </Link>
+              </li>
+              <li>
+                <Link href="/models" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Models Directory
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="/sitemap.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Image Sitemap (XML)
+                </a>
+              </li>
+            </ul>
+            <div className="mt-5 text-[11px] text-muted-foreground/80 leading-relaxed border-t border-border/40 pt-3">
+              <p>All records required by 18 U.S.C. 2257 are maintained by respective content keepers. All models were at least 18 years old at the time of creation.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-10 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <p>© {new Date().getFullYear()} GoonerHub. Free Porn Pics & Sex Photos. All rights reserved.</p>
+          <div className="flex items-center gap-4 text-[11px]">
+            <span className="rounded border border-border/60 px-2 py-0.5">RTA-5042-1996-1400-1577-RTA</span>
+            <span>18+ Adults Only</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
