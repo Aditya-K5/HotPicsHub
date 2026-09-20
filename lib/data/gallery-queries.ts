@@ -344,6 +344,193 @@ export async function fetchCategoryForSeo(slug: string): Promise<{
 }
 
 // ---------------------------------------------------------------------------
+// Tags
+// ---------------------------------------------------------------------------
+
+export interface TagWithCounts {
+  id: string
+  name: string
+  slug: string
+  image_count: number
+}
+
+export async function fetchTagsWithCounts(): Promise<TagWithCounts[]> {
+  const supabase = createPublicClient()
+  const { data: tags, error } = await supabase
+    .from('tags')
+    .select('id, name, slug')
+    .order('name')
+  if (error) throw new Error(`Failed to load tags: ${error.message}`)
+  if (!tags || tags.length === 0) return []
+
+  const { data: tagLinks, error: linkErr } = await supabase
+    .from('image_tags')
+    .select('tag_id')
+
+  if (linkErr) throw new Error(`Failed to load tag links: ${linkErr.message}`)
+
+  const counts = new Map<string, number>()
+  for (const link of tagLinks || []) {
+    counts.set(link.tag_id, (counts.get(link.tag_id) || 0) + 1)
+  }
+
+  return tags.map((t) => ({
+    id: t.id,
+    name: t.name,
+    slug: t.slug,
+    image_count: counts.get(t.id) || 0,
+  }))
+}
+
+export async function fetchTagBySlug(slug: string): Promise<TagWithCounts | null> {
+  const supabase = createPublicClient()
+  const { data: tag, error } = await supabase
+    .from('tags')
+    .select('id, name, slug')
+    .eq('slug', slug)
+    .single()
+
+  if (error) {
+    if (error.code === 'PGRST116') return null
+    throw new Error(`Failed to load tag by slug: ${error.message}`)
+  }
+  if (!tag) return null
+
+  const { count, error: countErr } = await supabase
+    .from('image_tags')
+    .select('image_id', { count: 'exact', head: true })
+    .eq('tag_id', tag.id)
+
+  return {
+    id: tag.id,
+    name: tag.name,
+    slug: tag.slug,
+    image_count: countErr ? 0 : count ?? 0,
+  }
+}
+
+export async function fetchImagesForTag(tagId: string): Promise<PublicImageRow[]> {
+  const supabase = createPublicClient()
+  const { data: links, error: linkErr } = await supabase
+    .from('image_tags')
+    .select('image_id')
+    .eq('tag_id', tagId)
+
+  if (linkErr) throw new Error(`Failed to load tag image IDs: ${linkErr.message}`)
+  if (!links || links.length === 0) return []
+
+  const imageIds = links.map((l) => l.image_id)
+  const { data, error } = await supabase
+    .from('images')
+    .select(PUBLIC_IMAGE_LIST_SELECT)
+    .eq('is_published', true)
+    .in('id', imageIds)
+    .order('created_at', { ascending: false })
+
+  if (error) throw new Error(`Failed to load images for tag: ${error.message}`)
+  return (data ?? []) as PublicImageRow[]
+}
+
+// ---------------------------------------------------------------------------
+// Single Image Detail
+// ---------------------------------------------------------------------------
+
+export interface ImageDetailData {
+  id: string
+  title: string | null
+  description: string | null
+  image_url: string
+  cloudinary_public_id: string | null
+  width: number | null
+  height: number | null
+  created_at: string
+  favorites_count: number
+  category: { id: string; name: string; slug: string } | null
+  model: { id: string; name: string; slug: string } | null
+  tags: Array<{ id: string; name: string; slug: string }>
+  prevImageId: string | null
+  nextImageId: string | null
+}
+
+export async function fetchImageDetail(id: string): Promise<ImageDetailData | null> {
+  const supabase = createPublicClient()
+  const { data, error } = await supabase
+    .from('images')
+    .select(`
+      id,
+      title,
+      description,
+      image_url,
+      cloudinary_public_id,
+      width,
+      height,
+      created_at,
+      favorites_count,
+      category:categories (id, name, slug),
+      model:models (id, name, slug),
+      image_tags (tag:tags (id, name, slug))
+    `)
+    .eq('id', id)
+    .eq('is_published', true)
+    .single()
+
+  if (error) {
+    if (error.code === 'PGRST116') return null
+    throw new Error(`Failed to load image: ${error.message}`)
+  }
+  if (!data) return null
+
+  // Fetch adjacent images for crawl traversal
+  const [{ data: prevData }, { data: nextData }] = await Promise.all([
+    supabase
+      .from('images')
+      .select('id')
+      .eq('is_published', true)
+      .gt('created_at', data.created_at)
+      .order('created_at', { ascending: true })
+      .limit(1)
+      .maybeSingle(),
+    supabase
+      .from('images')
+      .select('id')
+      .eq('is_published', true)
+      .lt('created_at', data.created_at)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ])
+
+  const category = joinedOne(data.category) as { id: string; name: string; slug: string } | null
+  const model = joinedOne(data.model) as { id: string; name: string; slug: string } | null
+  const rawTags = (data.image_tags as unknown as Array<{ tag: { id: string; name: string; slug: string } | { id: string; name: string; slug: string }[] | null }> | null) ?? []
+  const tags: Array<{ id: string; name: string; slug: string }> = []
+
+  for (const item of rawTags) {
+    const t = joinedOne(item.tag)
+    if (t && t.id && t.name) {
+      tags.push({ id: t.id, name: t.name, slug: t.slug })
+    }
+  }
+
+  return {
+    id: data.id,
+    title: data.title,
+    description: data.description,
+    image_url: data.image_url,
+    cloudinary_public_id: data.cloudinary_public_id,
+    width: data.width,
+    height: data.height,
+    created_at: data.created_at,
+    favorites_count: data.favorites_count ?? 0,
+    category,
+    model,
+    tags,
+    prevImageId: prevData?.id ?? null,
+    nextImageId: nextData?.id ?? null,
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Paginated browse (was the "no search" branch of /api/images)
 // ---------------------------------------------------------------------------
 

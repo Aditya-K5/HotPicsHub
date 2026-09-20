@@ -96,6 +96,46 @@ export function getCategoryForSeo(slug: string): Promise<{
 }
 
 // ---------------------------------------------------------------------------
+// Tags (TTL: 10 minutes)
+// ---------------------------------------------------------------------------
+
+export function getTagsWithCounts(): Promise<queries.TagWithCounts[]> {
+  return getOrSetCache(
+    cacheKeys.tagsList(),
+    CACHE_TTL.tagsList,
+    () => queries.fetchTagsWithCounts(),
+    { tags: [CACHE_TAG.tags] }
+  )
+}
+
+export function getTagBySlug(slug: string): Promise<queries.TagWithCounts | null> {
+  return getOrSetCache(
+    cacheKeys.tagDetail(slug),
+    CACHE_TTL.tagDetail,
+    () => queries.fetchTagBySlug(slug),
+    { tags: [CACHE_TAG.tags, CACHE_TAG.tag(slug)] }
+  )
+}
+
+export function getTagImages(tagId: string, tagSlug: string): Promise<queries.PublicImageRow[]> {
+  return getOrSetCache(
+    cacheKeys.imagesForTag(tagId),
+    CACHE_TTL.imagesList,
+    () => queries.fetchImagesForTag(tagId),
+    { tags: [CACHE_TAG.images, CACHE_TAG.tag(tagSlug)] }
+  )
+}
+
+export function getImageDetail(id: string): Promise<queries.ImageDetailData | null> {
+  return getOrSetCache(
+    `gallery:v1:image:detail:${id}`,
+    CACHE_TTL.imagesBrowse,
+    () => queries.fetchImageDetail(id),
+    { tags: [CACHE_TAG.images] }
+  )
+}
+
+// ---------------------------------------------------------------------------
 // Image lists (TTL: 60 seconds)
 // ---------------------------------------------------------------------------
 

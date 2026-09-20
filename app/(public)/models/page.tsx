@@ -37,15 +37,34 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic'
 
+import { Breadcrumbs } from '@/components/seo/breadcrumbs'
+
 export default async function ModelsPage() {
   const supabase = await createClient()
-  const [{ data: userResp }, categories, enrichedModels] = await Promise.all([
+
+  // Parallel fetch: user auth, categories for sidebar, and models with counts from Redis/DB
+  const [
+    { data: userResp },
+    categories,
+    models,
+  ] = await Promise.all([
     supabase.auth.getUser(),
     getCategoryList(),
     getModelsWithCounts(),
   ])
+
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)
+
+  // Map to the shape expected by ModelGrid
+  const enrichedModels = models.map((m) => ({
+    id: m.id,
+    name: m.name,
+    slug: m.slug,
+    description: m.description,
+    thumbnail_url: m.thumbnail_url,
+    image_count: m.image_count,
+  }))
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -54,8 +73,8 @@ export default async function ModelsPage() {
         '@type': 'CollectionPage',
         '@id': 'https://gooner-hub.vercel.app/models#webpage',
         url: 'https://gooner-hub.vercel.app/models',
-        name: 'Top PornStar, Celebrities, Models, Influencer Images | GoonerHub',
-        description: 'Browse top pornstars, celebrities, models, and influencer images in full HD on GoonerHub.',
+        name: 'GoonerHub Models: All Adult Models and Creators',
+        description: 'Discover all adult models and pornstars on GoonerHub with high-definition photo sets and profiles.',
         breadcrumb: {
           '@id': 'https://gooner-hub.vercel.app/models#breadcrumb',
         },
@@ -90,8 +109,16 @@ export default async function ModelsPage() {
         isAdmin={isAdmin}
       >
         <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 md:py-8">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Models</h1>
+          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Models' }]} className="mb-4" />
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                Top Pornstars & Nude Adult Models Directory
+              </h1>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Explore photo galleries and high-resolution nude sets of your favorite adult film stars and babes.
+              </p>
+            </div>
             <p className="text-sm text-muted-foreground">
               {enrichedModels.length} {enrichedModels.length === 1 ? 'model' : 'models'}
             </p>

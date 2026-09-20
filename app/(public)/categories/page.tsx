@@ -36,6 +36,8 @@ export const metadata: Metadata = {
   },
 }
 
+import { Breadcrumbs } from '@/components/seo/breadcrumbs'
+
 export default async function CategoriesPage() {
   const supabase = await createClient()
   
@@ -94,10 +96,15 @@ export default async function CategoriesPage() {
         isAdmin={isAdmin}
       >
         <div className="w-full max-w-7xl mx-auto p-4 md:p-8 flex flex-col gap-10">
+          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Categories' }]} />
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Categories</h1>
-              <p className="mt-1 text-sm text-muted-foreground">Browse all image categories and collections</p>
+              <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                Top Porn Categories & Nude Image Galleries
+              </h1>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Browse all curated adult categories, genres, and themes with high-resolution photo sets.
+              </p>
             </div>
             <p className="text-sm text-muted-foreground">
               {allCategories.length} {allCategories.length === 1 ? 'category' : 'categories'}

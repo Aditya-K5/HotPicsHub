@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Loader2,
+  ExternalLink,
 } from 'lucide-react'
 import { CldImage } from 'next-cloudinary'
 import { DotsRing } from '@/components/dots-ring'
@@ -149,6 +150,10 @@ export function ImageViewerModal({
   const imageWrapperRef = useRef<HTMLDivElement>(null)
   // Scroll-to-top whenever the viewed image changes (see effect below)
   const relatedPanelRef = useRef<HTMLDivElement>(null)
+  // Mobile renders the viewer as a single scrolling page (image scrolls up and
+  // away as you browse related images), so this is the element that has to
+  // return to the top when a new image is opened. On desktop it never scrolls.
+  const scrollPaneRef = useRef<HTMLDivElement>(null)
 
   // Reset loaded state when image changes
   useEffect(() => {
@@ -157,6 +162,8 @@ export function ImageViewerModal({
     setCopied(false)
     // Bring the related-images panel back to the top for the new image
     relatedPanelRef.current?.scrollTo({ top: 0, behavior: 'auto' })
+    // Mobile: return to the main image so a tapped related thumbnail is visible
+    scrollPaneRef.current?.scrollTo({ top: 0, behavior: 'auto' })
   }, [currentIndex])
 
   // Lock body scroll while viewer is open
@@ -240,8 +247,9 @@ export function ImageViewerModal({
   // Share / copy link
   // ---------------------------------------------------------------------------
   function copyLink() {
+    const photoUrl = typeof window !== 'undefined' ? `${window.location.origin}/photo/${image.id}` : image.src
     navigator.clipboard
-      ?.writeText(image.src)
+      ?.writeText(photoUrl)
       .then(() => {
         setCopied(true)
         setTimeout(() => setCopied(false), 1600)
@@ -357,15 +365,25 @@ export function ImageViewerModal({
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
           >
             {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
-            {copied ? 'Copied' : 'Copy link'}
+            {copied ? 'Copied' : 'Copy photo link'}
           </button>
+          <a
+            href={`/photo/${image.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            <ExternalLink className="size-3" />
+            Open photo page
+          </a>
           <button
             onClick={() => {
               // Record share event for the recommendation system (spec §1c: weight 0.6)
               if (isLoggedIn && image.id) {
                 queueEvent({ image_id: image.id, event_type: 'share' })
               }
-              navigator.share?.({ title: image.title, url: window.location.href })
+              const photoUrl = typeof window !== 'undefined' ? `${window.location.origin}/photo/${image.id}` : ''
+              navigator.share?.({ title: image.title, url: photoUrl })
             }}
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
           >
@@ -413,8 +431,14 @@ export function ImageViewerModal({
         </button>
       </div>
 
-      {/* ── Split layout: current image (left) + related masonry (right) ─ */}
-      <div className={`flex min-h-0 flex-1 flex-col md:flex-row ${contentClass}`}>
+      {/* ── Split layout: current image (left) + related masonry (right) ─
+          Mobile: one scrolling page — the main image scrolls up and out of
+          view as the related masonry comes into view.
+          Desktop (md+): side-by-side panes where only the related panel scrolls. */}
+      <div
+        ref={scrollPaneRef}
+        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain md:flex-row md:overflow-y-hidden ${contentClass}`}
+      >
         {/* LEFT — current image (~45% of the screen on desktop) */}
         <div className="relative flex h-[48vh] shrink-0 items-center justify-center overflow-hidden border-b border-white/10 bg-black/40 md:h-auto md:w-[46%] md:border-b-0 md:border-r">
           {/* Instagram-style vertical action rail (desktop, right side) */}
@@ -503,10 +527,12 @@ export function ImageViewerModal({
           </div>
         </div>
 
-        {/* RIGHT — related images in a masonry layout (~55% of the screen) */}
+        {/* RIGHT — related images in a masonry layout (~55% of the screen).
+            Mobile: sized by its content so the page above scrolls as one.
+            Desktop: fills the remaining width and scrolls on its own. */}
         <div
           ref={relatedPanelRef}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+          className="shrink-0 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain"
           style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.2) transparent' }}
         >
           {relatedLoading && related.length === 0 ? (
@@ -563,7 +589,9 @@ export function ImageViewerModal({
               </div>
             </div>
           ) : (
-            <div className="flex h-full items-center justify-center p-8 text-center">
+            // min-h keeps the centred message from collapsing on mobile,
+            // where the panel has no flex height of its own
+            <div className="flex h-full min-h-40 items-center justify-center p-8 text-center md:min-h-0">
               <p className="text-sm text-white/50">No related images yet</p>
             </div>
           )}

@@ -1,0 +1,381 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
+import { getImageDetail, getGalleryImages } from '@/lib/data/public-gallery'
+import { Breadcrumbs } from '@/components/seo/breadcrumbs'
+import { JsonLd } from '@/components/seo/json-ld'
+import { Footer } from '@/components/footer'
+import { CldImage } from 'next-cloudinary'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Share2,
+  Calendar,
+  Hash,
+  User,
+  Folder,
+} from 'lucide-react'
+import type { Metadata } from 'next'
+
+export const dynamic = 'force-dynamic'
+
+type Props = { params: Promise<{ id: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params
+  const image = await getImageDetail(id)
+
+  if (!image) {
+    return {
+      title: 'Photo Not Found',
+      robots: { index: false, follow: false },
+    }
+  }
+
+  const modelPrefix = image.model?.name ? `${image.model.name} ` : ''
+  const catName = image.category?.name || 'Adult'
+  const title = image.title || `${modelPrefix}${catName} Nude Photo #${image.id.slice(0, 8)}`
+  const fullTitle = `${title} - Free HD Porn Pic`
+  const description =
+    image.description ||
+    `View full-size HD nude picture of ${image.model?.name || 'hot model'} in ${catName}. Free adult photo with download, stats, and related galleries on GoonerHub.`
+
+  return {
+    title: fullTitle,
+    description,
+    alternates: {
+      canonical: `https://gooner-hub.vercel.app/photo/${id}`,
+    },
+    openGraph: {
+      title: fullTitle,
+      description,
+      type: 'article',
+      url: `https://gooner-hub.vercel.app/photo/${id}`,
+      images: [
+        {
+          url: image.image_url,
+          width: image.width || 1200,
+          height: image.height || 800,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullTitle,
+      description,
+      images: [image.image_url],
+    },
+  }
+}
+
+export default async function PhotoDetailPage({ params }: Props) {
+  const { id } = await params
+  const supabase = await createClient()
+
+  const [{ data: userResp }, image] = await Promise.all([
+    supabase.auth.getUser(),
+    getImageDetail(id),
+  ])
+
+  if (!image) notFound()
+
+  // Fetch related photos (by category or model)
+  const relatedImages = await getGalleryImages(
+    image.model?.id
+      ? { modelId: image.model.id, modelSlug: image.model.slug }
+      : image.category?.id
+      ? { categoryId: image.category.id, categorySlug: image.category.slug }
+      : {}
+  )
+
+  const otherImages = relatedImages.filter((img) => img.id !== image.id).slice(0, 12)
+
+  const catName = image.category?.name || 'Uncategorized'
+  const catSlug = image.category?.slug
+  const modelName = image.model?.name
+  const modelSlug = image.model?.slug
+  const photoName = image.title || `${modelName ? `${modelName} ` : ''}${catName} Photo #${image.id.slice(0, 8)}`
+
+  const breadcrumbItems = [
+    { name: 'Home', href: '/' },
+    ...(catSlug ? [{ name: `${catName} Pics`, href: `/categories/${catSlug}` }] : []),
+    ...(modelSlug ? [{ name: modelName || 'Model', href: `/models/${modelSlug}` }] : []),
+    { name: `Photo #${image.id.slice(0, 8)}` },
+  ]
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ImageObject',
+        '@id': `https://gooner-hub.vercel.app/photo/${id}#image`,
+        url: `https://gooner-hub.vercel.app/photo/${id}`,
+        contentUrl: image.image_url,
+        name: photoName,
+        caption: image.description || photoName,
+        width: image.width ? `${image.width} px` : undefined,
+        height: image.height ? `${image.height} px` : undefined,
+        datePublished: image.created_at,
+        ...(modelName
+          ? {
+              author: {
+                '@type': 'Person',
+                name: modelName,
+                url: modelSlug ? `https://gooner-hub.vercel.app/models/${modelSlug}` : undefined,
+              },
+            }
+          : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `https://gooner-hub.vercel.app/photo/${id}#breadcrumb`,
+        itemListElement: breadcrumbItems.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: item.href ? `https://gooner-hub.vercel.app${item.href}` : `https://gooner-hub.vercel.app/photo/${id}`,
+        })),
+      },
+    ],
+  }
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <div className="min-h-screen bg-background text-foreground flex flex-col justify-between">
+        <header className="border-b border-border/60 bg-background/80 backdrop-blur sticky top-0 z-30">
+          <div className="mx-auto max-w-[1500px] px-4 py-3 md:px-8 flex items-center justify-between">
+            <Link
+              href="/"
+              className="text-lg font-bold tracking-tight uppercase"
+              style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
+            >
+              Gooner Hub
+            </Link>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/categories"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
+              >
+                Categories
+              </Link>
+              <Link
+                href="/models"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
+              >
+                Models
+              </Link>
+              <Link
+                href="/tags"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
+              >
+                Tags
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 flex-1 w-full">
+          <Breadcrumbs items={breadcrumbItems} className="mb-4" />
+
+          {/* Photo Showcase Container */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left: Image Viewer Display */}
+            <div className="lg:col-span-8 flex flex-col items-center">
+              <div className="relative w-full rounded-2xl overflow-hidden border border-border/80 bg-black/60 shadow-2xl flex items-center justify-center min-h-[420px] max-h-[85vh]">
+                <CldImage
+                  src={image.image_url}
+                  alt={photoName}
+                  width={image.width || 1200}
+                  height={image.height || 1600}
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  className="max-h-[85vh] w-auto h-auto object-contain mx-auto"
+                  priority
+                />
+
+                {/* Adjacent photo navigation arrows for crawlability & user browsing */}
+                {image.prevImageId && (
+                  <Link
+                    href={`/photo/${image.prevImageId}`}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-black/60 backdrop-blur border border-white/20 text-white transition hover:bg-black/90 hover:scale-105"
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft className="size-6" />
+                  </Link>
+                )}
+                {image.nextImageId && (
+                  <Link
+                    href={`/photo/${image.nextImageId}`}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-black/60 backdrop-blur border border-white/20 text-white transition hover:bg-black/90 hover:scale-105"
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight className="size-6" />
+                  </Link>
+                )}
+              </div>
+
+              {/* Action bar below image */}
+              <div className="mt-4 flex w-full items-center justify-between gap-3 px-1">
+                <span className="text-xs text-muted-foreground">
+                  Photo ID: <span className="font-mono text-foreground/80">{image.id.slice(0, 8)}</span>
+                </span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={image.image_url}
+                    download
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-medium text-foreground transition hover:bg-muted hover:border-foreground/30"
+                  >
+                    <Download className="size-3.5" />
+                    Download HD
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Meta, Model, Category, Tags Information */}
+            <div className="lg:col-span-4 flex flex-col gap-6">
+              <div className="rounded-2xl border border-border/70 bg-muted/20 p-5 md:p-6">
+                <h1 className="text-xl font-bold tracking-tight md:text-2xl text-foreground">
+                  {photoName}
+                </h1>
+                {image.description && (
+                  <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                    {image.description}
+                  </p>
+                )}
+
+                <div className="mt-6 divide-y divide-border/40 text-xs">
+                  {modelName && modelSlug && (
+                    <div className="py-2.5 flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-muted-foreground">
+                        <User className="size-3.5" /> Model:
+                      </span>
+                      <Link
+                        href={`/models/${modelSlug}`}
+                        className="font-semibold text-foreground hover:underline"
+                      >
+                        {modelName} →
+                      </Link>
+                    </div>
+                  )}
+
+                  {catSlug && (
+                    <div className="py-2.5 flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-muted-foreground">
+                        <Folder className="size-3.5" /> Category:
+                      </span>
+                      <Link
+                        href={`/categories/${catSlug}`}
+                        className="font-semibold text-foreground hover:underline"
+                      >
+                        {catName} Porn Pics →
+                      </Link>
+                    </div>
+                  )}
+
+                  {image.created_at && (
+                    <div className="py-2.5 flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-muted-foreground">
+                        <Calendar className="size-3.5" /> Added:
+                      </span>
+                      <span className="text-muted-foreground">
+                        {new Date(image.created_at).toLocaleDateString(undefined, {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Tags associated with this image */}
+                {image.tags.length > 0 && (
+                  <div className="mt-6 border-t border-border/40 pt-4">
+                    <span className="text-xs font-semibold text-muted-foreground block mb-2">
+                      Tags & Themes:
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {image.tags.map((tag) => (
+                        <Link
+                          key={tag.id}
+                          href={`/tags/${tag.slug}`}
+                          className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-background/80 px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted transition"
+                        >
+                          <Hash className="size-2.5 text-muted-foreground" />
+                          {tag.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Related Images Section */}
+          {otherImages.length > 0 && (
+            <section className="mt-14 border-t border-border/60 pt-10">
+              <div className="mb-6 flex items-center justify-between">
+                <div>
+                  <h2 className="text-xl font-bold tracking-tight">
+                    {modelName ? `More Nude Photos of ${modelName}` : `More ${catName} Porn Pics`}
+                  </h2>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Continue browsing related high-resolution adult galleries.
+                  </p>
+                </div>
+                {modelSlug ? (
+                  <Link
+                    href={`/models/${modelSlug}`}
+                    className="text-xs font-semibold text-foreground hover:underline"
+                  >
+                    View All {modelName} Photos →
+                  </Link>
+                ) : catSlug ? (
+                  <Link
+                    href={`/categories/${catSlug}`}
+                    className="text-xs font-semibold text-foreground hover:underline"
+                  >
+                    View All {catName} Photos →
+                  </Link>
+                ) : null}
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
+                {otherImages.map((rel) => (
+                  <Link
+                    key={rel.id}
+                    href={`/photo/${rel.id}`}
+                    className="group relative overflow-hidden rounded-xl border border-border/60 bg-muted/40 aspect-[3/4] block transition hover:border-foreground/30"
+                  >
+                    <CldImage
+                      src={rel.image_url}
+                      alt={rel.title || `${catName} photo`}
+                      width={rel.width || 400}
+                      height={rel.height || 600}
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                      className="h-full w-full object-cover transition duration-200 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2 opacity-0 transition group-hover:opacity-100">
+                      <p className="text-[11px] font-medium text-white truncate">
+                        {rel.title || `${catName} photo`}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </main>
+
+        <Footer />
+      </div>
+    </>
+  )
+}

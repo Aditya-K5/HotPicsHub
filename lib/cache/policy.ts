@@ -15,6 +15,9 @@ export const CACHE_TTL = {
   modelDetail: 600,
   /** Categories change rarely (phase 3: 5-15 min). */
   categories: 600,
+  /** Tags change rarely */
+  tagsList: 600,
+  tagDetail: 600,
   /** New images can be uploaded at any time (phase 3: 30-120 s). */
   imagesList: 60,
   imagesBrowse: 60,

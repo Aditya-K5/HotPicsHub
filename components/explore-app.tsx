@@ -83,6 +83,7 @@ export function ExploreApp({
   isLoggedIn = false,
   isAdmin = false,
   headerContent,
+  footerContent,
   compactHeader = false,
   personalizedFeed = false,
   children,
@@ -99,6 +100,8 @@ export function ExploreApp({
   personalizedFeed?: boolean;
   /** Rendered above the gallery (e.g. model/category header) */
   headerContent?: React.ReactNode;
+  /** Rendered below the gallery inside main (e.g. SEO text, FAQs) */
+  footerContent?: React.ReactNode;
   /** Tighter spacing when a compact header is used (e.g. category detail page).
    *  Defaults to false so existing pages keep their current layout. */
   compactHeader?: boolean;
@@ -937,9 +940,12 @@ export function ExploreApp({
             </div>
           ) : !headerContent ? (
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                Explore Gallery
+              <h1 className="text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl">
+                Free Porn Pics & Sexy Photos
               </h1>
+              <p className="mt-1 text-xs text-muted-foreground md:text-sm max-w-2xl">
+                Explore thousands of high-resolution adult image galleries, nude pornstars, and trending NSFW categories updated daily.
+              </p>
             </div>
           ) : null}
 
@@ -1105,6 +1111,9 @@ export function ExploreApp({
             )}
           </div>
         )}
+
+        {/* Optional SEO footer content (FAQs, rich descriptions, related entities) */}
+        {footerContent}
       </main>
             </>
           )}

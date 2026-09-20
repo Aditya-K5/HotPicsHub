@@ -30,6 +30,21 @@ export function Footer() {
     { name: 'Comatozze Hot Photos', slug: 'comatozze' },
   ]
 
+  const popularTags = [
+    { name: 'Sexy', slug: 'sexy' },
+    { name: 'Big Boobs', slug: 'big-boobs' },
+    { name: 'Anime', slug: 'anime' },
+    { name: 'Brunette', slug: 'brunette' },
+    { name: 'Blonde', slug: 'blonde' },
+    { name: 'Hot', slug: 'hot' },
+    { name: 'Busty', slug: 'busty' },
+    { name: 'Asian', slug: 'asian' },
+    { name: 'Porn Star', slug: 'porn-star' },
+    { name: 'Cosplay', slug: 'cosplay' },
+    { name: 'Lingerie', slug: 'lingerie' },
+    { name: 'Petite', slug: 'petite' },
+  ]
+
   return (
     <footer className="mt-16 border-t border-border/60 bg-muted/20 text-foreground" aria-label="Site footer">
       <div className="mx-auto max-w-[1500px] px-4 py-12 md:px-8">
@@ -127,6 +142,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/tags" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Tags & Themes Directory
+                </Link>
+              </li>
+              <li>
                 <a
                   href="/sitemap.xml"
                   target="_blank"
@@ -143,8 +163,30 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Popular Tags Row */}
+        <div className="mt-8 border-t border-border/40 pt-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-muted-foreground mr-1">Trending Tags:</span>
+            {popularTags.map((tag) => (
+              <Link
+                key={tag.slug}
+                href={`/tags/${tag.slug}`}
+                className="rounded-full border border-border/50 bg-background/50 px-2.5 py-0.5 text-xs text-muted-foreground transition hover:border-foreground/30 hover:text-foreground hover:bg-muted/40"
+              >
+                #{tag.name}
+              </Link>
+            ))}
+            <Link
+              href="/tags"
+              className="text-xs font-semibold text-foreground/80 hover:text-foreground transition-colors ml-1"
+            >
+              All Tags →
+            </Link>
+          </div>
+        </div>
+
         {/* Bottom Bar */}
-        <div className="mt-10 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+        <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} GoonerHub. Free Porn Pics & Sex Photos. All rights reserved.</p>
           <div className="flex items-center gap-4 text-[11px]">
             <span className="rounded border border-border/60 px-2 py-0.5">RTA-5042-1996-1400-1577-RTA</span>

@@ -1,5 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { getCategoriesWithCounts, getModelsWithCounts, getGalleryImages } from '@/lib/data/public-gallery'
+import {
+  getCategoriesWithCounts,
+  getModelsWithCounts,
+  getTagsWithCounts,
+  getGalleryImages,
+} from '@/lib/data/public-gallery'
 
 export const revalidate = 3600 // Revalidate sitemap at most every hour
 
@@ -7,14 +12,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'
   const currentDate = new Date()
 
-  // Fetch categories, models, and published images in parallel
-  const [categories, models, allImages] = await Promise.all([
+  // Fetch categories, models, tags, and published images in parallel
+  const [categories, models, tags, allImages] = await Promise.all([
     getCategoriesWithCounts().catch((err) => {
       console.error('Failed to fetch categories for sitemap:', err)
       return []
     }),
     getModelsWithCounts().catch((err) => {
       console.error('Failed to fetch models for sitemap:', err)
+      return []
+    }),
+    getTagsWithCounts().catch((err) => {
+      console.error('Failed to fetch tags for sitemap:', err)
       return []
     }),
     getGalleryImages().catch((err) => {
@@ -77,6 +86,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .filter((url): url is string => Boolean(url))
         .slice(0, 50),
     },
+    {
+      url: `${baseUrl}/tags`,
+      lastModified: currentDate,
+      changeFrequency: 'daily',
+      priority: 0.8,
+    },
   ]
 
   const categoryRoutes: MetadataRoute.Sitemap = (categories || []).map((cat) => {
@@ -111,5 +126,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   })
 
-  return [...staticRoutes, ...categoryRoutes, ...modelRoutes]
+  const tagRoutes: MetadataRoute.Sitemap = (tags || [])
+    .filter((t) => t.image_count > 0)
+    .map((tag) => ({
+      url: `${baseUrl}/tags/${tag.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    }))
+
+  return [...staticRoutes, ...categoryRoutes, ...modelRoutes, ...tagRoutes]
 }

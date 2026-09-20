@@ -7,6 +7,8 @@ import { getModelDetail, getGalleryImages, getCategoryList, getModelsWithCounts 
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
 import { JsonLd } from '@/components/seo/json-ld'
+import { Breadcrumbs } from '@/components/seo/breadcrumbs'
+import { FAQSection, type FAQItem } from '@/components/seo/faq-section'
 
 export const dynamic = 'force-dynamic'
 
@@ -217,12 +219,14 @@ export default async function ModelPage({ params }: Props) {
   const modelHeader = (
     <header className="border-b border-border/60 bg-background">
       <div className="mx-auto max-w-[1500px] px-4 py-6 md:px-8">
-        <Link
-          href="/models"
-          className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition"
-        >
-          ← All models
-        </Link>
+        <Breadcrumbs
+          items={[
+            { name: 'Home', href: '/' },
+            { name: 'Models', href: '/models' },
+            { name: `${model.name} Nude Pics` },
+          ]}
+          className="mb-4"
+        />
 
         <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
@@ -319,6 +323,71 @@ export default async function ModelPage({ params }: Props) {
     </header>
   )
 
+  const modelCategories = Array.from(
+    new Map(
+      formattedImages
+        .filter((img) => img.category && img.category_slug)
+        .map((img) => [img.category_slug, { name: img.category, slug: img.category_slug! }])
+    ).values()
+  )
+
+  const modelFaqItems: FAQItem[] = [
+    {
+      question: `How many nude photos of ${model.name} are on GoonerHub?`,
+      answer: `GoonerHub currently features ${formattedImages.length} high-resolution nude photos and sex galleries of ${model.name}, with new sets added regularly.`,
+    },
+    {
+      question: `Are ${model.name}'s pictures free to view and download?`,
+      answer: `Yes, all ${model.name} adult photos are completely free to view in full resolution and download without an account or subscription.`,
+    },
+    ...(Object.keys(stats).length > 0
+      ? [
+          {
+            question: `What are ${model.name}'s bio stats and measurements?`,
+            answer: `${model.name}'s recorded details: ${Object.entries(stats)
+              .map(([k, v]) => `${k}: ${v}`)
+              .join(', ')}.`,
+          },
+        ]
+      : []),
+    {
+      question: `What categories does ${model.name} appear in?`,
+      answer:
+        modelCategories.length > 0
+          ? `${model.name} is featured across multiple categories including ${modelCategories
+              .map((c) => c.name)
+              .join(', ')}.`
+          : `${model.name} is featured in our top curated adult model galleries on GoonerHub.`,
+    },
+  ]
+
+  const modelFooter = (
+    <div className="mt-8">
+      {modelCategories.length > 0 && (
+        <section className="mb-6 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-6">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+            Browse {model.name} by Category
+          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            {modelCategories.map((cat) => (
+              <Link
+                key={cat.slug}
+                href={`/categories/${cat.slug}`}
+                className="rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs font-medium text-foreground hover:bg-muted hover:border-foreground/30 transition"
+              >
+                {cat.name} Porn Pics
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      <FAQSection
+        items={modelFaqItems}
+        title={`${model.name} — Frequently Asked Questions`}
+      />
+    </div>
+  )
+
   return (
     <>
       <JsonLd data={jsonLd} />
@@ -329,6 +398,7 @@ export default async function ModelPage({ params }: Props) {
         isLoggedIn={!!user}
         isAdmin={isAdmin}
         headerContent={modelHeader}
+        footerContent={modelFooter}
       />
     </>
   )

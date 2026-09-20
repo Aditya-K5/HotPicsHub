@@ -24,6 +24,8 @@ export const CACHE_TAG = {
   models: 'models',
   /** Categories list (sidebar and the categories landing page). */
   categories: 'categories',
+  /** Tags list and tag detail pages. */
+  tags: 'tags',
   /** Any image list — image payloads embed category/model names and counts. */
   images: 'images',
   /** Related-image ("More like this") results. */
@@ -32,6 +34,8 @@ export const CACHE_TAG = {
   model: (slug: string) => `model:${slug}`,
   /** One category's cached pages. */
   category: (slug: string) => `category:${slug}`,
+  /** One tag's cached pages. */
+  tag: (slug: string) => `tag:${slug}`,
 } as const
 
 /** Filters that participate in a cache key. Only primitives are allowed. */
@@ -82,6 +86,10 @@ export const cacheKeys = {
   categoriesWithCounts: () => `${CACHE_NAMESPACE}:categories:counts`,
   categoryDetail: (slug: string) => `${CACHE_NAMESPACE}:category:detail:${slug}`,
   categorySeo: (slug: string) => `${CACHE_NAMESPACE}:category:seo:${slug}`,
+
+  tagsList: () => `${CACHE_NAMESPACE}:tags:list`,
+  tagDetail: (slug: string) => `${CACHE_NAMESPACE}:tag:detail:${slug}`,
+  imagesForTag: (tagId: string) => `${CACHE_NAMESPACE}:images:tag:${tagId}`,
 
   imagesHome: () => `${CACHE_NAMESPACE}:images:home`,
   imagesForModel: (modelId: string) => `${CACHE_NAMESPACE}:images:model:${modelId}`,
