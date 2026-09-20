@@ -57,7 +57,17 @@ export const metadata: Metadata = {
     icon: [
       {
         url: '/favicon.ico',
+        sizes: '48x48',
+        type: 'image/x-icon',
+      },
+      {
+        url: '/favicon.ico',
         sizes: 'any',
+      },
+      {
+        url: '/icon-48x48.png',
+        sizes: '48x48',
+        type: 'image/png',
       },
       {
         url: '/icon-32x32.png',
