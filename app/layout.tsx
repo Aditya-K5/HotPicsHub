@@ -20,29 +20,37 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
-  title: 'Free Images of Your Favorite Model - XXX, Sexy, Hot | GoonerHub',
-  description: 'Discover, save, and share beautiful images with Gooner Hub.',
+  title: {
+    default: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
+    template: '%s | GoonerHub',
+  },
+  description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
+  keywords: ['porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'XXX images', 'adult galleries', 'goonerhub'],
   generator: 'v0.app',
+  other: {
+    rating: 'RTA-5042-1996-1400-1577-RTA',
+    RATING: 'RTA-5042-1996-1400-1577-RTA',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://gooner-hub.vercel.app',
     siteName: 'GoonerHub',
-    title: 'Free Images of Your Favorite Model - XXX, Sexy, Hot | GoonerHub',
-    description: 'Discover, save, and share beautiful images with Gooner Hub.',
+    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
+    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'GoonerHub — Visual inspiration, curated',
+        alt: 'GoonerHub — Free Porn Pics & High Resolution Sex Photos',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Images of Your Favorite Model - XXX, Sexy, Hot | GoonerHub',
-    description: 'Discover, save, and share beautiful images with Gooner Hub.',
+    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
+    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -93,6 +101,10 @@ export default async function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning className="dark">
+      <head>
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+      </head>
       <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"

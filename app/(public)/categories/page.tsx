@@ -9,14 +9,14 @@ import type { Metadata } from 'next'
 import { JsonLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
-  title: 'GoonerHub Categories: Find your Favorite Image Category',
-  description: 'Explore all image categories on GoonerHub. Find your favorite models, themes, and curated high-definition galleries.',
+  title: 'Top Porn Categories & Nude Image Galleries | GoonerHub',
+  description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
   alternates: {
-    canonical: '/categories',
+    canonical: 'https://gooner-hub.vercel.app/categories',
   },
   openGraph: {
-    title: 'GoonerHub Categories: Find your Favorite Image Category',
-    description: 'Explore all image categories on GoonerHub. Find your favorite models, themes, and curated high-definition galleries.',
+    title: 'Top Porn Categories & Nude Image Galleries | GoonerHub',
+    description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
     type: 'website',
     url: 'https://gooner-hub.vercel.app/categories',
     images: [
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'GoonerHub Categories',
+        alt: 'Top Porn Categories — GoonerHub',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'GoonerHub Categories: Find your Favorite Image Category',
-    description: 'Explore all image categories on GoonerHub. Find your favorite models, themes, and curated high-definition galleries.',
+    title: 'Top Porn Categories & Nude Image Galleries | GoonerHub',
+    description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
     images: ['/og-image.png'],
   },
 }

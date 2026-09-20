@@ -8,14 +8,14 @@ import type { Metadata } from 'next'
 import { JsonLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
-  title: 'Top PornStar, Celebrities, Models, Influencer Images | GoonerHub',
-  description: 'Browse top pornstars, celebrities, models, and influencer images in full HD on GoonerHub.',
+  title: 'Top Pornstars, Models & NSFW Babes - Nude Pics Directory | GoonerHub',
+  description: 'Browse full profiles and high-resolution nude photos of top pornstars, erotic models, and influencers in full HD on GoonerHub.',
   alternates: {
-    canonical: '/models',
+    canonical: 'https://gooner-hub.vercel.app/models',
   },
   openGraph: {
-    title: 'Top PornStar, Celebrities, Models, Influencer Images | GoonerHub',
-    description: 'Browse top pornstars, celebrities, models, and influencer images in full HD on GoonerHub.',
+    title: 'Top Pornstars, Models & NSFW Babes - Nude Pics Directory | GoonerHub',
+    description: 'Browse full profiles and high-resolution nude photos of top pornstars, erotic models, and influencers in full HD on GoonerHub.',
     type: 'website',
     url: 'https://gooner-hub.vercel.app/models',
     images: [
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'GoonerHub Models',
+        alt: 'Top Pornstars & Models Directory — GoonerHub',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Top PornStar, Celebrities, Models, Influencer Images | GoonerHub',
-    description: 'Browse top pornstars, celebrities, models, and influencer images in full HD on GoonerHub.',
+    title: 'Top Pornstars, Models & NSFW Babes - Nude Pics Directory | GoonerHub',
+    description: 'Browse full profiles and high-resolution nude photos of top pornstars, erotic models, and influencers in full HD on GoonerHub.',
     images: ['/og-image.png'],
   },
 }

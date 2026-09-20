@@ -27,15 +27,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
-  const title = `${cat.name} Porn Images - Free Full HD`
-  const description = cat.description || `Browse ${cat.name} porn images in free full HD on GoonerHub.`
+  const title = `${cat.name} Porn Pics - Free ${cat.name} Sex Photos & Nude Images | GoonerHub`
+  const description = cat.description || `Browse the best ${cat.name} porn pics and high-resolution sex photos for free on GoonerHub. Updated daily with top models and galleries.`
   const imageUrl = cat.thumbnail_url || '/og-image.png'
 
   return {
     title,
     description,
     alternates: {
-      canonical: `/categories/${slug}`,
+      canonical: `https://gooner-hub.vercel.app/categories/${slug}`,
     },
     openGraph: {
       title,
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          alt: `${cat.name} Porn Images - Free Full HD`,
+          alt: `${cat.name} Porn Pics - Free High Res Sex Photos`,
         },
       ],
     },
@@ -121,8 +121,8 @@ export default async function CategoryPage({ params }: Props) {
         '@type': 'CollectionPage',
         '@id': `https://gooner-hub.vercel.app/categories/${slug}#webpage`,
         url: `https://gooner-hub.vercel.app/categories/${slug}`,
-        name: `${category.name} Porn Images - Free Full HD`,
-        description: `Browse ${category.name} porn images in free full HD on GoonerHub.`,
+        name: `${category.name} Porn Pics - Free ${category.name} Sex Photos & Nude Images | GoonerHub`,
+        description: `Browse the best ${category.name} porn pics and high-resolution sex photos for free on GoonerHub.`,
         breadcrumb: {
           '@id': `https://gooner-hub.vercel.app/categories/${slug}#breadcrumb`,
         },
@@ -158,13 +158,15 @@ export default async function CategoryPage({ params }: Props) {
         url: `https://gooner-hub.vercel.app/categories/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
-          name: img.title || `${category.name} image`,
+          name: img.title || `${category.name} porn photo`,
           contentUrl: img.src,
-          caption: img.title || `${category.name} image`,
+          caption: img.title || `${category.name} porn photo`,
         })),
       },
     ],
   }
+
+  const relatedCategories = (allCategoriesData || []).filter((c) => c.slug !== slug).slice(0, 8)
 
   const categoryHeader = (
     <header className="border-b border-border/60 bg-background">
@@ -176,8 +178,22 @@ export default async function CategoryPage({ params }: Props) {
           ← All categories
         </Link>
         <h1 className="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
-          {category.name}
+          {category.name} Porn Pics
         </h1>
+        {relatedCategories.length > 0 && (
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 overflow-x-auto pb-0.5">
+            <span className="text-xs font-medium text-muted-foreground mr-1">Related:</span>
+            {relatedCategories.map((c) => (
+              <Link
+                key={c.id}
+                href={`/categories/${c.slug}`}
+                className="rounded-full border border-border/60 bg-muted/40 px-2.5 py-1 text-xs text-foreground/80 transition hover:bg-muted hover:text-foreground hover:border-foreground/20"
+              >
+                {c.name}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </header>
   )

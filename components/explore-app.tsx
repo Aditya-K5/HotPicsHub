@@ -41,6 +41,11 @@ function getUrlQuery(): string {
   return new URLSearchParams(window.location.search).get('q')?.trim() ?? ''
 }
 
+function getUrlImageId(): string {
+  if (typeof window === 'undefined') return ''
+  return new URLSearchParams(window.location.search).get('img')?.trim() ?? ''
+}
+
 // ---------------------------------------------------------------------------
 // Utility: push a search query into the browser history without navigation
 // ---------------------------------------------------------------------------
@@ -51,6 +56,17 @@ function pushSearchUrl(q: string) {
     url.searchParams.set('q', q)
   } else {
     url.searchParams.delete('q')
+  }
+  window.history.pushState({}, '', url.toString())
+}
+
+function pushImageUrl(imgId: string | null) {
+  if (typeof window === 'undefined') return
+  const url = new URL(window.location.href)
+  if (imgId) {
+    url.searchParams.set('img', imgId)
+  } else {
+    url.searchParams.delete('img')
   }
   window.history.pushState({}, '', url.toString())
 }
@@ -167,6 +183,8 @@ export function ExploreApp({
   const searchRef = useRef<HTMLInputElement>(null)
   const searchBoxRef = useRef<HTMLFormElement>(null)
 
+  const displayedRef = useRef<GalleryImage[]>([])
+
   // ------------------------------------------------------------------
   // On mount: read ?q= from URL + listen for popstate (back/forward)
   // ------------------------------------------------------------------
@@ -183,6 +201,17 @@ export function ExploreApp({
       setQuery(q)
       if (!q) {
         setSearchResults(null)
+      }
+
+      const imgId = getUrlImageId()
+      if (imgId) {
+        const foundIdx = displayedRef.current.findIndex((img) => img.id === imgId)
+        if (foundIdx >= 0) {
+          setViewerClosing(false)
+          setViewerIndex(foundIdx)
+        }
+      } else {
+        setViewerIndex(null)
       }
     }
 
@@ -487,6 +516,23 @@ export function ExploreApp({
     recommendations,
   ])
 
+  useEffect(() => {
+    displayedRef.current = displayed
+  }, [displayed])
+
+  const hasCheckedInitialImg = useRef(false)
+  useEffect(() => {
+    if (hasCheckedInitialImg.current) return
+    const initialImgId = getUrlImageId()
+    if (initialImgId && displayed.length > 0) {
+      const foundIdx = displayed.findIndex((img) => img.id === initialImgId)
+      if (foundIdx >= 0) {
+        hasCheckedInitialImg.current = true
+        setViewerIndex(foundIdx)
+      }
+    }
+  }, [displayed])
+
   // "Surprise Me" shuffle state — null means use the natural `displayed` order
   const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
 
@@ -530,6 +576,7 @@ export function ExploreApp({
     setViewerClosing(false)
     const idx = displayed.findIndex((img) => img.id === image.id)
     setViewerIndex(idx >= 0 ? idx : 0)
+    pushImageUrl(image.id)
 
     // Compute visual left-to-right, top-to-bottom order from DOM positions
     if (galleryRef.current) {
@@ -630,6 +677,7 @@ export function ExploreApp({
   function closeViewer() {
     if (viewerCloseTimer.current !== null) return
     setViewerClosing(true)
+    pushImageUrl(null)
     viewerCloseTimer.current = window.setTimeout(() => {
       setViewerIndex(null)
       setViewerClosing(false)
@@ -959,14 +1007,18 @@ export function ExploreApp({
                 data-idx={idx}
                 className="group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 transition-colors duration-200 hover:border-foreground/15 md:mb-4"
               >
-                <button
-                  onClick={() => handleOpenImage(image)}
-                  aria-label={`View ${image.title}`}
-                  className="block w-full p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
+                <a
+                  href={`?img=${image.id}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    handleOpenImage(image)
+                  }}
+                  aria-label={`View ${image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'GoonerHub'} porn photo`}`}
+                  className="block w-full cursor-pointer p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
                 >
                   <CldImage
                     src={image.src}
-                    alt={image.title || `${image.category || 'GoonerHub'} model photo`}
+                    alt={image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'GoonerHub'} porn photo`}
                     width={image.width || 600}
                     height={image.height || 800}
                     sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
@@ -974,7 +1026,7 @@ export function ExploreApp({
                     priority={idx === 0}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                   />
-                </button>
+                </a>
                 <button
                   onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
                   aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
@@ -1045,6 +1097,9 @@ export function ExploreApp({
           onNavigate={async (idx) => {
             setViewerClosing(false)
             setViewerIndex(idx)
+            if (displayed[idx]?.id) {
+              pushImageUrl(displayed[idx].id)
+            }
             await incrementViewCount(displayed[idx].id)
           }}
           onClose={closeViewer}

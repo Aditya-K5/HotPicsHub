@@ -9,9 +9,15 @@ import type { Metadata } from 'next'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Free Images of Your Favorite Model - XXX, Sexy, Hot | GoonerHub',
+  title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
+  description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
   alternates: {
     canonical: 'https://gooner-hub.vercel.app/',
+  },
+  openGraph: {
+    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
+    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
+    url: 'https://gooner-hub.vercel.app/',
   },
 }
 

@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
-import { getModelDetail, getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
+import { getModelDetail, getGalleryImages, getCategoryList, getModelsWithCounts } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -18,12 +18,12 @@ function parseDescription(description: string) {
   const stats: Record<string, string> = {}
   const textLines: string[] = []
 
-  const statKeys = ['Height', 'Weight', 'Ass', 'Breast']
+  const statKeys = ['Height', 'Weight', 'Ass', 'Breast', 'Ethnicity', 'Hair color', 'Country of birth', 'Tattoos']
 
   for (const line of lines) {
     let matched = false
     for (const key of statKeys) {
-      if (line.trim().startsWith(key + ':')) {
+      if (line.trim().toLowerCase().startsWith(key.toLowerCase() + ':')) {
         const val = line.substring(line.indexOf(':') + 1).trim()
         if (val) stats[key] = val
         matched = true
@@ -50,14 +50,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const { stats, text } = parseDescription(model.description || '')
-  let seoDescription = text || `View all images of ${model.name} on Gooner Hub.`
+  let seoDescription = text || `View all high-resolution nude photos and porn pics of ${model.name} on GoonerHub.`
   
   if (Object.keys(stats).length > 0) {
     const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
-    seoDescription = `${model.name} stats - ${statsStr}. ${seoDescription}`
+    seoDescription = `${model.name} nude pics & bio stats (${statsStr}). ${seoDescription}`
   }
 
-  const title = `${model.name} Hot photos | GoonerHub`
+  const title = `${model.name} Nude Pics & Naked Photos - Hot XXX Galleries | GoonerHub`
   const description = seoDescription.slice(0, 160)
   const imageUrl = model.thumbnail_url || '/og-image.png'
 
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: `/models/${slug}`,
+      canonical: `https://gooner-hub.vercel.app/models/${slug}`,
     },
     openGraph: {
       title,
@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          alt: `${model.name} Hot photos | GoonerHub`,
+          alt: `${model.name} Nude Pics & Naked Photos | GoonerHub`,
         },
       ],
     },
@@ -92,15 +92,17 @@ export default async function ModelPage({ params }: Props) {
   const { slug } = await params
   const supabase = await createClient()
 
-  // Parallel fetches: user auth, categories, and model details from cache
+  // Parallel fetches: user auth, categories, model details, and top models list from cache
   const [
     { data: userResp },
     categories,
     model,
+    allModels,
   ] = await Promise.all([
     supabase.auth.getUser(),
     getCategoryList(),
     getModelDetail(slug),
+    getModelsWithCounts(),
   ])
 
   if (!model) notFound()
@@ -151,13 +153,21 @@ export default async function ModelPage({ params }: Props) {
         '@type': 'ProfilePage',
         '@id': `https://gooner-hub.vercel.app/models/${slug}#webpage`,
         url: `https://gooner-hub.vercel.app/models/${slug}`,
-        name: `${model.name} Hot photos | GoonerHub`,
-        description: text || `View all images and photos of ${model.name} on GoonerHub.`,
+        name: `${model.name} Nude Pics & Naked Photos | GoonerHub`,
+        description: text || `View all high-resolution nude photos and porn pics of ${model.name} on GoonerHub.`,
         mainEntity: {
           '@type': 'Person',
           name: model.name,
+          gender: 'Female',
+          jobTitle: 'Adult Film Actress',
+          knowsAbout: ['Adult Entertainment', 'Pornographic Films', 'Glamour Photography'],
           image: model.thumbnail_url || 'https://gooner-hub.vercel.app/og-image.png',
           description: text || undefined,
+          additionalProperty: Object.entries(stats).map(([k, v]) => ({
+            '@type': 'PropertyValue',
+            name: k,
+            value: v,
+          })),
         },
         breadcrumb: {
           '@id': `https://gooner-hub.vercel.app/models/${slug}#breadcrumb`,
@@ -190,17 +200,19 @@ export default async function ModelPage({ params }: Props) {
       {
         '@type': 'ImageGallery',
         '@id': `https://gooner-hub.vercel.app/models/${slug}#gallery`,
-        name: `${model.name} Photo Gallery`,
+        name: `${model.name} Nude Photo Gallery`,
         url: `https://gooner-hub.vercel.app/models/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
-          name: img.title || `${model.name} photo`,
+          name: img.title || `${model.name} nude photo`,
           contentUrl: img.src,
-          caption: img.title || `${model.name} photo`,
+          caption: img.title || `${model.name} nude photo`,
         })),
       },
     ],
   }
+
+  const relatedModels = (allModels || []).filter((m) => m.slug !== slug).slice(0, 10)
 
   const modelHeader = (
     <header className="border-b border-border/60 bg-background">
@@ -222,7 +234,7 @@ export default async function ModelPage({ params }: Props) {
               {model.thumbnail_url ? (
                 <CldImage
                   src={model.thumbnail_url}
-                  alt={model.name}
+                  alt={`${model.name} profile photo`}
                   fill
                   sizes="80px"
                   className="object-cover"
@@ -236,7 +248,7 @@ export default async function ModelPage({ params }: Props) {
 
             <div>
               <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-                {model.name}
+                {model.name} Nude Pics
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 {formattedImages.length}{' '}
@@ -262,6 +274,47 @@ export default async function ModelPage({ params }: Props) {
             </div>
           )}
         </div>
+
+        {/* Related Models / Top Pornstars horizontal strip */}
+        {relatedModels.length > 0 && (
+          <div className="mt-6 border-t border-border/40 pt-4">
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Top Pornstars & Similar Models
+              </span>
+              <Link href="/models" className="text-xs text-muted-foreground hover:text-foreground transition">
+                View all →
+              </Link>
+            </div>
+            <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none">
+              {relatedModels.map((rm) => (
+                <Link
+                  key={rm.id}
+                  href={`/models/${rm.slug}`}
+                  className="group flex flex-col items-center gap-1.5 shrink-0 rounded-lg p-1 transition hover:bg-muted/40"
+                  style={{ width: 72 }}
+                >
+                  <div className="relative h-14 w-14 overflow-hidden rounded-full border border-border group-hover:border-foreground/40 bg-muted">
+                    {rm.thumbnail_url ? (
+                      <CldImage
+                        src={rm.thumbnail_url}
+                        alt={`${rm.name} nude porn pics`}
+                        fill
+                        sizes="56px"
+                        className="object-cover transition group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-xs">👤</div>
+                    )}
+                  </div>
+                  <span className="text-xs text-center line-clamp-1 text-foreground/80 group-hover:text-foreground">
+                    {rm.name}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </header>
   )
