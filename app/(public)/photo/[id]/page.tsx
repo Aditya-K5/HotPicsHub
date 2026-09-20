@@ -149,10 +149,10 @@ export default async function PhotoDetailPage({ params }: Props) {
           <div className="mx-auto max-w-[1500px] px-4 py-3 md:px-8 flex items-center justify-between">
             <Link
               href="/"
-              className="text-lg font-bold tracking-tight uppercase"
+              className="text-lg font-bold tracking-tight uppercase whitespace-nowrap select-none leading-none"
               style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
             >
-              Gooner Hub
+              Gooner&nbsp;Hub
             </Link>
             <div className="flex items-center gap-3">
               <Link

@@ -5,6 +5,7 @@ import { v2 as cloudinary } from 'cloudinary'
 import { revalidatePath } from 'next/cache'
 import { isUserAdmin } from '@/lib/auth-admin'
 import { invalidateAfterModelChange } from '@/lib/cache/invalidate'
+import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -196,6 +197,12 @@ export async function createModel(data: CreateModelInput) {
     revalidatePath('/')
 
     await invalidateAfterModelChange([model.slug], { searchChanged: true })
+
+    submitUrlsToIndexNow([
+      `/models/${model.slug}`,
+      '/models',
+      '/',
+    ]).catch((err) => console.error('[IndexNow] Model create auto-ping failed:', err))
 
     return { success: true, model }
   } catch (error: any) {

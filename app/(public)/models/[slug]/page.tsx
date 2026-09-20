@@ -9,6 +9,7 @@ import { CldImage } from '@/components/ui/cld-image'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { FAQSection, type FAQItem } from '@/components/seo/faq-section'
+import { VerifiedBadge } from '@/components/model-card'
 
 export const dynamic = 'force-dynamic'
 
@@ -251,9 +252,12 @@ export default async function ModelPage({ params }: Props) {
             </div>
 
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-                {model.name} Nude Pics
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                  {model.name} Nude Pics
+                </h1>
+                <VerifiedBadge className="size-5 sm:size-6" />
+              </div>
               <p className="mt-1 text-sm text-muted-foreground">
                 {formattedImages.length}{' '}
                 {formattedImages.length === 1 ? 'image' : 'images'}

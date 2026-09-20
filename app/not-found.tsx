@@ -45,14 +45,14 @@ export default function NotFound() {
 
       {/* Header / Logo minimal area */}
       <header className="absolute top-0 left-0 w-full p-4 md:p-8 flex items-center justify-between z-10">
-        <Link href="/" className="flex shrink-0 items-center" aria-label="Gooner Hub home">
+        <Link href="/" className="flex shrink-0 items-center whitespace-nowrap select-none" aria-label="Gooner Hub home">
           <span
-            className="text-lg font-semibold tracking-tight uppercase"
+            className="text-lg font-semibold tracking-tight uppercase whitespace-nowrap leading-none"
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
           >
-            Gooner Hub
+            Gooner&nbsp;Hub
           </span>
-          <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 -translate-y-1.5 leading-none">
+          <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 leading-none">
             BETA
           </span>
         </Link>

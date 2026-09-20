@@ -5,6 +5,7 @@ import { v2 as cloudinary } from 'cloudinary'
 import { revalidatePath } from 'next/cache'
 import { isUserAdmin } from '@/lib/auth-admin'
 import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
+import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -116,6 +117,15 @@ export async function uploadImage(formData: FormData) {
       relatedChanged: false,
       searchChanged: true,
     })
+
+    if (isPublished) {
+      submitUrlsToIndexNow([
+        `/photo/${image.id}`,
+        '/',
+        ...(categorySlug ? [`/categories/${categorySlug}`] : []),
+        ...(modelSlug ? [`/models/${modelSlug}`] : []),
+      ]).catch((err) => console.error('[IndexNow] uploadImage auto-ping failed:', err))
+    }
 
     return { success: true, image }
   } catch (error: any) {

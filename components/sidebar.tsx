@@ -183,12 +183,12 @@ export function MobileSidebarDrawer({
         <div className="flex items-center justify-between border-b border-border/60 px-4 py-4">
           <Link
             href="/"
-            className="flex items-center text-base font-semibold tracking-tight uppercase"
+            className="flex items-center text-base font-semibold tracking-tight uppercase whitespace-nowrap select-none"
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
             onClick={onClose}
           >
-            <span>Gooner Hub</span>
-            <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 -translate-y-1.5 leading-none">
+            <span className="whitespace-nowrap leading-none">Gooner&nbsp;Hub</span>
+            <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 leading-none">
               BETA
             </span>
           </Link>

@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Heart, X, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle, Clock } from 'lucide-react'
+import { Search, Heart, X, Upload, Images, Tags, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -181,11 +181,22 @@ export function ExploreApp({
   useEffect(() => setMounted(true), [])
 
   const [mobileSidebar, setMobileSidebar] = useState(false)
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [kbdHint, setKbdHint] = useState('⌘K')
 
   // Refs
   const searchRef = useRef<HTMLInputElement>(null)
   const searchBoxRef = useRef<HTMLFormElement>(null)
+  const searchToggleRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (mobileSearchOpen) {
+      const timer = setTimeout(() => {
+        searchRef.current?.focus()
+      }, 50)
+      return () => clearTimeout(timer)
+    }
+  }, [mobileSearchOpen])
 
   const displayedRef = useRef<GalleryImage[]>([])
 
@@ -262,9 +273,13 @@ export function ExploreApp({
   // Close the search dropdown when clicking outside the search form
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
+      if (searchToggleRef.current && searchToggleRef.current.contains(event.target as Node)) {
+        return
+      }
       if (searchBoxRef.current && !searchBoxRef.current.contains(event.target as Node)) {
         setSearchOpen(false)
         setActiveIdx(-1)
+        setMobileSearchOpen(false)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
@@ -277,6 +292,7 @@ export function ExploreApp({
   // ------------------------------------------------------------------
   function selectSuggestion(label: string) {
     setSearchOpen(false)
+    setMobileSearchOpen(false)
     setActiveIdx(-1)
     setInput(label)
     commitSearch(label)
@@ -287,9 +303,10 @@ export function ExploreApp({
   // ------------------------------------------------------------------
   function handleSearchKeyDown(event: React.KeyboardEvent) {
     if (event.key === 'Escape') {
-      if (searchOpen) {
+      if (searchOpen || mobileSearchOpen) {
         event.preventDefault()
         setSearchOpen(false)
+        setMobileSearchOpen(false)
         setActiveIdx(-1)
       }
       return
@@ -358,6 +375,7 @@ export function ExploreApp({
   function submitSearch(event: React.FormEvent) {
     event.preventDefault()
     setSearchOpen(false)
+    setMobileSearchOpen(false)
     commitSearch(input)
   }
 
@@ -711,70 +729,114 @@ export function ExploreApp({
           HEADER
       ================================================================ */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-4 md:gap-6 md:px-6">
+        <div className="relative mx-auto flex h-16 max-w-[1500px] items-center justify-between px-4 md:justify-start md:gap-6 md:px-6">
           {/* Hamburger for mobile sidebar */}
-          <HamburgerButton
-            onClick={() => setMobileSidebar(true)}
-            className="shrink-0"
-          />
+          <div className={`flex shrink-0 items-center ${mobileSearchOpen ? 'hidden md:hidden' : ''}`}>
+            <HamburgerButton
+              onClick={() => setMobileSidebar(true)}
+            />
+          </div>
 
-          {/* Logo */}
-          <Link href="/" title="Gooner Hub home" className="flex shrink-0 items-center" aria-label="Gooner Hub home">
-            <span
-              className="hidden text-lg font-semibold tracking-tight uppercase sm:inline"
-              style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
+          {/* Logo - Centered on mobile in available space, aligned left on desktop */}
+          <div className={`flex flex-1 items-center justify-center min-w-0 md:flex-none md:justify-start ${mobileSearchOpen ? 'hidden md:flex' : ''}`}>
+            <Link
+              href="/"
+              title="Gooner Hub home"
+              className="flex shrink-0 items-center justify-center whitespace-nowrap select-none"
+              aria-label="Gooner Hub home"
             >
-              Gooner Hub
-            </span>
-            <span className="hidden sm:inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 -translate-y-1.5 leading-none">
-              BETA
-            </span>
-          </Link>
+              <span
+                className="text-base sm:text-lg font-bold tracking-tight uppercase whitespace-nowrap leading-none"
+                style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
+              >
+                Gooner&nbsp;Hub
+              </span>
+              <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 leading-none">
+                BETA
+              </span>
+            </Link>
+          </div>
 
           {/* ── Search form ─────────────────────────────────────────── */}
           <form
             ref={searchBoxRef}
             onSubmit={submitSearch}
-            className="relative mx-auto flex w-full max-w-xl items-center"
+            className={
+              mobileSearchOpen
+                ? 'relative flex w-full items-center gap-2 z-50 md:mx-auto md:max-w-xl'
+                : 'relative mx-auto hidden w-full max-w-xl items-center md:flex'
+            }
             role="search"
           >
-            {/* Search icon */}
-            {searching ? (
-              <Loader2 className="pointer-events-none absolute left-3.5 size-4 animate-spin text-muted-foreground" />
-            ) : (
-              <Search className="pointer-events-none absolute left-3.5 size-4 text-muted-foreground" />
+            {/* Mobile back button to close search bar */}
+            {mobileSearchOpen && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSearchOpen(false)
+                  setSearchOpen(false)
+                }}
+                aria-label="Close search"
+                className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground md:hidden"
+              >
+                <ArrowLeft className="size-5" />
+              </button>
             )}
 
-            {/* Input */}
-            <input
-              ref={searchRef}
-              type="search"
-              aria-label="Search images"
-              aria-expanded={showSuggestionDropdown}
-              aria-controls="search-suggestions"
-              aria-autocomplete="list"
-              autoComplete="off"
-              value={input}
-              onChange={(e) => {
-                setInput(e.target.value)
-                setSearchOpen(true)
-                setActiveIdx(-1)
-              }}
-              onFocus={() => {
-                // Clicking the search box always opens the dropdown —
-                // recent searches when empty, suggestions while typing.
-                setSearchOpen(true)
-                setActiveIdx(-1)
-              }}
-              onKeyDown={handleSearchKeyDown}
-              placeholder="Search images..."
-              className="h-10 w-full rounded-lg border border-border bg-muted/50 pl-10 pr-4 sm:pr-16 text-sm outline-none transition placeholder:text-muted-foreground/70 hover:border-foreground/15 focus:border-foreground/25 focus:bg-background focus:ring-4 focus:ring-ring/10"
-            />
+            <div className="relative flex-1 items-center flex">
+              {/* Search icon */}
+              {searching ? (
+                <Loader2 className="pointer-events-none absolute left-3.5 size-4 animate-spin text-muted-foreground" />
+              ) : (
+                <Search className="pointer-events-none absolute left-3.5 size-4 text-muted-foreground" />
+              )}
 
-            {/* Keyboard shortcut hint (hidden on mobile) */}
-            <kbd className="pointer-events-none absolute right-3 hidden select-none items-center gap-0.5 rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:flex">
-              {kbdHint}
-            </kbd>
+              {/* Input */}
+              <input
+                ref={searchRef}
+                type="search"
+                aria-label="Search images"
+                aria-expanded={showSuggestionDropdown}
+                aria-controls="search-suggestions"
+                aria-autocomplete="list"
+                autoComplete="off"
+                value={input}
+                onChange={(e) => {
+                  setInput(e.target.value)
+                  setSearchOpen(true)
+                  setActiveIdx(-1)
+                }}
+                onFocus={() => {
+                  // Clicking the search box always opens the dropdown —
+                  // recent searches when empty, suggestions while typing.
+                  setSearchOpen(true)
+                  setActiveIdx(-1)
+                }}
+                onKeyDown={handleSearchKeyDown}
+                placeholder="Search images..."
+                className="h-10 w-full rounded-lg border border-border bg-muted/50 pl-10 pr-10 sm:pr-16 text-sm outline-none transition placeholder:text-muted-foreground/70 hover:border-foreground/15 focus:border-foreground/25 focus:bg-background focus:ring-4 focus:ring-ring/10"
+              />
+
+              {/* Clear button (visible on mobile when typing) */}
+              {input && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInput('')
+                    searchRef.current?.focus()
+                  }}
+                  aria-label="Clear search input"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground md:hidden"
+                >
+                  <X className="size-4" />
+                </button>
+              )}
+
+              {/* Keyboard shortcut hint (hidden on mobile) */}
+              <kbd className="pointer-events-none absolute right-3 hidden select-none items-center gap-0.5 rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:flex">
+                {kbdHint}
+              </kbd>
+            </div>
 
             {/* ── History / suggestion dropdown ───────────────────── */}
             {showSuggestionDropdown && (
@@ -863,7 +925,21 @@ export function ExploreApp({
           </form>
 
           {/* ── Right-side actions ──────────────────────────────────── */}
-          <div className="flex shrink-0 items-center gap-2">
+          <div className={`flex shrink-0 items-center gap-2 ${mobileSearchOpen ? 'hidden md:flex' : ''}`}>
+            {/* Mobile search icon trigger */}
+            <button
+              ref={searchToggleRef}
+              type="button"
+              onClick={() => {
+                setMobileSearchOpen(true)
+                setSearchOpen(true)
+              }}
+              aria-label="Search"
+              className="grid size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground md:hidden"
+            >
+              <Search className="size-5" />
+            </button>
+
             {isLoggedIn ? (
               <>
                 {isAdmin && (
@@ -878,6 +954,13 @@ export function ExploreApp({
               </>
             ) : (
               <>
+                <Link
+                  href="/login"
+                  className="grid size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground md:hidden"
+                  aria-label="Log in"
+                >
+                  <User className="size-5" />
+                </Link>
                 <Link href="/login" className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground md:inline">
                   Log in
                 </Link>

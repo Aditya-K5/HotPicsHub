@@ -1,0 +1,233 @@
+import 'server-only'
+
+import {
+  getCategoriesWithCounts,
+  getModelsWithCounts,
+  getTagsWithCounts,
+  getGalleryImages,
+} from '@/lib/data/public-gallery'
+
+export const INDEXNOW_KEY = process.env.INDEXNOW_API_KEY || '3e25a933780c41c1b84ffa40e20ff6f2'
+export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow'
+
+/**
+ * Normalizes host to domain name without protocol or port.
+ */
+export function getIndexNowHost(): string {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'
+  try {
+    const url = new URL(siteUrl)
+    return url.host
+  } catch {
+    return 'gooner-hub.vercel.app'
+  }
+}
+
+/**
+ * Returns the public URL where the IndexNow verification key file is located.
+ */
+export function getIndexNowKeyLocation(): string {
+  const host = getIndexNowHost()
+  return `https://${host}/${INDEXNOW_KEY}.txt`
+}
+
+export interface IndexNowResponse {
+  success: boolean
+  status: number
+  submittedCount: number
+  message: string
+  urls?: string[]
+  error?: string
+}
+
+/**
+ * Submits a list of absolute or relative URLs to IndexNow.
+ * Automatically ensures all URLs have the correct host prefix and validates format.
+ */
+export async function submitUrlsToIndexNow(rawUrls: string[]): Promise<IndexNowResponse> {
+  const host = getIndexNowHost()
+  const baseUrl = `https://${host}`
+
+  // Normalize URLs to fully qualified https URLs on this host
+  const cleanedUrls = Array.from(
+    new Set(
+      rawUrls
+        .map((u) => u.trim())
+        .filter(Boolean)
+        .map((u) => {
+          if (u.startsWith('http://') || u.startsWith('https://')) {
+            try {
+              const parsed = new URL(u)
+              // Ensure it belongs to this host
+              return `${baseUrl}${parsed.pathname}${parsed.search}`
+            } catch {
+              return null
+            }
+          }
+          const cleanPath = u.startsWith('/') ? u : `/${u}`
+          return `${baseUrl}${cleanPath}`
+        })
+        .filter((u): u is string => u !== null)
+    )
+  )
+
+  if (cleanedUrls.length === 0) {
+    return {
+      success: true,
+      status: 200,
+      submittedCount: 0,
+      message: 'No valid URLs to submit.',
+    }
+  }
+
+  // IndexNow accepts up to 10,000 URLs per request
+  const batch = cleanedUrls.slice(0, 10000)
+  const payload = {
+    host,
+    key: INDEXNOW_KEY,
+    keyLocation: getIndexNowKeyLocation(),
+    urlList: batch,
+  }
+
+  try {
+    const response = await fetch(INDEXNOW_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+      body: JSON.stringify(payload),
+    })
+
+    // IndexNow responds with 200 (OK) or 202 (Accepted) on success
+    const isSuccess = response.status === 200 || response.status === 202
+
+    let responseBody = ''
+    try {
+      responseBody = await response.text()
+    } catch {
+      // Ignore text read error
+    }
+
+    if (isSuccess) {
+      console.log(`[IndexNow] Successfully submitted ${batch.length} URLs (status ${response.status})`)
+      return {
+        success: true,
+        status: response.status,
+        submittedCount: batch.length,
+        message:
+          response.status === 200
+            ? `Successfully submitted ${batch.length} URLs to IndexNow.`
+            : `Accepted by IndexNow (${batch.length} URLs queued for indexing).`,
+        urls: batch,
+      }
+    } else {
+      console.warn(`[IndexNow] Submission returned status ${response.status}: ${responseBody}`)
+      return {
+        success: false,
+        status: response.status,
+        submittedCount: 0,
+        message: `IndexNow returned status ${response.status}: ${responseBody || 'Submission rejected'}`,
+        error: responseBody,
+        urls: batch,
+      }
+    }
+  } catch (err: any) {
+    console.error('[IndexNow] Submission failed:', err)
+    return {
+      success: false,
+      status: 500,
+      submittedCount: 0,
+      message: err?.message || 'Network failure while submitting to IndexNow',
+      error: err?.message,
+    }
+  }
+}
+
+export interface SiteUrlsReport {
+  success: boolean
+  status: number
+  totalUrls: number
+  breakdown: {
+    static: number
+    categories: number
+    models: number
+    tags: number
+    photos: number
+  }
+  urls: string[]
+  message: string
+  error?: string
+}
+
+/**
+ * Gathers ALL live URLs across the application (Static pages, Categories,
+ * Models, active Tags, and Photo permalinks) and submits them in batch to IndexNow.
+ */
+export async function submitAllSiteUrlsToIndexNow(): Promise<SiteUrlsReport> {
+  const host = getIndexNowHost()
+  const baseUrl = `https://${host}`
+
+  // Fetch all taxonomy and published photos in parallel
+  const [categories, models, tags, allImages] = await Promise.all([
+    getCategoriesWithCounts().catch((err) => {
+      console.error('[IndexNow] Failed to fetch categories:', err)
+      return []
+    }),
+    getModelsWithCounts().catch((err) => {
+      console.error('[IndexNow] Failed to fetch models:', err)
+      return []
+    }),
+    getTagsWithCounts().catch((err) => {
+      console.error('[IndexNow] Failed to fetch tags:', err)
+      return []
+    }),
+    getGalleryImages().catch((err) => {
+      console.error('[IndexNow] Failed to fetch images:', err)
+      return []
+    }),
+  ])
+
+  const staticUrls = [
+    `${baseUrl}/`,
+    `${baseUrl}/categories`,
+    `${baseUrl}/models`,
+    `${baseUrl}/tags`,
+  ]
+
+  const categoryUrls = (categories || []).map((cat) => `${baseUrl}/categories/${cat.slug}`)
+  const modelUrls = (models || []).map((model) => `${baseUrl}/models/${model.slug}`)
+  const tagUrls = (tags || [])
+    .filter((t) => t.image_count > 0)
+    .map((tag) => `${baseUrl}/tags/${tag.slug}`)
+  const photoUrls = (allImages || [])
+    .filter((img) => Boolean(img.id))
+    .map((img) => `${baseUrl}/photo/${img.id}`)
+
+  const allUrls = [
+    ...staticUrls,
+    ...categoryUrls,
+    ...modelUrls,
+    ...tagUrls,
+    ...photoUrls,
+  ]
+
+  const breakdown = {
+    static: staticUrls.length,
+    categories: categoryUrls.length,
+    models: modelUrls.length,
+    tags: tagUrls.length,
+    photos: photoUrls.length,
+  }
+
+  const result = await submitUrlsToIndexNow(allUrls)
+
+  return {
+    success: result.success,
+    status: result.status,
+    totalUrls: allUrls.length,
+    breakdown,
+    urls: allUrls,
+    message: result.message,
+    error: result.error,
+  }
+}

@@ -108,20 +108,22 @@ export default async function ModelsPage() {
         isLoggedIn={!!user} 
         isAdmin={isAdmin}
       >
-        <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 md:py-8">
-          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Models' }]} className="mb-4" />
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <main className="mx-auto max-w-[1500px] px-3.5 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8">
+          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Models' }]} className="mb-3 sm:mb-4" />
+          <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 border-b border-border/40 pb-4 sm:pb-5">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                Top Pornstars & Nude Adult Models Directory
-              </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Explore photo galleries and high-resolution nude sets of your favorite adult film stars and babes.
+              <div className="flex items-center gap-2.5">
+                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+                  Top Pornstars & Models
+                </h1>
+                <span className="inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-muted-foreground">
+                  {enrichedModels.length}
+                </span>
+              </div>
+              <p className="mt-1 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                Browse official profiles, high-resolution photo sets, and trending galleries of top adult models and pornstars.
               </p>
             </div>
-            <p className="text-sm text-muted-foreground">
-              {enrichedModels.length} {enrichedModels.length === 1 ? 'model' : 'models'}
-            </p>
           </div>
           <ModelGrid models={enrichedModels} />
         </main>

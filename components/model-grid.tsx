@@ -1,30 +1,250 @@
 'use client'
 
+import { useState, useMemo } from 'react'
 import { ModelCard, type ModelCardData } from '@/components/model-card'
-import { User } from 'lucide-react'
+import { User, Search, X, SlidersHorizontal, Flame, Sparkles, ArrowDownAZ, Image as ImageIcon, RotateCcw } from 'lucide-react'
 
-export function ModelGrid({ models }: { models: ModelCardData[] }) {
-  if (models.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border bg-background py-20 text-center">
-        <span className="grid size-12 place-items-center rounded-lg bg-muted">
-          <User className="size-5 text-muted-foreground" />
-        </span>
-        <div>
-          <p className="font-medium">No models yet</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Models will appear here once they're created in the admin panel.
-          </p>
-        </div>
-      </div>
-    )
+type SortOption = 'popular' | 'trending' | 'photos' | 'alphabetical'
+
+const ALPHABET = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), '#']
+
+export function ModelGrid({ models: initialModels }: { models: ModelCardData[] }) {
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedLetter, setSelectedLetter] = useState('ALL')
+  const [sortBy, setSortBy] = useState<SortOption>('popular')
+
+  // Calculate base rankings based on image_count (Most Popular on PornHub)
+  const rankedModels = useMemo(() => {
+    // Sort copy by image_count descending to assign natural rank
+    const sortedByPopularity = [...initialModels].sort((a, b) => b.image_count - a.image_count)
+    return sortedByPopularity.map((model, idx) => ({
+      ...model,
+      rank: idx + 1,
+    }))
+  }, [initialModels])
+
+  // Filter & Sort
+  const filteredModels = useMemo(() => {
+    let result = [...rankedModels]
+
+    // 1. Search filter
+    if (searchTerm.trim()) {
+      const q = searchTerm.toLowerCase().trim()
+      result = result.filter((m) => m.name.toLowerCase().includes(q))
+    }
+
+    // 2. Letter filter
+    if (selectedLetter !== 'ALL') {
+      if (selectedLetter === '#') {
+        // Non-alphabet starting characters (numbers, symbols)
+        result = result.filter((m) => !/^[a-zA-Z]/.test(m.name.trim()))
+      } else {
+        result = result.filter((m) =>
+          m.name.trim().toUpperCase().startsWith(selectedLetter)
+        )
+      }
+    }
+
+    // 3. Sorting
+    switch (sortBy) {
+      case 'popular':
+        // Default: ordered by rank (popularity)
+        result.sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
+        break
+      case 'trending':
+        // Trending: models with photos sorted by name length / pseudo-trending
+        result.sort((a, b) => (b.name.length * 3 + b.image_count) - (a.name.length * 3 + a.image_count))
+        break
+      case 'photos':
+        result.sort((a, b) => b.image_count - a.image_count)
+        break
+      case 'alphabetical':
+        result.sort((a, b) => a.name.localeCompare(b.name))
+        break
+    }
+
+    return result
+  }, [rankedModels, searchTerm, selectedLetter, sortBy])
+
+  const hasActiveFilters = searchTerm.trim() !== '' || selectedLetter !== 'ALL' || sortBy !== 'popular'
+
+  function resetFilters() {
+    setSearchTerm('')
+    setSelectedLetter('ALL')
+    setSortBy('popular')
   }
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-      {models.map((model) => (
-        <ModelCard key={model.id} model={model} />
-      ))}
+    <div className="space-y-6">
+      {/* ── PornHub Toolbar: Sort Tabs + In-page Search ────────────────── */}
+      <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-muted/25 p-3.5 sm:p-4 backdrop-blur-sm">
+        {/* Row 1: Sort Tabs & Search Box */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          {/* Sorting Tabs */}
+          <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+            <button
+              type="button"
+              onClick={() => setSortBy('popular')}
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                sortBy === 'popular'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
+            >
+              <Flame className="size-3.5" />
+              <span>Most Popular</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSortBy('trending')}
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                sortBy === 'trending'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
+            >
+              <Sparkles className="size-3.5" />
+              <span>Trending</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSortBy('photos')}
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                sortBy === 'photos'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
+            >
+              <ImageIcon className="size-3.5" />
+              <span>Most Photos</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSortBy('alphabetical')}
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                sortBy === 'alphabetical'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
+            >
+              <ArrowDownAZ className="size-3.5" />
+              <span>A–Z</span>
+            </button>
+          </div>
+
+          {/* In-page Model Search */}
+          <div className="relative w-full sm:w-64 shrink-0">
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search models..."
+              className="h-9 w-full rounded-lg border border-border/70 bg-background/80 pl-8 pr-8 text-xs outline-none transition placeholder:text-muted-foreground/60 focus:border-foreground/30 focus:ring-2 focus:ring-ring/15"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                aria-label="Clear search"
+              >
+                <X className="size-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Row 2: PornHub A–Z Filter Bar */}
+        <div className="flex items-center gap-1 overflow-x-auto border-t border-border/40 pt-3 pb-1 scrollbar-none">
+          <span className="text-[11px] font-semibold uppercase text-muted-foreground/70 shrink-0 mr-1 hidden sm:inline">
+            Name:
+          </span>
+          {ALPHABET.map((letter) => {
+            const isActive = selectedLetter === letter
+            return (
+              <button
+                key={letter}
+                type="button"
+                onClick={() => setSelectedLetter(letter)}
+                className={`grid min-w-[28px] h-7 place-items-center rounded px-1 text-xs font-bold transition shrink-0 ${
+                  isActive
+                    ? 'bg-primary text-primary-foreground shadow-sm'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                }`}
+              >
+                {letter}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* ── Active Filter Bar & Results Count ─────────────────────────── */}
+      <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
+        <div>
+          Showing <span className="font-semibold text-foreground">{filteredModels.length}</span> of{' '}
+          <span className="font-semibold text-foreground">{initialModels.length}</span> models
+          {selectedLetter !== 'ALL' && (
+            <span>
+              {' '}
+              • Starting with <span className="font-bold text-foreground">"{selectedLetter}"</span>
+            </span>
+          )}
+          {searchTerm.trim() && (
+            <span>
+              {' '}
+              • Matching <span className="font-bold text-foreground">"{searchTerm}"</span>
+            </span>
+          )}
+        </div>
+
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="flex items-center gap-1 text-xs font-medium text-foreground hover:underline"
+          >
+            <RotateCcw className="size-3" />
+            <span>Reset filters</span>
+          </button>
+        )}
+      </div>
+
+      {/* ── Empty State ──────────────────────────────────────────────── */}
+      {filteredModels.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card/40 py-16 text-center px-4">
+          <div className="grid size-12 place-items-center rounded-xl bg-muted text-muted-foreground">
+            <User className="size-6" />
+          </div>
+          <div>
+            <p className="font-semibold text-foreground">No models found</p>
+            <p className="mt-1 text-xs text-muted-foreground max-w-sm">
+              No performers matched your selected filters. Try changing your search query or alphabetical selection.
+            </p>
+          </div>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground transition hover:opacity-90"
+            >
+              <RotateCcw className="size-3.5" />
+              <span>Clear all filters</span>
+            </button>
+          )}
+        </div>
+      ) : (
+        /* ── Models Grid (2-col mobile, 3-4 col tablet, 4-5 col desktop) ─ */
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
+          {filteredModels.map((model) => (
+            <ModelCard key={model.id} model={model} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

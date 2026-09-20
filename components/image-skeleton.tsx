@@ -60,12 +60,28 @@ export function ModelCardSkeleton() {
 // ---------------------------------------------------------------------------
 // Model grid skeleton
 // ---------------------------------------------------------------------------
-export function ModelGridSkeleton({ count = 12 }: { count?: number }) {
+export function ModelGridSkeleton({ count = 15 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-      {Array.from({ length: count }).map((_, i) => (
-        <ModelCardSkeleton key={i} />
-      ))}
+    <div className="space-y-6">
+      {/* Toolbar skeleton */}
+      <div className="rounded-xl border border-border/40 bg-muted/20 p-4 space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex gap-2">
+            <Skeleton className="h-8 w-24 rounded-lg" />
+            <Skeleton className="h-8 w-20 rounded-lg" />
+            <Skeleton className="h-8 w-24 rounded-lg hidden sm:block" />
+          </div>
+          <Skeleton className="h-9 w-48 rounded-lg" />
+        </div>
+        <Skeleton className="h-6 w-full rounded" />
+      </div>
+
+      {/* Grid skeleton */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
+        {Array.from({ length: count }).map((_, i) => (
+          <ModelCardSkeleton key={i} />
+        ))}
+      </div>
     </div>
   )
 }
@@ -143,11 +159,14 @@ export function AppShellSkeleton({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-canvas text-foreground">
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-4 md:gap-6 md:px-6">
+        <div className="relative mx-auto flex h-16 max-w-[1500px] items-center justify-between px-4 md:justify-start md:gap-6 md:px-6">
           <Skeleton className="size-9 shrink-0 rounded-full md:hidden" />
-          <Skeleton className="hidden h-6 w-28 shrink-0 rounded-md sm:block" />
-          <Skeleton className="mx-auto h-10 w-full max-w-xl rounded-lg" />
+          <div className="flex flex-1 items-center justify-center md:flex-none md:justify-start">
+            <Skeleton className="h-6 w-28 shrink-0 rounded-md" />
+          </div>
+          <Skeleton className="mx-auto hidden h-10 w-full max-w-xl rounded-lg md:block" />
           <div className="flex shrink-0 items-center gap-2">
+            <Skeleton className="size-9 rounded-full md:hidden" />
             <Skeleton className="hidden h-8 w-16 rounded-full md:block" />
             <Skeleton className="size-9 rounded-full" />
           </div>

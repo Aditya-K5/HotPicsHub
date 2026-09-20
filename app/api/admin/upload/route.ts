@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
 import { isUserAdmin } from '@/lib/auth-admin'
 import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
+import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -146,6 +147,15 @@ export async function POST(request: Request) {
       relatedChanged: false,
       searchChanged: true,
     })
+
+    if (isPublished) {
+      submitUrlsToIndexNow([
+        `/photo/${image.id}`,
+        '/',
+        ...(categorySlug ? [`/categories/${categorySlug}`] : []),
+        ...(modelSlug ? [`/models/${modelSlug}`] : []),
+      ]).catch((err) => console.error('[IndexNow] Bulk upload auto-ping failed:', err))
+    }
 
     return NextResponse.json({ success: true, image })
   } catch (error: any) {

@@ -9,6 +9,7 @@ import {
   invalidateAfterCategoryThumbnailChange,
   invalidateAfterTagChange,
 } from '@/lib/cache/invalidate'
+import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -56,6 +57,12 @@ export async function createCategory(name: string, slug: string, isTopCategory: 
     revalidatePath('/')
 
     await invalidateAfterCategoryChange([slug], { searchChanged: true })
+
+    submitUrlsToIndexNow([
+      `/categories/${slug}`,
+      '/categories',
+      '/',
+    ]).catch((err) => console.error('[IndexNow] Category create auto-ping failed:', err))
 
     return { success: true, category }
   } catch (error: any) {
