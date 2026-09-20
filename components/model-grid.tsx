@@ -1,17 +1,57 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { ModelCard, type ModelCardData } from '@/components/model-card'
+import { createClient } from '@/lib/supabase/client'
 import { User, Search, X, SlidersHorizontal, Flame, Sparkles, ArrowDownAZ, Image as ImageIcon, RotateCcw } from 'lucide-react'
 
 type SortOption = 'popular' | 'trending' | 'photos' | 'alphabetical'
 
 const ALPHABET = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), '#']
 
-export function ModelGrid({ models: initialModels }: { models: ModelCardData[] }) {
+export function ModelGrid({
+  models: initialModels,
+  isAdmin: isAdminProp = false,
+}: {
+  models: ModelCardData[]
+  isAdmin?: boolean
+}) {
+  const [isAdmin, setIsAdmin] = useState(isAdminProp)
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedLetter, setSelectedLetter] = useState('ALL')
   const [sortBy, setSortBy] = useState<SortOption>('popular')
+
+  // Keep isAdmin synchronized with server prop
+  useEffect(() => {
+    setIsAdmin(isAdminProp)
+  }, [isAdminProp])
+
+  // Fallback check for client-side authenticated admin session
+  useEffect(() => {
+    if (isAdminProp) return
+
+    async function checkClientAdmin() {
+      try {
+        const supabase = createClient()
+        const { data: { user } } = await supabase.auth.getUser()
+        if (!user) return
+
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', user.id)
+          .single()
+
+        if (profile?.role === 'admin') {
+          setIsAdmin(true)
+        }
+      } catch {
+        // Silently ignore for regular visitors
+      }
+    }
+
+    checkClientAdmin()
+  }, [isAdminProp])
 
   // Calculate base rankings based on pornhub_rank, falling back to image_count
   const rankedModels = useMemo(() => {
@@ -263,7 +303,7 @@ export function ModelGrid({ models: initialModels }: { models: ModelCardData[] }
         /* ── Models Grid (2-col mobile, 3-4 col tablet, 4-5 col desktop) ─ */
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
           {filteredModels.map((model) => (
-            <ModelCard key={model.id} model={model} />
+            <ModelCard key={model.id} model={model} isAdmin={isAdmin} />
           ))}
         </div>
       )}

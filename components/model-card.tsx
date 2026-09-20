@@ -47,7 +47,13 @@ export function VerifiedBadge({ className = 'size-3.5 sm:size-4' }: { className?
   )
 }
 
-export function ModelCard({ model }: { model: ModelCardData }) {
+export function ModelCard({
+  model,
+  isAdmin = false,
+}: {
+  model: ModelCardData
+  isAdmin?: boolean
+}) {
   const displayedRank = model.rank ?? model.pornhub_rank
   const isGold = displayedRank === 1
   const isSilver = displayedRank === 2
@@ -59,7 +65,7 @@ export function ModelCard({ model }: { model: ModelCardData }) {
       className="group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[3/4] border border-border/40 transition-all duration-300 hover:border-foreground/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       aria-label={`${model.name}${displayedRank ? ` (Rank #${displayedRank})` : ''} — ${model.image_count} photos`}
     >
-      {/* Rank Badge — consecutive site rank with gold/silver/bronze medals + global PH rank tag */}
+      {/* Rank Badge — consecutive site rank with gold/silver/bronze medals + global PH rank tag for admins */}
       {typeof displayedRank === 'number' && (
         <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
           <div
@@ -72,16 +78,17 @@ export function ModelCard({ model }: { model: ModelCardData }) {
                 ? 'bg-gradient-to-r from-amber-700 to-amber-600 text-white border-amber-400/70 font-black shadow-lg shadow-amber-900/25'
                 : 'bg-black/75 text-white/90 border-white/15 font-bold shadow-md'
             }`}
-            title={`Site Rank #${displayedRank}${model.pornhub_rank ? ` (Pornhub #${model.pornhub_rank})` : ''}`}
+            title={`Site Rank #${displayedRank}${isAdmin && model.pornhub_rank ? ` (Pornhub #${model.pornhub_rank})` : ''}`}
           >
             {isGold && <span>👑</span>}
             <span>#{displayedRank}</span>
           </div>
 
-          {typeof model.pornhub_rank === 'number' && (
+          {/* Official PornHub Rank Badge — strictly visible to admins only */}
+          {isAdmin && typeof model.pornhub_rank === 'number' && (
             <div
               className="flex items-center rounded-md px-1.5 py-0.5 text-[9px] font-semibold tracking-tight backdrop-blur-md bg-black/60 text-white/75 border border-white/10"
-              title={`Official Pornhub Leaderboard Rank #${model.pornhub_rank}`}
+              title={`Admin Only: Official Pornhub Leaderboard Rank #${model.pornhub_rank}`}
             >
               PH #{model.pornhub_rank}
             </div>

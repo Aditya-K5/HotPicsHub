@@ -126,7 +126,7 @@ export default async function PornstarDirectoryPage() {
               </p>
             </div>
           </div>
-          <ModelGrid models={enrichedModels} />
+          <ModelGrid models={enrichedModels} isAdmin={isAdmin} />
         </main>
       </ExploreApp>
     </>
