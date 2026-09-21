@@ -1,0 +1,330 @@
+{
+  "version": "0.8",
+  "projectName": "my-project",
+  "generatedAt": "2026-09-21T17:55:01.210Z",
+  "projectType": "Next.js",
+  "techStack": {
+    "languages": [
+      "TypeScript"
+    ],
+    "frameworks": [
+      "Next.js",
+      "React"
+    ],
+    "databases": [],
+    "auth": [],
+    "testing": [
+      "Playwright"
+    ],
+    "buildTools": [
+      "Tailwind CSS"
+    ],
+    "cloudSdks": [
+      "Vercel"
+    ],
+    "payments": [],
+    "externalServices": [
+      "External API via NEXT_PUBLIC_SUPABASE_URL: https://owlvukupgfjmjuhwuhql.supabase.co"
+    ]
+  },
+  "architecture": {
+    "style": "Modular",
+    "layers": [
+      "Modular"
+    ],
+    "clusters": [
+      {
+        "name": "Frontend",
+        "size": 64,
+        "risk": "HIGH",
+        "centralFile": "page.tsx"
+      },
+      {
+        "name": "Unclassified",
+        "size": 23,
+        "risk": "HIGH",
+        "centralFile": "sync-pornhub-ranks.yml"
+      },
+      {
+        "name": "API",
+        "size": 16,
+        "risk": "HIGH",
+        "centralFile": "route.ts"
+      },
+      {
+        "name": "Utilities",
+        "size": 15,
+        "risk": "LOW",
+        "centralFile": "image-actions.ts"
+      },
+      {
+        "name": "Database",
+        "size": 8,
+        "risk": "LOW",
+        "centralFile": "add-model-modal.tsx"
+      },
+      {
+        "name": "Cache (keys)",
+        "size": 8,
+        "risk": "MEDIUM",
+        "centralFile": "policy.ts"
+      },
+      {
+        "name": "Queries (keys)",
+        "size": 8,
+        "risk": "HIGH",
+        "centralFile": "keys.ts"
+      },
+      {
+        "name": "Test (env)",
+        "size": 8,
+        "risk": "HIGH",
+        "centralFile": "env.ts"
+      },
+      {
+        "name": "Authentication",
+        "size": 7,
+        "risk": "HIGH",
+        "centralFile": "page.tsx"
+      },
+      {
+        "name": "Config",
+        "size": 3,
+        "risk": "LOW",
+        "centralFile": "next-env.d.ts"
+      },
+      {
+        "name": ". (diversity)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "diversity.ts"
+      },
+      {
+        "name": "Services (pornhub-rank-sync)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "pornhub-rank-sync.ts"
+      },
+      {
+        "name": "Testing",
+        "size": 1,
+        "risk": "LOW",
+        "centralFile": "search-logic-test.mjs"
+      }
+    ],
+    "criticalChains": [],
+    "evidence": []
+  },
+  "criticalFiles": [
+    "lib/queries/keys.ts",
+    "test/env.ts",
+    ".github/workflows/sync-pornhub-ranks.yml",
+    "app/(public)/models/[slug]/loading.tsx",
+    "app/(public)/models/[slug]/page.tsx",
+    "app/(public)/models/loading.tsx",
+    "app/(public)/models/page.tsx",
+    "app/admin/models/page.tsx",
+    "app/api/admin/models/[id]/route.ts",
+    "app/api/admin/models/route.ts"
+  ],
+  "riskAreas": [
+    {
+      "cluster": "Frontend",
+      "level": "HIGH",
+      "files": [
+        "app/(public)/models/[slug]/page.tsx",
+        "app/(public)/models/page.tsx",
+        "app/admin/models/page.tsx"
+      ],
+      "reason": "Frontend contains 64 modules with elevated risk."
+    },
+    {
+      "cluster": "Authentication",
+      "level": "HIGH",
+      "files": [
+        "app/api/auth/login/route.ts",
+        "app/api/auth/logout/route.ts",
+        "app/api/auth/register/route.ts"
+      ],
+      "reason": "Authentication controls access to the entire application. Bugs here cause security breaches."
+    },
+    {
+      "cluster": "Unclassified: app/(public)/models/[slug]",
+      "level": "HIGH",
+      "files": [
+        "app/(public)/models/[slug]/loading.tsx"
+      ],
+      "reason": "Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk."
+    },
+    {
+      "cluster": "Unclassified: app/(public)/models",
+      "level": "HIGH",
+      "files": [
+        "app/(public)/models/loading.tsx"
+      ],
+      "reason": "Unclassified: app/(public)/models contains 1 modules with elevated risk."
+    },
+    {
+      "cluster": "API",
+      "level": "HIGH",
+      "files": [
+        "app/api/admin/celebrities/[id]/route.ts",
+        "app/api/admin/celebrities/route.ts",
+        "app/api/admin/creators/[id]/route.ts",
+        "app/api/admin/creators/route.ts",
+        "app/api/admin/indexnow/route.ts",
+        "app/api/admin/models/[id]/route.ts",
+        "app/api/admin/models/route.ts",
+        "app/api/admin/upload/route.ts"
+      ],
+      "reason": "API layer is the public contract. Breaking changes here break all consumers."
+    },
+    {
+      "cluster": "Queries (keys)",
+      "level": "HIGH",
+      "files": [
+        "lib/queries/keys.ts"
+      ],
+      "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
+    },
+    {
+      "cluster": "Test (env)",
+      "level": "HIGH",
+      "files": [
+        "test/env.ts"
+      ],
+      "reason": "Test (env) contains 8 modules with elevated risk. Most-connected file: env.ts (6 importers)."
+    },
+    {
+      "cluster": "Cache (keys)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/cache/http.ts",
+        "lib/cache/policy.ts",
+        "lib/cache/index.ts",
+        "lib/cache/keys.ts",
+        "lib/cache/logger.ts"
+      ],
+      "reason": "Cache (keys) contains 8 modules with elevated risk. Most-connected file: policy.ts (3 importers)."
+    }
+  ],
+  "reviewGroups": [
+    {
+      "name": "Frontend Review Group",
+      "files": [
+        "app/(public)/categories/[slug]/page.tsx",
+        "app/(public)/categories/page.tsx",
+        "app/(public)/celebrities/page.tsx",
+        "app/(public)/celebrity/[slug]/page.tsx",
+        "app/(public)/celebrity/page.tsx",
+        "app/(public)/creator/[slug]/page.tsx",
+        "app/(public)/creator/page.tsx",
+        "app/(public)/creators/page.tsx",
+        "app/(public)/favorites/page.tsx",
+        "app/(public)/models/[slug]/page.tsx"
+      ],
+      "reason": "Shared dependency chain (64 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Authentication Review Group",
+      "files": [
+        "app/(public)/login/page.tsx",
+        "app/api/auth/login/route.ts",
+        "app/api/auth/logout/route.ts",
+        "app/api/auth/register/route.ts",
+        "components/auth-form.tsx",
+        "lib/actions/auth-actions.ts",
+        "lib/auth-admin.ts"
+      ],
+      "reason": "Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Unclassified: app/(public)/models/[slug] Review Group",
+      "files": [
+        "app/(public)/models/[slug]/loading.tsx"
+      ],
+      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Unclassified: app/(public)/models Review Group",
+      "files": [
+        "app/(public)/models/loading.tsx"
+      ],
+      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "API Review Group",
+      "files": [
+        "app/api/admin/celebrities/[id]/route.ts",
+        "app/api/admin/celebrities/route.ts",
+        "app/api/admin/creators/[id]/route.ts",
+        "app/api/admin/creators/route.ts",
+        "app/api/admin/indexnow/route.ts",
+        "app/api/admin/models/[id]/route.ts",
+        "app/api/admin/models/route.ts",
+        "app/api/admin/upload/route.ts",
+        "app/api/cron/sync-pornhub-ranks/route.ts",
+        "app/api/events/route.ts"
+      ],
+      "reason": "Shared dependency chain (16 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Queries (keys) Review Group",
+      "files": [
+        "lib/queries/keys.ts",
+        "lib/queries/categories.ts",
+        "lib/queries/images.ts",
+        "lib/queries/related-images.ts",
+        "lib/queries/search.ts",
+        "lib/queries/models.ts",
+        "lib/queries/recommendations.ts",
+        "lib/queries/index.ts"
+      ],
+      "reason": "Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Test (env) Review Group",
+      "files": [
+        "test/env.ts",
+        "test/fake-redis.ts",
+        "test/admin-invalidation-wiring.test.ts",
+        "test/cache-invalidation.test.ts",
+        "test/cache-keys.test.ts",
+        "test/cache-policy.test.ts",
+        "test/cache-store.test.ts",
+        "test/react-query.test.ts"
+      ],
+      "reason": "Shared dependency chain (8 files). Central file: env.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    }
+  ],
+  "rules": [
+    "Business logic belongs in services",
+    "Data models are defined in models/ - do not write SQL/ORM queries elsewhere",
+    "Custom React hooks live in hooks/ - prefix with 'use'",
+    "API route handlers live in api/ - keep them thin, delegate to services",
+    "Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts",
+    "Use Server Components by default; add 'use client' only when necessary",
+    "API routes live in app/api/ as route.ts files",
+    "E2E tests use Playwright - live in e2e/ or playwright/ directory",
+    "Use TypeScript strictly - avoid `any` types",
+    "Write tests for all service-layer functions"
+  ],
+  "coreFeatures": [
+    "Frontend",
+    "API",
+    "Database",
+    "Cache (keys)",
+    "Queries (keys)",
+    "Test (env)",
+    "Authentication",
+    ". (diversity)"
+  ],
+  "agentInjectHooks": {}
+}

@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "runCount": 1,
+  "totalTokensSaved": 264943,
+  "lastBuildSavings": 264943,
+  "lastBuildAt": "2026-09-21T17:54:59.232Z",
+  "notifiedMilestones": [
+    50000,
+    100000,
+    200000
+  ],
+  "newMilestones": [
+    50000,
+    100000,
+    200000
+  ],
+  "notice": "TokenCap has saved 264,943 context tokens across 1 builds.",
+  "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
+  "tokenizerProfile": "tokencap-estimate-v1",
+  "runs": [
+    {
+      "generatedAt": "2026-09-21T17:54:59.232Z",
+      "profile": "balanced",
+      "baselineTokens": 327779,
+      "snapshotTokens": 62836,
+      "savedTokens": 264943,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    }
+  ]
+}

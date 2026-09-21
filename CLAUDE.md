@@ -56,6 +56,8 @@ Coding philosophy:
 - Do not rewrite unrelated code.
 - Security, correctness, accessibility, and error handling are never sacrificed for fewer lines.
 
+Before major changes, read the Obsidian project documentation. After major changes, update it.
+
 When implementing a feature:
 1. Understand the existing architecture.
 2. Identify the smallest correct change.

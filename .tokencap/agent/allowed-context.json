@@ -1,0 +1,93 @@
+{
+  "other": [
+    ".github/workflows/sync-pornhub-ranks*",
+    "app/**",
+    "check-users*",
+    "original-explore*",
+    "pnpm-workspace*",
+    "proxy*",
+    "scripts/**",
+    "verify-fix*"
+  ],
+  "frontend": [
+    "app/(public)/categories/[slug]/page*",
+    "app/(public)/categories/page*",
+    "app/(public)/celebrities/page*",
+    "app/(public)/celebrity/[slug]/page*",
+    "app/(public)/celebrity/page*",
+    "app/(public)/creator/[slug]/page*",
+    "app/(public)/creator/page*",
+    "app/(public)/creators/page*",
+    "app/(public)/favorites/page*",
+    "app/(public)/models/[slug]/page*",
+    "app/(public)/models/page*",
+    "app/(public)/page*",
+    "app/(public)/photo/[id]/page*",
+    "app/(public)/pornstar/page*",
+    "app/(public)/register/page*",
+    "app/(public)/tags/[slug]/page*",
+    "app/(public)/tags/page*",
+    "app/admin/**",
+    "app/layout*",
+    "components/**"
+  ],
+  "authentication": [
+    "app/(public)/login/page*",
+    "app/api/auth/login/route*",
+    "app/api/auth/logout/route*",
+    "app/api/auth/register/route*",
+    "components/auth-form*",
+    "lib/actions/auth-actions*",
+    "lib/auth-admin*"
+  ],
+  "api": [
+    "app/api/admin/celebrities/[id]/route*",
+    "app/api/admin/celebrities/route*",
+    "app/api/admin/creators/[id]/route*",
+    "app/api/admin/creators/route*",
+    "app/api/admin/indexnow/route*",
+    "app/api/admin/models/[id]/route*",
+    "app/api/admin/models/route*",
+    "app/api/admin/upload/route*",
+    "app/api/cron/sync-pornhub-ranks/route*",
+    "app/api/events/route*",
+    "app/api/images/related/route*",
+    "app/api/images/route*",
+    "app/api/models/[slug]/route*",
+    "app/api/models/route*",
+    "app/api/recommendations/route*",
+    "app/api/search/suggestions/route*"
+  ],
+  "queries-keys": [
+    "lib/queries/**"
+  ],
+  "test-env": [
+    "test/**"
+  ],
+  "cache-keys": [
+    "lib/cache/**"
+  ],
+  "database": [
+    "components/**",
+    "lib/actions/model-actions*"
+  ],
+  "utilities": [
+    "lib/**"
+  ],
+  "-diversity": [
+    "lib/recommendation/diversity*",
+    "recommendation-test*"
+  ],
+  "services-pornhub-rank-sync": [
+    "lib/services/pornhub-rank-sync*",
+    "scripts/sync-pornhub-ranks*"
+  ],
+  "config": [
+    "next-env.d*",
+    "next.config*",
+    "postcss.config*"
+  ],
+  "testing": [
+    "search-logic-test*"
+  ]
+}
