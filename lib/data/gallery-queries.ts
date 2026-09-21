@@ -32,6 +32,12 @@ export interface CelebrityRef {
   slug: string
 }
 
+export interface CreatorRef {
+  id: string
+  name: string
+  slug: string
+}
+
 export type JoinedTag =
   | { id: string; name: string }
   | Array<{ id: string; name: string }>
@@ -53,12 +59,15 @@ export interface PublicImageRow {
   category_id: string | null
   model_id: string | null
   celebrity_id?: string | null
+  creator_id?: string | null
+  content_creator_id?: string | null
   is_published: boolean
   created_at: string
   favorites_count: number
   category: CategoryRef | CategoryRef[] | null
   model: ModelRef | ModelRef[] | null
   celebrity?: CelebrityRef | CelebrityRef[] | null
+  creator?: CreatorRef | CreatorRef[] | null
   image_tags?: ImageTagJunction[] | null
 }
 
@@ -78,6 +87,9 @@ export interface FormattedPublicImage {
   celebrity_id?: string | null
   celebrity_name?: string | null
   celebrity_slug?: string | null
+  creator_id?: string | null
+  creator_name?: string | null
+  creator_slug?: string | null
   ratio: string
   favorites_count: number
   created_at: string
@@ -159,6 +171,24 @@ export interface CelebrityDetailItem {
   created_at: string | null
 }
 
+export interface CreatorListItem {
+  id: string
+  name: string
+  slug: string
+  thumbnail_url: string | null
+  description: string | null
+  image_count: number
+}
+
+export interface CreatorDetailItem {
+  id: string
+  name: string
+  slug: string
+  thumbnail_url: string | null
+  description: string | null
+  created_at: string | null
+}
+
 export interface CategoryListItem extends CategoryRef {
   thumbnail_url: string | null
   is_top_category: boolean
@@ -183,12 +213,14 @@ export const PUBLIC_IMAGE_LIST_SELECT = `
   category_id,
   model_id,
   celebrity_id,
+  content_creator_id,
   is_published,
   created_at,
   favorites_count,
   category:categories (id, name, slug),
   model:models (id, name, slug),
-  celebrity:celebrities (id, name, slug)
+  celebrity:celebrities (id, name, slug),
+  creator:creators (id, name, slug)
 `
 
 /** The same list plus the hidden tag join — used by the search scorer only. */
@@ -203,12 +235,14 @@ export const SEARCH_IMAGE_SELECT = `
   category_id,
   model_id,
   celebrity_id,
+  content_creator_id,
   is_published,
   created_at,
   favorites_count,
   category:categories (id, name, slug),
   model:models (id, name, slug),
   celebrity:celebrities (id, name, slug),
+  creator:creators (id, name, slug),
   image_tags (tag:tags (id, name))
 `
 
@@ -226,6 +260,7 @@ export function formatPublicImage(row: PublicImageRow): FormattedPublicImage {
   const category = joinedOne(row.category)
   const model = joinedOne(row.model)
   const celebrity = joinedOne(row.celebrity)
+  const creator = joinedOne(row.creator)
   return {
     id: row.id,
     title: row.title,
@@ -242,6 +277,9 @@ export function formatPublicImage(row: PublicImageRow): FormattedPublicImage {
     celebrity_id: row.celebrity_id ?? null,
     celebrity_name: celebrity?.name ?? null,
     celebrity_slug: celebrity?.slug ?? null,
+    creator_id: row.content_creator_id ?? row.creator_id ?? null,
+    creator_name: creator?.name ?? null,
+    creator_slug: creator?.slug ?? null,
     ratio: (row.width ?? 1) >= (row.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
     favorites_count: row.favorites_count ?? 0,
     created_at: row.created_at,
@@ -263,6 +301,8 @@ export interface FetchPublishedImagesOptions {
   modelId?: string
   /** Only images whose celebrity is this id. */
   celebrityId?: string
+  /** Only images whose creator is this id. */
+  creatorId?: string
 }
 
 /** All published images, newest first — the unscoped gallery feed. */
@@ -279,6 +319,7 @@ export async function fetchPublishedImages(
   if (options.categoryId) query = query.eq('category_id', options.categoryId)
   if (options.modelId) query = query.eq('model_id', options.modelId)
   if (options.celebrityId) query = query.eq('celebrity_id', options.celebrityId)
+  if (options.creatorId) query = query.eq('content_creator_id', options.creatorId)
 
   const { data, error } = await query
   if (error) throw new Error(`Failed to load published images: ${error.message}`)
@@ -364,6 +405,46 @@ export async function fetchCelebrityBySlug(slug: string): Promise<CelebrityDetai
     throw new Error(`Failed to load celebrity: ${error.message}`)
   }
   return (data ?? null) as CelebrityDetailItem | null
+}
+
+export async function fetchCreatorsWithCounts(): Promise<CreatorListItem[]> {
+  const supabase = createPublicClient()
+
+  const { data: creators, error } = await supabase
+    .from('creators')
+    .select('id, name, slug, thumbnail_url, description')
+    .order('name')
+  if (error) throw new Error(`Failed to load creators: ${error.message}`)
+  if (!creators || creators.length === 0) return []
+
+  const creatorIds = creators.map((c) => c.id)
+  const countMap: Record<string, number> = {}
+  const { data: imageCounts } = await supabase
+    .from('images')
+    .select('content_creator_id')
+    .in('content_creator_id', creatorIds)
+    .eq('is_published', true)
+
+  for (const row of imageCounts ?? []) {
+    if (row.content_creator_id) countMap[row.content_creator_id] = (countMap[row.content_creator_id] ?? 0) + 1
+  }
+
+  return creators.map((c) => ({ ...c, image_count: countMap[c.id] ?? 0 }))
+}
+
+export async function fetchCreatorBySlug(slug: string): Promise<CreatorDetailItem | null> {
+  const supabase = createPublicClient()
+  const { data, error } = await supabase
+    .from('creators')
+    .select('id, name, slug, thumbnail_url, description, created_at')
+    .eq('slug', slug)
+    .single()
+
+  if (error) {
+    if (error.code === 'PGRST116') return null
+    throw new Error(`Failed to load creator: ${error.message}`)
+  }
+  return (data ?? null) as CreatorDetailItem | null
 }
 
 // ---------------------------------------------------------------------------

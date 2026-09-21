@@ -24,6 +24,8 @@ export const CACHE_TAG = {
   models: 'models',
   /** Celebrities list + individual celebrity detail pages. */
   celebrities: 'celebrities',
+  /** Creators list + individual creator detail pages. */
+  creators: 'creators',
   /** Categories list (sidebar and the categories landing page). */
   categories: 'categories',
   /** Tags list and tag detail pages. */
@@ -36,6 +38,8 @@ export const CACHE_TAG = {
   model: (slug: string) => `model:${slug}`,
   /** One celebrity's cached pages. */
   celebrity: (slug: string) => `celebrity:${slug}`,
+  /** One creator's cached pages. */
+  creator: (slug: string) => `creator:${slug}`,
   /** One category's cached pages. */
   category: (slug: string) => `category:${slug}`,
   /** One tag's cached pages. */
@@ -91,6 +95,11 @@ export const cacheKeys = {
   celebrityImages: (slug: string, page: number, limit: number) =>
     `${CACHE_NAMESPACE}:celebrity:${slug}:images:page:${page}:limit:${limit}`,
 
+  creatorsList: () => `${CACHE_NAMESPACE}:creators:list`,
+  creatorDetail: (slug: string) => `${CACHE_NAMESPACE}:creator:detail:${slug}`,
+  creatorImages: (slug: string, page: number, limit: number) =>
+    `${CACHE_NAMESPACE}:creator:${slug}:images:page:${page}:limit:${limit}`,
+
   categoriesList: () => `${CACHE_NAMESPACE}:categories:list`,
   categoriesWithCounts: () => `${CACHE_NAMESPACE}:categories:counts`,
   categoryDetail: (slug: string) => `${CACHE_NAMESPACE}:category:detail:${slug}`,
@@ -103,6 +112,7 @@ export const cacheKeys = {
   imagesHome: () => `${CACHE_NAMESPACE}:images:home`,
   imagesForModel: (modelId: string) => `${CACHE_NAMESPACE}:images:model:${modelId}`,
   imagesForCelebrity: (celebrityId: string) => `${CACHE_NAMESPACE}:images:celebrity:${celebrityId}`,
+  imagesForCreator: (creatorId: string) => `${CACHE_NAMESPACE}:images:creator:${creatorId}`,
   imagesForCategory: (categoryId: string) =>
     `${CACHE_NAMESPACE}:images:category:${categoryId}`,
   imagesBrowse: (filters: CacheKeyFilters) =>
@@ -133,6 +143,8 @@ export interface ImageChangeContext {
   modelSlugs?: Array<string | null | undefined>
   /** Slugs of every celebrity touched by the change (old AND new). */
   celebritySlugs?: Array<string | null | undefined>
+  /** Slugs of every creator touched by the change (old AND new). */
+  creatorSlugs?: Array<string | null | undefined>
   /**
    * The image similarity graph changed (image created, deleted, recategorised
    * or re-assigned to another model) — related-image results are affected.
@@ -169,6 +181,9 @@ export function imageChangeTags(context: ImageChangeContext): string[] {
   for (const slug of compactSlugs(context.celebritySlugs)) {
     tags.add(CACHE_TAG.celebrity(slug))
   }
+  for (const slug of compactSlugs(context.creatorSlugs)) {
+    tags.add(CACHE_TAG.creator(slug))
+  }
   return [...tags]
 }
 
@@ -195,6 +210,17 @@ export function celebrityChangeTags(
   const tags = new Set<string>([CACHE_TAG.celebrities, CACHE_TAG.images])
   if (options.relatedChanged) tags.add(CACHE_TAG.related)
   for (const slug of compactSlugs(slugs)) tags.add(CACHE_TAG.celebrity(slug))
+  return [...tags]
+}
+
+/** Tags to drop after a creator mutation. */
+export function creatorChangeTags(
+  slugs: Array<string | null | undefined>,
+  options: { relatedChanged?: boolean } = {}
+): string[] {
+  const tags = new Set<string>([CACHE_TAG.creators, CACHE_TAG.images])
+  if (options.relatedChanged) tags.add(CACHE_TAG.related)
+  for (const slug of compactSlugs(slugs)) tags.add(CACHE_TAG.creator(slug))
   return [...tags]
 }
 

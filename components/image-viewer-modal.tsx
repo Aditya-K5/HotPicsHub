@@ -13,6 +13,7 @@ import {
   Loader2,
   ExternalLink,
   Sparkles,
+  Video,
 } from 'lucide-react'
 import { CldImage } from 'next-cloudinary'
 import { DotsRing } from '@/components/dots-ring'
@@ -40,6 +41,9 @@ export type ViewerImage = {
   /** Celebrity name + slug for linking to the celebrity page */
   celebrity_name?: string
   celebrity_slug?: string
+  /** Creator name + slug for linking to the creator page */
+  creator_name?: string
+  creator_slug?: string
 }
 
 interface ImageViewerModalProps {
@@ -517,6 +521,17 @@ export function ImageViewerModal({
                   >
                     <Sparkles className="size-3 shrink-0" />
                     <span>{image.celebrity_name}</span>
+                  </a>
+                )}
+                {image.creator_name && image.creator_slug && (
+                  <a
+                    href={`/creator/${image.creator_slug}`}
+                    className="inline-flex items-center gap-1 rounded-full bg-pink-500/20 px-2.5 py-0.5 text-xs text-pink-300 transition hover:bg-pink-500/30 hover:text-pink-200 border border-pink-500/30"
+                    aria-label={`View all ${image.creator_name} images`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <Video className="size-3 shrink-0" />
+                    <span>{image.creator_name}</span>
                   </a>
                 )}
                 {image.model_name && image.model_slug && (

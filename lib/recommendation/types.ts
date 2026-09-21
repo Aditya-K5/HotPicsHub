@@ -87,6 +87,8 @@ export interface FormattedRecommendation {
   model_slug?: string
   celebrity_name?: string
   celebrity_slug?: string
+  creator_name?: string
+  creator_slug?: string
   src: string
   ratio: string
   description?: string

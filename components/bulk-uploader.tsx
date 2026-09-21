@@ -19,6 +19,7 @@ import {
   XCircle,
   User,
   Sparkles,
+  Video,
   Grid3x3,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -27,6 +28,7 @@ import { useTheme } from 'next-themes'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
 import { CelebritySelector, type CelebrityOption } from '@/components/celebrity-selector'
+import { CreatorSelector, type CreatorOption } from '@/components/creator-selector'
 
 type Category = { id: string; name: string }
 type Tag = TagItem
@@ -47,6 +49,7 @@ type QueueItem = {
   categoryId: string
   model: ModelOption | null
   celebrity: CelebrityOption | null
+  creator: CreatorOption | null
 }
 
 const MAX_FILE_SIZE_MB = 15
@@ -63,6 +66,7 @@ const adminNav = [
   { href: '/admin/tags', label: 'Search Tags', icon: Tags },
   { href: '/admin/pornstars', label: 'Pornstars', icon: User },
   { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
+  { href: '/admin/creators', label: 'Creators', icon: Video },
 ]
 
 function AdminSidebar() {
@@ -212,6 +216,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   const [bulkCategoryId, setBulkCategoryId] = useState('')
   const [bulkModel, setBulkModel] = useState<ModelOption | null>(null)
   const [bulkCelebrity, setBulkCelebrity] = useState<CelebrityOption | null>(null)
+  const [bulkCreator, setBulkCreator] = useState<CreatorOption | null>(null)
   const [applyTitle, setApplyTitle] = useState(true)
   const [applyTags, setApplyTags] = useState(true)
   const [isPublished, setIsPublished] = useState(true)
@@ -232,9 +237,9 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   const folderInputRef = useRef<HTMLInputElement>(null)
 
   // Latest bulk-metadata values for the async workers (avoids stale closures)
-  const metaRef = useRef({ titlePrefix, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, applyTitle, applyTags, isPublished })
+  const metaRef = useRef({ titlePrefix, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, bulkCreator, applyTitle, applyTags, isPublished })
   useEffect(() => {
-    metaRef.current = { titlePrefix, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, applyTitle, applyTags, isPublished }
+    metaRef.current = { titlePrefix, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, bulkCreator, applyTitle, applyTags, isPublished }
   })
 
   // ── Derived stats ────────────────────────────────────────────────────────
@@ -306,6 +311,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
         categoryId: '',
         model: null,
         celebrity: null,
+        creator: null,
       })
     }
 
@@ -363,6 +369,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       const categoryId = item.categoryId || meta.bulkCategoryId
       const modelId = item.model?.id || meta.bulkModel?.id || ''
       const celebrityId = item.celebrity?.id || meta.bulkCelebrity?.id || ''
+      const creatorId = item.creator?.id || meta.bulkCreator?.id || ''
 
       // Tags: bulk tags (when "apply to all") merged with per-item tags —
       // union by id, so an admin can still add content-specific tags per image
@@ -376,6 +383,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       form.append('categoryId', categoryId)
       form.append('modelId', modelId)
       form.append('celebrityId', celebrityId)
+      form.append('creatorId', creatorId)
       form.append('isPublished', String(meta.isPublished))
       tagMap.forEach(t => form.append('tags', t.id))
 
@@ -653,6 +661,15 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                     value={bulkCelebrity}
                     onChange={setBulkCelebrity}
                     placeholder="Select celebrity"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2 text-sm">
+                  <span>Creator <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                  <CreatorSelector
+                    value={bulkCreator}
+                    onChange={setBulkCreator}
+                    placeholder="Select creator"
                   />
                 </div>
 
@@ -960,6 +977,15 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                   value={editing.celebrity}
                   onChange={celebrity => patchItem(editing.id, { celebrity })}
                   placeholder="Use bulk celebrity"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2 text-sm">
+                <span>Creator <span className="font-normal text-muted-foreground">(Optional — overrides the bulk creator)</span></span>
+                <CreatorSelector
+                  value={editing.creator}
+                  onChange={creator => patchItem(editing.id, { creator })}
+                  placeholder="Use bulk creator"
                 />
               </div>
 

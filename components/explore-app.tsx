@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles } from 'lucide-react'
+import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -32,7 +32,7 @@ import { shuffleArray } from '@/lib/utils'
 import { queueEvent } from '@/lib/event-buffer'
 import { useSearchSuggestions, useRecommendations } from '@/lib/queries'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string }
+export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string }
 
 // ---------------------------------------------------------------------------
 // Utility: read the current ?q= from the browser URL (client-side only)
@@ -146,6 +146,8 @@ export function ExploreApp({
       model_slug: img.model_slug,
       celebrity_name: img.celebrity_name,
       celebrity_slug: img.celebrity_slug,
+      creator_name: img.creator_name,
+      creator_slug: img.creator_slug,
     }))
   }, [recData])
 
@@ -421,7 +423,8 @@ export function ExploreApp({
             id: string; title: string | null; description: string | null;
             image_url: string; ratio: string; category: string; width?: number; height?: number;
             favorites_count?: number; category_slug?: string; model_name?: string | null; model_slug?: string | null;
-            celebrity_name?: string | null; celebrity_slug?: string | null
+            celebrity_name?: string | null; celebrity_slug?: string | null;
+            creator_name?: string | null; creator_slug?: string | null
           }>) {
             if (!byId.has(img.id)) {
               byId.set(img.id, {
@@ -439,6 +442,8 @@ export function ExploreApp({
                 model_slug: img.model_slug ?? undefined,
                 celebrity_name: img.celebrity_name ?? undefined,
                 celebrity_slug: img.celebrity_slug ?? undefined,
+                creator_name: img.creator_name ?? undefined,
+                creator_slug: img.creator_slug ?? undefined,
               })
             }
           }
@@ -1139,7 +1144,7 @@ export function ExploreApp({
                     count={favoriteCounts[image.id] ?? 0}
                     className="pointer-events-auto"
                   />
-                  {(image.model_name || image.celebrity_name || image.category) && (
+                  {(image.model_name || image.celebrity_name || image.creator_name || image.category) && (
                     <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
                       {image.celebrity_name && image.celebrity_slug && (
                         <Link
@@ -1149,6 +1154,16 @@ export function ExploreApp({
                         >
                           <Sparkles className="size-2.5 shrink-0" />
                           <span className="truncate">{image.celebrity_name}</span>
+                        </Link>
+                      )}
+                      {image.creator_name && image.creator_slug && (
+                        <Link
+                          href={`/creator/${image.creator_slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 rounded-md bg-pink-500/10 backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-pink-400 hover:bg-pink-500/20 transition border border-pink-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                        >
+                          <Video className="size-2.5 shrink-0" />
+                          <span className="truncate">{image.creator_name}</span>
                         </Link>
                       )}
                       {image.model_name && image.model_slug && (

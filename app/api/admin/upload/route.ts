@@ -52,6 +52,7 @@ export async function POST(request: Request) {
     const categoryId = ((formData.get('categoryId') as string | null) ?? '').trim()
     const modelId = ((formData.get('modelId') as string | null) ?? '').trim()
     const celebrityId = ((formData.get('celebrityId') as string | null) ?? '').trim()
+    const creatorId = ((formData.get('creatorId') as string | null) ?? '').trim()
     const isPublished = formData.get('isPublished') === 'true'
     // Array of existing tag UUIDs (deduped)
     const tagIds = Array.from(new Set(formData.getAll('tags').map(String).filter(Boolean)))
@@ -98,6 +99,7 @@ export async function POST(request: Request) {
         category_id: categoryId || null,
         model_id: modelId || null,
         celebrity_id: celebrityId || null,
+        content_creator_id: creatorId || null,
         creator_id: user!.id,
         is_published: isPublished,
       })
@@ -140,11 +142,17 @@ export async function POST(request: Request) {
       revalidatePath('/celebrity')
       revalidatePath('/celebrity/[slug]', 'page')
     }
+    if (creatorId) {
+      revalidatePath('/creator')
+      revalidatePath('/creator/[slug]', 'page')
+      revalidatePath('/creators')
+    }
 
     // Invalidate Redis caches
     let categorySlug: string | undefined
     let modelSlug: string | undefined
     let celebritySlug: string | undefined
+    let creatorSlug: string | undefined
     if (categoryId) {
       const { data: cat } = await supabaseAdmin.from('categories').select('slug').eq('id', categoryId).maybeSingle()
       categorySlug = cat?.slug
@@ -157,10 +165,15 @@ export async function POST(request: Request) {
       const { data: celeb } = await supabaseAdmin.from('celebrities').select('slug').eq('id', celebrityId).maybeSingle()
       celebritySlug = celeb?.slug
     }
+    if (creatorId) {
+      const { data: crt } = await supabaseAdmin.from('creators').select('slug').eq('id', creatorId).maybeSingle()
+      creatorSlug = crt?.slug
+    }
     await invalidateAfterImageChange({
       categorySlugs: [categorySlug],
       modelSlugs: [modelSlug],
       celebritySlugs: [celebritySlug],
+      creatorSlugs: [creatorSlug],
       relatedChanged: false,
       searchChanged: true,
     })
@@ -172,6 +185,7 @@ export async function POST(request: Request) {
         ...(categorySlug ? [`/categories/${categorySlug}`] : []),
         ...(modelSlug ? [`/models/${modelSlug}`] : []),
         ...(celebritySlug ? [`/celebrity/${celebritySlug}`] : []),
+        ...(creatorSlug ? [`/creator/${creatorSlug}`] : []),
       ]).catch((err) => console.error('[IndexNow] Bulk upload auto-ping failed:', err))
     }
 

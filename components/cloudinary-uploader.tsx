@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { CheckCircle2, ImagePlus, Layers, Loader2, UploadCloud, Upload, Images, Tags, User, Sparkles, Grid3x3 } from 'lucide-react'
+import { CheckCircle2, ImagePlus, Layers, Loader2, UploadCloud, Upload, Images, Tags, User, Sparkles, Video, Grid3x3 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
@@ -9,6 +9,7 @@ import { uploadImage } from '@/lib/actions/image-actions'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
 import { CelebritySelector, type CelebrityOption } from '@/components/celebrity-selector'
+import { CreatorSelector, type CreatorOption } from '@/components/creator-selector'
 
 type Category = { id: string; name: string }
 type Tag = TagItem
@@ -24,6 +25,7 @@ const adminNav = [
   { href: '/admin/tags', label: 'Search Tags', icon: Tags },
   { href: '/admin/pornstars', label: 'Pornstars', icon: User },
   { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
+  { href: '/admin/creators', label: 'Creators', icon: Video },
 ]
 
 function AdminSidebar() {
@@ -71,6 +73,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
   const [uploading, setUploading] = useState(false)
   const [selectedModel, setSelectedModel] = useState<ModelOption | null>(null)
   const [selectedCelebrity, setSelectedCelebrity] = useState<CelebrityOption | null>(null)
+  const [selectedCreator, setSelectedCreator] = useState<CreatorOption | null>(null)
   const { resolvedTheme } = useTheme()
 
   // Tag state (selection handled by the shared TagCombobox)
@@ -131,6 +134,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     form.append('isPublished', isPublished.toString())
     if (selectedModel) form.append('modelId', selectedModel.id)
     if (selectedCelebrity) form.append('celebrityId', selectedCelebrity.id)
+    if (selectedCreator) form.append('creatorId', selectedCreator.id)
 
     selectedTags.forEach(tag => {
       form.append('tags', tag.id)
@@ -152,6 +156,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     setSelectedTags([])
     setSelectedModel(null)
     setSelectedCelebrity(null)
+    setSelectedCreator(null)
     setCategoryId('')
   }
 
@@ -213,6 +218,15 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
                       value={selectedCelebrity}
                       onChange={setSelectedCelebrity}
                       placeholder="Select celebrity"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2 text-sm">
+                    <span>Creator <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                    <CreatorSelector
+                      value={selectedCreator}
+                      onChange={setSelectedCreator}
+                      placeholder="Select creator"
                     />
                   </div>
 

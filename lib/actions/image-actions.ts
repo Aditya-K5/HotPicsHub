@@ -24,7 +24,7 @@ async function checkAdmin() {
 
 export async function uploadImage(formData: FormData) {
   try {
-    const creatorId = await checkAdmin()
+    const adminUserId = await checkAdmin()
     
     const file = formData.get('file') as File
     const title = (formData.get('title') as string | null) ?? ''
@@ -32,6 +32,7 @@ export async function uploadImage(formData: FormData) {
     const categoryId = formData.get('categoryId') as string
     const modelId = (formData.get('modelId') as string | null) || null
     const celebrityId = (formData.get('celebrityId') as string | null) || null
+    const creatorId = (formData.get('creatorId') as string | null) || null
     const tags = formData.getAll('tags') as string[] // array of tag UUIDs
     const isPublished = formData.get('isPublished') === 'true'
 
@@ -66,7 +67,8 @@ export async function uploadImage(formData: FormData) {
         category_id: categoryId || null,
         model_id: modelId || null,
         celebrity_id: celebrityId || null,
-        creator_id: creatorId,
+        content_creator_id: creatorId || null,
+        creator_id: adminUserId,
         is_published: isPublished,
       })
       .select()
@@ -107,11 +109,18 @@ export async function uploadImage(formData: FormData) {
       revalidatePath('/celebrity')
       revalidatePath('/celebrity/[slug]', 'page')
     }
+    // Revalidate creator page if image was assigned to one
+    if (creatorId) {
+      revalidatePath('/creator')
+      revalidatePath('/creator/[slug]', 'page')
+      revalidatePath('/creators')
+    }
 
     // Invalidate Redis caches
     let categorySlug: string | undefined
     let modelSlug: string | undefined
     let celebritySlug: string | undefined
+    let creatorSlug: string | undefined
     if (categoryId) {
       const { data: cat } = await supabaseAdmin.from('categories').select('slug').eq('id', categoryId).maybeSingle()
       categorySlug = cat?.slug
@@ -124,10 +133,15 @@ export async function uploadImage(formData: FormData) {
       const { data: celeb } = await supabaseAdmin.from('celebrities').select('slug').eq('id', celebrityId).maybeSingle()
       celebritySlug = celeb?.slug
     }
+    if (creatorId) {
+      const { data: crt } = await supabaseAdmin.from('creators').select('slug').eq('id', creatorId).maybeSingle()
+      creatorSlug = crt?.slug
+    }
     await invalidateAfterImageChange({
       categorySlugs: [categorySlug],
       modelSlugs: [modelSlug],
       celebritySlugs: [celebritySlug],
+      creatorSlugs: [creatorSlug],
       relatedChanged: false,
       searchChanged: true,
     })
@@ -139,6 +153,7 @@ export async function uploadImage(formData: FormData) {
         ...(categorySlug ? [`/categories/${categorySlug}`] : []),
         ...(modelSlug ? [`/models/${modelSlug}`] : []),
         ...(celebritySlug ? [`/celebrity/${celebritySlug}`] : []),
+        ...(creatorSlug ? [`/creator/${creatorSlug}`] : []),
       ]).catch((err) => console.error('[IndexNow] uploadImage auto-ping failed:', err))
     }
 
@@ -155,6 +170,7 @@ export interface UpdateImageMetadataInput {
   categoryId?: string | null
   modelId?: string | null
   celebrityId?: string | null
+  creatorId?: string | null
   tagIds?: string[]
 }
 
@@ -181,7 +197,7 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
 
     const { data: currentImage } = await supabaseAdmin
       .from('images')
-      .select('category:categories(slug), model:models(slug), celebrity:celebrities(slug)')
+      .select('category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
       .eq('id', imageId)
       .maybeSingle()
     const oldCatSlug = Array.isArray(currentImage?.category)
@@ -193,6 +209,9 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     const oldCelebritySlug = Array.isArray(currentImage?.celebrity)
       ? (currentImage?.celebrity[0] as any)?.slug
       : (currentImage?.celebrity as any)?.slug
+    const oldCreatorSlug = Array.isArray(currentImage?.creator)
+      ? (currentImage?.creator[0] as any)?.slug
+      : (currentImage?.creator as any)?.slug
 
     const updates: Record<string, unknown> = {}
     if (data.title !== undefined) updates.title = data.title.trim()
@@ -200,6 +219,7 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     if (data.categoryId !== undefined) updates.category_id = data.categoryId || null
     if (data.modelId !== undefined) updates.model_id = data.modelId || null
     if (data.celebrityId !== undefined) updates.celebrity_id = data.celebrityId || null
+    if (data.creatorId !== undefined) updates.content_creator_id = data.creatorId || null
 
     if (Object.keys(updates).length > 0) {
       const { error } = await supabaseAdmin
@@ -258,6 +278,9 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     revalidatePath('/pornstar')
     revalidatePath('/celebrity')
     revalidatePath('/celebrity/[slug]', 'page')
+    revalidatePath('/creator')
+    revalidatePath('/creator/[slug]', 'page')
+    revalidatePath('/creators')
 
     // Invalidate Redis caches
     let newCatSlug = oldCatSlug
@@ -287,9 +310,19 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
         newCelebritySlug = undefined
       }
     }
+    let newCreatorSlug = oldCreatorSlug
+    if (data.creatorId !== undefined) {
+      if (data.creatorId) {
+        const { data: crt } = await supabaseAdmin.from('creators').select('slug').eq('id', data.creatorId).maybeSingle()
+        newCreatorSlug = crt?.slug
+      } else {
+        newCreatorSlug = undefined
+      }
+    }
     const catChanged = oldCatSlug !== newCatSlug
     const modelChanged = oldModelSlug !== newModelSlug
     const celebChanged = oldCelebritySlug !== newCelebritySlug
+    const creatorChanged = oldCreatorSlug !== newCreatorSlug
     const tagsChanged = data.tagIds !== undefined
     const textChanged = data.title !== undefined || data.description !== undefined
 
@@ -297,7 +330,8 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
       categorySlugs: [oldCatSlug, newCatSlug],
       modelSlugs: [oldModelSlug, newModelSlug],
       celebritySlugs: [oldCelebritySlug, newCelebritySlug],
-      relatedChanged: catChanged || modelChanged || celebChanged || tagsChanged,
+      creatorSlugs: [oldCreatorSlug, newCreatorSlug],
+      relatedChanged: catChanged || modelChanged || celebChanged || creatorChanged || tagsChanged,
       searchChanged: textChanged || tagsChanged,
     })
 
@@ -315,7 +349,7 @@ export async function deleteImage(imageId: string, cloudinaryPublicId: string) {
 
     const { data: currentImage } = await supabaseAdmin
       .from('images')
-      .select('category:categories(slug), model:models(slug)')
+      .select('category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
       .eq('id', imageId)
       .maybeSingle()
     const catSlug = Array.isArray(currentImage?.category)
@@ -324,6 +358,12 @@ export async function deleteImage(imageId: string, cloudinaryPublicId: string) {
     const modelSlug = Array.isArray(currentImage?.model)
       ? (currentImage?.model[0] as any)?.slug
       : (currentImage?.model as any)?.slug
+    const celebSlug = Array.isArray(currentImage?.celebrity)
+      ? (currentImage?.celebrity[0] as any)?.slug
+      : (currentImage?.celebrity as any)?.slug
+    const creatorSlug = Array.isArray(currentImage?.creator)
+      ? (currentImage?.creator[0] as any)?.slug
+      : (currentImage?.creator as any)?.slug
 
     // Delete from Cloudinary
     await cloudinary.uploader.destroy(cloudinaryPublicId)
@@ -334,10 +374,19 @@ export async function deleteImage(imageId: string, cloudinaryPublicId: string) {
 
     revalidatePath('/')
     revalidatePath('/admin/images')
+    revalidatePath('/models')
+    revalidatePath('/models/[slug]', 'page')
+    revalidatePath('/celebrity')
+    revalidatePath('/celebrity/[slug]', 'page')
+    revalidatePath('/creator')
+    revalidatePath('/creator/[slug]', 'page')
+    revalidatePath('/creators')
 
     await invalidateAfterImageChange({
       categorySlugs: [catSlug],
       modelSlugs: [modelSlug],
+      celebritySlugs: [celebSlug],
+      creatorSlugs: [creatorSlug],
       relatedChanged: true,
       searchChanged: true,
     })
@@ -355,7 +404,7 @@ export async function togglePublishImage(imageId: string, currentStatus: boolean
 
     const { data: currentImage } = await supabaseAdmin
       .from('images')
-      .select('category:categories(slug), model:models(slug)')
+      .select('category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
       .eq('id', imageId)
       .maybeSingle()
     const catSlug = Array.isArray(currentImage?.category)
@@ -364,6 +413,12 @@ export async function togglePublishImage(imageId: string, currentStatus: boolean
     const modelSlug = Array.isArray(currentImage?.model)
       ? (currentImage?.model[0] as any)?.slug
       : (currentImage?.model as any)?.slug
+    const celebSlug = Array.isArray(currentImage?.celebrity)
+      ? (currentImage?.celebrity[0] as any)?.slug
+      : (currentImage?.celebrity as any)?.slug
+    const creatorSlug = Array.isArray(currentImage?.creator)
+      ? (currentImage?.creator[0] as any)?.slug
+      : (currentImage?.creator as any)?.slug
     
     const { error } = await supabaseAdmin
       .from('images')
@@ -374,10 +429,19 @@ export async function togglePublishImage(imageId: string, currentStatus: boolean
     
     revalidatePath('/')
     revalidatePath('/admin/images')
+    revalidatePath('/models')
+    revalidatePath('/models/[slug]', 'page')
+    revalidatePath('/celebrity')
+    revalidatePath('/celebrity/[slug]', 'page')
+    revalidatePath('/creator')
+    revalidatePath('/creator/[slug]', 'page')
+    revalidatePath('/creators')
 
     await invalidateAfterImageChange({
       categorySlugs: [catSlug],
       modelSlugs: [modelSlug],
+      celebritySlugs: [celebSlug],
+      creatorSlugs: [creatorSlug],
       relatedChanged: false,
       searchChanged: true,
     })

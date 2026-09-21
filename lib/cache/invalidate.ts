@@ -4,6 +4,7 @@ import { bumpSearchVersion, invalidateTags } from './index'
 import {
   categoryChangeTags,
   celebrityChangeTags,
+  creatorChangeTags,
   imageChangeTags,
   modelChangeTags,
   shouldBumpSearchVersion,
@@ -54,6 +55,17 @@ export async function invalidateAfterCelebrityChange(
 ): Promise<void> {
   await applyInvalidation(
     celebrityChangeTags(slugs, { relatedChanged: options.relatedChanged }),
+    options.searchChanged === true
+  )
+}
+
+/** Creator created, renamed or deleted. */
+export async function invalidateAfterCreatorChange(
+  slugs: Array<string | null | undefined>,
+  options: { relatedChanged?: boolean; searchChanged?: boolean } = {}
+): Promise<void> {
+  await applyInvalidation(
+    creatorChangeTags(slugs, { relatedChanged: options.relatedChanged }),
     options.searchChanged === true
   )
 }

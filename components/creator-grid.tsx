@@ -1,0 +1,193 @@
+'use client'
+
+import { useState, useMemo } from 'react'
+import { CreatorCard, type CreatorCardData } from '@/components/creator-card'
+import { Video, Search, X, ArrowDownAZ, Image as ImageIcon, RotateCcw } from 'lucide-react'
+
+type SortOption = 'popular' | 'alphabetical'
+
+const ALPHABET = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), '#']
+
+export function CreatorGrid({
+  creators: initialCreators,
+}: {
+  creators: CreatorCardData[]
+}) {
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedLetter, setSelectedLetter] = useState('ALL')
+  const [sortBy, setSortBy] = useState<SortOption>('popular')
+
+  // Filter & Sort
+  const filteredCreators = useMemo(() => {
+    let result = [...initialCreators]
+
+    // 1. Search filter
+    if (searchTerm.trim()) {
+      const q = searchTerm.toLowerCase().trim()
+      result = result.filter((c) => c.name.toLowerCase().includes(q))
+    }
+
+    // 2. Letter filter
+    if (selectedLetter !== 'ALL') {
+      if (selectedLetter === '#') {
+        result = result.filter((c) => !/^[a-zA-Z]/.test(c.name.trim()))
+      } else {
+        result = result.filter((c) =>
+          c.name.trim().toUpperCase().startsWith(selectedLetter)
+        )
+      }
+    }
+
+    // 3. Sorting
+    switch (sortBy) {
+      case 'popular':
+        result.sort((a, b) => b.image_count - a.image_count)
+        break
+      case 'alphabetical':
+        result.sort((a, b) => a.name.localeCompare(b.name))
+        break
+    }
+
+    return result
+  }, [initialCreators, searchTerm, selectedLetter, sortBy])
+
+  const hasActiveFilters = searchTerm.trim() !== '' || selectedLetter !== 'ALL' || sortBy !== 'popular'
+
+  function resetFilters() {
+    setSearchTerm('')
+    setSelectedLetter('ALL')
+    setSortBy('popular')
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* ── Toolbar: Sort Tabs + In-page Search ────────────────── */}
+      <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-muted/25 p-3.5 sm:p-4 backdrop-blur-sm">
+        {/* Row 1: Sort Tabs & Search Box */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          {/* Sorting Tabs */}
+          <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+            <button
+              type="button"
+              onClick={() => setSortBy('popular')}
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                sortBy === 'popular'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
+            >
+              <ImageIcon className="size-3.5" />
+              <span>Most Photos</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSortBy('alphabetical')}
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                sortBy === 'alphabetical'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
+            >
+              <ArrowDownAZ className="size-3.5" />
+              <span>A–Z</span>
+            </button>
+          </div>
+
+          {/* In-page Creator Search */}
+          <div className="relative flex-1 sm:max-w-xs">
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search creators..."
+              aria-label="Search creators in list"
+              className="w-full rounded-lg border border-border/60 bg-background/80 py-1.5 pl-9 pr-8 text-xs placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                aria-label="Clear search"
+              >
+                <X className="size-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Row 2: Alphabet Quick-Bar */}
+        <div className="flex items-center gap-1 overflow-x-auto pt-1 pb-0.5 border-t border-border/40 scrollbar-none">
+          {ALPHABET.map((letter) => {
+            const isSelected = selectedLetter === letter
+            return (
+              <button
+                key={letter}
+                type="button"
+                onClick={() => setSelectedLetter(letter)}
+                className={`flex h-7 min-w-[28px] shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-bold transition ${
+                  isSelected
+                    ? 'bg-primary text-primary-foreground shadow-sm'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                }`}
+              >
+                {letter}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* ── Results Info Bar ────────────────────────────────────────── */}
+      <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+        <p>
+          Showing <span className="font-semibold text-foreground">{filteredCreators.length}</span>{' '}
+          {filteredCreators.length === 1 ? 'creator' : 'creators'}
+          {hasActiveFilters && ' (filtered)'}
+        </p>
+
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="flex items-center gap-1 font-medium text-primary hover:underline"
+          >
+            <RotateCcw className="size-3" />
+            <span>Reset filters</span>
+          </button>
+        )}
+      </div>
+
+      {/* ── Grid of Creators ─────────────────────────────────────── */}
+      {filteredCreators.length > 0 ? (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 sm:gap-4">
+          {filteredCreators.map((creator) => (
+            <CreatorCard key={creator.id} creator={creator} />
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/80 bg-muted/20 py-16 px-4 text-center">
+          <div className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground mb-3">
+            <Video className="size-6" />
+          </div>
+          <h3 className="text-base font-semibold">No creators found</h3>
+          <p className="mt-1 max-w-sm text-xs text-muted-foreground">
+            {searchTerm
+              ? `No creators match "${searchTerm}". Try a different name or clear your filters.`
+              : 'There are no creators matching your selected letter.'}
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow transition hover:bg-primary/90"
+          >
+            <RotateCcw className="size-3.5" />
+            <span>Show all creators</span>
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}

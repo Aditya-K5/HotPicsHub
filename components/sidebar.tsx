@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { Home, Grid3x3, User, Sparkles, Heart, X, Menu, Shield, LogIn, UserPlus } from 'lucide-react'
+import { Home, Grid3x3, User, Sparkles, Video, Heart, X, Menu, Shield, LogIn, UserPlus } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -107,6 +107,14 @@ export function Sidebar({
           icon={Sparkles}
           label="Celebrities"
           active={activePath?.startsWith('/celebrity') || activePath?.startsWith('/celebrities') || false}
+          isCollapsed={isCollapsed}
+        />
+
+        <NavItem
+          href="/creator"
+          icon={Video}
+          label="Creators"
+          active={activePath?.startsWith('/creator') || activePath?.startsWith('/creators') || false}
           isCollapsed={isCollapsed}
         />
 
@@ -241,6 +249,14 @@ export function MobileSidebarDrawer({
             icon={Sparkles}
             label="Celebrities"
             active={activePath?.startsWith('/celebrity') || activePath?.startsWith('/celebrities') || false}
+            onClick={onClose}
+          />
+
+          <NavItem
+            href="/creator"
+            icon={Video}
+            label="Creators"
+            active={activePath?.startsWith('/creator') || activePath?.startsWith('/creators') || false}
             onClick={onClose}
           />
 
