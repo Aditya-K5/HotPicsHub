@@ -50,9 +50,13 @@ export function VerifiedBadge({ className = 'size-3.5 sm:size-4' }: { className?
 export function ModelCard({
   model,
   isAdmin = false,
+  isPriority = false,
+  isAboveTheFold = true,
 }: {
   model: ModelCardData
   isAdmin?: boolean
+  isPriority?: boolean
+  isAboveTheFold?: boolean
 }) {
   const displayedRank = model.rank ?? model.pornhub_rank
   const isGold = displayedRank === 1
@@ -62,21 +66,26 @@ export function ModelCard({
   return (
     <Link
       href={`/models/${model.slug}`}
-      className="group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[3/4] border border-border/40 transition-all duration-300 hover:border-foreground/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className={`group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[3/4] border border-border/40 [@media(hover:hover)]:transition-all [@media(hover:hover)]:duration-300 [@media(hover:hover)]:hover:border-foreground/20 [@media(hover:hover)]:hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        !isAboveTheFold ? 'model-card-deferred' : ''
+      }`}
+      style={{
+        contain: 'paint layout',
+      }}
       aria-label={`${model.name}${displayedRank ? ` (Rank #${displayedRank})` : ''} — ${model.image_count} photos`}
     >
       {/* Rank Badge — consecutive site rank with gold/silver/bronze medals + global PH rank tag for admins */}
       {typeof displayedRank === 'number' && (
-        <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
+        <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5 pointer-events-none">
           <div
-            className={`flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] tracking-tight backdrop-blur-md border transition-transform group-hover:scale-105 ${
+            className={`flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] tracking-tight md:backdrop-blur-md border [@media(hover:hover)]:transition-transform [@media(hover:hover)]:group-hover:scale-105 ${
               isGold
-                ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-black border-yellow-200/90 font-black shadow-lg shadow-amber-500/25'
+                ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-black border-yellow-200/90 font-black shadow-md'
                 : isSilver
-                ? 'bg-gradient-to-r from-slate-200 to-gray-300 text-slate-950 border-white font-black shadow-lg shadow-slate-400/20'
+                ? 'bg-gradient-to-r from-slate-200 to-gray-300 text-slate-950 border-white font-black shadow-md'
                 : isBronze
-                ? 'bg-gradient-to-r from-amber-700 to-amber-600 text-white border-amber-400/70 font-black shadow-lg shadow-amber-900/25'
-                : 'bg-black/75 text-white/90 border-white/15 font-bold shadow-md'
+                ? 'bg-gradient-to-r from-amber-700 to-amber-600 text-white border-amber-400/70 font-black shadow-md'
+                : 'bg-black/90 md:bg-black/75 text-white/90 border-white/15 font-bold shadow-sm'
             }`}
             title={`Site Rank #${displayedRank}${isAdmin && model.pornhub_rank ? ` (Pornhub #${model.pornhub_rank})` : ''}`}
           >
@@ -87,7 +96,7 @@ export function ModelCard({
           {/* Official PornHub Rank Badge — strictly visible to admins only */}
           {isAdmin && typeof model.pornhub_rank === 'number' && (
             <div
-              className="flex items-center rounded-md px-1.5 py-0.5 text-[9px] font-semibold tracking-tight backdrop-blur-md bg-black/60 text-white/75 border border-white/10"
+              className="flex items-center rounded-md px-1.5 py-0.5 text-[9px] font-semibold tracking-tight bg-black/90 md:bg-black/60 md:backdrop-blur-md text-white/75 border border-white/10"
               title={`Admin Only: Official Pornhub Leaderboard Rank #${model.pornhub_rank}`}
             >
               PH #{model.pornhub_rank}
@@ -103,7 +112,9 @@ export function ModelCard({
           alt={model.name}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          priority={isPriority}
+          loading={isAboveTheFold ? 'eager' : 'lazy'}
+          className="absolute inset-0 w-full h-full object-cover [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-500 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-105"
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground/50 bg-card border border-border/50">
@@ -113,12 +124,12 @@ export function ModelCard({
       )}
 
       {/* Gradient overlay for text contrast */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent opacity-90 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:duration-300 [@media(hover:hover)]:group-hover:opacity-100" />
 
       {/* Content at the bottom */}
-      <div className="absolute bottom-0 left-0 p-2.5 sm:p-3.5 w-full">
+      <div className="absolute bottom-0 left-0 p-2.5 sm:p-3.5 w-full pointer-events-none">
         <div className="flex items-center gap-1.5 min-w-0">
-          <p className="text-white font-bold text-sm sm:text-base truncate drop-shadow-sm group-hover:text-primary transition-colors">
+          <p className="text-white font-bold text-sm sm:text-base truncate drop-shadow-sm [@media(hover:hover)]:group-hover:text-primary [@media(hover:hover)]:transition-colors">
             {model.name}
           </p>
           <VerifiedBadge className="size-3.5 sm:size-4" />

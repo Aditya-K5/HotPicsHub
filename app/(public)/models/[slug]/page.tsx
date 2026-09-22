@@ -295,33 +295,37 @@ export default async function ModelPage({ params }: Props) {
               </Link>
             </div>
             <div className="relative">
-              <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none" style={{ maskImage: 'linear-gradient(to right, black calc(100% - 48px), transparent)', WebkitMaskImage: 'linear-gradient(to right, black calc(100% - 48px), transparent)' }}>
-              {relatedModels.map((rm) => (
-                <Link
-                  key={rm.id}
-                  href={`/models/${rm.slug}`}
-                  className="group flex flex-col items-center gap-1.5 shrink-0 rounded-lg p-1 transition hover:bg-muted/40"
-                  style={{ width: 72 }}
-                >
-                  <div className="relative h-14 w-14 overflow-hidden rounded-full border border-border group-hover:border-foreground/40 bg-muted">
-                    {rm.thumbnail_url ? (
-                      <CldImage
-                        src={rm.thumbnail_url}
-                        alt={`${rm.name} nude porn pics`}
-                        fill
-                        sizes="56px"
-                        className="object-cover transition group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-xs">👤</div>
-                    )}
-                  </div>
-                  <span className="text-xs text-center line-clamp-1 text-foreground/80 group-hover:text-foreground">
-                    {rm.name}
-                  </span>
-                </Link>
-              ))}
-            </div>
+              <div 
+                className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none touch-pan-x" 
+                style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}
+              >
+                {relatedModels.map((rm) => (
+                  <Link
+                    key={rm.id}
+                    href={`/models/${rm.slug}`}
+                    className="group flex flex-col items-center gap-1.5 shrink-0 rounded-lg p-1 [@media(hover:hover)]:transition [@media(hover:hover)]:hover:bg-muted/40"
+                    style={{ width: 72 }}
+                  >
+                    <div className="relative h-14 w-14 overflow-hidden rounded-full border border-border [@media(hover:hover)]:group-hover:border-foreground/40 bg-muted">
+                      {rm.thumbnail_url ? (
+                        <CldImage
+                          src={rm.thumbnail_url}
+                          alt={`${rm.name} nude porn pics`}
+                          fill
+                          sizes="56px"
+                          className="object-cover [@media(hover:hover)]:transition [@media(hover:hover)]:group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center text-xs">👤</div>
+                      )}
+                    </div>
+                    <span className="text-xs text-center line-clamp-1 text-foreground/80 [@media(hover:hover)]:group-hover:text-foreground">
+                      {rm.name}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+              <div className="pointer-events-none absolute right-0 top-0 bottom-2 w-10 bg-gradient-to-l from-background to-transparent z-10" />
             </div>
           </div>
         )}

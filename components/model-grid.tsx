@@ -139,11 +139,14 @@ export function ModelGrid({
   return (
     <div className="space-y-6">
       {/* ── PornHub Toolbar: Sort Tabs + In-page Search ────────────────── */}
-      <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-muted/25 p-3.5 sm:p-4 backdrop-blur-sm">
+      <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-muted/40 md:backdrop-blur-sm p-3.5 sm:p-4">
         {/* Row 1: Sort Tabs & Search Box */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {/* Sorting Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+          <div 
+            className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none touch-pan-x"
+            style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}
+          >
             <button
               type="button"
               onClick={() => setSortBy('popular')}
@@ -221,7 +224,10 @@ export function ModelGrid({
         </div>
 
         {/* Row 2: PornHub A–Z Filter Bar */}
-        <div className="flex items-center gap-1 overflow-x-auto border-t border-border/40 pt-3 pb-1 scrollbar-none">
+        <div 
+          className="flex items-center gap-1 overflow-x-auto border-t border-border/40 pt-3 pb-1 scrollbar-none touch-pan-x"
+          style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}
+        >
           <span className="text-[11px] font-semibold uppercase text-muted-foreground/70 shrink-0 mr-1 hidden sm:inline">
             Name:
           </span>
@@ -301,9 +307,15 @@ export function ModelGrid({
         </div>
       ) : (
         /* ── Models Grid (2-col mobile, 3-4 col tablet, 4-5 col desktop) ─ */
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
-          {filteredModels.map((model) => (
-            <ModelCard key={model.id} model={model} isAdmin={isAdmin} />
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5 touch-pan-y">
+          {filteredModels.map((model, idx) => (
+            <ModelCard 
+              key={model.id} 
+              model={model} 
+              isAdmin={isAdmin}
+              isPriority={idx < 4}
+              isAboveTheFold={idx < 6}
+            />
           ))}
         </div>
       )}

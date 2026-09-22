@@ -178,6 +178,12 @@
   contain-intrinsic-size: auto 340px;
 }
 
+/* Defer rendering calculations for off-screen model/pornstar cards */
+.model-card-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+
 
 @keyframes shimmer {
   100% {
