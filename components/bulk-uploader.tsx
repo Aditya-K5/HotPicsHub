@@ -45,6 +45,7 @@ type QueueItem = {
   progress: number // 0–100
   error?: string
   titleOverride: string
+  altTextOverride: string
   tags: Tag[]
   categoryId: string
   model: ModelOption | null
@@ -212,12 +213,14 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
 
   // ── Bulk metadata ("apply to all") ──────────────────────────────────────
   const [titlePrefix, setTitlePrefix] = useState('')
+  const [bulkAltText, setBulkAltText] = useState('')
   const [bulkTags, setBulkTags] = useState<Tag[]>([])
   const [bulkCategoryId, setBulkCategoryId] = useState('')
   const [bulkModel, setBulkModel] = useState<ModelOption | null>(null)
   const [bulkCelebrity, setBulkCelebrity] = useState<CelebrityOption | null>(null)
   const [bulkCreator, setBulkCreator] = useState<CreatorOption | null>(null)
   const [applyTitle, setApplyTitle] = useState(true)
+  const [applyAltText, setApplyAltText] = useState(true)
   const [applyTags, setApplyTags] = useState(true)
   const [isPublished, setIsPublished] = useState(true)
 
@@ -237,9 +240,9 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   const folderInputRef = useRef<HTMLInputElement>(null)
 
   // Latest bulk-metadata values for the async workers (avoids stale closures)
-  const metaRef = useRef({ titlePrefix, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, bulkCreator, applyTitle, applyTags, isPublished })
+  const metaRef = useRef({ titlePrefix, bulkAltText, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, bulkCreator, applyTitle, applyAltText, applyTags, isPublished })
   useEffect(() => {
-    metaRef.current = { titlePrefix, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, bulkCreator, applyTitle, applyTags, isPublished }
+    metaRef.current = { titlePrefix, bulkAltText, bulkTags, bulkCategoryId, bulkModel, bulkCelebrity, bulkCreator, applyTitle, applyAltText, applyTags, isPublished }
   })
 
   // ── Derived stats ────────────────────────────────────────────────────────
@@ -307,6 +310,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
         progress: 0,
         error: error ?? undefined,
         titleOverride: '',
+        altTextOverride: '',
         tags: [],
         categoryId: '',
         model: null,
@@ -366,6 +370,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       // Effective metadata: bulk "apply to all" fields combined with per-item overrides
       const baseName = item.file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim()
       const title = (meta.applyTitle ? meta.titlePrefix : item.titleOverride).replace(/\s+/g, ' ').trim()
+      const altText = (meta.applyAltText ? meta.bulkAltText : item.altTextOverride).replace(/\s+/g, ' ').trim()
       const categoryId = item.categoryId || meta.bulkCategoryId
       const modelId = item.model?.id || meta.bulkModel?.id || ''
       const celebrityId = item.celebrity?.id || meta.bulkCelebrity?.id || ''
@@ -380,6 +385,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       const form = new FormData()
       form.append('file', item.file)
       form.append('title', title)
+      form.append('altText', altText)
       form.append('categoryId', categoryId)
       form.append('modelId', modelId)
       form.append('celebrityId', celebrityId)
@@ -630,6 +636,34 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                     className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 disabled:opacity-50"
                   />
                   <span className="text-xs text-muted-foreground">Each image becomes this prefix.</span>
+                </label>
+
+                <label className="flex flex-col gap-2 text-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 font-medium">
+                      Alt Text
+                      <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-primary">SEO</span>
+                      <span className="text-muted-foreground font-normal">(Optional)</span>
+                    </span>
+                    <label className="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={applyAltText}
+                        onChange={e => setApplyAltText(e.target.checked)}
+                        className="rounded border-input text-primary focus:ring-primary size-3.5"
+                      />
+                      Apply to all
+                    </label>
+                  </div>
+                  <input
+                    type="text"
+                    value={bulkAltText}
+                    onChange={event => setBulkAltText(event.target.value)}
+                    placeholder="e.g. Eva Elfie photoshoot"
+                    disabled={!applyAltText}
+                    className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 disabled:opacity-50 text-sm"
+                  />
+                  <span className="text-xs text-muted-foreground">SEO alt description applied to all queued images.</span>
                 </label>
 
                 <label className="flex flex-col gap-2 text-sm">
@@ -934,6 +968,24 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                   placeholder="Custom title for this image"
                   className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10"
                 />
+              </label>
+
+              <label className="flex flex-col gap-2 text-sm">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 font-medium">
+                    Alt Text
+                    <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-primary">SEO</span>
+                    <span className="text-muted-foreground font-normal">(Optional)</span>
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  value={editing.altTextOverride}
+                  onChange={event => patchItem(editing.id, { altTextOverride: event.target.value })}
+                  placeholder="Custom alt text for Google Image SEO"
+                  className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
+                />
+                <span className="text-xs text-muted-foreground">Overrides the bulk Alt Text for this specific photo.</span>
               </label>
 
               <div className="flex flex-col gap-2 text-sm">

@@ -66,6 +66,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
   const [files, setFiles] = useState<File[]>([])
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [title, setTitle] = useState('')
+  const [altText, setAltText] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [isPublished, setIsPublished] = useState(true)
   const [status, setStatus] = useState('')
@@ -130,6 +131,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     const form = new FormData()
     form.append('file', files[0])
     form.append('title', title.trim())
+    form.append('altText', altText.trim())
     form.append('categoryId', categoryId)
     form.append('isPublished', isPublished.toString())
     if (selectedModel) form.append('modelId', selectedModel.id)
@@ -153,6 +155,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     setStatusType('success')
     setFiles([])
     setTitle('')
+    setAltText('')
     setSelectedTags([])
     setSelectedModel(null)
     setSelectedCelebrity(null)
@@ -198,6 +201,25 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
                 <label className="flex flex-col gap-2 text-sm">
                   <span>Title <span className="text-muted-foreground font-normal">(Optional)</span></span>
                   <input value={title} onChange={(event) => setTitle(event.target.value)} className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10" placeholder="A quiet place" />
+                </label>
+
+                <label className="flex flex-col gap-2 text-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 font-medium">
+                      Alt Text
+                      <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-primary">SEO</span>
+                      <span className="text-muted-foreground font-normal">(Optional)</span>
+                    </span>
+                  </div>
+                  <input
+                    value={altText}
+                    onChange={(event) => setAltText(event.target.value)}
+                    className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
+                    placeholder="e.g. Eva Elfie wearing black lingerie photoshoot"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Descriptive keywords for Google Image Search ranking and accessibility. Defaults to title &amp; model name if left blank.
+                  </p>
                 </label>
 
                 <div className="space-y-5 rounded-2xl border border-border bg-muted/20 p-5">

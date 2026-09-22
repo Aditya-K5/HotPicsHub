@@ -17,6 +17,7 @@ export type GalleryImage = {
   category: string
   src: string
   ratio: string
+  alt_text?: string | null
   description?: string
   width?: number
   height?: number
@@ -240,13 +241,13 @@ export function ModelGallery({
             >
               <button
                 onClick={() => handleOpenImage(image)}
-                aria-label={`View ${image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} nude photo #${idx + 1}`}`}
+                aria-label={`View ${image.alt_text || image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} nude photo #${idx + 1}`}`}
                 className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
                 style={{ aspectRatio: itemAspectRatio }}
               >
                 <CldImage
                   src={image.src}
-                  alt={image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} Nude Sex Photo #${idx + 1}`}
+                  alt={image.alt_text || image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} Nude Sex Photo #${idx + 1}`}
                   width={image.width || 600}
                   height={image.height || 800}
                   sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"

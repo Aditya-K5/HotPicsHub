@@ -48,6 +48,7 @@ export async function POST(request: Request) {
     const formData = await request.formData()
     const file = formData.get('file') as File | null
     const title = ((formData.get('title') as string | null) ?? '').trim()
+    const altText = ((formData.get('altText') as string | null) ?? '').trim()
     const description = ((formData.get('description') as string | null) ?? '').trim()
     const categoryId = ((formData.get('categoryId') as string | null) ?? '').trim()
     const modelId = ((formData.get('modelId') as string | null) ?? '').trim()
@@ -91,6 +92,7 @@ export async function POST(request: Request) {
       .from('images')
       .insert({
         title,
+        alt_text: altText || null,
         description: description || null,
         image_url: uploadResult.secure_url,
         cloudinary_public_id: uploadResult.public_id,

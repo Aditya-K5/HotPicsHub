@@ -20,6 +20,7 @@ type ImageTagRow = { tag: Tag | null }
 type AdminImage = {
   id: string
   title: string | null
+  alt_text?: string | null
   description: string | null
   image_url: string
   cloudinary_public_id: string
@@ -95,6 +96,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   // Edit modal state
   const [editing, setEditing] = useState<AdminImage | null>(null)
   const [editTitle, setEditTitle] = useState('')
+  const [editAltText, setEditAltText] = useState('')
   const [editCategoryId, setEditCategoryId] = useState('')
   const [editModel, setEditModel] = useState<ModelOption | null>(null)
   const [editCelebrity, setEditCelebrity] = useState<CelebrityOption | null>(null)
@@ -122,6 +124,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   function openEdit(image: AdminImage) {
     setEditing(image)
     setEditTitle(image.title || '')
+    setEditAltText(image.alt_text || '')
     setEditCategoryId(image.category_id || '')
     setEditModel(image.model ? {
       id: image.model.id,
@@ -162,6 +165,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
     setSaving(true)
     const res = await updateImageMetadata(editing.id, {
       title: editTitle,
+      altText: editAltText,
       categoryId: editCategoryId || null,
       modelId: editModel?.id || null,
       celebrityId: editCelebrity?.id || null,
@@ -182,6 +186,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
           ? {
               ...img,
               title: editTitle.trim(),
+              alt_text: editAltText.trim() || null,
               category_id: editCategoryId || null,
               category: newCategory,
               model_id: editModel?.id || null,
@@ -251,10 +256,21 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
             <div key={image.id} className="overflow-hidden rounded-xl border border-border bg-card">
               <div className="aspect-square bg-muted relative">
                 <CldImage src={image.image_url} alt={displayTitle(image)} fill className="h-full w-full object-cover" />
+                {image.alt_text && (
+                  <span className="absolute top-2 left-2 z-10 rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-white tracking-wider uppercase border border-white/20">
+                    ALT
+                  </span>
+                )}
               </div>
               <div className="p-4">
                 <h3 className="font-semibold truncate">{displayTitle(image)}</h3>
-                <p className="mt-1 text-xs text-muted-foreground truncate">{image.description?.trim() || 'No description'}</p>
+                {image.alt_text ? (
+                  <p className="mt-1 text-xs text-muted-foreground truncate" title={image.alt_text}>
+                    <span className="text-primary font-medium">Alt:</span> {image.alt_text}
+                  </p>
+                ) : (
+                  <p className="mt-1 text-xs text-muted-foreground truncate">{image.description?.trim() || 'No description'}</p>
+                )}
                 {image.category && (
                   <p className="mt-1 text-xs text-muted-foreground truncate">Category: {image.category.name}</p>
                 )}
@@ -356,6 +372,25 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                   className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10"
                   placeholder="A quiet place"
                 />
+              </label>
+
+              <label className="flex flex-col gap-2 text-sm">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 font-medium">
+                    Alt Text
+                    <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-primary">SEO</span>
+                    <span className="text-muted-foreground font-normal">(Optional)</span>
+                  </span>
+                </div>
+                <input
+                  value={editAltText}
+                  onChange={e => setEditAltText(e.target.value)}
+                  className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
+                  placeholder="e.g. Eva Elfie wearing black lingerie photoshoot"
+                />
+                <p className="text-xs text-muted-foreground">
+                  Descriptive keywords for Google Image Search ranking and accessibility.
+                </p>
               </label>
 
               <label className="flex flex-col gap-2 text-sm">

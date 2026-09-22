@@ -115,8 +115,9 @@ export default async function PhotoDetailPage({ params }: Props) {
         '@id': `https://gooner-hub.vercel.app/photo/${id}#image`,
         url: `https://gooner-hub.vercel.app/photo/${id}`,
         contentUrl: image.image_url,
-        name: photoName,
-        caption: image.description || photoName,
+        name: image.alt_text || photoName,
+        caption: image.alt_text || image.description || photoName,
+        description: image.alt_text || image.description || photoName,
         width: image.width ? `${image.width} px` : undefined,
         height: image.height ? `${image.height} px` : undefined,
         datePublished: image.created_at,
@@ -190,7 +191,7 @@ export default async function PhotoDetailPage({ params }: Props) {
                 <PinchZoomImage className="w-full flex items-center justify-center">
                   <CldImage
                     src={image.image_url}
-                    alt={photoName}
+                    alt={image.alt_text || photoName}
                     width={image.width || 1200}
                     height={image.height || 1600}
                     sizes="(max-width: 1024px) 100vw, 66vw"
@@ -359,7 +360,7 @@ export default async function PhotoDetailPage({ params }: Props) {
                   >
                     <CldImage
                       src={rel.image_url}
-                      alt={rel.title || `${modelName ? `${modelName} - ` : ''}${catName} Sex Photo & HD Nude Pic`}
+                      alt={rel.alt_text || rel.title || `${modelName ? `${modelName} - ` : ''}${catName} Sex Photo & HD Nude Pic`}
                       width={rel.width || 400}
                       height={rel.height || 600}
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"

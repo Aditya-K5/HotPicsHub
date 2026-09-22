@@ -29,6 +29,7 @@ export type ViewerImage = {
   category: string
   src: string
   ratio: string
+  alt_text?: string | null
   description?: string
   width?: number
   height?: number
@@ -682,7 +683,7 @@ export function ImageViewerModal({
             <CldImage
               key={image.id}
               src={image.src}
-              alt={image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
+              alt={image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
               width={image.width || 1920}
               height={image.height || 1080}
               sizes="(max-width: 768px) 100vw, 46vw"
@@ -808,7 +809,7 @@ export function ImageViewerModal({
                     >
                       <CldImage
                         src={rel.src}
-                        alt={rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}
+                        alt={rel.alt_text || rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}
                         width={rel.width || 600}
                         height={rel.height || 800}
                         sizes="(max-width: 768px) 45vw, 18vw"

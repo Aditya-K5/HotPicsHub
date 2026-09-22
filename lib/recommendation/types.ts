@@ -92,6 +92,7 @@ export interface FormattedRecommendation {
   src: string
   ratio: string
   description?: string
+  alt_text?: string
   width?: number
   height?: number
   favorites_count: number

@@ -70,6 +70,7 @@ export default async function Page() {
     return {
       id: img.id,
       title: img.title,
+      alt_text: (img as any).alt_text || undefined,
       description: img.description || '',
       category: cat?.name || 'Uncategorized',
       category_slug: cat?.slug || undefined,

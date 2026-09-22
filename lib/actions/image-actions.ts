@@ -28,6 +28,7 @@ export async function uploadImage(formData: FormData) {
     
     const file = formData.get('file') as File
     const title = (formData.get('title') as string | null) ?? ''
+    const altText = (formData.get('altText') as string | null) ?? ''
     const description = (formData.get('description') as string | null) ?? ''
     const categoryId = formData.get('categoryId') as string
     const modelId = (formData.get('modelId') as string | null) || null
@@ -59,6 +60,7 @@ export async function uploadImage(formData: FormData) {
       .from('images')
       .insert({
         title: title.trim(),
+        alt_text: altText.trim() || null,
         description: description.trim() || null,
         image_url: uploadResult.secure_url,
         cloudinary_public_id: uploadResult.public_id,
@@ -166,6 +168,7 @@ export async function uploadImage(formData: FormData) {
 
 export interface UpdateImageMetadataInput {
   title?: string
+  altText?: string | null
   description?: string
   categoryId?: string | null
   modelId?: string | null
@@ -215,6 +218,7 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
 
     const updates: Record<string, unknown> = {}
     if (data.title !== undefined) updates.title = data.title.trim()
+    if (data.altText !== undefined) updates.alt_text = data.altText?.trim() || null
     if (data.description !== undefined) updates.description = data.description.trim() || null
     if (data.categoryId !== undefined) updates.category_id = data.categoryId || null
     if (data.modelId !== undefined) updates.model_id = data.modelId || null

@@ -33,7 +33,7 @@ import { queueEvent } from '@/lib/event-buffer'
 import { mergePersonalizedFeed } from '@/lib/recommendation/feed-merge'
 import { useSearchSuggestions, useRecommendations } from '@/lib/queries'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string }
+export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string }
 
 // ---------------------------------------------------------------------------
 // Utility: read the current ?q= from the browser URL (client-side only)
@@ -1126,13 +1126,13 @@ export function ExploreApp({
                       event.preventDefault()
                       handleOpenImage(image)
                     }}
-                    aria-label={`View ${image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}`}
+                    aria-label={`View ${image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}`}
                     className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
                     style={{ aspectRatio: itemAspectRatio }}
                   >
                     <CldImage
                       src={image.src}
-                      alt={image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
+                      alt={image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
                       width={image.width || 600}
                       height={image.height || 800}
                       sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"

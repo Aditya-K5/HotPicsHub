@@ -51,6 +51,7 @@ export interface ImageTagJunction {
 export interface PublicImageRow {
   id: string
   title: string
+  alt_text?: string | null
   description: string | null
   image_url: string
   cloudinary_public_id: string | null
@@ -74,6 +75,7 @@ export interface PublicImageRow {
 export interface FormattedPublicImage {
   id: string
   title: string
+  alt_text?: string | null
   description: string | null
   image_url: string
   cloudinary_public_id: string | null
@@ -205,6 +207,7 @@ export interface CategoryWithCounts extends CategoryListItem {
 export const PUBLIC_IMAGE_LIST_SELECT = `
   id,
   title,
+  alt_text,
   description,
   image_url,
   cloudinary_public_id,
@@ -227,6 +230,7 @@ export const PUBLIC_IMAGE_LIST_SELECT = `
 export const SEARCH_IMAGE_SELECT = `
   id,
   title,
+  alt_text,
   description,
   image_url,
   cloudinary_public_id,
@@ -264,6 +268,7 @@ export function formatPublicImage(row: PublicImageRow): FormattedPublicImage {
   return {
     id: row.id,
     title: row.title,
+    alt_text: row.alt_text ?? null,
     description: row.description,
     image_url: row.image_url,
     cloudinary_public_id: row.cloudinary_public_id,
@@ -625,6 +630,7 @@ export async function fetchImagesForTag(tagId: string): Promise<PublicImageRow[]
 export interface ImageDetailData {
   id: string
   title: string | null
+  alt_text: string | null
   description: string | null
   image_url: string
   cloudinary_public_id: string | null
@@ -646,6 +652,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
     .select(`
       id,
       title,
+      alt_text,
       description,
       image_url,
       cloudinary_public_id,
@@ -702,6 +709,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
   return {
     id: data.id,
     title: data.title,
+    alt_text: (data as any).alt_text ?? null,
     description: data.description,
     image_url: data.image_url,
     cloudinary_public_id: data.cloudinary_public_id,

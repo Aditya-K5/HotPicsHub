@@ -87,6 +87,7 @@ interface NamedRef {
 interface TrendingImageRow {
   id: string
   title: string | null
+  alt_text: string | null
   image_url: string
   width: number | null
   height: number | null
@@ -155,6 +156,7 @@ function toFormattedTrending(row: TrendingImageRow): FormattedRecommendation {
     model_slug: model?.slug ?? undefined,
     src: row.image_url,
     ratio: ratioFor(row.width, row.height),
+    alt_text: row.alt_text ?? undefined,
     width: row.width ?? undefined,
     height: row.height ?? undefined,
     favorites_count: row.favorites_count ?? 0,
@@ -182,7 +184,7 @@ export async function fetchTrendingImages(
     const { data } = await client
       .from('images')
       .select(
-        'id, title, image_url, width, height, favorites_count, category:categories(name, slug), model:models(name, slug)'
+        'id, title, alt_text, image_url, width, height, favorites_count, category:categories(name, slug), model:models(name, slug)'
       )
       .eq('is_published', true)
       .order('favorites_count', { ascending: false })
