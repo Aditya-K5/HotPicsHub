@@ -10,6 +10,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { FAQSection, type FAQItem } from '@/components/seo/faq-section'
 import { VerifiedBadge } from '@/components/model-card'
+import { ModelSimilarNav } from '@/components/model-similar-nav'
 
 export const dynamic = 'force-dynamic'
 
@@ -241,7 +242,7 @@ export default async function ModelPage({ params }: Props) {
     ],
   }
 
-  const relatedModels = (allModels || []).filter((m) => m.slug !== slug).slice(0, 10)
+  const relatedModels = (allModels || []).filter((m) => m.slug !== slug).slice(0, 20)
 
   const modelHeader = (
     <header className="border-b border-border/60 bg-background">
@@ -314,52 +315,8 @@ export default async function ModelPage({ params }: Props) {
           )}
         </div>
 
-        {/* Related Models / Top Pornstars horizontal strip */}
-        {relatedModels.length > 0 && (
-          <div className="mt-6 border-t border-border/40 pt-4">
-            <div className="flex items-center justify-between mb-2.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Top Pornstars & Similar Models
-              </span>
-              <Link href="/models" className="text-xs text-muted-foreground hover:text-foreground transition">
-                View all →
-              </Link>
-            </div>
-            <div className="relative">
-              <div 
-                className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none touch-pan-x" 
-                style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}
-              >
-                {relatedModels.map((rm) => (
-                  <Link
-                    key={rm.id}
-                    href={`/models/${rm.slug}`}
-                    className="group flex flex-col items-center gap-1.5 shrink-0 rounded-lg p-1 [@media(hover:hover)]:transition [@media(hover:hover)]:hover:bg-muted/40"
-                    style={{ width: 72 }}
-                  >
-                    <div className="relative h-14 w-14 overflow-hidden rounded-full border border-border [@media(hover:hover)]:group-hover:border-foreground/40 bg-muted">
-                      {rm.thumbnail_url ? (
-                        <CldImage
-                          src={rm.thumbnail_url}
-                          alt={`${rm.name} nude porn pics`}
-                          fill
-                          sizes="56px"
-                          className="object-cover [@media(hover:hover)]:transition [@media(hover:hover)]:group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center text-xs">👤</div>
-                      )}
-                    </div>
-                    <span className="text-xs text-center line-clamp-1 text-foreground/80 [@media(hover:hover)]:group-hover:text-foreground">
-                      {rm.name}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-              <div className="pointer-events-none absolute right-0 top-0 bottom-2 w-10 bg-gradient-to-l from-background to-transparent z-10" />
-            </div>
-          </div>
-        )}
+        {/* Top Similar Models Nav */}
+        <ModelSimilarNav models={relatedModels} />
       </div>
     </header>
   )
