@@ -34,6 +34,8 @@ export const CACHE_TAG = {
   images: 'images',
   /** Related-image ("More like this") results. */
   related: 'related',
+  /** One authenticated user's cached personalized feed pages. */
+  personalizedFeed: (userId: string) => `personalized-feed:${userId}`,
   /** One model's cached pages. */
   model: (slug: string) => `model:${slug}`,
   /** One celebrity's cached pages. */

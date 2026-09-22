@@ -21,9 +21,10 @@ create policy "Users can view their own profile"
     on public.profiles for select
     using (auth.uid() = id);
 
-create policy "Users can update their own profile"
-    on public.profiles for update
-    using (auth.uid() = id);
+-- Profiles contain authorization and recommendation state. Mutations go
+-- through trusted server paths; a blanket self-update policy would let a user
+-- promote their own `role` to admin.
+drop policy if exists "Users can update their own profile" on public.profiles;
 
 create policy "Admins can view all profiles"
     on public.profiles for select
@@ -316,6 +317,11 @@ $$;
 create or replace function public.get_user_favorites(user_id uuid)
 returns setof uuid language plpgsql security definer set search_path = public as $$
 begin
+    if auth.uid() is distinct from get_user_favorites.user_id
+       and auth.role() <> 'service_role' then
+        raise exception 'Not authorized' using errcode = '42501';
+    end if;
+
     return query
     select image_id from public.favorites
     where user_id = get_user_favorites.user_id;
@@ -347,6 +353,11 @@ returns boolean language plpgsql security definer set search_path = public as $$
 declare
     v_exists boolean;
 begin
+    if auth.uid() is distinct from p_user_id
+       and auth.role() <> 'service_role' then
+        raise exception 'Not authorized' using errcode = '42501';
+    end if;
+
     select exists (
         select 1 from public.favorites
         where user_id = p_user_id and image_id = p_image_id
@@ -363,6 +374,13 @@ begin
     end if;
 end;
 $$;
+
+revoke execute on function public.get_user_favorites(uuid) from public, anon;
+grant execute on function public.get_user_favorites(uuid) to authenticated, service_role;
+revoke execute on function public.toggle_favorite(uuid, uuid) from public, anon;
+grant execute on function public.toggle_favorite(uuid, uuid) to authenticated, service_role;
+revoke execute on function public.increment_image_views(uuid) from public, anon, authenticated;
+grant execute on function public.increment_image_views(uuid) to service_role;
 
 -- Trigger to update updated_at on images
 create or replace function public.handle_updated_at()

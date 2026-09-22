@@ -94,8 +94,8 @@ function img(id, model, cat, score) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. Exploration budget: unexplored categories are delayed to the tail
-//    (budget = floor(n * 0.1) = 1 for n = 10)
+// 3. Controlled exploration: one unexplored category is promoted into the
+//    early feed, while the full candidate permutation is preserved.
 // ---------------------------------------------------------------------------
 {
   const images = []
@@ -110,8 +110,8 @@ function img(id, model, cat, score) {
     .slice(0, 8)
     .filter((o) => o.category_id === 'unexplored').length
   check(
-    `unexplored delayed to tail (head unexplored: ${headUnexplored})`,
-    headUnexplored === 0
+    `controlled discovery reaches the early feed (head unexplored: ${headUnexplored})`,
+    headUnexplored === 1
   )
   check(
     'permutation preserved (exploration test)',

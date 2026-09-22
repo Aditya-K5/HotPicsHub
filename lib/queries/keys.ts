@@ -45,9 +45,10 @@ export const queryKeys = {
   categories: () => ['categories'] as const,
   category: (slug: string, filters?: ImageFilters) =>
     ['category', slug.toLowerCase().trim(), stableFilterKey(filters)] as const,
-  relatedImages: (imageId: string, limit = 48) =>
-    ['related-images', imageId, limit] as const,
+  relatedImages: (imageId: string, limit = 48, scope = 'anonymous') =>
+    ['related-images', scope, imageId, limit] as const,
   searchSuggestions: (query: string) =>
     ['search-suggestions', normalizeSearchTerm(query)] as const,
-  recommendations: (limit = 12) => ['recommendations', limit] as const,
+  recommendations: (limit = 12, scope = 'anonymous') =>
+    ['recommendations', scope, limit] as const,
 } as const

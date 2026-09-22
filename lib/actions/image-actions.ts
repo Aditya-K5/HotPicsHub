@@ -6,6 +6,9 @@ import { revalidatePath } from 'next/cache'
 import { isUserAdmin } from '@/lib/auth-admin'
 import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
 import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
+import { randomUUID } from 'node:crypto'
+import { invalidateTags } from '@/lib/cache'
+import { CACHE_TAG } from '@/lib/cache/keys'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -537,22 +540,20 @@ export async function reportDwell(imageId: string, dwellMs: number) {
     }
 
     const adminClient = await createAdminClient()
-    const { error } = await adminClient
-      .from('user_events')
-      .upsert(
-        {
-          user_id: user.id,
-          image_id: imageId,
-          event_type: 'dwell',
-          payload: { dwell_ms: capped },
-        },
-        {
-          onConflict: 'user_id,image_id,event_type,event_date',
-          ignoreDuplicates: true, // same-day duplicate dwell = no-op
-        }
-      )
+    const { error } = await adminClient.from('user_events').insert({
+      event_key: randomUUID(),
+      user_id: user.id,
+      image_id: imageId,
+      event_type: 'dwell',
+      payload: { dwell_ms: capped },
+    })
 
     if (error) throw new Error(error.message)
+    await adminClient
+      .from('profiles')
+      .update({ profile_updated_at: null })
+      .eq('id', user.id)
+    await invalidateTags([CACHE_TAG.personalizedFeed(user.id)])
     return { success: true }
   } catch (error: any) {
     console.error('Failed to record dwell:', error)
@@ -631,23 +632,21 @@ export async function recordSearchClick(imageId: string, query: string) {
       })
     if (searchError) throw new Error(searchError.message)
 
-    // Engagement event (weighted 0.3 with 7-day decay in the profile builder).
-    // A same-day duplicate search_click is a no-op, not a failure.
-    const { error: eventError } = await adminClient
-      .from('user_events')
-      .upsert(
-        {
-          user_id: user.id,
-          image_id: imageId,
-          event_type: 'search_click',
-          payload: { query: trimmed },
-        },
-        {
-          onConflict: 'user_id,image_id,event_type,event_date',
-          ignoreDuplicates: true,
-        }
-      )
+    // Search intent is a repeatable signal; only network retries share a key.
+    const { error: eventError } = await adminClient.from('user_events').insert({
+      event_key: randomUUID(),
+      user_id: user.id,
+      image_id: imageId,
+      event_type: 'search_click',
+      payload: { query: trimmed },
+    })
     if (eventError) throw new Error(eventError.message)
+
+    await adminClient
+      .from('profiles')
+      .update({ profile_updated_at: null })
+      .eq('id', user.id)
+    await invalidateTags([CACHE_TAG.personalizedFeed(user.id)])
 
     return { success: true }
   } catch (error: any) {
@@ -697,6 +696,8 @@ export async function resetRecommendations() {
       .update({ recommendation_profile: {}, profile_updated_at: null })
       .eq('id', user.id)
     if (profileError) throw new Error(profileError.message)
+
+    await invalidateTags([CACHE_TAG.personalizedFeed(user.id)])
 
     return { success: true }
   } catch (error: any) {
@@ -811,4 +812,3 @@ export async function deleteSearchHistoryItem(query: string) {
     return { error: error.message }
   }
 }
-
