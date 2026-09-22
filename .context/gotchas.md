@@ -57,3 +57,11 @@ Using the wrong client type can result in silent security holes or unexpected RL
 ## 7. Mobile Scrolling & Virtual Grid Re-renders
 - When working on infinite scrolling image grids (see `diagnose-mobile-scroll.ts`), avoid passing inline object or array literals to memoized gallery item cards.
 - Ensure images provide explicit width/height or `aspectRatio` styles to prevent Layout Shift (CLS) and scroll-jank on mobile devices.
+
+---
+
+## 8. Model Description Stats & SEO Parsing
+- `models.description` stores key-value stats (`Height:`, `Weight:`, `Body Measurements:`) alongside bio text.
+- Any line matching `statKeys` is extracted into structured data for JSON-LD and profile stat cards; remaining text forms the bio for Google search snippets.
+- When adding new stats, update `statKeys` in `parseDescription` so they don't leak into the bio text.
+

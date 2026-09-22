@@ -11,7 +11,8 @@ interface AddModelModalProps {
 
 export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
   const [name, setName] = useState('')
-  const [description, setDescription] = useState('')
+  const DEFAULT_MODEL_TEMPLATE = 'Height: \nWeight: \nBody Measurements: \n\n'
+  const [description, setDescription] = useState(DEFAULT_MODEL_TEMPLATE)
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -188,16 +189,21 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
 
           {/* Description */}
           <label className="flex flex-col gap-2 text-sm">
-            <span>
-              Description{' '}
-              <span className="text-muted-foreground font-normal">(Optional)</span>
-            </span>
+            <div className="flex items-center justify-between">
+              <span>
+                Description / About{' '}
+                <span className="text-muted-foreground font-normal">(Optional)</span>
+              </span>
+              <span className="text-[11px] text-amber-500 font-medium">
+                SEO Bio & Stats
+              </span>
+            </div>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder="Short description of this model..."
-              rows={3}
-              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-none"
+              placeholder="Height: &#10;Weight: &#10;Body Measurements: &#10;&#10;About / bio text..."
+              rows={5}
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[120px]"
             />
           </label>
 

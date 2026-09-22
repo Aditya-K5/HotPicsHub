@@ -32,7 +32,8 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
   const isEdit = !!initial?.id
   const [name, setName] = useState(initial?.name || '')
   const [slug, setSlug] = useState(initial?.slug || '')
-  const [description, setDescription] = useState(initial?.description || (!isEdit ? 'Height: \nWeight: \nAss: \nBreast: ' : ''))
+  const DEFAULT_MODEL_TEMPLATE = 'Height: \nWeight: \nBody Measurements: \n\n'
+  const [description, setDescription] = useState(initial?.description || (!isEdit ? DEFAULT_MODEL_TEMPLATE : ''))
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
@@ -251,17 +252,25 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
 
           {/* Description */}
           <label className="flex flex-col gap-2 text-sm">
-            <span>
-              Description{' '}
-              <span className="text-muted-foreground font-normal">(Optional)</span>
-            </span>
+            <div className="flex items-center justify-between">
+              <span>
+                Description / About{' '}
+                <span className="text-muted-foreground font-normal">(Optional)</span>
+              </span>
+              <span className="text-[11px] text-amber-500 font-medium">
+                SEO Bio & Stats
+              </span>
+            </div>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder="Brief description of this model..."
-              rows={3}
-              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-none"
+              placeholder="Height: &#10;Weight: &#10;Body Measurements: &#10;&#10;About biography..."
+              rows={6}
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[130px]"
             />
+            <p className="text-[11px] text-muted-foreground">
+              Stats (Height, Weight, Body Measurements) and any following about text are used for Google SEO ranking, Rich Snippets, and Schema.org metadata.
+            </p>
           </label>
 
           {error && (

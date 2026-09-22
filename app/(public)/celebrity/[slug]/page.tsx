@@ -22,7 +22,7 @@ function parseDescription(description: string) {
   const stats: Record<string, string> = {}
   const textLines: string[] = []
 
-  const statKeys = ['Height', 'Weight', 'Ass', 'Breast', 'Ethnicity', 'Hair color', 'Country of birth', 'Tattoos', 'Occupation', 'Age', 'Known for']
+  const statKeys = ['Height', 'Weight', 'Body Measurements', 'Body measurements', 'Measurements', 'Ass', 'Breast', 'Ethnicity', 'Hair color', 'Country of birth', 'Tattoos', 'Occupation', 'Age', 'Known for']
 
   for (const line of lines) {
     let matched = false

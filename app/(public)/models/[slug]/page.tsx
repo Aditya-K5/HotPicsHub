@@ -21,24 +21,50 @@ function parseDescription(description: string) {
   const stats: Record<string, string> = {}
   const textLines: string[] = []
 
-  const statKeys = ['Height', 'Weight', 'Ass', 'Breast', 'Ethnicity', 'Hair color', 'Country of birth', 'Tattoos']
+  const statKeys = [
+    'Height',
+    'Weight',
+    'Body Measurements',
+    'Body measurements',
+    'Measurements',
+    'Ass',
+    'Breast',
+    'Ethnicity',
+    'Hair color',
+    'Country of birth',
+    'Tattoos',
+  ]
 
-  for (const line of lines) {
+  for (const rawLine of lines) {
+    const line = rawLine.trim()
+    if (!line) continue
+
     let matched = false
     for (const key of statKeys) {
-      if (line.trim().toLowerCase().startsWith(key.toLowerCase() + ':')) {
+      if (line.toLowerCase().startsWith(key.toLowerCase() + ':')) {
         const val = line.substring(line.indexOf(':') + 1).trim()
-        if (val) stats[key] = val
+        if (val) {
+          const canonicalKey = key.toLowerCase().includes('measurement')
+            ? 'Body Measurements'
+            : key
+          stats[canonicalKey] = val
+        }
         matched = true
         break
       }
     }
+
     if (!matched) {
-      textLines.push(line)
+      if (/^(about|bio):\s*/i.test(line)) {
+        const cleaned = line.replace(/^(about|bio):\s*/i, '').trim()
+        if (cleaned) textLines.push(cleaned)
+      } else {
+        textLines.push(line)
+      }
     }
   }
 
-  return { stats, text: textLines.join('\n').trim() }
+  return { stats, text: textLines.join('\n\n').trim() }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -57,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   if (Object.keys(stats).length > 0) {
     const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
-    seoDescription = `${model.name} nude pics & bio stats (${statsStr}). ${seoDescription}`
+    seoDescription = `${model.name} nude pics, bio & body measurements (${statsStr}). ${seoDescription}`
   }
 
   const title = `${model.name} Nude Pics & Naked Photos - Hot XXX Galleries`
@@ -263,9 +289,14 @@ export default async function ModelPage({ params }: Props) {
                 {formattedImages.length === 1 ? 'image' : 'images'}
               </p>
               {text && (
-                <p className="mt-1 max-w-prose text-sm text-muted-foreground whitespace-pre-line">
-                  {text}
-                </p>
+                <div className="mt-3 max-w-2xl">
+                  <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                    About {model.name}
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
+                    {text}
+                  </p>
+                </div>
               )}
             </div>
           </div>
@@ -353,7 +384,7 @@ export default async function ModelPage({ params }: Props) {
     ...(Object.keys(stats).length > 0
       ? [
           {
-            question: `What are ${model.name}'s bio stats and measurements?`,
+            question: `What are ${model.name}'s bio stats and body measurements?`,
             answer: `${model.name}'s recorded details: ${Object.entries(stats)
               .map(([k, v]) => `${k}: ${v}`)
               .join(', ')}.`,
