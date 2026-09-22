@@ -42,6 +42,8 @@ type AdminClient = Awaited<ReturnType<typeof createAdminClient>>
 export interface RankedFeedPage {
   images: FormattedRecommendation[]
   hasMore: boolean
+  /** Keyset cursor: the last ranked image id of this page (null when exhausted). */
+  nextCursor: string | null
 }
 
 export interface RankUserFeedOptions {

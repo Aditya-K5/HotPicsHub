@@ -26,6 +26,15 @@ export const CACHE_TTL = {
   searchSuggestions: 60,
   /** Related images are stable for a while (phase 3: 5 min). */
   relatedImages: 300,
+  /**
+   * One user's ranked first page (server-side personalization).
+   *
+   * Deliberately short: the entry only has to absorb repeat renders (back
+   * navigation, refresh) so candidate generation + ranking do not run on the
+   * render path. A minute-old order is invisible, and the key is per user and
+   * never shared — it never reaches a CDN or another visitor.
+   */
+  personalizedFeed: 60,
 } as const
 
 /**

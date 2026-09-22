@@ -119,6 +119,9 @@ export const cacheKeys = {
     `${CACHE_NAMESPACE}:images:category:${categoryId}`,
   imagesBrowse: (filters: CacheKeyFilters) =>
     `${CACHE_NAMESPACE}:images:browse:${hashFilters(filters)}`,
+  /** One user's ranked feed page — per-user key, never shared across visitors. */
+  personalizedFeed: (userId: string, limit: number) =>
+    `${CACHE_NAMESPACE}:feed:user:${userId}:limit:${limit}`,
 
   searchImages: (version: number, filters: CacheKeyFilters) =>
     `${CACHE_NAMESPACE}:search:v${version}:images:${hashFilters(filters)}`,

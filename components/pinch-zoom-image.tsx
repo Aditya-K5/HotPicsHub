@@ -23,6 +23,7 @@ export function PinchZoomImage({ children, className = '' }: PinchZoomImageProps
   const containerRef = useRef<HTMLDivElement>(null)
   const imageWrapperRef = useRef<HTMLDivElement>(null)
 
+  const isPinchingRef = useRef(false)
   const [isPinching, setIsPinching] = useState(false)
   const [scale, setScale] = useState(1)
   const [translate, setTranslate] = useState({ x: 0, y: 0 })
@@ -83,6 +84,7 @@ export function PinchZoomImage({ children, className = '' }: PinchZoomImageProps
         }
       }
 
+      isPinchingRef.current = true
       setIsPinching(true)
       setIsResetting(false)
     }
@@ -112,13 +114,14 @@ export function PinchZoomImage({ children, className = '' }: PinchZoomImageProps
   }
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (isPinching && e.touches.length < 2) {
+    if ((isPinchingRef.current || isPinching || pinchStartRef.current) && e.touches.length < 2) {
       pinchStartRef.current = null
       setIsResetting(true)
       setScale(1)
       setTranslate({ x: 0, y: 0 })
 
       resetTimerRef.current = window.setTimeout(() => {
+        isPinchingRef.current = false
         setIsPinching(false)
         setIsResetting(false)
         resetTimerRef.current = null
@@ -127,13 +130,14 @@ export function PinchZoomImage({ children, className = '' }: PinchZoomImageProps
   }
 
   const handleTouchCancel = () => {
-    if (isPinching) {
+    if (isPinchingRef.current || isPinching || pinchStartRef.current) {
       pinchStartRef.current = null
       setIsResetting(true)
       setScale(1)
       setTranslate({ x: 0, y: 0 })
 
       resetTimerRef.current = window.setTimeout(() => {
+        isPinchingRef.current = false
         setIsPinching(false)
         setIsResetting(false)
         resetTimerRef.current = null

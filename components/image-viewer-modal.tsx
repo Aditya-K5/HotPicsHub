@@ -169,6 +169,7 @@ export function ImageViewerModal({
 
   // Two-finger pinch-to-zoom (Instagram-style)
   const photoContainerRef = useRef<HTMLDivElement>(null)
+  const isPinchingRef = useRef(false)
   const [isPinching, setIsPinching] = useState(false)
   const [pinchScale, setPinchScale] = useState(1)
   const [pinchTranslate, setPinchTranslate] = useState({ x: 0, y: 0 })
@@ -229,6 +230,7 @@ export function ImageViewerModal({
         }
       }
 
+      isPinchingRef.current = true
       setIsPinching(true)
       setIsPinchResetting(false)
       touchStartRef.current = null
@@ -236,7 +238,7 @@ export function ImageViewerModal({
       return
     }
 
-    if (e.touches.length === 1 && !isPinching && !isPinchResetting) {
+    if (e.touches.length === 1 && !isPinchingRef.current && !isPinchResetting) {
       const t = e.touches[0]
       touchStartRef.current = { x: t.clientX, y: t.clientY }
       setTouchDeltaX(0)
@@ -265,7 +267,7 @@ export function ImageViewerModal({
       return
     }
 
-    if (e.touches.length === 1 && touchStartRef.current && !isPinching && !isPinchResetting) {
+    if (e.touches.length === 1 && touchStartRef.current && !isPinchingRef.current && !isPinchResetting) {
       const t = e.touches[0]
       const dx = t.clientX - touchStartRef.current.x
       const dy = t.clientY - touchStartRef.current.y
@@ -276,7 +278,7 @@ export function ImageViewerModal({
   }
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (isPinching) {
+    if (isPinchingRef.current || pinchStartRef.current || isPinching) {
       if (e.touches.length < 2) {
         pinchStartRef.current = null
         setIsPinchResetting(true)
@@ -284,6 +286,7 @@ export function ImageViewerModal({
         setPinchTranslate({ x: 0, y: 0 })
 
         pinchResetTimerRef.current = window.setTimeout(() => {
+          isPinchingRef.current = false
           setIsPinching(false)
           setIsPinchResetting(false)
           pinchResetTimerRef.current = null
@@ -292,7 +295,7 @@ export function ImageViewerModal({
       }
     }
 
-    if (touchStartRef.current && !isPinching && !isPinchResetting) {
+    if (touchStartRef.current && !isPinchingRef.current && !isPinchResetting) {
       const threshold = 45
       if (touchDeltaX < -threshold && hasNext) {
         goNext()
@@ -305,12 +308,13 @@ export function ImageViewerModal({
   }
 
   const handleTouchCancel = () => {
-    if (isPinching) {
+    if (isPinchingRef.current || pinchStartRef.current || isPinching) {
       pinchStartRef.current = null
       setIsPinchResetting(true)
       setPinchScale(1)
       setPinchTranslate({ x: 0, y: 0 })
       pinchResetTimerRef.current = window.setTimeout(() => {
+        isPinchingRef.current = false
         setIsPinching(false)
         setIsPinchResetting(false)
         pinchResetTimerRef.current = null
@@ -326,6 +330,7 @@ export function ImageViewerModal({
     setShareOpen(false)
     setCopied(false)
     setTouchDeltaX(0)
+    isPinchingRef.current = false
     setIsPinching(false)
     setIsPinchResetting(false)
     setPinchScale(1)

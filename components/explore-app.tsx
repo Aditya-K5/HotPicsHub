@@ -97,7 +97,10 @@ export function ExploreApp({
   isAdmin?: boolean;
   /** Seamlessly interleave personalized recommendations into the feed
    *  (no separate "For You" section). Only enable on the unscoped home
-   *  feed — category/model pages keep their scoped galleries. */
+   *  feed — category/model pages keep their scoped galleries.
+   *  Pass `false` when the server already ranked the first page (see
+   *  `getPersonalizedFirstPage`): re-ranking an already-personalized HTML
+   *  payload is exactly the post-hydration reflow this avoids. */
   personalizedFeed?: boolean;
   /** Rendered above the gallery (e.g. model/category header) */
   headerContent?: React.ReactNode;

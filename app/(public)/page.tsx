@@ -1,6 +1,10 @@
 import { ExploreApp } from '@/components/explore-app'
 import { createClient } from '@/lib/supabase/server'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { getPersonalizedFirstPage } from '@/lib/recommendation/personalized-feed'
+import { mergePersonalizedFeed } from '@/lib/recommendation/feed-merge'
+import type { FormattedRecommendation } from '@/lib/recommendation/types'
+import type { GalleryImage } from '@/components/explore-app'
 
 
 import { getGalleryImages, getCategoryList, getPublishedImageCount } from '@/lib/data/public-gallery'
@@ -60,7 +64,7 @@ export default async function Page() {
   }
 
   // Format images for the frontend
-  const formattedImages = images.map((img) => {
+  const formattedImages: GalleryImage[] = images.map((img) => {
     const cat = Array.isArray(img.category) ? img.category[0] : img.category
     const mdl = Array.isArray(img.model) ? img.model[0] : img.model
     return {
@@ -97,6 +101,27 @@ export default async function Page() {
       feedCoversCatalog = false
     }
   }
+
+  // ── Server-side personalization (Step 2) ─────────────────────────
+  // For a signed-in user with engagement history, rank the first page with the
+  // same engine the JSON endpoint uses and fold it into the feed *before*
+  // render, so the HTML itself is personalized — no post-hydration reflow, no
+  // extra client fetch. Anything can fail here (cold-start, Redis, DB); every
+  // failure path just leaves the organic order untouched.
+  let personalizedImages: FormattedRecommendation[] | null = null
+  if (user && !feedCoversCatalog) {
+    personalizedImages = await getPersonalizedFirstPage(user.id, 24)
+  }
+
+  // The ranked items are merged in with the same reserved-slot merge the client
+  // used in Step 1, so the order in the HTML already matches what the client
+  // would produce. With the first page ranked here, the client no longer needs
+  // to fetch or re-rank: `personalizedFeed={false}` (below) disables both, and
+  // the component's Step-1 client merge remains the path for any future page
+  // that renders without a server-ranked feed.
+  const initialImages = personalizedImages
+    ? mergePersonalizedFeed<GalleryImage>(formattedImages, personalizedImages)
+    : formattedImages
 
   const websiteJsonLd = {
     '@context': 'https://schema.org',
@@ -143,11 +168,11 @@ export default async function Page() {
     <>
       <JsonLd data={websiteJsonLd} />
       <ExploreApp 
-        initialImages={formattedImages} 
+        initialImages={initialImages} 
         initialFavorites={favorites}
         isLoggedIn={!!user}
         initialCategories={categories || []}
-        personalizedFeed={!feedCoversCatalog}
+        personalizedFeed={!personalizedImages && !feedCoversCatalog}
       />
     </>
   )
