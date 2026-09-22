@@ -1,4 +1,10 @@
 import { normalizeSearchTerm } from '@/lib/normalize'
+import {
+  rankSearchDocuments,
+  rankSearchSuggestions,
+  type SearchSuggestionCandidate,
+} from '@/lib/services/search-ranking'
+import type { RecommendationProfile } from '@/lib/recommendation/types'
 import { createPublicClient } from '@/lib/supabase/public'
 
 // ---------------------------------------------------------------------------
@@ -65,6 +71,7 @@ export interface PublicImageRow {
   is_published: boolean
   created_at: string
   favorites_count: number
+  views?: number | null
   category: CategoryRef | CategoryRef[] | null
   model: ModelRef | ModelRef[] | null
   celebrity?: CelebrityRef | CelebrityRef[] | null
@@ -243,6 +250,7 @@ export const SEARCH_IMAGE_SELECT = `
   is_published,
   created_at,
   favorites_count,
+  views,
   category:categories (id, name, slug),
   model:models (id, name, slug),
   celebrity:celebrities (id, name, slug),
@@ -297,6 +305,22 @@ export function sanitizeSearchInput(term: string): string {
     .replace(/[(),%_\\]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+/**
+ * Candidate discovery is intentionally broader than final matching. A short
+ * prefix lets the in-process ranker recover one- or two-character typos while
+ * the final relevance threshold removes unrelated prefix matches.
+ */
+export function buildSearchCandidateSeeds(terms: string[]): string[] {
+  const seeds = new Set<string>()
+  for (const term of terms) {
+    if (!term) continue
+    seeds.add(term)
+    if (term.length >= 4) seeds.add(term.slice(0, Math.min(3, term.length - 1)))
+    if (term.length >= 5) seeds.add(term.slice(0, 2))
+  }
+  return Array.from(seeds)
 }
 
 export interface FetchPublishedImagesOptions {
@@ -825,18 +849,11 @@ export async function fetchModelImagesPage(
 // Ranked search (was the search branch of /api/images)
 // ---------------------------------------------------------------------------
 //
-// Search ranking priority (unchanged):
-//   1. Exact full-phrase title match           (+200)
-//   2. Title starts with full phrase           (+100)
-//   3. Title contains full phrase              (+60)
-//   4. Exact single-term title match           (+80 per term)
-//   5. Title contains single term              (+50 per term)
-//   6. Exact tag == full phrase                (+70)
-//   7. Exact tag == single term                (+55 per term)
-//   8. Tag contains single term                (+35 per term)
-//   9. Description contains full phrase        (+40)
-//  10. Description contains single term        (+15 per term)
-//  11. All terms matched anywhere              (+25 bonus)
+// Ranking signals, strongest first:
+//   1. Exact / prefix / phrase matches (title, hidden tags, model, category)
+//   2. Per-term coverage and edit-distance typo tolerance
+//   3. Popularity (favorites + views) and freshness decay
+//   4. Signed-in affinity (model, category, tags, recent search intent)
 // ---------------------------------------------------------------------------
 
 export interface SearchImagesOptions {
@@ -845,17 +862,27 @@ export interface SearchImagesOptions {
   /** Raw user query — sanitised and normalised inside this function. */
   query: string
   categorySlug?: string | null
+  /** Optional caller-specific affinity; never included in a shared cache. */
+  personalization?: RecommendationProfile | null
 }
+
+export const SEARCH_MAX_QUERY_LENGTH = 120
 
 export async function fetchSearchImages(options: SearchImagesOptions): Promise<PaginatedImages> {
   const supabase = createPublicClient()
-  const { page, limit, categorySlug, query: rawQuery } = options
+  const { page, limit, categorySlug, query: rawQuery, personalization } = options
   const from = (page - 1) * limit
-  const to = from + limit - 1
 
   const sanitizedQuery = sanitizeSearchInput(rawQuery)
   // Normalised (lowercase, whitespace-collapsed) phrase and term list.
   const normalized = normalizeSearchTerm(sanitizedQuery)
+
+  if (normalized.length > SEARCH_MAX_QUERY_LENGTH) {
+    return {
+      images: [],
+      pagination: { page, limit, total: 0, totalPages: 0 },
+    }
+  }
 
   // Split into individual terms; dedup; cap at 8 to bound URL length
   const terms = Array.from(new Set(normalized.split(/\s+/).filter(Boolean))).slice(0, 8)
@@ -864,7 +891,8 @@ export async function fetchSearchImages(options: SearchImagesOptions): Promise<P
     return fetchBrowseImages({ page, limit, categorySlug })
   }
 
-  const phrase = normalized // full normalised phrase
+  const candidateSeeds = buildSearchCandidateSeeds(terms)
+  const fuzzySeeds = candidateSeeds.filter((seed) => !terms.includes(seed))
 
   // ---------------------------------------------------------------------------
   // Base query builder — fetches the fields needed for display + scoring.
@@ -891,40 +919,63 @@ export async function fetchSearchImages(options: SearchImagesOptions): Promise<P
   const textFilter = terms
     .flatMap((t) => [`title.ilike.%${t}%`, `description.ilike.%${t}%`])
     .join(',')
+  const fuzzyTextFilter = fuzzySeeds
+    .flatMap((t) => [`title.ilike.%${t}%`, `description.ilike.%${t}%`])
+    .join(',')
 
   // ------------------------------------------------------------------
   // 2. Tag-matched image IDs
   // ------------------------------------------------------------------
-  const tagFilterStr = terms.map((t) => `name.ilike.%${t}%`).join(',')
+  const exactNameFilter = terms.map((t) => `name.ilike.%${t}%`).join(',')
+  const fuzzyNameFilter = fuzzySeeds.map((t) => `name.ilike.%${t}%`).join(',')
+  const nameFilter = candidateSeeds.map((t) => `name.ilike.%${t}%`).join(',')
 
   // 3. Model-matched image IDs — find models whose name matches the query,
   //    then fetch images belonging to those models.
-  const modelFilterStr = terms.map((t) => `name.ilike.%${t}%`).join(',')
-
-  const [textRes, tagRes, modelRes] = await Promise.all([
+  const [textRes, fuzzyTextRes, exactTagRes, fuzzyTagRes, modelRes, categoryRes] = await Promise.all([
     buildBaseQuery().or(textFilter).range(0, 499),
+    fuzzyTextFilter
+      ? buildBaseQuery().or(fuzzyTextFilter).range(0, 199)
+      : Promise.resolve({ data: [] as PublicImageRow[], error: null }),
     supabase
       .from('tags')
       .select('id, name')
-      .or(tagFilterStr)
+      .or(exactNameFilter)
       .limit(100),
+    fuzzyNameFilter
+      ? supabase
+          .from('tags')
+          .select('id, name')
+          .or(fuzzyNameFilter)
+          .limit(50)
+      : Promise.resolve({ data: [], error: null }),
     supabase
       .from('models')
       .select('id, name, slug')
-      .or(modelFilterStr)
-      .limit(20),
+      .or(nameFilter)
+      .limit(50),
+    supabase
+      .from('categories')
+      .select('id, name, slug')
+      .or(nameFilter)
+      .limit(50),
   ])
 
   if (textRes.error) {
     throw new Error(`Image search failed: ${textRes.error.message}`)
   }
-  if (tagRes.error) {
-    throw new Error(`Image search tag lookup failed: ${tagRes.error.message}`)
+  if (exactTagRes.error) {
+    throw new Error(`Image search tag lookup failed: ${exactTagRes.error.message}`)
   }
 
-  const matchingTagIds = (tagRes.data ?? []).map((row) => row.id as string)
+  const matchingTagIds = Array.from(new Set([
+    ...(exactTagRes.data ?? []).map((row) => row.id as string),
+    ...(fuzzyTagRes.error ? [] : (fuzzyTagRes.data ?? []).map((row) => row.id as string)),
+  ]))
   const matchingModels = modelRes.error ? [] : (modelRes.data ?? [])
   const matchingModelIds = matchingModels.map((model) => model.id as string)
+  const matchingCategories = categoryRes.error ? [] : (categoryRes.data ?? [])
+  const matchingCategoryIds = matchingCategories.map((category) => category.id as string)
 
   // Fetch images that have at least one matching tag via image_tags junction
   let tagMatchedImages: PublicImageRow[] = []
@@ -959,86 +1010,65 @@ export async function fetchSearchImages(options: SearchImagesOptions): Promise<P
     }
   }
 
-  // Merge text + tag + model matched images, deduplicating by id
+  // Fetch images belonging to category-name matches.
+  let categoryMatchedImages: PublicImageRow[] = []
+  if (matchingCategoryIds.length > 0) {
+    const { data: categoryImgs, error: categoryImgErr } = await buildBaseQuery()
+      .in('category_id', matchingCategoryIds)
+      .limit(400)
+    if (!categoryImgErr && categoryImgs) {
+      categoryMatchedImages = categoryImgs as PublicImageRow[]
+    }
+  }
+
+  // Merge all candidate sources, deduplicating by id.
   const byId = new Map<string, PublicImageRow>()
-  for (const row of [...(textRes.data ?? []), ...tagMatchedImages, ...modelMatchedImages]) {
+  for (const row of [
+    ...(textRes.data ?? []),
+    ...(fuzzyTextRes.error ? [] : (fuzzyTextRes.data ?? [])),
+    ...tagMatchedImages,
+    ...modelMatchedImages,
+    ...categoryMatchedImages,
+  ]) {
     if (!byId.has(row.id)) byId.set(row.id, row)
   }
 
-  // ------------------------------------------------------------------
-  // Per-image relevance scoring
-  // ------------------------------------------------------------------
-  const scored = Array.from(byId.values()).map((row) => {
-    const title = (row.title ?? '').toLowerCase()
-    const description = (row.description ?? '').toLowerCase()
+  const scored = rankSearchDocuments(Array.from(byId.values()).map((row) => {
     const categoryRow = joinedOne(row.category)
-    const categoryName = (categoryRow?.name ?? '').toLowerCase()
     const modelRow = joinedOne(row.model)
-    const modelName = (modelRow?.name ?? '').toLowerCase()
+    const tagRefs = (row.image_tags ?? []).map((junctionRow) => {
+      const tag = junctionRow?.tag
+      return Array.isArray(tag) ? tag[0] : tag
+    }).filter((tag): tag is { id: string; name: string } => Boolean(tag?.id && tag?.name))
 
-    // Collect tag names from the nested join result
-    const tagNames: string[] = (row.image_tags ?? [])
-      .map((junctionRow) => {
-        const tag = junctionRow?.tag
-        return (Array.isArray(tag) ? tag[0]?.name : tag?.name) ?? ''
-      })
-      .map((name) => name.toLowerCase())
-      .filter(Boolean)
-
-    let score = 0
-
-    // ---- Phrase-level bonuses (the full query as a single string) ----------
-    if (title === phrase) score += 200
-    else if (title.startsWith(phrase)) score += 100
-    else if (title.includes(phrase)) score += 60
-
-    if (tagNames.some((t) => t === phrase)) score += 70
-    if (description.includes(phrase)) score += 40
-    if (modelName === phrase) score += 60
-    else if (modelName.includes(phrase)) score += 35
-
-    // ---- Per-term scoring --------------------------------------------------
-    let matchedTerms = 0
-    for (const term of terms) {
-      let termMatched = false
-
-      if (title === term) { score += 80; termMatched = true }
-      else if (title.includes(term)) { score += 50; termMatched = true }
-
-      if (tagNames.some((t) => t === term)) { score += 55; termMatched = true }
-      else if (tagNames.some((t) => t.includes(term))) { score += 35; termMatched = true }
-
-      if (description.includes(term)) { score += 15; termMatched = true }
-      if (categoryName.includes(term)) { score += 5; termMatched = true }
-      if (modelName === term) { score += 40; termMatched = true }
-      else if (modelName.includes(term)) { score += 20; termMatched = true }
-
-      if (termMatched) matchedTerms += 1
+    return {
+      value: row,
+      id: row.id,
+      title: row.title ?? '',
+      description: row.description ?? '',
+      categoryId: row.category_id,
+      categoryName: categoryRow?.name ?? '',
+      modelId: row.model_id,
+      modelName: modelRow?.name ?? '',
+      tagIds: tagRefs.map((tag) => tag.id),
+      tagNames: tagRefs.map((tag) => tag.name),
+      favoritesCount: row.favorites_count ?? 0,
+      views: row.views ?? 0,
+      createdAt: row.created_at,
     }
-
-    // Bonus for matching every query term (full-coverage match)
-    if (matchedTerms === terms.length) score += 25
-
-    return { row, score }
-  })
-
-  // Sort by relevance desc, then recency desc as tiebreaker
-  scored.sort((a, b) => {
-    if (b.score !== a.score) return b.score - a.score
-    return new Date(b.row.created_at).getTime() - new Date(a.row.created_at).getTime()
-  })
+  }), normalized, personalization)
 
   // Apply category filter after merge (for tag-matched images the join
   // filter may not have propagated correctly)
   const filtered = categorySlug
-    ? scored.filter(({ row }) => joinedOne(row.category)?.slug === categorySlug)
+    ? scored.filter(({ value }) => joinedOne(value.category)?.slug === categorySlug)
     : scored
 
   const total = filtered.length
   const paged = filtered.slice(from, from + limit)
 
   return {
-    images: paged.map(({ row }) => formatPublicImage(row)),
+    images: paged.map(({ value }) => formatPublicImage(value)),
     pagination: {
       page,
       limit,
@@ -1053,13 +1083,11 @@ export async function fetchSearchImages(options: SearchImagesOptions): Promise<P
 // ---------------------------------------------------------------------------
 
 export const SUGGESTION_LIMIT = 8
-const SUGGESTION_MAX_QUERY_LENGTH = 120
 
 /**
- * Up to 8 deduplicated suggestion strings derived from image titles and hidden
- * search-tag names. Tag names feed the suggestion list as plain phrases — they
- * are never returned as a labelled field, so a user cannot tell whether a
- * suggestion came from a title or a tag.
+ * Up to 8 ranked, deduplicated suggestion strings derived from image titles,
+ * hidden search tags, models, and categories. Sources feed the list as plain
+ * phrases and are never exposed as labelled fields.
  *
  * Uses the anon client so RLS applies (only published images) and so no tag ids
  * or slugs ever leave the server.
@@ -1068,65 +1096,90 @@ export async function fetchSearchSuggestions(rawTerm: string): Promise<string[]>
   const term = (rawTerm ?? '').replace(/\s+/g, ' ').trim()
 
   // Empty or absurdly long queries get an immediate empty response
-  if (!term || term.length > SUGGESTION_MAX_QUERY_LENGTH) return []
+  if (!term || term.length > SEARCH_MAX_QUERY_LENGTH) return []
 
   const safe = sanitizeSearchInput(term)
   if (!safe) return []
 
   const supabase = createPublicClient()
+  const normalized = normalizeSearchTerm(safe)
+  const terms = normalized.split(/\s+/).filter(Boolean)
+  const seeds = buildSearchCandidateSeeds(terms)
+  const fuzzySeeds = seeds.filter((seed) => !terms.includes(seed))
+  const nameFilter = seeds.map((seed) => `name.ilike.%${seed}%`).join(',')
+  const titleFilter = terms.map((term) => `title.ilike.%${term}%`).join(',')
+  const fuzzyTitleFilter = fuzzySeeds.map((seed) => `title.ilike.%${seed}%`).join(',')
 
   // --- 1. Title suggestions -------------------------------------------------
   // A small set of published image titles containing the query term. We take
   // more than the final cap so there is room to deduplicate.
   const titlePromise = supabase
     .from('images')
-    .select('title')
+    .select('title, favorites_count, views, created_at')
     .eq('is_published', true)
-    .ilike('title', `%${safe}%`)
+    .or(titleFilter)
     .not('title', 'eq', '')
-    .limit(20)
+    .limit(30)
+
+  const fuzzyTitlePromise = fuzzyTitleFilter
+    ? supabase
+        .from('images')
+        .select('title, favorites_count, views, created_at')
+        .eq('is_published', true)
+        .or(fuzzyTitleFilter)
+        .not('title', 'eq', '')
+        .limit(20)
+    : Promise.resolve({ data: [], error: null })
 
   // --- 2. Tag-name suggestions ---------------------------------------------
   const tagPromise = supabase
     .from('tags')
     .select('name')
-    .ilike('name', `%${safe}%`)
-    .limit(20)
+    .or(nameFilter)
+    .limit(40)
 
-  const [titleRes, tagRes] = await Promise.all([titlePromise, tagPromise])
+  const modelPromise = supabase
+    .from('models')
+    .select('name, pornhub_rank, pornhub_views')
+    .or(nameFilter)
+    .limit(30)
+
+  const categoryPromise = supabase
+    .from('categories')
+    .select('name')
+    .or(nameFilter)
+    .limit(30)
+
+  const [titleRes, fuzzyTitleRes, tagRes, modelRes, categoryRes] = await Promise.all([
+    titlePromise,
+    fuzzyTitlePromise,
+    tagPromise,
+    modelPromise,
+    categoryPromise,
+  ])
 
   // Soft-fail: if both queries error, return empty rather than 500
-  const titleRows: string[] = (titleRes.data ?? [])
-    .map((row) => row.title as string)
-    .filter(Boolean)
-  const tagRows: string[] = (tagRes.data ?? [])
-    .map((row) => row.name as string)
-    .filter(Boolean)
+  const candidates: SearchSuggestionCandidate[] = [
+    ...(titleRes.data ?? []).map((row) => ({
+      label: row.title as string,
+      source: 'title' as const,
+      popularity: Number(row.favorites_count ?? 0) * 5 + Number(row.views ?? 0),
+      createdAt: row.created_at as string,
+    })),
+    ...(fuzzyTitleRes.data ?? []).map((row) => ({
+      label: row.title as string,
+      source: 'title' as const,
+      popularity: Number(row.favorites_count ?? 0) * 5 + Number(row.views ?? 0),
+      createdAt: row.created_at as string,
+    })),
+    ...(tagRes.data ?? []).map((row) => ({ label: row.name as string, source: 'tag' as const })),
+    ...(modelRes.data ?? []).map((row) => ({
+      label: row.name as string,
+      source: 'model' as const,
+      popularity: Number(row.pornhub_views ?? 0) + (row.pornhub_rank ? Math.max(0, 1_000 - Number(row.pornhub_rank)) : 0),
+    })),
+    ...(categoryRes.data ?? []).map((row) => ({ label: row.name as string, source: 'category' as const })),
+  ].filter((candidate) => Boolean(candidate.label))
 
-  // Deduplicate case-insensitively while preserving the first-seen casing.
-  const seen = new Set<string>()
-  const suggestions: string[] = []
-  const normalised = safe.toLowerCase()
-
-  function push(label: string) {
-    const key = label.trim().toLowerCase()
-    if (!key || seen.has(key)) return
-    seen.add(key)
-    suggestions.push(label.trim())
-  }
-
-  // Titles that start with the query go first (stronger relevance signal)
-  for (const title of titleRows) {
-    if (title.toLowerCase().startsWith(normalised)) push(title)
-  }
-  // Tags that start with the query
-  for (const tag of tagRows) {
-    if (tag.toLowerCase().startsWith(normalised)) push(tag)
-  }
-  // Then titles that merely contain the query
-  for (const title of titleRows) push(title)
-  // Then tag names that merely contain the query
-  for (const tag of tagRows) push(tag)
-
-  return suggestions.slice(0, SUGGESTION_LIMIT)
+  return rankSearchSuggestions(candidates, normalized, SUGGESTION_LIMIT)
 }

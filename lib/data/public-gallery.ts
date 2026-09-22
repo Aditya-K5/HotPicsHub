@@ -6,6 +6,7 @@ import { cacheKeys, CACHE_TAG, type CacheKeyFilters } from '@/lib/cache/keys'
 import { CACHE_TTL } from '@/lib/cache/policy'
 import { normalizeSearchTerm } from '@/lib/normalize'
 import type { FormattedRecommendation } from '@/lib/recommendation/types'
+import type { RecommendationProfile } from '@/lib/recommendation/types'
 import * as queries from '@/lib/data/gallery-queries'
 
 // ---------------------------------------------------------------------------
@@ -288,6 +289,8 @@ export function getImageBrowsePage(request: ImagePageRequest): Promise<queries.P
 
 export interface SearchPageRequest extends ImagePageRequest {
   query: string
+  userId?: string | null
+  personalization?: RecommendationProfile | null
 }
 
 export async function getSearchImagePage(
@@ -306,10 +309,19 @@ export async function getSearchImagePage(
     category: request.categorySlug ?? '',
   }
 
+  const personalized = Boolean(request.userId && request.personalization)
+  const key = personalized
+    ? cacheKeys.personalizedSearchImages(version, request.userId!, filters)
+    : cacheKeys.searchImages(version, filters)
+
   return getOrSetCache(
-    cacheKeys.searchImages(version, filters),
-    CACHE_TTL.searchImages,
-    () => queries.fetchSearchImages({ ...request, query: normalized }),
+    key,
+    personalized ? CACHE_TTL.personalizedSearchImages : CACHE_TTL.searchImages,
+    () => queries.fetchSearchImages({
+      ...request,
+      query: normalized,
+      personalization: request.personalization,
+    }),
     { tags: [CACHE_TAG.images] }
   )
 }

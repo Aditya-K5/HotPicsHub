@@ -22,6 +22,8 @@ export const CACHE_TTL = {
   imagesList: 60,
   imagesBrowse: 60,
   searchImages: 60,
+  /** Per-user search ordering; short enough to absorb preference changes quickly. */
+  personalizedSearchImages: 60,
   /** Suggestions are cheap but typed constantly (phase 3: 30-60 s). */
   searchSuggestions: 60,
   /** Related images are stable for a while (phase 3: 5 min). */

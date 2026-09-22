@@ -1,6 +1,8 @@
 import { jsonNoStore, jsonPublic } from '@/lib/cache/http'
 import { HTTP_CACHE } from '@/lib/cache/policy'
 import { getImageBrowsePage, getSearchImagePage } from '@/lib/data/public-gallery'
+import { loadSearchPersonalization } from '@/lib/services/search-personalization'
+import { createClient } from '@/lib/supabase/server'
 
 /**
  * Public images API.
@@ -29,18 +31,37 @@ export async function GET(request: Request) {
 
   // Guard against NaN / out-of-range values from malformed query params
   const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1)
-  const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '20', 10) || 20))
   const categorySlug = searchParams.get('category')
   const rawQuery = searchParams.get('q') ?? ''
+  const maxLimit = rawQuery.trim() ? 300 : 100
+  const limit = Math.min(maxLimit, Math.max(1, parseInt(searchParams.get('limit') || '20', 10) || 20))
 
   try {
     // Normalise: collapse whitespace, strip PostgREST/LIKE special chars.
     // Both branches share the same cached accessors, so a search and a browse
     // request can never disagree about pagination or ordering.
-    const payload = rawQuery.trim()
-      ? await getSearchImagePage({ page, limit, categorySlug, query: rawQuery })
-      : await getImageBrowsePage({ page, limit, categorySlug })
+    if (rawQuery.trim()) {
+      // Authentication is checked only for search. Anonymous results remain
+      // publicly cacheable; signed-in ranking is isolated by user in Redis and
+      // is never allowed into a shared browser/CDN cache.
+      const supabase = await createClient()
+      const { data: { user } } = await supabase.auth.getUser()
+      const personalization = user ? await loadSearchPersonalization(user.id) : null
+      const payload = await getSearchImagePage({
+        page,
+        limit,
+        categorySlug,
+        query: rawQuery,
+        userId: user?.id,
+        personalization,
+      })
 
+      return user
+        ? jsonNoStore(payload)
+        : jsonPublic(payload, HTTP_CACHE.images)
+    }
+
+    const payload = await getImageBrowsePage({ page, limit, categorySlug })
     return jsonPublic(payload, HTTP_CACHE.images)
   } catch (error) {
     console.error('[/api/images] error:', error)

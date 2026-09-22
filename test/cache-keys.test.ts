@@ -31,6 +31,7 @@ describe('cache keys — namespace', () => {
       cacheKeys.imagesForCategory('category-id'),
       cacheKeys.imagesBrowse({ page: 1, limit: 20 }),
       cacheKeys.searchImages(3, { q: 'pink hair', page: 1 }),
+      cacheKeys.personalizedSearchImages(3, 'user-id', { q: 'pink hair', page: 1 }),
       cacheKeys.searchSuggestions(3, 'pink hair'),
       cacheKeys.relatedImages('image-id', 48),
       cacheKeys.trendingImages(20),
@@ -109,6 +110,18 @@ describe('search term normalisation', () => {
 })
 
 describe('private data never shares a public key', () => {
+  test('personalized search keys are scoped per user', () => {
+    const filters = { q: 'pink hair', page: 1 }
+    assert.notEqual(
+      cacheKeys.personalizedSearchImages(2, 'user-a', filters),
+      cacheKeys.personalizedSearchImages(2, 'user-b', filters)
+    )
+    assert.notEqual(
+      cacheKeys.personalizedSearchImages(2, 'user-a', filters),
+      cacheKeys.searchImages(2, filters)
+    )
+  })
+
   test('the suggestions key is redacted before logging', () => {
     const key = cacheKeys.searchSuggestions(2, 'pink hair')
     assert.equal(key.endsWith('pink hair'), true)
