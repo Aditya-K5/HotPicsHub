@@ -635,16 +635,20 @@ export function ImageViewerModal({
                   <Loader2 className="size-3 animate-spin text-white/30" />
                 )}
               </div>
-              <div className="columns-2 gap-3 lg:columns-3">
+              <div className="columns-2 gap-3 lg:columns-3 touch-pan-y">
                 {related.map((rel) => {
                   const relIdx = images.findIndex((img) => img.id === rel.id)
+                  const relAspectRatio = rel.width && rel.height
+                    ? `${rel.width} / ${rel.height}`
+                    : '3 / 4'
                   return (
                     <button
                       key={rel.id}
                       onClick={() => goTo(relIdx)}
                       aria-label={`View ${rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} sex photo`}`}
                       title={rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}
-                      className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 outline-none transition hover:border-white/40 focus-visible:ring-2 focus-visible:ring-white/50"
+                      className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 outline-none [@media(hover:hover)]:transition [@media(hover:hover)]:hover:border-white/40 focus-visible:ring-2 focus-visible:ring-white/50"
+                      style={{ aspectRatio: relAspectRatio }}
                     >
                       <CldImage
                         src={rel.src}
@@ -652,10 +656,10 @@ export function ImageViewerModal({
                         width={rel.width || 600}
                         height={rel.height || 800}
                         sizes="(max-width: 768px) 45vw, 18vw"
-                        className="h-auto w-full object-cover transition duration-200 group-hover:scale-[1.03] group-hover:opacity-90"
+                        className="h-full w-full object-cover [@media(hover:hover)]:transition [@media(hover:hover)]:duration-200 [@media(hover:hover)]:group-hover:scale-[1.03] [@media(hover:hover)]:group-hover:opacity-90"
                         loading="lazy"
                       />
-                      <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/80 to-transparent px-2 pb-1.5 pt-6 text-left text-[11px] text-white/85 opacity-0 transition group-hover:opacity-100">
+                      <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/80 to-transparent px-2 pb-1.5 pt-6 text-left text-[11px] text-white/85 opacity-0 [@media(hover:hover)]:transition [@media(hover:hover)]:group-hover:opacity-100">
                         {rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'}`}
                       </span>
                     </button>

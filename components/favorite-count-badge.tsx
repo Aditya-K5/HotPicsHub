@@ -34,7 +34,7 @@ export function FavoriteCountBadge({
   if (!count || count <= 0) return null
   return (
     <div
-      className={`pointer-events-none flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium leading-none text-white backdrop-blur-sm ${className}`}
+      className={`pointer-events-none flex items-center gap-1.5 rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-medium leading-none text-white md:bg-black/55 md:backdrop-blur-sm ${className}`}
       aria-label={`${count} ${count === 1 ? 'favorite' : 'favorites'}`}
     >
       <Heart className="size-3 fill-current text-rose-400" aria-hidden="true" />

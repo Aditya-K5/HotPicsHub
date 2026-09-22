@@ -58,6 +58,8 @@ export default async function Page() {
       src: img.image_url,
       ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       favorites_count: img.favorites_count ?? 0,
+      width: img.width ?? undefined,
+      height: img.height ?? undefined,
     }
   })
 

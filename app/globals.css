@@ -161,10 +161,23 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     @apply bg-background text-foreground;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
   }
 }
+
+/* Defer rendering calculations for off-screen gallery items to make mobile scrolling silky smooth */
+.gallery-card-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
 
 @keyframes shimmer {
   100% {

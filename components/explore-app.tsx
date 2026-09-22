@@ -738,7 +738,7 @@ export function ExploreApp({
       {/* ================================================================
           HEADER
       ================================================================ */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md md:backdrop-blur-xl">
         <div className="relative mx-auto flex h-16 max-w-[1500px] items-center justify-between px-4 md:justify-start md:gap-6 md:px-6">
           {/* Hamburger for mobile sidebar */}
           <div className={`flex shrink-0 items-center ${mobileSearchOpen ? 'hidden md:hidden' : ''}`}>
@@ -1100,95 +1100,110 @@ export function ExploreApp({
         {searching ? (
           <ImageGridSkeleton count={12} />
         ) : (
-          <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4">
-            {renderedImages.map((image, idx) => (
-              <article
-                key={image.id}
-                data-idx={idx}
-                className="group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 transition-colors duration-200 hover:border-foreground/15 md:mb-4"
-              >
-                <a
-                  href={`?img=${image.id}`}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    handleOpenImage(image)
-                  }}
-                  aria-label={`View ${image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}`}
-                  className="block w-full cursor-pointer p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
-                >
-                  <CldImage
-                    src={image.src}
-                    alt={image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
-                    width={image.width || 600}
-                    height={image.height || 800}
-                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-                    className="h-auto w-full object-contain transition duration-200 ease-out group-hover:scale-[1.02]"
-                    priority={idx === 0}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                  />
-                </a>
-                <button
-                  onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
-                  aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
-                  className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/85 backdrop-blur transition duration-200 focus-visible:opacity-100 ${
-                    favorites.includes(image.id)
-                      ? 'text-destructive opacity-100'
-                      : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
+          <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4 touch-pan-y">
+            {renderedImages.map((image, idx) => {
+              const isAboveTheFold = idx < 4
+              const itemAspectRatio = image.width && image.height
+                ? `${image.width} / ${image.height}`
+                : image.ratio === 'aspect-[4/3]'
+                ? '4 / 3'
+                : '3 / 4'
+
+              return (
+                <article
+                  key={image.id}
+                  data-idx={idx}
+                  className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${
+                    !isAboveTheFold ? 'gallery-card-deferred' : ''
                   }`}
+                  style={{
+                    contain: 'paint layout',
+                  }}
                 >
-                  <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
-                </button>
-                {/* Instagram-style favorite counter + contextual model & category links */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
-                  <FavoriteCountBadge
-                    count={favoriteCounts[image.id] ?? 0}
-                    className="pointer-events-auto"
-                  />
-                  {(image.model_name || image.celebrity_name || image.creator_name || image.category) && (
-                    <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
-                      {image.celebrity_name && image.celebrity_slug && (
-                        <Link
-                          href={`/celebrity/${image.celebrity_slug}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-500 hover:bg-amber-500/20 transition border border-amber-500/30 truncate max-w-[72px] sm:max-w-[100px]"
-                        >
-                          <Sparkles className="size-2.5 shrink-0" />
-                          <span className="truncate">{image.celebrity_name}</span>
-                        </Link>
-                      )}
-                      {image.creator_name && image.creator_slug && (
-                        <Link
-                          href={`/creator/${image.creator_slug}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 rounded-md bg-pink-500/10 backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-pink-400 hover:bg-pink-500/20 transition border border-pink-500/30 truncate max-w-[72px] sm:max-w-[100px]"
-                        >
-                          <Video className="size-2.5 shrink-0" />
-                          <span className="truncate">{image.creator_name}</span>
-                        </Link>
-                      )}
-                      {image.model_name && image.model_slug && (
-                        <Link
-                          href={`/models/${image.model_slug}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="rounded-md bg-background/85 backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
-                        >
-                          {image.model_name}
-                        </Link>
-                      )}
-                      {image.category && image.category_slug && (
-                        <Link
-                          href={`/categories/${image.category_slug}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="hidden sm:inline-block rounded-md bg-background/85 backdrop-blur px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-background transition border border-border/50 truncate max-w-[85px]"
-                        >
-                          {image.category}
-                        </Link>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))}
+                  <a
+                    href={`?img=${image.id}`}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      handleOpenImage(image)
+                    }}
+                    aria-label={`View ${image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}`}
+                    className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
+                    style={{ aspectRatio: itemAspectRatio }}
+                  >
+                    <CldImage
+                      src={image.src}
+                      alt={image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
+                      width={image.width || 600}
+                      height={image.height || 800}
+                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                      className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                      priority={idx < 2}
+                      loading={isAboveTheFold ? 'eager' : 'lazy'}
+                    />
+                  </a>
+                  <button
+                    onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
+                    aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
+                    className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 focus-visible:opacity-100 ${
+                      favorites.includes(image.id)
+                        ? 'text-destructive opacity-100'
+                        : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
+                    }`}
+                  >
+                    <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
+                  </button>
+                  {/* Instagram-style favorite counter + contextual model & category links */}
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
+                    <FavoriteCountBadge
+                      count={favoriteCounts[image.id] ?? 0}
+                      className="pointer-events-auto"
+                    />
+                    {(image.model_name || image.celebrity_name || image.creator_name || image.category) && (
+                      <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
+                        {image.celebrity_name && image.celebrity_slug && (
+                          <Link
+                            href={`/celebrity/${image.celebrity_slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 md:bg-amber-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-400 md:text-amber-500 hover:bg-amber-500/20 transition border border-amber-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                          >
+                            <Sparkles className="size-2.5 shrink-0" />
+                            <span className="truncate">{image.celebrity_name}</span>
+                          </Link>
+                        )}
+                        {image.creator_name && image.creator_slug && (
+                          <Link
+                            href={`/creator/${image.creator_slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 rounded-md bg-pink-500/20 md:bg-pink-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-pink-400 hover:bg-pink-500/20 transition border border-pink-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                          >
+                            <Video className="size-2.5 shrink-0" />
+                            <span className="truncate">{image.creator_name}</span>
+                          </Link>
+                        )}
+                        {image.model_name && image.model_slug && (
+                          <Link
+                            href={`/models/${image.model_slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
+                          >
+                            {image.model_name}
+                          </Link>
+                        )}
+                        {image.category && image.category_slug && (
+                          <Link
+                            href={`/categories/${image.category_slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="hidden sm:inline-block rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-background transition border border-border/50 truncate max-w-[85px]"
+                          >
+                            {image.category}
+                          </Link>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              )
+            })}
           </div>
         )}
 
