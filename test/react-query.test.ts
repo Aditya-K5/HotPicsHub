@@ -9,7 +9,8 @@ import { normalizeSearchTerm } from '@/lib/normalize'
 describe('React Query keys — centralization & determinism (Phase 2)', () => {
   test('related images key contains imageId and limit', () => {
     const key = queryKeys.relatedImages('image-abc', 48)
-    assert.deepEqual(key, ['related-images', 'image-abc', 48])
+    assert.deepEqual(key, ['related-images', 'anonymous', 'image-abc', 48])
+    assert.deepEqual(queryKeys.relatedImages('image-abc', 48, 'user-1'), ['related-images', 'user-1', 'image-abc', 48])
   })
 
   test('search suggestions key normalizes terms identically to server Redis keys', () => {
@@ -45,6 +46,7 @@ describe('React Query keys — centralization & determinism (Phase 2)', () => {
 
   test('recommendations key includes limit and is distinct from public keys', () => {
     const key = queryKeys.recommendations(12)
-    assert.deepEqual(key, ['recommendations', 12])
+    assert.deepEqual(key, ['recommendations', 'anonymous', 12])
+    assert.deepEqual(queryKeys.recommendations(12, 'user-1'), ['recommendations', 'user-1', 12])
   })
 })
