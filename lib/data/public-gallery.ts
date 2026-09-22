@@ -1,4 +1,5 @@
 import 'server-only'
+import { unstable_cache } from 'next/cache'
 
 import { getOrSetCache, getSearchVersion } from '@/lib/cache'
 import { cacheKeys, CACHE_TAG, type CacheKeyFilters } from '@/lib/cache/keys'
@@ -143,14 +144,17 @@ export function getCategoryForSeo(slug: string): Promise<{
 // Tags (TTL: 10 minutes)
 // ---------------------------------------------------------------------------
 
-export function getTagsWithCounts(): Promise<queries.TagWithCounts[]> {
-  return getOrSetCache(
-    cacheKeys.tagsList(),
-    CACHE_TTL.tagsList,
-    () => queries.fetchTagsWithCounts(),
-    { tags: [CACHE_TAG.tags] }
-  )
-}
+export const getTagsWithCounts = unstable_cache(
+  (): Promise<queries.TagWithCounts[]> =>
+    getOrSetCache(
+      cacheKeys.tagsList(),
+      CACHE_TTL.tagsList,
+      () => queries.fetchTagsWithCounts(),
+      { tags: [CACHE_TAG.tags] }
+    ),
+  ['tags-with-counts'],
+  { revalidate: CACHE_TTL.tagsList, tags: [CACHE_TAG.tags] }
+)
 
 export function getTagBySlug(slug: string): Promise<queries.TagWithCounts | null> {
   return getOrSetCache(

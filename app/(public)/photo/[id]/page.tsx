@@ -5,7 +5,7 @@ import { getImageDetail, getGalleryImages } from '@/lib/data/public-gallery'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Footer } from '@/components/footer'
-import { CldImage } from 'next-cloudinary'
+import { CldImage } from '@/components/ui/cld-image'
 import {
   ChevronLeft,
   ChevronRight,

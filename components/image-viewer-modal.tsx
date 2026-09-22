@@ -163,11 +163,46 @@ export function ImageViewerModal({
   // return to the top when a new image is opened. On desktop it never scrolls.
   const scrollPaneRef = useRef<HTMLDivElement>(null)
 
+  // Mobile swipe gesture navigation
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null)
+  const [touchDeltaX, setTouchDeltaX] = useState(0)
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0]
+    if (!t) return
+    touchStartRef.current = { x: t.clientX, y: t.clientY }
+    setTouchDeltaX(0)
+  }
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!touchStartRef.current) return
+    const t = e.touches[0]
+    if (!t) return
+    const dx = t.clientX - touchStartRef.current.x
+    const dy = t.clientY - touchStartRef.current.y
+    if (Math.abs(dx) > Math.abs(dy)) {
+      setTouchDeltaX(dx)
+    }
+  }
+
+  const handleTouchEnd = () => {
+    if (!touchStartRef.current) return
+    const threshold = 45
+    if (touchDeltaX < -threshold && hasNext) {
+      goNext()
+    } else if (touchDeltaX > threshold && hasPrev) {
+      goPrev()
+    }
+    touchStartRef.current = null
+    setTouchDeltaX(0)
+  }
+
   // Reset loaded state when image changes
   useEffect(() => {
     setImageLoaded(false)
     setShareOpen(false)
     setCopied(false)
+    setTouchDeltaX(0)
     // Bring the related-images panel back to the top for the new image
     relatedPanelRef.current?.scrollTo({ top: 0, behavior: 'auto' })
     // Mobile: return to the main image so a tapped related thumbnail is visible
@@ -445,21 +480,27 @@ export function ImageViewerModal({
           Desktop (md+): side-by-side panes where only the related panel scrolls. */}
       <div
         ref={scrollPaneRef}
-        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain md:flex-row md:overflow-y-hidden ${contentClass}`}
+        style={{ WebkitOverflowScrolling: 'touch' }}
+        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain scroll-smooth md:flex-row md:overflow-y-hidden ${contentClass}`}
       >
         {/* LEFT — current image (~45% of the screen on desktop) */}
-        <div className="relative flex h-[55vh] shrink-0 items-center justify-center overflow-hidden border-b border-white/10 bg-black/40 md:h-auto md:w-[46%] md:border-b-0 md:border-r">
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          className="relative flex h-[65vh] sm:h-[60vh] md:h-auto md:w-[46%] shrink-0 items-center justify-center overflow-hidden border-b border-white/10 bg-black/40 md:border-b-0 md:border-r touch-pan-y select-none"
+        >
           {/* Instagram-style vertical action rail (desktop, right side) */}
           <div className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full bg-black/40 py-2 backdrop-blur-sm md:flex md:right-4">
             {actionButtons(true)}
           </div>
 
-          {/* Previous button */}
+          {/* Previous button (hidden on mobile touch screens, desktop cursor only) */}
           <button
             onClick={goPrev}
             disabled={!hasPrev}
             aria-label="Previous image"
-            className={`absolute left-3 z-10 grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:left-4 ${
+            className={`absolute left-3 z-10 hidden md:grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:left-4 ${
               hasPrev ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
           >
@@ -469,7 +510,11 @@ export function ImageViewerModal({
           {/* Image wrapper */}
           <div
             ref={imageWrapperRef}
-            className="relative flex max-h-full max-w-full items-center justify-center overflow-hidden"
+            style={{
+              transform: touchDeltaX ? `translateX(${touchDeltaX * 0.35}px)` : 'translateX(0)',
+              transition: touchDeltaX ? 'none' : 'transform 200ms ease-out',
+            }}
+            className="relative flex max-h-full max-w-full items-center justify-center overflow-hidden will-change-transform"
           >
             {/* Loading spinner */}
             {!imageLoaded && (
@@ -486,19 +531,19 @@ export function ImageViewerModal({
               height={image.height || 1080}
               sizes="(max-width: 768px) 100vw, 46vw"
               priority
-              className={`block max-h-[calc(55vh-56px)] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl md:max-h-[calc(100vh-130px)] ${
+              className={`block max-h-[calc(65vh-56px)] sm:max-h-[calc(60vh-56px)] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl md:max-h-[calc(100vh-130px)] ${
                 imageLoaded ? 'opacity-100' : 'opacity-0'
               }`}
               onLoad={() => setImageLoaded(true)}
             />
           </div>
 
-          {/* Next button */}
+          {/* Next button (hidden on mobile touch screens, desktop cursor only) */}
           <button
             onClick={goNext}
             disabled={!hasNext}
             aria-label="Next image"
-            className={`absolute right-3 z-10 grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-24 ${
+            className={`absolute right-3 z-10 hidden md:grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-24 ${
               hasNext ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
           >

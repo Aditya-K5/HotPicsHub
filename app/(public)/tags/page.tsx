@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Tag as TagIcon, Hash, Flame } from 'lucide-react'
 import type { Metadata } from 'next'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Top Porn Tags & NSFW Image Themes',

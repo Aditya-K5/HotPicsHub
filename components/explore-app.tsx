@@ -123,12 +123,12 @@ export function ExploreApp({
   const [searching, setSearching] = useState(false)
   const searchSeq = useRef(0)
 
-  // Seamless personalized recommendations (logged-in home feed). Fetched
+  // Seamless personalized recommendations (home feed). Fetched
   // once and interleaved directly into the masonry grid — there is no
   // separate "For You" section. Best-effort: the feed works without them.
   const { data: recData } = useRecommendations({
-    limit: 12,
-    enabled: Boolean(isLoggedIn && personalizedFeed),
+    limit: 24,
+    enabled: Boolean(personalizedFeed),
   })
   const recommendations: GalleryImage[] = useMemo(() => {
     if (!recData || !Array.isArray(recData)) return []
