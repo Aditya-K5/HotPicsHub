@@ -3,10 +3,26 @@ import { createClient } from '@/lib/supabase/server'
 import { isUserAdmin } from '@/lib/auth-admin'
 
 
-import { getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
+import { getGalleryImages, getCategoryList, getPublishedImageCount } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
+
+/**
+ * Recommendation guard (perf escape hatch).
+ *
+ * The unscoped feed renders *every* published image, so when the catalog is
+ * small the engine can only re-order what is already on screen — it cannot add
+ * anything the visitor does not already have. Setting this to `true` skips the
+ * `/api/recommendations` request entirely in that case: one less query per
+ * home-page view, at the cost of an un-personalized feed order.
+ *
+ * It is `false` by default because skipping the request also skips the
+ * re-ordering that makes the recommendations useful. Remove the guard (or flip
+ * this flag) once the catalog outgrows a single page of the feed, where the
+ * engine starts contributing genuinely new images as well.
+ */
+const SKIP_RECOMMENDATIONS_WHEN_FEED_COVERS_CATALOG = false
 
 export const metadata: Metadata = {
   title: {
@@ -66,6 +82,22 @@ export default async function Page() {
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)
 
+  // ── Recommendation guard ───────────────────────────────────────────
+  // When this render already covers the whole published catalog the engine can
+  // only re-order on-screen content, so the request is pointless *if* you want
+  // the perf back (see the flag above). The count is cached, and it is only
+  // fetched when the guard is actually switched on, so the default path pays
+  // nothing extra.
+  let feedCoversCatalog = false
+  if (SKIP_RECOMMENDATIONS_WHEN_FEED_COVERS_CATALOG) {
+    try {
+      feedCoversCatalog = images.length >= (await getPublishedImageCount())
+    } catch {
+      // A failed count must never break or de-personalize the feed.
+      feedCoversCatalog = false
+    }
+  }
+
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -115,7 +147,7 @@ export default async function Page() {
         initialFavorites={favorites}
         isLoggedIn={!!user}
         initialCategories={categories || []}
-        personalizedFeed
+        personalizedFeed={!feedCoversCatalog}
       />
     </>
   )

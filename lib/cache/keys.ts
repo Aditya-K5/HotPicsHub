@@ -110,6 +110,8 @@ export const cacheKeys = {
   imagesForTag: (tagId: string) => `${CACHE_NAMESPACE}:images:tag:${tagId}`,
 
   imagesHome: () => `${CACHE_NAMESPACE}:images:home`,
+  /** Total published image count — the size of one full unscoped feed. */
+  imagesPublishedCount: () => `${CACHE_NAMESPACE}:images:published:count`,
   imagesForModel: (modelId: string) => `${CACHE_NAMESPACE}:images:model:${modelId}`,
   imagesForCelebrity: (celebrityId: string) => `${CACHE_NAMESPACE}:images:celebrity:${celebrityId}`,
   imagesForCreator: (creatorId: string) => `${CACHE_NAMESPACE}:images:creator:${creatorId}`,

@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Footer } from '@/components/footer'
 import { CldImage } from '@/components/ui/cld-image'
+import { PinchZoomImage } from '@/components/pinch-zoom-image'
 import {
   ChevronLeft,
   ChevronRight,
@@ -186,15 +187,17 @@ export default async function PhotoDetailPage({ params }: Props) {
             {/* Left: Image Viewer Display */}
             <div className="lg:col-span-8 flex flex-col items-center">
               <div className="relative w-full rounded-2xl overflow-hidden border border-border/80 bg-black/60 shadow-2xl flex items-center justify-center min-h-[420px] max-h-[85vh]">
-                <CldImage
-                  src={image.image_url}
-                  alt={photoName}
-                  width={image.width || 1200}
-                  height={image.height || 1600}
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="max-h-[85vh] w-auto h-auto object-contain mx-auto"
-                  priority
-                />
+                <PinchZoomImage className="w-full flex items-center justify-center">
+                  <CldImage
+                    src={image.image_url}
+                    alt={photoName}
+                    width={image.width || 1200}
+                    height={image.height || 1600}
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="max-h-[85vh] w-auto h-auto object-contain mx-auto"
+                    priority
+                  />
+                </PinchZoomImage>
 
                 {/* Adjacent photo navigation arrows for crawlability & user browsing */}
                 {image.prevImageId && (

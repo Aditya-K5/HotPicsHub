@@ -240,6 +240,21 @@ export function getGalleryImages(
   )
 }
 
+/**
+ * Total number of published images — the size of one full unscoped feed.
+ *
+ * Cached under the same `images` tag as the lists it describes, so an upload,
+ * delete or publish flip invalidates it alongside them.
+ */
+export function getPublishedImageCount(): Promise<number> {
+  return getOrSetCache(
+    cacheKeys.imagesPublishedCount(),
+    CACHE_TTL.imagesList,
+    () => queries.fetchPublishedImageCount(),
+    { tags: [CACHE_TAG.images] }
+  )
+}
+
 // ---------------------------------------------------------------------------
 // Paginated public image API (TTL: 60 seconds)
 // ---------------------------------------------------------------------------

@@ -326,6 +326,24 @@ export async function fetchPublishedImages(
   return (data ?? []) as PublicImageRow[]
 }
 
+/**
+ * How many images the unscoped feed renders in total.
+ *
+ * `fetchPublishedImages()` is deliberately unbounded, so this count is the only
+ * way to tell whether one render of the feed already contains the entire
+ * published catalog (see the recommendation guard in `app/(public)/page.tsx`).
+ */
+export async function fetchPublishedImageCount(): Promise<number> {
+  const supabase = createPublicClient()
+  const { count, error } = await supabase
+    .from('images')
+    .select('id', { count: 'exact', head: true })
+    .eq('is_published', true)
+
+  if (error) throw new Error(`Failed to count published images: ${error.message}`)
+  return count ?? 0
+}
+
 export async function fetchModelsWithCounts(): Promise<ModelListItem[]> {
   const supabase = createPublicClient()
 

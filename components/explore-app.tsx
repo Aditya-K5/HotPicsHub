@@ -30,6 +30,7 @@ import { CldImage } from 'next-cloudinary'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { shuffleArray } from '@/lib/utils'
 import { queueEvent } from '@/lib/event-buffer'
+import { mergePersonalizedFeed } from '@/lib/recommendation/feed-merge'
 import { useSearchSuggestions, useRecommendations } from '@/lib/queries'
 
 export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string }
@@ -123,12 +124,16 @@ export function ExploreApp({
   const [searching, setSearching] = useState(false)
   const searchSeq = useRef(0)
 
-  // Seamless personalized recommendations (home feed). Fetched
-  // once and interleaved directly into the masonry grid — there is no
-  // separate "For You" section. Best-effort: the feed works without them.
+  // Seamless personalized recommendations (home feed). Fetched once and merged
+  // into the masonry grid — there is no separate "For You" section. Best-effort:
+  // the feed works without them.
+  //
+  // Guests are excluded deliberately: `/api/recommendations` answers an
+  // anonymous caller with the trending fallback, which is a subset of the
+  // organic feed — the request could only ever waste a round trip.
   const { data: recData } = useRecommendations({
     limit: 24,
-    enabled: Boolean(personalizedFeed),
+    enabled: Boolean(personalizedFeed) && isLoggedIn,
   })
   const recommendations: GalleryImage[] = useMemo(() => {
     if (!recData || !Array.isArray(recData)) return []
@@ -498,9 +503,8 @@ export function ExploreApp({
 
   // When a search is active, use server results (includes tag matches).
   // Category + favorites filters still apply on top of server results.
-  // Otherwise (unscoped home feed), personalized recommendations are
-  // seamlessly interleaved into the grid — one recommendation after every
-  // 4 organic images — so the feed stays personal without a dedicated section.
+  // Otherwise (unscoped home feed) the engine's ranking is merged into the grid
+  // so the feed is ordered per user without a dedicated "For You" section.
   const displayed = useMemo(() => {
     const base =
       query.trim() && searchResults
@@ -521,22 +525,15 @@ export function ExploreApp({
       return base
     }
 
-    const organicIds = new Set(base.map((image) => image.id))
-    const recs = recommendations.filter((rec) => !organicIds.has(rec.id))
-    if (recs.length === 0) return base
-
-    const RECOMMENDATION_CADENCE = 4
-    const merged: GalleryImage[] = []
-    let recIdx = 0
-    for (let i = 0; i < base.length; i++) {
-      merged.push(base[i])
-      if ((i + 1) % RECOMMENDATION_CADENCE === 0 && recIdx < recs.length) {
-        merged.push(recs[recIdx++])
-      }
-    }
-    // Append any remaining recommendations after the organic feed
-    while (recIdx < recs.length) merged.push(recs[recIdx++])
-    return merged
+    // ── Personalized merge: reserved slots, never duplicates ─────────
+    // The ranking re-orders the feed rather than merely adding to it. The
+    // organic feed renders the whole published catalog, so the old "keep only
+    // recommendations that are not already rendered" filter always emptied the
+    // list and left the feed untouched. `mergePersonalizedFeed` reserves a slot
+    // every RECOMMENDATION_CADENCE images for the ranked recommendations, and
+    // the organic images they claim are moved — never dropped, never
+    // duplicated — instead of being discarded.
+    return mergePersonalizedFeed(base, recommendations)
   }, [
     query,
     searchResults,

@@ -167,42 +167,170 @@ export function ImageViewerModal({
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
   const [touchDeltaX, setTouchDeltaX] = useState(0)
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    const t = e.touches[0]
-    if (!t) return
-    touchStartRef.current = { x: t.clientX, y: t.clientY }
-    setTouchDeltaX(0)
-  }
+  // Two-finger pinch-to-zoom (Instagram-style)
+  const photoContainerRef = useRef<HTMLDivElement>(null)
+  const [isPinching, setIsPinching] = useState(false)
+  const [pinchScale, setPinchScale] = useState(1)
+  const [pinchTranslate, setPinchTranslate] = useState({ x: 0, y: 0 })
+  const [pinchOrigin, setPinchOrigin] = useState({ x: 50, y: 50 })
+  const [isPinchResetting, setIsPinchResetting] = useState(false)
+  const pinchResetTimerRef = useRef<number | null>(null)
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (!touchStartRef.current) return
-    const t = e.touches[0]
-    if (!t) return
-    const dx = t.clientX - touchStartRef.current.x
-    const dy = t.clientY - touchStartRef.current.y
-    if (Math.abs(dx) > Math.abs(dy)) {
-      setTouchDeltaX(dx)
+  const pinchStartRef = useRef<{
+    dist: number
+    centerX: number
+    centerY: number
+    originX: number
+    originY: number
+  } | null>(null)
+
+  // Prevent browser native full-page pinch zoom when 2 fingers touch the image
+  useEffect(() => {
+    const el = photoContainerRef.current
+    if (!el) return
+
+    const handleNativeTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        e.preventDefault()
+      }
+    }
+
+    el.addEventListener('touchmove', handleNativeTouchMove, { passive: false })
+    return () => {
+      el.removeEventListener('touchmove', handleNativeTouchMove)
+    }
+  }, [])
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (pinchResetTimerRef.current) {
+      window.clearTimeout(pinchResetTimerRef.current)
+      pinchResetTimerRef.current = null
+    }
+
+    if (e.touches.length === 2) {
+      const t1 = e.touches[0]
+      const t2 = e.touches[1]
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY)
+      const centerX = (t1.clientX + t2.clientX) / 2
+      const centerY = (t1.clientY + t2.clientY) / 2
+
+      if (imageWrapperRef.current) {
+        const rect = imageWrapperRef.current.getBoundingClientRect()
+        const originX = Math.max(0, Math.min(100, ((centerX - rect.left) / rect.width) * 100))
+        const originY = Math.max(0, Math.min(100, ((centerY - rect.top) / rect.height) * 100))
+
+        setPinchOrigin({ x: originX, y: originY })
+        pinchStartRef.current = {
+          dist,
+          centerX,
+          centerY,
+          originX,
+          originY,
+        }
+      }
+
+      setIsPinching(true)
+      setIsPinchResetting(false)
+      touchStartRef.current = null
+      setTouchDeltaX(0)
+      return
+    }
+
+    if (e.touches.length === 1 && !isPinching && !isPinchResetting) {
+      const t = e.touches[0]
+      touchStartRef.current = { x: t.clientX, y: t.clientY }
+      setTouchDeltaX(0)
     }
   }
 
-  const handleTouchEnd = () => {
-    if (!touchStartRef.current) return
-    const threshold = 45
-    if (touchDeltaX < -threshold && hasNext) {
-      goNext()
-    } else if (touchDeltaX > threshold && hasPrev) {
-      goPrev()
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (e.touches.length === 2 && pinchStartRef.current) {
+      const t1 = e.touches[0]
+      const t2 = e.touches[1]
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY)
+      const centerX = (t1.clientX + t2.clientX) / 2
+      const centerY = (t1.clientY + t2.clientY) / 2
+
+      const rawScale = dist / pinchStartRef.current.dist
+      const currentScale =
+        rawScale < 1
+          ? Math.max(0.85, 1 - (1 - rawScale) * 0.4)
+          : Math.min(4.5, rawScale)
+
+      const deltaX = centerX - pinchStartRef.current.centerX
+      const deltaY = centerY - pinchStartRef.current.centerY
+
+      setPinchScale(currentScale)
+      setPinchTranslate({ x: deltaX, y: deltaY })
+      return
+    }
+
+    if (e.touches.length === 1 && touchStartRef.current && !isPinching && !isPinchResetting) {
+      const t = e.touches[0]
+      const dx = t.clientX - touchStartRef.current.x
+      const dy = t.clientY - touchStartRef.current.y
+      if (Math.abs(dx) > Math.abs(dy)) {
+        setTouchDeltaX(dx)
+      }
+    }
+  }
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (isPinching) {
+      if (e.touches.length < 2) {
+        pinchStartRef.current = null
+        setIsPinchResetting(true)
+        setPinchScale(1)
+        setPinchTranslate({ x: 0, y: 0 })
+
+        pinchResetTimerRef.current = window.setTimeout(() => {
+          setIsPinching(false)
+          setIsPinchResetting(false)
+          pinchResetTimerRef.current = null
+        }, 250)
+        return
+      }
+    }
+
+    if (touchStartRef.current && !isPinching && !isPinchResetting) {
+      const threshold = 45
+      if (touchDeltaX < -threshold && hasNext) {
+        goNext()
+      } else if (touchDeltaX > threshold && hasPrev) {
+        goPrev()
+      }
+      touchStartRef.current = null
+      setTouchDeltaX(0)
+    }
+  }
+
+  const handleTouchCancel = () => {
+    if (isPinching) {
+      pinchStartRef.current = null
+      setIsPinchResetting(true)
+      setPinchScale(1)
+      setPinchTranslate({ x: 0, y: 0 })
+      pinchResetTimerRef.current = window.setTimeout(() => {
+        setIsPinching(false)
+        setIsPinchResetting(false)
+        pinchResetTimerRef.current = null
+      }, 250)
     }
     touchStartRef.current = null
     setTouchDeltaX(0)
   }
 
-  // Reset loaded state when image changes
+  // Reset loaded and pinch state when image changes
   useEffect(() => {
     setImageLoaded(false)
     setShareOpen(false)
     setCopied(false)
     setTouchDeltaX(0)
+    setIsPinching(false)
+    setIsPinchResetting(false)
+    setPinchScale(1)
+    setPinchTranslate({ x: 0, y: 0 })
+    pinchStartRef.current = null
     // Bring the related-images panel back to the top for the new image
     relatedPanelRef.current?.scrollTo({ top: 0, behavior: 'auto' })
     // Mobile: return to the main image so a tapped related thumbnail is visible
@@ -485,13 +613,27 @@ export function ImageViewerModal({
       >
         {/* LEFT — current image (~45% of the screen on desktop) */}
         <div
+          ref={photoContainerRef}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="relative flex h-[65vh] sm:h-[60vh] md:h-auto md:w-[46%] shrink-0 items-center justify-center overflow-hidden border-b border-white/10 bg-black/40 md:border-b-0 md:border-r touch-pan-y select-none"
+          onTouchCancel={handleTouchCancel}
+          className={`relative flex h-[65vh] sm:h-[60vh] md:h-auto md:w-[46%] shrink-0 items-center justify-center border-b border-white/10 bg-black/40 md:border-b-0 md:border-r select-none ${
+            isPinching ? 'overflow-visible z-40' : 'overflow-hidden touch-pan-y'
+          }`}
         >
+          {/* Instagram-style backdrop dimming during pinch zoom */}
+          {(isPinching || isPinchResetting) && pinchScale > 1 && (
+            <div
+              className="pointer-events-none fixed inset-0 z-30 bg-black transition-opacity duration-200"
+              style={{
+                opacity: Math.min(0.8, (pinchScale - 1) * 0.4),
+              }}
+            />
+          )}
+
           {/* Instagram-style vertical action rail (desktop, right side) */}
-          <div className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full bg-black/40 py-2 backdrop-blur-sm md:flex md:right-4">
+          <div className={`absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full bg-black/40 py-2 backdrop-blur-sm md:flex md:right-4 transition-opacity duration-200 ${isPinching ? 'opacity-0' : 'opacity-100'}`}>
             {actionButtons(true)}
           </div>
 
@@ -502,7 +644,7 @@ export function ImageViewerModal({
             aria-label="Previous image"
             className={`absolute left-3 z-10 hidden md:grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:left-4 ${
               hasPrev ? 'opacity-100' : 'pointer-events-none opacity-0'
-            }`}
+            } ${isPinching ? 'opacity-0' : ''}`}
           >
             <ChevronLeft className="size-6" />
           </button>
@@ -511,10 +653,19 @@ export function ImageViewerModal({
           <div
             ref={imageWrapperRef}
             style={{
-              transform: touchDeltaX ? `translateX(${touchDeltaX * 0.35}px)` : 'translateX(0)',
-              transition: touchDeltaX ? 'none' : 'transform 200ms ease-out',
+              ...(isPinching || isPinchResetting
+                ? {
+                    transform: `translate3d(${pinchTranslate.x}px, ${pinchTranslate.y}px, 0) scale(${pinchScale})`,
+                    transformOrigin: `${pinchOrigin.x}% ${pinchOrigin.y}%`,
+                    transition: isPinchResetting ? 'transform 250ms cubic-bezier(0.2, 0, 0.2, 1)' : 'none',
+                    zIndex: 50,
+                  }
+                : {
+                    transform: touchDeltaX ? `translateX(${touchDeltaX * 0.35}px)` : 'translateX(0)',
+                    transition: touchDeltaX ? 'none' : 'transform 200ms ease-out',
+                  }),
             }}
-            className="relative flex max-h-full max-w-full items-center justify-center overflow-hidden will-change-transform"
+            className="relative flex max-h-full max-w-full items-center justify-center will-change-transform"
           >
             {/* Loading spinner */}
             {!imageLoaded && (
@@ -545,13 +696,13 @@ export function ImageViewerModal({
             aria-label="Next image"
             className={`absolute right-3 z-10 hidden md:grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-24 ${
               hasNext ? 'opacity-100' : 'pointer-events-none opacity-0'
-            }`}
+            } ${isPinching ? 'opacity-0' : ''}`}
           >
             <ChevronRight className="size-6" />
           </button>
 
           {/* Title + category/model overlay (replaces the old bottom info panel) */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-3 pt-10 md:px-6">
+          <div className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-3 pt-10 md:px-6 transition-opacity duration-200 ${isPinching ? 'opacity-0' : 'opacity-100'}`}>
             <div className="flex items-end justify-between gap-3">
               <h2 className="min-w-0 line-clamp-2 md:truncate text-sm font-semibold text-white">
                 {image.title}
