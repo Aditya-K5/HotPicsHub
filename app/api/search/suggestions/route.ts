@@ -5,10 +5,9 @@ import { getSearchSuggestions } from '@/lib/data/public-gallery'
 /**
  * GET /api/search/suggestions?q=<term>
  *
- * Returns up to 8 deduplicated suggestion strings derived from image titles
- * and hidden search-tag names. Tag names are used purely for building the
- * suggestion list — they are never returned as a labelled field, so normal
- * users cannot tell whether a suggestion came from a title or a tag.
+ * Returns up to 8 ranked, typo-tolerant suggestion strings derived from image
+ * titles, hidden search tags, models, and categories. Sources are deliberately
+ * not labelled in the response.
  *
  * Security:
  * - Uses the anon Supabase client so RLS applies (only published images).

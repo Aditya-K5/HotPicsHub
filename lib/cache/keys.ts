@@ -127,6 +127,9 @@ export const cacheKeys = {
 
   searchImages: (version: number, filters: CacheKeyFilters) =>
     `${CACHE_NAMESPACE}:search:v${version}:images:${hashFilters(filters)}`,
+  /** Caller-specific search ordering. User id scopes the entry; query is hashed. */
+  personalizedSearchImages: (version: number, userId: string, filters: CacheKeyFilters) =>
+    `${CACHE_NAMESPACE}:search:v${version}:user:${userId}:images:${hashFilters(filters)}`,
   searchSuggestions: (version: number, normalizedQuery: string) =>
     `${CACHE_NAMESPACE}:search:v${version}:suggestions:${normalizedQuery}`,
 

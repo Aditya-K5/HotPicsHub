@@ -428,61 +428,49 @@ export function ExploreApp({
 
     ;(async () => {
       try {
-        // Fetch the top three pages in parallel — the server caps + ranks
-        // results, so pages 1-3 cover all highly-relevant images.
-        const responses = await Promise.all(
-          [1, 2, 3].map((page) =>
-            fetch(`/api/images?q=${encodeURIComponent(term)}&page=${page}&limit=100`, {
-              signal: controller.signal,
-            })
-          )
+        // Ask for one globally ranked candidate page. The previous three-page
+        // fan-out repeated candidate generation and could only rank within each
+        // page; one response keeps ranking coherent and cacheable.
+        const response = await fetch(
+          `/api/images?q=${encodeURIComponent(term)}&page=1&limit=300`,
+          { signal: controller.signal }
         )
-        for (const res of responses) {
-          if (!res.ok) throw new Error(`Search failed (${res.status})`)
-        }
-        const payloads = await Promise.all(responses.map((res) => res.json()))
+        if (!response.ok) throw new Error(`Search failed (${response.status})`)
+        const payload = await response.json()
 
-        // Merge pages, deduplicating by id (ranking may shift slightly across pages)
+        // Preserve server rank order while defensively deduplicating by id.
         const byId = new Map<string, GalleryImage>()
-        for (const data of payloads) {
-          for (const img of (data.images ?? []) as Array<{
-            id: string; title: string | null; description: string | null;
-            image_url: string; ratio: string; category: string; width?: number; height?: number;
-            favorites_count?: number; category_slug?: string; model_name?: string | null; model_slug?: string | null;
-            celebrity_name?: string | null; celebrity_slug?: string | null;
-            creator_name?: string | null; creator_slug?: string | null
-          }>) {
-            if (!byId.has(img.id)) {
-              byId.set(img.id, {
-                id: img.id,
-                title: img.title ?? '',
-                category: img.category ?? 'Uncategorized',
-                src: img.image_url,
-                ratio: img.ratio,
-                description: img.description ?? '',
-                width: img.width,
-                height: img.height,
-                favorites_count: img.favorites_count ?? 0,
-                category_slug: img.category_slug ?? undefined,
-                model_name: img.model_name ?? undefined,
-                model_slug: img.model_slug ?? undefined,
-                celebrity_name: img.celebrity_name ?? undefined,
-                celebrity_slug: img.celebrity_slug ?? undefined,
-                creator_name: img.creator_name ?? undefined,
-                creator_slug: img.creator_slug ?? undefined,
-              })
-            }
+        for (const img of (payload.images ?? []) as Array<{
+          id: string; title: string | null; description: string | null;
+          image_url: string; ratio: string; category: string; width?: number; height?: number;
+          favorites_count?: number; category_slug?: string; model_name?: string | null; model_slug?: string | null;
+          celebrity_name?: string | null; celebrity_slug?: string | null;
+          creator_name?: string | null; creator_slug?: string | null
+        }>) {
+          if (!byId.has(img.id)) {
+            byId.set(img.id, {
+              id: img.id,
+              title: img.title ?? '',
+              category: img.category ?? 'Uncategorized',
+              src: img.image_url,
+              ratio: img.ratio,
+              description: img.description ?? '',
+              width: img.width,
+              height: img.height,
+              favorites_count: img.favorites_count ?? 0,
+              category_slug: img.category_slug ?? undefined,
+              model_name: img.model_name ?? undefined,
+              model_slug: img.model_slug ?? undefined,
+              celebrity_name: img.celebrity_name ?? undefined,
+              celebrity_slug: img.celebrity_slug ?? undefined,
+              creator_name: img.creator_name ?? undefined,
+              creator_slug: img.creator_slug ?? undefined,
+            })
           }
         }
 
         if (seq !== searchSeq.current) return // superseded
-        // Randomize the matched results (Fisher–Yates) AFTER the server-side
-        // matching/ranking has selected them. This runs exactly once per
-        // search — never while scrolling or navigating the viewer — so the
-        // order stays consistent for the rest of the session. While this
-        // fetch is in flight the existing `searching` skeleton is shown, so
-        // users never see the unshuffled order first.
-        setSearchResults(shuffleArray(Array.from(byId.values())))
+        setSearchResults(Array.from(byId.values()))
       } catch (err: any) {
         if (controller.signal.aborted) return // intentionally cancelled
         if (seq !== searchSeq.current) return
