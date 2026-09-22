@@ -38,6 +38,7 @@ export interface SyncResult {
   totalDbModels: number
   matchedCount: number
   updatedModels: Array<{
+    id?: string
     name: string
     rank: number
     views?: number
@@ -300,7 +301,7 @@ export async function syncPornhubRankings(options: SyncOptions = {}): Promise<Sy
 
   // 3. Match and Update Models in Supabase
   const now = new Date().toISOString()
-  const updatedModels: Array<{ name: string; rank: number; views?: number; slug: string }> = []
+  const updatedModels: Array<{ id?: string; name: string; rank: number; views?: number; slug: string }> = []
 
   for (const model of dbModels || []) {
     const normModelName = normalize(model.name)
@@ -332,6 +333,7 @@ export async function syncPornhubRankings(options: SyncOptions = {}): Promise<Sy
 
       if (!updateErr) {
         updatedModels.push({
+          id: model.id,
           name: model.name,
           rank: match.rank,
           views: match.views,
@@ -341,10 +343,14 @@ export async function syncPornhubRankings(options: SyncOptions = {}): Promise<Sy
     }
   }
 
-  // Revalidate Next.js cache for /pornstar if running in server runtime
+  // Revalidate Next.js cache for /pornstar and related routes if running in server runtime
   try {
     const { revalidatePath } = await import('next/cache')
     revalidatePath('/pornstar')
+    revalidatePath('/models')
+    revalidatePath('/admin/models')
+    revalidatePath('/admin/pornstars')
+    revalidatePath('/admin')
   } catch {
     // revalidatePath is a no-op outside Next.js request context
   }

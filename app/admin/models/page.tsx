@@ -13,7 +13,7 @@ export default async function AdminModelsPage() {
   // Fetch models for initial render
   const { data: models } = await supabase
     .from('models')
-    .select('id, name, slug, description, thumbnail_url, created_at')
+    .select('id, name, slug, description, thumbnail_url, created_at, pornhub_rank, pornhub_views, pornhub_slug, rank_updated_at')
     .order('created_at', { ascending: false })
 
   const modelIds = (models || []).map(m => m.id)

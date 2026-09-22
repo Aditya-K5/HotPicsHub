@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus, Pencil, Trash2, User, Loader2, Search, Sparkles } from 'lucide-react'
+import { Plus, Pencil, Trash2, User, Loader2, Search, Sparkles, RefreshCw } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
 import { Upload, Images, Tags, Layers } from 'lucide-react'
@@ -12,6 +12,10 @@ type Model = ModelFormData & {
   thumbnail_url: string | null
   image_count?: number
   created_at?: string
+  pornhub_rank?: number | null
+  pornhub_views?: number | null
+  pornhub_slug?: string | null
+  rank_updated_at?: string | null
 }
 
 import { Grid3x3 } from 'lucide-react'
@@ -72,6 +76,7 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
   const [editingModel, setEditingModel] = useState<Model | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string; imageCount: number } | null>(null)
+  const [isSyncing, setIsSyncing] = useState(false)
   const { resolvedTheme } = useTheme()
 
   const filtered = models.filter(m =>
@@ -97,6 +102,58 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
     setShowForm(false)
     setEditingModel(null)
     toast.success(editingModel ? `"${saved.name}" updated` : `"${saved.name}" created`)
+  }
+
+  async function handleSyncRankings() {
+    setIsSyncing(true)
+    try {
+      const res = await fetch('/api/admin/models/sync-ranks', {
+        method: 'POST',
+      })
+      const data = await res.json()
+
+      if (!res.ok || !data.success) {
+        toast.error(data.error || 'Failed to sync rankings with Pornhub')
+        return
+      }
+
+      if (Array.isArray(data.performers) && data.performers.length > 0) {
+        const performerMap = new Map<string, { rank: number; views?: number; slug: string }>()
+        for (const p of data.performers) {
+          if (p.id) performerMap.set(p.id, p)
+          if (p.name) performerMap.set(p.name.toLowerCase().trim(), p)
+          if (p.slug) performerMap.set(p.slug.toLowerCase().trim(), p)
+        }
+
+        setModels(prev =>
+          prev.map(m => {
+            const match =
+              performerMap.get(m.id) ||
+              performerMap.get(m.name.toLowerCase().trim()) ||
+              performerMap.get(m.slug.toLowerCase().trim())
+            if (match) {
+              return {
+                ...m,
+                pornhub_rank: match.rank,
+                pornhub_views: match.views ?? m.pornhub_views,
+                pornhub_slug: match.slug,
+                rank_updated_at: data.timestamp,
+              }
+            }
+            return m
+          })
+        )
+      }
+
+      const sourceLabel = data.source === 'live-scrape' ? 'Live Pornhub Scrape' : 'Benchmark Snapshot'
+      toast.success(
+        `Synced ${data.modelsUpdated ?? 0} pornstar ranking${data.modelsUpdated === 1 ? '' : 's'} (${sourceLabel})`
+      )
+    } catch (err: any) {
+      toast.error(err?.message || 'Network error while syncing rankings')
+    } finally {
+      setIsSyncing(false)
+    }
   }
 
   async function handleDeleteClick(model: Model) {
@@ -147,20 +204,35 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
         <AdminSidebar />
 
         <main className="min-w-0 flex-1 p-5 md:p-10">
-          <div className="mb-8 flex items-center justify-between gap-4">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-3xl font-semibold tracking-tight">Pornstars</h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 Create and manage pornstars for your image gallery.
               </p>
             </div>
-            <button
-              onClick={openCreate}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/80"
-            >
-              <Plus className="size-4" />
-              New pornstar
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={handleSyncRankings}
+                disabled={isSyncing}
+                title="Sync rankings with Pornhub"
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 text-sm font-medium text-amber-500 transition hover:bg-amber-500/20 disabled:opacity-50"
+              >
+                {isSyncing ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="size-4" />
+                )}
+                {isSyncing ? 'Syncing...' : 'Sync Rankings'}
+              </button>
+              <button
+                onClick={openCreate}
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/80"
+              >
+                <Plus className="size-4" />
+                New pornstar
+              </button>
+            </div>
           </div>
 
           {/* Search */}
@@ -193,7 +265,8 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
                 <thead>
                   <tr className="border-b border-border bg-muted/40">
                     <th className="px-4 py-3 text-left font-medium text-muted-foreground">Pornstar</th>
-                    <th className="px-4 py-3 text-left font-medium text-muted-foreground hidden sm:table-cell">Slug</th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground hidden sm:table-cell">PH Rank</th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground hidden md:table-cell">Slug</th>
                     <th className="px-4 py-3 text-right font-medium text-muted-foreground hidden md:table-cell">Images</th>
                     <th className="px-4 py-3 text-right font-medium text-muted-foreground">Actions</th>
                   </tr>
@@ -218,14 +291,42 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
                             </span>
                           )}
                           <div className="min-w-0">
-                            <p className="font-medium truncate">{model.name}</p>
+                            <div className="flex items-center gap-1.5">
+                              <p className="font-medium truncate">{model.name}</p>
+                              {typeof model.pornhub_rank === 'number' && (
+                                <span className="sm:hidden rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-500">
+                                  #{model.pornhub_rank}
+                                </span>
+                              )}
+                            </div>
                             {model.description && (
                               <p className="text-xs text-muted-foreground truncate max-w-[200px]">{model.description}</p>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-muted-foreground hidden sm:table-cell">
+                      <td className="px-4 py-3 hidden sm:table-cell">
+                        {typeof model.pornhub_rank === 'number' ? (
+                          <div className="inline-flex flex-col">
+                            <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-xs font-bold text-amber-500 dark:text-amber-400">
+                              #{model.pornhub_rank}
+                            </span>
+                            {model.pornhub_views ? (
+                              <span className="text-[10px] text-muted-foreground mt-0.5 font-mono">
+                                {model.pornhub_views >= 1e9
+                                  ? (model.pornhub_views / 1e9).toFixed(1) + 'B'
+                                  : model.pornhub_views >= 1e6
+                                  ? (model.pornhub_views / 1e6).toFixed(0) + 'M'
+                                  : model.pornhub_views.toLocaleString()}{' '}
+                                views
+                              </span>
+                            ) : null}
+                          </div>
+                        ) : (
+                          <span className="text-xs text-muted-foreground/50">—</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-xs text-muted-foreground hidden md:table-cell">
                         {model.slug}
                       </td>
                       <td className="px-4 py-3 text-right text-muted-foreground hidden md:table-cell">

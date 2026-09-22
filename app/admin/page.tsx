@@ -2,6 +2,7 @@ import { AdminDashboard } from '@/components/explore-app'
 import { createAdminClient } from '@/lib/supabase/server'
 import { Upload, Layers, Images, User, Sparkles, Video } from 'lucide-react'
 import { IndexNowAdminCard } from '@/components/seo/indexnow-admin-card'
+import { PornstarRankSyncCard } from '@/components/admin-pornstar-rank-sync-card'
 
 export default async function AdminPage() { 
   const supabase = await createAdminClient()
@@ -56,6 +57,7 @@ export default async function AdminPage() {
   return (
     <AdminDashboard stats={stats} libraryActivity={libraryActivity}>
       <div className="mt-8 space-y-6">
+        <PornstarRankSyncCard />
         <IndexNowAdminCard />
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
