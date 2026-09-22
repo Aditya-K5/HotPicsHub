@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-09-21T17:55:10.855Z",
+  "generatedAt": "2026-09-22T15:39:41.820Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -29,8 +29,8 @@
       "@tanstack/react-query",
       "@upstash/redis",
       "@vercel/analytics",
-      "class-variance-authority",
-      "cloudinary"
+      "@vercel/speed-insights",
+      "class-variance-authority"
     ],
     "packageManager": "npm",
     "summary": "TypeScript  Next.js  React"
@@ -40,6 +40,8 @@
       "name": "Other",
       "files": [
         ".github/workflows/sync-pornhub-ranks.yml",
+        ".tokencap/constitution/api-contracts.yaml",
+        ".tokencap/constitution/constitution.yaml",
         "app/(public)/categories/[slug]/loading.tsx",
         "app/(public)/categories/loading.tsx",
         "app/(public)/celebrity/[slug]/loading.tsx",
@@ -60,6 +62,7 @@
         "pnpm-workspace.yaml",
         "proxy.ts",
         "scripts/cron-weekly-sync.ts",
+        "scripts/diagnose-mobile-scroll.ts",
         "scripts/indexnow-submit.mjs",
         "verify-fix.cjs"
       ],
@@ -104,6 +107,7 @@
         "components/add-creator-modal.tsx",
         "components/admin-categories.tsx",
         "components/admin-images.tsx",
+        "components/admin-pornstar-rank-sync-card.tsx",
         "components/admin-tags.tsx",
         "components/age-gate.tsx",
         "components/bulk-uploader.tsx",
@@ -124,6 +128,7 @@
         "components/footer.tsx",
         "components/image-skeleton.tsx",
         "components/image-viewer-modal.tsx",
+        "components/pinch-zoom-image.tsx",
         "components/providers/query-provider.tsx",
         "components/seo/breadcrumbs.tsx",
         "components/seo/faq-section.tsx",
@@ -167,6 +172,7 @@
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
         "app/api/admin/models/route.ts",
+        "app/api/admin/models/sync-ranks/route.ts",
         "app/api/admin/upload/route.ts",
         "app/api/cron/sync-pornhub-ranks/route.ts",
         "app/api/events/route.ts",
@@ -236,6 +242,7 @@
     {
       "name": "Database",
       "files": [
+        ".tokencap/constitution/schema-invariants.yaml",
         "components/add-model-modal.tsx",
         "components/model-card.tsx",
         "components/model-form.tsx",
@@ -243,10 +250,22 @@
         "components/model-grid.tsx",
         "components/model-management.tsx",
         "components/model-selector.tsx",
+        "components/model-similar-nav.tsx",
         "lib/actions/model-actions.ts"
       ],
       "risk": "LOW",
-      "centralFile": "components/add-model-modal.tsx",
+      "centralFile": ".tokencap/constitution/schema-invariants.yaml",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": ". (feed-merge)",
+      "files": [
+        "feed-merge-test.mjs",
+        "lib/recommendation/feed-merge.ts"
+      ],
+      "risk": "LOW",
+      "centralFile": "lib/recommendation/feed-merge.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -261,6 +280,7 @@
         "lib/hooks/use-dwell-tracker.ts",
         "lib/hooks/use-favorite-counts.ts",
         "lib/normalize.ts",
+        "lib/recommendation/personalized-feed.ts",
         "lib/recommendation/types.ts",
         "lib/search-history.ts",
         "lib/seo/indexnow.ts",
@@ -311,10 +331,12 @@
     {
       "name": "Testing",
       "files": [
+        "scripts/test-alt-text.ts",
+        "scripts/test-pinch-zoom.ts",
         "search-logic-test.mjs"
       ],
       "risk": "LOW",
-      "centralFile": "search-logic-test.mjs",
+      "centralFile": "scripts/test-alt-text.ts",
       "dependsOn": [],
       "usedBy": []
     }
@@ -323,6 +345,9 @@
     "lib/queries/keys.ts",
     "test/env.ts",
     ".github/workflows/sync-pornhub-ranks.yml",
+    ".tokencap/constitution/api-contracts.yaml",
+    ".tokencap/constitution/constitution.yaml",
+    ".tokencap/constitution/schema-invariants.yaml",
     "app/(public)/models/[slug]/loading.tsx",
     "app/(public)/models/[slug]/page.tsx",
     "app/(public)/models/loading.tsx",
@@ -331,10 +356,7 @@
     "app/api/admin/celebrities/[id]/route.ts",
     "app/api/admin/celebrities/route.ts",
     "app/api/admin/creators/[id]/route.ts",
-    "app/api/admin/creators/route.ts",
-    "app/api/admin/indexnow/route.ts",
-    "app/api/admin/models/[id]/route.ts",
-    "app/api/admin/models/route.ts"
+    "app/api/admin/creators/route.ts"
   ],
   "architecture": {
     "style": "Modular",
@@ -352,7 +374,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 64 modules with elevated risk."
+      "reason": "Frontend contains 66 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -391,7 +413,7 @@
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
         "app/api/admin/models/route.ts",
-        "app/api/admin/upload/route.ts"
+        "app/api/admin/models/sync-ranks/route.ts"
       ],
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
@@ -439,7 +461,7 @@
         "app/(public)/favorites/page.tsx",
         "app/(public)/models/[slug]/page.tsx"
       ],
-      "reason": "Shared dependency chain (64 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (66 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -482,11 +504,11 @@
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
         "app/api/admin/models/route.ts",
+        "app/api/admin/models/sync-ranks/route.ts",
         "app/api/admin/upload/route.ts",
-        "app/api/cron/sync-pornhub-ranks/route.ts",
-        "app/api/events/route.ts"
+        "app/api/cron/sync-pornhub-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (16 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (17 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -522,13 +544,19 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 3,
-    "riskLevel": "HIGH",
+    "filesChanged": 28,
+    "riskLevel": "CRITICAL",
     "featuresAdded": [
-      "Authentication System: .Tokencap"
+      "Authentication System: Constitution 2026 09 22"
     ],
     "featuresModified": [
-      "Documentation: AGENTS.Md"
+      "Authentication System",
+      "Authentication System",
+      "Authentication System: Notes",
+      "Authentication System: Summary",
+      "Authentication System: Memory",
+      "Authentication System",
+      "Documentation: AGENTS"
     ]
   },
   "rules": [

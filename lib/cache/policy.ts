@@ -26,6 +26,8 @@ export const CACHE_TTL = {
   searchSuggestions: 60,
   /** Related images are stable for a while (phase 3: 5 min). */
   relatedImages: 300,
+  /** Trending / popular images cold-start feed (5 min). */
+  trendingImages: 300,
   /**
    * One user's ranked first page (server-side personalization).
    *

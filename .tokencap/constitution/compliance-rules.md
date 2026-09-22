@@ -10,7 +10,7 @@
 
 > **What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
 
-*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `components/add-model-modal.tsx`
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
 
 ## 🔴 CONST-COMP-002 — CRITICAL
 
@@ -20,4 +20,4 @@
 
 > **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
 
-*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `components/footer.tsx`
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`

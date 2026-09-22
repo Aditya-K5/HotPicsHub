@@ -6,7 +6,7 @@ Updated: 2026-09-22
 ## Core documents
 - project.md — Project: GoonerHub
 - constraints.md — Constraints
-- memory.md — 1 convention
+- memory.md — 2 conventions
 
 ## Decisions (1)
 - 0001 — Admin Pornhub Ranking Synchronization (2026-09-22)

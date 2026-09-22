@@ -1,4 +1,4 @@
-<!-- TokenCap v1.6 Savings: baseline 327,779 tok → actual 62,836 tok (80.8% saved) -->
+<!-- TokenCap v1.6 Savings: baseline 414,982 tok → actual 63,917 tok (84.6% saved) -->
 # AI ENTRY POINT
 
 This repository has been indexed by TokenCap.
@@ -21,12 +21,12 @@ Do not rediscover the repository from scratch.
 
 | Field | Value |
 | --- | --- |
-| Generated | 2026-09-21T17:54:51.266Z |
+| Generated | 2026-09-22T15:39:28.350Z |
 | Workspace | c:\Users\ap106\Downloads\V0-fixed(1) - Copy |
 | Profile | balanced |
-| Selected files | 83 |
-| Source bytes | 219993 |
-| Estimated source tokens | 55098 |
+| Selected files | 89 |
+| Source bytes | 219972 |
+| Estimated source tokens | 55478 |
 
 ## Read First
 
@@ -41,13 +41,13 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 | Field | Value |
 | --- | --- |
-| Read order | AGENTS.md > CLAUDE.md > next.config.mjs > package.json > tsconfig.json |
-| Primary anchors | AGENTS.md, CLAUDE.md, next.config.mjs |
-| Changed files | 2 |
-| TODO notes | 0 |
-| File budget used | 92% |
+| Read order | .tokencap/agent/START_HERE.md > next.config.mjs > package.json > tsconfig.json > .context/architecture.md |
+| Primary anchors | .tokencap/agent/START_HERE.md, next.config.mjs, package.json |
+| Changed files | 0 |
+| TODO notes | 2 |
+| File budget used | 99% |
 | Source budget used | 100% |
-| Token estimate | 55098 |
+| Token estimate | 55478 |
 | Contents mode | enabled |
 
 ## Handoff Guidelines
@@ -66,20 +66,19 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 Recent commits:
 ```text
-704b85c feat: add creator management pages, admin upload tools, and related components
-8b5dede feat: add public directory pages for celebrities and pornstars
-9a008f1 feat: add admin dashboard management panels, public celebrity pages, and backend data queries
-c347116 feat: add pornstar directory page, model grid, and model card components
-5a8eaae feat: add automated weekly Pornhub rank synchronization service and cron jobs
-d9d4b94 feat: add pornstar directory page, model components, and Pornhub ranking synchronization tools
-34d8c96 feat: add model and pornstar directory pages, layout components, and sitemap
-8686838 feat: add photo exploration app, image viewer modal, and gallery components
+54f7642 fix(seo): migrate canonical URLs to hotpicshub.online
+65bc15f feat: add Vercel Speed Insights and app layout
+6f9d86e feat: add model profile gallery page and similar model navigation component
+b79a560 feat: add dynamic routes and components for managing models, creators, and celebrities
+b9ab3fd feat: add ModelManagement component for admin pornstar management
+97cd63c feat: add Pornhub ranking synchronization service and admin UI components
+4ef009b fix(ui): improve mobile carousel behavior on model page
+a3e93b6 feat: implement image explore app, personalized recommendation feed, cloud uploader, and alt-text features
 ```
 
 Status:
 ```text
- M AGENTS.md
- M CLAUDE.md
+clean or unavailable
 ```
 
 ## Project Map
@@ -87,10 +86,22 @@ Status:
 ```text
 .agents/
 .agents/rules/
+.context/
 .github/
 .github/workflows/
+.tokencap/
+.tokencap/agent/
+.tokencap/agent/detail/
+.tokencap/brain/
+.tokencap/constitution/
+.tokencap/constitution/constitution-history/
+.tokencap/debug/
+.tokencap/graph/
+.tokencap/memory/
 .vercel/
 .vscode/
+ai_context/
+ai_context/decisions/
 app/
 app/(public)/
 app/(public)/categories/
@@ -130,6 +141,7 @@ app/api/admin/creators/[id]/
 app/api/admin/indexnow/
 app/api/admin/models/
 app/api/admin/models/[id]/
+app/api/admin/models/sync-ranks/
 app/api/admin/upload/
 app/api/auth/
 app/api/auth/login/
@@ -164,13 +176,59 @@ scripts/
 test/
 test-results/
 .agents/rules/ponytail.md
+.context/api-patterns.md
+.context/architecture.md
+.context/caching.md
+.context/conventions.md
+.context/database.md
+.context/gotchas.md
+.context/security.md
 .github/workflows/sync-pornhub-ranks.yml
+.tokencap/agent/START_HERE.md
+.tokencap/agent/agent-pack.md
+.tokencap/agent/agent.json
+.tokencap/agent/allowed-context.json
+.tokencap/agent/architecture.md
+.tokencap/agent/context-manifest.json
+.tokencap/agent/detail/index.md
+.tokencap/agent/model-instructions.md
+.tokencap/agent/review-rules.md
+.tokencap/agent/risk-map.md
+.tokencap/agent/rules.md
+.tokencap/agent/skills.md
+.tokencap/agent/tech-stack.md
+.tokencap/brain/brain-index.json
+.tokencap/brain/knowledge.json
+.tokencap/constitution/api-contracts.yaml
+.tokencap/constitution/architecture-laws.md
+.tokencap/constitution/compliance-rules.md
+.tokencap/constitution/constitution-graph.html
+.tokencap/constitution/constitution-history/constitution-2026-09-21.json
+.tokencap/constitution/constitution.json
+.tokencap/constitution/constitution.md
+.tokencap/constitution/constitution.yaml
+.tokencap/constitution/critical-flows.md
+.tokencap/constitution/public-contracts.md
+.tokencap/constitution/schema-invariants.yaml
+.tokencap/constitution/security-boundaries.md
+.tokencap/debug/notes.md
+.tokencap/graph/summary.md
+.tokencap/memory/current.md
+.tokencap/memory/dev-notes.md
+.tokencap/savings.json
+.tokencap/stats.json
 .vercel/README.txt
 .vercel/project.json
 .vscode/settings.json
 AGENTS.md
 CLAUDE.md
 PRD.md
+ai_context/INDEX.md
+ai_context/constraints.md
+ai_context/decisions/0001-admin-pornhub-ranking-synchronization.md
+ai_context/memory.md
+ai_context/project.md
+alt-text-migration.sql
 app/(public)/categories/[slug]/loading.tsx
 app/(public)/categories/[slug]/page.tsx
 app/(public)/categories/loading.tsx
@@ -218,6 +276,7 @@ app/api/admin/creators/route.ts
 app/api/admin/indexnow/route.ts
 app/api/admin/models/[id]/route.ts
 app/api/admin/models/route.ts
+app/api/admin/models/sync-ranks/route.ts
 app/api/admin/upload/route.ts
 app/api/auth/login/route.ts
 app/api/auth/logout/route.ts
@@ -245,79 +304,23 @@ components/add-creator-modal.tsx
 components/add-model-modal.tsx
 components/admin-categories.tsx
 components/admin-images.tsx
-components/admin-tags.tsx
-components/age-gate.tsx
-components/auth-form.tsx
-components/bulk-uploader.tsx
-components/celebrity-card.tsx
-components/celebrity-form.tsx
-components/celebrity-grid.tsx
-components/celebrity-management.tsx
-components/celebrity-selector.tsx
-components/cloudinary-uploader.tsx
-components/creator-card.tsx
-components/creator-form.tsx
-components/creator-grid.tsx
-components/creator-management.tsx
-components/creator-selector.tsx
-components/dots-ring.tsx
-components/explore-app.tsx
-components/favorite-count-badge.tsx
-components/footer.tsx
-components/image-skeleton.tsx
-components/image-viewer-modal.tsx
-components/model-card.tsx
-components/model-form.tsx
-components/model-gallery.tsx
-components/model-grid.tsx
-components/model-management.tsx
-components/model-selector.tsx
-components/providers/query-provider.tsx
-components/seo/breadcrumbs.tsx
-components/seo/faq-section.tsx
-components/seo/indexnow-admin-card.tsx
-components/seo/json-ld.tsx
-components/sidebar.tsx
-components/tag-combobox.tsx
-components/theme-provider.tsx
-components/ui/button.tsx
-components/ui/cld-image.tsx
-components/user-icon.tsx
-creators-migration.sql
-favorites-counter-migration.sql
-lib/actions/auth-actions.ts
-lib/actions/image-actions.ts
-lib/actions/model-actions.ts
-lib/actions/taxonomy-actions.ts
-lib/auth-admin.ts
-lib/cache/http.ts
-lib/cache/index.ts
-lib/cache/invalidate.ts
-lib/cache/keys.ts
-lib/cache/logger.ts
-lib/cache/policy.ts
-lib/cache/redis.ts
-lib/cache/store.ts
-lib/data/gallery-queries.ts
-lib/data/pornhub-top100-seed.json
-lib/data/public-gallery.ts
-lib/event-buffer.ts
-lib/hooks/use-dwell-tracker.ts
-lib/hooks/use-favorite-counts.ts
-lib/normalize.ts
-... 49 more entries omitted
+... 118 more entries omitted
 ```
 
 ## File Manifest
 
 | File | Bytes | Score | Why |
 | --- | ---: | ---: | --- |
-| AGENTS.md | 785 | 120 | changed |
-| CLAUDE.md | 2083 | 120 | changed |
+| .tokencap/agent/START_HERE.md | 1242 | 105 | project-metadata, high-signal-doc |
 | next.config.mjs | 2012 | 70 | project-metadata |
-| package.json | 1191 | 70 | project-metadata |
+| package.json | 1231 | 70 | project-metadata |
 | tsconfig.json | 647 | 70 | project-metadata |
+| .context/architecture.md | 3051 | 35 | high-signal-doc |
+| .tokencap/agent/architecture.md | 1054 | 35 | high-signal-doc |
+| .tokencap/constitution/architecture-laws.md | 1633 | 35 | high-signal-doc |
 | .vercel/README.txt | 520 | 35 | high-signal-doc |
+| scripts/test-alt-text.ts | 5610 | 18 | test |
+| scripts/test-pinch-zoom.ts | 8906 | 18 | test |
 | test/admin-invalidation-wiring.test.ts | 4462 | 18 | test |
 | test/cache-invalidation.test.ts | 3318 | 18 | test |
 | test/cache-keys.test.ts | 4325 | 18 | test |
@@ -325,9 +328,46 @@ lib/normalize.ts
 | test/cache-store.test.ts | 8091 | 18 | test |
 | test/react-query.test.ts | 1929 | 18 | test |
 | .agents/rules/ponytail.md | 2525 | 0 | context |
+| .context/api-patterns.md | 3547 | 0 | context |
+| .context/caching.md | 2189 | 0 | context |
+| .context/conventions.md | 3003 | 0 | context |
+| .context/database.md | 2364 | 0 | context |
+| .context/gotchas.md | 3896 | 0 | context |
+| .context/security.md | 2069 | 0 | context |
 | .github/workflows/sync-pornhub-ranks.yml | 1647 | 0 | context |
+| .tokencap/agent/agent-pack.md | 6229 | 0 | context |
+| .tokencap/agent/agent.json | 9978 | 0 | context |
+| .tokencap/agent/allowed-context.json | 2310 | 0 | context |
+| .tokencap/agent/context-manifest.json | 6165 | 0 | context |
+| .tokencap/agent/detail/index.md | 463 | 0 | context |
+| .tokencap/agent/model-instructions.md | 2424 | 0 | context |
+| .tokencap/agent/review-rules.md | 3439 | 0 | context |
+| .tokencap/agent/risk-map.md | 2248 | 0 | context |
+| .tokencap/agent/rules.md | 1723 | 0 | context |
+| .tokencap/agent/skills.md | 1878 | 0 | context |
+| .tokencap/agent/tech-stack.md | 525 | 0 | context |
+| .tokencap/brain/brain-index.json | 6039 | 0 | context |
+| .tokencap/constitution/api-contracts.yaml | 3858 | 0 | context |
+| .tokencap/constitution/compliance-rules.md | 1141 | 0 | context |
+| .tokencap/constitution/critical-flows.md | 926 | 0 | context |
+| .tokencap/constitution/public-contracts.md | 6659 | 0 | context |
+| .tokencap/constitution/schema-invariants.yaml | 600 | 0 | context |
+| .tokencap/constitution/security-boundaries.md | 1142 | 0 | context |
+| .tokencap/debug/notes.md | 499 | 0 | context |
+| .tokencap/graph/summary.md | 11738 | 0 | context |
+| .tokencap/memory/current.md | 595 | 0 | context |
+| .tokencap/memory/dev-notes.md | 1270 | 0 | context |
+| .tokencap/savings.json | 1212 | 0 | context |
+| .tokencap/stats.json | 850 | 0 | context |
 | .vercel/project.json | 120 | 0 | context |
 | .vscode/settings.json | 122 | 0 | context |
+| AGENTS.md | 818 | 0 | context |
+| ai_context/constraints.md | 1397 | 0 | context |
+| ai_context/decisions/0001-admin-pornhub-ranking-synchronization.md | 600 | 0 | context |
+| ai_context/INDEX.md | 353 | 0 | context |
+| ai_context/memory.md | 341 | 0 | context |
+| ai_context/project.md | 1390 | 0 | context |
+| alt-text-migration.sql | 580 | 0 | context |
 | app/(public)/categories/[slug]/loading.tsx | 602 | 0 | context |
 | app/(public)/categories/[slug]/page.tsx | 9698 | 0 | context |
 | app/(public)/categories/loading.tsx | 834 | 0 | context |
@@ -347,200 +387,85 @@ lib/normalize.ts
 | app/(public)/models/[slug]/loading.tsx | 372 | 0 | context |
 | app/(public)/models/loading.tsx | 369 | 0 | context |
 | app/(public)/models/page.tsx | 145 | 0 | context |
-| app/(public)/page.tsx | 3953 | 0 | context |
+| app/(public)/page.tsx | 7303 | 0 | context |
 | app/(public)/pornstar/loading.tsx | 371 | 0 | context |
 | app/(public)/pornstar/page.tsx | 5831 | 0 | context |
 | app/(public)/register/page.tsx | 335 | 0 | context |
 | app/(public)/tags/[slug]/page.tsx | 9258 | 0 | context |
-| app/(public)/tags/page.tsx | 6695 | 0 | context |
+| app/(public)/tags/page.tsx | 6687 | 0 | context |
 | app/admin/bulk-upload/page.tsx | 471 | 0 | context |
 | app/admin/categories/page.tsx | 377 | 0 | context |
 | app/admin/celebrities/page.tsx | 1321 | 0 | context |
-| app/admin/creators/page.tsx | 1312 | 0 | context |
 | app/admin/images/page.tsx | 747 | 0 | context |
-| app/admin/layout.tsx | 402 | 0 | context |
-| app/admin/models/page.tsx | 1232 | 0 | context |
-| app/admin/page.tsx | 5682 | 0 | context |
 | app/admin/pornstars/page.tsx | 126 | 0 | context |
-| app/admin/tags/page.tsx | 457 | 0 | context |
-| app/admin/upload/page.tsx | 475 | 0 | context |
-| app/api/admin/celebrities/[id]/route.ts | 6716 | 0 | context |
-| app/api/admin/celebrities/route.ts | 4362 | 0 | context |
-| app/api/admin/creators/[id]/route.ts | 6721 | 0 | context |
-| app/api/admin/creators/route.ts | 4352 | 0 | context |
-| app/api/admin/indexnow/route.ts | 2692 | 0 | context |
-| app/api/admin/models/[id]/route.ts | 6414 | 0 | context |
-| app/api/admin/models/route.ts | 4114 | 0 | context |
-| app/api/admin/upload/route.ts | 7938 | 0 | context |
-| app/api/auth/login/route.ts | 624 | 0 | context |
-| app/api/auth/logout/route.ts | 358 | 0 | context |
-| app/api/auth/register/route.ts | 846 | 0 | context |
-| app/api/cron/sync-pornhub-ranks/route.ts | 2833 | 0 | context |
-| app/api/events/route.ts | 5025 | 0 | context |
-| app/api/images/related/route.ts | 8710 | 0 | context |
-| app/api/images/route.ts | 2294 | 0 | context |
-| app/api/models/[slug]/route.ts | 1676 | 0 | context |
-| app/api/models/route.ts | 864 | 0 | context |
-| app/api/recommendations/route.ts | 9995 | 0 | context |
-| app/api/search/suggestions/route.ts | 1637 | 0 | context |
-| app/globals.css | 5816 | 0 | context |
-| app/layout.tsx | 4614 | 0 | context |
-| app/manifest.ts | 806 | 0 | context |
-| app/not-found.tsx | 4937 | 0 | context |
-| app/robots.ts | 355 | 0 | context |
-| app/sitemap.ts | 7325 | 0 | context |
-| category-thumbnail-migration.sql | 407 | 0 | context |
-| celebrities-migration.sql | 3913 | 0 | context |
-| check-users.ts | 2400 | 0 | context |
-| components/ui/cld-image.tsx | 185 | 0 | context |
 | pnpm-workspace.yaml | 49 | 0 | context |
 | search-logic-test.mjs | 0 | 0 | context |
 
 ## Changed Files
 
--  M AGENTS.md
--  M CLAUDE.md
+No Git changes found, or this is not a Git repository.
 
 ## Git Diff Snippets
 
-### Unstaged Changes Diff
-
-```diff
-diff --git a/AGENTS.md b/AGENTS.md
-index 643577d..5e87e02 100644
---- a/AGENTS.md
-+++ b/AGENTS.md
-@@ -7,3 +7,6 @@ This version has breaking changes — APIs, conventions, and file structure may
- This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
- 
- <!-- END:nextjs-agent-rules -->
-+
-+
-+Before major changes, read the Obsidian project documentation. After major changes, update it.
-\ No newline at end of file
-diff --git a/CLAUDE.md b/CLAUDE.md
-index 2694cbb..4d7daac 100644
---- a/CLAUDE.md
-+++ b/CLAUDE.md
-@@ -56,6 +56,8 @@ Coding philosophy:
- - Do not rewrite unrelated code.
- - Security, correctness, accessibility, and error handling are never sacrificed for fewer lines.
- 
-+Before major changes, read the Obsidian project documentation. After major changes, update it.
-+
- When implementing a feature:
- 1. Understand the existing architecture.
- 2. Identify the smallest correct change.
-```
+No diff available, or Git is unavailable.
 
 ## TODO / FIXME / HACK Notes
 
-No TODO/FIXME/HACK notes found in selected files.
+- .tokencap/memory/current.md:20 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/dev-notes.md:18 - No failing test output or TODO/FIXME markers detected.
 
 ## Selected File Context
 
-### AGENTS.md
+### .tokencap/agent/START_HERE.md
 
 | Field | Value |
 | --- | --- |
-| Bytes | 785 |
-| Score | 120 |
-| Why | changed |
+| Bytes | 1242 |
+| Score | 105 |
+| Why | project-metadata, high-signal-doc |
 | Status | Full content |
 
 
 ```markdown
-<!-- BEGIN:nextjs-agent-rules -->
+# START HERE - my-project
 
-# This is NOT the Next.js you know
+> Generated by TokenCap - 2026-09-21T17:55:06.249Z
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+Project type: Next.js + React + TypeScript
+Architecture: Modular
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Read in This Order
 
-<!-- END:nextjs-agent-rules -->
+1. `allowed-context.json` - locate files for the current task.
+2. `detail/index.md` - choose only the intelligence needed.
+3. Use TokenCap MCP for overview, search, impact, memory, and debug context.
 
+## Critical Areas
 
-Before major changes, read the Obsidian project documentation. After major changes, update it.
-```
+- [HIGH] Frontend - HIGH
+- [HIGH] Authentication - HIGH
+- [HIGH] Unclassified: app/(public)/models/[slug] - HIGH
 
-### CLAUDE.md
+## Review Groups
 
-| Field | Value |
-| --- | --- |
-| Bytes | 2083 |
-| Score | 120 |
-| Why | changed |
-| Status | Full content |
+- **Frontend Review Group**: page.tsx, page.tsx, page.tsx
+- **Authentication Review Group**: page.tsx, route.ts, route.ts
 
+## Non-Negotiable Rules
 
-```markdown
-# Project Instructions
+- Business logic belongs in services
+- Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+- Custom React hooks live in hooks/ - prefix with 'use'
 
-This project is a Next.js 16 application using:
+## Detail Map
 
-- React
-- Supabase Auth/PostgreSQL
-- Cloudinary
-- Redis
-- Tailwind/shadcn where already installed
+- `agent-pack.md`: full onboarding and architecture context
+- `architecture.md`: dependency chains and boundaries
+- `rules.md` and `review-rules.md`: conventions and review scope
+- `risk-map.md`: high-risk files before editing
+- `tech-stack.md` and `skills.md`: platform-specific context
 
-Follow the repository `AGENTS.md` as the primary engineering ruleset.
-
-Before changing Next.js code:
-- Inspect the installed Next.js version.
-- Read the relevant documentation in `node_modules/next/dist/docs/`.
-- Follow current Next.js 16 conventions.
-- Do not use deprecated `middleware.ts`; use the current `proxy.ts` convention where applicable.
-
-Architecture:
-
-- Supabase = source of truth
-- Cloudinary = image storage/CDN
-- Redis = application cache
-- Next.js = application/server layer
-- Browser = client/cache layer
-
-Security:
-
-- Never expose SUPABASE_SERVICE_ROLE_KEY.
-- Never expose CLOUDINARY_API_SECRET.
-- Never expose ADMIN_USER_ID.
-- Never create NEXT_PUBLIC_ADMIN_USER_ID.
-- Admin authorization must be verified server-side using the authenticated Supabase user ID.
-
-Database:
-
-- Do not store tags as comma-separated strings.
-- Use images → image_tags → tags.
-- Preserve foreign keys and relational integrity.
-
-Caching:
-
-- Use Redis for appropriate read-heavy server-side caching.
-- Use cache-aside where appropriate.
-- Use versioned cache keys.
-- Invalidate/revalidate affected caches after mutations.
-- Never expose Redis credentials to the browser.
-- Never publicly cache user-specific authentication or favorite state.
-
-Coding philosophy:
-
-- Inspect before modifying.
-- Reuse existing code.
-- Prefer the smallest correct production-ready implementation.
-- Do not add dependencies without a clear reason.
-- Do not rewrite unrelated code.
-- Security, correctness, accessibility, and error handling are never sacrificed for fewer lines.
-
-Before major changes, read the Obsidian project documentation. After major changes, update it.
-
-When implementing a feature:
-1. Understand the existing architecture.
-2. Identify the smallest correct change.
-3. Implement it.
-4. Verify it.
-5. Report files changed and verification performed.
+Do not scan the repository broadly unless the generated context and MCP results are insufficient.
 ```
 
 ### next.config.mjs
@@ -632,7 +557,7 @@ export default nextConfig
 
 | Field | Value |
 | --- | --- |
-| Bytes | 1191 |
+| Bytes | 1231 |
 | Score | 70 |
 | Why | project-metadata |
 | Status | Full content |
@@ -657,6 +582,7 @@ export default nextConfig
     "@tanstack/react-query": "^5.103.1",
     "@upstash/redis": "^1.38.4",
     "@vercel/analytics": "1.6.1",
+    "@vercel/speed-insights": "^2.0.0",
     "class-variance-authority": "^0.7.1",
     "cloudinary": "^2.11.0",
     "clsx": "^2.1.1",
@@ -732,6 +658,188 @@ export default nextConfig
 }
 ```
 
+### .context/architecture.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3051 |
+| Score | 35 |
+| Why | high-signal-doc |
+| Status | Full content |
+
+
+```markdown
+# Architecture Overview
+
+## 1. High-Level Architecture
+This application (GoonerHub) is a high-performance media browsing and community platform built on the **Next.js 16 App Router** (React 19) runtime.
+
+```mermaid
+flowchart TD
+    Client["Client Browser (React 19 / Next.js SPA)"] --> Proxy["proxy.ts (Auth Refresh & Admin Route Guard)"]
+    
+    Proxy --> Handlers{"Handler Layer"}
+    
+    subgraph Handlers ["Application & API Layer"]
+        RouteHandlers["Route Handlers (app/api/*)"]
+        ServerActions["Server Actions (lib/actions/*)"]
+    end
+    
+    subgraph DataServices ["Data & Storage Layer"]
+        RedisCache[("Upstash Redis (Cache-Aside Layer)")]
+        Postgres[("Supabase PostgreSQL (Source of Truth)")]
+        Cloudinary[("Cloudinary (Media CDN & Image Storage)")]
+    end
+    
+    RouteHandlers --> RedisCache
+    RouteHandlers --> Postgres
+    RouteHandlers --> Cloudinary
+    
+    ServerActions --> Postgres
+    ServerActions --> Cloudinary
+    ServerActions --> RedisCache
+```
+
+---
+
+## 2. Core Infrastructure Components
+
+| Layer | Technology | Primary Responsibility |
+| :--- | :--- | :--- |
+| **Frontend UI** | Next.js 16, React 19, Tailwind CSS v4, Base UI / Radix | Responsive media grid, virtualized feeds, infinite scroll, client caching |
+| **App Routing & Gateway** | `proxy.ts` | Session refreshing, route protection, admin RBAC validation |
+| **Data Storage / Auth** | Supabase (PostgreSQL 15+, Auth, Realtime) | Relational source of truth, RLS security policies, stored procedures (RPC), triggers |
+| **Server-Side Cache** | Upstash Redis | Sub-millisecond cache-aside caching for public feeds, category listings, and ranking models |
+| **Media Pipeline & CDN** | Cloudinary & `next-cloudinary` | High-res image hosting, automated responsive delivery, WebP/AVIF transformations |
+
+---
+
+## 3. Execution Patterns: Route Handlers vs. Server Actions
+
+| Pattern | Location | Protocol | Key Use Cases |
+| :--- | :--- | :--- | :--- |
+| **Route Handlers** | `app/api/*` | Standard REST HTTP | Public image feeds (`/api/images`), search suggestions, bulk uploads (supporting progress bars), cron tasks |
+| **Server Actions** | `lib/actions/*` | RPC over POST | User profile mutations, auth actions, favorite toggles, single image uploads |
+
+---
+
+## 4. Client Resolution & Isolation
+The application enforces strict separation of Supabase client contexts:
+
+1. **Public Client** (`lib/supabase/public.ts`):
+   - Uses Supabase `anon` key without session cookies.
+   - Used for deterministic, cache-friendly public feed queries where Row Level Security (RLS) ensures only `is_published = true` rows are returned.
+2. **Server/Session Client** (`lib/supabase/server.ts`):
+   - Reads request cookies via `cookies()` from `next/headers`.
+   - Used for authenticated user operations (favorites, ratings, profile updates).
+3. **Admin Client** (`lib/supabase/admin.ts`):
+   - Uses `SUPABASE_SERVICE_ROLE_KEY`.
+   - Never exposed to the browser; bypasses RLS for administrative operations, data sync cron jobs, and bulk operations.
+```
+
+### .tokencap/agent/architecture.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1054 |
+| Score | 35 |
+| Why | high-signal-doc |
+| Status | Full content |
+
+
+```markdown
+# Architecture - my-project
+
+> Generated by TokenCap v0.8 - 2026-09-21T17:55:01.200Z
+
+---
+
+## Overview
+
+No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Unclassified, API, Utilities, Database.
+
+---
+
+## Architecture Pattern
+
+```
+Modular
+```
+
+---
+
+## Subsystems
+
+| Cluster | Files | Risk | Central File |
+| --- | --- | --- | --- |
+| **Frontend** | 64 | [HIGH] HIGH | `page.tsx` |
+| **Unclassified** | 23 | [HIGH] HIGH | `sync-pornhub-ranks.yml` |
+| **API** | 16 | [HIGH] HIGH | `route.ts` |
+| **Utilities** | 15 | [LOW] LOW | `image-actions.ts` |
+| **Database** | 8 | [LOW] LOW | `add-model-modal.tsx` |
+| **Cache (keys)** | 8 | [MEDIUM] MEDIUM | `policy.ts` |
+| **Queries (keys)** | 8 | [HIGH] HIGH | `keys.ts` |
+| **Test (env)** | 8 | [HIGH] HIGH | `env.ts` |
+| **Authentication** | 7 | [HIGH] HIGH | `page.tsx` |
+| **Config** | 3 | [LOW] LOW | `next-env.d.ts` |
+```
+
+### .tokencap/constitution/architecture-laws.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1633 |
+| Score | 35 |
+| Why | high-signal-doc |
+| Status | Full content |
+
+
+```markdown
+# Architecture Laws
+
+> TokenCap Constitution Engine
+
+## 🟠 CONST-ARCH-001 — HIGH
+
+**Services cannot import UI components.**
+
+> **Why:** Importing UI components into services couples server-side logic to browser rendering. This breaks SSR, testability, and separation of concerns.
+
+> **What breaks:** Server-side services gain browser-only dependencies. Unit tests for services fail. SSR breaks.
+
+## 🟠 CONST-ARCH-002 — HIGH
+
+**Controllers cannot access the database directly.**
+
+> **Why:** Direct DB access in controllers bypasses the service layer. This breaks the layered architecture and makes logic untestable.
+
+> **What breaks:** Business logic leaks into controllers. Database coupling makes refactoring expensive.
+
+## 🟠 CONST-ARCH-003 — HIGH
+
+**Route handlers cannot access the database directly.**
+
+> **Why:** Routes should delegate to services/controllers, not query the database themselves.
+
+> **What breaks:** Business logic scattered across route files. Impossible to test in isolation.
+
+## 🟠 CONST-ARCH-004 — HIGH
+
+**UI components cannot import server-only modules.**
+
+> **Why:** Server-only modules may contain secrets or Node.js-only APIs that crash in the browser.
+
+> **What breaks:** Build errors in browser environments. Potential secret exposure.
+
+## 🟠 CONST-ARCH-005 — HIGH
+
+**High-impact clusters (Other, Frontend, API) must not gain new circular dependencies.**
+
+> **Why:** High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.
+
+> **What breaks:** Module resolution fails. Build tools (webpack, esbuild) may hang or produce incorrect output.
+```
+
 ### .vercel/README.txt
 
 | Field | Value |
@@ -754,6 +862,439 @@ The "project.json" file contains:
 > Should I commit the ".vercel" folder?
 No, you should not share the ".vercel" folder with anyone.
 Upon creation, it will be automatically added to your ".gitignore" file.
+```
+
+### scripts/test-alt-text.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 5610 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { createClient } from '@supabase/supabase-js'
+import { chromium, devices } from 'playwright'
+import fs from 'fs'
+import path from 'path'
+
+function loadEnv() {
+  const envPath = path.resolve(process.cwd(), '.env.local')
+  if (fs.existsSync(envPath)) {
+    const lines = fs.readFileSync(envPath, 'utf8').split('\n')
+    for (const line of lines) {
+      const trimmed = line.trim()
+      if (!trimmed || trimmed.startsWith('#')) continue
+      const eqIdx = trimmed.indexOf('=')
+      if (eqIdx !== -1) {
+        const key = trimmed.slice(0, eqIdx).trim()
+        const val = trimmed.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '')
+        if (!process.env[key]) {
+          process.env[key] = val
+        }
+      }
+    }
+  }
+}
+
+loadEnv()
+
+async function run() {
+  console.log('=== Starting Alt Text SEO Ranking Test ===')
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
+  const supabase = createClient(supabaseUrl, serviceKey)
+
+  // 1. Fetch one published image to test
+  console.log('1. Fetching a published image from Supabase...')
+  const { data: testImage, error: fetchErr } = await supabase
+    .from('images')
+    .select('id, title, alt_text')
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .single()
+
+  if (fetchErr || !testImage) {
+    throw new Error(`Failed to fetch test image: ${fetchErr?.message}`)
+  }
+
+  const originalAltText = testImage.alt_text
+  const testAltValue = 'Exclusive Sofia Ansari Burgundy Saree HD Photoshoot & Pose'
+  console.log(`Target image ID: ${testImage.id}`)
+  console.log(`Original alt_text: ${originalAltText}`)
+  console.log(`Setting temporary test alt_text: "${testAltValue}"...`)
+
+  // 2. Update alt_text in database
+  const { error: updateErr } = await supabase
+    .from('images')
+    .update({ alt_text: testAltValue })
+    .eq('id', testImage.id)
+
+  if (updateErr) {
+    throw new Error(`Failed to update alt_text: ${updateErr.message}`)
+  }
+  console.log('✓ Successfully updated alt_text in Supabase DB.')
+
+  // Verify direct readback from database
+  const { data: verifiedRow } = await supabase
+    .from('images')
+    .select('id, title, alt_text')
+    .eq('id', testImage.id)
+    .single()
+  console.log('✓ Verified DB row contains alt_text:', verifiedRow?.alt_text)
+
+  try {
+    // 3. Verify rendered HTML on photo detail page
+    console.log(`3. Verifying rendered HTML on http://localhost:3000/photo/${testImage.id} ...`)
+    const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+    const browser = await chromium.launch({
+      executablePath: fs.existsSync(edgePath) ? edgePath : undefined,
+      headless: true,
+    })
+
+    const context = await browser.newContext({
+      ...devices['iPhone 14'],
+      hasTouch: true,
+      isMobile: true,
+    })
+
+    await context.addCookies([
+      { name: 'age_verified', value: 'true', url: 'http://localhost:3000' },
+      { name: 'age_verified', value: 'true', domain: 'localhost', path: '/' },
+    ])
+
+    const page = await context.newPage()
+
+    try {
+      await page.goto(`http://localhost:3000/photo/${testImage.id}`, { waitUntil: 'domcontentloaded', timeout: 30000 })
+      await page.waitForTimeout(2000)
+
+      // Check if age verification button needs clicking
+      const enterBtn = page.locator('button:has-text("I am 18 or older"), button:has-text("Enter")')
+      if ((await enterBtn.count()) > 0 && (await enterBtn.first().isVisible())) {
+        await enterBtn.first().click()
+        await page.waitForTimeout(1000)
+      }
+
+      // Check the main image alt attribute
+      const mainImg = page.locator('main img').first()
+      const mainImgAlt = await mainImg.getAttribute('alt')
+      console.log(`Rendered <img> alt attribute: "${mainImgAlt}"`)
+      if (mainImgAlt !== testAltValue) {
+        throw new Error(`Expected img alt to be "${testAltValue}", but got "${mainImgAlt}"`)
+      }
+      console.log('✓ Main photo page renders custom SEO Alt Text in <img> alt attribute!')
+
+      // Check JsonLd structured data
+      const jsonLdScripts = await page.locator('script[type="application/ld+json"]').allInnerTexts()
+      let foundInJsonLd = false
+      for (const text of jsonLdScripts) {
+        if (text.includes(testAltValue)) {
+          foundInJsonLd = true
+          break
+        }
+      }
+      if (!foundInJsonLd) {
+        throw new Error('Could not find custom alt_text inside JSON-LD structured data')
+      }
+      console.log('✓ JSON-LD Schema (ImageObject) includes custom SEO Alt Text!')
+
+      const screenshotsDir = path.join(process.cwd(), 'test-screenshots')
+      if (!fs.existsSync(screenshotsDir)) fs.mkdirSync(screenshotsDir, { recursive: true })
+      await page.screenshot({ path: path.join(screenshotsDir, 'alt-text-verification.png') })
+      console.log('✓ Saved verification screenshot to test-screenshots/alt-text-verification.png')
+
+    } finally {
+      await browser.close()
+    }
+
+  } finally {
+    // Revert the test image back to its original alt_text
+    console.log('4. Reverting test image alt_text...')
+    await supabase
+      .from('images')
+      .update({ alt_text: originalAltText })
+      .eq('id', testImage.id)
+    console.log('✓ Reverted test image alt_text cleanly.')
+  }
+
+  console.log('\n=============================================')
+  console.log('ALL ALT TEXT SEO TESTS PASSED SUCCESSFULLY! ✓')
+  console.log('=============================================')
+}
+
+run().catch((err) => {
+  console.error('Test execution failed:', err)
+  process.exit(1)
+})
+```
+
+### scripts/test-pinch-zoom.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 8906 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { chromium, devices } from 'playwright'
+import fs from 'fs'
+import path from 'path'
+
+async function run() {
+  console.log('--- Starting Mobile Pinch-to-Zoom Test ---')
+
+  const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+  const browser = await chromium.launch({
+    executablePath: fs.existsSync(edgePath) ? edgePath : undefined,
+    headless: true,
+  })
+
+  const context = await browser.newContext({
+    ...devices['iPhone 14'],
+    hasTouch: true,
+    isMobile: true,
+  })
+
+  // Set age verification cookie so AgeGate is bypassed
+  await context.addCookies([
+    {
+      name: 'age_verified',
+      value: 'true',
+      url: 'http://localhost:3000',
+    },
+    {
+      name: 'age_verified',
+      value: 'true',
+      domain: 'localhost',
+      path: '/',
+    },
+  ])
+
+  const page = await context.newPage()
+
+  try {
+    console.log('1. Navigating to http://localhost:3000 ...')
+    await page.goto('http://localhost:3000', { waitUntil: 'domcontentloaded', timeout: 30000 })
+    await page.waitForTimeout(2000)
+
+    // Check if age gate button exists and click it just in case
+    const enterBtn = page.locator('button:has-text("I am 18 or older"), button:has-text("Enter")')
+    if (await enterBtn.count() > 0 && await enterBtn.first().isVisible()) {
+      console.log('Clicking age verification button...')
+      await enterBtn.first().click()
+      await page.waitForTimeout(1000)
+    }
+
+    // Wait for the gallery articles to appear
+    console.log('2. Waiting for gallery articles...')
+    await page.waitForSelector('article[data-idx="0"] a', { timeout: 15000 })
+
+    console.log('3. Clicking first image to open ImageViewerModal...')
+    await page.click('article[data-idx="0"] a')
+    await page.waitForTimeout(1500)
+
+    // Verify modal opened
+    const modalImage = page.locator('div[style*="will-change"] img, div[style*="transform"] img').first()
+    await modalImage.waitFor({ state: 'visible', timeout: 15000 })
+    console.log('✓ ImageViewerModal is open and main image is visible.')
+
+    // Find the touch target container
+    const touchTarget = page.locator('div.relative.select-none, div[class*="touch-pan-y"]').first()
+
+    console.log('4. Dispatching 2-finger pinch gesture on the main image...')
+    const result = await page.evaluate(async () => {
+      // Find the main image container inside the viewer
+      const img = document.querySelector('div[style*="transform"] img') as HTMLElement
+      const wrapper = img?.parentElement as HTMLElement
+      const container = wrapper?.parentElement as HTMLElement
+
+      if (!wrapper || !container) {
+        return { error: 'Could not find image wrapper or container' }
+      }
+
+      const rect = wrapper.getBoundingClientRect()
+      const cx = rect.left + rect.width / 2
+      const cy = rect.top + rect.height / 2
+
+      // Step 1: Touchstart with 2 fingers 100px apart
+      const t1_start = new Touch({
+        identifier: 1,
+        target: wrapper,
+        clientX: cx - 50,
+        clientY: cy,
+        pageX: cx - 50,
+        pageY: cy,
+      })
+      const t2_start = new Touch({
+        identifier: 2,
+        target: wrapper,
+        clientX: cx + 50,
+        clientY: cy,
+        pageX: cx + 50,
+        pageY: cy,
+      })
+
+      container.dispatchEvent(
+        new TouchEvent('touchstart', {
+          touches: [t1_start, t2_start],
+          targetTouches: [t1_start, t2_start],
+          changedTouches: [t1_start, t2_start],
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+
+      // Step 2: Touchmove spreading fingers to 250px apart (2.5x distance)
+      const t1_move = new Touch({
+        identifier: 1,
+        target: wrapper,
+        clientX: cx - 125,
+        clientY: cy,
+        pageX: cx - 125,
+        pageY: cy,
+      })
+      const t2_move = new Touch({
+        identifier: 2,
+        target: wrapper,
+        clientX: cx + 125,
+        clientY: cy,
+        pageX: cx + 125,
+        pageY: cy,
+      })
+
+      container.dispatchEvent(
+        new TouchEvent('touchmove', {
+          touches: [t1_move, t2_move],
+          targetTouches: [t1_move, t2_move],
+          changedTouches: [t1_move, t2_move],
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+
+      // Wait 100ms for React render
+      await new Promise((r) => setTimeout(r, 100))
+
+      // Capture transform state during pinch
+      const styleDuringPinch = wrapper.style.transform
+      const originDuringPinch = wrapper.style.transformOrigin
+      const zIndexDuringPinch = wrapper.style.zIndex
+
+      // Check for backdrop dimming element
+      const dimOverlay = document.querySelector('div.fixed.inset-0.z-40.bg-black, div.fixed.inset-0.z-30.bg-black') as HTMLElement
+      const dimOpacity = dimOverlay ? window.getComputedStyle(dimOverlay).opacity : null
+
+      // Step 3: Touchend (release fingers)
+      container.dispatchEvent(
+        new TouchEvent('touchend', {
+          touches: [],
+          targetTouches: [],
+          changedTouches: [t1_move, t2_move],
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+
+      return {
+        styleDuringPinch,
+        originDuringPinch,
+        zIndexDuringPinch,
+        dimOpacity,
+      }
+    })
+
+    console.log('Pinch Gesture Evaluation Results:', result)
+
+    // Wait for the 250ms snap-back animation to finish
+    console.log('5. Waiting 400ms for spring-back snap animation...')
+    await page.waitForTimeout(400)
+
+    const resetResult = await page.evaluate(() => {
+      const img = document.querySelector('div[style*="transform"] img') as HTMLElement
+      const wrapper = img?.parentElement as HTMLElement
+      return {
+        styleAfterReset: wrapper?.style.transform ?? null,
+        zIndexAfterReset: wrapper?.style.zIndex ?? null,
+      }
+    })
+
+    console.log('Reset Evaluation Results:', resetResult)
+
+    const screenshotsDir = path.join(process.cwd(), 'test-screenshots')
+    if (!fs.existsSync(screenshotsDir)) fs.mkdirSync(screenshotsDir, { recursive: true })
+    await page.screenshot({ path: path.join(screenshotsDir, 'mobile-viewer-modal.png') })
+    console.log('✓ Captured screenshot to test-screenshots/mobile-viewer-modal.png')
+
+    // Test 6: Standalone Photo Page Pinch Zoom
+    console.log('6. Testing photo detail page (/photo/...)...')
+    const imgId = await page.evaluate(() => {
+      const url = new URL(window.location.href)
+      return url.searchParams.get('img')
+    })
+
+    if (imgId) {
+      await page.goto(`http://localhost:3000/photo/${imgId}`, { waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(2000)
+
+      const photoDetailResult = await page.evaluate(async () => {
+        const wrapper = document.querySelector('div.will-change-transform') as HTMLElement
+        const container = wrapper?.parentElement as HTMLElement
+        if (!wrapper || !container) return { error: 'Could not find PinchZoomImage' }
+
+        const rect = wrapper.getBoundingClientRect()
+        const cx = rect.left + rect.width / 2
+        const cy = rect.top + rect.height / 2
+
+        // 2-finger start (80px apart)
+        const t1_s = new Touch({ identifier: 1, target: wrapper, clientX: cx - 40, clientY: cy })
+        const t2_s = new Touch({ identifier: 2, target: wrapper, clientX: cx + 40, clientY: cy })
+        container.dispatchEvent(new TouchEvent('touchstart', { touches: [t1_s, t2_s], bubbles: true, cancelable: true }))
+
+        // 2-finger move (200px apart = 2.5x scale)
+        const t1_m = new Touch({ identifier: 1, target: wrapper, clientX: cx - 100, clientY: cy })
+        const t2_m = new Touch({ identifier: 2, target: wrapper, clientX: cx + 100, clientY: cy })
+        container.dispatchEvent(new TouchEvent('touchmove', { touches: [t1_m, t2_m], bubbles: true, cancelable: true }))
+
+        // Wait 100ms for React render
+        await new Promise((r) => setTimeout(r, 100))
+        const styleDuringPinch = wrapper.style.transform
+        const zIndexDuringPinch = wrapper.style.zIndex
+
+        // Release
+        container.dispatchEvent(new TouchEvent('touchend', { touches: [], bubbles: true, cancelable: true }))
+
+        // Wait 350ms for spring-back reset
+        await new Promise((r) => setTimeout(r, 350))
+        const styleAfterReset = wrapper.style.transform
+
+        return { styleDuringPinch, zIndexDuringPinch, styleAfterReset }
+      })
+
+      console.log('Photo Detail Page Pinch Result:', photoDetailResult)
+      await page.screenshot({ path: path.join(screenshotsDir, 'photo-detail-page.png') })
+      console.log('✓ Captured photo detail screenshot.')
+    }
+
+    console.log('\n=============================================')
+    console.log('ALL TESTS PASSED SUCCESSFULLY! ✓')
+    console.log('=============================================')
+  } finally {
+    await browser.close()
+  }
+}
+
+run().catch((err) => {
+  console.error('Test Failed:', err)
+  process.exit(1)
+})
 ```
 
 ### test/admin-invalidation-wiring.test.ts
@@ -1592,6 +2133,543 @@ Rules:
 Not lazy about: understanding the problem (read it fully and trace the real flow before picking a rung, a small diff you don't understand is just laziness dressed up as efficiency), input validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs (the platform is never the spec ideal, a clock drifts, a sensor reads off), anything explicitly requested. Lazy code without its check is unfinished: non-trivial logic leaves ONE runnable check behind, the smallest thing that fails if the logic breaks (an assert-based demo/self-check or one small test file; no frameworks, no fixtures). Trivial one-liners need no test.
 ```
 
+### .context/api-patterns.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3547 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# API & Mutation Patterns
+
+## 1. Route Handlers (`app/api/*`)
+Route handlers handle standard HTTP requests. They are used for public feeds, bulk operations, streaming responses, and external cron tasks.
+
+### Standard Public Read Handler
+```typescript
+import { NextRequest, NextResponse } from 'next/server'
+import { getCachedPublicFeed } from '@/lib/data/public-gallery'
+
+export async function GET(request: NextRequest) {
+  try {
+    const { searchParams } = request.nextUrl
+    const cursor = searchParams.get('cursor')
+    const limit = Math.min(parseInt(searchParams.get('limit') || '20', 10), 50)
+    const category = searchParams.get('category') || undefined
+
+    const data = await getCachedPublicFeed({ cursor, limit, category })
+
+    return NextResponse.json(data, {
+      status: 200,
+      headers: {
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300'
+      }
+    })
+  } catch (error) {
+    console.error('API error:', error)
+    return NextResponse.json(
+      { error: 'Failed to retrieve media feed' },
+      { status: 500 }
+    )
+  }
+}
+```
+
+---
+
+## 2. Server Actions (`lib/actions/*`)
+Server Actions manage interactive state changes initiated from UI components (like toggling favorites, editing metadata, or single-file uploads).
+
+### Server Action Template
+```typescript
+'use server'
+
+import { createClient } from '@/lib/supabase/server'
+import { revalidateTag } from 'next/cache'
+
+export async function toggleFavoriteAction(imageId: string) {
+  const supabase = await createClient()
+  const { data: { user }, error: authError } = await supabase.auth.getUser()
+
+  if (authError || !user) {
+    return { success: false, error: 'Authentication required' }
+  }
+
+  const { data, error } = await supabase.rpc('toggle_favorite', {
+    p_user_id: user.id,
+    p_image_id: imageId
+  })
+
+  if (error) {
+    return { success: false, error: error.message }
+  }
+
+  // Invalidate cache
+  revalidateTag(`image-${imageId}`)
+  return { success: true, isFavorited: data }
+}
+```
+
+---
+
+## 3. Compensating Rollback Pattern (Media Pipeline)
+Because image upload operations bridge two distinct external systems (Cloudinary storage and Supabase PostgreSQL), any failure in the database step MUST trigger a compensating cleanup in the media storage service to avoid ghost assets:
+
+```typescript
+// 1. Upload asset to Cloudinary
+const uploadResult = await cloudinary.uploader.upload(fileData, {
+  folder: 'gallery/uploads',
+  resource_type: 'image'
+})
+
+// 2. Insert record into Supabase
+const { data: image, error: dbError } = await supabaseAdmin
+  .from('images')
+  .insert({
+    title,
+    cloudinary_public_id: uploadResult.public_id,
+    secure_url: uploadResult.secure_url,
+    width: uploadResult.width,
+    height: uploadResult.height,
+    format: uploadResult.format,
+    is_published: true
+  })
+  .select()
+  .single()
+
+if (dbError) {
+  // COMPENSATING ROLLBACK: Destroy the uploaded asset if DB write fails
+  await cloudinary.uploader.destroy(uploadResult.public_id)
+  throw new Error(`Database insert failed: ${dbError.message}`)
+}
+```
+
+---
+
+## 4. Keyset / Cursor Pagination Pattern
+Avoid `OFFSET / LIMIT` pagination on large gallery collections. Deep offsets cause linear performance degradation in PostgreSQL:
+
+- **Cursor Structure**: Base64-encoded tuple of `(created_at, id)`:
+```typescript
+interface PageCursor {
+  createdAt: string
+  id: string
+}
+```
+- **Query Predicate**:
+```sql
+WHERE is_published = true
+  AND (created_at, id) < (cursor_created_at, cursor_id)
+ORDER BY created_at DESC, id DESC
+LIMIT :limit;
+```
+```
+
+### .context/caching.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2189 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Caching Strategy & Guidelines
+
+## 1. Multi-Tier Caching Architecture
+The system uses a tiered caching strategy to maximize throughput and minimize database queries:
+
+```
+[ Browser Cache ] 
+      ↓
+[ Edge / CDN Cache ] (Cache-Control headers: s-maxage=60, stale-while-revalidate=300)
+      ↓
+[ Upstash Redis ] (Sub-millisecond Server-Side Cache-Aside)
+      ↓
+[ Supabase PostgreSQL ] (Source of Truth)
+```
+
+---
+
+## 2. Server-Side Cache-Aside with Upstash Redis
+Public read queries check Redis before querying PostgreSQL:
+
+```typescript
+import 'server-only'
+import { Redis } from '@upstash/redis'
+
+const redis = Redis.fromEnv()
+
+export async function getWithCache<T>(
+  key: string,
+  ttlSeconds: number,
+  fetcher: () => Promise<T>
+): Promise<T> {
+  const cached = await redis.get<T>(key)
+  if (cached !== null) {
+    return cached
+  }
+
+  const fresh = await fetcher()
+  if (fresh !== null && fresh !== undefined) {
+    await redis.set(key, fresh, { ex: ttlSeconds })
+  }
+  return fresh
+}
+```
+
+---
+
+## 3. Versioned Cache Keys
+All Redis keys use a prefix and schema version identifier to enable instant schema invalidation without clearing the entire cache database:
+
+| Data Type | Key Format | Default TTL |
+| :--- | :--- | :--- |
+| **Public Feed Page** | `v1:feed:{category}:{cursor}:{limit}` | 60 seconds |
+| **Model Metadata** | `v1:model:{slug}` | 1 hour |
+| **Category List** | `v1:categories:all` | 1 day |
+| **Search Autocomplete** | `v1:suggest:{normalizedQuery}` | 10 minutes |
+
+---
+
+## 4. Invalidation & Mutation Rules
+Whenever an image is uploaded, edited, or deleted, corresponding caches must be invalidated:
+
+1. **Delete Redis keys**:
+   ```typescript
+   await redis.del(`v1:feed:*`) // or specific keys
+   ```
+2. **Next.js Cache Tags**:
+   ```typescript
+   revalidateTag('public-feed')
+   revalidateTag(`image-${imageId}`)
+   ```
+
+---
+
+## 5. Caching Rules
+- **Rule 1**: NEVER cache user-specific authentication tokens, user profiles, or personal favorite status in public Redis keys.
+- **Rule 2**: NEVER expose Upstash Redis REST tokens to the client.
+- **Rule 3**: Always set an explicit TTL (`ex`) on every Redis `SET` operation to prevent orphan key accumulation.
+```
+
+### .context/conventions.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3003 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Engineering & Code Conventions
+
+## 1. Next.js 16 Framework Conventions
+- **App Router**: Use React Server Components (RSC) by default. Add `'use client'` only when state, effects, or browser event listeners are required.
+- **Proxy Layer over Middleware**: Next.js 16 deprecates legacy `middleware.ts` patterns in favor of `proxy.ts` where applicable. Route protection and cookie refresh logic resides in `proxy.ts`.
+- **Secret Isolation with `server-only`**:
+  All files handling database credentials, Upstash Redis keys, or Cloudinary secrets must import:
+  ```typescript
+  import 'server-only'
+  ```
+  This guarantees that server logic is never inadvertently leaked into client bundles.
+
+---
+
+## 2. Database & Schema Conventions
+- **Relational Integrity over Strings**:
+  Never store tags or categories as comma-separated or JSON strings on the `images` table. Always use normalized junction tables:
+  ```
+  images (id, title, url, is_published, ...)
+    └── image_tags (image_id, tag_id)
+          └── tags (id, name, slug)
+  ```
+- **Naming**:
+  - Tables and database columns: `snake_case` (e.g. `is_published`, `favorites_count`).
+  - TypeScript types and interfaces: `PascalCase` (e.g. `GalleryImage`, `Tag`).
+  - TypeScript functions, variables, and route files: `camelCase` or `kebab-case`.
+- **Foreign Keys**: Always define explicit `ON DELETE CASCADE` or `RESTRICT` constraints to prevent orphaned relational records.
+
+---
+
+## 3. Security Rules
+- **Never Expose Critical Secrets**:
+  - Never prefix sensitive environment variables with `NEXT_PUBLIC_`.
+  - Specifically forbidden: `NEXT_PUBLIC_ADMIN_USER_ID`, `NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_REDIS_TOKEN`, `NEXT_PUBLIC_CLOUDINARY_API_SECRET`.
+- **Admin Verification**:
+  Admin status must always be verified on the server side using the authenticated user session from Supabase Auth (`auth.uid() == process.env.ADMIN_USER_ID`), never trusted from client-submitted payload headers or cookies.
+
+---
+
+## 4. UI & Styling Conventions
+- **Styling**: Vanilla CSS and Tailwind CSS v4. Use `cn()` (`clsx` + `tailwind-merge`) for conditional class combinations.
+- **Design Principles**:
+  - Dark mode by default (`next-themes`).
+  - High performance transitions, responsive image aspect ratios, skeleton loaders for image feeds.
+- **Notifications**: Use `sonner` for toast notifications:
+  ```typescript
+  import { toast } from 'sonner'
+  toast.success('Image saved successfully')
+  ```
+- **Icons**: Use `lucide-react` icons.
+
+---
+
+## 5. Development Philosophy
+1. **Inspect before modifying**: Read existing files, schemas, and types before making changes.
+2. **Reuse existing code**: Leverage existing utilities in `lib/` and components in `components/`.
+3. **Smallest correct implementation**: Avoid speculative abstractions, bloated helpers, or unnecessary third-party libraries.
+4. **Preserve comments and docstrings**: Maintain existing code integrity and documentation unless specifically instructed to refactor.
+```
+
+### .context/database.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2364 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Database Schema & Data Flow
+
+## 1. Relational Schema Structure
+The primary database is managed in Supabase (PostgreSQL 15+).
+
+```mermaid
+erDiagram
+    IMAGES ||--o{ IMAGE_TAGS : "has"
+    TAGS ||--o{ IMAGE_TAGS : "belongs to"
+    CATEGORIES ||--o{ IMAGES : "classifies"
+    MODELS ||--o{ IMAGES : "features"
+    USERS ||--o{ FAVORITES : "bookmarks"
+    IMAGES ||--o{ FAVORITES : "bookmarked by"
+
+    IMAGES {
+        uuid id PK
+        string title
+        string cloudinary_public_id
+        string secure_url
+        int width
+        int height
+        string format
+        uuid category_id FK
+        uuid model_id FK
+        int favorites_count
+        boolean is_published
+        timestamp created_at
+    }
+
+    TAGS {
+        uuid id PK
+        string name
+        string slug UK
+    }
+
+    IMAGE_TAGS {
+        uuid image_id PK,FK
+        uuid tag_id PK,FK
+    }
+
+    CATEGORIES {
+        uuid id PK
+        string name
+        string slug UK
+        string description
+    }
+
+    MODELS {
+        uuid id PK
+        string name
+        string slug UK
+        int rank
+        string avatar_url
+    }
+
+    FAVORITES {
+        uuid user_id PK,FK
+        uuid image_id PK,FK
+        timestamp created_at
+    }
+```
+
+---
+
+## 2. Key Stored Procedures & Triggers
+
+### `toggle_favorite(p_user_id, p_image_id)`
+Atomically inserts or deletes a row in `public.favorites`.
+Returns boolean indicating whether the image is now favorited.
+
+### `sync_favorites_count()`
+Trigger attached to `public.favorites`:
+- Fires `AFTER INSERT OR DELETE FOR EACH ROW`.
+- Automatically increments or decrements `images.favorites_count` via `SECURITY DEFINER` function to maintain consistent counts without race conditions.
+
+---
+
+## 3. Row Level Security (RLS) Policies
+
+| Table | Operation | Allowed Role | Policy Predicate |
+| :--- | :--- | :--- | :--- |
+| `images` | `SELECT` | `anon`, `authenticated` | `is_published = true` |
+| `images` | `ALL` | `service_role` | Bypassed (admin operations) |
+| `favorites` | `SELECT` | `authenticated` | `auth.uid() = user_id` |
+| `favorites` | `INSERT / DELETE` | `authenticated` | `auth.uid() = user_id` |
+| `tags` | `SELECT` | `anon`, `authenticated` | `true` (public metadata) |
+| `categories` | `SELECT` | `anon`, `authenticated` | `true` (public metadata) |
+| `models` | `SELECT` | `anon`, `authenticated` | `true` (public metadata) |
+```
+
+### .context/gotchas.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3896 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Known Gotchas & Common Pitfalls
+
+## 1. Next.js 16 Routing: `proxy.ts` vs. `middleware.ts`
+> [!WARNING]
+> In Next.js 16, do NOT create or rely on `middleware.ts`. The project architecture uses `proxy.ts` for edge request proxying and session refreshes. Introducing a legacy `middleware.ts` can cause double-wrapping of incoming requests and corrupt cookie synchronization.
+
+---
+
+## 2. Server Secret Leakage & Bundle Bleed
+> [!CAUTION]
+> Never import server libraries (such as `@upstash/redis` or `@supabase/supabase-js` with `service_role`) inside components marked `'use client'`.
+
+- Always add `import 'server-only'` at the top of utility files that touch secret environment variables (`SUPABASE_SERVICE_ROLE_KEY`, `UPSTASH_REDIS_REST_TOKEN`, `CLOUDINARY_API_SECRET`).
+- If a client component needs data from a secret-dependent service, fetch it via a Server Action or Route Handler.
+
+---
+
+## 3. The Comma-Separated Tag Anti-Pattern
+Never store tags as comma-separated strings (e.g. `"blonde, outdoor, sunny"`) inside `images.tags`.
+- **Consequence**: Defeats indexing, prevents full-text search optimization, makes renaming or deleting tags an expensive full-table scan, and breaks relational referential integrity.
+- **Rule**: Always insert tags into `tags` (with unique slugs) and link them through `image_tags(image_id, tag_id)`.
+
+---
+
+## 4. Public Caching of User-Specific State
+- **The Pitfall**: Caching public feed responses that embed user-specific properties (such as `is_favorited = true`).
+- **Consequence**: The first user's favorite status gets cached in Redis and served to all subsequent visitors.
+- **Solution**:
+  - Keep public feed cached in Redis as pure content data (image URLs, dimensions, tag arrays, total favorite counts).
+  - Resolve `is_favorited` on the client via React Query or a separate authenticated query (`/api/user/favorites`).
+
+---
+
+## 5. Orphaned Assets in Cloudinary (Missing Rollbacks)
+- **The Pitfall**: Uploading a file to Cloudinary and assuming the database insert will succeed.
+- **Consequence**: If validation fails or the database is temporarily unreachable, the file remains in Cloudinary, wasting storage quota and creating unreferenced "ghost" media.
+- **Solution**: Always catch database errors during uploads and call `cloudinary.uploader.destroy(public_id)` before returning an error response.
+
+---
+
+## 6. Supabase Client Selection Confusion
+Using the wrong client type can result in silent security holes or unexpected RLS errors:
+- **`createPublicClient()`** (`lib/supabase/public.ts`):
+  - Uses `anon` role. No request cookies.
+  - Only returns `is_published = true` rows.
+  - Ideal for static public endpoints and Redis-cached queries.
+- **`createClient()`** (`lib/supabase/server.ts`):
+  - Cookie-aware. Uses the requesting user's JWT.
+  - RLS policies apply (`auth.uid() = user_id`).
+  - Required for user profile changes, personal favorites, and checking auth.
+- **`createAdminClient()`** (`lib/supabase/admin.ts`):
+  - Uses `service_role`. Bypasses all RLS policies.
+  - Reserved strictly for administrative routes, batch jobs, and server-to-server syncs.
+
+---
+
+## 7. Mobile Scrolling & Virtual Grid Re-renders
+- When working on infinite scrolling image grids (see `diagnose-mobile-scroll.ts`), avoid passing inline object or array literals to memoized gallery item cards.
+- Ensure images provide explicit width/height or `aspectRatio` styles to prevent Layout Shift (CLS) and scroll-jank on mobile devices.
+
+---
+
+## 8. Model Description Stats & SEO Parsing
+- `models.description` stores key-value stats (`Height:`, `Weight:`, `Body Measurements:`) alongside bio text.
+- Any line matching `statKeys` is extracted into structured data for JSON-LD and profile stat cards; remaining text forms the bio for Google search snippets.
+- When adding new stats, update `statKeys` in `parseDescription` so they don't leak into the bio text.
+```
+
+### .context/security.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2069 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Security Guidelines & Policies
+
+## 1. Environment Variables & Secret Sandboxing
+
+### Critical Rules
+- **Rule 1**: `SUPABASE_SERVICE_ROLE_KEY` must never be sent to the client.
+- **Rule 2**: `CLOUDINARY_API_SECRET` must never be sent to the client.
+- **Rule 3**: `ADMIN_USER_ID` must never be sent to the client.
+- **Rule 4**: Never create `NEXT_PUBLIC_ADMIN_USER_ID`.
+- **Rule 5**: Always use `import 'server-only'` in any server utility managing secrets.
+
+### Environment Variable Separation
+| Variable Name | Environment | Purpose | Visibility |
+| :--- | :--- | :--- | :--- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Client & Server | Supabase API endpoint | Public |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Client & Server | Public Supabase anon key | Public |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server Only | High-privilege database operations | Private (Server only) |
+| `ADMIN_USER_ID` | Server Only | Supabase user UUID authorized for admin access | Private (Server only) |
+| `UPSTASH_REDIS_REST_URL` | Server Only | Upstash Redis REST endpoint | Private (Server only) |
+| `UPSTASH_REDIS_REST_TOKEN` | Server Only | Upstash Redis Auth Token | Private (Server only) |
+| `CLOUDINARY_CLOUD_NAME` | Client & Server | Cloudinary account name | Public |
+| `CLOUDINARY_API_KEY` | Server Only | Cloudinary access key | Private (Server only) |
+| `CLOUDINARY_API_SECRET` | Server Only | Cloudinary signing secret | Private (Server only) |
+
+---
+
+## 2. Admin Route Protection
+Admin access is guarded at the network boundary and verified at the handler level:
+
+```typescript
+// lib/auth-admin.ts
+import 'server-only'
+import { createClient } from '@/lib/supabase/server'
+
+export async function verifyAdminUser(): Promise<boolean> {
+  const supabase = await createClient()
+  const { data: { user }, error } = await supabase.auth.getUser()
+
+  if (error || !user) {
+    return false
+  }
+
+  return user.id === process.env.ADMIN_USER_ID
+}
+```
+
+Never trust a client-sent role flag, header, or query param. Always verify `auth.uid()` against `ADMIN_USER_ID` using the cryptographic session cookie.
+```
+
 ### .github/workflows/sync-pornhub-ranks.yml
 
 | Field | Value |
@@ -1654,6 +2732,2870 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 ```
 
+### .tokencap/agent/agent-pack.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 6229 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Agent Pack - my-project
+
+> This file was auto-generated by **TokenCap v0.8**.
+> Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
+> to give the AI agent full project intelligence before it touches any code.
+
+**Generated:** 2026-09-21T17:55:01.208Z
+**Project:** my-project
+**Type:** Next.js
+
+---
+
+## 1. Tech Stack
+
+**Languages:** TypeScript
+**Frameworks:** Next.js, React
+**Testing:** Playwright
+**Build:** Tailwind CSS
+
+---
+
+## 2. Architecture
+
+```
+Modular
+```
+
+No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Unclassified, API, Utilities, Database.
+
+---
+
+## 3. Project Rules
+
+- Business logic belongs in services
+- Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+- Custom React hooks live in hooks/ - prefix with 'use'
+- API route handlers live in api/ - keep them thin, delegate to services
+- Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts
+- Use Server Components by default; add 'use client' only when necessary
+- API routes live in app/api/ as route.ts files
+- E2E tests use Playwright - live in e2e/ or playwright/ directory
+- Use TypeScript strictly - avoid `any` types
+- Write tests for all service-layer functions
+
+---
+
+## 4. Important Files
+
+- `lib/queries/keys.ts`
+- `test/env.ts`
+- `.github/workflows/sync-pornhub-ranks.yml`
+- `app/(public)/models/[slug]/loading.tsx`
+- `app/(public)/models/[slug]/page.tsx`
+- `app/(public)/models/loading.tsx`
+- `app/(public)/models/page.tsx`
+- `app/admin/models/page.tsx`
+- `app/api/admin/models/[id]/route.ts`
+- `app/api/admin/models/route.ts`
+
+---
+
+## 5. High-Risk Areas
+
+- [HIGH] **Frontend** - HIGH: Frontend contains 64 modules with elevated risk.
+- [HIGH] **Authentication** - HIGH: Authentication controls access to the entire application. Bugs here cause security breaches.
+- [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH: Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk.
+- [HIGH] **Unclassified: app/(public)/models** - HIGH: Unclassified: app/(public)/models contains 1 modules with elevated risk.
+- [HIGH] **API** - HIGH: API layer is the public contract. Breaking changes here break all consumers.
+- [HIGH] **Queries (keys)** - HIGH: Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers).
+
+---
+
+## 6. Review Rules
+
+When any of these files change, review ALL files in the group together:
+
+### [HIGH] Frontend Review Group
+
+Shared dependency chain (64 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+- `app/(public)/categories/[slug]/page.tsx`
+- `app/(public)/categories/page.tsx`
+- `app/(public)/celebrities/page.tsx`
+- `app/(public)/celebrity/[slug]/page.tsx`
+- `app/(public)/celebrity/page.tsx`
+- `app/(public)/creator/[slug]/page.tsx`
+- `app/(public)/creator/page.tsx`
+- `app/(public)/creators/page.tsx`
+
+### [HIGH] Authentication Review Group
+
+Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+- `app/(public)/login/page.tsx`
+- `app/api/auth/login/route.ts`
+- `app/api/auth/logout/route.ts`
+- `app/api/auth/register/route.ts`
+- `components/auth-form.tsx`
+- `lib/actions/auth-actions.ts`
+- `lib/auth-admin.ts`
+
+### [HIGH] Unclassified: app/(public)/models/[slug] Review Group
+
+Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+- `app/(public)/models/[slug]/loading.tsx`
+
+### [HIGH] Unclassified: app/(public)/models Review Group
+
+Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+- `app/(public)/models/loading.tsx`
+
+### [HIGH] API Review Group
+
+Shared dependency chain (16 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+- `app/api/admin/celebrities/[id]/route.ts`
+- `app/api/admin/celebrities/route.ts`
+- `app/api/admin/creators/[id]/route.ts`
+- `app/api/admin/creators/route.ts`
+- `app/api/admin/indexnow/route.ts`
+- `app/api/admin/models/[id]/route.ts`
+- `app/api/admin/models/route.ts`
+- `app/api/admin/upload/route.ts`
+
+### [HIGH] Queries (keys) Review Group
+
+Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+- `lib/queries/keys.ts`
+- `lib/queries/categories.ts`
+- `lib/queries/images.ts`
+- `lib/queries/related-images.ts`
+- `lib/queries/search.ts`
+- `lib/queries/models.ts`
+- `lib/queries/recommendations.ts`
+- `lib/queries/index.ts`
+
+### [HIGH] Test (env) Review Group
+
+Shared dependency chain (8 files). Central file: env.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+- `test/env.ts`
+- `test/fake-redis.ts`
+- `test/admin-invalidation-wiring.test.ts`
+- `test/cache-invalidation.test.ts`
+- `test/cache-keys.test.ts`
+- `test/cache-policy.test.ts`
+- `test/cache-store.test.ts`
+- `test/react-query.test.ts`
+
+---
+
+## 7. Core Features
+
+- Frontend
+- API
+- Database
+- Cache (keys)
+- Queries (keys)
+- Test (env)
+- Authentication
+- . (diversity)
+
+---
+
+## 8. Agent Instructions
+
+You are an AI agent working on **my-project**.
+
+Before making any changes:
+1. Understand the **Modular** architecture pattern.
+2. Follow all **Project Rules** listed in Section 3.
+3. Check the **High-Risk Areas** - any change there requires extra review.
+4. When touching files in a **Review Group**, review all files in that group together.
+5. Never hard-code secrets or skip validation at API boundaries.
+
+The most important files in this project are:
+- `lib/queries/keys.ts`
+- `test/env.ts`
+- `.github/workflows/sync-pornhub-ranks.yml`
+- `app/(public)/models/[slug]/loading.tsx`
+- `app/(public)/models/[slug]/page.tsx`
+
+Start here. Work methodically. Ask before making assumptions about intent.
+```
+
+### .tokencap/agent/agent.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 9978 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "version": "0.8",
+  "projectName": "my-project",
+  "generatedAt": "2026-09-21T17:55:01.210Z",
+  "projectType": "Next.js",
+  "techStack": {
+    "languages": [
+      "TypeScript"
+    ],
+    "frameworks": [
+      "Next.js",
+      "React"
+    ],
+    "databases": [],
+    "auth": [],
+    "testing": [
+      "Playwright"
+    ],
+    "buildTools": [
+      "Tailwind CSS"
+    ],
+    "cloudSdks": [
+      "Vercel"
+    ],
+    "payments": [],
+    "externalServices": [
+      "External API via NEXT_PUBLIC_SUPABASE_URL: https://owlvukupgfjmjuhwuhql.supabase.co"
+    ]
+  },
+  "architecture": {
+    "style": "Modular",
+    "layers": [
+      "Modular"
+    ],
+    "clusters": [
+      {
+        "name": "Frontend",
+        "size": 64,
+        "risk": "HIGH",
+        "centralFile": "page.tsx"
+      },
+      {
+        "name": "Unclassified",
+        "size": 23,
+        "risk": "HIGH",
+        "centralFile": "sync-pornhub-ranks.yml"
+      },
+      {
+        "name": "API",
+        "size": 16,
+        "risk": "HIGH",
+        "centralFile": "route.ts"
+      },
+      {
+        "name": "Utilities",
+        "size": 15,
+        "risk": "LOW",
+        "centralFile": "image-actions.ts"
+      },
+      {
+        "name": "Database",
+        "size": 8,
+        "risk": "LOW",
+        "centralFile": "add-model-modal.tsx"
+      },
+      {
+        "name": "Cache (keys)",
+        "size": 8,
+        "risk": "MEDIUM",
+        "centralFile": "policy.ts"
+      },
+      {
+        "name": "Queries (keys)",
+        "size": 8,
+        "risk": "HIGH",
+        "centralFile": "keys.ts"
+      },
+      {
+        "name": "Test (env)",
+        "size": 8,
+        "risk": "HIGH",
+        "centralFile": "env.ts"
+      },
+      {
+        "name": "Authentication",
+        "size": 7,
+        "risk": "HIGH",
+        "centralFile": "page.tsx"
+      },
+      {
+        "name": "Config",
+        "size": 3,
+        "risk": "LOW",
+        "centralFile": "next-env.d.ts"
+      },
+      {
+        "name": ". (diversity)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "diversity.ts"
+      },
+      {
+        "name": "Services (pornhub-rank-sync)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "pornhub-rank-sync.ts"
+      },
+      {
+        "name": "Testing",
+        "size": 1,
+        "risk": "LOW",
+        "centralFile": "search-logic-test.mjs"
+      }
+    ],
+    "criticalChains": [],
+    "evidence": []
+  },
+  "criticalFiles": [
+    "lib/queries/keys.ts",
+    "test/env.ts",
+    ".github/workflows/sync-pornhub-ranks.yml",
+    "app/(public)/models/[slug]/loading.tsx",
+    "app/(public)/models/[slug]/page.tsx",
+    "app/(public)/models/loading.tsx",
+    "app/(public)/models/page.tsx",
+    "app/admin/models/page.tsx",
+    "app/api/admin/models/[id]/route.ts",
+    "app/api/admin/models/route.ts"
+  ],
+  "riskAreas": [
+    {
+      "cluster": "Frontend",
+      "level": "HIGH",
+      "files": [
+        "app/(public)/models/[slug]/page.tsx",
+        "app/(public)/models/page.tsx",
+        "app/admin/models/page.tsx"
+      ],
+      "reason": "Frontend contains 64 modules with elevated risk."
+    },
+    {
+      "cluster": "Authentication",
+      "level": "HIGH",
+      "files": [
+        "app/api/auth/login/route.ts",
+        "app/api/auth/logout/route.ts",
+        "app/api/auth/register/route.ts"
+      ],
+      "reason": "Authentication controls access to the entire application. Bugs here cause security breaches."
+    },
+    {
+      "cluster": "Unclassified: app/(public)/models/[slug]",
+      "level": "HIGH",
+      "files": [
+        "app/(public)/models/[slug]/loading.tsx"
+      ],
+      "reason": "Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk."
+    },
+    {
+      "cluster": "Unclassified: app/(public)/models",
+      "level": "HIGH",
+      "files": [
+        "app/(public)/models/loading.tsx"
+      ],
+      "reason": "Unclassified: app/(public)/models contains 1 modules with elevated risk."
+    },
+    {
+      "cluster": "API",
+      "level": "HIGH",
+      "files": [
+        "app/api/admin/celebrities/[id]/route.ts",
+        "app/api/admin/celebrities/route.ts",
+        "app/api/admin/creators/[id]/route.ts",
+        "app/api/admin/creators/route.ts",
+        "app/api/admin/indexnow/route.ts",
+        "app/api/admin/models/[id]/route.ts",
+        "app/api/admin/models/route.ts",
+        "app/api/admin/upload/route.ts"
+      ],
+      "reason": "API layer is the public contract. Breaking changes here break all consumers."
+    },
+    {
+      "cluster": "Queries (keys)",
+      "level": "HIGH",
+      "files": [
+        "lib/queries/keys.ts"
+      ],
+      "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
+    },
+    {
+      "cluster": "Test (env)",
+      "level": "HIGH",
+      "files": [
+        "test/env.ts"
+      ],
+      "reason": "Test (env) contains 8 modules with elevated risk. Most-connected file: env.ts (6 importers)."
+    },
+    {
+      "cluster": "Cache (keys)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/cache/http.ts",
+        "lib/cache/policy.ts",
+        "lib/cache/index.ts",
+        "lib/cache/keys.ts",
+        "lib/cache/logger.ts"
+      ],
+      "reason": "Cache (keys) contains 8 modules with elevated risk. Most-connected file: policy.ts (3 importers)."
+    }
+  ],
+  "reviewGroups": [
+    {
+      "name": "Frontend Review Group",
+      "files": [
+        "app/(public)/categories/[slug]/page.tsx",
+        "app/(public)/categories/page.tsx",
+        "app/(public)/celebrities/page.tsx",
+        "app/(public)/celebrity/[slug]/page.tsx",
+        "app/(public)/celebrity/page.tsx",
+        "app/(public)/creator/[slug]/page.tsx",
+        "app/(public)/creator/page.tsx",
+        "app/(public)/creators/page.tsx",
+        "app/(public)/favorites/page.tsx",
+        "app/(public)/models/[slug]/page.tsx"
+      ],
+      "reason": "Shared dependency chain (64 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Authentication Review Group",
+      "files": [
+        "app/(public)/login/page.tsx",
+        "app/api/auth/login/route.ts",
+        "app/api/auth/logout/route.ts",
+        "app/api/auth/register/route.ts",
+        "components/auth-form.tsx",
+        "lib/actions/auth-actions.ts",
+        "lib/auth-admin.ts"
+      ],
+      "reason": "Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Unclassified: app/(public)/models/[slug] Review Group",
+      "files": [
+        "app/(public)/models/[slug]/loading.tsx"
+      ],
+      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Unclassified: app/(public)/models Review Group",
+      "files": [
+        "app/(public)/models/loading.tsx"
+      ],
+      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "API Review Group",
+      "files": [
+        "app/api/admin/celebrities/[id]/route.ts",
+        "app/api/admin/celebrities/route.ts",
+        "app/api/admin/creators/[id]/route.ts",
+        "app/api/admin/creators/route.ts",
+        "app/api/admin/indexnow/route.ts",
+        "app/api/admin/models/[id]/route.ts",
+        "app/api/admin/models/route.ts",
+        "app/api/admin/upload/route.ts",
+        "app/api/cron/sync-pornhub-ranks/route.ts",
+        "app/api/events/route.ts"
+      ],
+      "reason": "Shared dependency chain (16 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Queries (keys) Review Group",
+      "files": [
+        "lib/queries/keys.ts",
+        "lib/queries/categories.ts",
+        "lib/queries/images.ts",
+        "lib/queries/related-images.ts",
+        "lib/queries/search.ts",
+        "lib/queries/models.ts",
+        "lib/queries/recommendations.ts",
+        "lib/queries/index.ts"
+      ],
+      "reason": "Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Test (env) Review Group",
+      "files": [
+        "test/env.ts",
+        "test/fake-redis.ts",
+        "test/admin-invalidation-wiring.test.ts",
+        "test/cache-invalidation.test.ts",
+        "test/cache-keys.test.ts",
+        "test/cache-policy.test.ts",
+        "test/cache-store.test.ts",
+        "test/react-query.test.ts"
+      ],
+      "reason": "Shared dependency chain (8 files). Central file: env.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    }
+  ],
+  "rules": [
+    "Business logic belongs in services",
+    "Data models are defined in models/ - do not write SQL/ORM queries elsewhere",
+    "Custom React hooks live in hooks/ - prefix with 'use'",
+    "API route handlers live in api/ - keep them thin, delegate to services",
+    "Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts",
+    "Use Server Components by default; add 'use client' only when necessary",
+    "API routes live in app/api/ as route.ts files",
+    "E2E tests use Playwright - live in e2e/ or playwright/ directory",
+    "Use TypeScript strictly - avoid `any` types",
+    "Write tests for all service-layer functions"
+  ],
+  "coreFeatures": [
+    "Frontend",
+    "API",
+    "Database",
+    "Cache (keys)",
+    "Queries (keys)",
+    "Test (env)",
+    "Authentication",
+    ". (diversity)"
+  ],
+  "agentInjectHooks": {}
+}
+```
+
+### .tokencap/agent/allowed-context.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2310 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "other": [
+    ".github/workflows/sync-pornhub-ranks*",
+    "app/**",
+    "check-users*",
+    "original-explore*",
+    "pnpm-workspace*",
+    "proxy*",
+    "scripts/**",
+    "verify-fix*"
+  ],
+  "frontend": [
+    "app/(public)/categories/[slug]/page*",
+    "app/(public)/categories/page*",
+    "app/(public)/celebrities/page*",
+    "app/(public)/celebrity/[slug]/page*",
+    "app/(public)/celebrity/page*",
+    "app/(public)/creator/[slug]/page*",
+    "app/(public)/creator/page*",
+    "app/(public)/creators/page*",
+    "app/(public)/favorites/page*",
+    "app/(public)/models/[slug]/page*",
+    "app/(public)/models/page*",
+    "app/(public)/page*",
+    "app/(public)/photo/[id]/page*",
+    "app/(public)/pornstar/page*",
+    "app/(public)/register/page*",
+    "app/(public)/tags/[slug]/page*",
+    "app/(public)/tags/page*",
+    "app/admin/**",
+    "app/layout*",
+    "components/**"
+  ],
+  "authentication": [
+    "app/(public)/login/page*",
+    "app/api/auth/login/route*",
+    "app/api/auth/logout/route*",
+    "app/api/auth/register/route*",
+    "components/auth-form*",
+    "lib/actions/auth-actions*",
+    "lib/auth-admin*"
+  ],
+  "api": [
+    "app/api/admin/celebrities/[id]/route*",
+    "app/api/admin/celebrities/route*",
+    "app/api/admin/creators/[id]/route*",
+    "app/api/admin/creators/route*",
+    "app/api/admin/indexnow/route*",
+    "app/api/admin/models/[id]/route*",
+    "app/api/admin/models/route*",
+    "app/api/admin/upload/route*",
+    "app/api/cron/sync-pornhub-ranks/route*",
+    "app/api/events/route*",
+    "app/api/images/related/route*",
+    "app/api/images/route*",
+    "app/api/models/[slug]/route*",
+    "app/api/models/route*",
+    "app/api/recommendations/route*",
+    "app/api/search/suggestions/route*"
+  ],
+  "queries-keys": [
+    "lib/queries/**"
+  ],
+  "test-env": [
+    "test/**"
+  ],
+  "cache-keys": [
+    "lib/cache/**"
+  ],
+  "database": [
+    "components/**",
+    "lib/actions/model-actions*"
+  ],
+  "utilities": [
+    "lib/**"
+  ],
+  "-diversity": [
+    "lib/recommendation/diversity*",
+    "recommendation-test*"
+  ],
+  "services-pornhub-rank-sync": [
+    "lib/services/pornhub-rank-sync*",
+    "scripts/sync-pornhub-ranks*"
+  ],
+  "config": [
+    "next-env.d*",
+    "next.config*",
+    "postcss.config*"
+  ],
+  "testing": [
+    "search-logic-test*"
+  ]
+}
+```
+
+### .tokencap/agent/context-manifest.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 6165 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-09-21T17:55:06.256Z",
+  "entry": "START_HERE.md",
+  "project": {
+    "name": "my-project",
+    "type": "Next.js + React + TypeScript",
+    "architectureStyle": "Modular"
+  },
+  "clusters": [
+    "other",
+    "frontend",
+    "authentication",
+    "api",
+    "queries-(keys)",
+    "test-(env)",
+    "cache-(keys)",
+    "database",
+    "utilities",
+    ".-(diversity)",
+    "services-(pornhub-rank-sync)",
+    "config",
+    "testing"
+  ],
+  "criticalFiles": [
+    "lib/queries/keys.ts",
+    "test/env.ts",
+    ".github/workflows/sync-pornhub-ranks.yml",
+    "app/(public)/models/[slug]/loading.tsx",
+    "app/(public)/models/[slug]/page.tsx",
+    "app/(public)/models/loading.tsx",
+    "app/(public)/models/page.tsx",
+    "app/admin/models/page.tsx",
+    "app/api/admin/celebrities/[id]/route.ts",
+    "app/api/admin/celebrities/route.ts"
+  ],
+  "riskAreas": [
+    {
+      "cluster": "frontend",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "authentication",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "unclassified:-app/(public)/models/[slug]",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "unclassified:-app/(public)/models",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "api",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "queries-(keys)",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "test-(env)",
+      "level": "HIGH"
+    }
+  ],
+  "reviewGroups": [
+    {
+      "name": "Frontend Review Group",
+      "fileCount": 10
+    },
+    {
+      "name": "Authentication Review Group",
+      "fileCount": 7
+    },
+    {
+      "name": "Unclassified: app/(public)/models/[slug] Review Group",
+      "fileCount": 1
+    },
+    {
+      "name": "Unclassified: app/(public)/models Review Group",
+      "fileCount": 1
+    },
+    {
+      "name": "API Review Group",
+      "fileCount": 10
+    },
+    {
+      "name": "Queries (keys) Review Group",
+      "fileCount": 8
+    },
+    {
+      "name": "Test (env) Review Group",
+      "fileCount": 8
+    }
+  ],
+  "allowedContext": {
+    "other": [
+      ".github/workflows/sync-pornhub-ranks*",
+      "app/**",
+      "check-users*",
+      "original-explore*",
+      "pnpm-workspace*",
+      "proxy*",
+      "scripts/**",
+      "verify-fix*"
+    ],
+    "frontend": [
+      "app/(public)/categories/[slug]/page*",
+      "app/(public)/categories/page*",
+      "app/(public)/celebrities/page*",
+      "app/(public)/celebrity/[slug]/page*",
+      "app/(public)/celebrity/page*",
+      "app/(public)/creator/[slug]/page*",
+      "app/(public)/creator/page*",
+      "app/(public)/creators/page*",
+      "app/(public)/favorites/page*",
+      "app/(public)/models/[slug]/page*",
+      "app/(public)/models/page*",
+      "app/(public)/page*",
+      "app/(public)/photo/[id]/page*",
+      "app/(public)/pornstar/page*",
+      "app/(public)/register/page*",
+      "app/(public)/tags/[slug]/page*",
+      "app/(public)/tags/page*",
+      "app/admin/**",
+      "app/layout*",
+      "components/**"
+    ],
+    "authentication": [
+      "app/(public)/login/page*",
+      "app/api/auth/login/route*",
+      "app/api/auth/logout/route*",
+      "app/api/auth/register/route*",
+      "components/auth-form*",
+      "lib/actions/auth-actions*",
+      "lib/auth-admin*"
+    ],
+    "api": [
+      "app/api/admin/celebrities/[id]/route*",
+      "app/api/admin/celebrities/route*",
+      "app/api/admin/creators/[id]/route*",
+      "app/api/admin/creators/route*",
+      "app/api/admin/indexnow/route*",
+      "app/api/admin/models/[id]/route*",
+      "app/api/admin/models/route*",
+      "app/api/admin/upload/route*",
+      "app/api/cron/sync-pornhub-ranks/route*",
+      "app/api/events/route*",
+      "app/api/images/related/route*",
+      "app/api/images/route*",
+      "app/api/models/[slug]/route*",
+      "app/api/models/route*",
+      "app/api/recommendations/route*",
+      "app/api/search/suggestions/route*"
+    ],
+    "queries-keys": [
+      "lib/queries/**"
+    ],
+    "test-env": [
+      "test/**"
+    ],
+    "cache-keys": [
+      "lib/cache/**"
+    ],
+    "database": [
+      "components/**",
+      "lib/actions/model-actions*"
+    ],
+    "utilities": [
+      "lib/**"
+    ],
+    "-diversity": [
+      "lib/recommendation/diversity*",
+      "recommendation-test*"
+    ],
+    "services-pornhub-rank-sync": [
+      "lib/services/pornhub-rank-sync*",
+      "scripts/sync-pornhub-ranks*"
+    ],
+    "config": [
+      "next-env.d*",
+      "next.config*",
+      "postcss.config*"
+    ],
+    "testing": [
+      "search-logic-test*"
+    ]
+  },
+  "recommendedReads": {
+    "frontend": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "authentication": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "unclassified:-app/(public)/models/[slug]": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "unclassified:-app/(public)/models": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "api": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "queries-(keys)": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "test-(env)": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "cache-(keys)": [
+      "architecture.md",
+      "rules.md"
+    ]
+  },
+  "files": {
+    "entry": "START_HERE.md",
+    "intelligence": "agent-pack.md",
+    "allowedContext": "allowed-context.json",
+    "modelInstructions": "model-instructions.md",
+    "architecture": "architecture.md",
+    "rules": "rules.md",
+    "reviewRules": "review-rules.md",
+    "riskMap": "risk-map.md",
+    "techStack": "tech-stack.md",
+    "skills": "skills.md",
+    "machineReadable": "agent.json"
+  },
+  "meta": {
+    "tokencapVersion": "1.0.0",
+    "description": "Self-Loading Universal Context Layer - machine-readable repository intelligence index.",
+    "usage": "Read entry file first, then use allowedContext and recommendedReads for navigation."
+  }
+}
+```
+
+### .tokencap/agent/detail/index.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 463 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Detail Index
+
+Read only the document relevant to the current task.
+
+- `../agent-pack.md`: complete project intelligence
+- `../architecture.md`: architecture and dependency chains
+- `../rules.md`: conventions
+- `../review-rules.md`: review groups
+- `../risk-map.md`: risky areas
+- `../tech-stack.md`: detected technology
+- `../skills.md`: agent skills
+- `../ui-map.md`: compact screen and UI context
+- `../context-manifest.json`: machine-readable index
+```
+
+### .tokencap/agent/model-instructions.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2424 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Model Instructions - my-project
+
+> Generated by TokenCap v1.0.0 - 2026-09-21T17:55:06.254Z
+
+---
+
+## Before Touching Code
+
+1. Read `START_HERE.md` - repository overview
+2. Read `agent-pack.md` - full project intelligence
+3. Use `allowed-context.json` - locate files for your task
+4. Read `risk-map.md` before modifying HIGH or CRITICAL areas
+
+---
+
+## Architecture
+
+Modular
+
+---
+
+## Where Things Live
+
+- **Other** -> `.github/workflows/sync-pornhub-ranks*, app/**`
+- **Frontend** -> `app/(public)/categories/[slug]/page*, app/(public)/categories/page*`
+- **Authentication** -> `app/(public)/login/page*, app/api/auth/login/route*`
+- **Api** -> `app/api/admin/celebrities/[id]/route*, app/api/admin/celebrities/route*`
+- **Queries keys** -> `lib/queries/**`
+- **Test env** -> `test/**`
+- **Cache keys** -> `lib/cache/**`
+- **Database** -> `components/**, lib/actions/model-actions*`
+
+---
+
+## Non-Negotiable Rules
+
+- Business logic belongs in services
+- Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+- Custom React hooks live in hooks/ - prefix with 'use'
+- API route handlers live in api/ - keep them thin, delegate to services
+- Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts
+- Use Server Components by default; add 'use client' only when necessary
+- API routes live in app/api/ as route.ts files
+- E2E tests use Playwright - live in e2e/ or playwright/ directory
+
+---
+
+## High-Risk Files - Extra Care Required
+
+- [HIGH] `app/(public)/models/[slug]/page.tsx`
+- [HIGH] `app/(public)/models/page.tsx`
+- [HIGH] `app/admin/models/page.tsx`
+- [HIGH] `app/api/auth/login/route.ts`
+- [HIGH] `app/api/auth/logout/route.ts`
+- [HIGH] `app/api/auth/register/route.ts`
+
+---
+
+## Do Not
+
+- Scan the full repository unless the task specifically requires it
+- Make assumptions about architecture - read `architecture.md` first
+- Modify HIGH or CRITICAL files without checking `risk-map.md`
+- Change files in multiple clusters in one pass without checking review groups
+- Create new patterns that contradict `rules.md`
+
+---
+
+## Navigation
+
+| Tool | How to use it |
+|---|---|
+| Find files for a feature | Look up topic in `allowed-context.json` |
+| Understand the full project | Read `agent-pack.md` |
+| Check what changed recently | Read `TOKENCAP.md` Recent Changes section |
+| Understand dependencies | Read `architecture.md` |
+| Know what to review together | Read `review-rules.md` |
+```
+
+### .tokencap/agent/review-rules.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3439 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Review Rules - my-project
+
+> Generated by TokenCap v0.8 - 2026-09-21T17:55:01.203Z
+> When reviewing changes in any of these groups, review ALL listed files together.
+
+---
+
+## Frontend Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (64 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/(public)/categories/[slug]/page.tsx`
+- `app/(public)/categories/page.tsx`
+- `app/(public)/celebrities/page.tsx`
+- `app/(public)/celebrity/[slug]/page.tsx`
+- `app/(public)/celebrity/page.tsx`
+- `app/(public)/creator/[slug]/page.tsx`
+- `app/(public)/creator/page.tsx`
+- `app/(public)/creators/page.tsx`
+- `app/(public)/favorites/page.tsx`
+- `app/(public)/models/[slug]/page.tsx`
+
+---
+
+## Authentication Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/(public)/login/page.tsx`
+- `app/api/auth/login/route.ts`
+- `app/api/auth/logout/route.ts`
+- `app/api/auth/register/route.ts`
+- `components/auth-form.tsx`
+- `lib/actions/auth-actions.ts`
+- `lib/auth-admin.ts`
+
+---
+
+## Unclassified: app/(public)/models/[slug] Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/(public)/models/[slug]/loading.tsx`
+
+---
+
+## Unclassified: app/(public)/models Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/(public)/models/loading.tsx`
+
+---
+
+## API Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (16 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/api/admin/celebrities/[id]/route.ts`
+- `app/api/admin/celebrities/route.ts`
+- `app/api/admin/creators/[id]/route.ts`
+- `app/api/admin/creators/route.ts`
+- `app/api/admin/indexnow/route.ts`
+- `app/api/admin/models/[id]/route.ts`
+- `app/api/admin/models/route.ts`
+- `app/api/admin/upload/route.ts`
+- `app/api/cron/sync-pornhub-ranks/route.ts`
+- `app/api/events/route.ts`
+
+---
+
+## Queries (keys) Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `lib/queries/keys.ts`
+- `lib/queries/categories.ts`
+- `lib/queries/images.ts`
+- `lib/queries/related-images.ts`
+- `lib/queries/search.ts`
+- `lib/queries/models.ts`
+- `lib/queries/recommendations.ts`
+- `lib/queries/index.ts`
+
+---
+
+## Test (env) Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (8 files). Central file: env.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `test/env.ts`
+- `test/fake-redis.ts`
+- `test/admin-invalidation-wiring.test.ts`
+- `test/cache-invalidation.test.ts`
+- `test/cache-keys.test.ts`
+- `test/cache-policy.test.ts`
+- `test/cache-store.test.ts`
+- `test/react-query.test.ts`
+
+---
+```
+
+### .tokencap/agent/risk-map.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2248 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Risk Map - my-project
+
+> Generated by TokenCap v0.8 - 2026-09-21T17:55:01.205Z
+
+---
+
+## Summary
+
+[HIGH] **HIGH clusters:** Frontend, Authentication, Unclassified: app/(public)/models/[slug], Unclassified: app/(public)/models, API, Queries (keys), Test (env)
+
+---
+
+## Risk Areas
+
+### [HIGH] Frontend
+
+**Risk Level:** HIGH
+
+**Why:** Frontend contains 64 modules with elevated risk.
+
+**Key Files:**
+
+- `app/(public)/models/[slug]/page.tsx`
+- `app/(public)/models/page.tsx`
+- `app/admin/models/page.tsx`
+
+### [HIGH] Authentication
+
+**Risk Level:** HIGH
+
+**Why:** Authentication controls access to the entire application. Bugs here cause security breaches.
+
+**Key Files:**
+
+- `app/api/auth/login/route.ts`
+- `app/api/auth/logout/route.ts`
+- `app/api/auth/register/route.ts`
+
+### [HIGH] Unclassified: app/(public)/models/[slug]
+
+**Risk Level:** HIGH
+
+**Why:** Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk.
+
+**Key Files:**
+
+- `app/(public)/models/[slug]/loading.tsx`
+
+### [HIGH] Unclassified: app/(public)/models
+
+**Risk Level:** HIGH
+
+**Why:** Unclassified: app/(public)/models contains 1 modules with elevated risk.
+
+**Key Files:**
+
+- `app/(public)/models/loading.tsx`
+
+### [HIGH] API
+
+**Risk Level:** HIGH
+
+**Why:** API layer is the public contract. Breaking changes here break all consumers.
+
+**Key Files:**
+
+- `app/api/admin/celebrities/[id]/route.ts`
+- `app/api/admin/celebrities/route.ts`
+- `app/api/admin/creators/[id]/route.ts`
+- `app/api/admin/creators/route.ts`
+- `app/api/admin/indexnow/route.ts`
+- `app/api/admin/models/[id]/route.ts`
+
+### [HIGH] Queries (keys)
+
+**Risk Level:** HIGH
+
+**Why:** Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers).
+
+**Key Files:**
+
+- `lib/queries/keys.ts`
+
+### [HIGH] Test (env)
+
+**Risk Level:** HIGH
+
+**Why:** Test (env) contains 8 modules with elevated risk. Most-connected file: env.ts (6 importers).
+
+**Key Files:**
+
+- `test/env.ts`
+
+### [MEDIUM] Cache (keys)
+
+**Risk Level:** MEDIUM
+
+**Why:** Cache (keys) contains 8 modules with elevated risk. Most-connected file: policy.ts (3 importers).
+
+**Key Files:**
+
+- `lib/cache/http.ts`
+- `lib/cache/policy.ts`
+- `lib/cache/index.ts`
+- `lib/cache/keys.ts`
+- `lib/cache/logger.ts`
+```
+
+### .tokencap/agent/rules.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1723 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Project Rules - my-project
+
+> Generated by TokenCap v0.8 - 2026-09-21T17:55:01.202Z
+> These rules are inferred automatically from the project structure and tech stack.
+
+---
+
+## Folder Conventions
+
+### `services/`
+
+**Rule:** Business logic belongs in services
+
+**Example:** `lib/services/pornhub-rank-sync.ts`
+
+### `models/`
+
+**Rule:** Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+
+**Example:** `app/(public)/models/[slug]/loading.tsx`
+
+### `hooks/`
+
+**Rule:** Custom React hooks live in hooks/ - prefix with 'use'
+
+**Example:** `lib/hooks/use-dwell-tracker.ts`
+
+### `api/`
+
+**Rule:** API route handlers live in api/ - keep them thin, delegate to services
+
+**Example:** `app/api/admin/celebrities/[id]/route.ts`
+
+---
+
+## Technology-Specific Rules
+
+### Next.js
+
+- Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts
+- Use Server Components by default; add 'use client' only when necessary
+- API routes live in app/api/ as route.ts files
+
+### Playwright
+
+- E2E tests use Playwright - live in e2e/ or playwright/ directory
+
+---
+
+## Quick Reference
+
+All conventions at a glance:
+
+- Business logic belongs in services
+- Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+- Custom React hooks live in hooks/ - prefix with 'use'
+- API route handlers live in api/ - keep them thin, delegate to services
+- Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts
+- Use Server Components by default; add 'use client' only when necessary
+- API routes live in app/api/ as route.ts files
+- E2E tests use Playwright - live in e2e/ or playwright/ directory
+- Use TypeScript strictly - avoid `any` types
+- Write tests for all service-layer functions
+```
+
+### .tokencap/agent/skills.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1878 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Agent Skills - my-project
+
+> Generated by TokenCap v0.8 - 2026-09-21T17:55:01.207Z
+> This file teaches an AI agent the essential knowledge needed to work on this project.
+
+---
+
+## Project Type
+
+You are working on a **Next.js** project.
+
+---
+
+## Core Features
+
+- Frontend
+- API
+- Database
+- Cache (keys)
+- Queries (keys)
+- Test (env)
+- Authentication
+- . (diversity)
+
+---
+
+## Architecture
+
+```
+Modular
+```
+
+---
+
+## Project Conventions
+
+Follow these rules when writing or reviewing code:
+
+- Business logic belongs in services
+- Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+- Custom React hooks live in hooks/ - prefix with 'use'
+- API route handlers live in api/ - keep them thin, delegate to services
+- Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts
+- Use Server Components by default; add 'use client' only when necessary
+- API routes live in app/api/ as route.ts files
+- E2E tests use Playwright - live in e2e/ or playwright/ directory
+- Use TypeScript strictly - avoid `any` types
+- Write tests for all service-layer functions
+
+---
+
+## Important Files
+
+These files are critical - understand them before making changes:
+
+- `lib/queries/keys.ts`
+- `test/env.ts`
+- `.github/workflows/sync-pornhub-ranks.yml`
+- `app/(public)/models/[slug]/loading.tsx`
+- `app/(public)/models/[slug]/page.tsx`
+- `app/(public)/models/loading.tsx`
+- `app/(public)/models/page.tsx`
+- `app/admin/models/page.tsx`
+- `app/api/admin/models/[id]/route.ts`
+- `app/api/admin/models/route.ts`
+
+---
+
+## High-Risk Areas
+
+Changes to these areas require extra care and thorough review:
+
+- [HIGH] **Frontend** - HIGH
+- [HIGH] **Authentication** - HIGH
+- [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH
+- [HIGH] **Unclassified: app/(public)/models** - HIGH
+- [HIGH] **API** - HIGH
+- [HIGH] **Queries (keys)** - HIGH
+- [HIGH] **Test (env)** - HIGH
+```
+
+### .tokencap/agent/tech-stack.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 525 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Tech Stack - my-project
+
+> Generated by TokenCap v0.8 - 2026-09-21T17:55:01.199Z
+
+---
+
+## Languages
+
+- TypeScript
+
+## Frameworks
+
+- Next.js
+- React
+
+## Testing
+
+- Playwright
+
+## Build Tools
+
+- Tailwind CSS
+
+## Cloud SDKs
+
+- Vercel
+
+## Other Dependencies
+
+- @base-ui/react
+- @supabase/ssr
+- @supabase/supabase-js
+- @tanstack/react-query
+- @upstash/redis
+- @vercel/analytics
+- class-variance-authority
+- cloudinary
+
+## External Services
+
+- External API via NEXT_PUBLIC_SUPABASE_URL: https://owlvukupgfjmjuhwuhql.supabase.co
+```
+
+### .tokencap/brain/brain-index.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 6039 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "other": [
+    ".github/workflows/sync-pornhub-ranks.yml",
+    "app/(public)/categories/[slug]/loading.tsx",
+    "app/(public)/categories/loading.tsx",
+    "app/(public)/celebrity/[slug]/loading.tsx",
+    "app/(public)/celebrity/loading.tsx",
+    "app/(public)/creator/[slug]/loading.tsx",
+    "app/(public)/creator/loading.tsx",
+    "app/(public)/favorites/loading.tsx",
+    "app/(public)/loading.tsx",
+    "app/(public)/models/[slug]/loading.tsx",
+    "app/(public)/models/loading.tsx",
+    "app/(public)/pornstar/loading.tsx",
+    "app/manifest.ts",
+    "app/not-found.tsx",
+    "app/robots.ts",
+    "app/sitemap.ts",
+    "check-users.ts",
+    "original-explore.tsx",
+    "pnpm-workspace.yaml",
+    "proxy.ts",
+    "scripts/cron-weekly-sync.ts",
+    "scripts/indexnow-submit.mjs",
+    "verify-fix.cjs"
+  ],
+  "frontend": [
+    "app/(public)/categories/[slug]/page.tsx",
+    "app/(public)/categories/page.tsx",
+    "app/(public)/celebrities/page.tsx",
+    "app/(public)/celebrity/[slug]/page.tsx",
+    "app/(public)/celebrity/page.tsx",
+    "app/(public)/creator/[slug]/page.tsx",
+    "app/(public)/creator/page.tsx",
+    "app/(public)/creators/page.tsx",
+    "app/(public)/favorites/page.tsx",
+    "app/(public)/models/[slug]/page.tsx",
+    "app/(public)/models/page.tsx",
+    "app/(public)/page.tsx",
+    "app/(public)/photo/[id]/page.tsx",
+    "app/(public)/pornstar/page.tsx",
+    "app/(public)/register/page.tsx",
+    "app/(public)/tags/[slug]/page.tsx",
+    "app/(public)/tags/page.tsx",
+    "app/admin/bulk-upload/page.tsx",
+    "app/admin/categories/page.tsx",
+    "app/admin/celebrities/page.tsx",
+    "app/admin/creators/page.tsx",
+    "app/admin/images/page.tsx",
+    "app/admin/layout.tsx",
+    "app/admin/models/page.tsx",
+    "app/admin/page.tsx",
+    "app/admin/pornstars/page.tsx",
+    "app/admin/tags/page.tsx",
+    "app/admin/upload/page.tsx",
+    "app/layout.tsx",
+    "components/add-celebrity-modal.tsx",
+    "components/add-creator-modal.tsx",
+    "components/admin-categories.tsx",
+    "components/admin-images.tsx",
+    "components/admin-tags.tsx",
+    "components/age-gate.tsx",
+    "components/bulk-uploader.tsx",
+    "components/celebrity-card.tsx",
+    "components/celebrity-form.tsx",
+    "components/celebrity-grid.tsx",
+    "components/celebrity-management.tsx",
+    "components/celebrity-selector.tsx",
+    "components/cloudinary-uploader.tsx",
+    "components/creator-card.tsx",
+    "components/creator-form.tsx",
+    "components/creator-grid.tsx",
+    "components/creator-management.tsx",
+    "components/creator-selector.tsx",
+    "components/dots-ring.tsx",
+    "components/explore-app.tsx",
+    "components/favorite-count-badge.tsx",
+    "components/footer.tsx",
+    "components/image-skeleton.tsx",
+    "components/image-viewer-modal.tsx",
+    "components/providers/query-provider.tsx",
+    "components/seo/breadcrumbs.tsx",
+    "components/seo/faq-section.tsx",
+    "components/seo/indexnow-admin-card.tsx",
+    "components/seo/json-ld.tsx",
+    "components/sidebar.tsx",
+    "components/tag-combobox.tsx",
+    "components/theme-provider.tsx",
+    "components/ui/button.tsx",
+    "components/ui/cld-image.tsx",
+    "components/user-icon.tsx"
+  ],
+  "authentication": [
+    "app/(public)/login/page.tsx",
+    "app/api/auth/login/route.ts",
+    "app/api/auth/logout/route.ts",
+    "app/api/auth/register/route.ts",
+    "components/auth-form.tsx",
+    "lib/actions/auth-actions.ts",
+    "lib/auth-admin.ts"
+  ],
+  "api": [
+    "app/api/admin/celebrities/[id]/route.ts",
+    "app/api/admin/celebrities/route.ts",
+    "app/api/admin/creators/[id]/route.ts",
+    "app/api/admin/creators/route.ts",
+    "app/api/admin/indexnow/route.ts",
+    "app/api/admin/models/[id]/route.ts",
+    "app/api/admin/models/route.ts",
+    "app/api/admin/upload/route.ts",
+    "app/api/cron/sync-pornhub-ranks/route.ts",
+    "app/api/events/route.ts",
+    "app/api/images/related/route.ts",
+    "app/api/images/route.ts",
+    "app/api/models/[slug]/route.ts",
+    "app/api/models/route.ts",
+    "app/api/recommendations/route.ts",
+    "app/api/search/suggestions/route.ts"
+  ],
+  "queries (keys)": [
+    "lib/queries/categories.ts",
+    "lib/queries/keys.ts",
+    "lib/queries/images.ts",
+    "lib/queries/index.ts",
+    "lib/queries/related-images.ts",
+    "lib/queries/search.ts",
+    "lib/queries/models.ts",
+    "lib/queries/recommendations.ts"
+  ],
+  "test (env)": [
+    "test/admin-invalidation-wiring.test.ts",
+    "test/env.ts",
+    "test/cache-invalidation.test.ts",
+    "test/cache-keys.test.ts",
+    "test/cache-policy.test.ts",
+    "test/cache-store.test.ts",
+    "test/fake-redis.ts",
+    "test/react-query.test.ts"
+  ],
+  "cache (keys)": [
+    "lib/cache/http.ts",
+    "lib/cache/policy.ts",
+    "lib/cache/index.ts",
+    "lib/cache/keys.ts",
+    "lib/cache/logger.ts",
+    "lib/cache/redis.ts",
+    "lib/cache/store.ts",
+    "lib/cache/invalidate.ts"
+  ],
+  "database": [
+    "components/add-model-modal.tsx",
+    "components/model-card.tsx",
+    "components/model-form.tsx",
+    "components/model-gallery.tsx",
+    "components/model-grid.tsx",
+    "components/model-management.tsx",
+    "components/model-selector.tsx",
+    "lib/actions/model-actions.ts"
+  ],
+  "utilities": [
+    "lib/actions/image-actions.ts",
+    "lib/actions/taxonomy-actions.ts",
+    "lib/data/gallery-queries.ts",
+    "lib/data/public-gallery.ts",
+    "lib/event-buffer.ts",
+    "lib/hooks/use-dwell-tracker.ts",
+    "lib/hooks/use-favorite-counts.ts",
+    "lib/normalize.ts",
+    "lib/recommendation/types.ts",
+    "lib/search-history.ts",
+    "lib/seo/indexnow.ts",
+    "lib/supabase/client.ts",
+    "lib/supabase/public.ts",
+    "lib/supabase/server.ts",
+    "lib/utils.ts"
+  ],
+  ". (diversity)": [
+    "lib/recommendation/diversity.ts",
+    "recommendation-test.mjs"
+  ],
+  "services (pornhub-rank-sync)": [
+    "lib/services/pornhub-rank-sync.ts",
+    "scripts/sync-pornhub-ranks.ts"
+  ],
+  "config": [
+    "next-env.d.ts",
+    "next.config.mjs",
+    "postcss.config.mjs"
+  ],
+  "testing": [
+    "search-logic-test.mjs"
+  ]
+}
+```
+
+### .tokencap/constitution/api-contracts.yaml
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3858 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```yaml
+# API Contracts
+# TokenCap Constitution Engine
+
+CONST-API-001: /api/admin/celebrities public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/celebrities/route.ts
+
+CONST-API-002: /api/admin/celebrities/[id] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/celebrities/[id]/route.ts
+
+CONST-API-003: /api/admin/creators public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/creators/route.ts
+
+CONST-API-004: /api/admin/creators/[id] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/creators/[id]/route.ts
+
+CONST-API-005: /api/admin/indexnow public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/indexnow/route.ts
+
+CONST-API-006: /api/admin/models public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/route.ts
+
+CONST-API-007: /api/admin/models/[id] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/[id]/route.ts
+
+CONST-API-008: /api/admin/upload public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/upload/route.ts
+
+CONST-API-009: /api/auth/login public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/auth/login/route.ts
+
+CONST-API-010: /api/auth/logout public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/auth/logout/route.ts
+
+CONST-API-011: /api/auth/register public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/auth/register/route.ts
+
+CONST-API-012: /api/cron/sync-pornhub-ranks public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/cron/sync-pornhub-ranks/route.ts
+
+CONST-API-013: /api/events public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/events/route.ts
+
+CONST-API-014: /api/images/related public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/images/related/route.ts
+
+CONST-API-015: /api/images public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/images/route.ts
+
+CONST-API-016: /api/models public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/models/route.ts
+
+CONST-API-017: /api/models/[slug] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/models/[slug]/route.ts
+
+CONST-API-018: /api/recommendations public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/recommendations/route.ts
+
+CONST-API-019: /api/search/suggestions public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/search/suggestions/route.ts
+```
+
+### .tokencap/constitution/compliance-rules.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1141 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Compliance Rules
+
+> TokenCap Constitution Engine
+
+## 🔴 CONST-COMP-001 — CRITICAL
+
+**Payment processing (PCI-DSS) — all Stripe/payment code requires compliance review.**
+
+> **Why:** PCI-DSS requires that all payment card data handling meets security standards. Any change to payment flows must be reviewed.
+
+> **What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
+
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `components/add-model-modal.tsx`
+
+## 🔴 CONST-COMP-002 — CRITICAL
+
+**GDPR compliance — personal data handling must preserve user rights (consent, erasure, portability).**
+
+> **Why:** GDPR requires explicit consent for data collection, the right to erasure, and data portability. Removing these breaks legal compliance.
+
+> **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
+
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `components/footer.tsx`
+```
+
+### .tokencap/constitution/critical-flows.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 926 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Critical Flows
+
+> TokenCap Constitution Engine
+
+## 🔴 CONST-FLOW-001 — CRITICAL
+
+**Authentication Flow is repository-critical and must remain intact end-to-end.**
+
+> **Why:** Every protected page and authenticated feature depends on this flow working correctly.
+
+> **What breaks:** Users cannot log in. All authenticated features become unreachable. Sessions invalidated.
+
+*Files:* `app/(public)/login/page.tsx`, `app/api/auth/login/route.ts`, `app/api/auth/logout/route.ts`, `app/api/auth/register/route.ts`, `components/auth-form.tsx`
+
+## 🔴 CONST-FLOW-002 — CRITICAL
+
+**User Registration Flow must remain functional. New users must be able to create accounts.**
+
+> **Why:** Registration is the entry point for all new users. Breaking it stops user growth.
+
+> **What breaks:** New users cannot create accounts. User acquisition blocked.
+
+*Files:* `app/(public)/register/page.tsx`, `app/api/auth/register/route.ts`
+```
+
+### .tokencap/constitution/public-contracts.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 6659 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Public API Contracts
+
+> TokenCap Constitution Engine
+
+## 🟠 CONST-API-001 — HIGH
+
+**/api/admin/celebrities public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/celebrities/route.ts`
+
+## 🟠 CONST-API-002 — HIGH
+
+**/api/admin/celebrities/[id] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/celebrities/[id]/route.ts`
+
+## 🟠 CONST-API-003 — HIGH
+
+**/api/admin/creators public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/creators/route.ts`
+
+## 🟠 CONST-API-004 — HIGH
+
+**/api/admin/creators/[id] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/creators/[id]/route.ts`
+
+## 🟠 CONST-API-005 — HIGH
+
+**/api/admin/indexnow public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/indexnow/route.ts`
+
+## 🟠 CONST-API-006 — HIGH
+
+**/api/admin/models public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/route.ts`
+
+## 🟠 CONST-API-007 — HIGH
+
+**/api/admin/models/[id] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/[id]/route.ts`
+
+## 🟠 CONST-API-008 — HIGH
+
+**/api/admin/upload public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/upload/route.ts`
+
+## 🟠 CONST-API-009 — HIGH
+
+**/api/auth/login public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/auth/login/route.ts`
+
+## 🟠 CONST-API-010 — HIGH
+
+**/api/auth/logout public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/auth/logout/route.ts`
+
+## 🟠 CONST-API-011 — HIGH
+
+**/api/auth/register public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/auth/register/route.ts`
+
+## 🟠 CONST-API-012 — HIGH
+
+**/api/cron/sync-pornhub-ranks public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/cron/sync-pornhub-ranks/route.ts`
+
+## 🟠 CONST-API-013 — HIGH
+
+**/api/events public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/events/route.ts`
+
+## 🟠 CONST-API-014 — HIGH
+
+**/api/images/related public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/images/related/route.ts`
+
+## 🟠 CONST-API-015 — HIGH
+
+**/api/images public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/images/route.ts`
+
+## 🟠 CONST-API-016 — HIGH
+
+**/api/models public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/models/route.ts`
+
+## 🟠 CONST-API-017 — HIGH
+
+**/api/models/[slug] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/models/[slug]/route.ts`
+
+## 🟠 CONST-API-018 — HIGH
+
+**/api/recommendations public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/recommendations/route.ts`
+
+## 🟠 CONST-API-019 — HIGH
+
+**/api/search/suggestions public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/search/suggestions/route.ts`
+```
+
+### .tokencap/constitution/schema-invariants.yaml
+
+| Field | Value |
+| --- | --- |
+| Bytes | 600 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```yaml
+# Schema Invariants
+# TokenCap Constitution Engine
+
+CONST-SCHEMA-001: UNIQUE constraint on (user_id, image_id, event_type, event_date) must not be removed without data audit.
+  severity:   HIGH
+  confidence: 0.85
+  derivedFrom: recommendation-migration.sql
+
+CONST-SCHEMA-002: public(image_id, tag_id) primary key must not change type or be removed.
+  severity:   IMMUTABLE
+  confidence: 0.95
+  derivedFrom: supabase-schema.sql
+
+CONST-SCHEMA-003: UNIQUE constraint on (user_id, image_id) must not be removed without data audit.
+  severity:   HIGH
+  confidence: 0.85
+  derivedFrom: supabase-schema.sql
+```
+
+### .tokencap/constitution/security-boundaries.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1142 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Security Boundaries
+
+> TokenCap Constitution Engine
+
+## 🔴 CONST-SEC-001 — CRITICAL
+
+**Environment secrets must never be hardcoded in source files.**
+
+> **Why:** Secrets committed to source are exposed via version control history and repository access.
+
+> **What breaks:** Security breach. API keys, database credentials, and tokens compromised.
+
+*Files:* `app/api/admin/celebrities/route.ts`, `app/api/admin/celebrities/[id]/route.ts`, `app/api/admin/creators/route.ts`, `app/api/admin/creators/[id]/route.ts`
+
+## 🟠 CONST-SEC-002 — HIGH
+
+**Rate limiting must not be removed from public endpoints.**
+
+> **Why:** Rate limiting prevents brute-force attacks and denial-of-service.
+
+> **What breaks:** Brute-force login attacks. API abuse. Service degradation under load.
+
+*Files:* `app/api/events/route.ts`
+
+## 🔴 CONST-SEC-003 — CRITICAL
+
+**Environment variable files (.env) must never be committed to version control.**
+
+> **Why:** .env files contain secrets. Committing them exposes credentials to all repository users.
+
+> **What breaks:** All secrets in .env become public. Immediate security incident.
+
+*Files:* `.env.local`
+```
+
+### .tokencap/debug/notes.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 499 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Debug Notes
+
+<!-- Managed by TokenCap. Generated 2026-09-21T17:55:10.640Z. -->
+
+## Problem
+
+No active failure has been captured.
+
+## Error Logs
+
+```
+No captured error output is available.
+```
+
+## Stack Trace
+
+```
+No captured stack trace is available.
+```
+
+## Failed Tests
+
+- No captured failed tests.
+
+## Attempted Fixes
+
+- No attempted fixes captured in this debug session.
+
+## Suspected Files
+
+- No suspected files inferred yet.
+
+## Unresolved Questions
+
+- No unresolved questions inferred yet.
+```
+
+### .tokencap/graph/summary.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 11738 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Project Graph
+
+Generated: 9/21/2026, 11:24:59 PM
+
+> **Language Support Note**: The graph only parses JS/TS imports
+> (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
+> (Python, Go, Rust, etc.) appear as isolated nodes with no edges.
+
+## Changed Files
+
+_No changed files detected, or Git is unavailable._
+
+## File Relationships
+
+lib/cache/http.ts
+→ lib/cache/policy.ts
+
+lib/cache/index.ts
+→ lib/cache/keys.ts
+→ lib/cache/logger.ts
+→ lib/cache/policy.ts
+→ lib/cache/redis.ts
+→ lib/cache/store.ts
+
+lib/cache/invalidate.ts
+→ lib/cache/index.ts
+→ lib/cache/keys.ts
+
+lib/cache/redis.ts
+→ lib/cache/logger.ts
+→ lib/cache/store.ts
+
+lib/cache/store.ts
+→ lib/cache/keys.ts
+→ lib/cache/logger.ts
+→ lib/cache/policy.ts
+
+lib/queries/categories.ts
+→ lib/queries/keys.ts
+
+lib/queries/images.ts
+→ lib/queries/keys.ts
+
+lib/queries/index.ts
+⇒ lib/queries/keys.ts
+⇒ lib/queries/related-images.ts
+⇒ lib/queries/search.ts
+⇒ lib/queries/models.ts
+⇒ lib/queries/categories.ts
+⇒ lib/queries/images.ts
+⇒ lib/queries/recommendations.ts
+
+lib/queries/models.ts
+→ lib/queries/keys.ts
+
+lib/queries/recommendations.ts
+→ lib/queries/keys.ts
+
+lib/queries/related-images.ts
+→ lib/queries/keys.ts
+
+lib/queries/search.ts
+→ lib/queries/keys.ts
+
+recommendation-test.mjs
+→ lib/recommendation/diversity.ts
+
+scripts/sync-pornhub-ranks.ts
+→ lib/services/pornhub-rank-sync.ts
+
+test/admin-invalidation-wiring.test.ts
+→ test/env.ts
+
+test/cache-invalidation.test.ts
+→ test/env.ts
+
+test/cache-keys.test.ts
+→ test/env.ts
+
+test/cache-policy.test.ts
+→ test/env.ts
+
+test/cache-store.test.ts
+→ test/env.ts
+→ test/fake-redis.ts
+
+test/react-query.test.ts
+→ test/env.ts
+
+## Important Nodes
+
+- lib/hooks/use-dwell-tracker.ts — hook
+- lib/hooks/use-favorite-counts.ts — hook
+- test/admin-invalidation-wiring.test.ts — test
+- test/cache-invalidation.test.ts — test
+- test/cache-keys.test.ts — test
+- test/cache-policy.test.ts — test
+- test/cache-store.test.ts — test
+- test/react-query.test.ts — test
+- app/(public)/categories/[slug]/page.tsx — route
+- app/(public)/categories/page.tsx — route
+- app/(public)/celebrities/page.tsx — route
+- app/(public)/celebrity/[slug]/page.tsx — route
+- app/(public)/celebrity/page.tsx — route
+- app/(public)/creator/[slug]/page.tsx — route
+- app/(public)/creator/page.tsx — route
+- app/(public)/creators/page.tsx — route
+- app/(public)/favorites/page.tsx — route
+- app/(public)/login/page.tsx — route
+- app/(public)/page.tsx — route
+- app/(public)/photo/[id]/page.tsx — route
+- app/(public)/pornstar/page.tsx — route
+- app/(public)/register/page.tsx — route
+- app/(public)/tags/[slug]/page.tsx — route
+- app/(public)/tags/page.tsx — route
+- app/admin/bulk-upload/page.tsx — route
+- app/admin/categories/page.tsx — route
+- app/admin/celebrities/page.tsx — route
+- app/admin/creators/page.tsx — route
+- app/admin/images/page.tsx — route
+- app/admin/layout.tsx — route
+- app/admin/page.tsx — route
+- app/admin/pornstars/page.tsx — route
+- app/admin/tags/page.tsx — route
+- app/admin/upload/page.tsx — route
+- app/layout.tsx — route
+- app/api/admin/celebrities/[id]/route.ts — api
+- app/api/admin/celebrities/route.ts — api
+- app/api/admin/creators/[id]/route.ts — api
+- app/api/admin/creators/route.ts — api
+- app/api/admin/indexnow/route.ts — api
+- app/api/admin/upload/route.ts — api
+- app/api/auth/login/route.ts — api
+- app/api/auth/logout/route.ts — api
+- app/api/auth/register/route.ts — api
+- app/api/cron/sync-pornhub-ranks/route.ts — api
+- app/api/events/route.ts — api
+- app/api/images/related/route.ts — api
+- app/api/images/route.ts — api
+- app/api/recommendations/route.ts — api
+- app/api/search/suggestions/route.ts — api
+- app/(public)/categories/[slug]/loading.tsx — component
+- app/(public)/categories/loading.tsx — component
+- app/(public)/celebrity/[slug]/loading.tsx — component
+- app/(public)/celebrity/loading.tsx — component
+- app/(public)/creator/[slug]/loading.tsx — component
+- app/(public)/creator/loading.tsx — component
+- app/(public)/favorites/loading.tsx — component
+- app/(public)/loading.tsx — component
+- app/(public)/pornstar/loading.tsx — component
+- app/not-found.tsx — component
+- components/add-celebrity-modal.tsx — component
+- components/add-creator-modal.tsx — component
+- components/add-model-modal.tsx — component
+- components/admin-categories.tsx — component
+- components/admin-images.tsx — component
+- components/admin-tags.tsx — component
+- components/age-gate.tsx — component
+- components/auth-form.tsx — component
+- components/bulk-uploader.tsx — component
+- components/celebrity-card.tsx — component
+- components/celebrity-form.tsx — component
+- components/celebrity-grid.tsx — component
+- components/celebrity-management.tsx — component
+- components/celebrity-selector.tsx — component
+- components/cloudinary-uploader.tsx — component
+- components/creator-card.tsx — component
+- components/creator-form.tsx — component
+- components/creator-grid.tsx — component
+- components/creator-management.tsx — component
+- components/creator-selector.tsx — component
+- components/dots-ring.tsx — component
+- components/explore-app.tsx — component
+- components/favorite-count-badge.tsx — component
+- components/footer.tsx — component
+- components/image-skeleton.tsx — component
+- components/image-viewer-modal.tsx — component
+- components/model-card.tsx — component
+- components/model-form.tsx — component
+- components/model-gallery.tsx — component
+- components/model-grid.tsx — component
+- components/model-management.tsx — component
+- components/model-selector.tsx — component
+- components/providers/query-provider.tsx — component
+- components/seo/breadcrumbs.tsx — component
+- components/seo/faq-section.tsx — component
+- components/seo/indexnow-admin-card.tsx — component
+- components/seo/json-ld.tsx — component
+- components/sidebar.tsx — component
+- components/tag-combobox.tsx — component
+- components/theme-provider.tsx — component
+- components/ui/button.tsx — component
+- components/ui/cld-image.tsx — component
+- components/user-icon.tsx — component
+- original-explore.tsx — component
+- lib/services/pornhub-rank-sync.ts — service
+- app/(public)/models/[slug]/loading.tsx — database
+- app/(public)/models/[slug]/page.tsx — database
+- app/(public)/models/loading.tsx — database
+- app/(public)/models/page.tsx — database
+- app/admin/models/page.tsx — database
+- app/api/admin/models/[id]/route.ts — database
+- app/api/admin/models/route.ts — database
+- app/api/models/[slug]/route.ts — database
+- app/api/models/route.ts — database
+- next.config.mjs — config
+- postcss.config.mjs — config
+
+## All Scanned Files
+
+Total: 165 JS/TS files scanned.
+
+### 🛣️ Route (27)
+
+- app/(public)/categories/[slug]/page.tsx
+- app/(public)/categories/page.tsx
+- app/(public)/celebrities/page.tsx
+- app/(public)/celebrity/[slug]/page.tsx
+- app/(public)/celebrity/page.tsx
+- app/(public)/creator/[slug]/page.tsx
+- app/(public)/creator/page.tsx
+- app/(public)/creators/page.tsx
+- app/(public)/favorites/page.tsx
+- app/(public)/login/page.tsx
+- app/(public)/page.tsx
+- app/(public)/photo/[id]/page.tsx
+- app/(public)/pornstar/page.tsx
+- app/(public)/register/page.tsx
+- app/(public)/tags/[slug]/page.tsx
+- app/(public)/tags/page.tsx
+- app/admin/bulk-upload/page.tsx
+- app/admin/categories/page.tsx
+- app/admin/celebrities/page.tsx
+- app/admin/creators/page.tsx
+- app/admin/images/page.tsx
+- app/admin/layout.tsx
+- app/admin/page.tsx
+- app/admin/pornstars/page.tsx
+- app/admin/tags/page.tsx
+- app/admin/upload/page.tsx
+- app/layout.tsx
+
+### 🔌 Api (15)
+
+- app/api/admin/celebrities/[id]/route.ts
+- app/api/admin/celebrities/route.ts
+- app/api/admin/creators/[id]/route.ts
+- app/api/admin/creators/route.ts
+- app/api/admin/indexnow/route.ts
+- app/api/admin/upload/route.ts
+- app/api/auth/login/route.ts
+- app/api/auth/logout/route.ts
+- app/api/auth/register/route.ts
+- app/api/cron/sync-pornhub-ranks/route.ts
+- app/api/events/route.ts
+- app/api/images/related/route.ts
+- app/api/images/route.ts
+- app/api/recommendations/route.ts
+- app/api/search/suggestions/route.ts
+
+### 🧩 Component (54)
+
+- app/(public)/categories/[slug]/loading.tsx
+- app/(public)/categories/loading.tsx
+- app/(public)/celebrity/[slug]/loading.tsx
+- app/(public)/celebrity/loading.tsx
+- app/(public)/creator/[slug]/loading.tsx
+- app/(public)/creator/loading.tsx
+- app/(public)/favorites/loading.tsx
+- app/(public)/loading.tsx
+- app/(public)/pornstar/loading.tsx
+- app/not-found.tsx
+- components/add-celebrity-modal.tsx
+- components/add-creator-modal.tsx
+- components/add-model-modal.tsx
+- components/admin-categories.tsx
+- components/admin-images.tsx
+- components/admin-tags.tsx
+- components/age-gate.tsx
+- components/auth-form.tsx
+- components/bulk-uploader.tsx
+- components/celebrity-card.tsx
+- components/celebrity-form.tsx
+- components/celebrity-grid.tsx
+- components/celebrity-management.tsx
+- components/celebrity-selector.tsx
+- components/cloudinary-uploader.tsx
+- components/creator-card.tsx
+- components/creator-form.tsx
+- components/creator-grid.tsx
+- components/creator-management.tsx
+- components/creator-selector.tsx
+- components/dots-ring.tsx
+- components/explore-app.tsx
+- components/favorite-count-badge.tsx
+- components/footer.tsx
+- components/image-skeleton.tsx
+- components/image-viewer-modal.tsx
+- components/model-card.tsx
+- components/model-form.tsx
+- components/model-gallery.tsx
+- components/model-grid.tsx
+- components/model-management.tsx
+- components/model-selector.tsx
+- components/providers/query-provider.tsx
+- components/seo/breadcrumbs.tsx
+- components/seo/faq-section.tsx
+- components/seo/indexnow-admin-card.tsx
+- components/seo/json-ld.tsx
+- components/sidebar.tsx
+- components/tag-combobox.tsx
+- components/theme-provider.tsx
+- components/ui/button.tsx
+- components/ui/cld-image.tsx
+- components/user-icon.tsx
+- original-explore.tsx
+
+### ⚙️ Service (1)
+
+- lib/services/pornhub-rank-sync.ts
+
+### 🗄️ Database (9)
+
+- app/(public)/models/[slug]/loading.tsx
+- app/(public)/models/[slug]/page.tsx
+- app/(public)/models/loading.tsx
+- app/(public)/models/page.tsx
+- app/admin/models/page.tsx
+- app/api/admin/models/[id]/route.ts
+- app/api/admin/models/route.ts
+- app/api/models/[slug]/route.ts
+- app/api/models/route.ts
+
+### 🔧 Config (2)
+
+- next.config.mjs
+- postcss.config.mjs
+
+### 📄 Unknown (49)
+
+- .github/workflows/sync-pornhub-ranks.yml
+- app/manifest.ts
+- app/robots.ts
+- app/sitemap.ts
+- check-users.ts
+- lib/actions/auth-actions.ts
+- lib/actions/image-actions.ts
+- lib/actions/model-actions.ts
+- lib/actions/taxonomy-actions.ts
+- lib/auth-admin.ts
+- lib/cache/http.ts
+- lib/cache/index.ts
+- lib/cache/invalidate.ts
+- lib/cache/keys.ts
+- lib/cache/logger.ts
+- lib/cache/policy.ts
+- lib/cache/redis.ts
+- lib/cache/store.ts
+- lib/data/gallery-queries.ts
+- lib/data/public-gallery.ts
+- lib/event-buffer.ts
+- lib/normalize.ts
+- lib/queries/categories.ts
+- lib/queries/images.ts
+- lib/queries/index.ts
+- lib/queries/keys.ts
+- lib/queries/models.ts
+- lib/queries/recommendations.ts
+- lib/queries/related-images.ts
+- lib/queries/search.ts
+- lib/recommendation/diversity.ts
+- lib/recommendation/types.ts
+- lib/search-history.ts
+- lib/seo/indexnow.ts
+- lib/supabase/client.ts
+- lib/supabase/public.ts
+- lib/supabase/server.ts
+- lib/utils.ts
+- next-env.d.ts
+- pnpm-workspace.yaml
+- proxy.ts
+- recommendation-test.mjs
+- scripts/cron-weekly-sync.ts
+- scripts/indexnow-submit.mjs
+- scripts/sync-pornhub-ranks.ts
+- search-logic-test.mjs
+- test/env.ts
+- test/fake-redis.ts
+- verify-fix.cjs
+```
+
+### .tokencap/memory/current.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 595 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Memory
+
+Generated: September 21, 2026 at 11:25 PM
+
+**Branch:** `main`
+
+## Current Task
+
+Working on `main` with 3 uncommitted files:
+- AGENTS.md
+- CLAUDE.md
+- .tokencap/
+
+## Developer Intent
+
+Not inferred from local repository evidence.
+
+## Known Issues
+
+- No failing test output or TODO/FIXME markers detected.
+
+## Constraints
+
+- No additional constraints inferred.
+
+## Decisions Made
+
+- No decisions inferred from the current repository state.
+
+## Recent Changed Files
+
+- AGENTS.md
+- CLAUDE.md
+- .tokencap/
+
+## Next Steps
+
+- Review the changed files and recent commits listed above.
+```
+
+### .tokencap/memory/dev-notes.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1270 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Notes
+
+<!-- Managed by TokenCap. Generated 2026-09-21T17:55:10.639Z. -->
+
+## Current Task
+
+Working on `main` with 3 uncommitted files:
+- AGENTS.md
+- CLAUDE.md
+- .tokencap/
+
+## Developer Intent
+
+Not inferred from local repository evidence.
+
+## Known Issues
+
+- No failing test output or TODO/FIXME markers detected.
+
+## Recent Commits
+
+- 704b85c feat: add creator management pages, admin upload tools, and related components
+- 8b5dede feat: add public directory pages for celebrities and pornstars
+- 9a008f1 feat: add admin dashboard management panels, public celebrity pages, and backend data queries
+- c347116 feat: add pornstar directory page, model grid, and model card components
+- 5a8eaae feat: add automated weekly Pornhub rank synchronization service and cron jobs
+- d9d4b94 feat: add pornstar directory page, model components, and Pornhub ranking synchronization tools
+- 34d8c96 feat: add model and pornstar directory pages, layout components, and sitemap
+- 8686838 feat: add photo exploration app, image viewer modal, and gallery components
+
+## Constraints
+
+- No additional constraints inferred.
+
+## Decisions Made
+
+- No decisions inferred from the current repository state.
+
+## Next Steps
+
+- Review the changed files and recent commits listed above.
+```
+
+### .tokencap/savings.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1212 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "baseline": {
+    "tokens": 327779,
+    "dollars": 0.819448
+  },
+  "actual": {
+    "tokens": 62836,
+    "dollars": 0.15709
+  },
+  "savings": {
+    "tokens": 264943,
+    "dollars": 0.662358,
+    "percent": 80.8
+  },
+  "generatedAt": "2026-09-21T17:54:59.232Z",
+  "profile": "balanced",
+  "stats": {
+    "version": 2,
+    "runCount": 1,
+    "totalTokensSaved": 264943,
+    "lastBuildSavings": 264943,
+    "lastBuildAt": "2026-09-21T17:54:59.232Z",
+    "notifiedMilestones": [
+      50000,
+      100000,
+      200000
+    ],
+    "newMilestones": [
+      50000,
+      100000,
+      200000
+    ],
+    "notice": "TokenCap has saved 264,943 context tokens across 1 builds.",
+    "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
+    "tokenizerProfile": "tokencap-estimate-v1",
+    "runs": [
+      {
+        "generatedAt": "2026-09-21T17:54:59.232Z",
+        "profile": "balanced",
+        "baselineTokens": 327779,
+        "snapshotTokens": 62836,
+        "savedTokens": 264943,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      }
+    ]
+  }
+}
+```
+
+### .tokencap/stats.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 850 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "version": 2,
+  "runCount": 1,
+  "totalTokensSaved": 264943,
+  "lastBuildSavings": 264943,
+  "lastBuildAt": "2026-09-21T17:54:59.232Z",
+  "notifiedMilestones": [
+    50000,
+    100000,
+    200000
+  ],
+  "newMilestones": [
+    50000,
+    100000,
+    200000
+  ],
+  "notice": "TokenCap has saved 264,943 context tokens across 1 builds.",
+  "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
+  "tokenizerProfile": "tokencap-estimate-v1",
+  "runs": [
+    {
+      "generatedAt": "2026-09-21T17:54:59.232Z",
+      "profile": "balanced",
+      "baselineTokens": 327779,
+      "snapshotTokens": 62836,
+      "savedTokens": 264943,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    }
+  ]
+}
+```
+
 ### .vercel/project.json
 
 | Field | Value |
@@ -1684,6 +5626,208 @@ jobs:
   "scss.lint.unknownAtRules": "ignore",
   "less.lint.unknownAtRules": "ignore"
 }
+```
+
+### AGENTS.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 818 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Start Here
+
+Project intelligence is generated locally in `.tokencap/`.
+
+1. Read `.tokencap/agent/START_HERE.md`.
+2. Use `.tokencap/agent/allowed-context.json` to find task-relevant files.
+3. Use the connected TokenCap MCP server for overview, search, impact, memory, and debug context.
+4. Do not scan the repository broadly unless the generated context is insufficient.
+
+## Persistent project context
+
+This project uses the agent-context MCP server. At session start, call
+`get_context` (no arguments) to orient yourself. When you make or the user
+confirms a significant architectural/technical decision, call
+`record_decision`. Persist gotchas and conventions with `record_note`.
+Human-curated ground truth lives in ai_context/project.md and
+ai_context/constraints.md — read them, never contradict them.
+```
+
+### ai_context/constraints.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1397 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Constraints
+
+<!-- Human-curated. The agent-context server reads this file and never writes it. -->
+
+## Hard rules
+
+1. **Secret Isolation**: Never expose `SUPABASE_SERVICE_ROLE_KEY`, `CLOUDINARY_API_SECRET`, or `ADMIN_USER_ID` to the browser. Never create `NEXT_PUBLIC_ADMIN_USER_ID`.
+2. **Server-Only Containment**: Any file using private server keys/tokens MUST import `'server-only'`.
+3. **No Legacy Middleware**: Do not create or edit `middleware.ts`. Next.js 16 uses `proxy.ts`.
+4. **Normalized Tags**: Never store tags as comma-separated strings on the `images` table. Always use `images` → `image_tags` → `tags`.
+5. **Admin RBAC Verification**: Admin privileges must be validated server-side using the authenticated user session (`auth.uid() === ADMIN_USER_ID`).
+6. **Compensating Rollbacks**: Always destroy Cloudinary uploads if the subsequent Supabase record insertion fails.
+7. **Cache Privacy**: Never store user-specific state (`is_favorited`, auth state) in public Redis cache keys.
+
+## Good practices
+
+1. **Keyset Pagination**: Use cursor-based pagination `(created_at, id)` instead of `OFFSET` for gallery feeds.
+2. **Versioned Cache Keys**: Prefix Redis cache keys with schema versions (e.g. `v1:feed:...`).
+3. **Smallest Correct Change**: Inspect before modifying, reuse existing utilities in `lib/`, and avoid adding third-party dependencies without explicit user request.
+```
+
+### ai_context/decisions/0001-admin-pornhub-ranking-synchronization.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 600 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# 0001. Admin Pornhub Ranking Synchronization
+
+- Date: 2026-09-22
+- Status: accepted
+
+## Context
+
+Admin needs a 1-click button to sync pornstar rankings with Pornhub and immediately see updated ranks.
+
+## Decision
+
+Create POST /api/admin/models/sync-ranks with admin session validation, add Sync Rankings button and PH Rank column in ModelManagement table, and add a PornstarRankSyncCard in the main admin dashboard.
+
+## Consequences
+
+Rankings can be triggered anytime by authenticated admins, automatically updating Supabase and revalidating Next.js cache paths (/pornstar, /models, /admin/models).
+```
+
+### ai_context/INDEX.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 353 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+<!-- AUTO-GENERATED by agent-context-mcp. Do not edit by hand. -->
+# AI Context Index — my-project
+
+Updated: 2026-09-22
+
+## Core documents
+- project.md — Project: GoonerHub
+- constraints.md — Constraints
+- memory.md — 1 convention
+
+## Decisions (1)
+- 0001 — Admin Pornhub Ranking Synchronization (2026-09-22)
+
+## Plans (0)
+- none recorded yet
+```
+
+### ai_context/memory.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 341 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Project memory
+
+## Conventions
+
+- (2026-09-22) Pornstar rankings can be triggered in the Admin UI via POST /api/admin/models/sync-ranks, which checks server-side admin credentials, queries Pornhub with polite rate-limiting, falls back gracefully to lib/data/pornhub-top100-seed.json, and revalidates /pornstar, /models, and /admin/models.
+```
+
+### ai_context/project.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1390 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Project: GoonerHub
+
+<!-- Human-curated. The agent-context server reads this file and never writes it. -->
+
+A media browsing, curation, and community platform built with Next.js 16 (React 19), Supabase (PostgreSQL, Auth, Realtime), Upstash Redis (Cache-Aside), and Cloudinary (Media Storage & Transformations).
+
+## Architecture
+
+- **Frontend**: Next.js 16 App Router, React 19, Tailwind CSS v4, Base UI / Radix.
+- **Routing & Guarding**: `proxy.ts` handles cookie refreshes and admin route authorization.
+- **Database & Auth**: Supabase PostgreSQL with strict Row Level Security (RLS), stored procedures (`toggle_favorite`, `sync_favorites_count`), and trigger-based count synchronization.
+- **Cache Layer**: Upstash Redis cache-aside caching with versioned keys (`v1:feed:...`) for public gallery and metadata.
+- **Storage**: Cloudinary for responsive image optimization, CDN delivery, and transformations.
+
+## Glossary
+
+- **Public Client (`createPublicClient`)**: Supabase client using anon key without cookies; deterministic, cacheable queries.
+- **Server Client (`createClient`)**: Supabase client using user session cookies for authenticated user actions.
+- **Admin Client (`createAdminClient`)**: Supabase client with service_role key; bypasses RLS for system tasks.
+- **Compensating Rollback**: Cleanup of Cloudinary assets if the corresponding Supabase insert fails during upload.
+```
+
+### alt-text-migration.sql
+
+| Field | Value |
+| --- | --- |
+| Bytes | 580 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```sql
+-- =============================================================
+-- Alt Text Migration for SEO Ranking
+-- Adds alt_text column to public.images for search engine optimization
+-- Safe to re-run: uses IF NOT EXISTS
+-- =============================================================
+
+do $$
+begin
+    if not exists (
+        select 1 from information_schema.columns
+        where table_schema = 'public'
+          and table_name   = 'images'
+          and column_name  = 'alt_text'
+    ) then
+        alter table public.images
+            add column alt_text text;
+    end if;
+end;
+$$;
 ```
 
 ### app/(public)/categories/[slug]/loading.tsx
@@ -1766,13 +5910,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: `https://gooner-hub.vercel.app/categories/${slug}`,
+      canonical: `https://www.hotpicshub.online/categories/${slug}`,
     },
     openGraph: {
       title,
       description,
       type: 'website',
-      url: `https://gooner-hub.vercel.app/categories/${slug}`,
+      url: `https://www.hotpicshub.online/categories/${slug}`,
       images: [
         {
           url: imageUrl,
@@ -1850,43 +5994,43 @@ export default async function CategoryPage({ params }: Props) {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': `https://gooner-hub.vercel.app/categories/${slug}#webpage`,
-        url: `https://gooner-hub.vercel.app/categories/${slug}`,
+        '@id': `https://www.hotpicshub.online/categories/${slug}#webpage`,
+        url: `https://www.hotpicshub.online/categories/${slug}`,
         name: `${category.name} Porn Pics - Free ${category.name} Sex Photos & Nude Images | GoonerHub`,
         description: `Browse the best ${category.name} porn pics and high-resolution sex photos for free on GoonerHub.`,
         breadcrumb: {
-          '@id': `https://gooner-hub.vercel.app/categories/${slug}#breadcrumb`,
+          '@id': `https://www.hotpicshub.online/categories/${slug}#breadcrumb`,
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `https://gooner-hub.vercel.app/categories/${slug}#breadcrumb`,
+        '@id': `https://www.hotpicshub.online/categories/${slug}#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Categories',
-            item: 'https://gooner-hub.vercel.app/categories',
+            item: 'https://www.hotpicshub.online/categories',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: category.name,
-            item: `https://gooner-hub.vercel.app/categories/${slug}`,
+            item: `https://www.hotpicshub.online/categories/${slug}`,
           },
         ],
       },
       {
         '@type': 'ImageGallery',
-        '@id': `https://gooner-hub.vercel.app/categories/${slug}#gallery`,
+        '@id': `https://www.hotpicshub.online/categories/${slug}#gallery`,
         name: `${category.name} Gallery`,
-        url: `https://gooner-hub.vercel.app/categories/${slug}`,
+        url: `https://www.hotpicshub.online/categories/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${category.name} porn photo`,
@@ -2073,13 +6217,13 @@ export const metadata: Metadata = {
   title: 'Top Porn Categories & Nude Image Galleries',
   description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/categories',
+    canonical: 'https://www.hotpicshub.online/categories',
   },
   openGraph: {
     title: 'Top Porn Categories & Nude Image Galleries | GoonerHub',
     description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/categories',
+    url: 'https://www.hotpicshub.online/categories',
     images: [
       {
         url: '/og-image.png',
@@ -2119,29 +6263,29 @@ export default async function CategoriesPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/categories#webpage',
-        url: 'https://gooner-hub.vercel.app/categories',
+        '@id': 'https://www.hotpicshub.online/categories#webpage',
+        url: 'https://www.hotpicshub.online/categories',
         name: 'GoonerHub Categories: Find your Favorite Image Category',
         description: 'Explore all image categories on GoonerHub. Find your favorite models, themes, and curated high-definition galleries.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/categories#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/categories#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/categories#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/categories#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Categories',
-            item: 'https://gooner-hub.vercel.app/categories',
+            item: 'https://www.hotpicshub.online/categories',
           },
         ],
       },
@@ -2347,13 +6491,13 @@ export const metadata: Metadata = {
   title: 'Celebrities - Hot & sexy Photos',
   description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/celebrity',
+    canonical: 'https://www.hotpicshub.online/celebrity',
   },
   openGraph: {
     title: 'Celebrities - Hot & sexy Photos | GoonerHub',
     description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/celebrity',
+    url: 'https://www.hotpicshub.online/celebrity',
     images: [
       {
         url: '/og-image.png',
@@ -2404,29 +6548,29 @@ export default async function CelebrityDirectoryPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/celebrity#webpage',
-        url: 'https://gooner-hub.vercel.app/celebrity',
+        '@id': 'https://www.hotpicshub.online/celebrity#webpage',
+        url: 'https://www.hotpicshub.online/celebrity',
         name: 'GoonerHub Celebrities: All Famous Celebrity Nude Galleries & Profiles',
         description: 'Discover famous celebrities on GoonerHub with high-definition photo sets, leaked pics, and profiles.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/celebrity#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/celebrity#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/celebrity#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/celebrity#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Celebrities',
-            item: 'https://gooner-hub.vercel.app/celebrity',
+            item: 'https://www.hotpicshub.online/celebrity',
           },
         ],
       },
@@ -2540,13 +6684,13 @@ export const metadata: Metadata = {
   title: 'Content Creators - Hot & sexy Photos',
   description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of popular content creators in full HD on GoonerHub.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/creator',
+    canonical: 'https://www.hotpicshub.online/creator',
   },
   openGraph: {
     title: 'Content Creators - Hot & sexy Photos | GoonerHub',
     description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of popular content creators in full HD on GoonerHub.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/creator',
+    url: 'https://www.hotpicshub.online/creator',
     images: [
       {
         url: '/og-image.png',
@@ -2597,29 +6741,29 @@ export default async function CreatorDirectoryPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/creator#webpage',
-        url: 'https://gooner-hub.vercel.app/creator',
+        '@id': 'https://www.hotpicshub.online/creator#webpage',
+        url: 'https://www.hotpicshub.online/creator',
         name: 'GoonerHub Creators: All Famous Content Creator Nude Galleries & Profiles',
         description: 'Discover popular content creators on GoonerHub with high-definition photo sets, leaked pics, and profiles.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/creator#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/creator#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/creator#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/creator#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Creators',
-            item: 'https://gooner-hub.vercel.app/creator',
+            item: 'https://www.hotpicshub.online/creator',
           },
         ],
       },
@@ -2931,7 +7075,7 @@ export default function ModelsPage() {
 
 | Field | Value |
 | --- | --- |
-| Bytes | 3953 |
+| Bytes | 7303 |
 | Score | 0 |
 | Why | context |
 | Status | Full content |
@@ -2941,12 +7085,32 @@ export default function ModelsPage() {
 import { ExploreApp } from '@/components/explore-app'
 import { createClient } from '@/lib/supabase/server'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { getPersonalizedFirstPage } from '@/lib/recommendation/personalized-feed'
+import { mergePersonalizedFeed } from '@/lib/recommendation/feed-merge'
+import type { FormattedRecommendation } from '@/lib/recommendation/types'
+import type { GalleryImage } from '@/components/explore-app'
 
 
-import { getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
+import { getGalleryImages, getCategoryList, getPublishedImageCount } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
+
+/**
+ * Recommendation guard (perf escape hatch).
+ *
+ * The unscoped feed renders *every* published image, so when the catalog is
+ * small the engine can only re-order what is already on screen — it cannot add
+ * anything the visitor does not already have. Setting this to `true` skips the
+ * `/api/recommendations` request entirely in that case: one less query per
+ * home-page view, at the cost of an un-personalized feed order.
+ *
+ * It is `false` by default because skipping the request also skips the
+ * re-ordering that makes the recommendations useful. Remove the guard (or flip
+ * this flag) once the catalog outgrows a single page of the feed, where the
+ * engine starts contributing genuinely new images as well.
+ */
+const SKIP_RECOMMENDATIONS_WHEN_FEED_COVERS_CATALOG = false
 
 export const metadata: Metadata = {
   title: {
@@ -2954,12 +7118,12 @@ export const metadata: Metadata = {
   },
   description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/',
+    canonical: 'https://www.hotpicshub.online/',
   },
   openGraph: {
     title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
     description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
-    url: 'https://gooner-hub.vercel.app/',
+    url: 'https://www.hotpicshub.online/',
   },
 }
 
@@ -2984,12 +7148,13 @@ export default async function Page() {
   }
 
   // Format images for the frontend
-  const formattedImages = images.map((img) => {
+  const formattedImages: GalleryImage[] = images.map((img) => {
     const cat = Array.isArray(img.category) ? img.category[0] : img.category
     const mdl = Array.isArray(img.model) ? img.model[0] : img.model
     return {
       id: img.id,
       title: img.title,
+      alt_text: (img as any).alt_text || undefined,
       description: img.description || '',
       category: cat?.name || 'Uncategorized',
       category_slug: cat?.slug || undefined,
@@ -2998,42 +7163,81 @@ export default async function Page() {
       src: img.image_url,
       ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       favorites_count: img.favorites_count ?? 0,
+      width: img.width ?? undefined,
+      height: img.height ?? undefined,
     }
   })
 
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)
 
+  // ── Recommendation guard ───────────────────────────────────────────
+  // When this render already covers the whole published catalog the engine can
+  // only re-order on-screen content, so the request is pointless *if* you want
+  // the perf back (see the flag above). The count is cached, and it is only
+  // fetched when the guard is actually switched on, so the default path pays
+  // nothing extra.
+  let feedCoversCatalog = false
+  if (SKIP_RECOMMENDATIONS_WHEN_FEED_COVERS_CATALOG) {
+    try {
+      feedCoversCatalog = images.length >= (await getPublishedImageCount())
+    } catch {
+      // A failed count must never break or de-personalize the feed.
+      feedCoversCatalog = false
+    }
+  }
+
+  // ── Server-side personalization (Step 2) ─────────────────────────
+  // For a signed-in user with engagement history, rank the first page with the
+  // same engine the JSON endpoint uses and fold it into the feed *before*
+  // render, so the HTML itself is personalized — no post-hydration reflow, no
+  // extra client fetch. Anything can fail here (cold-start, Redis, DB); every
+  // failure path just leaves the organic order untouched.
+  let personalizedImages: FormattedRecommendation[] | null = null
+  if (user && !feedCoversCatalog) {
+    personalizedImages = await getPersonalizedFirstPage(user.id, 24)
+  }
+
+  // The ranked items are merged in with the same reserved-slot merge the client
+  // used in Step 1, so the order in the HTML already matches what the client
+  // would produce. With the first page ranked here, the client no longer needs
+  // to fetch or re-rank: `personalizedFeed={false}` (below) disables both, and
+  // the component's Step-1 client merge remains the path for any future page
+  // that renders without a server-ranked feed.
+  const initialImages = personalizedImages
+    ? mergePersonalizedFeed<GalleryImage>(formattedImages, personalizedImages)
+    : formattedImages
+
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': 'https://gooner-hub.vercel.app/#website',
-        url: 'https://gooner-hub.vercel.app/',
+        '@id': 'https://www.hotpicshub.online/#website',
+        url: 'https://www.hotpicshub.online/',
         name: 'GoonerHub',
         description: 'Free Images of Your Favorite Model - XXX, Sexy, Hot',
         potentialAction: {
           '@type': 'SearchAction',
           target: {
             '@type': 'EntryPoint',
-            urlTemplate: 'https://gooner-hub.vercel.app/?q={search_term_string}',
+            urlTemplate: 'https://www.hotpicshub.online/?q={search_term_string}',
           },
           'query-input': 'required name=search_term_string',
         },
       },
       {
         '@type': 'Organization',
-        '@id': 'https://gooner-hub.vercel.app/#organization',
+        '@id': 'https://www.hotpicshub.online/#organization',
         name: 'GoonerHub',
-        url: 'https://gooner-hub.vercel.app/',
-        logo: 'https://gooner-hub.vercel.app/icon.png',
+        url: 'https://www.hotpicshub.online/',
+        logo: 'https://www.hotpicshub.online/icon.png',
       },
       {
         '@type': 'ImageGallery',
-        '@id': 'https://gooner-hub.vercel.app/#gallery',
+        '@id': 'https://www.hotpicshub.online/#gallery',
         name: 'GoonerHub Image Gallery',
-        url: 'https://gooner-hub.vercel.app/',
+        url: 'https://www.hotpicshub.online/',
         description: 'Curated high definition gallery of models and themes',
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
@@ -3049,11 +7253,11 @@ export default async function Page() {
     <>
       <JsonLd data={websiteJsonLd} />
       <ExploreApp 
-        initialImages={formattedImages} 
+        initialImages={initialImages} 
         initialFavorites={favorites}
         isLoggedIn={!!user}
         initialCategories={categories || []}
-        personalizedFeed
+        personalizedFeed={!personalizedImages && !feedCoversCatalog}
       />
     </>
   )
@@ -3109,13 +7313,13 @@ export const metadata: Metadata = {
   title: 'Top Pornstars - Nude Pics Directory',
   description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on GoonerHub.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/pornstar',
+    canonical: 'https://www.hotpicshub.online/pornstar',
   },
   openGraph: {
     title: 'Top Pornstars - Nude Pics Directory | GoonerHub',
     description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on GoonerHub.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/pornstar',
+    url: 'https://www.hotpicshub.online/pornstar',
     images: [
       {
         url: '/og-image.png',
@@ -3170,29 +7374,29 @@ export default async function PornstarDirectoryPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/pornstar#webpage',
-        url: 'https://gooner-hub.vercel.app/pornstar',
+        '@id': 'https://www.hotpicshub.online/pornstar#webpage',
+        url: 'https://www.hotpicshub.online/pornstar',
         name: 'GoonerHub Pornstars: All Adult Performers and Creators',
         description: 'Discover all adult pornstars on GoonerHub with high-definition photo sets and profiles.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/pornstar#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/pornstar#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/pornstar#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/pornstar#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Pornstars',
-            item: 'https://gooner-hub.vercel.app/pornstar',
+            item: 'https://www.hotpicshub.online/pornstar',
           },
         ],
       },
@@ -3319,13 +7523,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: `https://gooner-hub.vercel.app/tags/${slug}`,
+      canonical: `https://www.hotpicshub.online/tags/${slug}`,
     },
     openGraph: {
       title,
       description,
       type: 'website',
-      url: `https://gooner-hub.vercel.app/tags/${slug}`,
+      url: `https://www.hotpicshub.online/tags/${slug}`,
       images: [
         {
           url: '/og-image.png',
@@ -3420,43 +7624,43 @@ export default async function TagDetailPage({ params }: Props) {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': `https://gooner-hub.vercel.app/tags/${slug}#webpage`,
-        url: `https://gooner-hub.vercel.app/tags/${slug}`,
+        '@id': `https://www.hotpicshub.online/tags/${slug}#webpage`,
+        url: `https://www.hotpicshub.online/tags/${slug}`,
         name: `${tag.name} Porn Pics - Free ${tag.name} Sex Photos & Nude Galleries | GoonerHub`,
         description: `Browse free HD ${tag.name} porn pics and nude adult galleries on GoonerHub.`,
         breadcrumb: {
-          '@id': `https://gooner-hub.vercel.app/tags/${slug}#breadcrumb`,
+          '@id': `https://www.hotpicshub.online/tags/${slug}#breadcrumb`,
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `https://gooner-hub.vercel.app/tags/${slug}#breadcrumb`,
+        '@id': `https://www.hotpicshub.online/tags/${slug}#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Tags',
-            item: 'https://gooner-hub.vercel.app/tags',
+            item: 'https://www.hotpicshub.online/tags',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: tag.name,
-            item: `https://gooner-hub.vercel.app/tags/${slug}`,
+            item: `https://www.hotpicshub.online/tags/${slug}`,
           },
         ],
       },
       {
         '@type': 'ImageGallery',
-        '@id': `https://gooner-hub.vercel.app/tags/${slug}#gallery`,
+        '@id': `https://www.hotpicshub.online/tags/${slug}#gallery`,
         name: `${tag.name} Gallery`,
-        url: `https://gooner-hub.vercel.app/tags/${slug}`,
+        url: `https://www.hotpicshub.online/tags/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${tag.name} porn photo`,
@@ -3569,7 +7773,7 @@ export default async function TagDetailPage({ params }: Props) {
 
 | Field | Value |
 | --- | --- |
-| Bytes | 6695 |
+| Bytes | 6687 |
 | Score | 0 |
 | Why | context |
 | Status | Full content |
@@ -3586,21 +7790,21 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Tag as TagIcon, Hash, Flame } from 'lucide-react'
 import type { Metadata } from 'next'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Top Porn Tags & NSFW Image Themes',
   description:
     'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/tags',
+    canonical: 'https://www.hotpicshub.online/tags',
   },
   openGraph: {
     title: 'Top Porn Tags & NSFW Image Themes | GoonerHub',
     description:
       'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/tags',
+    url: 'https://www.hotpicshub.online/tags',
     images: [
       {
         url: '/og-image.png',
@@ -3642,30 +7846,30 @@ export default async function TagsPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/tags#webpage',
-        url: 'https://gooner-hub.vercel.app/tags',
+        '@id': 'https://www.hotpicshub.online/tags#webpage',
+        url: 'https://www.hotpicshub.online/tags',
         name: 'Top Porn Tags & NSFW Image Themes | GoonerHub',
         description:
           'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/tags#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/tags#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/tags#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/tags#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Tags',
-            item: 'https://gooner-hub.vercel.app/tags',
+            item: 'https://www.hotpicshub.online/tags',
           },
         ],
       },
@@ -3849,60 +8053,6 @@ export default async function AdminCelebritiesPage() {
 }
 ```
 
-### app/admin/creators/page.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1312 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```tsx
-import { createClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { redirect } from 'next/navigation'
-import { CreatorManagement } from '@/components/creator-management'
-
-export const dynamic = 'force-dynamic'
-
-export default async function AdminCreatorsPage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) redirect('/')
-
-  // Fetch creators for initial render
-  const { data: creators } = await supabase
-    .from('creators')
-    .select('id, name, slug, description, thumbnail_url, created_at')
-    .order('created_at', { ascending: false })
-
-  const creatorIds = (creators || []).map(c => c.id)
-  let countMap: Record<string, number> = {}
-
-  if (creatorIds.length > 0) {
-    const { data: imageCounts } = await supabase
-      .from('images')
-      .select('content_creator_id')
-      .in('content_creator_id', creatorIds)
-
-    for (const row of imageCounts || []) {
-      if (row.content_creator_id) {
-        countMap[row.content_creator_id] = (countMap[row.content_creator_id] || 0) + 1
-      }
-    }
-  }
-
-  const enrichedCreators = (creators || []).map(c => ({
-    ...c,
-    image_count: countMap[c.id] || 0,
-  }))
-
-  return <CreatorManagement initialCreators={enrichedCreators} />
-}
-```
-
 ### app/admin/images/page.tsx
 
 | Field | Value |
@@ -3929,223 +8079,6 @@ export default async function ImagesPage() {
 }
 ```
 
-### app/admin/layout.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 402 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```tsx
-import { createClient } from '@/lib/supabase/server'
-import { redirect } from 'next/navigation'
-import { isUserAdmin } from '@/lib/auth-admin'
-
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) {
-    redirect('/')
-  }
-  return children
-}
-```
-
-### app/admin/models/page.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1232 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```tsx
-import { createClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { redirect } from 'next/navigation'
-import { ModelManagement } from '@/components/model-management'
-
-export const dynamic = 'force-dynamic'
-
-export default async function AdminModelsPage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) redirect('/')
-
-  // Fetch models for initial render
-  const { data: models } = await supabase
-    .from('models')
-    .select('id, name, slug, description, thumbnail_url, created_at')
-    .order('created_at', { ascending: false })
-
-  const modelIds = (models || []).map(m => m.id)
-  let countMap: Record<string, number> = {}
-
-  if (modelIds.length > 0) {
-    const { data: imageCounts } = await supabase
-      .from('images')
-      .select('model_id')
-      .in('model_id', modelIds)
-
-    for (const row of imageCounts || []) {
-      if (row.model_id) {
-        countMap[row.model_id] = (countMap[row.model_id] || 0) + 1
-      }
-    }
-  }
-
-  const enrichedModels = (models || []).map(m => ({
-    ...m,
-    image_count: countMap[m.id] || 0,
-  }))
-
-  return <ModelManagement initialModels={enrichedModels} />
-}
-```
-
-### app/admin/page.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 5682 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```tsx
-import { AdminDashboard } from '@/components/explore-app'
-import { createAdminClient } from '@/lib/supabase/server'
-import { Upload, Layers, Images, User, Sparkles, Video } from 'lucide-react'
-import { IndexNowAdminCard } from '@/components/seo/indexnow-admin-card'
-
-export default async function AdminPage() { 
-  const supabase = await createAdminClient()
-  
-  
-  // Fetch stats concurrently
-  const [
-    { count: publishedCount },
-    { count: pendingCount },
-    { count: favoritesCount },
-    { data: publishedImages }
-  ] = await Promise.all([
-    supabase.from('images').select('*', { count: 'exact', head: true }).eq('is_published', true),
-    supabase.from('images').select('*', { count: 'exact', head: true }).eq('is_published', false),
-    supabase.from('favorites').select('*', { count: 'exact', head: true }),
-    supabase.from('images').select('created_at, views').eq('is_published', true)
-  ])
-
-  // Calculate Total Views
-  const totalViews = (publishedImages || []).reduce((sum, img) => sum + (img.views || 0), 0)
-  const formattedViews = totalViews > 999999 ? (totalViews / 1000000).toFixed(1) + 'M' : totalViews > 999 ? (totalViews / 1000).toFixed(1) + 'K' : totalViews.toString()
-
-  // Calculate Library Activity (Last 30 Days)
-  const now = new Date()
-  const thirtyDaysAgo = new Date()
-  thirtyDaysAgo.setDate(now.getDate() - 29)
-
-  const dailyCounts = Array(30).fill(0)
-
-  ;(publishedImages || []).forEach(img => {
-    const imgDate = new Date(img.created_at)
-    if (imgDate >= thirtyDaysAgo) {
-      const diffTime = now.getTime() - imgDate.getTime()
-      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
-      const index = 29 - diffDays
-      if (index >= 0 && index < 30) {
-        dailyCounts[index] += 1
-      }
-    }
-  })
-
-  const maxCount = Math.max(...dailyCounts, 1) // avoid div by zero
-  const libraryActivity = dailyCounts.map(count => Math.round((count / maxCount) * 100))
-
-  const stats = {
-    published: publishedCount || 0,
-    views: formattedViews,
-    favorites: favoritesCount || 0,
-    pending: pendingCount || 0
-  }
-
-  return (
-    <AdminDashboard stats={stats} libraryActivity={libraryActivity}>
-      <div className="mt-8 space-y-6">
-        <IndexNowAdminCard />
-
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          <a href="/admin/upload" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
-            <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-              <Upload className="size-5" />
-            </div>
-            <div>
-              <p className="font-medium">Upload</p>
-              <p className="text-xs text-muted-foreground">Add new image</p>
-            </div>
-          </a>
-          
-          <a href="/admin/bulk-upload" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
-            <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-blue-500/10 text-blue-500">
-              <Layers className="size-5" />
-            </div>
-            <div>
-              <p className="font-medium">Bulk Upload</p>
-              <p className="text-xs text-muted-foreground">Multiple images</p>
-            </div>
-          </a>
-
-          <a href="/admin/images" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
-            <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-500">
-              <Images className="size-5" />
-            </div>
-            <div>
-              <p className="font-medium">Library</p>
-              <p className="text-xs text-muted-foreground">Manage images</p>
-            </div>
-          </a>
-
-          <a href="/admin/models" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
-            <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-purple-500/10 text-purple-500">
-              <User className="size-5" />
-            </div>
-            <div>
-              <p className="font-medium">Pornstars</p>
-              <p className="text-xs text-muted-foreground">Manage pornstars</p>
-            </div>
-          </a>
-
-          <a href="/admin/celebrities" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
-            <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-amber-500/10 text-amber-500">
-              <Sparkles className="size-5" />
-            </div>
-            <div>
-              <p className="font-medium">Celebrities</p>
-              <p className="text-xs text-muted-foreground">Manage celebrities</p>
-            </div>
-          </a>
-
-          <a href="/admin/creators" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-md">
-            <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-pink-500/10 text-pink-500">
-              <Video className="size-5" />
-            </div>
-            <div>
-              <p className="font-medium">Creators</p>
-              <p className="text-xs text-muted-foreground">Manage creators</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </AdminDashboard>
-  )
-}
-```
-
 ### app/admin/pornstars/page.tsx
 
 | Field | Value |
@@ -4162,3611 +8095,6 @@ import AdminModelsPage from '@/app/admin/models/page'
 export const dynamic = 'force-dynamic'
 
 export default AdminModelsPage
-```
-
-### app/admin/tags/page.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 457 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```tsx
-import { AdminTags } from '@/components/admin-tags'
-import { createAdminClient } from '@/lib/supabase/server'
-
-export default async function TagsPage() {
-  const supabase = await createAdminClient()
-  const { data: categories } = await supabase.from('categories').select('*').order('name')
-  const { data: tags } = await supabase.from('tags').select('*').order('name')
-
-  return <AdminTags initialCategories={categories || []} initialTags={tags || []} />
-}
-```
-
-### app/admin/upload/page.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 475 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```tsx
-import { CloudinaryUploader } from '@/components/cloudinary-uploader'
-import { createAdminClient } from '@/lib/supabase/server'
-
-export default async function UploadPage() {
-  const supabase = await createAdminClient()
-  const { data: categories } = await supabase.from('categories').select('*').order('name')
-  const { data: tags } = await supabase.from('tags').select('*').order('name')
-
-  return <CloudinaryUploader categories={categories || []} allTags={tags || []} />
-}
-```
-
-### app/api/admin/celebrities/[id]/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 6716 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { NextResponse } from 'next/server'
-import { v2 as cloudinary } from 'cloudinary'
-import { revalidatePath } from 'next/cache'
-import { invalidateAfterCelebrityChange } from '@/lib/cache/invalidate'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key=[REDACTED:KEY]
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-const CELEBRITIES_FOLDER = process.env.CLOUDINARY_CELEBRITIES_FOLDER || 'Celebrities/Thumbnails'
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) return null
-  return user
-}
-
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
-/**
- * PUT /api/admin/celebrities/[id]
- * Update a celebrity. Accepts multipart/form-data.
- */
-export async function PUT(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  try {
-    const { id } = await params
-    const formData = await request.formData()
-    const supabaseAdmin = await createAdminClient()
-
-    const { data: oldCelebrity } = await supabaseAdmin
-      .from('celebrities')
-      .select('slug, thumbnail_public_id')
-      .eq('id', id)
-      .single()
-
-    const updates: Record<string, unknown> = {}
-
-    const name = (formData.get('name') as string | null)?.trim()
-    if (name !== undefined && name !== null) {
-      if (!name) return NextResponse.json({ error: 'Name cannot be empty' }, { status: 400 })
-      updates.name = name
-    }
-
-    const slugInput = (formData.get('slug') as string | null)?.trim()
-    if (slugInput !== undefined && slugInput !== null && slugInput !== '') {
-      // Check uniqueness
-      const { data: existing } = await supabaseAdmin
-        .from('celebrities')
-        .select('id')
-        .eq('slug', slugInput)
-        .neq('id', id)
-        .maybeSingle()
-      if (existing) return NextResponse.json({ error: `Slug "${slugInput}" already exists` }, { status: 409 })
-      updates.slug = slugInput
-    } else if (name) {
-      // Auto-generate slug from new name if slug not supplied
-      const newSlug = generateSlug(name)
-      if (newSlug) {
-        const { data: existing } = await supabaseAdmin
-          .from('celebrities')
-          .select('id')
-          .eq('slug', newSlug)
-          .neq('id', id)
-          .maybeSingle()
-        if (!existing) updates.slug = newSlug
-      }
-    }
-
-    const description = formData.get('description') as string | null
-    if (description !== null) {
-      updates.description = description.trim() || null
-    }
-
-    const removeThumbnail = formData.get('removeThumbnail') === 'true'
-    const thumbnailFile = formData.get('thumbnail') as File | null
-
-    if (thumbnailFile && thumbnailFile.size > 0) {
-      const arrayBuffer = await thumbnailFile.arrayBuffer()
-      const buffer = Buffer.from(arrayBuffer)
-      const base64Data = buffer.toString('base64')
-      const fileUri = `data:${thumbnailFile.type};base64,${base64Data}`
-
-      const uploadResult = await cloudinary.uploader.upload(fileUri, {
-        folder: CELEBRITIES_FOLDER,
-        transformation: [{ width: 468, height: 468, crop: 'fill', gravity: 'auto' }],
-      })
-      updates.thumbnail_url = uploadResult.secure_url
-      updates.thumbnail_public_id = uploadResult.public_id
-
-      if (oldCelebrity?.thumbnail_public_id) {
-        await cloudinary.uploader.destroy(oldCelebrity.thumbnail_public_id).catch(() => {})
-      }
-    } else if (removeThumbnail) {
-      if (oldCelebrity?.thumbnail_public_id) {
-        await cloudinary.uploader.destroy(oldCelebrity.thumbnail_public_id).catch(() => {})
-      }
-      updates.thumbnail_url = null
-      updates.thumbnail_public_id = null
-    }
-
-    if (Object.keys(updates).length === 0) {
-      return NextResponse.json({ message: 'No changes' })
-    }
-
-    const { data: celebrity, error } = await supabaseAdmin
-      .from('celebrities')
-      .update(updates)
-      .eq('id', id)
-      .select()
-      .single()
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-
-    revalidatePath('/celebrity')
-    revalidatePath(`/celebrity/${celebrity.slug}`)
-    if (oldCelebrity?.slug && oldCelebrity.slug !== celebrity.slug) {
-      revalidatePath(`/celebrity/${oldCelebrity.slug}`)
-    }
-    revalidatePath('/admin/celebrities')
-    await invalidateAfterCelebrityChange([oldCelebrity?.slug, celebrity.slug])
-
-    return NextResponse.json({ celebrity })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
-  }
-}
-
-/**
- * DELETE /api/admin/celebrities/[id]?force=true
- */
-export async function DELETE(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  try {
-    const { id } = await params
-    const { searchParams } = new URL(request.url)
-    const force = searchParams.get('force') === 'true'
-    const supabaseAdmin = await createAdminClient()
-
-    // Count images
-    const { count } = await supabaseAdmin
-      .from('images')
-      .select('*', { count: 'exact', head: true })
-      .eq('celebrity_id', id)
-
-    if ((count || 0) > 0 && !force) {
-      return NextResponse.json({ requiresConfirm: true, imageCount: count }, { status: 409 })
-    }
-
-    // Get celebrity info for cleanup
-    const { data: celebrity } = await supabaseAdmin
-      .from('celebrities')
-      .select('slug, thumbnail_public_id')
-      .eq('id', id)
-      .single()
-
-    // Disassociate images
-    if ((count || 0) > 0) {
-      await supabaseAdmin.from('images').update({ celebrity_id: null }).eq('celebrity_id', id)
-    }
-
-    const { error } = await supabaseAdmin.from('celebrities').delete().eq('id', id)
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-
-    if (celebrity?.thumbnail_public_id) {
-      await cloudinary.uploader.destroy(celebrity.thumbnail_public_id).catch(() => {})
-    }
-
-    revalidatePath('/celebrity')
-    if (celebrity?.slug) revalidatePath(`/celebrity/${celebrity.slug}`)
-    revalidatePath('/admin/celebrities')
-    await invalidateAfterCelebrityChange([celebrity?.slug])
-
-    return NextResponse.json({ success: true })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
-  }
-}
-```
-
-### app/api/admin/celebrities/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 4362 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { NextResponse } from 'next/server'
-import { v2 as cloudinary } from 'cloudinary'
-import { revalidatePath } from 'next/cache'
-import { invalidateAfterCelebrityChange } from '@/lib/cache/invalidate'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key=[REDACTED:KEY]
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-const CELEBRITIES_FOLDER = process.env.CLOUDINARY_CELEBRITIES_FOLDER || 'Celebrities/Thumbnails'
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) return null
-  return user
-}
-
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
-/**
- * GET /api/admin/celebrities?q=<query>
- * Search celebrities by name for the celebrity selector combobox.
- */
-export async function GET(request: Request) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  const { searchParams } = new URL(request.url)
-  const q = searchParams.get('q')?.trim() || ''
-
-  const supabase = await createAdminClient()
-  let query = supabase
-    .from('celebrities')
-    .select('id, name, slug, thumbnail_url')
-    .order('name')
-    .limit(50)
-
-  if (q) {
-    query = query.ilike('name', `%${q}%`)
-  }
-
-  const { data, error } = await query
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json({ celebrities: data || [] })
-}
-
-/**
- * POST /api/admin/celebrities
- * Create a new celebrity. Accepts multipart/form-data with optional thumbnail.
- */
-export async function POST(request: Request) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  try {
-    const formData = await request.formData()
-    const name = (formData.get('name') as string || '').trim()
-    const description = (formData.get('description') as string || '').trim()
-    let slug = (formData.get('slug') as string || '').trim()
-    const thumbnailFile = formData.get('thumbnail') as File | null
-
-    if (!name) return NextResponse.json({ error: 'Name is required' }, { status: 400 })
-    if (!slug) slug = generateSlug(name)
-    if (!slug) return NextResponse.json({ error: 'Invalid slug' }, { status: 400 })
-
-    const supabaseAdmin = await createAdminClient()
-
-    // Check uniqueness
-    const { data: existing } = await supabaseAdmin
-      .from('celebrities')
-      .select('id')
-      .eq('slug', slug)
-      .maybeSingle()
-    if (existing) return NextResponse.json({ error: `Slug "${slug}" already exists` }, { status: 409 })
-
-    let thumbnailUrl: string | null = null
-    let thumbnailPublicId: string | null = null
-
-    if (thumbnailFile && thumbnailFile.size > 0) {
-      const arrayBuffer = await thumbnailFile.arrayBuffer()
-      const buffer = Buffer.from(arrayBuffer)
-      const base64Data = buffer.toString('base64')
-      const fileUri = `data:${thumbnailFile.type};base64,${base64Data}`
-
-      const uploadResult = await cloudinary.uploader.upload(fileUri, {
-        folder: CELEBRITIES_FOLDER,
-        transformation: [{ width: 468, height: 468, crop: 'fill', gravity: 'auto' }],
-      })
-      thumbnailUrl = uploadResult.secure_url
-      thumbnailPublicId = uploadResult.public_id
-    }
-
-    const { data: celebrity, error } = await supabaseAdmin
-      .from('celebrities')
-      .insert({
-        name,
-        slug,
-        description: description || null,
-        thumbnail_url: thumbnailUrl,
-        thumbnail_public_id: thumbnailPublicId,
-      })
-      .select()
-      .single()
-
-    if (error) {
-      if (thumbnailPublicId) await cloudinary.uploader.destroy(thumbnailPublicId).catch(() => {})
-      return NextResponse.json({ error: error.message }, { status: 500 })
-    }
-
-    revalidatePath('/celebrity')
-    revalidatePath('/admin/celebrities')
-    await invalidateAfterCelebrityChange([slug])
-
-    return NextResponse.json({ celebrity }, { status: 201 })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
-  }
-}
-```
-
-### app/api/admin/creators/[id]/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 6721 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { NextResponse } from 'next/server'
-import { v2 as cloudinary } from 'cloudinary'
-import { revalidatePath } from 'next/cache'
-import { invalidateAfterCreatorChange } from '@/lib/cache/invalidate'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key=[REDACTED:KEY]
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-const CREATORS_FOLDER = process.env.CLOUDINARY_CREATORS_FOLDER || 'Creators/Thumbnails'
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) return null
-  return user
-}
-
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
-/**
- * PUT /api/admin/creators/[id]
- * Update a creator. Accepts multipart/form-data.
- */
-export async function PUT(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  try {
-    const { id } = await params
-    const formData = await request.formData()
-    const supabaseAdmin = await createAdminClient()
-
-    const { data: oldCreator } = await supabaseAdmin
-      .from('creators')
-      .select('slug, thumbnail_public_id')
-      .eq('id', id)
-      .single()
-
-    const updates: Record<string, unknown> = {}
-
-    const name = (formData.get('name') as string | null)?.trim()
-    if (name !== undefined && name !== null) {
-      if (!name) return NextResponse.json({ error: 'Name cannot be empty' }, { status: 400 })
-      updates.name = name
-    }
-
-    const slugInput = (formData.get('slug') as string | null)?.trim()
-    if (slugInput !== undefined && slugInput !== null && slugInput !== '') {
-      // Check uniqueness
-      const { data: existing } = await supabaseAdmin
-        .from('creators')
-        .select('id')
-        .eq('slug', slugInput)
-        .neq('id', id)
-        .maybeSingle()
-      if (existing) return NextResponse.json({ error: `Slug "${slugInput}" already exists` }, { status: 409 })
-      updates.slug = slugInput
-    } else if (name) {
-      // Auto-generate slug from new name if slug not supplied
-      const newSlug = generateSlug(name)
-      if (newSlug) {
-        const { data: existing } = await supabaseAdmin
-          .from('creators')
-          .select('id')
-          .eq('slug', newSlug)
-          .neq('id', id)
-          .maybeSingle()
-        if (!existing) updates.slug = newSlug
-      }
-    }
-
-    const description = formData.get('description') as string | null
-    if (description !== null) {
-      updates.description = description.trim() || null
-    }
-
-    const removeThumbnail = formData.get('removeThumbnail') === 'true'
-    const thumbnailFile = formData.get('thumbnail') as File | null
-
-    if (thumbnailFile && thumbnailFile.size > 0) {
-      const arrayBuffer = await thumbnailFile.arrayBuffer()
-      const buffer = Buffer.from(arrayBuffer)
-      const base64Data = buffer.toString('base64')
-      const fileUri = `data:${thumbnailFile.type};base64,${base64Data}`
-
-      const uploadResult = await cloudinary.uploader.upload(fileUri, {
-        folder: CREATORS_FOLDER,
-        transformation: [{ width: 468, height: 468, crop: 'fill', gravity: 'auto' }],
-      })
-      updates.thumbnail_url = uploadResult.secure_url
-      updates.thumbnail_public_id = uploadResult.public_id
-
-      if (oldCreator?.thumbnail_public_id) {
-        await cloudinary.uploader.destroy(oldCreator.thumbnail_public_id).catch(() => {})
-      }
-    } else if (removeThumbnail) {
-      if (oldCreator?.thumbnail_public_id) {
-        await cloudinary.uploader.destroy(oldCreator.thumbnail_public_id).catch(() => {})
-      }
-      updates.thumbnail_url = null
-      updates.thumbnail_public_id = null
-    }
-
-    if (Object.keys(updates).length === 0) {
-      return NextResponse.json({ message: 'No changes' })
-    }
-
-    const { data: creator, error } = await supabaseAdmin
-      .from('creators')
-      .update(updates)
-      .eq('id', id)
-      .select()
-      .single()
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-
-    revalidatePath('/creator')
-    revalidatePath('/creators')
-    revalidatePath(`/creator/${creator.slug}`)
-    if (oldCreator?.slug && oldCreator.slug !== creator.slug) {
-      revalidatePath(`/creator/${oldCreator.slug}`)
-    }
-    revalidatePath('/admin/creators')
-    await invalidateAfterCreatorChange([oldCreator?.slug, creator.slug])
-
-    return NextResponse.json({ creator })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
-  }
-}
-
-/**
- * DELETE /api/admin/creators/[id]?force=true
- */
-export async function DELETE(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  try {
-    const { id } = await params
-    const { searchParams } = new URL(request.url)
-    const force = searchParams.get('force') === 'true'
-    const supabaseAdmin = await createAdminClient()
-
-    // Count images referencing this creator
-    const { count } = await supabaseAdmin
-      .from('images')
-      .select('*', { count: 'exact', head: true })
-      .eq('content_creator_id', id)
-
-    if ((count || 0) > 0 && !force) {
-      return NextResponse.json({ requiresConfirm: true, imageCount: count }, { status: 409 })
-    }
-
-    // Get creator info for cleanup
-    const { data: creator } = await supabaseAdmin
-      .from('creators')
-      .select('slug, thumbnail_public_id')
-      .eq('id', id)
-      .single()
-
-    // Disassociate images
-    if ((count || 0) > 0) {
-      await supabaseAdmin.from('images').update({ content_creator_id: null }).eq('content_creator_id', id)
-    }
-
-    const { error } = await supabaseAdmin.from('creators').delete().eq('id', id)
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-
-    if (creator?.thumbnail_public_id) {
-      await cloudinary.uploader.destroy(creator.thumbnail_public_id).catch(() => {})
-    }
-
-    revalidatePath('/creator')
-    revalidatePath('/creators')
-    if (creator?.slug) revalidatePath(`/creator/${creator.slug}`)
-    revalidatePath('/admin/creators')
-    await invalidateAfterCreatorChange([creator?.slug])
-
-    return NextResponse.json({ success: true })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
-  }
-}
-```
-
-### app/api/admin/creators/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 4352 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { NextResponse } from 'next/server'
-import { v2 as cloudinary } from 'cloudinary'
-import { revalidatePath } from 'next/cache'
-import { invalidateAfterCreatorChange } from '@/lib/cache/invalidate'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key=[REDACTED:KEY]
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-const CREATORS_FOLDER = process.env.CLOUDINARY_CREATORS_FOLDER || 'Creators/Thumbnails'
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) return null
-  return user
-}
-
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
-/**
- * GET /api/admin/creators?q=<query>
- * Search creators by name for the creator selector combobox or list.
- */
-export async function GET(request: Request) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  const { searchParams } = new URL(request.url)
-  const q = searchParams.get('q')?.trim() || ''
-
-  const supabase = await createAdminClient()
-  let query = supabase
-    .from('creators')
-    .select('id, name, slug, thumbnail_url')
-    .order('name')
-    .limit(50)
-
-  if (q) {
-    query = query.ilike('name', `%${q}%`)
-  }
-
-  const { data, error } = await query
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json({ creators: data || [] })
-}
-
-/**
- * POST /api/admin/creators
- * Create a new creator. Accepts multipart/form-data with optional thumbnail.
- */
-export async function POST(request: Request) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  try {
-    const formData = await request.formData()
-    const name = (formData.get('name') as string || '').trim()
-    const description = (formData.get('description') as string || '').trim()
-    let slug = (formData.get('slug') as string || '').trim()
-    const thumbnailFile = formData.get('thumbnail') as File | null
-
-    if (!name) return NextResponse.json({ error: 'Name is required' }, { status: 400 })
-    if (!slug) slug = generateSlug(name)
-    if (!slug) return NextResponse.json({ error: 'Invalid slug' }, { status: 400 })
-
-    const supabaseAdmin = await createAdminClient()
-
-    // Check uniqueness
-    const { data: existing } = await supabaseAdmin
-      .from('creators')
-      .select('id')
-      .eq('slug', slug)
-      .maybeSingle()
-    if (existing) return NextResponse.json({ error: `Slug "${slug}" already exists` }, { status: 409 })
-
-    let thumbnailUrl: string | null = null
-    let thumbnailPublicId: string | null = null
-
-    if (thumbnailFile && thumbnailFile.size > 0) {
-      const arrayBuffer = await thumbnailFile.arrayBuffer()
-      const buffer = Buffer.from(arrayBuffer)
-      const base64Data = buffer.toString('base64')
-      const fileUri = `data:${thumbnailFile.type};base64,${base64Data}`
-
-      const uploadResult = await cloudinary.uploader.upload(fileUri, {
-        folder: CREATORS_FOLDER,
-        transformation: [{ width: 468, height: 468, crop: 'fill', gravity: 'auto' }],
-      })
-      thumbnailUrl = uploadResult.secure_url
-      thumbnailPublicId = uploadResult.public_id
-    }
-
-    const { data: creator, error } = await supabaseAdmin
-      .from('creators')
-      .insert({
-        name,
-        slug,
-        description: description || null,
-        thumbnail_url: thumbnailUrl,
-        thumbnail_public_id: thumbnailPublicId,
-      })
-      .select()
-      .single()
-
-    if (error) {
-      if (thumbnailPublicId) await cloudinary.uploader.destroy(thumbnailPublicId).catch(() => {})
-      return NextResponse.json({ error: error.message }, { status: 500 })
-    }
-
-    revalidatePath('/creator')
-    revalidatePath('/creators')
-    revalidatePath('/admin/creators')
-    await invalidateAfterCreatorChange([slug])
-
-    return NextResponse.json({ creator }, { status: 201 })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
-  }
-}
-```
-
-### app/api/admin/indexnow/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 2692 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import {
-  submitAllSiteUrlsToIndexNow,
-  submitUrlsToIndexNow,
-  INDEXNOW_KEY,
-  getIndexNowHost,
-  getIndexNowKeyLocation,
-} from '@/lib/seo/indexnow'
-
-/**
- * Admin API route for IndexNow instant indexing.
- *
- * GET: Returns status, configured key info, and host details.
- * POST: Submits either specific URLs or all site URLs across categories,
- * models, tags, photos, and static pages to Bing & IndexNow engines.
- *
- * Authorized by:
- * 1. Active Supabase Admin session, OR
- * 2. Authorization header matching INDEXNOW_KEY (Bearer <key>).
- */
-async function authorizeRequest(request: Request): Promise<boolean> {
-  // Check Bearer token auth
-  const authHeader = request.headers.get('authorization')
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    const token=[REDACTED:TOKEN]
-    if (token === INDEXNOW_KEY) {
-      return true
-    }
-  }
-
-  // Check Supabase admin session
-  try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-    return isUserAdmin(user)
-  } catch {
-    return false
-  }
-}
-
-export async function GET(request: Request) {
-  const isAuthorized = await authorizeRequest(request)
-  if (!isAuthorized) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
-
-  const host = getIndexNowHost()
-  const keyLocation = getIndexNowKeyLocation()
-
-  return NextResponse.json({
-    status: 'configured',
-    host,
-    key: INDEXNOW_KEY,
-    keyLocation,
-    endpoint: 'https://api.indexnow.org/indexnow',
-    searchEngines: ['Bing', 'Yandex', 'Seznam.cz', 'Naver'],
-  })
-}
-
-export async function POST(request: Request) {
-  const isAuthorized = await authorizeRequest(request)
-  if (!isAuthorized) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
-
-  try {
-    let body: any = null
-    try {
-      body = await request.json()
-    } catch {
-      // Body can be empty for full site submission
-    }
-
-    if (body?.urls && Array.isArray(body.urls) && body.urls.length > 0) {
-      const result = await submitUrlsToIndexNow(body.urls)
-      return NextResponse.json(result, { status: result.success ? 200 : 200 })
-    }
-
-    // Submit all live site URLs
-    const report = await submitAllSiteUrlsToIndexNow()
-    return NextResponse.json(report, { status: 200 })
-  } catch (error: any) {
-    console.error('[IndexNow Route] Error:', error)
-    return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to process IndexNow submission' },
-      { status: 500 }
-    )
-  }
-}
-```
-
-### app/api/admin/models/[id]/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 6414 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { NextResponse } from 'next/server'
-import { v2 as cloudinary } from 'cloudinary'
-import { revalidatePath } from 'next/cache'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key=[REDACTED:KEY]
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-const MODELS_FOLDER = process.env.CLOUDINARY_MODELS_FOLDER || 'Models/Thumbnails'
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) return null
-  return user
-}
-
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
-/**
- * PUT /api/admin/models/[id]
- * Update a model. Accepts multipart/form-data.
- */
-export async function PUT(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  try {
-    const { id } = await params
-    const formData = await request.formData()
-    const supabaseAdmin = await createAdminClient()
-
-    const updates: Record<string, unknown> = {}
-
-    const name = (formData.get('name') as string | null)?.trim()
-    if (name !== undefined && name !== null) {
-      if (!name) return NextResponse.json({ error: 'Name cannot be empty' }, { status: 400 })
-      updates.name = name
-    }
-
-    const slugInput = (formData.get('slug') as string | null)?.trim()
-    if (slugInput !== undefined && slugInput !== null && slugInput !== '') {
-      // Check uniqueness
-      const { data: existing } = await supabaseAdmin
-        .from('models')
-        .select('id')
-        .eq('slug', slugInput)
-        .neq('id', id)
-        .maybeSingle()
-      if (existing) return NextResponse.json({ error: `Slug "${slugInput}" already exists` }, { status: 409 })
-      updates.slug = slugInput
-    } else if (name) {
-      // Auto-generate slug from new name if slug not supplied
-      const newSlug = generateSlug(name)
-      if (newSlug) {
-        const { data: existing } = await supabaseAdmin
-          .from('models')
-          .select('id')
-          .eq('slug', newSlug)
-          .neq('id', id)
-          .maybeSingle()
-        if (!existing) updates.slug = newSlug
-      }
-    }
-
-    const description = formData.get('description') as string | null
-    if (description !== null) {
-      updates.description = description.trim() || null
-    }
-
-    const removeThumbnail = formData.get('removeThumbnail') === 'true'
-    const thumbnailFile = formData.get('thumbnail') as File | null
-
-    if (thumbnailFile && thumbnailFile.size > 0) {
-      // Get current thumbnail for cleanup
-      const { data: current } = await supabaseAdmin
-        .from('models')
-        .select('thumbnail_public_id')
-        .eq('id', id)
-        .single()
-
-      const arrayBuffer = await thumbnailFile.arrayBuffer()
-      const buffer = Buffer.from(arrayBuffer)
-      const base64Data = buffer.toString('base64')
-      const fileUri = `data:${thumbnailFile.type};base64,${base64Data}`
-
-      const uploadResult = await cloudinary.uploader.upload(fileUri, {
-        folder: MODELS_FOLDER,
-        transformation: [{ width: 468, height: 468, crop: 'fill', gravity: 'auto' }],
-      })
-      updates.thumbnail_url = uploadResult.secure_url
-      updates.thumbnail_public_id = uploadResult.public_id
-
-      if (current?.thumbnail_public_id) {
-        await cloudinary.uploader.destroy(current.thumbnail_public_id).catch(() => {})
-      }
-    } else if (removeThumbnail) {
-      const { data: current } = await supabaseAdmin
-        .from('models')
-        .select('thumbnail_public_id')
-        .eq('id', id)
-        .single()
-      if (current?.thumbnail_public_id) {
-        await cloudinary.uploader.destroy(current.thumbnail_public_id).catch(() => {})
-      }
-      updates.thumbnail_url = null
-      updates.thumbnail_public_id = null
-    }
-
-    if (Object.keys(updates).length === 0) {
-      return NextResponse.json({ message: 'No changes' })
-    }
-
-    const { data: model, error } = await supabaseAdmin
-      .from('models')
-      .update(updates)
-      .eq('id', id)
-      .select()
-      .single()
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-
-    revalidatePath('/models')
-    revalidatePath(`/models/${model.slug}`)
-    revalidatePath('/admin/models')
-    return NextResponse.json({ model })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
-  }
-}
-
-/**
- * DELETE /api/admin/models/[id]?force=true
- */
-export async function DELETE(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  try {
-    const { id } = await params
-    const { searchParams } = new URL(request.url)
-    const force = searchParams.get('force') === 'true'
-    const supabaseAdmin = await createAdminClient()
-
-    // Count images
-    const { count } = await supabaseAdmin
-      .from('images')
-      .select('*', { count: 'exact', head: true })
-      .eq('model_id', id)
-
-    if ((count || 0) > 0 && !force) {
-      return NextResponse.json({ requiresConfirm: true, imageCount: count }, { status: 409 })
-    }
-
-    // Get model info for cleanup
-    const { data: model } = await supabaseAdmin
-      .from('models')
-      .select('slug, thumbnail_public_id')
-      .eq('id', id)
-      .single()
-
-    // Disassociate images
-    if ((count || 0) > 0) {
-      await supabaseAdmin.from('images').update({ model_id: null }).eq('model_id', id)
-    }
-
-    const { error } = await supabaseAdmin.from('models').delete().eq('id', id)
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-
-    if (model?.thumbnail_public_id) {
-      await cloudinary.uploader.destroy(model.thumbnail_public_id).catch(() => {})
-    }
-
-    revalidatePath('/models')
-    if (model?.slug) revalidatePath(`/models/${model.slug}`)
-    revalidatePath('/admin/models')
-    return NextResponse.json({ success: true })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
-  }
-}
-```
-
-### app/api/admin/models/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 4114 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { NextResponse } from 'next/server'
-import { v2 as cloudinary } from 'cloudinary'
-import { revalidatePath } from 'next/cache'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key=[REDACTED:KEY]
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-const MODELS_FOLDER = process.env.CLOUDINARY_MODELS_FOLDER || 'Models/Thumbnails'
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) return null
-  return user
-}
-
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
-/**
- * GET /api/admin/models?q=<query>
- * Search models by name for the model selector combobox.
- */
-export async function GET(request: Request) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  const { searchParams } = new URL(request.url)
-  const q = searchParams.get('q')?.trim() || ''
-
-  const supabase = await createAdminClient()
-  let query = supabase
-    .from('models')
-    .select('id, name, slug, thumbnail_url')
-    .order('name')
-    .limit(50)
-
-  if (q) {
-    query = query.ilike('name', `%${q}%`)
-  }
-
-  const { data, error } = await query
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json({ models: data || [] })
-}
-
-/**
- * POST /api/admin/models
- * Create a new model. Accepts multipart/form-data with optional thumbnail.
- */
-export async function POST(request: Request) {
-  const user = await checkAdmin()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  try {
-    const formData = await request.formData()
-    const name = (formData.get('name') as string || '').trim()
-    const description = (formData.get('description') as string || '').trim()
-    let slug = (formData.get('slug') as string || '').trim()
-    const thumbnailFile = formData.get('thumbnail') as File | null
-
-    if (!name) return NextResponse.json({ error: 'Name is required' }, { status: 400 })
-    if (!slug) slug = generateSlug(name)
-    if (!slug) return NextResponse.json({ error: 'Invalid slug' }, { status: 400 })
-
-    const supabaseAdmin = await createAdminClient()
-
-    // Check uniqueness
-    const { data: existing } = await supabaseAdmin
-      .from('models')
-      .select('id')
-      .eq('slug', slug)
-      .maybeSingle()
-    if (existing) return NextResponse.json({ error: `Slug "${slug}" already exists` }, { status: 409 })
-
-    let thumbnailUrl: string | null = null
-    let thumbnailPublicId: string | null = null
-
-    if (thumbnailFile && thumbnailFile.size > 0) {
-      const arrayBuffer = await thumbnailFile.arrayBuffer()
-      const buffer = Buffer.from(arrayBuffer)
-      const base64Data = buffer.toString('base64')
-      const fileUri = `data:${thumbnailFile.type};base64,${base64Data}`
-
-      const uploadResult = await cloudinary.uploader.upload(fileUri, {
-        folder: MODELS_FOLDER,
-        transformation: [{ width: 468, height: 468, crop: 'fill', gravity: 'auto' }],
-      })
-      thumbnailUrl = uploadResult.secure_url
-      thumbnailPublicId = uploadResult.public_id
-    }
-
-    const { data: model, error } = await supabaseAdmin
-      .from('models')
-      .insert({ name, slug, description: description || null, thumbnail_url: thumbnailUrl, thumbnail_public_id: thumbnailPublicId })
-      .select()
-      .single()
-
-    if (error) {
-      if (thumbnailPublicId) await cloudinary.uploader.destroy(thumbnailPublicId).catch(() => {})
-      return NextResponse.json({ error: error.message }, { status: 500 })
-    }
-
-    revalidatePath('/models')
-    revalidatePath('/admin/models')
-    return NextResponse.json({ model }, { status: 201 })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
-  }
-}
-```
-
-### app/api/admin/upload/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 7938 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { v2 as cloudinary } from 'cloudinary'
-import { revalidatePath } from 'next/cache'
-import { NextResponse } from 'next/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
-import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key=[REDACTED:KEY]
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-/**
- * Admin-only single-file upload endpoint used by the Bulk Upload queue.
- *
- * It mirrors the exact same storage/database flow as the `uploadImage`
- * server action (Cloudinary → images → image_tags) but is exposed as a
- * route handler so the bulk uploader can track real per-file upload
- * progress with XMLHttpRequest progress events — something server
- * actions cannot provide.
- *
- * Tags are internal search metadata: they are accepted as existing tag
- * UUIDs (created/reused up-front through the shared `createTag` server
- * action) and are never returned to the public site.
- */
-
-const MAX_FILE_SIZE_MB = 15
-const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
-const ALLOWED_MIME_TYPES = new Set([
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/gif',
-  'image/avif',
-])
-
-export async function POST(request: Request) {
-  try {
-    // Same admin check as the server actions
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!isUserAdmin(user)) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    const formData = await request.formData()
-    const file = formData.get('file') as File | null
-    const title = ((formData.get('title') as string | null) ?? '').trim()
-    const description = ((formData.get('description') as string | null) ?? '').trim()
-    const categoryId = ((formData.get('categoryId') as string | null) ?? '').trim()
-    const modelId = ((formData.get('modelId') as string | null) ?? '').trim()
-    const celebrityId = ((formData.get('celebrityId') as string | null) ?? '').trim()
-    const creatorId = ((formData.get('creatorId') as string | null) ?? '').trim()
-    const isPublished = formData.get('isPublished') === 'true'
-    // Array of existing tag UUIDs (deduped)
-    const tagIds = Array.from(new Set(formData.getAll('tags').map(String).filter(Boolean)))
-
-    // Server-side validation (the client validates first, but never trust it)
-    if (!file || typeof file === 'string') {
-      return NextResponse.json({ error: 'File is required' }, { status: 400 })
-    }
-    if (!ALLOWED_MIME_TYPES.has(file.type)) {
-      return NextResponse.json({ error: `Unsupported file type: ${file.type || 'unknown'}` }, { status: 400 })
-    }
-    if (file.size > MAX_FILE_SIZE_BYTES) {
-      return NextResponse.json({ error: `File is too large (max ${MAX_FILE_SIZE_MB} MB)` }, { status: 400 })
-    }
-
-    // Upload to Cloudinary (same storage system as the single-image uploader)
-    const arrayBuffer = await file.arrayBuffer()
-    const buffer = Buffer.from(arrayBuffer)
-    const fileUri = `data:${file.type};base64,${buffer.toString('base64')}`
-    const uploadFolder = process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls'
-
-    const supabaseAdmin = await createAdminClient()
-
-    let uploadResult
-    try {
-      uploadResult = await cloudinary.uploader.upload(fileUri, {
-        folder: uploadFolder,
-      })
-    } catch (error: any) {
-      console.error('Bulk upload storage error:', error)
-      return NextResponse.json({ error: `Storage error: ${error?.message || 'failed to upload file'}` }, { status: 502 })
-    }
-
-    // Insert the image record
-    const { data: image, error: imageError } = await supabaseAdmin
-      .from('images')
-      .insert({
-        title,
-        description: description || null,
-        image_url: uploadResult.secure_url,
-        cloudinary_public_id: uploadResult.public_id,
-        width: uploadResult.width,
-        height: uploadResult.height,
-        category_id: categoryId || null,
-        model_id: modelId || null,
-        celebrity_id: celebrityId || null,
-        content_creator_id: creatorId || null,
-        creator_id: user!.id,
-        is_published: isPublished,
-      })
-      .select()
-      .single()
-
-    if (imageError) {
-      // Cleanup Cloudinary if the DB insert fails
-      await cloudinary.uploader.destroy(uploadResult.public_id)
-      console.error('Bulk upload database error:', imageError)
-      return NextResponse.json({ error: `Database error: ${imageError.message}` }, { status: 500 })
-    }
-
-    // Create image_tags relationships (primary key (image_id, tag_id) makes
-    // this idempotent — `on conflict do nothing` guards against races)
-    if (tagIds.length > 0) {
-      const { error: tagsError } = await supabaseAdmin
-        .from('image_tags')
-        .upsert(tagIds.map(tag_id => ({ image_id: image.id, tag_id })), {
-          onConflict: 'image_id,tag_id',
-          ignoreDuplicates: true,
-        })
-      if (tagsError) {
-        console.error('Bulk upload tag association error:', tagsError)
-        // Cleanup to maintain consistency
-        await supabaseAdmin.from('images').delete().eq('id', image.id)
-        await cloudinary.uploader.destroy(uploadResult.public_id)
-        return NextResponse.json({ error: `Failed to associate tags: ${tagsError.message}` }, { status: 500 })
-      }
-    }
-
-    revalidatePath('/')
-    revalidatePath('/admin/images')
-    if (modelId) {
-      revalidatePath('/models')
-      revalidatePath('/models/[slug]', 'page')
-      revalidatePath('/pornstar')
-    }
-    if (celebrityId) {
-      revalidatePath('/celebrity')
-      revalidatePath('/celebrity/[slug]', 'page')
-    }
-    if (creatorId) {
-      revalidatePath('/creator')
-      revalidatePath('/creator/[slug]', 'page')
-      revalidatePath('/creators')
-    }
-
-    // Invalidate Redis caches
-    let categorySlug: string | undefined
-    let modelSlug: string | undefined
-    let celebritySlug: string | undefined
-    let creatorSlug: string | undefined
-    if (categoryId) {
-      const { data: cat } = await supabaseAdmin.from('categories').select('slug').eq('id', categoryId).maybeSingle()
-      categorySlug = cat?.slug
-    }
-    if (modelId) {
-      const { data: mdl } = await supabaseAdmin.from('models').select('slug').eq('id', modelId).maybeSingle()
-      modelSlug = mdl?.slug
-    }
-    if (celebrityId) {
-      const { data: celeb } = await supabaseAdmin.from('celebrities').select('slug').eq('id', celebrityId).maybeSingle()
-      celebritySlug = celeb?.slug
-    }
-    if (creatorId) {
-      const { data: crt } = await supabaseAdmin.from('creators').select('slug').eq('id', creatorId).maybeSingle()
-      creatorSlug = crt?.slug
-    }
-    await invalidateAfterImageChange({
-      categorySlugs: [categorySlug],
-      modelSlugs: [modelSlug],
-      celebritySlugs: [celebritySlug],
-      creatorSlugs: [creatorSlug],
-      relatedChanged: false,
-      searchChanged: true,
-    })
-
-    if (isPublished) {
-      submitUrlsToIndexNow([
-        `/photo/${image.id}`,
-        '/',
-        ...(categorySlug ? [`/categories/${categorySlug}`] : []),
-        ...(modelSlug ? [`/models/${modelSlug}`] : []),
-        ...(celebritySlug ? [`/celebrity/${celebritySlug}`] : []),
-        ...(creatorSlug ? [`/creator/${creatorSlug}`] : []),
-      ]).catch((err) => console.error('[IndexNow] Bulk upload auto-ping failed:', err))
-    }
-
-    return NextResponse.json({ success: true, image })
-  } catch (error: any) {
-    console.error('Bulk upload error:', error)
-    return NextResponse.json({ error: error?.message || 'Unexpected server error' }, { status: 500 })
-  }
-}
-```
-
-### app/api/auth/login/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 624 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient } from '@/lib/supabase/server'
-import { NextResponse } from 'next/server'
-
-export async function POST(request: Request) {
-  const supabase = await createClient()
-  const { email, password } = await request.json()
-
-  if (!email || !password) {
-    return NextResponse.json({ error: 'Email and password are required' }, { status: 400 })
-  }
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  })
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 401 })
-  }
-
-  return NextResponse.json({ user: data.user, session: data.session })
-}
-```
-
-### app/api/auth/logout/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 358 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient } from '@/lib/supabase/server'
-import { NextResponse } from 'next/server'
-
-export async function POST() {
-  const supabase = await createClient()
-  const { error } = await supabase.auth.signOut()
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
-  }
-
-  return NextResponse.json({ success: true })
-}
-```
-
-### app/api/auth/register/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 846 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient } from '@/lib/supabase/server'
-import { NextResponse } from 'next/server'
-
-export async function POST(request: Request) {
-  const supabase = await createClient()
-  const { email, password, display_name } = await request.json()
-
-  if (!email || !password) {
-    return NextResponse.json({ error: 'Email and password are required' }, { status: 400 })
-  }
-
-  if (password.length < 6) {
-    return NextResponse.json({ error: 'Password must be at least 6 characters' }, { status: 400 })
-  }
-
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        display_name: display_name || '',
-      },
-    },
-  })
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 400 })
-  }
-
-  return NextResponse.json({ user: data.user, session: data.session })
-}
-```
-
-### app/api/cron/sync-pornhub-ranks/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 2833 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { NextResponse } from 'next/server'
-import { syncPornhubRankings } from '@/lib/services/pornhub-rank-sync'
-import { createClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
-
-export const maxDuration = 60 // Allow up to 60s for Vercel serverless execution
-export const dynamic = 'force-dynamic'
-
-/**
- * Verify if request is authorized to trigger the weekly Pornhub sync.
- * Authorized by:
- * 1. Authorization: Bearer <CRON_SECRET> (Vercel Cron standard)
- * 2. URL query param: ?secret=[REDACTED:SECRET]
- * 3. Authenticated Supabase Admin user session
- * 4. Local development environment (if no CRON_SECRET configured yet)
- */
-async function isAuthorized(request: Request): Promise<boolean> {
-  const cronSecret = process.env.CRON_SECRET
-
-  // 1. Check Bearer token
-  const authHeader = request.headers.get('authorization')
-  if (authHeader?.startsWith('Bearer ')) {
-    const token=[REDACTED:TOKEN]
-    if (cronSecret && token === cronSecret) return true
-  }
-
-  // 2. Check query parameter
-  const { searchParams } = new URL(request.url)
-  const querySecret = searchParams.get('secret')
-  if (cronSecret && querySecret === cronSecret) return true
-
-  // 3. Allow in local development if no CRON_SECRET is set
-  if (process.env.NODE_ENV === 'development' && !cronSecret) {
-    return true
-  }
-
-  // 4. Check admin session
-  try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-    return isUserAdmin(user)
-  } catch {
-    return false
-  }
-}
-
-export async function GET(request: Request) {
-  const authorized = await isAuthorized(request)
-  if (!authorized) {
-    return NextResponse.json(
-      { error: 'Unauthorized. Provide valid Bearer token or ?secret= query param.' },
-      { status: 401 }
-    )
-  }
-
-  const { searchParams } = new URL(request.url)
-  const forceBenchmark = searchParams.get('benchmark') === 'true'
-
-  try {
-    const result = await syncPornhubRankings({
-      forceBenchmark,
-      timeoutMs: 12000,
-    })
-
-    return NextResponse.json({
-      success: true,
-      message: 'Pornhub performer rankings synchronized successfully.',
-      source: result.source,
-      modelsUpdated: result.matchedCount,
-      totalModels: result.totalDbModels,
-      timestamp: result.timestamp,
-      performers: result.updatedModels.map((m) => ({
-        name: m.name,
-        rank: m.rank,
-        views: m.views,
-        slug: m.slug,
-      })),
-    })
-  } catch (error: any) {
-    console.error('[/api/cron/sync-pornhub-ranks] Error:', error)
-    return NextResponse.json(
-      {
-        success: false,
-        error: error instanceof Error ? error.message : 'Unknown error during sync',
-      },
-      { status: 500 }
-    )
-  }
-}
-
-export async function POST(request: Request) {
-  return GET(request)
-}
-```
-
-### app/api/events/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 5025 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { NextResponse } from 'next/server'
-
-const MAX_EVENTS_PER_REQUEST = 50
-const MAX_EVENTS_PER_MINUTE = 200
-const RATE_WINDOW_MS = 60_000
-
-/** Sliding-window per-user rate limiter (in-memory, per server instance) */
-const rateWindows = new Map<string, number[]>()
-
-function isRateLimited(userId: string): boolean {
-  const now = Date.now()
-  const recent = (rateWindows.get(userId) ?? []).filter(
-    (ts) => now - ts < RATE_WINDOW_MS
-  )
-  if (recent.length >= MAX_EVENTS_PER_MINUTE) {
-    rateWindows.set(userId, recent)
-    return true
-  }
-  recent.push(now)
-  rateWindows.set(userId, recent)
-  // Occasionally prune fully-stale users so the map can't grow unbounded
-  if (rateWindows.size > 5_000) {
-    for (const [uid, ts] of rateWindows) {
-      if (ts.every((t) => now - t >= RATE_WINDOW_MS)) rateWindows.delete(uid)
-    }
-  }
-  return false
-}
-
-const VALID_EVENT_TYPES = new Set([
-  'view',
-  'dwell',
-  'favorite',
-  'unfavorite',
-  'download',
-  'share',
-  'search_click',
-  'skip',
-])
-
-/**
- * POST /api/events
- *
- * Batched event ingestion endpoint. Accepts up to 50 events per request,
- * rate-limited to 200 events per user per minute.
- * The user_id is always derived server-side from the auth session — any
- * client-supplied user_id is overwritten.
- * Duplicates within the same calendar day are silently skipped (the unique
- * dedup index on user_events) without failing the rest of the batch.
- */
-export async function POST(request: Request) {
-  try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    if (isRateLimited(user.id)) {
-      return NextResponse.json(
-        { error: 'Too many events (max 200/minute)' },
-        { status: 429 }
-      )
-    }
-
-    const body = await request.json()
-    const events = body?.events
-
-    if (!Array.isArray(events) || events.length === 0) {
-      return NextResponse.json(
-        { error: 'events must be a non-empty array' },
-        { status: 400 }
-      )
-    }
-
-    if (events.length > MAX_EVENTS_PER_REQUEST) {
-      return NextResponse.json(
-        { error: `Too many events (max ${MAX_EVENTS_PER_REQUEST})` },
-        { status: 429 }
-      )
-    }
-
-    // Validate and sanitize each event, injecting the server-derived user_id
-    const safeEvents = []
-    const searchRows = []
-    for (const event of events) {
-      if (!event.image_id || typeof event.image_id !== 'string') continue
-      if (!VALID_EVENT_TYPES.has(event.event_type)) continue
-
-      // Sanitize payload
-      const payload: Record<string, unknown> = {}
-      if (event.event_type === 'dwell' && typeof event.payload?.dwell_ms === 'number') {
-        // Cap dwell at 30 seconds
-        payload.dwell_ms = Math.min(Math.max(0, event.payload.dwell_ms), 30_000)
-      }
-      if (event.event_type === 'search_click' && typeof event.payload?.query === 'string') {
-        payload.query = event.payload.query.slice(0, 200) // cap query length
-      }
-
-      safeEvents.push({
-        user_id: user.id, // always server-derived
-        image_id: event.image_id,
-        event_type: event.event_type,
-        payload,
-      })
-
-      // Search intent is stored separately (short-lived, 7-day window — spec §1b)
-      if (event.event_type === 'search_click' && typeof payload.query === 'string') {
-        searchRows.push({
-          user_id: user.id,
-          query: payload.query,
-          image_id: event.image_id,
-          clicked: true,
-        })
-      }
-    }
-
-    if (safeEvents.length === 0) {
-      return NextResponse.json({ ok: true, inserted: 0 })
-    }
-
-    const adminClient = await createAdminClient()
-
-    // upsert + ignoreDuplicates: one duplicate event in the batch must not
-    // reject the whole insert — the user_events_dedup_unique constraint on
-    // (user_id, image_id, event_type, event_date) makes same-day duplicates
-    // a no-op (ON CONFLICT ... DO NOTHING) instead of an error.
-    const { error } = await adminClient
-      .from('user_events')
-      .upsert(safeEvents, {
-        onConflict: 'user_id,image_id,event_type,event_date',
-        ignoreDuplicates: true,
-      })
-
-    if (error) {
-      console.error('[/api/events] insert error:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
-    }
-
-    if (searchRows.length > 0) {
-      const { error: searchError } = await adminClient
-        .from('search_events')
-        .insert(searchRows)
-      if (searchError) {
-        // Non-fatal: search intent is supplementary signal
-        console.warn('[/api/events] search_events insert failed:', searchError)
-      }
-    }
-
-    return NextResponse.json({ ok: true, inserted: safeEvents.length })
-  } catch (err: any) {
-    console.error('[/api/events] unexpected error:', err)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
-  }
-}
-```
-
-### app/api/images/related/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 8710 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createAdminClient, createClient } from '@/lib/supabase/server'
-import { jsonNoStore } from '@/lib/cache/http'
-import { getRelatedImages } from '@/lib/data/public-gallery'
-import type {
-  FormattedRecommendation,
-  RelatedImage,
-} from '@/lib/recommendation/types'
-
-/**
- * GET /api/images/related?imageId=<uuid>&limit=<n>
- *
- * Returns images similar to the specified image, using server-side
- * similarity scoring (model, category, tags, aspect ratio, popularity).
- * For authenticated users, results are personalized with user affinity.
- * Falls back to a simple same-category query if the RPC is unavailable.
- *
- * Caching policy (this is the important part)
- * -------------------------------------------
- * The result is *user-specific*: the RPC receives `p_user_id` and re-ranks with
- * that user's affinity. Therefore:
- *
- *   * authenticated requests are NEVER cached — neither in Redis nor at the
- *     CDN (`private, no-store`), so user A's ordering can never be served to
- *     user B;
- *   * anonymous requests share one Redis entry (`related:<id>:limit:<n>`, 5
- *     minutes) because the anonymous ranking is identical for everyone. The
- *     HTTP response still stays private: the URL carries no identity, so the
- *     CDN could not tell an anonymous hit from an authenticated one and a
- *     signed-in user would silently lose personalisation for the TTL window.
- *     Redis already gives the cross-instance saving we wanted.
- *
- * Impression logging is skipped for the shared anonymous result (the table
- * requires a user_id) and stays live for authenticated callers, who are never
- * served from the cache.
- */
-
-/** Raised when the result is empty so the caller does not cache a failure. */
-class EmptyRelatedResult extends Error {
-  constructor() {
-    super('no related images')
-    this.name = 'EmptyRelatedResult'
-  }
-}
-
-interface RelatedLoadResult {
-  images: FormattedRecommendation[]
-  impressionRows: Array<{ image_id: string; position: number }> | null
-}
-
-export async function GET(request: Request) {
-  try {
-    const url = new URL(request.url)
-    const imageId = url.searchParams.get('imageId')
-    const limit = Math.min(
-      Math.max(1, parseInt(url.searchParams.get('limit') ?? '48', 10) || 48),
-      100
-    )
-
-    if (!imageId) {
-      return jsonNoStore({ error: 'imageId is required' }, { status: 400 })
-    }
-
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-
-    const adminClient = await createAdminClient()
-
-    // ── Authenticated: personalised, never cached ────────────────────
-    if (user) {
-      const result = await loadRelatedImages(adminClient, imageId, limit, user.id)
-
-      // Log impressions for quality metrics (spec §8, best-effort,
-      // authenticated users only — the table requires a user_id)
-      if (result.impressionRows && result.impressionRows.length > 0) {
-        const { error: impError } = await adminClient
-          .from('recommendation_impressions')
-          .insert(
-            result.impressionRows.map((row) => ({
-              user_id: user.id,
-              image_id: row.image_id,
-              surface: 'more_like_this',
-              position: row.position,
-            }))
-          )
-        if (impError) {
-          console.warn('[/api/images/related] impression logging failed:', impError)
-        }
-      }
-
-      return jsonNoStore({ images: result.images })
-    }
-
-    // ── Anonymous: shared Redis entry, private HTTP response ─────────
-    try {
-      const images = await getRelatedImages(imageId, limit, async () => {
-        const result = await loadRelatedImages(adminClient, imageId, limit, null)
-        if (result.images.length === 0) {
-          // Never cache an empty result: a transient Supabase hiccup would
-          // otherwise be sticky for the whole TTL window.
-          throw new EmptyRelatedResult()
-        }
-        return result.images
-      })
-      return jsonNoStore({ images })
-    } catch (error) {
-      if (error instanceof EmptyRelatedResult) {
-        return jsonNoStore({ images: [] })
-      }
-      throw error
-    }
-  } catch (err) {
-    console.error('[/api/images/related] unexpected error:', err)
-    return jsonNoStore({ images: [] })
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-type AdminClient = Awaited<ReturnType<typeof createAdminClient>>
-
-/**
- * Call the get_related_images RPC (works for both anon and authenticated) and
- * fall back to a same-category query when it is unavailable or empty.
- */
-async function loadRelatedImages(
-  adminClient: AdminClient,
-  imageId: string,
-  limit: number,
-  userId: string | null
-): Promise<RelatedLoadResult> {
-  try {
-    const { data: related, error } = await adminClient.rpc('get_related_images', {
-      p_image_id: imageId,
-      p_user_id: userId,
-      p_limit: limit,
-    })
-
-    if (error) {
-      console.error('[/api/images/related] RPC error:', error)
-      return {
-        images: await categoryFallback(adminClient, imageId, limit),
-        impressionRows: null,
-      }
-    }
-
-    const rows = (related ?? []) as RelatedImage[]
-    if (rows.length === 0) {
-      return {
-        images: await categoryFallback(adminClient, imageId, limit),
-        impressionRows: null,
-      }
-    }
-
-    const images: FormattedRecommendation[] = rows.map((img) => ({
-      id: img.image_id,
-      title: img.title ?? '',
-      category: img.category_name ?? 'Uncategorized',
-      category_slug: img.category_slug ?? undefined,
-      model_name: img.model_name ?? undefined,
-      model_slug: img.model_slug ?? undefined,
-      src: img.image_url,
-      ratio: (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
-      width: img.width ?? undefined,
-      height: img.height ?? undefined,
-      favorites_count: img.favorites_count ?? 0,
-    }))
-
-    return {
-      images,
-      // Impressions are only recorded for personalised (authenticated) results
-      impressionRows: userId
-        ? rows.map((img, i) => ({ image_id: img.image_id, position: i }))
-        : null,
-    }
-  } catch (err) {
-    console.error('[/api/images/related] unexpected error:', err)
-    return { images: [], impressionRows: null }
-  }
-}
-
-/**
- * Fallback: if the RPC is not available, fetch images from the same category.
- */
-async function categoryFallback(
-  adminClient: AdminClient,
-  imageId: string,
-  limit: number
-): Promise<FormattedRecommendation[]> {
-  try {
-    // Get the anchor image's category
-    const { data: anchor } = await adminClient
-      .from('images')
-      .select('category_id')
-      .eq('id', imageId)
-      .single()
-
-    if (!anchor?.category_id) return []
-
-    const { data: sameCategory } = await adminClient
-      .from('images')
-      .select(
-        'id, title, image_url, width, height, favorites_count, category:categories(name, slug), model:models(name, slug)'
-      )
-      .eq('is_published', true)
-      .eq('category_id', anchor.category_id)
-      .neq('id', imageId)
-      .order('favorites_count', { ascending: false })
-      .limit(limit)
-
-    const rows = (sameCategory ?? []) as Array<{
-      id: string
-      title: string | null
-      image_url: string
-      width: number | null
-      height: number | null
-      favorites_count: number | null
-      category: { name: string | null; slug: string | null } | Array<{ name: string | null; slug: string | null }> | null
-      model: { name: string | null; slug: string | null } | Array<{ name: string | null; slug: string | null }> | null
-    }>
-
-    return rows.map<FormattedRecommendation>((img) => {
-      const cat = Array.isArray(img.category) ? img.category[0] : img.category
-      const mdl = Array.isArray(img.model) ? img.model[0] : img.model
-      return {
-        id: img.id,
-        title: img.title ?? '',
-        category: cat?.name ?? 'Uncategorized',
-        category_slug: cat?.slug ?? undefined,
-        model_name: mdl?.name ?? undefined,
-        model_slug: mdl?.slug ?? undefined,
-        src: img.image_url,
-        ratio: (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
-        width: img.width ?? undefined,
-        height: img.height ?? undefined,
-        favorites_count: img.favorites_count ?? 0,
-      }
-    })
-  } catch {
-    return []
-  }
-}
-```
-
-### app/api/images/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 2294 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { jsonNoStore, jsonPublic } from '@/lib/cache/http'
-import { HTTP_CACHE } from '@/lib/cache/policy'
-import { getImageBrowsePage, getSearchImagePage } from '@/lib/data/public-gallery'
-
-/**
- * Public images API.
- *
- * GET /api/images?q=<query>&page=<n>&limit=<n>&category=<slug>
- *
- * Caching
- * -------
- * The response depends only on the query parameters — never on the caller's
- * identity, session, favorites or permissions — so it is safe to serve from a
- * shared cache:
- *
- *   * Redis mirrors the Supabase result for 60s and is invalidated by the admin
- *     mutations (`images` tag, plus the category/model tags involved).
- *   * Vercel's CDN keeps the JSON for 30s and revalidates in the background.
- *   * The request is answered with a cookie-less anon client, so the response
- *     cannot vary by user and cannot set cookies.
- *
- * Tags are internal search metadata managed from the admin dashboard. They are
- * intentionally excluded from this API's response — the `q` search matches
- * against hidden tags server-side (via the image_tags join), but the tag data
- * itself never leaves the database.
- */
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url)
-
-  // Guard against NaN / out-of-range values from malformed query params
-  const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1)
-  const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '20', 10) || 20))
-  const categorySlug = searchParams.get('category')
-  const rawQuery = searchParams.get('q') ?? ''
-
-  try {
-    // Normalise: collapse whitespace, strip PostgREST/LIKE special chars.
-    // Both branches share the same cached accessors, so a search and a browse
-    // request can never disagree about pagination or ordering.
-    const payload = rawQuery.trim()
-      ? await getSearchImagePage({ page, limit, categorySlug, query: rawQuery })
-      : await getImageBrowsePage({ page, limit, categorySlug })
-
-    return jsonPublic(payload, HTTP_CACHE.images)
-  } catch (error) {
-    console.error('[/api/images] error:', error)
-    return jsonNoStore(
-      { error: error instanceof Error ? error.message : 'Failed to load images' },
-      { status: 500 }
-    )
-  }
-}
-```
-
-### app/api/models/[slug]/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1676 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { jsonNoStore, jsonPublic } from '@/lib/cache/http'
-import { HTTP_CACHE } from '@/lib/cache/policy'
-import { getModelDetail, getModelImagesPage } from '@/lib/data/public-gallery'
-
-/**
- * GET /api/models/[slug]?page=1&limit=24
- * Returns model info and paginated images for the individual model page.
- *
- * Caching: model metadata (10 min) and its paginated image pages (60 s) are
- * cached under `model:<slug>` tags, so editing or deleting the model drops both
- * immediately. The payload contains no user-specific data, so the response is
- * cacheable at the CDN; `page` / `limit` are part of the cache key.
- */
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ slug: string }> }
-) {
-  try {
-    const { slug } = await params
-    const { searchParams } = new URL(request.url)
-
-    // Guard against NaN / out-of-range values from malformed query params
-    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1)
-    const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '24', 10) || 24))
-
-    const model = await getModelDetail(slug)
-    if (!model) {
-      return jsonNoStore({ error: 'Model not found' }, { status: 404 })
-    }
-
-    const result = await getModelImagesPage(slug, model.id, page, limit)
-
-    return jsonPublic(
-      { model, images: result.images, pagination: result.pagination },
-      HTTP_CACHE.modelDetail
-    )
-  } catch (error) {
-    console.error('[/api/models/[slug]] error:', error)
-    return jsonNoStore(
-      { error: error instanceof Error ? error.message : 'Failed to load model' },
-      { status: 500 }
-    )
-  }
-}
-```
-
-### app/api/models/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 864 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { jsonNoStore, jsonPublic } from '@/lib/cache/http'
-import { HTTP_CACHE } from '@/lib/cache/policy'
-import { getModelsWithCounts } from '@/lib/data/public-gallery'
-
-/**
- * GET /api/models
- * Returns all models with image counts for the public models page.
- *
- * Caching: the list is identical for every visitor (published image counts
- * only), so it is mirrored in Redis for 10 minutes — invalidated by the
- * `models` tag on any model mutation — and cached at the CDN for 60s.
- */
-export async function GET() {
-  try {
-    const models = await getModelsWithCounts()
-    return jsonPublic({ models }, HTTP_CACHE.models)
-  } catch (error) {
-    console.error('[/api/models] error:', error)
-    return jsonNoStore(
-      { error: error instanceof Error ? error.message : 'Failed to load models' },
-      { status: 500 }
-    )
-  }
-}
-```
-
-### app/api/recommendations/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 9995 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { jsonNoStore } from '@/lib/cache/http'
-import { NextResponse } from 'next/server'
-import { diversifyFeed } from '@/lib/recommendation/diversity'
-import type { ScoredImage, FormattedRecommendation, RecommendationProfile } from '@/lib/recommendation/types'
-
-/** How many minutes before a profile is considered stale */
-const PROFILE_STALE_MINUTES = 30
-/** Minimum events before we attempt personalization (spec §7: even 1 interaction helps) */
-const MIN_EVENTS_FOR_PERSONALIZATION = 1
-/** Cursor must be a valid UUID — anything else is ignored */
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
-/**
- * GET /api/recommendations?cursor=<image_id>&limit=<n>
- *
- * Returns personalized image recommendations for the authenticated user.
- * Uses keyset (cursor) pagination — the cursor is the last image_id of the
- * previous page, guaranteeing no duplicates across pages.
- * Falls back to trending images for anonymous users or users without
- * enough engagement history (cold-start), and pads sparse personalized
- * results with trending images.
- */
-export async function GET(request: Request) {
-  try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-
-    const url = new URL(request.url)
-    const limit = Math.min(
-      Math.max(1, parseInt(url.searchParams.get('limit') ?? '30', 10) || 30),
-      60
-    )
-    const cursorParam = url.searchParams.get('cursor')
-    const cursor = cursorParam && UUID_RE.test(cursorParam) ? cursorParam : null
-
-    // ── Anonymous user → trending fallback ───────────────────────────
-    if (!user) {
-      return trendingFallback(limit)
-    }
-
-    const adminClient = await createAdminClient()
-
-    // ── Cold-start check (spec §7) ───────────────────────────────────
-    // 0 interactions → pure trending. ≥1 interaction → personalized feed
-    // (padded with trending when the candidate pool is too small).
-    const { count: eventCount } = await adminClient
-      .from('user_events')
-      .select('id', { count: 'exact', head: true })
-      .eq('user_id', user.id)
-
-    if ((eventCount ?? 0) < MIN_EVENTS_FOR_PERSONALIZATION) {
-      return trendingFallback(limit)
-    }
-
-    // ── Refresh profile if stale ─────────────────────────────────────
-    const { data: profileRow } = await adminClient
-      .from('profiles')
-      .select('profile_updated_at, recommendation_profile')
-      .eq('id', user.id)
-      .single()
-
-    const profileAge = profileRow?.profile_updated_at
-      ? (Date.now() - new Date(profileRow.profile_updated_at).getTime()) / 60_000
-      : Infinity
-
-    const profile = (profileRow?.recommendation_profile ?? {}) as RecommendationProfile
-
-    if (profileAge > PROFILE_STALE_MINUTES || !profile.categories) {
-      // Rebuild the profile (lazy refresh)
-      await adminClient.rpc('rebuild_user_profile', { p_user_id: user.id })
-
-      // Re-read the freshly built profile
-      const { data: freshRow } = await adminClient
-        .from('profiles')
-        .select('recommendation_profile')
-        .eq('id', user.id)
-        .single()
-
-      Object.assign(profile, freshRow?.recommendation_profile ?? {})
-    }
-
-    // ── Get ranked candidates from the RPC (keyset paginated) ────────
-    const { data: ranked, error: rankError } = await adminClient
-      .rpc('rank_candidates', {
-        p_user_id: user.id,
-        p_cursor: cursor,
-        p_limit: limit + 10, // fetch extra for diversity re-ranking
-      })
-
-    if (rankError || !ranked || ranked.length === 0) {
-      console.error('[/api/recommendations] rank error:', rankError)
-      return trendingFallback(limit)
-    }
-
-    // ── Apply diversity re-ranking ───────────────────────────────────
-    const exploredCategories = new Set(Object.keys(profile.categories ?? {}))
-    const scoredImages: ScoredImage[] = ranked.map((r: any) => ({
-      image_id: r.image_id,
-      final_score: r.final_score,
-      category_id: r.category_id,
-      model_id: r.model_id,
-      title: r.title,
-      image_url: r.image_url,
-      width: r.width,
-      height: r.height,
-      category_name: r.category_name,
-      category_slug: r.category_slug,
-      model_name_out: r.model_name_out,
-      model_slug: r.model_slug,
-      favorites_count: r.favorites_count,
-    }))
-
-    const diversified = diversifyFeed(scoredImages, exploredCategories)
-    const page = diversified.slice(0, limit)
-    const hasMore = diversified.length > limit
-
-    // ── Format for the client ────────────────────────────────────────
-    const images: FormattedRecommendation[] = page.map(formatScoredImage)
-
-    // ── Pad sparse personalized results with trending (spec §7) ──────
-    // Users with few interactions produce a small candidate pool; fill the
-    // rest of the page with trending images they haven't been shown.
-    if (images.length < limit) {
-      const seen = new Set(images.map((img) => img.id))
-      const padding = await trendingPad(adminClient, limit - images.length, seen)
-      images.push(...padding)
-    }
-
-    // ── Log impressions for quality metrics (spec §8, best-effort) ───
-    try {
-      await adminClient.from('recommendation_impressions').insert(
-        images.map((img, i) => ({
-          user_id: user.id,
-          image_id: img.id,
-          surface: 'for_you',
-          position: i,
-        }))
-      )
-    } catch (impErr) {
-      console.warn('[/api/recommendations] impression logging failed:', impErr)
-    }
-
-    const nextCursor = hasMore ? page[page.length - 1].image_id : null
-
-    // Personalised output: never cached anywhere (see header note above)
-    return jsonNoStore({ images, nextCursor, hasMore })
-  } catch (err: any) {
-    console.error('[/api/recommendations] unexpected error:', err)
-    return trendingFallback(30)
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-function formatScoredImage(img: ScoredImage): FormattedRecommendation {
-  return {
-    id: img.image_id,
-    title: img.title ?? '',
-    category: img.category_name ?? 'Uncategorized',
-    category_slug: img.category_slug ?? undefined,
-    model_name: img.model_name_out ?? undefined,
-    model_slug: img.model_slug ?? undefined,
-    src: img.image_url,
-    ratio:
-      (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
-    width: img.width ?? undefined,
-    height: img.height ?? undefined,
-    favorites_count: img.favorites_count ?? 0,
-  }
-}
-
-/**
- * Fetch trending images to pad a sparse personalized page (spec §7).
- * Excludes images already shown on the current page.
- */
-async function trendingPad(
-  adminClient: Awaited<ReturnType<typeof createAdminClient>>,
-  count: number,
-  excludeIds: Set<string>
-): Promise<FormattedRecommendation[]> {
-  if (count <= 0) return []
-  try {
-    const { data: trending } = await adminClient
-      .from('images')
-      .select(
-        'id, title, image_url, width, height, favorites_count, category:categories(name, slug), model:models(name, slug)'
-      )
-      .eq('is_published', true)
-      .order('favorites_count', { ascending: false })
-      .limit(count + excludeIds.size)
-
-    const padding: FormattedRecommendation[] = []
-    for (const img of trending ?? []) {
-      if (padding.length >= count) break
-      if (excludeIds.has(img.id)) continue
-      const cat = Array.isArray(img.category) ? img.category[0] : img.category
-      const mdl = Array.isArray(img.model) ? img.model[0] : img.model
-      padding.push({
-        id: img.id,
-        title: img.title ?? '',
-        category: cat?.name ?? 'Uncategorized',
-        category_slug: cat?.slug ?? undefined,
-        model_name: mdl?.name ?? undefined,
-        model_slug: mdl?.slug ?? undefined,
-        src: img.image_url,
-        ratio:
-          (img.width ?? 1) >= (img.height ?? 1)
-            ? 'aspect-[4/3]'
-            : 'aspect-[3/4]',
-        width: img.width ?? undefined,
-        height: img.height ?? undefined,
-        favorites_count: img.favorites_count ?? 0,
-      })
-    }
-    return padding
-  } catch {
-    return []
-  }
-}
-
-async function trendingFallback(limit: number) {
-  try {
-    const adminClient = await createAdminClient()
-
-    const { data: trending } = await adminClient
-      .from('images')
-      .select('id, title, image_url, width, height, favorites_count, category:categories(name, slug), model:models(name, slug)')
-      .eq('is_published', true)
-      .order('favorites_count', { ascending: false })
-      .limit(limit)
-
-    const images: FormattedRecommendation[] = (trending ?? []).map((img: any) => {
-      const cat = Array.isArray(img.category) ? img.category[0] : img.category
-      const mdl = Array.isArray(img.model) ? img.model[0] : img.model
-      return {
-        id: img.id,
-        title: img.title ?? '',
-        category: cat?.name ?? 'Uncategorized',
-        category_slug: cat?.slug ?? undefined,
-        model_name: mdl?.name ?? undefined,
-        model_slug: mdl?.slug ?? undefined,
-        src: img.image_url,
-        ratio:
-          (img.width ?? 1) >= (img.height ?? 1)
-            ? 'aspect-[4/3]'
-            : 'aspect-[3/4]',
-        width: img.width ?? undefined,
-        height: img.height ?? undefined,
-        favorites_count: img.favorites_count ?? 0,
-      }
-    })
-
-    return jsonNoStore({ images, nextCursor: null, hasMore: false })
-  } catch {
-    return jsonNoStore({ images: [], nextCursor: null, hasMore: false })
-  }
-}
-```
-
-### app/api/search/suggestions/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1637 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { jsonNoStore, jsonPublic } from '@/lib/cache/http'
-import { HTTP_CACHE } from '@/lib/cache/policy'
-import { getSearchSuggestions } from '@/lib/data/public-gallery'
-
-/**
- * GET /api/search/suggestions?q=<term>
- *
- * Returns up to 8 deduplicated suggestion strings derived from image titles
- * and hidden search-tag names. Tag names are used purely for building the
- * suggestion list — they are never returned as a labelled field, so normal
- * users cannot tell whether a suggestion came from a title or a tag.
- *
- * Security:
- * - Uses the anon Supabase client so RLS applies (only published images).
- * - Whitespace-normalized and length-capped to prevent abuse.
- * - No tag data (ids, slugs, raw names) is returned — only the matched phrase.
- *
- * Caching: the answer depends only on `q`, so the term is normalised
- * (trim / lowercase / collapse whitespace) before it becomes a Redis key and a
- * CDN key. " Pink Hair ", "pink hair" and "PINK  HAIR" therefore share one
- * entry instead of generating a fresh Supabase query per keystroke. Header is
- * public for 30s with a 120s stale-while-revalidate window.
- */
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url)
-  const term = searchParams.get('q') ?? ''
-
-  try {
-    const suggestions = await getSearchSuggestions(term)
-    return jsonPublic({ suggestions }, HTTP_CACHE.searchSuggestions)
-  } catch (error) {
-    console.error('[/api/search/suggestions] error:', error)
-    // Soft-fail: suggestions are a nice-to-have, never a hard failure
-    return jsonNoStore({ suggestions: [] })
-  }
-}
-```
-
-### app/globals.css
-
-| Field | Value |
-| --- | --- |
-| Bytes | 5816 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```css
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --color-canvas: var(--canvas);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
-  color-scheme: light;
-  --background: oklch(1 0 0);
-  --canvas: #F7F7F8;
-  --foreground: #111111;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #E8E8EB;
-  --input: #E8E8EB;
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.875rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.145 0 0);
-  --canvas: var(--background);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    color-scheme: dark;
-    --background: oklch(0.145 0 0);
-    --canvas: var(--background);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-@keyframes shimmer {
-  100% {
-    transform: translateX(100%);
-  }
-}
-```
-
-### app/layout.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 4614 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```tsx
-import { Analytics } from '@vercel/analytics/next'
-import type { Metadata, Viewport } from 'next'
-import { Michroma } from 'next/font/google'
-import { cookies } from 'next/headers'
-import { AgeGate } from '@/components/age-gate'
-
-const bankGothicFallback = Michroma({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-bankgothic',
-  display: 'swap',
-})
-import { ThemeProvider } from '@/components/theme-provider'
-import { QueryProvider } from '@/components/providers/query-provider'
-import './globals.css'
-
-
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'),
-  alternates: {
-    canonical: '/',
-  },
-  title: {
-    default: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
-    template: '%s | GoonerHub',
-  },
-  description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
-  keywords: ['porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'XXX images', 'adult galleries', 'goonerhub'],
-  generator: 'v0.app',
-  other: {
-    rating: 'RTA-5042-1996-1400-1577-RTA',
-    RATING: 'RTA-5042-1996-1400-1577-RTA',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://gooner-hub.vercel.app',
-    siteName: 'GoonerHub',
-    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
-    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'GoonerHub — Free Porn Pics & High Resolution Sex Photos',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
-    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
-    images: ['/og-image.png'],
-  },
-  icons: {
-    icon: [
-      {
-        url: '/favicon.ico',
-        sizes: '48x48',
-        type: 'image/x-icon',
-      },
-      {
-        url: '/favicon.ico',
-        sizes: 'any',
-      },
-      {
-        url: '/icon-48x48.png',
-        sizes: '48x48',
-        type: 'image/png',
-      },
-      {
-        url: '/icon-32x32.png',
-        sizes: '32x32',
-        type: 'image/png',
-      },
-      {
-        url: '/icon.png',
-        sizes: '512x512',
-        type: 'image/png',
-      },
-    ],
-    apple: [
-      {
-        url: '/apple-icon.png',
-        sizes: '180x180',
-        type: 'image/png',
-      },
-    ],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-video-preview': -1,
-      'max-snippet': -1,
-    },
-  },
-  verification: {
-    google: '[REDACTED:ENTROPY]',
-    other: {
-      'msvalidate.01': process.env.BING_SITE_VERIFICATION || '3e25a933780c41c1b84ffa40e20ff6f2',
-    },
-  },
-}
-
-export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#000000',
-}
-
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  // Read the age-verification cookie on the server so returning verified
-  // users experience zero overlay or flash, while allowing search engine
-  // crawlers to index the underlying page content.
-  const cookieStore = await cookies()
-  const ageVerified = cookieStore.get('age_verified')?.value === 'true'
-
-  return (
-    <html lang="en" suppressHydrationWarning className="dark">
-      <head>
-        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-      </head>
-      <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
-          disableTransitionOnChange
-        >
-          <QueryProvider>
-            <AgeGate verified={ageVerified}>{children}</AgeGate>
-            {process.env.NODE_ENV === 'production' && <Analytics />}
-          </QueryProvider>
-        </ThemeProvider>
-      </body>
-    </html>
-  )
-}
-```
-
-### app/manifest.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 806 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import type { MetadataRoute } from 'next'
-
-export default function manifest(): MetadataRoute.Manifest {
-  return {
-    name: 'GoonerHub — Free Porn Pics & High Resolution Sex Photos',
-    short_name: 'GoonerHub',
-    description: 'Browse thousands of high-resolution porn pics, naked adult models, and NSFW galleries for free on GoonerHub.',
-    start_url: '/',
-    display: 'standalone',
-    background_color: '#000000',
-    theme_color: '#000000',
-    icons: [
-      {
-        src: '/icon-192x192.png',
-        sizes: '192x192',
-        type: 'image/png',
-      },
-      {
-        src: '/icon-512x512.png',
-        sizes: '512x512',
-        type: 'image/png',
-      },
-      {
-        src: '/icon.png',
-        sizes: '512x512',
-        type: 'image/png',
-        purpose: 'any',
-      },
-    ],
-  }
-}
-```
-
-### app/not-found.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 4937 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```tsx
-import Link from 'next/link'
-import { Home, Compass } from 'lucide-react'
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'Page Not Found',
-  description: 'The requested page could not be found.',
-  robots: {
-    index: false,
-    follow: false,
-  },
-}
-
-export default function NotFound() {
-  return (
-    <div className="min-h-screen bg-canvas text-foreground flex flex-col items-center justify-center p-4">
-      <style suppressHydrationWarning>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-20px); }
-        }
-        @keyframes shadow {
-          0%, 100% { transform: scale(1); opacity: 0.2; }
-          50% { transform: scale(0.8); opacity: 0.1; }
-        }
-        @keyframes eyeGlow {
-          0%, 100% { filter: drop-shadow(0 0 2px rgba(255,255,255,0.8)); }
-          50% { filter: drop-shadow(0 0 6px rgba(255,255,255,1)); }
-        }
-        .animate-ghost-float {
-          animation: float 3s ease-in-out infinite;
-        }
-        .animate-ghost-shadow {
-          animation: shadow 3s ease-in-out infinite;
-        }
-        .animate-eye-glow {
-          animation: eyeGlow 3s ease-in-out infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-ghost-float, .animate-ghost-shadow, .animate-eye-glow {
-            animation: none;
-          }
-        }
-      `}</style>
-
-      {/* Header / Logo minimal area */}
-      <header className="absolute top-0 left-0 w-full p-4 md:p-8 flex items-center justify-between z-10">
-        <Link href="/" className="flex shrink-0 items-center whitespace-nowrap select-none" aria-label="Gooner Hub home">
-          <span
-            className="text-lg font-semibold tracking-tight uppercase whitespace-nowrap leading-none"
-            style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
-          >
-            Gooner&nbsp;Hub
-          </span>
-          <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 leading-none">
-            BETA
-          </span>
-        </Link>
-      </header>
-
-      {/* Main Content */}
-      <main className="flex flex-col items-center text-center max-w-2xl relative z-10">
-        
-        {/* Animated Ghost SVG */}
-        <div className="relative mb-8 w-48 h-56 flex flex-col items-center justify-end">
-          <div className="animate-ghost-float w-32 h-40 relative z-10">
-            <svg viewBox="0 0 100 120" className="w-full h-full fill-white drop-shadow-2xl dark:drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
-              {/* Body */}
-              <path 
-                d="M10,60 C10,10 90,10 90,60 L90,110 C85,100 75,115 65,105 C55,95 45,110 35,105 C25,100 15,115 10,110 Z" 
-                className="fill-white dark:fill-white/90" 
-              />
-              {/* Eyes */}
-              <circle cx="35" cy="50" r="5" className="fill-slate-900 animate-eye-glow" />
-              <circle cx="65" cy="50" r="5" className="fill-slate-900 animate-eye-glow" />
-              {/* Blushes */}
-              <ellipse cx="25" cy="58" rx="4" ry="2" className="fill-pink-400 opacity-60" />
-              <ellipse cx="75" cy="58" rx="4" ry="2" className="fill-pink-400 opacity-60" />
-            </svg>
-          </div>
-          {/* Floor Shadow */}
-          <div className="w-24 h-4 bg-foreground rounded-[50%] animate-ghost-shadow blur-md absolute bottom-0" />
-        </div>
-
-        <h1 
-          className="text-7xl md:text-9xl font-bold mb-4 tracking-tighter"
-          style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
-        >
-          404
-        </h1>
-        
-        <h2 className="text-2xl md:text-3xl font-semibold mb-3 tracking-tight">
-          Looks like this image wandered off.
-        </h2>
-        
-        <p className="text-muted-foreground mb-10 max-w-md mx-auto">
-          The page you're looking for doesn't exist, has been moved, or may have been removed.
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-          <Link
-            href="/"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          >
-            <Home className="size-4" />
-            Back to Home
-          </Link>
-        </div>
-      </main>
-      
-      {/* Ambient background glow (optional, adds to the "premium" feel) */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden">
-        <div className="h-[40rem] w-[40rem] rounded-full bg-primary/5 blur-[100px]" />
-      </div>
-    </div>
-  )
-}
-```
-
-### app/robots.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 355 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import type { MetadataRoute } from 'next'
-
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'
-
-  return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/admin/', '/api/', '/favorites'],
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
-  }
-}
-```
-
-### app/sitemap.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 7325 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import type { MetadataRoute } from 'next'
-import {
-  getCategoriesWithCounts,
-  getModelsWithCounts,
-  getCelebritiesWithCounts,
-  getCreatorsWithCounts,
-  getTagsWithCounts,
-  getGalleryImages,
-} from '@/lib/data/public-gallery'
-
-export const revalidate = 3600 // Revalidate sitemap at most every hour
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'
-  const currentDate = new Date()
-
-  // Fetch categories, models, celebrities, creators, tags, and published images in parallel
-  const [categories, models, celebrities, creators, tags, allImages] = await Promise.all([
-    getCategoriesWithCounts().catch((err) => {
-      console.error('Failed to fetch categories for sitemap:', err)
-      return []
-    }),
-    getModelsWithCounts().catch((err) => {
-      console.error('Failed to fetch models for sitemap:', err)
-      return []
-    }),
-    getCelebritiesWithCounts().catch((err) => {
-      console.error('Failed to fetch celebrities for sitemap:', err)
-      return []
-    }),
-    getCreatorsWithCounts().catch((err) => {
-      console.error('Failed to fetch creators for sitemap:', err)
-      return []
-    }),
-    getTagsWithCounts().catch((err) => {
-      console.error('Failed to fetch tags for sitemap:', err)
-      return []
-    }),
-    getGalleryImages().catch((err) => {
-      console.error('Failed to fetch images for sitemap:', err)
-      return []
-    }),
-  ])
-
-  // Map images by category ID, model ID, celebrity ID, and creator ID for instant O(1) lookup
-  const imagesByCategoryId = new Map<string, string[]>()
-  const imagesByModelId = new Map<string, string[]>()
-  const imagesByCelebrityId = new Map<string, string[]>()
-  const imagesByCreatorId = new Map<string, string[]>()
-  const homeImageUrls: string[] = []
-
-  for (const img of allImages || []) {
-    if (!img.image_url) continue
-    if (homeImageUrls.length < 50) {
-      homeImageUrls.push(img.image_url)
-    }
-    if (img.category_id) {
-      const existing = imagesByCategoryId.get(img.category_id) || []
-      if (existing.length < 50) {
-        existing.push(img.image_url)
-        imagesByCategoryId.set(img.category_id, existing)
-      }
-    }
-    if (img.model_id) {
-      const existing = imagesByModelId.get(img.model_id) || []
-      if (existing.length < 50) {
-        existing.push(img.image_url)
-        imagesByModelId.set(img.model_id, existing)
-      }
-    }
-    if (img.celebrity_id) {
-      const existing = imagesByCelebrityId.get(img.celebrity_id) || []
-      if (existing.length < 50) {
-        existing.push(img.image_url)
-        imagesByCelebrityId.set(img.celebrity_id, existing)
-      }
-    }
-    if ((img as any).content_creator_id) {
-      const existing = imagesByCreatorId.get((img as any).content_creator_id) || []
-      if (existing.length < 50) {
-        existing.push(img.image_url)
-        imagesByCreatorId.set((img as any).content_creator_id, existing)
-      }
-    }
-  }
-
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 1.0,
-      images: homeImageUrls.length > 0 ? homeImageUrls : undefined,
-    },
-    {
-      url: `${baseUrl}/categories`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-      images: (categories || [])
-        .map((c) => c.thumbnail_url)
-        .filter((url): url is string => Boolean(url))
-        .slice(0, 50),
-    },
-    {
-      url: `${baseUrl}/pornstar`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-      images: (models || [])
-        .map((m) => m.thumbnail_url)
-        .filter((url): url is string => Boolean(url))
-        .slice(0, 50),
-    },
-    {
-      url: `${baseUrl}/celebrity`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-      images: (celebrities || [])
-        .map((c) => c.thumbnail_url)
-        .filter((url): url is string => Boolean(url))
-        .slice(0, 50),
-    },
-    {
-      url: `${baseUrl}/creator`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-      images: (creators || [])
-        .map((c) => c.thumbnail_url)
-        .filter((url): url is string => Boolean(url))
-        .slice(0, 50),
-    },
-    {
-      url: `${baseUrl}/tags`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-  ]
-
-  const categoryRoutes: MetadataRoute.Sitemap = (categories || []).map((cat) => {
-    const catImages = imagesByCategoryId.get(cat.id) || []
-    const combinedImages = [
-      ...(cat.thumbnail_url ? [cat.thumbnail_url] : []),
-      ...catImages,
-    ].slice(0, 50)
-
-    return {
-      url: `${baseUrl}/categories/${cat.slug}`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-      images: combinedImages.length > 0 ? combinedImages : undefined,
-    }
-  })
-
-  const modelRoutes: MetadataRoute.Sitemap = (models || []).map((model) => {
-    const modelImages = imagesByModelId.get(model.id) || []
-    const combinedImages = [
-      ...(model.thumbnail_url ? [model.thumbnail_url] : []),
-      ...modelImages,
-    ].slice(0, 50)
-
-    return {
-      url: `${baseUrl}/models/${model.slug}`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-      images: combinedImages.length > 0 ? combinedImages : undefined,
-    }
-  })
-
-  const celebrityRoutes: MetadataRoute.Sitemap = (celebrities || []).map((celebrity) => {
-    const celebrityImages = imagesByCelebrityId.get(celebrity.id) || []
-    const combinedImages = [
-      ...(celebrity.thumbnail_url ? [celebrity.thumbnail_url] : []),
-      ...celebrityImages,
-    ].slice(0, 50)
-
-    return {
-      url: `${baseUrl}/celebrity/${celebrity.slug}`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-      images: combinedImages.length > 0 ? combinedImages : undefined,
-    }
-  })
-
-  const creatorRoutes: MetadataRoute.Sitemap = (creators || []).map((creator) => {
-    const creatorImages = imagesByCreatorId.get(creator.id) || []
-    const combinedImages = [
-      ...(creator.thumbnail_url ? [creator.thumbnail_url] : []),
-      ...creatorImages,
-    ].slice(0, 50)
-
-    return {
-      url: `${baseUrl}/creator/${creator.slug}`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-      images: combinedImages.length > 0 ? combinedImages : undefined,
-    }
-  })
-
-  const tagRoutes: MetadataRoute.Sitemap = (tags || [])
-    .filter((t) => t.image_count > 0)
-    .map((tag) => ({
-      url: `${baseUrl}/tags/${tag.slug}`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    }))
-
-  const photoRoutes: MetadataRoute.Sitemap = (allImages || [])
-    .filter((img) => Boolean(img.id))
-    .map((img) => ({
-      url: `${baseUrl}/photo/${img.id}`,
-      lastModified: img.created_at ? new Date(img.created_at) : currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-      images: img.image_url ? [img.image_url] : undefined,
-    }))
-
-  return [
-    ...staticRoutes,
-    ...categoryRoutes,
-    ...modelRoutes,
-    ...celebrityRoutes,
-    ...creatorRoutes,
-    ...tagRoutes,
-    ...photoRoutes,
-  ]
-}
-```
-
-### category-thumbnail-migration.sql
-
-| Field | Value |
-| --- | --- |
-| Bytes | 407 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```sql
--- Add thumbnail_url to categories
-ALTER TABLE public.categories 
-ADD COLUMN IF NOT EXISTS thumbnail_url text;
-
--- Add a column to store cloudinary public ID for proper deletion if needed
-ALTER TABLE public.categories 
-ADD COLUMN IF NOT EXISTS cloudinary_public_id text;
-
--- Add is_top_category boolean
-ALTER TABLE public.categories 
-ADD COLUMN IF NOT EXISTS is_top_category boolean default false not null;
-```
-
-### celebrities-migration.sql
-
-| Field | Value |
-| --- | --- |
-| Bytes | 3913 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```sql
--- =============================================================
--- Celebrities System Migration
--- Safe to re-run: uses IF NOT EXISTS and DO blocks
--- =============================================================
-
--- ============================================
--- CELEBRITIES TABLE
--- ============================================
-create table if not exists public.celebrities (
-    id              uuid primary key default uuid_generate_v4(),
-    name            text not null,
-    slug            text not null unique,
-    thumbnail_url   text,
-    thumbnail_public_id text,
-    description     text,
-    created_at      timestamp with time zone default timezone('utc'::text, now()) not null,
-    updated_at      timestamp with time zone default timezone('utc'::text, now()) not null
-);
-
--- Constraints
-alter table public.celebrities
-    drop constraint if exists celebrities_name_not_empty;
-
-alter table public.celebrities
-    add constraint celebrities_name_not_empty
-    check (char_length(trim(name)) > 0);
-
--- Indexes
-create index if not exists celebrities_slug_idx   on public.celebrities (slug);
-create index if not exists celebrities_name_lower_idx on public.celebrities (lower(name));
-
--- updated_at trigger (reuse existing helper public.handle_updated_at())
-drop trigger if exists celebrities_updated_at on public.celebrities;
-create trigger celebrities_updated_at
-    before update on public.celebrities
-    for each row execute function public.handle_updated_at();
-
--- ============================================
--- RLS FOR CELEBRITIES
--- ============================================
-alter table public.celebrities enable row level security;
-
--- Drop policies if they already exist so the script is idempotent
-drop policy if exists "Anyone can view celebrities"           on public.celebrities;
-drop policy if exists "Admins can insert celebrities"         on public.celebrities;
-drop policy if exists "Admins can update celebrities"         on public.celebrities;
-drop policy if exists "Admins can delete celebrities"         on public.celebrities;
-
-create policy "Anyone can view celebrities"
-    on public.celebrities for select
-    using (true);
-
-create policy "Admins can insert celebrities"
-    on public.celebrities for insert
-    with check (
-        exists (
-            select 1 from public.profiles
-            where id = auth.uid() and role = 'admin'
-        )
-    );
-
-create policy "Admins can update celebrities"
-    on public.celebrities for update
-    using (
-        exists (
-            select 1 from public.profiles
-            where id = auth.uid() and role = 'admin'
-        )
-    );
-
-create policy "Admins can delete celebrities"
-    on public.celebrities for delete
-    using (
-        exists (
-            select 1 from public.profiles
-            where id = auth.uid() and role = 'admin'
-        )
-    );
-
--- ============================================
--- ADD celebrity_id TO images TABLE
--- ============================================
-do $$
-begin
-    if not exists (
-        select 1 from information_schema.columns
-        where table_schema = 'public'
-          and table_name   = 'images'
-          and column_name  = 'celebrity_id'
-    ) then
-        alter table public.images
-            add column celebrity_id uuid references public.celebrities(id)
-            on delete set null;
-    end if;
-end;
-$$;
-
--- Index on images.celebrity_id for fast celebrity page queries
-create index if not exists images_celebrity_id_idx on public.images (celebrity_id);
-
--- ============================================
--- HELPER: count images per celebrity
--- ============================================
-create or replace function public.count_images_for_celebrity(p_celebrity_id uuid)
-returns bigint
-language sql
-security definer
-set search_path = public
-as $$
-    select count(*)
-    from public.images
-    where celebrity_id = p_celebrity_id
-      and is_published = true;
-$$;
-```
-
-### check-users.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 2400 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```ts
-import { createClient } from '@supabase/supabase-js'
-import fs from 'fs'
-
-// Minimal .env.local loader (avoids the dotenv dependency).
-// Run with: npx tsx check-users.ts
-for (const line of fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)) {
-  if (line.trim().startsWith('#')) continue
-  const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/)
-  if (!m) continue
-  if (!(m[1] in process.env)) process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '')
-}
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
-const supabase = createClient(supabaseUrl, supabaseKey)
-
-async function main() {
-  // First, check if there are users
-  const { data: users, error } = await supabase.auth.admin.listUsers()
-  if (error) {
-    console.error('Error fetching users:', error)
-    return
-  }
-  
-  const allUsers = users.users
-  console.log('Total users:', allUsers.length)
-  
-  if (allUsers.length === 0) {
-    console.log('No users found. Creating admin@luma.com / password123...')
-    const { data: newUser, error: createError } = await supabase.auth.admin.createUser({
-      email: 'admin@luma.com',
-      password=[REDACTED:SECRET],
-      email_confirm: true,
-    })
-    
-    if (createError) {
-      console.error('Failed to create user:', createError)
-      return
-    }
-    
-    console.log('User created:', newUser.user.id)
-    updateEnv(newUser.user.id)
-    return
-  }
-
-  // Find designated admin or keep existing
-  const designatedAdmin = allUsers.find(u => u.email === 'aditya007.g1@gmail.com') || allUsers.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0]
-  console.log(`Admin user: ${designatedAdmin.email} (ID: ${designatedAdmin.id})`)
-
-  if (!designatedAdmin.confirmed_at) {
-    console.log('Email not confirmed. Confirming now...')
-    await supabase.auth.admin.updateUserById(designatedAdmin.id, { email_confirm: true })
-    console.log('Email confirmed.')
-  }
-
-  updateEnv(designatedAdmin.id)
-}
-
-function updateEnv(adminId: string) {
-  let env = fs.readFileSync('.env.local', 'utf8')
-  
-  if (env.includes('ADMIN_USER_ID=')) {
-    env = env.replace(/ADMIN_USER_ID="[^"]*"/, `ADMIN_USER_ID="${adminId}"`)
-  } else {
-    env += `\nADMIN_USER_ID="${adminId}"\n`
-  }
-  
-  fs.writeFileSync('.env.local', env)
-  console.log(`Updated .env.local with ADMIN_USER_ID="${adminId}"`)
-}
-
-main()
-```
-
-### components/ui/cld-image.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 185 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```tsx
-"use client";
-
-import { CldImage as NextCldImage, type CldImageProps } from "next-cloudinary";
-
-export function CldImage(props: CldImageProps) {
-  return <NextCldImage {...props} />;
-}
 ```
 
 ### pnpm-workspace.yaml

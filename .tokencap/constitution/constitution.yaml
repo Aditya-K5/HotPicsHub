@@ -1,11 +1,11 @@
 # TokenCap Constitution Engine
-# Generated: 2026-09-21T17:55:09.498Z
+# Generated: 2026-09-22T15:39:40.253Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-09-21T17:55:09.498Z"
-  rule_count: 34
+  generated_at: "2026-09-22T15:39:40.253Z"
+  rule_count: 35
 
   score:
     total:            96
@@ -80,7 +80,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - "components/add-model-modal.tsx"
+        - ".tokencap/snapshot.md"
 
     - id: "CONST-COMP-002"
       category: "Compliance"
@@ -98,7 +98,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - "components/footer.tsx"
+        - ".tokencap/snapshot.md"
 
     - id: "CONST-FLOW-001"
       category: "CriticalFlow"
@@ -121,9 +121,9 @@ constitution:
       relationships:
         - "dependsOn:CONST-SEC-001"
         - "dependsOn:CONST-SEC-003"
-        - "dependsOn:CONST-API-009"
         - "dependsOn:CONST-API-010"
         - "dependsOn:CONST-API-011"
+        - "dependsOn:CONST-API-012"
 
     - id: "CONST-FLOW-002"
       category: "CriticalFlow"
@@ -241,6 +241,21 @@ constitution:
       source: "nextjs"
       manual: false
       description: |-
+        /api/admin/models/sync-ranks public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/models/sync-ranks/route.ts"
+
+    - id: "CONST-API-008"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
         /api/admin/models/[id] public response structure must remain backward compatible.
       reason: |-
         Public API endpoints form the contract between this service and its consumers.
@@ -249,7 +264,7 @@ constitution:
       derived_from:
         - "app/api/admin/models/[id]/route.ts"
 
-    - id: "CONST-API-008"
+    - id: "CONST-API-009"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -264,7 +279,7 @@ constitution:
       derived_from:
         - "app/api/admin/upload/route.ts"
 
-    - id: "CONST-API-009"
+    - id: "CONST-API-010"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -279,7 +294,7 @@ constitution:
       derived_from:
         - "app/api/auth/login/route.ts"
 
-    - id: "CONST-API-010"
+    - id: "CONST-API-011"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -294,7 +309,7 @@ constitution:
       derived_from:
         - "app/api/auth/logout/route.ts"
 
-    - id: "CONST-API-011"
+    - id: "CONST-API-012"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -309,7 +324,7 @@ constitution:
       derived_from:
         - "app/api/auth/register/route.ts"
 
-    - id: "CONST-API-012"
+    - id: "CONST-API-013"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -324,7 +339,7 @@ constitution:
       derived_from:
         - "app/api/cron/sync-pornhub-ranks/route.ts"
 
-    - id: "CONST-API-013"
+    - id: "CONST-API-014"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -339,7 +354,7 @@ constitution:
       derived_from:
         - "app/api/events/route.ts"
 
-    - id: "CONST-API-014"
+    - id: "CONST-API-015"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -354,7 +369,7 @@ constitution:
       derived_from:
         - "app/api/images/related/route.ts"
 
-    - id: "CONST-API-015"
+    - id: "CONST-API-016"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -369,7 +384,7 @@ constitution:
       derived_from:
         - "app/api/images/route.ts"
 
-    - id: "CONST-API-016"
+    - id: "CONST-API-017"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -384,7 +399,7 @@ constitution:
       derived_from:
         - "app/api/models/route.ts"
 
-    - id: "CONST-API-017"
+    - id: "CONST-API-018"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -399,7 +414,7 @@ constitution:
       derived_from:
         - "app/api/models/[slug]/route.ts"
 
-    - id: "CONST-API-018"
+    - id: "CONST-API-019"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -414,7 +429,7 @@ constitution:
       derived_from:
         - "app/api/recommendations/route.ts"
 
-    - id: "CONST-API-019"
+    - id: "CONST-API-020"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -518,7 +533,7 @@ constitution:
       source: "heuristic"
       manual: false
       description: |-
-        High-impact clusters (Other, Frontend, API) must not gain new circular dependencies.
+        High-impact clusters (Other, Database, Frontend) must not gain new circular dependencies.
       reason: |-
         High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.
       what_breaks: |-

@@ -179,6 +179,25 @@ export async function fetchTrendingImages(
   adminClient?: AdminClient
 ): Promise<FormattedRecommendation[]> {
   if (limit <= 0) return []
+
+  // Canonical trending feed is cached in Redis to absorb anonymous traffic
+  if (excludeIds.size === 0) {
+    return getOrSetCache(
+      cacheKeys.trendingImages(limit),
+      CACHE_TTL.trendingImages,
+      () => fetchTrendingFromDb(limit, excludeIds, adminClient),
+      { tags: [CACHE_TAG.images] }
+    )
+  }
+
+  return fetchTrendingFromDb(limit, excludeIds, adminClient)
+}
+
+async function fetchTrendingFromDb(
+  limit: number,
+  excludeIds: Set<string> = new Set(),
+  adminClient?: AdminClient
+): Promise<FormattedRecommendation[]> {
   try {
     const client = adminClient ?? (await createAdminClient())
     const { data } = await client

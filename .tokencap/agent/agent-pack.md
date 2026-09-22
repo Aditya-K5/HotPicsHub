@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-09-21T17:55:01.208Z
+**Generated:** 2026-09-22T15:39:37.300Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -49,19 +49,19 @@ No end-to-end layered dependency chain was verified from the import graph; treat
 - `lib/queries/keys.ts`
 - `test/env.ts`
 - `.github/workflows/sync-pornhub-ranks.yml`
+- `.tokencap/constitution/api-contracts.yaml`
+- `.tokencap/constitution/constitution.yaml`
+- `.tokencap/constitution/schema-invariants.yaml`
 - `app/(public)/models/[slug]/loading.tsx`
 - `app/(public)/models/[slug]/page.tsx`
 - `app/(public)/models/loading.tsx`
 - `app/(public)/models/page.tsx`
-- `app/admin/models/page.tsx`
-- `app/api/admin/models/[id]/route.ts`
-- `app/api/admin/models/route.ts`
 
 ---
 
 ## 5. High-Risk Areas
 
-- [HIGH] **Frontend** - HIGH: Frontend contains 64 modules with elevated risk.
+- [HIGH] **Frontend** - HIGH: Frontend contains 66 modules with elevated risk.
 - [HIGH] **Authentication** - HIGH: Authentication controls access to the entire application. Bugs here cause security breaches.
 - [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH: Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk.
 - [HIGH] **Unclassified: app/(public)/models** - HIGH: Unclassified: app/(public)/models contains 1 modules with elevated risk.
@@ -76,7 +76,7 @@ When any of these files change, review ALL files in the group together:
 
 ### [HIGH] Frontend Review Group
 
-Shared dependency chain (64 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (66 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/(public)/categories/[slug]/page.tsx`
 - `app/(public)/categories/page.tsx`
@@ -113,7 +113,7 @@ Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. C
 
 ### [HIGH] API Review Group
 
-Shared dependency chain (16 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (17 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/api/admin/celebrities/[id]/route.ts`
 - `app/api/admin/celebrities/route.ts`
@@ -122,7 +122,7 @@ Shared dependency chain (16 files). Central file: route.ts with 0 importers. Cha
 - `app/api/admin/indexnow/route.ts`
 - `app/api/admin/models/[id]/route.ts`
 - `app/api/admin/models/route.ts`
-- `app/api/admin/upload/route.ts`
+- `app/api/admin/models/sync-ranks/route.ts`
 
 ### [HIGH] Queries (keys) Review Group
 
@@ -161,7 +161,7 @@ Shared dependency chain (8 files). Central file: env.ts with 6 importers. Change
 - Queries (keys)
 - Test (env)
 - Authentication
-- . (diversity)
+- . (feed-merge)
 
 ---
 
@@ -180,8 +180,8 @@ The most important files in this project are:
 - `lib/queries/keys.ts`
 - `test/env.ts`
 - `.github/workflows/sync-pornhub-ranks.yml`
-- `app/(public)/models/[slug]/loading.tsx`
-- `app/(public)/models/[slug]/page.tsx`
+- `.tokencap/constitution/api-contracts.yaml`
+- `.tokencap/constitution/constitution.yaml`
 
 Start here. Work methodically. Ask before making assumptions about intent.
 

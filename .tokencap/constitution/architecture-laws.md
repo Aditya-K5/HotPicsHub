@@ -36,7 +36,7 @@
 
 ## 🟠 CONST-ARCH-005 — HIGH
 
-**High-impact clusters (Other, Frontend, API) must not gain new circular dependencies.**
+**High-impact clusters (Other, Database, Frontend) must not gain new circular dependencies.**
 
 > **Why:** High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.
 

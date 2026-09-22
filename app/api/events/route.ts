@@ -1,32 +1,9 @@
 import { createClient, createAdminClient } from '@/lib/supabase/server'
+import { checkRateLimit, incrementTemporaryCounter } from '@/lib/cache'
 import { NextResponse } from 'next/server'
 
 const MAX_EVENTS_PER_REQUEST = 50
 const MAX_EVENTS_PER_MINUTE = 200
-const RATE_WINDOW_MS = 60_000
-
-/** Sliding-window per-user rate limiter (in-memory, per server instance) */
-const rateWindows = new Map<string, number[]>()
-
-function isRateLimited(userId: string): boolean {
-  const now = Date.now()
-  const recent = (rateWindows.get(userId) ?? []).filter(
-    (ts) => now - ts < RATE_WINDOW_MS
-  )
-  if (recent.length >= MAX_EVENTS_PER_MINUTE) {
-    rateWindows.set(userId, recent)
-    return true
-  }
-  recent.push(now)
-  rateWindows.set(userId, recent)
-  // Occasionally prune fully-stale users so the map can't grow unbounded
-  if (rateWindows.size > 5_000) {
-    for (const [uid, ts] of rateWindows) {
-      if (ts.every((t) => now - t >= RATE_WINDOW_MS)) rateWindows.delete(uid)
-    }
-  }
-  return false
-}
 
 const VALID_EVENT_TYPES = new Set([
   'view',
@@ -43,7 +20,7 @@ const VALID_EVENT_TYPES = new Set([
  * POST /api/events
  *
  * Batched event ingestion endpoint. Accepts up to 50 events per request,
- * rate-limited to 200 events per user per minute.
+ * rate-limited to 200 events per user per minute via Upstash Redis.
  * The user_id is always derived server-side from the auth session — any
  * client-supplied user_id is overwritten.
  * Duplicates within the same calendar day are silently skipped (the unique
@@ -60,7 +37,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    if (isRateLimited(user.id)) {
+    const rateCheck = await checkRateLimit(`events:${user.id}`, {
+      limit: MAX_EVENTS_PER_MINUTE,
+      windowSeconds: 60,
+    })
+
+    if (!rateCheck.success) {
       return NextResponse.json(
         { error: 'Too many events (max 200/minute)' },
         { status: 429 }
@@ -149,6 +131,16 @@ export async function POST(request: Request) {
         // Non-fatal: search intent is supplementary signal
         console.warn('[/api/events] search_events insert failed:', searchError)
       }
+    }
+
+    // Temporary Redis counters for real-time trending (non-blocking)
+    for (const event of safeEvents) {
+      if (event.event_type === 'view') {
+        incrementTemporaryCounter(`image:${event.image_id}:views`, 86400).catch(() => {})
+      }
+    }
+    for (const search of searchRows) {
+      incrementTemporaryCounter(`search:${search.query.toLowerCase()}`, 604800).catch(() => {})
     }
 
     return NextResponse.json({ ok: true, inserted: safeEvents.length })

@@ -1,5 +1,5 @@
 import { cacheKeys } from './keys'
-import { cacheLog, maskKeyForLog } from './logger'
+import { cacheLog, maskKeyForLog, recordHealthSuccess } from './logger'
 import {
   CACHE_TAG_SET_TTL,
   MAX_CACHE_VALUE_BYTES,
@@ -108,6 +108,7 @@ export function createCacheStore(options: CacheStoreOptions): CacheStore {
 
     try {
       const raw = await client.get(key)
+      recordHealthSuccess()
       if (isCacheEnvelope(raw)) {
         cacheLog('HIT', maskKeyForLog(key))
         return { hit: true, value: raw.data as T }
@@ -147,6 +148,7 @@ export function createCacheStore(options: CacheStoreOptions): CacheStore {
 
     try {
       await client.set(key, envelope, { ex: ttlSeconds })
+      recordHealthSuccess()
       cacheLog('SET', maskKeyForLog(key), { ttl: ttlSeconds })
 
       for (const tag of tags) {

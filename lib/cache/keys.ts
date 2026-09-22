@@ -130,6 +130,10 @@ export const cacheKeys = {
 
   relatedImages: (imageId: string, limit: number) =>
     `${CACHE_NAMESPACE}:related:${imageId}:limit:${limit}`,
+
+  /** Most popular / favorited images cold-start feed. */
+  trendingImages: (limit: number) =>
+    `${CACHE_NAMESPACE}:images:trending:limit:${limit}`,
 } as const
 
 // ---------------------------------------------------------------------------

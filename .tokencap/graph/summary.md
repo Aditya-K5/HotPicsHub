@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 9/21/2026, 11:24:59 PM
+Generated: 9/22/2026, 9:09:33 PM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -11,6 +11,9 @@ Generated: 9/21/2026, 11:24:59 PM
 _No changed files detected, or Git is unavailable._
 
 ## File Relationships
+
+feed-merge-test.mjs
+→ lib/recommendation/feed-merge.ts
 
 lib/cache/http.ts
 → lib/cache/policy.ts
@@ -154,6 +157,7 @@ test/react-query.test.ts
 - components/add-model-modal.tsx — component
 - components/admin-categories.tsx — component
 - components/admin-images.tsx — component
+- components/admin-pornstar-rank-sync-card.tsx — component
 - components/admin-tags.tsx — component
 - components/age-gate.tsx — component
 - components/auth-form.tsx — component
@@ -181,6 +185,8 @@ test/react-query.test.ts
 - components/model-grid.tsx — component
 - components/model-management.tsx — component
 - components/model-selector.tsx — component
+- components/model-similar-nav.tsx — component
+- components/pinch-zoom-image.tsx — component
 - components/providers/query-provider.tsx — component
 - components/seo/breadcrumbs.tsx — component
 - components/seo/faq-section.tsx — component
@@ -201,6 +207,7 @@ test/react-query.test.ts
 - app/admin/models/page.tsx — database
 - app/api/admin/models/[id]/route.ts — database
 - app/api/admin/models/route.ts — database
+- app/api/admin/models/sync-ranks/route.ts — database
 - app/api/models/[slug]/route.ts — database
 - app/api/models/route.ts — database
 - next.config.mjs — config
@@ -208,7 +215,7 @@ test/react-query.test.ts
 
 ## All Scanned Files
 
-Total: 165 JS/TS files scanned.
+Total: 178 JS/TS files scanned.
 
 ### 🛣️ Route (27)
 
@@ -258,7 +265,7 @@ Total: 165 JS/TS files scanned.
 - app/api/recommendations/route.ts
 - app/api/search/suggestions/route.ts
 
-### 🧩 Component (54)
+### 🧩 Component (57)
 
 - app/(public)/categories/[slug]/loading.tsx
 - app/(public)/categories/loading.tsx
@@ -275,6 +282,7 @@ Total: 165 JS/TS files scanned.
 - components/add-model-modal.tsx
 - components/admin-categories.tsx
 - components/admin-images.tsx
+- components/admin-pornstar-rank-sync-card.tsx
 - components/admin-tags.tsx
 - components/age-gate.tsx
 - components/auth-form.tsx
@@ -302,6 +310,8 @@ Total: 165 JS/TS files scanned.
 - components/model-grid.tsx
 - components/model-management.tsx
 - components/model-selector.tsx
+- components/model-similar-nav.tsx
+- components/pinch-zoom-image.tsx
 - components/providers/query-provider.tsx
 - components/seo/breadcrumbs.tsx
 - components/seo/faq-section.tsx
@@ -319,7 +329,7 @@ Total: 165 JS/TS files scanned.
 
 - lib/services/pornhub-rank-sync.ts
 
-### 🗄️ Database (9)
+### 🗄️ Database (10)
 
 - app/(public)/models/[slug]/loading.tsx
 - app/(public)/models/[slug]/page.tsx
@@ -328,6 +338,7 @@ Total: 165 JS/TS files scanned.
 - app/admin/models/page.tsx
 - app/api/admin/models/[id]/route.ts
 - app/api/admin/models/route.ts
+- app/api/admin/models/sync-ranks/route.ts
 - app/api/models/[slug]/route.ts
 - app/api/models/route.ts
 
@@ -336,13 +347,17 @@ Total: 165 JS/TS files scanned.
 - next.config.mjs
 - postcss.config.mjs
 
-### 📄 Unknown (49)
+### 📄 Unknown (58)
 
 - .github/workflows/sync-pornhub-ranks.yml
+- .tokencap/constitution/api-contracts.yaml
+- .tokencap/constitution/constitution.yaml
+- .tokencap/constitution/schema-invariants.yaml
 - app/manifest.ts
 - app/robots.ts
 - app/sitemap.ts
 - check-users.ts
+- feed-merge-test.mjs
 - lib/actions/auth-actions.ts
 - lib/actions/image-actions.ts
 - lib/actions/model-actions.ts
@@ -369,6 +384,8 @@ Total: 165 JS/TS files scanned.
 - lib/queries/related-images.ts
 - lib/queries/search.ts
 - lib/recommendation/diversity.ts
+- lib/recommendation/feed-merge.ts
+- lib/recommendation/personalized-feed.ts
 - lib/recommendation/types.ts
 - lib/search-history.ts
 - lib/seo/indexnow.ts
@@ -381,8 +398,11 @@ Total: 165 JS/TS files scanned.
 - proxy.ts
 - recommendation-test.mjs
 - scripts/cron-weekly-sync.ts
+- scripts/diagnose-mobile-scroll.ts
 - scripts/indexnow-submit.mjs
 - scripts/sync-pornhub-ranks.ts
+- scripts/test-alt-text.ts
+- scripts/test-pinch-zoom.ts
 - search-logic-test.mjs
 - test/env.ts
 - test/fake-redis.ts

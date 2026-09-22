@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-09-21T17:55:09.498Z",
+  "generatedAt": "2026-09-22T15:39:40.253Z",
   "rules": [
     {
       "id": "CONST-API-001",
@@ -116,6 +116,24 @@
       "severity": "HIGH",
       "confidence": 0.72,
       "source": "nextjs",
+      "description": "/api/admin/models/sync-ranks public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/models/sync-ranks."
+      ],
+      "derivedFrom": [
+        "app/api/admin/models/sync-ranks/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-008",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
       "description": "/api/admin/models/[id] public response structure must remain backward compatible.",
       "reason": "Public API endpoints form the contract between this service and its consumers.",
       "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
@@ -129,7 +147,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-008",
+      "id": "CONST-API-009",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -147,7 +165,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-009",
+      "id": "CONST-API-010",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -165,7 +183,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-010",
+      "id": "CONST-API-011",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -183,7 +201,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-011",
+      "id": "CONST-API-012",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -201,7 +219,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-012",
+      "id": "CONST-API-013",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -219,7 +237,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-013",
+      "id": "CONST-API-014",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -237,7 +255,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-014",
+      "id": "CONST-API-015",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -255,7 +273,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-015",
+      "id": "CONST-API-016",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -273,7 +291,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-016",
+      "id": "CONST-API-017",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -291,7 +309,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-017",
+      "id": "CONST-API-018",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -309,7 +327,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-018",
+      "id": "CONST-API-019",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -327,7 +345,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-019",
+      "id": "CONST-API-020",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -468,7 +486,7 @@
       "severity": "HIGH",
       "confidence": 0.8,
       "source": "heuristic",
-      "description": "High-impact clusters (Other, Frontend, API) must not gain new circular dependencies.",
+      "description": "High-impact clusters (Other, Database, Frontend) must not gain new circular dependencies.",
       "reason": "High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.",
       "whatBreaks": "Module resolution fails. Build tools (webpack, esbuild) may hang or produce incorrect output.",
       "examples": [
@@ -553,7 +571,7 @@
         ".tokencap/constitution/compliance-rules.md",
         ".tokencap/constitution/constitution.md",
         ".tokencap/constitution/constitution.yaml",
-        "components/add-model-modal.tsx"
+        ".tokencap/snapshot.md"
       ],
       "relationships": [],
       "manual": false
@@ -575,7 +593,7 @@
         ".tokencap/constitution/compliance-rules.md",
         ".tokencap/constitution/constitution.md",
         ".tokencap/constitution/constitution.yaml",
-        "components/footer.tsx"
+        ".tokencap/snapshot.md"
       ],
       "relationships": [],
       "manual": false
@@ -603,9 +621,9 @@
       "relationships": [
         "dependsOn:CONST-SEC-001",
         "dependsOn:CONST-SEC-003",
-        "dependsOn:CONST-API-009",
         "dependsOn:CONST-API-010",
-        "dependsOn:CONST-API-011"
+        "dependsOn:CONST-API-011",
+        "dependsOn:CONST-API-012"
       ],
       "manual": false
     },

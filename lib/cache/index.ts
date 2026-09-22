@@ -87,4 +87,28 @@ export async function bumpSearchVersion(): Promise<number> {
   return value
 }
 
-export { cacheLog, isRedisConfigured }
+export {
+  cacheLog,
+  getRedisHealth,
+  onRedisError,
+  type RedisHealthTelemetry,
+} from './logger'
+export { isRedisConfigured, getRedisClient, getRedis, redis } from './redis'
+export {
+  checkRateLimit,
+  type RateLimitOptions,
+  type RateLimitResult,
+} from './rate-limit'
+export {
+  incrementTemporaryCounter,
+  getTemporaryCounter,
+  getAndResetTemporaryCounter,
+  flushCounterToDatabase,
+  incrementRollingImageViews,
+  getRollingImageViews,
+  incrementRollingSearchTerm,
+  getRollingSearchFrequency,
+  incrementImageViews,
+  incrementSearchTerm,
+} from './counters'
+

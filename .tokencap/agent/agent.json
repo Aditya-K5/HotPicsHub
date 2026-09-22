@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-09-21T17:55:01.210Z",
+  "generatedAt": "2026-09-22T15:39:37.303Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -35,33 +35,33 @@
     "clusters": [
       {
         "name": "Frontend",
-        "size": 64,
+        "size": 66,
         "risk": "HIGH",
         "centralFile": "page.tsx"
       },
       {
         "name": "Unclassified",
-        "size": 23,
+        "size": 26,
         "risk": "HIGH",
         "centralFile": "sync-pornhub-ranks.yml"
       },
       {
         "name": "API",
-        "size": 16,
+        "size": 17,
         "risk": "HIGH",
         "centralFile": "route.ts"
       },
       {
         "name": "Utilities",
-        "size": 15,
+        "size": 16,
         "risk": "LOW",
         "centralFile": "image-actions.ts"
       },
       {
         "name": "Database",
-        "size": 8,
+        "size": 10,
         "risk": "LOW",
-        "centralFile": "add-model-modal.tsx"
+        "centralFile": "schema-invariants.yaml"
       },
       {
         "name": "Cache (keys)",
@@ -94,6 +94,18 @@
         "centralFile": "next-env.d.ts"
       },
       {
+        "name": "Testing",
+        "size": 3,
+        "risk": "LOW",
+        "centralFile": "test-alt-text.ts"
+      },
+      {
+        "name": ". (feed-merge)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "feed-merge.ts"
+      },
+      {
         "name": ". (diversity)",
         "size": 2,
         "risk": "LOW",
@@ -104,12 +116,6 @@
         "size": 2,
         "risk": "LOW",
         "centralFile": "pornhub-rank-sync.ts"
-      },
-      {
-        "name": "Testing",
-        "size": 1,
-        "risk": "LOW",
-        "centralFile": "search-logic-test.mjs"
       }
     ],
     "criticalChains": [],
@@ -119,13 +125,13 @@
     "lib/queries/keys.ts",
     "test/env.ts",
     ".github/workflows/sync-pornhub-ranks.yml",
+    ".tokencap/constitution/api-contracts.yaml",
+    ".tokencap/constitution/constitution.yaml",
+    ".tokencap/constitution/schema-invariants.yaml",
     "app/(public)/models/[slug]/loading.tsx",
     "app/(public)/models/[slug]/page.tsx",
     "app/(public)/models/loading.tsx",
-    "app/(public)/models/page.tsx",
-    "app/admin/models/page.tsx",
-    "app/api/admin/models/[id]/route.ts",
-    "app/api/admin/models/route.ts"
+    "app/(public)/models/page.tsx"
   ],
   "riskAreas": [
     {
@@ -136,7 +142,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 64 modules with elevated risk."
+      "reason": "Frontend contains 66 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -175,7 +181,7 @@
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
         "app/api/admin/models/route.ts",
-        "app/api/admin/upload/route.ts"
+        "app/api/admin/models/sync-ranks/route.ts"
       ],
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
@@ -223,7 +229,7 @@
         "app/(public)/favorites/page.tsx",
         "app/(public)/models/[slug]/page.tsx"
       ],
-      "reason": "Shared dependency chain (64 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (66 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -266,11 +272,11 @@
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
         "app/api/admin/models/route.ts",
+        "app/api/admin/models/sync-ranks/route.ts",
         "app/api/admin/upload/route.ts",
-        "app/api/cron/sync-pornhub-ranks/route.ts",
-        "app/api/events/route.ts"
+        "app/api/cron/sync-pornhub-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (16 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (17 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -324,7 +330,7 @@
     "Queries (keys)",
     "Test (env)",
     "Authentication",
-    ". (diversity)"
+    ". (feed-merge)"
   ],
   "agentInjectHooks": {}
 }

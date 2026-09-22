@@ -33,6 +33,7 @@ describe('cache keys — namespace', () => {
       cacheKeys.searchImages(3, { q: 'pink hair', page: 1 }),
       cacheKeys.searchSuggestions(3, 'pink hair'),
       cacheKeys.relatedImages('image-id', 48),
+      cacheKeys.trendingImages(20),
       cacheKeys.searchVersion(),
       cacheKeys.tagSet(CACHE_TAG.images),
     ]

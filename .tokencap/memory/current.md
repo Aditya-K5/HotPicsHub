@@ -1,15 +1,16 @@
 # TokenCap Memory
 
-Generated: September 21, 2026 at 11:25 PM
+Generated: September 22, 2026 at 09:09 PM
 
 **Branch:** `main`
 
 ## Current Task
 
-Working on `main` with 3 uncommitted files:
-- AGENTS.md
-- CLAUDE.md
-- .tokencap/
+Working on `main` with 4 uncommitted files:
+- .tokencap/graph/summary.md
+- .tokencap/savings.json
+- .tokencap/snapshot.md
+- .tokencap/stats.json
 
 ## Developer Intent
 
@@ -17,7 +18,14 @@ Not inferred from local repository evidence.
 
 ## Known Issues
 
-- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:20:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/dev-notes.md:18:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/snapshot.md:412:## TODO / FIXME / HACK Notes
+- .tokencap/snapshot.md:414:- .tokencap/memory/current.md:20 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/snapshot.md:415:- .tokencap/memory/dev-notes.md:18 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/snapshot.md:5419:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/snapshot.md:5468:- No failing test output or TODO/FIXME markers detected.
 
 ## Constraints
 
@@ -29,9 +37,12 @@ Not inferred from local repository evidence.
 
 ## Recent Changed Files
 
-- AGENTS.md
-- CLAUDE.md
-- .tokencap/
+- .tokencap/debug/notes.md
+- .tokencap/graph/summary.md
+- .tokencap/memory/dev-notes.md
+- .tokencap/savings.json
+- .tokencap/snapshot.md
+- .tokencap/stats.json
 
 ## Next Steps
 

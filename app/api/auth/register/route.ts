@@ -1,7 +1,21 @@
 import { createClient } from '@/lib/supabase/server'
+import { checkRateLimit } from '@/lib/cache'
 import { NextResponse } from 'next/server'
 
 export async function POST(request: Request) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+  const rateCheck = await checkRateLimit(`auth:register:${ip}`, {
+    limit: 5,
+    windowSeconds: 60,
+  })
+
+  if (!rateCheck.success) {
+    return NextResponse.json(
+      { error: 'Too many registration attempts. Please try again in a minute.' },
+      { status: 429 }
+    )
+  }
+
   const supabase = await createClient()
   const { email, password, display_name } = await request.json()
 

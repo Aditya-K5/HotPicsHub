@@ -48,8 +48,10 @@ async function flushBuffer() {
       headers: { 'Content-Type': 'application/json' },
     })
     if (!res.ok) {
-      // Put events back for retry
-      buffer.unshift(...batch)
+      // Put events back for retry only on server/network errors (not auth failures)
+      if (res.status !== 401 && res.status !== 403) {
+        buffer.unshift(...batch)
+      }
     }
   } catch {
     // Network error — put events back for retry

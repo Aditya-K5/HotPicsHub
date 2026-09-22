@@ -1,6 +1,8 @@
 {
   "other": [
     ".github/workflows/sync-pornhub-ranks.yml",
+    ".tokencap/constitution/api-contracts.yaml",
+    ".tokencap/constitution/constitution.yaml",
     "app/(public)/categories/[slug]/loading.tsx",
     "app/(public)/categories/loading.tsx",
     "app/(public)/celebrity/[slug]/loading.tsx",
@@ -21,6 +23,7 @@
     "pnpm-workspace.yaml",
     "proxy.ts",
     "scripts/cron-weekly-sync.ts",
+    "scripts/diagnose-mobile-scroll.ts",
     "scripts/indexnow-submit.mjs",
     "verify-fix.cjs"
   ],
@@ -58,6 +61,7 @@
     "components/add-creator-modal.tsx",
     "components/admin-categories.tsx",
     "components/admin-images.tsx",
+    "components/admin-pornstar-rank-sync-card.tsx",
     "components/admin-tags.tsx",
     "components/age-gate.tsx",
     "components/bulk-uploader.tsx",
@@ -78,6 +82,7 @@
     "components/footer.tsx",
     "components/image-skeleton.tsx",
     "components/image-viewer-modal.tsx",
+    "components/pinch-zoom-image.tsx",
     "components/providers/query-provider.tsx",
     "components/seo/breadcrumbs.tsx",
     "components/seo/faq-section.tsx",
@@ -107,6 +112,7 @@
     "app/api/admin/indexnow/route.ts",
     "app/api/admin/models/[id]/route.ts",
     "app/api/admin/models/route.ts",
+    "app/api/admin/models/sync-ranks/route.ts",
     "app/api/admin/upload/route.ts",
     "app/api/cron/sync-pornhub-ranks/route.ts",
     "app/api/events/route.ts",
@@ -148,6 +154,7 @@
     "lib/cache/invalidate.ts"
   ],
   "database": [
+    ".tokencap/constitution/schema-invariants.yaml",
     "components/add-model-modal.tsx",
     "components/model-card.tsx",
     "components/model-form.tsx",
@@ -155,7 +162,12 @@
     "components/model-grid.tsx",
     "components/model-management.tsx",
     "components/model-selector.tsx",
+    "components/model-similar-nav.tsx",
     "lib/actions/model-actions.ts"
+  ],
+  ". (feed-merge)": [
+    "feed-merge-test.mjs",
+    "lib/recommendation/feed-merge.ts"
   ],
   "utilities": [
     "lib/actions/image-actions.ts",
@@ -166,6 +178,7 @@
     "lib/hooks/use-dwell-tracker.ts",
     "lib/hooks/use-favorite-counts.ts",
     "lib/normalize.ts",
+    "lib/recommendation/personalized-feed.ts",
     "lib/recommendation/types.ts",
     "lib/search-history.ts",
     "lib/seo/indexnow.ts",
@@ -188,6 +201,8 @@
     "postcss.config.mjs"
   ],
   "testing": [
+    "scripts/test-alt-text.ts",
+    "scripts/test-pinch-zoom.ts",
     "search-logic-test.mjs"
   ]
 }
