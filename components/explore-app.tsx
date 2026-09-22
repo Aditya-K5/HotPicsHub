@@ -32,8 +32,14 @@ import { shuffleArray } from '@/lib/utils'
 import { queueEvent } from '@/lib/event-buffer'
 import { mergePersonalizedFeed } from '@/lib/recommendation/feed-merge'
 import { useSearchSuggestions, useRecommendations } from '@/lib/queries'
+import {
+  personalizeGuestFeed,
+  readGuestProfile,
+  recordGuestInteraction,
+  type GuestProfile,
+} from '@/lib/recommendation/guest-profile'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string }
+export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
 
 // ---------------------------------------------------------------------------
 // Utility: read the current ?q= from the browser URL (client-side only)
@@ -87,6 +93,7 @@ export function ExploreApp({
   footerContent,
   compactHeader = false,
   personalizedFeed = false,
+  recommendationUserId,
   children,
 }: {
   initialImages?: GalleryImage[];
@@ -102,6 +109,8 @@ export function ExploreApp({
    *  `getPersonalizedFirstPage`): re-ranking an already-personalized HTML
    *  payload is exactly the post-hydration reflow this avoids. */
   personalizedFeed?: boolean;
+  /** Isolates the browser recommendation cache across account switches. */
+  recommendationUserId?: string;
   /** Rendered above the gallery (e.g. model/category header) */
   headerContent?: React.ReactNode;
   /** Rendered below the gallery inside main (e.g. SEO text, FAQs) */
@@ -121,6 +130,11 @@ export function ExploreApp({
   const [category, setCategory] = useState('')
   const [favorites, setFavorites] = useState<string[]>(initialFavorites)
   const [showFavorites, setShowFavorites] = useState(initialShowFavorites)
+  const [guestProfile, setGuestProfile] = useState<GuestProfile | null>(null)
+
+  useEffect(() => {
+    if (!isLoggedIn && personalizedFeed) setGuestProfile(readGuestProfile())
+  }, [isLoggedIn, personalizedFeed])
 
   // Search results from the server (null = use client-side filter)
   const [searchResults, setSearchResults] = useState<GalleryImage[] | null>(null)
@@ -137,6 +151,7 @@ export function ExploreApp({
   const { data: recData } = useRecommendations({
     limit: 24,
     enabled: Boolean(personalizedFeed) && isLoggedIn,
+    scope: recommendationUserId,
   })
   const recommendations: GalleryImage[] = useMemo(() => {
     if (!recData || !Array.isArray(recData)) return []
@@ -156,6 +171,7 @@ export function ExploreApp({
       celebrity_slug: img.celebrity_slug,
       creator_name: img.creator_name,
       creator_slug: img.creator_slug,
+      is_recommended: img.is_recommended,
     }))
   }, [recData])
 
@@ -522,11 +538,16 @@ export function ExploreApp({
       query.trim() ||
       category ||
       showFavorites ||
-      !personalizedFeed ||
-      recommendations.length === 0
+      !personalizedFeed
     ) {
       return base
     }
+
+    if (!isLoggedIn && guestProfile) {
+      return personalizeGuestFeed(base, guestProfile)
+    }
+
+    if (recommendations.length === 0) return base
 
     // ── Personalized merge: reserved slots, never duplicates ─────────
     // The ranking re-orders the feed rather than merely adding to it. The
@@ -546,6 +567,8 @@ export function ExploreApp({
     visibleImages,
     personalizedFeed,
     recommendations,
+    isLoggedIn,
+    guestProfile,
   ])
 
   useEffect(() => {
@@ -574,6 +597,41 @@ export function ExploreApp({
 
   // The list actually rendered in the grid
   const renderedImages = shuffledImages ?? displayed
+  const impressedIdsRef = useRef(new Set<string>())
+
+  // Measure exposure, not API delivery. A recommendation becomes an
+  // impression only after most of its card is visible in the viewport.
+  useEffect(() => {
+    if (!isLoggedIn || !galleryRef.current || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.6) continue
+          const element = entry.target as HTMLElement
+          const imageId = element.dataset.imageId
+          if (!imageId || impressedIdsRef.current.has(imageId)) continue
+          impressedIdsRef.current.add(imageId)
+          queueEvent({
+            image_id: imageId,
+            event_type: 'impression',
+            payload: {
+              surface: 'for_you',
+              position: Number(element.dataset.idx ?? 0),
+            },
+          })
+          observer.unobserve(element)
+        }
+      },
+      { threshold: 0.6 }
+    )
+
+    const cards = galleryRef.current.querySelectorAll<HTMLElement>(
+      'article[data-recommended="true"]'
+    )
+    cards.forEach((card) => observer.observe(card))
+    return () => observer.disconnect()
+  }, [isLoggedIn, renderedImages])
 
   function handleSurpriseMe() {
     setShuffledImages(shuffleArray(displayed))
@@ -639,6 +697,14 @@ export function ExploreApp({
       if (query.trim()) {
         recordSearchClick(image.id, query.trim()).catch(() => {})
       }
+    } else if (personalizedFeed) {
+      setGuestProfile((current) =>
+        recordGuestInteraction(
+          image,
+          query.trim() ? 'search_click' : 'view',
+          current ?? readGuestProfile()
+        )
+      )
     }
   }
 
@@ -702,6 +768,13 @@ export function ExploreApp({
     // Record download event for the recommendation system
     if (isLoggedIn && image.id) {
       queueEvent({ image_id: image.id, event_type: 'download' })
+    } else if (!isLoggedIn && personalizedFeed && image.id) {
+      const fullImage = displayedRef.current.find((item) => item.id === image.id)
+      if (fullImage) {
+        setGuestProfile((current) =>
+          recordGuestInteraction(fullImage, 'download', current ?? readGuestProfile())
+        )
+      }
     }
   }
 
@@ -1113,6 +1186,8 @@ export function ExploreApp({
                 <article
                   key={image.id}
                   data-idx={idx}
+                  data-image-id={image.id}
+                  data-recommended={image.is_recommended ? 'true' : 'false'}
                   className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${
                     !isAboveTheFold ? 'gallery-card-deferred' : ''
                   }`}
@@ -1265,12 +1340,22 @@ export function ExploreApp({
             if (displayed[idx]?.id) {
               pushImageUrl(displayed[idx].id)
             }
-            await incrementViewCount(displayed[idx].id)
+            const image = displayed[idx]
+            if (!image) return
+            await incrementViewCount(image.id)
+            if (isLoggedIn) {
+              queueEvent({ image_id: image.id, event_type: 'view' })
+            } else if (personalizedFeed) {
+              setGuestProfile((current) =>
+                recordGuestInteraction(image, 'view', current ?? readGuestProfile())
+              )
+            }
           }}
           onClose={closeViewer}
           favorites={favorites}
           favoriteCounts={favoriteCounts}
           isLoggedIn={isLoggedIn}
+          recommendationScope={recommendationUserId}
           onToggleFavorite={handleToggleFavorite}
           onDownload={handleDownload}
           isClosing={viewerClosing}

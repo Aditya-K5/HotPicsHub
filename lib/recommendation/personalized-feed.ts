@@ -27,16 +27,11 @@ import type {
 import { createAdminClient } from '@/lib/supabase/server'
 
 /** How many minutes before a profile is considered stale */
-const PROFILE_STALE_MINUTES = 30
+const PROFILE_STALE_MINUTES = 5
 /** Minimum events before we attempt personalization (spec §7: even 1 interaction helps) */
 const MIN_EVENTS_FOR_PERSONALIZATION = 1
 /** Cursor must be a valid UUID — anything else is ignored */
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-/** Surface label for this path (constrained by recommendation_impressions.surface) */
-const SURFACE_FOR_YOU = 'for_you'
-/** Extra candidates fetched so the diversity re-ranker has room to work */
-const DIVERSITY_OVERFETCH = 10
-
 type AdminClient = Awaited<ReturnType<typeof createAdminClient>>
 
 export interface RankedFeedPage {
@@ -56,8 +51,6 @@ export interface RankUserFeedOptions {
    * organic feed it merges into already contains every published image.
    */
   padWithTrending?: boolean
-  /** Record the served positions in `recommendation_impressions` (spec §8). */
-  logImpressions?: boolean
 }
 
 /** Row shape returned by the `rank_candidates` RPC. */
@@ -123,6 +116,7 @@ function formatScoredImage(img: ScoredImage): FormattedRecommendation {
     width: img.width ?? undefined,
     height: img.height ?? undefined,
     favorites_count: img.favorites_count ?? 0,
+    is_recommended: true,
   }
 }
 
@@ -160,6 +154,7 @@ function toFormattedTrending(row: TrendingImageRow): FormattedRecommendation {
     width: row.width ?? undefined,
     height: row.height ?? undefined,
     favorites_count: row.favorites_count ?? 0,
+    is_recommended: true,
   }
 }
 
@@ -202,32 +197,6 @@ export async function fetchTrendingImages(
   }
 }
 
-/**
- * Record what was served, in rank order (spec §8, best effort).
- *
- * `position` is the rank position, not the rendered one: the rendered position
- * depends on each surface's own interleave cadence.
- */
-async function recordImpressions(
-  adminClient: AdminClient,
-  userId: string,
-  images: FormattedRecommendation[]
-): Promise<void> {
-  if (images.length === 0) return
-  try {
-    await adminClient.from('recommendation_impressions').insert(
-      images.map((img, i) => ({
-        user_id: userId,
-        image_id: img.id,
-        surface: SURFACE_FOR_YOU,
-        position: i,
-      }))
-    )
-  } catch (err) {
-    console.warn('[recommendation] impression logging failed:', err)
-  }
-}
-
 // ---------------------------------------------------------------------------
 // Ranking
 // ---------------------------------------------------------------------------
@@ -238,9 +207,9 @@ async function recordImpressions(
  * Pipeline (unchanged from the JSON endpoint, now shared by every surface):
  *   1. cold-start gate — no events at all → `null`
  *   2. lazy profile refresh when the cached profile is stale or missing
- *   3. `rank_candidates` RPC, over-fetched so diversity has room to re-rank
+ *   3. `rank_candidates` RPC (one look-ahead row for `hasMore`)
  *   4. rule-based diversity re-ranking
- *   5. optional trending padding, optional impression logging
+ *   5. optional trending padding
  *
  * @returns the ranked page, or `null` when no ranked signal is available
  */
@@ -248,7 +217,7 @@ export async function rankUserFeed(
   userId: string,
   options: RankUserFeedOptions
 ): Promise<RankedFeedPage | null> {
-  const { limit, cursor = null, padWithTrending = false, logImpressions = false } = options
+  const { limit, cursor = null, padWithTrending = false } = options
   if (limit <= 0) return null
 
   try {
@@ -260,6 +229,7 @@ export async function rankUserFeed(
       .from('user_events')
       .select('id', { count: 'exact', head: true })
       .eq('user_id', userId)
+      .neq('event_type', 'impression')
 
     if ((eventCount ?? 0) < MIN_EVENTS_FOR_PERSONALIZATION) return null
 
@@ -292,7 +262,7 @@ export async function rankUserFeed(
     const { data: ranked, error: rankError } = await adminClient.rpc('rank_candidates', {
       p_user_id: userId,
       p_cursor: cursor,
-      p_limit: limit + DIVERSITY_OVERFETCH,
+      p_limit: limit + 1,
     })
 
     if (rankError || !ranked || ranked.length === 0) {
@@ -302,24 +272,23 @@ export async function rankUserFeed(
 
     // ── Diversity re-ranking ─────────────────────────────────────────
     const exploredCategories = new Set(Object.keys(profile.categories ?? {}))
+    const rankedPage = (ranked as RankCandidateRow[]).slice(0, limit)
     const diversified = diversifyFeed(
-      (ranked as RankCandidateRow[]).map(toScoredImage),
+      rankedPage.map(toScoredImage),
       exploredCategories
     )
 
-    const page = diversified.slice(0, limit)
-    const hasMore = diversified.length > limit
-    const images = page.map(formatScoredImage)
+    const hasMore = ranked.length > limit
+    const images = diversified.map(formatScoredImage)
 
-    // The cursor tracks the last *ranked* image, so padding can never move it.
-    const nextCursor = hasMore ? images[images.length - 1].id : null
+    // Diversity only permutes this page. The cursor remains the final item in
+    // SQL rank order, so no item is skipped between pages.
+    const nextCursor = hasMore ? rankedPage[rankedPage.length - 1].image_id : null
 
     if (padWithTrending && images.length < limit) {
       const seen = new Set(images.map((img) => img.id))
       images.push(...(await fetchTrendingImages(limit - images.length, seen, adminClient)))
     }
-
-    if (logImpressions) await recordImpressions(adminClient, userId, images)
 
     return { images, hasMore, nextCursor }
   } catch (err) {
@@ -342,10 +311,6 @@ export async function rankUserFeed(
  * it carries the `images` tag so an upload/delete/publish flip drops it along
  * with the public lists.
  *
- * Impressions are recorded when the ranking is (re)computed — once per cache
- * window rather than once per render — so the SSR surface adds no write to
- * every page view.
- *
  * @returns the ranked images, or `null` when the user has no usable signal
  */
 export async function getPersonalizedFirstPage(
@@ -356,8 +321,8 @@ export async function getPersonalizedFirstPage(
     const page = await getOrSetCache(
       cacheKeys.personalizedFeed(userId, limit),
       CACHE_TTL.personalizedFeed,
-      () => rankUserFeed(userId, { limit, logImpressions: true }),
-      { tags: [CACHE_TAG.images] }
+      () => rankUserFeed(userId, { limit }),
+      { tags: [CACHE_TAG.images, CACHE_TAG.personalizedFeed(userId)] }
     )
     return page && page.images.length > 0 ? page.images : null
   } catch (err) {

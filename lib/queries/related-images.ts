@@ -54,12 +54,13 @@ async function fetchRelatedImages(
  * - staleTime: 5 minutes (300,000 ms)
  * - gcTime: 30 minutes (1,800,000 ms)
  */
-export function useRelatedImages(imageId?: string | null, limit = 48) {
+export function useRelatedImages(imageId?: string | null, limit = 48, scope = 'anonymous') {
+  const safelyCacheable = scope !== 'authenticated'
   return useQuery({
-    queryKey: queryKeys.relatedImages(imageId ?? '', limit),
+    queryKey: queryKeys.relatedImages(imageId ?? '', limit, scope),
     queryFn: () => fetchRelatedImages(imageId!, limit),
     enabled: Boolean(imageId),
-    staleTime: 5 * 60 * 1000,
-    gcTime: 30 * 60 * 1000,
+    staleTime: safelyCacheable ? 5 * 60 * 1000 : 0,
+    gcTime: safelyCacheable ? 30 * 60 * 1000 : 0,
   })
 }

@@ -4,11 +4,17 @@
 
 /** Shape of the cached user preference profile (stored as JSONB on profiles) */
 export interface RecommendationProfile {
-  categories: Record<string, number>      // category_id → 0–1 score
-  tags: Record<string, number>            // tag_id → 0–1 score
-  models: Record<string, number>          // model_id → 0–1 score
+  categories: Record<string, number>      // category_id → -1–1 blended score
+  tags: Record<string, number>            // tag_id → -1–1 blended score
+  models: Record<string, number>          // model_id → -1–1 blended score
+  short_categories: Record<string, number>
+  short_tags: Record<string, number>
+  short_models: Record<string, number>
+  long_categories: Record<string, number>
+  long_tags: Record<string, number>
+  long_models: Record<string, number>
   short_term_tags: Record<string, number> // tag_id → 0–1 (7-day search window)
-  seen_images: string[]                   // last 200 viewed image IDs
+  seen_images: string[]                   // last 500 viewed image IDs
   computed_at: string                     // ISO timestamp
 }
 
@@ -22,14 +28,19 @@ export type EventType =
   | 'share'
   | 'search_click'
   | 'skip'
+  | 'impression'
 
 /** Shape of a single event sent from the client to the events API */
 export interface UserEventPayload {
+  /** Stable across retries, so network failures cannot double-count an event. */
+  event_id?: string
   image_id: string
   event_type: EventType
   payload?: {
     dwell_ms?: number
     query?: string
+    surface?: 'for_you' | 'more_like_this'
+    position?: number
   }
 }
 
@@ -96,4 +107,6 @@ export interface FormattedRecommendation {
   width?: number
   height?: number
   favorites_count: number
+  /** Marks items whose actual viewport exposure should be measured. */
+  is_recommended?: boolean
 }

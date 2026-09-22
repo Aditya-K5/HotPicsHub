@@ -19,6 +19,7 @@ export interface RecommendedImage {
   width?: number
   height?: number
   favorites_count: number
+  is_recommended?: boolean
 }
 
 async function fetchRecommendations(limit = 12): Promise<RecommendedImage[]> {
@@ -36,12 +37,12 @@ async function fetchRecommendations(limit = 12): Promise<RecommendedImage[]> {
  * - staleTime: 2 minutes
  * - gcTime: 10 minutes
  */
-export function useRecommendations(options: { limit?: number; enabled?: boolean } = {}) {
+export function useRecommendations(options: { limit?: number; enabled?: boolean; scope?: string } = {}) {
   const limit = options.limit ?? 12
   const enabled = options.enabled ?? true
 
   return useQuery({
-    queryKey: queryKeys.recommendations(limit),
+    queryKey: queryKeys.recommendations(limit, options.scope),
     queryFn: () => fetchRecommendations(limit),
     enabled,
     staleTime: 2 * 60 * 1000,

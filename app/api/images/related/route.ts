@@ -29,9 +29,8 @@ import type {
  *     signed-in user would silently lose personalisation for the TTL window.
  *     Redis already gives the cross-instance saving we wanted.
  *
- * Impression logging is skipped for the shared anonymous result (the table
- * requires a user_id) and stays live for authenticated callers, who are never
- * served from the cache.
+ * Exposure is measured client-side when an item actually reaches the viewport;
+ * returning an item from this endpoint is not treated as positive engagement.
  */
 
 /** Raised when the result is empty so the caller does not cache a failure. */
@@ -40,11 +39,6 @@ class EmptyRelatedResult extends Error {
     super('no related images')
     this.name = 'EmptyRelatedResult'
   }
-}
-
-interface RelatedLoadResult {
-  images: FormattedRecommendation[]
-  impressionRows: Array<{ image_id: string; position: number }> | null
 }
 
 export async function GET(request: Request) {
@@ -69,39 +63,20 @@ export async function GET(request: Request) {
 
     // ── Authenticated: personalised, never cached ────────────────────
     if (user) {
-      const result = await loadRelatedImages(adminClient, imageId, limit, user.id)
-
-      // Log impressions for quality metrics (spec §8, best-effort,
-      // authenticated users only — the table requires a user_id)
-      if (result.impressionRows && result.impressionRows.length > 0) {
-        const { error: impError } = await adminClient
-          .from('recommendation_impressions')
-          .insert(
-            result.impressionRows.map((row) => ({
-              user_id: user.id,
-              image_id: row.image_id,
-              surface: 'more_like_this',
-              position: row.position,
-            }))
-          )
-        if (impError) {
-          console.warn('[/api/images/related] impression logging failed:', impError)
-        }
-      }
-
-      return jsonNoStore({ images: result.images })
+      const images = await loadRelatedImages(adminClient, imageId, limit, user.id)
+      return jsonNoStore({ images })
     }
 
     // ── Anonymous: shared Redis entry, private HTTP response ─────────
     try {
       const images = await getRelatedImages(imageId, limit, async () => {
-        const result = await loadRelatedImages(adminClient, imageId, limit, null)
-        if (result.images.length === 0) {
+        const images = await loadRelatedImages(adminClient, imageId, limit, null)
+        if (images.length === 0) {
           // Never cache an empty result: a transient Supabase hiccup would
           // otherwise be sticky for the whole TTL window.
           throw new EmptyRelatedResult()
         }
-        return result.images
+        return images
       })
       return jsonNoStore({ images })
     } catch (error) {
@@ -131,7 +106,7 @@ async function loadRelatedImages(
   imageId: string,
   limit: number,
   userId: string | null
-): Promise<RelatedLoadResult> {
+): Promise<FormattedRecommendation[]> {
   try {
     const { data: related, error } = await adminClient.rpc('get_related_images', {
       p_image_id: imageId,
@@ -141,18 +116,12 @@ async function loadRelatedImages(
 
     if (error) {
       console.error('[/api/images/related] RPC error:', error)
-      return {
-        images: await categoryFallback(adminClient, imageId, limit),
-        impressionRows: null,
-      }
+      return categoryFallback(adminClient, imageId, limit)
     }
 
     const rows = (related ?? []) as RelatedImage[]
     if (rows.length === 0) {
-      return {
-        images: await categoryFallback(adminClient, imageId, limit),
-        impressionRows: null,
-      }
+      return categoryFallback(adminClient, imageId, limit)
     }
 
     const images: FormattedRecommendation[] = rows.map((img) => ({
@@ -167,18 +136,13 @@ async function loadRelatedImages(
       width: img.width ?? undefined,
       height: img.height ?? undefined,
       favorites_count: img.favorites_count ?? 0,
+      is_recommended: true,
     }))
 
-    return {
-      images,
-      // Impressions are only recorded for personalised (authenticated) results
-      impressionRows: userId
-        ? rows.map((img, i) => ({ image_id: img.image_id, position: i }))
-        : null,
-    }
+    return images
   } catch (err) {
     console.error('[/api/images/related] unexpected error:', err)
-    return { images: [], impressionRows: null }
+    return []
   }
 }
 
@@ -237,6 +201,7 @@ async function categoryFallback(
         width: img.width ?? undefined,
         height: img.height ?? undefined,
         favorites_count: img.favorites_count ?? 0,
+        is_recommended: true,
       }
     })
   } catch {

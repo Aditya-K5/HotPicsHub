@@ -57,7 +57,6 @@ export async function GET(request: Request) {
       limit,
       cursor,
       padWithTrending: true,
-      logImpressions: true,
     })
 
     // Cold-start user or rank failure → trending, exactly as before.
@@ -82,5 +81,4 @@ async function trendingResponse(limit: number): Promise<NextResponse> {
   const images = await fetchTrendingImages(limit)
   return jsonNoStore({ images, nextCursor: null, hasMore: false })
 }
-
 

@@ -24,7 +24,10 @@ const FLUSH_INTERVAL_MS = 5_000
  * Events are flushed every 5 seconds or when the buffer reaches 50 events.
  */
 export function queueEvent(event: UserEventPayload) {
-  buffer.push(event)
+  buffer.push({
+    ...event,
+    event_id: event.event_id ?? crypto.randomUUID(),
+  })
   if (buffer.length >= MAX_BATCH) {
     flushBuffer()
   } else if (!timer) {
@@ -50,16 +53,26 @@ async function flushBuffer() {
     if (!res.ok) {
       // Put events back for retry
       buffer.unshift(...batch)
+      scheduleRetry()
+    } else if (buffer.length > 0) {
+      scheduleRetry()
     }
   } catch {
     // Network error — put events back for retry
     buffer.unshift(...batch)
+    scheduleRetry()
+  }
+}
+
+function scheduleRetry() {
+  if (!timer && buffer.length > 0) {
+    timer = setTimeout(flushBuffer, FLUSH_INTERVAL_MS)
   }
 }
 
 // Flush remaining events on page unload using sendBeacon
 if (typeof window !== 'undefined') {
-  window.addEventListener('beforeunload', () => {
+  const flushOnExit = () => {
     if (buffer.length > 0) {
       const batch = buffer.splice(0)
       navigator.sendBeacon(
@@ -70,5 +83,6 @@ if (typeof window !== 'undefined') {
         )
       )
     }
-  })
+  }
+  window.addEventListener('pagehide', flushOnExit)
 }

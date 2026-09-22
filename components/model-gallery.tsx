@@ -10,6 +10,7 @@ import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
+import { queueEvent } from '@/lib/event-buffer'
 
 export type GalleryImage = {
   id: string
@@ -143,6 +144,7 @@ export function ModelGallery({
     }
 
     await incrementViewCount(image.id)
+    if (isLoggedIn) queueEvent({ image_id: image.id, event_type: 'view' })
   }
 
   async function handleToggleFavorite(id: string) {
@@ -169,9 +171,10 @@ export function ModelGallery({
     if (typeof res.favoritesCount === 'number') {
       setFavoriteCount(id, res.favoritesCount)
     }
+    queueEvent({ image_id: id, event_type: wasFavorited ? 'unfavorite' : 'favorite' })
   }
 
-  async function handleDownload(image: { src: string; title?: string }) {
+  async function handleDownload(image: { id?: string; src: string; title?: string }) {
     try {
       const response = await fetch(image.src)
       if (!response.ok) throw new Error('Download failed')
@@ -187,6 +190,9 @@ export function ModelGallery({
       URL.revokeObjectURL(url)
     } catch {
       window.open(image.src, '_blank')
+    }
+    if (isLoggedIn && image.id) {
+      queueEvent({ image_id: image.id, event_type: 'download' })
     }
   }
 
@@ -306,6 +312,9 @@ export function ModelGallery({
             setViewerClosing(false)
             setViewerIndex(idx)
             await incrementViewCount(images[idx].id)
+            if (isLoggedIn) {
+              queueEvent({ image_id: images[idx].id, event_type: 'view' })
+            }
           }}
           onClose={closeViewer}
           favorites={favorites}
