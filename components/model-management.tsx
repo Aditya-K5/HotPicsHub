@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { Plus, Pencil, Trash2, User, Loader2, Search, Sparkles, RefreshCw } from 'lucide-react'
+import { useState, useMemo } from 'react'
+import { Plus, Pencil, Trash2, User, Loader2, Search, Sparkles, RefreshCw, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { useTheme } from 'next-themes'
 import { Upload, Images, Tags, Layers } from 'lucide-react'
@@ -17,6 +17,8 @@ type Model = ModelFormData & {
   pornhub_slug?: string | null
   rank_updated_at?: string | null
 }
+
+export type SortOption = 'alpha-asc' | 'alpha-desc' | 'rank-asc' | 'rank-desc' | 'images-desc' | 'recent'
 
 import { Grid3x3 } from 'lucide-react'
 
@@ -72,6 +74,7 @@ function AdminMobileNav() {
 export function ModelManagement({ initialModels = [] }: { initialModels: Model[] }) {
   const [models, setModels] = useState<Model[]>(initialModels)
   const [searchQuery, setSearchQuery] = useState('')
+  const [sortBy, setSortBy] = useState<SortOption>('rank-asc')
   const [showForm, setShowForm] = useState(false)
   const [editingModel, setEditingModel] = useState<Model | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
@@ -79,9 +82,61 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
   const [isSyncing, setIsSyncing] = useState(false)
   const { resolvedTheme } = useTheme()
 
-  const filtered = models.filter(m =>
-    m.name.toLowerCase().includes(searchQuery.toLowerCase())
-  )
+  const filtered = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim()
+    const result = models.filter(m =>
+      m.name.toLowerCase().includes(q) ||
+      m.slug.toLowerCase().includes(q)
+    )
+
+    return result.sort((a, b) => {
+      switch (sortBy) {
+        case 'alpha-asc':
+          return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+        case 'alpha-desc':
+          return b.name.localeCompare(a.name, undefined, { sensitivity: 'base' })
+        case 'rank-asc': {
+          const aRank = a.pornhub_rank
+          const bRank = b.pornhub_rank
+          if (aRank != null && bRank != null) return aRank - bRank
+          if (aRank != null) return -1
+          if (bRank != null) return 1
+          return a.name.localeCompare(b.name)
+        }
+        case 'rank-desc': {
+          const aRank = a.pornhub_rank
+          const bRank = b.pornhub_rank
+          if (aRank != null && bRank != null) return bRank - aRank
+          if (aRank != null) return -1
+          if (bRank != null) return 1
+          return a.name.localeCompare(b.name)
+        }
+        case 'images-desc': {
+          const diff = (b.image_count ?? 0) - (a.image_count ?? 0)
+          if (diff !== 0) return diff
+          return a.name.localeCompare(b.name)
+        }
+        case 'recent': {
+          if (a.created_at && b.created_at) {
+            return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+          }
+          return 0
+        }
+        default:
+          return 0
+      }
+    })
+  }, [models, searchQuery, sortBy])
+
+  function toggleSort(field: 'alpha' | 'rank' | 'images') {
+    if (field === 'alpha') {
+      setSortBy(prev => (prev === 'alpha-asc' ? 'alpha-desc' : 'alpha-asc'))
+    } else if (field === 'rank') {
+      setSortBy(prev => (prev === 'rank-asc' ? 'rank-desc' : 'rank-asc'))
+    } else if (field === 'images') {
+      setSortBy(prev => (prev === 'images-desc' ? 'recent' : 'images-desc'))
+    }
+  }
 
   function openCreate() {
     setEditingModel(null)
@@ -235,15 +290,34 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
             </div>
           </div>
 
-          {/* Search */}
-          <div className="mb-6 relative max-w-sm">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
-            <input
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search pornstars..."
-              className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition"
-            />
+          {/* Search & Sort bar */}
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="relative max-w-sm flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+              <input
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder="Search pornstars..."
+                className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <ArrowUpDown className="size-4 text-muted-foreground shrink-0" />
+              <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">Sort by:</span>
+              <select
+                value={sortBy}
+                onChange={e => setSortBy(e.target.value as SortOption)}
+                className="h-10 rounded-xl border border-input bg-background px-3 text-sm font-medium outline-none focus:ring-4 focus:ring-ring/10 transition text-foreground cursor-pointer"
+              >
+                <option value="alpha-asc">Alphabetical (A → Z)</option>
+                <option value="alpha-desc">Alphabetical (Z → A)</option>
+                <option value="rank-asc">Pornhub Rank (Top #1 First)</option>
+                <option value="rank-desc">Pornhub Rank (Lowest First)</option>
+                <option value="images-desc">Most Images</option>
+                <option value="recent">Recently Added</option>
+              </select>
+            </div>
           </div>
 
           {/* Models table/grid */}
@@ -264,10 +338,53 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/40">
-                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">Pornstar</th>
-                    <th className="px-4 py-3 text-left font-medium text-muted-foreground hidden sm:table-cell">PH Rank</th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                      <button
+                        onClick={() => toggleSort('alpha')}
+                        className="inline-flex items-center gap-1.5 hover:text-foreground transition group"
+                        title="Sort alphabetically"
+                      >
+                        <span>Pornstar</span>
+                        {sortBy === 'alpha-asc' ? (
+                          <ArrowUp className="size-3.5 text-primary" />
+                        ) : sortBy === 'alpha-desc' ? (
+                          <ArrowDown className="size-3.5 text-primary" />
+                        ) : (
+                          <ArrowUpDown className="size-3.5 opacity-40 group-hover:opacity-100 transition" />
+                        )}
+                      </button>
+                    </th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground hidden sm:table-cell">
+                      <button
+                        onClick={() => toggleSort('rank')}
+                        className="inline-flex items-center gap-1.5 hover:text-foreground transition group"
+                        title="Sort by Pornhub rank"
+                      >
+                        <span>PH Rank</span>
+                        {sortBy === 'rank-asc' ? (
+                          <ArrowUp className="size-3.5 text-amber-500" />
+                        ) : sortBy === 'rank-desc' ? (
+                          <ArrowDown className="size-3.5 text-amber-500" />
+                        ) : (
+                          <ArrowUpDown className="size-3.5 opacity-40 group-hover:opacity-100 transition" />
+                        )}
+                      </button>
+                    </th>
                     <th className="px-4 py-3 text-left font-medium text-muted-foreground hidden md:table-cell">Slug</th>
-                    <th className="px-4 py-3 text-right font-medium text-muted-foreground hidden md:table-cell">Images</th>
+                    <th className="px-4 py-3 text-right font-medium text-muted-foreground hidden md:table-cell">
+                      <button
+                        onClick={() => toggleSort('images')}
+                        className="inline-flex items-center gap-1.5 justify-end hover:text-foreground transition group ml-auto"
+                        title="Sort by image count"
+                      >
+                        <span>Images</span>
+                        {sortBy === 'images-desc' ? (
+                          <ArrowDown className="size-3.5 text-primary" />
+                        ) : (
+                          <ArrowUpDown className="size-3.5 opacity-40 group-hover:opacity-100 transition" />
+                        )}
+                      </button>
+                    </th>
                     <th className="px-4 py-3 text-right font-medium text-muted-foreground">Actions</th>
                   </tr>
                 </thead>
