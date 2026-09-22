@@ -198,6 +198,8 @@ export function ExploreApp({
 
   // Image viewer
   const [viewerIndex, setViewerIndex] = useState<number | null>(null)
+  const [viewerImages, setViewerImages] = useState<GalleryImage[]>([])
+  const [viewerImageId, setViewerImageId] = useState<string | null>(null)
   const [viewerClosing, setViewerClosing] = useState(false)
   const viewerCloseTimer = useRef<number | null>(null)
   const [visualOrder, setVisualOrder] = useState<number[]>([])
@@ -583,6 +585,9 @@ export function ExploreApp({
       const foundIdx = displayed.findIndex((img) => img.id === initialImgId)
       if (foundIdx >= 0) {
         hasCheckedInitialImg.current = true
+        const snapshot = [...displayed]
+        setViewerImages(snapshot)
+        setViewerImageId(initialImgId)
         setViewerIndex(foundIdx)
       }
     }
@@ -664,7 +669,10 @@ export function ExploreApp({
       viewerCloseTimer.current = null
     }
     setViewerClosing(false)
-    const idx = displayed.findIndex((img) => img.id === image.id)
+    const snapshot = [...displayed]
+    setViewerImages(snapshot)
+    setViewerImageId(image.id)
+    const idx = snapshot.findIndex((img) => img.id === image.id)
     setViewerIndex(idx >= 0 ? idx : 0)
     pushImageUrl(image.id)
 
@@ -785,6 +793,8 @@ export function ExploreApp({
     pushImageUrl(null)
     viewerCloseTimer.current = window.setTimeout(() => {
       setViewerIndex(null)
+      setViewerImageId(null)
+      setViewerImages([])
       setViewerClosing(false)
       viewerCloseTimer.current = null
     }, 180)
@@ -1331,16 +1341,18 @@ export function ExploreApp({
       ================================================================ */}
       {viewerIndex !== null && (
         <ImageViewerModal
-          images={displayed}
+          images={viewerImages.length > 0 ? viewerImages : displayed}
           currentIndex={viewerIndex}
           visualOrder={visualOrder.length > 0 ? visualOrder : undefined}
           onNavigate={async (idx) => {
             setViewerClosing(false)
             setViewerIndex(idx)
-            if (displayed[idx]?.id) {
-              pushImageUrl(displayed[idx].id)
+            const list = viewerImages.length > 0 ? viewerImages : displayed
+            const image = list[idx]
+            if (image?.id) {
+              setViewerImageId(image.id)
+              pushImageUrl(image.id)
             }
-            const image = displayed[idx]
             if (!image) return
             await incrementViewCount(image.id)
             if (isLoggedIn) {

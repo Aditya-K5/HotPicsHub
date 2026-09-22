@@ -15,11 +15,16 @@ const checks = [
   ['confidence ramp for light users', /ln\(count\(\*\)::float \+ 1\.0\) \/ ln\(21\.0\)/],
   ['RPCs revoked from public', /revoke execute on function public\.rank_candidates[\s\S]*from anon, authenticated, public/i],
   ['profile self-update policy removed', /drop policy if exists "Users can update their own profile"/],
+  ['retention aligned with 180-day profile window', /delete from public\.user_events\s+where created_at < now\(\) - interval '180 days'/i],
+  ['fail-fast schema upgrade (no silent exception catch)', (s) => !/raise warning 'user_events dedup upgrade skipped/i.test(s)],
+  ['postcondition check: event_key column', /raise exception 'Postcondition failed: public\.user_events missing event_key column'/i],
+  ['postcondition check: event_key constraint', /raise exception 'Postcondition failed: public\.user_events missing user_events_event_key_unique constraint'/i],
 ]
 
 let failures = 0
 for (const [name, pattern] of checks) {
-  if (pattern.test(sql)) console.log(`  ✓ ${name}`)
+  const passed = typeof pattern === 'function' ? pattern(sql) : pattern.test(sql)
+  if (passed) console.log(`  ✓ ${name}`)
   else {
     console.error(`  ✗ ${name}`)
     failures++

@@ -69,13 +69,6 @@ export async function POST(request: Request) {
       )
     }
 
-    if (isRateLimited(user.id, events.length)) {
-      return NextResponse.json(
-        { error: 'Too many events (max 200/minute)' },
-        { status: 429 }
-      )
-    }
-
     // Validate and sanitize each event, injecting the server-derived user_id
     const safeEvents = []
     const searchRows = []

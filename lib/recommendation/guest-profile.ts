@@ -116,9 +116,14 @@ export function personalizeGuestFeed<T extends GuestImage>(
   const ordered = [...relevant]
 
   // One discovery item after each four relevant items prevents a closed loop.
+  let insertIndex = 4
   for (const item of exploration) {
-    const slot = Math.min(ordered.length, Math.max(4, Math.ceil((ordered.length + 1) / 5) * 5 - 1))
-    ordered.splice(slot, 0, item)
+    if (insertIndex <= ordered.length) {
+      ordered.splice(insertIndex, 0, item)
+      insertIndex += 5
+    } else {
+      ordered.push(item)
+    }
   }
 
   return ordered.map((item) => item.image)

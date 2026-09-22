@@ -90,9 +90,24 @@ begin
             add constraint user_events_event_key_unique
             unique (user_id, event_key);
     end if;
-exception
-    when others then
-        raise warning 'user_events dedup upgrade skipped: %', sqlerrm;
+
+    -- Verify postconditions: fail fast if the schema upgrade did not apply
+    if not exists (
+        select 1 from information_schema.columns
+        where table_schema = 'public'
+          and table_name   = 'user_events'
+          and column_name  = 'event_key'
+    ) then
+        raise exception 'Postcondition failed: public.user_events missing event_key column';
+    end if;
+
+    if not exists (
+        select 1 from pg_constraint
+        where conname = 'user_events_event_key_unique'
+          and conrelid = 'public.user_events'::regclass
+    ) then
+        raise exception 'Postcondition failed: public.user_events missing user_events_event_key_unique constraint';
+    end if;
 end;
 $$;
 
@@ -893,7 +908,7 @@ returns void
 language plpgsql security definer set search_path = public as $$
 begin
     delete from public.user_events
-    where created_at < now() - interval '90 days';
+    where created_at < now() - interval '180 days';
 
     delete from public.search_events
     where created_at < now() - interval '30 days';
