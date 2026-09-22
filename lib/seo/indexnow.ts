@@ -14,12 +14,12 @@ export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow'
  * Normalizes host to domain name without protocol or port.
  */
 export function getIndexNowHost(): string {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hotpicshub.online'
   try {
     const url = new URL(siteUrl)
     return url.host
   } catch {
-    return 'gooner-hub.vercel.app'
+    return 'www.hotpicshub.online'
   }
 }
 

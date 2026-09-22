@@ -46,13 +46,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: fullTitle,
     description,
     alternates: {
-      canonical: `https://gooner-hub.vercel.app/photo/${id}`,
+      canonical: `https://www.hotpicshub.online/photo/${id}`,
     },
     openGraph: {
       title: fullTitle,
       description,
       type: 'article',
-      url: `https://gooner-hub.vercel.app/photo/${id}`,
+      url: `https://www.hotpicshub.online/photo/${id}`,
       images: [
         {
           url: image.image_url,
@@ -112,8 +112,8 @@ export default async function PhotoDetailPage({ params }: Props) {
     '@graph': [
       {
         '@type': 'ImageObject',
-        '@id': `https://gooner-hub.vercel.app/photo/${id}#image`,
-        url: `https://gooner-hub.vercel.app/photo/${id}`,
+        '@id': `https://www.hotpicshub.online/photo/${id}#image`,
+        url: `https://www.hotpicshub.online/photo/${id}`,
         contentUrl: image.image_url,
         name: image.alt_text || photoName,
         caption: image.alt_text || image.description || photoName,
@@ -126,19 +126,19 @@ export default async function PhotoDetailPage({ params }: Props) {
               author: {
                 '@type': 'Person',
                 name: modelName,
-                url: modelSlug ? `https://gooner-hub.vercel.app/models/${modelSlug}` : undefined,
+                url: modelSlug ? `https://www.hotpicshub.online/models/${modelSlug}` : undefined,
               },
             }
           : {}),
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `https://gooner-hub.vercel.app/photo/${id}#breadcrumb`,
+        '@id': `https://www.hotpicshub.online/photo/${id}#breadcrumb`,
         itemListElement: breadcrumbItems.map((item, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
           name: item.name,
-          item: item.href ? `https://gooner-hub.vercel.app${item.href}` : `https://gooner-hub.vercel.app/photo/${id}`,
+          item: item.href ? `https://www.hotpicshub.online${item.href}` : `https://www.hotpicshub.online/photo/${id}`,
         })),
       },
     ],

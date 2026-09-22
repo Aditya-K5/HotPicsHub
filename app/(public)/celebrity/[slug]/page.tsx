@@ -69,13 +69,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: `https://gooner-hub.vercel.app/celebrity/${slug}`,
+      canonical: `https://www.hotpicshub.online/celebrity/${slug}`,
     },
     openGraph: {
       title,
       description,
       type: 'profile',
-      url: `https://gooner-hub.vercel.app/celebrity/${slug}`,
+      url: `https://www.hotpicshub.online/celebrity/${slug}`,
       images: [
         {
           url: imageUrl,
@@ -155,15 +155,15 @@ export default async function CelebrityProfilePage({ params }: Props) {
     '@graph': [
       {
         '@type': 'ProfilePage',
-        '@id': `https://gooner-hub.vercel.app/celebrity/${slug}#webpage`,
-        url: `https://gooner-hub.vercel.app/celebrity/${slug}`,
+        '@id': `https://www.hotpicshub.online/celebrity/${slug}#webpage`,
+        url: `https://www.hotpicshub.online/celebrity/${slug}`,
         name: `${celebrity.name} Nude Pics & Leaked Photos | GoonerHub`,
         description: text || `View all high-resolution nude photos and leaked sex pics of ${celebrity.name} on GoonerHub.`,
         mainEntity: {
           '@type': 'Person',
           name: celebrity.name,
           jobTitle: 'Celebrity',
-          image: celebrity.thumbnail_url || 'https://gooner-hub.vercel.app/og-image.png',
+          image: celebrity.thumbnail_url || 'https://www.hotpicshub.online/og-image.png',
           description: text || undefined,
           additionalProperty: Object.entries(stats).map(([k, v]) => ({
             '@type': 'PropertyValue',
@@ -172,38 +172,38 @@ export default async function CelebrityProfilePage({ params }: Props) {
           })),
         },
         breadcrumb: {
-          '@id': `https://gooner-hub.vercel.app/celebrity/${slug}#breadcrumb`,
+          '@id': `https://www.hotpicshub.online/celebrity/${slug}#breadcrumb`,
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `https://gooner-hub.vercel.app/celebrity/${slug}#breadcrumb`,
+        '@id': `https://www.hotpicshub.online/celebrity/${slug}#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Celebrities',
-            item: 'https://gooner-hub.vercel.app/celebrity',
+            item: 'https://www.hotpicshub.online/celebrity',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: celebrity.name,
-            item: `https://gooner-hub.vercel.app/celebrity/${slug}`,
+            item: `https://www.hotpicshub.online/celebrity/${slug}`,
           },
         ],
       },
       {
         '@type': 'ImageGallery',
-        '@id': `https://gooner-hub.vercel.app/celebrity/${slug}#gallery`,
+        '@id': `https://www.hotpicshub.online/celebrity/${slug}#gallery`,
         name: `${celebrity.name} Celebrity Photo Gallery`,
-        url: `https://gooner-hub.vercel.app/celebrity/${slug}`,
+        url: `https://www.hotpicshub.online/celebrity/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${celebrity.name} photo`,

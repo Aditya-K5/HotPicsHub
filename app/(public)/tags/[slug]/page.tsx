@@ -37,13 +37,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: `https://gooner-hub.vercel.app/tags/${slug}`,
+      canonical: `https://www.hotpicshub.online/tags/${slug}`,
     },
     openGraph: {
       title,
       description,
       type: 'website',
-      url: `https://gooner-hub.vercel.app/tags/${slug}`,
+      url: `https://www.hotpicshub.online/tags/${slug}`,
       images: [
         {
           url: '/og-image.png',
@@ -138,43 +138,43 @@ export default async function TagDetailPage({ params }: Props) {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': `https://gooner-hub.vercel.app/tags/${slug}#webpage`,
-        url: `https://gooner-hub.vercel.app/tags/${slug}`,
+        '@id': `https://www.hotpicshub.online/tags/${slug}#webpage`,
+        url: `https://www.hotpicshub.online/tags/${slug}`,
         name: `${tag.name} Porn Pics - Free ${tag.name} Sex Photos & Nude Galleries | GoonerHub`,
         description: `Browse free HD ${tag.name} porn pics and nude adult galleries on GoonerHub.`,
         breadcrumb: {
-          '@id': `https://gooner-hub.vercel.app/tags/${slug}#breadcrumb`,
+          '@id': `https://www.hotpicshub.online/tags/${slug}#breadcrumb`,
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `https://gooner-hub.vercel.app/tags/${slug}#breadcrumb`,
+        '@id': `https://www.hotpicshub.online/tags/${slug}#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Tags',
-            item: 'https://gooner-hub.vercel.app/tags',
+            item: 'https://www.hotpicshub.online/tags',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: tag.name,
-            item: `https://gooner-hub.vercel.app/tags/${slug}`,
+            item: `https://www.hotpicshub.online/tags/${slug}`,
           },
         ],
       },
       {
         '@type': 'ImageGallery',
-        '@id': `https://gooner-hub.vercel.app/tags/${slug}#gallery`,
+        '@id': `https://www.hotpicshub.online/tags/${slug}#gallery`,
         name: `${tag.name} Gallery`,
-        url: `https://gooner-hub.vercel.app/tags/${slug}`,
+        url: `https://www.hotpicshub.online/tags/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${tag.name} porn photo`,

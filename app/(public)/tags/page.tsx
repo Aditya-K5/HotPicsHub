@@ -15,14 +15,14 @@ export const metadata: Metadata = {
   description:
     'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/tags',
+    canonical: 'https://www.hotpicshub.online/tags',
   },
   openGraph: {
     title: 'Top Porn Tags & NSFW Image Themes | GoonerHub',
     description:
       'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/tags',
+    url: 'https://www.hotpicshub.online/tags',
     images: [
       {
         url: '/og-image.png',
@@ -64,30 +64,30 @@ export default async function TagsPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/tags#webpage',
-        url: 'https://gooner-hub.vercel.app/tags',
+        '@id': 'https://www.hotpicshub.online/tags#webpage',
+        url: 'https://www.hotpicshub.online/tags',
         name: 'Top Porn Tags & NSFW Image Themes | GoonerHub',
         description:
           'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/tags#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/tags#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/tags#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/tags#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Tags',
-            item: 'https://gooner-hub.vercel.app/tags',
+            item: 'https://www.hotpicshub.online/tags',
           },
         ],
       },

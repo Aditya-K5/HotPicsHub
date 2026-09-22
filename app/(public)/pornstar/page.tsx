@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   title: 'Top Pornstars - Nude Pics Directory',
   description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on GoonerHub.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/pornstar',
+    canonical: 'https://www.hotpicshub.online/pornstar',
   },
   openGraph: {
     title: 'Top Pornstars - Nude Pics Directory | GoonerHub',
     description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on GoonerHub.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/pornstar',
+    url: 'https://www.hotpicshub.online/pornstar',
     images: [
       {
         url: '/og-image.png',
@@ -72,29 +72,29 @@ export default async function PornstarDirectoryPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/pornstar#webpage',
-        url: 'https://gooner-hub.vercel.app/pornstar',
+        '@id': 'https://www.hotpicshub.online/pornstar#webpage',
+        url: 'https://www.hotpicshub.online/pornstar',
         name: 'GoonerHub Pornstars: All Adult Performers and Creators',
         description: 'Discover all adult pornstars on GoonerHub with high-definition photo sets and profiles.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/pornstar#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/pornstar#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/pornstar#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/pornstar#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Pornstars',
-            item: 'https://gooner-hub.vercel.app/pornstar',
+            item: 'https://www.hotpicshub.online/pornstar',
           },
         ],
       },

@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   title: 'Celebrities - Hot & sexy Photos',
   description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/celebrity',
+    canonical: 'https://www.hotpicshub.online/celebrity',
   },
   openGraph: {
     title: 'Celebrities - Hot & sexy Photos | GoonerHub',
     description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/celebrity',
+    url: 'https://www.hotpicshub.online/celebrity',
     images: [
       {
         url: '/og-image.png',
@@ -68,29 +68,29 @@ export default async function CelebrityDirectoryPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/celebrity#webpage',
-        url: 'https://gooner-hub.vercel.app/celebrity',
+        '@id': 'https://www.hotpicshub.online/celebrity#webpage',
+        url: 'https://www.hotpicshub.online/celebrity',
         name: 'GoonerHub Celebrities: All Famous Celebrity Nude Galleries & Profiles',
         description: 'Discover famous celebrities on GoonerHub with high-definition photo sets, leaked pics, and profiles.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/celebrity#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/celebrity#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/celebrity#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/celebrity#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Celebrities',
-            item: 'https://gooner-hub.vercel.app/celebrity',
+            item: 'https://www.hotpicshub.online/celebrity',
           },
         ],
       },

@@ -6,7 +6,7 @@
  */
 
 const INDEXNOW_KEY = process.env.INDEXNOW_API_KEY || '3e25a933780c41c1b84ffa40e20ff6f2'
-const HOST = 'gooner-hub.vercel.app'
+const HOST = 'www.hotpicshub.online'
 const KEY_LOCATION = `https://${HOST}/${INDEXNOW_KEY}.txt`
 const ENDPOINT = 'https://api.indexnow.org/indexnow'
 

@@ -69,13 +69,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: `https://gooner-hub.vercel.app/creator/${slug}`,
+      canonical: `https://www.hotpicshub.online/creator/${slug}`,
     },
     openGraph: {
       title,
       description,
       type: 'profile',
-      url: `https://gooner-hub.vercel.app/creator/${slug}`,
+      url: `https://www.hotpicshub.online/creator/${slug}`,
       images: [
         {
           url: imageUrl,
@@ -155,15 +155,15 @@ export default async function CreatorProfilePage({ params }: Props) {
     '@graph': [
       {
         '@type': 'ProfilePage',
-        '@id': `https://gooner-hub.vercel.app/creator/${slug}#webpage`,
-        url: `https://gooner-hub.vercel.app/creator/${slug}`,
+        '@id': `https://www.hotpicshub.online/creator/${slug}#webpage`,
+        url: `https://www.hotpicshub.online/creator/${slug}`,
         name: `${creator.name} Nude Pics & Leaked Photos | GoonerHub`,
         description: text || `View all high-resolution nude photos and leaked sex pics of ${creator.name} on GoonerHub.`,
         mainEntity: {
           '@type': 'Person',
           name: creator.name,
           jobTitle: 'Content Creator',
-          image: creator.thumbnail_url || 'https://gooner-hub.vercel.app/og-image.png',
+          image: creator.thumbnail_url || 'https://www.hotpicshub.online/og-image.png',
           description: text || undefined,
           additionalProperty: Object.entries(stats).map(([k, v]) => ({
             '@type': 'PropertyValue',
@@ -172,38 +172,38 @@ export default async function CreatorProfilePage({ params }: Props) {
           })),
         },
         breadcrumb: {
-          '@id': `https://gooner-hub.vercel.app/creator/${slug}#breadcrumb`,
+          '@id': `https://www.hotpicshub.online/creator/${slug}#breadcrumb`,
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `https://gooner-hub.vercel.app/creator/${slug}#breadcrumb`,
+        '@id': `https://www.hotpicshub.online/creator/${slug}#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Creators',
-            item: 'https://gooner-hub.vercel.app/creator',
+            item: 'https://www.hotpicshub.online/creator',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: creator.name,
-            item: `https://gooner-hub.vercel.app/creator/${slug}`,
+            item: `https://www.hotpicshub.online/creator/${slug}`,
           },
         ],
       },
       {
         '@type': 'ImageGallery',
-        '@id': `https://gooner-hub.vercel.app/creator/${slug}#gallery`,
+        '@id': `https://www.hotpicshub.online/creator/${slug}#gallery`,
         name: `${creator.name} Content Creator Photo Gallery`,
-        url: `https://gooner-hub.vercel.app/creator/${slug}`,
+        url: `https://www.hotpicshub.online/creator/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${creator.name} photo`,

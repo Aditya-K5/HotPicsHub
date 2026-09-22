@@ -17,7 +17,7 @@ import './globals.css'
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hotpicshub.online'),
   alternates: {
     canonical: '/',
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://gooner-hub.vercel.app',
+    url: 'https://www.hotpicshub.online',
     siteName: 'GoonerHub',
     title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
     description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: 'J91uge7u66HcH8r8lvvektOtxzKgx4f4ntwjKTt7lf0',
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'J91uge7u66HcH8r8lvvektOtxzKgx4f4ntwjKTt7lf0',
     other: {
       'msvalidate.01': process.env.BING_SITE_VERIFICATION || '3e25a933780c41c1b84ffa40e20ff6f2',
     },

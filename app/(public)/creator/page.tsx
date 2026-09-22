@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   title: 'Content Creators - Hot & sexy Photos',
   description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of popular content creators in full HD on GoonerHub.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/creator',
+    canonical: 'https://www.hotpicshub.online/creator',
   },
   openGraph: {
     title: 'Content Creators - Hot & sexy Photos | GoonerHub',
     description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of popular content creators in full HD on GoonerHub.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/creator',
+    url: 'https://www.hotpicshub.online/creator',
     images: [
       {
         url: '/og-image.png',
@@ -68,29 +68,29 @@ export default async function CreatorDirectoryPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/creator#webpage',
-        url: 'https://gooner-hub.vercel.app/creator',
+        '@id': 'https://www.hotpicshub.online/creator#webpage',
+        url: 'https://www.hotpicshub.online/creator',
         name: 'GoonerHub Creators: All Famous Content Creator Nude Galleries & Profiles',
         description: 'Discover popular content creators on GoonerHub with high-definition photo sets, leaked pics, and profiles.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/creator#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/creator#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/creator#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/creator#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Creators',
-            item: 'https://gooner-hub.vercel.app/creator',
+            item: 'https://www.hotpicshub.online/creator',
           },
         ],
       },

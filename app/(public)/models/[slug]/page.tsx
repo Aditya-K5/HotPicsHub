@@ -95,13 +95,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: `https://gooner-hub.vercel.app/models/${slug}`,
+      canonical: `https://www.hotpicshub.online/models/${slug}`,
     },
     openGraph: {
       title,
       description,
       type: 'profile',
-      url: `https://gooner-hub.vercel.app/models/${slug}`,
+      url: `https://www.hotpicshub.online/models/${slug}`,
       images: [
         {
           url: imageUrl,
@@ -181,8 +181,8 @@ export default async function ModelPage({ params }: Props) {
     '@graph': [
       {
         '@type': 'ProfilePage',
-        '@id': `https://gooner-hub.vercel.app/models/${slug}#webpage`,
-        url: `https://gooner-hub.vercel.app/models/${slug}`,
+        '@id': `https://www.hotpicshub.online/models/${slug}#webpage`,
+        url: `https://www.hotpicshub.online/models/${slug}`,
         name: `${model.name} Nude Pics & Naked Photos | GoonerHub`,
         description: text || `View all high-resolution nude photos and porn pics of ${model.name} on GoonerHub.`,
         mainEntity: {
@@ -191,7 +191,7 @@ export default async function ModelPage({ params }: Props) {
           gender: 'Female',
           jobTitle: 'Adult Film Actress',
           knowsAbout: ['Adult Entertainment', 'Pornographic Films', 'Glamour Photography'],
-          image: model.thumbnail_url || 'https://gooner-hub.vercel.app/og-image.png',
+          image: model.thumbnail_url || 'https://www.hotpicshub.online/og-image.png',
           description: text || undefined,
           additionalProperty: Object.entries(stats).map(([k, v]) => ({
             '@type': 'PropertyValue',
@@ -200,38 +200,38 @@ export default async function ModelPage({ params }: Props) {
           })),
         },
         breadcrumb: {
-          '@id': `https://gooner-hub.vercel.app/models/${slug}#breadcrumb`,
+          '@id': `https://www.hotpicshub.online/models/${slug}#breadcrumb`,
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `https://gooner-hub.vercel.app/models/${slug}#breadcrumb`,
+        '@id': `https://www.hotpicshub.online/models/${slug}#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Pornstars',
-            item: 'https://gooner-hub.vercel.app/pornstar',
+            item: 'https://www.hotpicshub.online/pornstar',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: model.name,
-            item: `https://gooner-hub.vercel.app/models/${slug}`,
+            item: `https://www.hotpicshub.online/models/${slug}`,
           },
         ],
       },
       {
         '@type': 'ImageGallery',
-        '@id': `https://gooner-hub.vercel.app/models/${slug}#gallery`,
+        '@id': `https://www.hotpicshub.online/models/${slug}#gallery`,
         name: `${model.name} Nude Photo Gallery`,
-        url: `https://gooner-hub.vercel.app/models/${slug}`,
+        url: `https://www.hotpicshub.online/models/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${model.name} nude photo`,

@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   title: 'Top Porn Categories & Nude Image Galleries',
   description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/categories',
+    canonical: 'https://www.hotpicshub.online/categories',
   },
   openGraph: {
     title: 'Top Porn Categories & Nude Image Galleries | GoonerHub',
     description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
     type: 'website',
-    url: 'https://gooner-hub.vercel.app/categories',
+    url: 'https://www.hotpicshub.online/categories',
     images: [
       {
         url: '/og-image.png',
@@ -58,29 +58,29 @@ export default async function CategoriesPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://gooner-hub.vercel.app/categories#webpage',
-        url: 'https://gooner-hub.vercel.app/categories',
+        '@id': 'https://www.hotpicshub.online/categories#webpage',
+        url: 'https://www.hotpicshub.online/categories',
         name: 'GoonerHub Categories: Find your Favorite Image Category',
         description: 'Explore all image categories on GoonerHub. Find your favorite models, themes, and curated high-definition galleries.',
         breadcrumb: {
-          '@id': 'https://gooner-hub.vercel.app/categories#breadcrumb',
+          '@id': 'https://www.hotpicshub.online/categories#breadcrumb',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://gooner-hub.vercel.app/categories#breadcrumb',
+        '@id': 'https://www.hotpicshub.online/categories#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://gooner-hub.vercel.app/',
+            item: 'https://www.hotpicshub.online/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Categories',
-            item: 'https://gooner-hub.vercel.app/categories',
+            item: 'https://www.hotpicshub.online/categories',
           },
         ],
       },

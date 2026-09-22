@@ -11,7 +11,7 @@ import {
 export const revalidate = 3600 // Revalidate sitemap at most every hour
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gooner-hub.vercel.app'
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hotpicshub.online').replace(/\/+$/, '')
   const currentDate = new Date()
 
   // Fetch categories, models, celebrities, creators, tags, and published images in parallel

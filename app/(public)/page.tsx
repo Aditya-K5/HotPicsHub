@@ -34,12 +34,12 @@ export const metadata: Metadata = {
   },
   description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
   alternates: {
-    canonical: 'https://gooner-hub.vercel.app/',
+    canonical: 'https://www.hotpicshub.online/',
   },
   openGraph: {
     title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
     description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
-    url: 'https://gooner-hub.vercel.app/',
+    url: 'https://www.hotpicshub.online/',
   },
 }
 
@@ -129,31 +129,31 @@ export default async function Page() {
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': 'https://gooner-hub.vercel.app/#website',
-        url: 'https://gooner-hub.vercel.app/',
+        '@id': 'https://www.hotpicshub.online/#website',
+        url: 'https://www.hotpicshub.online/',
         name: 'GoonerHub',
         description: 'Free Images of Your Favorite Model - XXX, Sexy, Hot',
         potentialAction: {
           '@type': 'SearchAction',
           target: {
             '@type': 'EntryPoint',
-            urlTemplate: 'https://gooner-hub.vercel.app/?q={search_term_string}',
+            urlTemplate: 'https://www.hotpicshub.online/?q={search_term_string}',
           },
           'query-input': 'required name=search_term_string',
         },
       },
       {
         '@type': 'Organization',
-        '@id': 'https://gooner-hub.vercel.app/#organization',
+        '@id': 'https://www.hotpicshub.online/#organization',
         name: 'GoonerHub',
-        url: 'https://gooner-hub.vercel.app/',
-        logo: 'https://gooner-hub.vercel.app/icon.png',
+        url: 'https://www.hotpicshub.online/',
+        logo: 'https://www.hotpicshub.online/icon.png',
       },
       {
         '@type': 'ImageGallery',
-        '@id': 'https://gooner-hub.vercel.app/#gallery',
+        '@id': 'https://www.hotpicshub.online/#gallery',
         name: 'GoonerHub Image Gallery',
-        url: 'https://gooner-hub.vercel.app/',
+        url: 'https://www.hotpicshub.online/',
         description: 'Curated high definition gallery of models and themes',
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
