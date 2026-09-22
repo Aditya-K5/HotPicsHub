@@ -8,8 +8,11 @@ import {
   incrementTemporaryCounter,
   getTemporaryCounter,
   getAndResetTemporaryCounter,
+  flushCounterToDatabase,
   incrementImageViews,
+  getRollingImageViews,
   incrementSearchTerm,
+  getRollingSearchFrequency,
 } from '@/lib/cache'
 
 describe('distributed rate limiting & fallback', () => {
@@ -58,8 +61,42 @@ describe('temporary counters', () => {
     const views = await incrementImageViews(imgId)
     assert.ok(views >= 1)
 
+    const rollingViews = await getRollingImageViews(imgId)
+    assert.equal(rollingViews, views)
+
     const searchCount = await incrementSearchTerm('blonde model')
     assert.ok(searchCount >= 1)
+
+    const rollingSearch = await getRollingSearchFrequency('blonde model')
+    assert.equal(rollingSearch, searchCount)
+  })
+
+  test('flushCounterToDatabase flushes delta to database and restores on error', async () => {
+    const counterKey = `sync-test-${Date.now()}`
+    await incrementTemporaryCounter(counterKey, 60, 42)
+
+    let persistedDelta = 0
+    // Successful persist
+    const ok = await flushCounterToDatabase(counterKey, async (delta) => {
+      persistedDelta = delta
+    })
+
+    assert.equal(ok, true)
+    assert.equal(persistedDelta, 42)
+    assert.equal(await getTemporaryCounter(counterKey), 0, 'counter should be 0 after successful flush')
+
+    // Failed persist (compensating rollback test)
+    await incrementTemporaryCounter(counterKey, 60, 15)
+    const failedOk = await flushCounterToDatabase(counterKey, async () => {
+      throw new Error('Supabase network error')
+    })
+
+    assert.equal(failedOk, false)
+    assert.equal(
+      await getTemporaryCounter(counterKey),
+      15,
+      'counter must be restored to Redis on database failure so counts are not lost'
+    )
   })
 })
 
