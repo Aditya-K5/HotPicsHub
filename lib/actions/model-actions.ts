@@ -1,29 +1,13 @@
 'use server'
 
 import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { v2 as cloudinary } from 'cloudinary'
+import { cloudinary } from '@/lib/cloudinary'
+import { checkAdmin } from '@/lib/admin-guard'
 import { revalidatePath } from 'next/cache'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { invalidateAfterModelChange } from '@/lib/cache/invalidate'
 import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
 const MODELS_FOLDER = process.env.CLOUDINARY_MODELS_FOLDER || 'Models/Thumbnails'
-
-// ---------------------------------------------------------------------------
-// Auth guard
-// ---------------------------------------------------------------------------
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) throw new Error('Unauthorized')
-  return user!.id
-}
 
 // ---------------------------------------------------------------------------
 // Slug generator
@@ -52,12 +36,11 @@ export async function getModels() {
     if (error) throw new Error(error.message)
 
     // Fetch image counts in one query
-    const supabaseAdmin = await createAdminClient()
     const modelIds = (data || []).map(m => m.id)
     
     let countMap: Record<string, number> = {}
     if (modelIds.length > 0) {
-      const { data: imageCounts } = await supabaseAdmin
+      const { data: imageCounts } = await supabase
         .from('images')
         .select('model_id')
         .in('model_id', modelIds)

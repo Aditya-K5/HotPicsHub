@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import { CheckCircle2, ImagePlus, Layers, Loader2, UploadCloud, Upload, Images, Tags, User, Sparkles, Video, Grid3x3 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
-import { useTheme } from 'next-themes'
 import { uploadImage } from '@/lib/actions/image-actions'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
@@ -75,7 +74,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
   const [selectedModel, setSelectedModel] = useState<ModelOption | null>(null)
   const [selectedCelebrity, setSelectedCelebrity] = useState<CelebrityOption | null>(null)
   const [selectedCreator, setSelectedCreator] = useState<CreatorOption | null>(null)
-  const { resolvedTheme } = useTheme()
 
   // Tag state (selection handled by the shared TagCombobox)
   const [tagPool, setTagPool] = useState<Tag[]>(allTags)
@@ -165,7 +163,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Toaster theme={(resolvedTheme as any) || 'system'} />
+      <Toaster theme="dark" />
       <AdminMobileNav />
       <div className="mx-auto flex max-w-7xl">
         <AdminSidebar />

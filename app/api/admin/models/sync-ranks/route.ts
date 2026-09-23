@@ -1,24 +1,13 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
+import { getAdminUser } from '@/lib/admin-guard'
 import { syncPornhubRankings } from '@/lib/services/pornhub-rank-sync'
 import { revalidatePath } from 'next/cache'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60 // Allow up to 60s for external scraping / proxy pacing
 
-async function checkAdmin() {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!isUserAdmin(user)) return null
-  return user
-}
-
 export async function POST(request: Request) {
-  const adminUser = await checkAdmin()
+  const adminUser = await getAdminUser()
   if (!adminUser) {
     return NextResponse.json({ error: 'Unauthorized. Admin session required.' }, { status: 401 })
   }

@@ -4,7 +4,6 @@ import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, Gr
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
-import { useTheme } from 'next-themes'
 import { createCategory, deleteCategory, createTag, deleteTag } from '@/lib/actions/taxonomy-actions'
 
 type Taxonomy = { id: string, name: string, slug: string }
@@ -68,7 +67,6 @@ export function AdminTags({
   const [tagName, setTagName] = useState('')
 
   const [loading, setLoading] = useState<Record<string, boolean>>({})
-  const { resolvedTheme } = useTheme()
 
   function setBusy(id: string, busy: boolean) {
     setLoading(prev => ({ ...prev, [id]: busy }))
@@ -140,7 +138,7 @@ export function AdminTags({
   }
 
   return <div className="min-h-screen bg-background text-foreground">
-    <Toaster theme={(resolvedTheme as any) || 'system'} />
+    <Toaster theme="dark" />
     <AdminMobileNav active="/admin/tags" />
     <div className="mx-auto flex max-w-7xl">
       <AdminSidebar active="/admin/tags" />

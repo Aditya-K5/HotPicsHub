@@ -24,7 +24,6 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
-import { useTheme } from 'next-themes'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
 import { CelebritySelector, type CelebrityOption } from '@/components/celebrity-selector'
@@ -196,7 +195,6 @@ async function filesFromDataTransfer(dataTransfer: DataTransfer): Promise<File[]
 }
 
 export function BulkUploader({ categories = [], allTags = [] }: { categories?: Category[]; allTags?: Tag[] }) {
-  const { resolvedTheme } = useTheme()
 
   // ── Queue state ─────────────────────────────────────────────────────────
   // itemsRef mirrors state so the async upload workers always read fresh data
@@ -544,7 +542,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Toaster theme={(resolvedTheme as any) || 'system'} />
+      <Toaster theme="dark" />
       <AdminMobileNav />
       <div className="mx-auto flex max-w-7xl">
         <AdminSidebar />

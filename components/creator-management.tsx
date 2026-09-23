@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { Plus, Pencil, Trash2, Loader2, Search, Video, ExternalLink, User, Sparkles } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
-import { useTheme } from 'next-themes'
 import { Upload, Images, Tags, Layers, Grid3x3 } from 'lucide-react'
 import { CreatorForm, type CreatorFormData } from '@/components/creator-form'
 import Link from 'next/link'
@@ -82,7 +81,6 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
   const [editingCreator, setEditingCreator] = useState<Creator | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string; imageCount: number } | null>(null)
-  const { resolvedTheme } = useTheme()
 
   const filtered = creators.filter(c =>
     c.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -150,7 +148,7 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Toaster theme={(resolvedTheme as any) || 'system'} />
+      <Toaster theme="dark" />
       <AdminMobileNav />
 
       <div className="mx-auto flex max-w-7xl">

@@ -11,7 +11,6 @@ const bankGothicFallback = Michroma({
   variable: '--font-bankgothic',
   display: 'swap',
 })
-import { ThemeProvider } from '@/components/theme-provider'
 import { QueryProvider } from '@/components/providers/query-provider'
 import './globals.css'
 
@@ -131,18 +130,11 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
       </head>
       <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
-          disableTransitionOnChange
-        >
-          <QueryProvider>
-            <AgeGate verified={ageVerified}>{children}</AgeGate>
-            {process.env.NODE_ENV === 'production' && <Analytics />}
-            <SpeedInsights />
-          </QueryProvider>
-        </ThemeProvider>
+        <QueryProvider>
+          <AgeGate verified={ageVerified}>{children}</AgeGate>
+          {process.env.NODE_ENV === 'production' && <Analytics />}
+          <SpeedInsights />
+        </QueryProvider>
       </body>
     </html>
   )

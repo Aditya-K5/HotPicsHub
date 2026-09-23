@@ -1,24 +1,11 @@
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
+import { createAdminClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
-import { v2 as cloudinary } from 'cloudinary'
+import { cloudinary } from '@/lib/cloudinary'
+import { getAdminUser } from '@/lib/admin-guard'
 import { revalidatePath } from 'next/cache'
 import { invalidateAfterCreatorChange } from '@/lib/cache/invalidate'
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
 const CREATORS_FOLDER = process.env.CLOUDINARY_CREATORS_FOLDER || 'Creators/Thumbnails'
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) return null
-  return user
-}
 
 function generateSlug(name: string): string {
   return name
@@ -35,7 +22,7 @@ function generateSlug(name: string): string {
  * Search creators by name for the creator selector combobox or list.
  */
 export async function GET(request: Request) {
-  const user = await checkAdmin()
+  const user = await getAdminUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { searchParams } = new URL(request.url)
@@ -62,7 +49,7 @@ export async function GET(request: Request) {
  * Create a new creator. Accepts multipart/form-data with optional thumbnail.
  */
 export async function POST(request: Request) {
-  const user = await checkAdmin()
+  const user = await getAdminUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   try {

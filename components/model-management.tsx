@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react'
 import { Plus, Pencil, Trash2, User, Loader2, Search, Sparkles, RefreshCw, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
-import { useTheme } from 'next-themes'
 import { Upload, Images, Tags, Layers } from 'lucide-react'
 import { ModelForm, type ModelFormData } from '@/components/model-form'
 
@@ -80,7 +79,6 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string; imageCount: number } | null>(null)
   const [isSyncing, setIsSyncing] = useState(false)
-  const { resolvedTheme } = useTheme()
 
   const filtered = useMemo(() => {
     const q = searchQuery.toLowerCase().trim()
@@ -252,7 +250,7 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Toaster theme={(resolvedTheme as any) || 'system'} />
+      <Toaster theme="dark" />
       <AdminMobileNav />
 
       <div className="mx-auto flex max-w-7xl">

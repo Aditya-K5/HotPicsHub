@@ -3,7 +3,6 @@
 import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Sparkles, Video, Grid3x3 } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { Toaster, toast } from 'sonner'
-import { useTheme } from 'next-themes'
 import { deleteImage, togglePublishImage, updateImageMetadata } from '@/lib/actions/image-actions'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { Button } from '@/components/ui/button'
@@ -91,7 +90,6 @@ function AdminMobileNav({ active }: { active: string }) {
 export function AdminImagesLibrary({ initialImages = [], categories = [] }: { initialImages: AdminImage[], categories?: Category[] }) {
   const [images, setImages] = useState<AdminImage[]>(initialImages)
   const [loading, setLoading] = useState<Record<string, boolean>>({})
-  const { resolvedTheme } = useTheme()
 
   // Edit modal state
   const [editing, setEditing] = useState<AdminImage | null>(null)
@@ -241,7 +239,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   }
 
   return <div className="min-h-screen bg-background text-foreground">
-    <Toaster theme={(resolvedTheme as any) || 'system'} />
+    <Toaster theme="dark" />
     <AdminMobileNav active="/admin/images" />
     <div className="mx-auto flex max-w-7xl">
       <AdminSidebar active="/admin/images" />

@@ -4,7 +4,6 @@ import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, Im
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
-import { useTheme } from 'next-themes'
 import { createCategory, updateCategory, uploadCategoryThumbnail, removeCategoryThumbnail, deleteCategory } from '@/lib/actions/taxonomy-actions'
 import { CldImage } from '@/components/ui/cld-image'
 
@@ -76,7 +75,6 @@ export function AdminCategories({
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
 
   const [loading, setLoading] = useState<Record<string, boolean>>({})
-  const { resolvedTheme } = useTheme()
 
   useEffect(() => {
     if (file) {
@@ -282,7 +280,7 @@ export function AdminCategories({
   }
 
   return <div className="min-h-screen bg-background text-foreground">
-    <Toaster theme={(resolvedTheme as any) || 'system'} />
+    <Toaster theme="dark" />
     <AdminMobileNav active="/admin/categories" />
     <div className="mx-auto flex max-w-7xl">
       <AdminSidebar active="/admin/categories" />

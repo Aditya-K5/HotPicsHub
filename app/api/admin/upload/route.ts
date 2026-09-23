@@ -1,16 +1,10 @@
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { v2 as cloudinary } from 'cloudinary'
+import { createAdminClient } from '@/lib/supabase/server'
+import { cloudinary } from '@/lib/cloudinary'
+import { getAdminUser } from '@/lib/admin-guard'
 import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
 import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
 
 /**
  * Admin-only single-file upload endpoint used by the Bulk Upload queue.
@@ -39,9 +33,8 @@ const ALLOWED_MIME_TYPES = new Set([
 export async function POST(request: Request) {
   try {
     // Same admin check as the server actions
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!isUserAdmin(user)) {
+    const user = await getAdminUser()
+    if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 

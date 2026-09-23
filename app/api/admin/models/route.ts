@@ -1,23 +1,10 @@
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
+import { createAdminClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
-import { v2 as cloudinary } from 'cloudinary'
+import { cloudinary } from '@/lib/cloudinary'
+import { getAdminUser } from '@/lib/admin-guard'
 import { revalidatePath } from 'next/cache'
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
 const MODELS_FOLDER = process.env.CLOUDINARY_MODELS_FOLDER || 'Models/Thumbnails'
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) return null
-  return user
-}
 
 function generateSlug(name: string): string {
   return name
@@ -34,7 +21,7 @@ function generateSlug(name: string): string {
  * Search models by name for the model selector combobox.
  */
 export async function GET(request: Request) {
-  const user = await checkAdmin()
+  const user = await getAdminUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { searchParams } = new URL(request.url)
@@ -61,7 +48,7 @@ export async function GET(request: Request) {
  * Create a new model. Accepts multipart/form-data with optional thumbnail.
  */
 export async function POST(request: Request) {
-  const user = await checkAdmin()
+  const user = await getAdminUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   try {

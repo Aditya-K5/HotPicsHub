@@ -172,6 +172,7 @@ export default async function Page() {
         initialImages={initialImages} 
         initialFavorites={favorites}
         isLoggedIn={!!user}
+        isAdmin={isAdmin}
         recommendationUserId={user?.id}
         initialCategories={categories || []}
         personalizedFeed={!personalizedImages && !feedCoversCatalog}

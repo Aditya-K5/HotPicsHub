@@ -1,7 +1,6 @@
 'use client'
 
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
-import { useTheme } from 'next-themes'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video } from 'lucide-react'
@@ -205,10 +204,6 @@ export function ExploreApp({
   const [visualOrder, setVisualOrder] = useState<number[]>([])
   const galleryRef = useRef<HTMLDivElement>(null)
 
-  // Theme
-  const { setTheme, resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
 
   const [mobileSidebar, setMobileSidebar] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
@@ -793,7 +788,7 @@ export function ExploreApp({
   // ------------------------------------------------------------------
   return (
     <div className="min-h-screen bg-canvas text-foreground">
-      <Toaster theme={(resolvedTheme as any) || 'system'} />
+      <Toaster theme="dark" />
 
       {/* Mobile sidebar drawer */}
       <MobileSidebarDrawer

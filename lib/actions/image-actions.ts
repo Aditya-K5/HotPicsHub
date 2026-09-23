@@ -1,29 +1,15 @@
 'use server'
 
 import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { v2 as cloudinary } from 'cloudinary'
+import { cloudinary } from '@/lib/cloudinary'
+import { checkAdmin } from '@/lib/admin-guard'
+import { unwrapJoin } from '@/lib/supabase/unwrap'
 import { revalidatePath } from 'next/cache'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
 import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
 import { randomUUID } from 'node:crypto'
 import { invalidateTags } from '@/lib/cache'
 import { CACHE_TAG } from '@/lib/cache/keys'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) {
-    throw new Error('Unauthorized')
-  }
-  return user!.id
-}
 
 export async function uploadImage(formData: FormData) {
   try {
@@ -206,18 +192,10 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
       .select('category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
       .eq('id', imageId)
       .maybeSingle()
-    const oldCatSlug = Array.isArray(currentImage?.category)
-      ? (currentImage?.category[0] as any)?.slug
-      : (currentImage?.category as any)?.slug
-    const oldModelSlug = Array.isArray(currentImage?.model)
-      ? (currentImage?.model[0] as any)?.slug
-      : (currentImage?.model as any)?.slug
-    const oldCelebritySlug = Array.isArray(currentImage?.celebrity)
-      ? (currentImage?.celebrity[0] as any)?.slug
-      : (currentImage?.celebrity as any)?.slug
-    const oldCreatorSlug = Array.isArray(currentImage?.creator)
-      ? (currentImage?.creator[0] as any)?.slug
-      : (currentImage?.creator as any)?.slug
+    const oldCatSlug = (unwrapJoin(currentImage?.category) as any)?.slug
+    const oldModelSlug = (unwrapJoin(currentImage?.model) as any)?.slug
+    const oldCelebritySlug = (unwrapJoin(currentImage?.celebrity) as any)?.slug
+    const oldCreatorSlug = (unwrapJoin(currentImage?.creator) as any)?.slug
 
     const updates: Record<string, unknown> = {}
     if (data.title !== undefined) updates.title = data.title.trim()
@@ -359,18 +337,10 @@ export async function deleteImage(imageId: string, cloudinaryPublicId: string) {
       .select('category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
       .eq('id', imageId)
       .maybeSingle()
-    const catSlug = Array.isArray(currentImage?.category)
-      ? (currentImage?.category[0] as any)?.slug
-      : (currentImage?.category as any)?.slug
-    const modelSlug = Array.isArray(currentImage?.model)
-      ? (currentImage?.model[0] as any)?.slug
-      : (currentImage?.model as any)?.slug
-    const celebSlug = Array.isArray(currentImage?.celebrity)
-      ? (currentImage?.celebrity[0] as any)?.slug
-      : (currentImage?.celebrity as any)?.slug
-    const creatorSlug = Array.isArray(currentImage?.creator)
-      ? (currentImage?.creator[0] as any)?.slug
-      : (currentImage?.creator as any)?.slug
+    const catSlug = (unwrapJoin(currentImage?.category) as any)?.slug
+    const modelSlug = (unwrapJoin(currentImage?.model) as any)?.slug
+    const celebSlug = (unwrapJoin(currentImage?.celebrity) as any)?.slug
+    const creatorSlug = (unwrapJoin(currentImage?.creator) as any)?.slug
 
     // Delete from Cloudinary
     await cloudinary.uploader.destroy(cloudinaryPublicId)
@@ -414,18 +384,10 @@ export async function togglePublishImage(imageId: string, currentStatus: boolean
       .select('category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
       .eq('id', imageId)
       .maybeSingle()
-    const catSlug = Array.isArray(currentImage?.category)
-      ? (currentImage?.category[0] as any)?.slug
-      : (currentImage?.category as any)?.slug
-    const modelSlug = Array.isArray(currentImage?.model)
-      ? (currentImage?.model[0] as any)?.slug
-      : (currentImage?.model as any)?.slug
-    const celebSlug = Array.isArray(currentImage?.celebrity)
-      ? (currentImage?.celebrity[0] as any)?.slug
-      : (currentImage?.celebrity as any)?.slug
-    const creatorSlug = Array.isArray(currentImage?.creator)
-      ? (currentImage?.creator[0] as any)?.slug
-      : (currentImage?.creator as any)?.slug
+    const catSlug = (unwrapJoin(currentImage?.category) as any)?.slug
+    const modelSlug = (unwrapJoin(currentImage?.model) as any)?.slug
+    const celebSlug = (unwrapJoin(currentImage?.celebrity) as any)?.slug
+    const creatorSlug = (unwrapJoin(currentImage?.creator) as any)?.slug
     
     const { error } = await supabaseAdmin
       .from('images')

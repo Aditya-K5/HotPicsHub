@@ -1,29 +1,15 @@
 'use server'
 
-import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { v2 as cloudinary } from 'cloudinary'
+import { createAdminClient } from '@/lib/supabase/server'
+import { cloudinary } from '@/lib/cloudinary'
+import { checkAdmin } from '@/lib/admin-guard'
 import { revalidatePath } from 'next/cache'
-import { isUserAdmin } from '@/lib/auth-admin'
 import {
   invalidateAfterCategoryChange,
   invalidateAfterCategoryThumbnailChange,
   invalidateAfterTagChange,
 } from '@/lib/cache/invalidate'
 import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-async function checkAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!isUserAdmin(user)) {
-    throw new Error('Unauthorized')
-  }
-}
 
 export async function createCategory(name: string, slug: string, isTopCategory: boolean = false) {
   try {
