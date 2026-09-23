@@ -9,13 +9,13 @@ import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
 export const metadata: Metadata = {
   title: 'Celebrities - Hot & sexy Photos',
-  description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
+  description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on HotPicsHub.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/celebrity',
   },
   openGraph: {
-    title: 'Celebrities - Hot & sexy Photos | GoonerHub',
-    description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
+    title: 'Celebrities - Hot & sexy Photos | HotPicsHub',
+    description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on HotPicsHub.',
     type: 'website',
     url: 'https://www.hotpicshub.online/celebrity',
     images: [
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Popular Celebrity — GoonerHub',
+        alt: 'Popular Celebrity — HotPicsHub',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Celebrities - Hot & sexy Photos | GoonerHub',
-    description: 'Browse full profiles, high-resolution sexy photos, leaked sex pics, and verified galleries of famous celebrities in full HD on GoonerHub.',
+    title: 'Celebrities - Hot & sexy Photos | HotPicsHub',
+    description: 'Browse full profiles, high-resolution sexy photos, leaked sex pics, and verified galleries of famous celebrities in full HD on HotPicsHub.',
     images: ['/og-image.png'],
   },
 }
@@ -70,8 +70,8 @@ export default async function CelebrityDirectoryPage() {
         '@type': 'CollectionPage',
         '@id': 'https://www.hotpicshub.online/celebrity#webpage',
         url: 'https://www.hotpicshub.online/celebrity',
-        name: 'GoonerHub Celebrities: All Famous Celebrity Nude Galleries & Profiles',
-        description: 'Discover famous celebrities on GoonerHub with high-definition photo sets, leaked pics, and profiles.',
+        name: 'HotPicsHub Celebrities: All Famous Celebrity Nude Galleries & Profiles',
+        description: 'Discover famous celebrities on HotPicsHub with high-definition photo sets, leaked pics, and profiles.',
         breadcrumb: {
           '@id': 'https://www.hotpicshub.online/celebrity#breadcrumb',
         },

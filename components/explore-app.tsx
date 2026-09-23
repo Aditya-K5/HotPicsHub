@@ -290,7 +290,7 @@ export function ExploreApp({
         .then((res) => {
           if (!res.error && Array.isArray(res.queries)) setHistory(res.queries)
         })
-        .catch(() => {})
+        .catch(() => { })
     } else {
       setHistory(readLocalSearchHistory())
     }
@@ -372,12 +372,12 @@ export function ExploreApp({
           trimmed,
           ...prev.filter((q) => q.toLowerCase() !== trimmed.toLowerCase()),
         ].slice(0, 20))
-        recordSearchQuery(trimmed).catch(() => {})
+        recordSearchQuery(trimmed).catch(() => { })
       } else {
         setHistory(addLocalSearchHistory(trimmed))
       }
     }
-    
+
     if (pathname !== '/') {
       if (trimmed) {
         router.push(`/?q=${encodeURIComponent(trimmed)}`)
@@ -396,7 +396,7 @@ export function ExploreApp({
   function removeHistoryItem(term: string) {
     if (isLoggedIn) {
       setHistory((prev) => prev.filter((q) => q !== term))
-      deleteSearchHistoryItem(term).catch(() => {})
+      deleteSearchHistoryItem(term).catch(() => { })
     } else {
       setHistory(removeLocalSearchHistory(term))
     }
@@ -426,60 +426,60 @@ export function ExploreApp({
     const seq = ++searchSeq.current
     setSearching(true)
 
-    ;(async () => {
-      try {
-        // Ask for one globally ranked candidate page. The previous three-page
-        // fan-out repeated candidate generation and could only rank within each
-        // page; one response keeps ranking coherent and cacheable.
-        const response = await fetch(
-          `/api/images?q=${encodeURIComponent(term)}&page=1&limit=300`,
-          { signal: controller.signal }
-        )
-        if (!response.ok) throw new Error(`Search failed (${response.status})`)
-        const payload = await response.json()
+      ; (async () => {
+        try {
+          // Ask for one globally ranked candidate page. The previous three-page
+          // fan-out repeated candidate generation and could only rank within each
+          // page; one response keeps ranking coherent and cacheable.
+          const response = await fetch(
+            `/api/images?q=${encodeURIComponent(term)}&page=1&limit=300`,
+            { signal: controller.signal }
+          )
+          if (!response.ok) throw new Error(`Search failed (${response.status})`)
+          const payload = await response.json()
 
-        // Preserve server rank order while defensively deduplicating by id.
-        const byId = new Map<string, GalleryImage>()
-        for (const img of (payload.images ?? []) as Array<{
-          id: string; title: string | null; description: string | null;
-          image_url: string; ratio: string; category: string; width?: number; height?: number;
-          favorites_count?: number; category_slug?: string; model_name?: string | null; model_slug?: string | null;
-          celebrity_name?: string | null; celebrity_slug?: string | null;
-          creator_name?: string | null; creator_slug?: string | null
-        }>) {
-          if (!byId.has(img.id)) {
-            byId.set(img.id, {
-              id: img.id,
-              title: img.title ?? '',
-              category: img.category ?? 'Uncategorized',
-              src: img.image_url,
-              ratio: img.ratio,
-              description: img.description ?? '',
-              width: img.width,
-              height: img.height,
-              favorites_count: img.favorites_count ?? 0,
-              category_slug: img.category_slug ?? undefined,
-              model_name: img.model_name ?? undefined,
-              model_slug: img.model_slug ?? undefined,
-              celebrity_name: img.celebrity_name ?? undefined,
-              celebrity_slug: img.celebrity_slug ?? undefined,
-              creator_name: img.creator_name ?? undefined,
-              creator_slug: img.creator_slug ?? undefined,
-            })
+          // Preserve server rank order while defensively deduplicating by id.
+          const byId = new Map<string, GalleryImage>()
+          for (const img of (payload.images ?? []) as Array<{
+            id: string; title: string | null; description: string | null;
+            image_url: string; ratio: string; category: string; width?: number; height?: number;
+            favorites_count?: number; category_slug?: string; model_name?: string | null; model_slug?: string | null;
+            celebrity_name?: string | null; celebrity_slug?: string | null;
+            creator_name?: string | null; creator_slug?: string | null
+          }>) {
+            if (!byId.has(img.id)) {
+              byId.set(img.id, {
+                id: img.id,
+                title: img.title ?? '',
+                category: img.category ?? 'Uncategorized',
+                src: img.image_url,
+                ratio: img.ratio,
+                description: img.description ?? '',
+                width: img.width,
+                height: img.height,
+                favorites_count: img.favorites_count ?? 0,
+                category_slug: img.category_slug ?? undefined,
+                model_name: img.model_name ?? undefined,
+                model_slug: img.model_slug ?? undefined,
+                celebrity_name: img.celebrity_name ?? undefined,
+                celebrity_slug: img.celebrity_slug ?? undefined,
+                creator_name: img.creator_name ?? undefined,
+                creator_slug: img.creator_slug ?? undefined,
+              })
+            }
           }
-        }
 
-        if (seq !== searchSeq.current) return // superseded
-        setSearchResults(Array.from(byId.values()))
-      } catch (err: any) {
-        if (controller.signal.aborted) return // intentionally cancelled
-        if (seq !== searchSeq.current) return
-        // API unavailable — fall back to client-side filtering
-        setSearchResults(null)
-      } finally {
-        if (seq === searchSeq.current) setSearching(false)
-      }
-    })()
+          if (seq !== searchSeq.current) return // superseded
+          setSearchResults(Array.from(byId.values()))
+        } catch (err: any) {
+          if (controller.signal.aborted) return // intentionally cancelled
+          if (seq !== searchSeq.current) return
+          // API unavailable — fall back to client-side filtering
+          setSearchResults(null)
+        } finally {
+          if (seq === searchSeq.current) setSearching(false)
+        }
+      })()
 
     return () => controller.abort()
   }, [query])
@@ -518,10 +518,10 @@ export function ExploreApp({
     const base =
       query.trim() && searchResults
         ? searchResults.filter(
-            (image) =>
-              (!category || image.category === category) &&
-              (!showFavorites || favorites.includes(image.id))
-          )
+          (image) =>
+            (!category || image.category === category) &&
+            (!showFavorites || favorites.includes(image.id))
+        )
         : visibleImages
 
     if (
@@ -691,7 +691,7 @@ export function ExploreApp({
       // intent profile (7-day window, spec §1b). Fire-and-forget — the
       // server action never throws into the UI flow.
       if (query.trim()) {
-        recordSearchClick(image.id, query.trim()).catch(() => {})
+        recordSearchClick(image.id, query.trim()).catch(() => { })
       }
     } else if (personalizedFeed) {
       setGuestProfile((current) =>
@@ -822,15 +822,15 @@ export function ExploreApp({
           <div className={`flex flex-1 items-center justify-center min-w-0 md:flex-none md:justify-start ${mobileSearchOpen ? 'hidden md:flex' : ''}`}>
             <Link
               href="/"
-              title="Gooner Hub home"
+              title="HotPicsHub home"
               className="flex shrink-0 items-center justify-center whitespace-nowrap select-none"
-              aria-label="Gooner Hub home"
+              aria-label="HotPicsHub home"
             >
               <span
                 className="text-base sm:text-lg font-bold tracking-tight uppercase whitespace-nowrap leading-none"
                 style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
               >
-                Gooner&nbsp;Hub
+                Hot Pics Hub
               </span>
               <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 leading-none">
                 BETA
@@ -946,9 +946,8 @@ export function ExploreApp({
                               aria-selected={active}
                               onClick={() => selectSuggestion(item)}
                               onMouseEnter={() => setActiveIdx(i)}
-                              className={`flex w-full items-center gap-3 py-2.5 pl-3.5 pr-10 text-left text-sm transition-colors ${
-                                active ? 'bg-muted' : 'hover:bg-muted/70'
-                              }`}
+                              className={`flex w-full items-center gap-3 py-2.5 pl-3.5 pr-10 text-left text-sm transition-colors ${active ? 'bg-muted' : 'hover:bg-muted/70'
+                                }`}
                             >
                               <Clock className="size-4 shrink-0 text-muted-foreground" />
                               <span className="min-w-0 flex-1 truncate">{item}</span>
@@ -988,9 +987,8 @@ export function ExploreApp({
                             aria-selected={active}
                             onClick={() => selectSuggestion(suggestion)}
                             onMouseEnter={() => setActiveIdx(i)}
-                            className={`flex w-full items-center gap-3 px-3.5 py-2.5 text-left text-sm transition-colors ${
-                              active ? 'bg-muted' : 'hover:bg-muted/70'
-                            }`}
+                            className={`flex w-full items-center gap-3 px-3.5 py-2.5 text-left text-sm transition-colors ${active ? 'bg-muted' : 'hover:bg-muted/70'
+                              }`}
                           >
                             {/* YouTube-style 🔍 icon */}
                             <Search className="size-4 shrink-0 text-muted-foreground" />
@@ -1059,7 +1057,7 @@ export function ExploreApp({
       ================================================================ */}
       <div className="mx-auto flex max-w-[1500px]">
         {/* Desktop Sidebar (Permanently Collapsed) */}
-        <div 
+        <div
           className="hidden md:block transition-all duration-300 ease-in-out border-r border-border/60 bg-background shrink-0 sticky top-16 h-[calc(100vh-64px)] z-30 w-[72px]"
         >
           <Sidebar
@@ -1083,239 +1081,237 @@ export function ExploreApp({
               <main className={compactHeader
                 ? 'mx-auto max-w-[1500px] px-4 pb-10 pt-3 md:px-8'
                 : headerContent
-                ? 'mx-auto max-w-[1500px] px-4 pb-16 pt-6 md:px-8'
-                : 'px-4 pb-16 pt-4 md:px-6 md:pt-6'
+                  ? 'mx-auto max-w-[1500px] px-4 pb-16 pt-6 md:px-8'
+                  : 'px-4 pb-16 pt-4 md:px-6 md:pt-6'
               }>
-              {/* ── Results header ─────────────────────────────────────── */}
-          <div className={compactHeader
-            ? 'mb-3 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-3'
-            : 'mb-4 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-3 sm:gap-4'
-          }>
-          {(query || category || showFavorites) ? (
-            <div>
-              {query && (
-                <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                  Search results for
-                </p>
-              )}
-              <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                {showFavorites ? 'Your Favorites' : query ? `"${query}"` : category}
-              </h1>
-            </div>
-          ) : !headerContent ? (
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl">
-                Free Porn Pics & Sexy Photos
-              </h1>
-              <p className="mt-1 text-xs text-muted-foreground md:text-sm max-w-2xl">
-                Explore thousands of high-resolution adult image galleries, nude pornstars, and trending NSFW categories updated daily.
-              </p>
-            </div>
-          ) : null}
+                {/* ── Results header ─────────────────────────────────────── */}
+                <div className={compactHeader
+                  ? 'mb-3 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-3'
+                  : 'mb-4 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-3 sm:gap-4'
+                }>
+                  {(query || category || showFavorites) ? (
+                    <div>
+                      {query && (
+                        <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                          Search results for
+                        </p>
+                      )}
+                      <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                        {showFavorites ? 'Your Favorites' : query ? `"${query}"` : category}
+                      </h1>
+                    </div>
+                  ) : !headerContent ? (
+                    <div>
+                      <h1 className="text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl">
+                        Free Porn Pics & Sexy Photos
+                      </h1>
+                      <p className="mt-1 text-xs text-muted-foreground md:text-sm max-w-2xl">
+                        Explore never seen hiden photos of your favourate OnlyFans stars, pornstars, and celebrity.
+                      </p>
+                    </div>
+                  ) : null}
 
-          <div className="ml-auto flex items-center gap-3">
-            {/* Surprise Me button */}
-            <button
-              onClick={handleSurpriseMe}
-              className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
-              title="Shuffle the gallery order"
-            >
-              <Shuffle className="size-3.5" />
-              Surprise me
-            </button>
+                  <div className="ml-auto flex items-center gap-3">
+                    {/* Surprise Me button */}
+                    <button
+                      onClick={handleSurpriseMe}
+                      className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
+                      title="Shuffle the gallery order"
+                    >
+                      <Shuffle className="size-3.5" />
+                      Surprise me
+                    </button>
 
-            <p className="text-sm text-muted-foreground">
-              {searching ? (
-                <span className="flex items-center gap-1.5">
-                  <Loader2 className="size-3.5 animate-spin" /> Searching…
-                </span>
-              ) : (
-                `${displayed.length} ${displayed.length === 1 ? 'image' : 'images'}`
-              )}
-            </p>
-          </div>
+                    <p className="text-sm text-muted-foreground">
+                      {searching ? (
+                        <span className="flex items-center gap-1.5">
+                          <Loader2 className="size-3.5 animate-spin" /> Searching…
+                        </span>
+                      ) : (
+                        `${displayed.length} ${displayed.length === 1 ? 'image' : 'images'}`
+                      )}
+                    </p>
+                  </div>
 
-          {/* Active filter chips */}
-          {hasActiveFilters && (
-            <div className="flex flex-wrap justify-end gap-2">
-              {query && (
-                <button
-                  onClick={() => { setQuery(''); setInput(''); pushSearchUrl('') }}
-                  className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-xs"
-                >
-                  "{query}"<X className="size-3" />
-                </button>
-              )}
-              {showFavorites && pathname !== '/favorites' && (
-                <button
-                  onClick={() => setShowFavorites(false)}
-                  className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-xs"
-                >
-                  Favorites<X className="size-3" />
-                </button>
-              )}
-              {category && (
-                <button
-                  onClick={() => setCategory('')}
-                  className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-xs"
-                >
-                  {category}<X className="size-3" />
-                </button>
-              )}
-            </div>
-          )}
-        </div>
+                  {/* Active filter chips */}
+                  {hasActiveFilters && (
+                    <div className="flex flex-wrap justify-end gap-2">
+                      {query && (
+                        <button
+                          onClick={() => { setQuery(''); setInput(''); pushSearchUrl('') }}
+                          className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-xs"
+                        >
+                          "{query}"<X className="size-3" />
+                        </button>
+                      )}
+                      {showFavorites && pathname !== '/favorites' && (
+                        <button
+                          onClick={() => setShowFavorites(false)}
+                          className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-xs"
+                        >
+                          Favorites<X className="size-3" />
+                        </button>
+                      )}
+                      {category && (
+                        <button
+                          onClick={() => setCategory('')}
+                          className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-xs"
+                        >
+                          {category}<X className="size-3" />
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
 
-        {/* ── Masonry gallery (personalized recommendations are
+                {/* ── Masonry gallery (personalized recommendations are
             interleaved seamlessly — no separate section) ─────────── */}
-        {searching ? (
-          <ImageGridSkeleton count={12} />
-        ) : (
-          <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4 touch-pan-y">
-            {renderedImages.map((image, idx) => {
-              const isAboveTheFold = idx < 4
-              const itemAspectRatio = image.width && image.height
-                ? `${image.width} / ${image.height}`
-                : image.ratio === 'aspect-[4/3]'
-                ? '4 / 3'
-                : '3 / 4'
+                {searching ? (
+                  <ImageGridSkeleton count={12} />
+                ) : (
+                  <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4 touch-pan-y">
+                    {renderedImages.map((image, idx) => {
+                      const isAboveTheFold = idx < 4
+                      const itemAspectRatio = image.width && image.height
+                        ? `${image.width} / ${image.height}`
+                        : image.ratio === 'aspect-[4/3]'
+                          ? '4 / 3'
+                          : '3 / 4'
 
-              return (
-                <article
-                  key={image.id}
-                  data-idx={idx}
-                  data-image-id={image.id}
-                  data-recommended={image.is_recommended ? 'true' : 'false'}
-                  className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${
-                    !isAboveTheFold ? 'gallery-card-deferred' : ''
-                  }`}
-                  style={{
-                    contain: 'paint layout',
-                  }}
-                >
-                  <a
-                    href={`?img=${image.id}`}
-                    onClick={(event) => {
-                      event.preventDefault()
-                      handleOpenImage(image)
-                    }}
-                    aria-label={`View ${image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}`}
-                    className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
-                    style={{ aspectRatio: itemAspectRatio }}
-                  >
-                    <CldImage
-                      src={image.src}
-                      alt={image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
-                      width={image.width || 600}
-                      height={image.height || 800}
-                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-                      className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-                      priority={idx < 2}
-                      loading={isAboveTheFold ? 'eager' : 'lazy'}
-                    />
-                  </a>
-                  <button
-                    onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
-                    aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
-                    className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 focus-visible:opacity-100 ${
-                      favorites.includes(image.id)
-                        ? 'text-destructive opacity-100'
-                        : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
-                    }`}
-                  >
-                    <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
-                  </button>
-                  {/* Instagram-style favorite counter + contextual model & category links */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
-                    <FavoriteCountBadge
-                      count={favoriteCounts[image.id] ?? 0}
-                      className="pointer-events-auto"
-                    />
-                    {(image.model_name || image.celebrity_name || image.creator_name || image.category) && (
-                      <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
-                        {image.celebrity_name && image.celebrity_slug && (
-                          <Link
-                            href={`/celebrity/${image.celebrity_slug}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 md:bg-amber-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-400 md:text-amber-500 hover:bg-amber-500/20 transition border border-amber-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                      return (
+                        <article
+                          key={image.id}
+                          data-idx={idx}
+                          data-image-id={image.id}
+                          data-recommended={image.is_recommended ? 'true' : 'false'}
+                          className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${!isAboveTheFold ? 'gallery-card-deferred' : ''
+                            }`}
+                          style={{
+                            contain: 'paint layout',
+                          }}
+                        >
+                          <a
+                            href={`?img=${image.id}`}
+                            onClick={(event) => {
+                              event.preventDefault()
+                              handleOpenImage(image)
+                            }}
+                            aria-label={`View ${image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}`}
+                            className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
+                            style={{ aspectRatio: itemAspectRatio }}
                           >
-                            <Sparkles className="size-2.5 shrink-0" />
-                            <span className="truncate">{image.celebrity_name}</span>
-                          </Link>
-                        )}
-                        {image.creator_name && image.creator_slug && (
-                          <Link
-                            href={`/creator/${image.creator_slug}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 rounded-md bg-pink-500/20 md:bg-pink-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-pink-400 hover:bg-pink-500/20 transition border border-pink-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                            <CldImage
+                              src={image.src}
+                              alt={image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
+                              width={image.width || 600}
+                              height={image.height || 800}
+                              sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                              className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                              priority={idx < 2}
+                              loading={isAboveTheFold ? 'eager' : 'lazy'}
+                            />
+                          </a>
+                          <button
+                            onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
+                            aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
+                            className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 focus-visible:opacity-100 ${favorites.includes(image.id)
+                              ? 'text-destructive opacity-100'
+                              : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
+                              }`}
                           >
-                            <Video className="size-2.5 shrink-0" />
-                            <span className="truncate">{image.creator_name}</span>
-                          </Link>
-                        )}
-                        {image.model_name && image.model_slug && (
-                          <Link
-                            href={`/models/${image.model_slug}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
-                          >
-                            {image.model_name}
-                          </Link>
-                        )}
-                        {image.category && image.category_slug && (
-                          <Link
-                            href={`/categories/${image.category_slug}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className="hidden sm:inline-block rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-background transition border border-border/50 truncate max-w-[85px]"
-                          >
-                            {image.category}
-                          </Link>
-                        )}
-                      </div>
+                            <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
+                          </button>
+                          {/* Instagram-style favorite counter + contextual model & category links */}
+                          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
+                            <FavoriteCountBadge
+                              count={favoriteCounts[image.id] ?? 0}
+                              className="pointer-events-auto"
+                            />
+                            {(image.model_name || image.celebrity_name || image.creator_name || image.category) && (
+                              <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
+                                {image.celebrity_name && image.celebrity_slug && (
+                                  <Link
+                                    href={`/celebrity/${image.celebrity_slug}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 md:bg-amber-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-400 md:text-amber-500 hover:bg-amber-500/20 transition border border-amber-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                                  >
+                                    <Sparkles className="size-2.5 shrink-0" />
+                                    <span className="truncate">{image.celebrity_name}</span>
+                                  </Link>
+                                )}
+                                {image.creator_name && image.creator_slug && (
+                                  <Link
+                                    href={`/creator/${image.creator_slug}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-flex items-center gap-1 rounded-md bg-pink-500/20 md:bg-pink-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-pink-400 hover:bg-pink-500/20 transition border border-pink-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                                  >
+                                    <Video className="size-2.5 shrink-0" />
+                                    <span className="truncate">{image.creator_name}</span>
+                                  </Link>
+                                )}
+                                {image.model_name && image.model_slug && (
+                                  <Link
+                                    href={`/models/${image.model_slug}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
+                                  >
+                                    {image.model_name}
+                                  </Link>
+                                )}
+                                {image.category && image.category_slug && (
+                                  <Link
+                                    href={`/categories/${image.category_slug}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="hidden sm:inline-block rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-background transition border border-border/50 truncate max-w-[85px]"
+                                  >
+                                    {image.category}
+                                  </Link>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </article>
+                      )
+                    })}
+                  </div>
+                )}
+
+                {/* ── Empty state ─────────────────────────────────────────── */}
+                {displayed.length === 0 && !searching && (
+                  <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border bg-background py-16 text-center md:py-20">
+                    <span className="grid size-12 place-items-center rounded-lg bg-muted">
+                      <ImageOff className="size-5 text-muted-foreground" />
+                    </span>
+                    <div>
+                      <p className="font-medium">
+                        {showFavorites && favorites.length === 0
+                          ? 'No favorites yet'
+                          : query
+                            ? `No results found for "${query}"`
+                            : 'No images found'}
+                      </p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {query
+                          ? 'Try a different search term or adjust your filters.'
+                          : hasActiveFilters
+                            ? 'Try adjusting your filters.'
+                            : 'Check back soon for new inspiration.'}
+                      </p>
+                    </div>
+                    {hasActiveFilters && (
+                      <button
+                        onClick={clearAllFilters}
+                        className="rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition hover:opacity-90"
+                      >
+                        Clear all filters
+                      </button>
                     )}
                   </div>
-                </article>
-              )
-            })}
-          </div>
-        )}
+                )}
 
-        {/* ── Empty state ─────────────────────────────────────────── */}
-        {displayed.length === 0 && !searching && (
-          <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border bg-background py-16 text-center md:py-20">
-            <span className="grid size-12 place-items-center rounded-lg bg-muted">
-              <ImageOff className="size-5 text-muted-foreground" />
-            </span>
-            <div>
-              <p className="font-medium">
-                {showFavorites && favorites.length === 0
-                  ? 'No favorites yet'
-                  : query
-                  ? `No results found for "${query}"`
-                  : 'No images found'}
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {query
-                  ? 'Try a different search term or adjust your filters.'
-                  : hasActiveFilters
-                  ? 'Try adjusting your filters.'
-                  : 'Check back soon for new inspiration.'}
-              </p>
-            </div>
-            {hasActiveFilters && (
-              <button
-                onClick={clearAllFilters}
-                className="rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition hover:opacity-90"
-              >
-                Clear all filters
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Optional SEO footer content (FAQs, rich descriptions, related entities) */}
-        {footerContent}
-      </main>
+                {/* Optional SEO footer content (FAQs, rich descriptions, related entities) */}
+                {footerContent}
+              </main>
             </>
           )}
         </div>{/* end flex-1 */}
@@ -1402,7 +1398,7 @@ export function AdminDashboard({
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
           >
             <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
-            Gooner Hub Studio
+            Hot Pics Hub Studio
           </a>
         </div>
         <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
@@ -1410,9 +1406,8 @@ export function AdminDashboard({
             <a
               key={link.href}
               href={link.href}
-              className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${
-                link.active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'
-              }`}
+              className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${link.active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'
+                }`}
             >
               {link.label}
             </a>
@@ -1429,7 +1424,7 @@ export function AdminDashboard({
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
           >
             <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
-            Gooner Hub Studio
+            Hot Pics Hub Studio
           </a>
           <nav className="mt-12 flex flex-col gap-2 text-sm">
             {adminNav.map((link) => (
@@ -1515,7 +1510,7 @@ export function AdminDashboard({
               </div>
             </div>
           </div>
-          
+
           {children}
 
           <a href="/" className="mt-10 inline-block text-sm text-muted-foreground hover:text-foreground">

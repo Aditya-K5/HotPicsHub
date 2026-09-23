@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'GoonerHub — Free Porn Pics & High Resolution Sex Photos',
-    short_name: 'GoonerHub',
-    description: 'Browse thousands of high-resolution porn pics, naked adult models, and NSFW galleries for free on GoonerHub.',
+    name: 'HotPicsHub — Free Porn Pics & High Resolution Sex Photos',
+    short_name: 'HotPicsHub',
+    description: 'Browse thousands of high-resolution porn pics, naked adult models, and NSFW galleries for free on HotPicsHub.',
     start_url: '/',
     display: 'standalone',
     background_color: '#000000',

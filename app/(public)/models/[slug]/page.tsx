@@ -80,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const { stats, text } = parseDescription(model.description || '')
-  let seoDescription = text || `View all high-resolution nude photos and porn pics of ${model.name} on GoonerHub.`
+  let seoDescription = text || `View all high-resolution nude photos and porn pics of ${model.name} on HotPicsHub.`
   
   if (Object.keys(stats).length > 0) {
     const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
@@ -105,7 +105,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          alt: `${model.name} Nude Pics & Naked Photos | GoonerHub`,
+          alt: `${model.name} Nude Pics & Naked Photos | HotPicsHub`,
         },
       ],
     },
@@ -183,8 +183,8 @@ export default async function ModelPage({ params }: Props) {
         '@type': 'ProfilePage',
         '@id': `https://www.hotpicshub.online/models/${slug}#webpage`,
         url: `https://www.hotpicshub.online/models/${slug}`,
-        name: `${model.name} Nude Pics & Naked Photos | GoonerHub`,
-        description: text || `View all high-resolution nude photos and porn pics of ${model.name} on GoonerHub.`,
+        name: `${model.name} Nude Pics & Naked Photos | HotPicsHub`,
+        description: text || `View all high-resolution nude photos and porn pics of ${model.name} on HotPicsHub.`,
         mainEntity: {
           '@type': 'Person',
           name: model.name,
@@ -331,8 +331,8 @@ export default async function ModelPage({ params }: Props) {
 
   const modelFaqItems: FAQItem[] = [
     {
-      question: `How many nude photos of ${model.name} are on GoonerHub?`,
-      answer: `GoonerHub currently features ${formattedImages.length} high-resolution nude photos and sex galleries of ${model.name}, with new sets added regularly.`,
+      question: `How many nude photos of ${model.name} are on HotPicsHub?`,
+      answer: `HotPicsHub currently features ${formattedImages.length} high-resolution nude photos and sex galleries of ${model.name}, with new sets added regularly.`,
     },
     {
       question: `Are ${model.name}'s pictures free to view and download?`,
@@ -355,7 +355,7 @@ export default async function ModelPage({ params }: Props) {
           ? `${model.name} is featured across multiple categories including ${modelCategories
               .map((c) => c.name)
               .join(', ')}.`
-          : `${model.name} is featured in our top curated adult model galleries on GoonerHub.`,
+          : `${model.name} is featured in our top curated adult model galleries on HotPicsHub.`,
     },
   ]
 

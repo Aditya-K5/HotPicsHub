@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-09-22T15:39:37.316Z",
+  "generatedAt": "2026-09-23T01:22:33.388Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -12,27 +12,30 @@
     "frontend",
     "authentication",
     "api",
+    "cache-(logger)",
     "queries-(keys)",
     "test-(env)",
-    "cache-(keys)",
     "database",
-    "utilities",
-    ".-(diversity)",
+    ".-(guest-profile)",
     "services-(pornhub-rank-sync)",
     "config",
+    "services",
+    ".-(feed-merge)",
+    "utilities",
+    ".-(diversity)",
     "testing"
   ],
   "criticalFiles": [
-    "lib/queries/keys.ts",
     "test/env.ts",
+    "lib/queries/keys.ts",
+    "lib/cache/logger.ts",
+    "lib/cache/keys.ts",
     ".github/workflows/sync-pornhub-ranks.yml",
+    ".tokencap/constitution/api-contracts.yaml",
+    ".tokencap/constitution/constitution.yaml",
+    ".tokencap/constitution/schema-invariants.yaml",
     "app/(public)/models/[slug]/loading.tsx",
-    "app/(public)/models/[slug]/page.tsx",
-    "app/(public)/models/loading.tsx",
-    "app/(public)/models/page.tsx",
-    "app/admin/models/page.tsx",
-    "app/api/admin/celebrities/[id]/route.ts",
-    "app/api/admin/celebrities/route.ts"
+    "app/(public)/models/[slug]/page.tsx"
   ],
   "riskAreas": [
     {
@@ -53,6 +56,10 @@
     },
     {
       "cluster": "api",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "cache-(logger)",
       "level": "HIGH"
     },
     {
@@ -86,17 +93,22 @@
       "fileCount": 10
     },
     {
+      "name": "Cache (logger) Review Group",
+      "fileCount": 10
+    },
+    {
       "name": "Queries (keys) Review Group",
       "fileCount": 8
     },
     {
       "name": "Test (env) Review Group",
-      "fileCount": 8
+      "fileCount": 10
     }
   ],
   "allowedContext": {
     "other": [
       ".github/workflows/sync-pornhub-ranks*",
+      ".tokencap/constitution/**",
       "app/**",
       "check-users*",
       "original-explore*",
@@ -144,9 +156,11 @@
       "app/api/admin/indexnow/route*",
       "app/api/admin/models/[id]/route*",
       "app/api/admin/models/route*",
+      "app/api/admin/models/sync-ranks/route*",
       "app/api/admin/upload/route*",
       "app/api/cron/sync-pornhub-ranks/route*",
       "app/api/events/route*",
+      "app/api/health/route*",
       "app/api/images/related/route*",
       "app/api/images/route*",
       "app/api/models/[slug]/route*",
@@ -154,25 +168,25 @@
       "app/api/recommendations/route*",
       "app/api/search/suggestions/route*"
     ],
+    "cache-logger": [
+      "lib/cache/**"
+    ],
     "queries-keys": [
       "lib/queries/**"
     ],
     "test-env": [
       "test/**"
     ],
-    "cache-keys": [
-      "lib/cache/**"
-    ],
     "database": [
+      ".tokencap/constitution/schema-invariants*",
       "components/**",
-      "lib/actions/model-actions*"
+      "lib/actions/model-actions*",
+      "recommendation-sql-test*"
     ],
-    "utilities": [
-      "lib/**"
-    ],
-    "-diversity": [
-      "lib/recommendation/diversity*",
-      "recommendation-test*"
+    "-guest-profile": [
+      "guest-recommendation-test*",
+      "lib/recommendation/guest-profile*",
+      "test/guest-viewer-modal.test*"
     ],
     "services-pornhub-rank-sync": [
       "lib/services/pornhub-rank-sync*",
@@ -183,7 +197,22 @@
       "next.config*",
       "postcss.config*"
     ],
+    "services": [
+      "scripts/generate-favicons*"
+    ],
+    "-feed-merge": [
+      "feed-merge-test*",
+      "lib/recommendation/feed-merge*"
+    ],
+    "utilities": [
+      "lib/**"
+    ],
+    "-diversity": [
+      "lib/recommendation/diversity*",
+      "recommendation-test*"
+    ],
     "testing": [
+      "scripts/**",
       "search-logic-test*"
     ]
   },
@@ -218,6 +247,12 @@
       "risk-map.md",
       "review-rules.md"
     ],
+    "cache-(logger)": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
     "queries-(keys)": [
       "architecture.md",
       "rules.md",
@@ -230,7 +265,35 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "cache-(keys)": [
+    "unclassified:-.tokencap/constitution": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "database": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "unclassified:-app": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "unclassified:-.": [
+      "architecture.md",
+      "rules.md"
+    ],
+    ".-(guest-profile)": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "services-(pornhub-rank-sync)": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "config": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "services": [
       "architecture.md",
       "rules.md"
     ]

@@ -51,7 +51,7 @@ export function AuthForm({ register = false }: AuthFormProps) {
           <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground">
             <Sparkles className="size-4" />
           </span>
-          <span style={brandFont}>Gooner Hub</span>
+          <span style={brandFont}>HotPicsHub</span>
         </a>
         <div className="mt-8 rounded-3xl border border-border bg-card p-6 shadow-sm md:p-8">
           <h1 className="text-2xl font-semibold">
@@ -166,7 +166,7 @@ export function AuthForm({ register = false }: AuthFormProps) {
                 </a>
               </>
             ) : (
-              <>New to Gooner Hub?{' '}
+              <>New to HotPicsHub?{' '}
                 <a
                   className="font-medium text-foreground underline underline-offset-4"
                   href="/register"

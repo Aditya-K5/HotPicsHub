@@ -116,12 +116,25 @@
     "app/api/admin/upload/route.ts",
     "app/api/cron/sync-pornhub-ranks/route.ts",
     "app/api/events/route.ts",
+    "app/api/health/route.ts",
     "app/api/images/related/route.ts",
     "app/api/images/route.ts",
     "app/api/models/[slug]/route.ts",
     "app/api/models/route.ts",
     "app/api/recommendations/route.ts",
     "app/api/search/suggestions/route.ts"
+  ],
+  "cache (logger)": [
+    "lib/cache/counters.ts",
+    "lib/cache/keys.ts",
+    "lib/cache/logger.ts",
+    "lib/cache/redis.ts",
+    "lib/cache/http.ts",
+    "lib/cache/policy.ts",
+    "lib/cache/index.ts",
+    "lib/cache/store.ts",
+    "lib/cache/rate-limit.ts",
+    "lib/cache/invalidate.ts"
   ],
   "queries (keys)": [
     "lib/queries/categories.ts",
@@ -141,17 +154,10 @@
     "test/cache-policy.test.ts",
     "test/cache-store.test.ts",
     "test/fake-redis.ts",
-    "test/react-query.test.ts"
-  ],
-  "cache (keys)": [
-    "lib/cache/http.ts",
-    "lib/cache/policy.ts",
-    "lib/cache/index.ts",
-    "lib/cache/keys.ts",
-    "lib/cache/logger.ts",
-    "lib/cache/redis.ts",
-    "lib/cache/store.ts",
-    "lib/cache/invalidate.ts"
+    "test/rate-limit-and-counters.test.ts",
+    "test/react-query.test.ts",
+    "test/redis-failure-observability.test.ts",
+    "test/search-ranking.test.ts"
   ],
   "database": [
     ".tokencap/constitution/schema-invariants.yaml",
@@ -163,7 +169,20 @@
     "components/model-management.tsx",
     "components/model-selector.tsx",
     "components/model-similar-nav.tsx",
-    "lib/actions/model-actions.ts"
+    "lib/actions/model-actions.ts",
+    "recommendation-sql-test.mjs"
+  ],
+  ". (guest-profile)": [
+    "guest-recommendation-test.mjs",
+    "lib/recommendation/guest-profile.ts",
+    "test/guest-viewer-modal.test.ts"
+  ],
+  "services (pornhub-rank-sync)": [
+    "lib/services/pornhub-rank-sync.ts",
+    "scripts/sync-pornhub-ranks.ts"
+  ],
+  "services": [
+    "scripts/generate-favicons.mjs"
   ],
   ". (feed-merge)": [
     "feed-merge-test.mjs",
@@ -182,6 +201,8 @@
     "lib/recommendation/types.ts",
     "lib/search-history.ts",
     "lib/seo/indexnow.ts",
+    "lib/services/search-personalization.ts",
+    "lib/services/search-ranking.ts",
     "lib/supabase/client.ts",
     "lib/supabase/public.ts",
     "lib/supabase/server.ts",
@@ -190,10 +211,6 @@
   ". (diversity)": [
     "lib/recommendation/diversity.ts",
     "recommendation-test.mjs"
-  ],
-  "services (pornhub-rank-sync)": [
-    "lib/services/pornhub-rank-sync.ts",
-    "scripts/sync-pornhub-ranks.ts"
   ],
   "config": [
     "next-env.d.ts",

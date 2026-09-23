@@ -13,14 +13,14 @@ export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'Top Porn Tags & NSFW Image Themes',
   description:
-    'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
+    'Browse all adult image tags, themes, and niches on HotPicsHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/tags',
   },
   openGraph: {
-    title: 'Top Porn Tags & NSFW Image Themes | GoonerHub',
+    title: 'Top Porn Tags & NSFW Image Themes | HotPicsHub',
     description:
-      'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
+      'Browse all adult image tags, themes, and niches on HotPicsHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
     type: 'website',
     url: 'https://www.hotpicshub.online/tags',
     images: [
@@ -28,15 +28,15 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Top Porn Tags & NSFW Themes — GoonerHub',
+        alt: 'Top Porn Tags & NSFW Themes — HotPicsHub',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Top Porn Tags & NSFW Image Themes | GoonerHub',
+    title: 'Top Porn Tags & NSFW Image Themes | HotPicsHub',
     description:
-      'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
+      'Browse all adult image tags, themes, and niches on HotPicsHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
     images: ['/og-image.png'],
   },
 }
@@ -66,9 +66,9 @@ export default async function TagsPage() {
         '@type': 'CollectionPage',
         '@id': 'https://www.hotpicshub.online/tags#webpage',
         url: 'https://www.hotpicshub.online/tags',
-        name: 'Top Porn Tags & NSFW Image Themes | GoonerHub',
+        name: 'Top Porn Tags & NSFW Image Themes | HotPicsHub',
         description:
-          'Browse all adult image tags, themes, and niches on GoonerHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
+          'Browse all adult image tags, themes, and niches on HotPicsHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
         breadcrumb: {
           '@id': 'https://www.hotpicshub.online/tags#breadcrumb',
         },

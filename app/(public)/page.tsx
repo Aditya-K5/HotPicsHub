@@ -30,15 +30,15 @@ const SKIP_RECOMMENDATIONS_WHEN_FEED_COVERS_CATALOG = false
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
+    absolute: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
   },
-  description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
+  description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on HotPicsHub.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/',
   },
   openGraph: {
-    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | GoonerHub',
-    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on GoonerHub.',
+    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
+    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on HotPicsHub.',
     url: 'https://www.hotpicshub.online/',
   },
 }
@@ -131,7 +131,7 @@ export default async function Page() {
         '@type': 'WebSite',
         '@id': 'https://www.hotpicshub.online/#website',
         url: 'https://www.hotpicshub.online/',
-        name: 'GoonerHub',
+        name: 'HotPicsHub',
         description: 'Free Images of Your Favorite Model - XXX, Sexy, Hot',
         potentialAction: {
           '@type': 'SearchAction',
@@ -145,14 +145,14 @@ export default async function Page() {
       {
         '@type': 'Organization',
         '@id': 'https://www.hotpicshub.online/#organization',
-        name: 'GoonerHub',
+        name: 'HotPicsHub',
         url: 'https://www.hotpicshub.online/',
         logo: 'https://www.hotpicshub.online/icon.png',
       },
       {
         '@type': 'ImageGallery',
         '@id': 'https://www.hotpicshub.online/#gallery',
-        name: 'GoonerHub Image Gallery',
+        name: 'HotPicsHub Image Gallery',
         url: 'https://www.hotpicshub.online/',
         description: 'Curated high definition gallery of models and themes',
         image: formattedImages.slice(0, 20).map((img) => ({

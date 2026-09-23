@@ -9,13 +9,13 @@ import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
 export const metadata: Metadata = {
   title: 'Content Creators - Hot & sexy Photos',
-  description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of popular content creators in full HD on GoonerHub.',
+  description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of popular content creators in full HD on HotPicsHub.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/creator',
   },
   openGraph: {
-    title: 'Content Creators - Hot & sexy Photos | GoonerHub',
-    description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of popular content creators in full HD on GoonerHub.',
+    title: 'Content Creators - Hot & sexy Photos | HotPicsHub',
+    description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of popular content creators in full HD on HotPicsHub.',
     type: 'website',
     url: 'https://www.hotpicshub.online/creator',
     images: [
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Popular Creators — GoonerHub',
+        alt: 'Popular Creators — HotPicsHub',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Content Creators - Hot & sexy Photos | GoonerHub',
-    description: 'Browse full profiles, high-resolution sexy photos, leaked sex pics, and verified galleries of popular content creators in full HD on GoonerHub.',
+    title: 'Content Creators - Hot & sexy Photos | HotPicsHub',
+    description: 'Browse full profiles, high-resolution sexy photos, leaked sex pics, and verified galleries of popular content creators in full HD on HotPicsHub.',
     images: ['/og-image.png'],
   },
 }
@@ -70,8 +70,8 @@ export default async function CreatorDirectoryPage() {
         '@type': 'CollectionPage',
         '@id': 'https://www.hotpicshub.online/creator#webpage',
         url: 'https://www.hotpicshub.online/creator',
-        name: 'GoonerHub Creators: All Famous Content Creator Nude Galleries & Profiles',
-        description: 'Discover popular content creators on GoonerHub with high-definition photo sets, leaked pics, and profiles.',
+        name: 'HotPicsHub Creators: All Famous Content Creator Nude Galleries & Profiles',
+        description: 'Discover popular content creators on HotPicsHub with high-definition photo sets, leaked pics, and profiles.',
         breadcrumb: {
           '@id': 'https://www.hotpicshub.online/creator#breadcrumb',
         },

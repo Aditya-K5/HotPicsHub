@@ -58,7 +58,7 @@ function AdminSidebar({ active }: { active: string }) {
   return (
     <aside className="hidden min-h-screen w-64 shrink-0 border-r border-border p-6 md:block">
       <a href="/" className="flex items-center gap-2 font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-        <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />Gooner Hub Studio
+        <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />HotPicsHub Studio
       </a>
       <nav className="mt-12 flex flex-col gap-2 text-sm">
         {adminNav.map((link) => (
@@ -76,7 +76,7 @@ function AdminMobileNav({ active }: { active: string }) {
     <div className="border-b border-border md:hidden">
       <div className="flex items-center p-4">
         <a href="/" className="flex items-center gap-2 text-sm font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-          <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />Gooner Hub Studio
+          <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />HotPicsHub Studio
         </a>
       </div>
       <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
@@ -184,19 +184,19 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
       current.map(img =>
         img.id === editing.id
           ? {
-              ...img,
-              title: editTitle.trim(),
-              alt_text: editAltText.trim() || null,
-              category_id: editCategoryId || null,
-              category: newCategory,
-              model_id: editModel?.id || null,
-              model: editModel ? { id: editModel.id, name: editModel.name, slug: editModel.slug, thumbnail_url: editModel.thumbnail_url } : null,
-              celebrity_id: editCelebrity?.id || null,
-              celebrity: editCelebrity ? { id: editCelebrity.id, name: editCelebrity.name, slug: editCelebrity.slug, thumbnail_url: editCelebrity.thumbnail_url } : null,
-              creator_id: editCreator?.id || null,
-              creator: editCreator ? { id: editCreator.id, name: editCreator.name, slug: editCreator.slug, thumbnail_url: editCreator.thumbnail_url } : null,
-              image_tags: editTags.map(t => ({ tag: t })),
-            }
+            ...img,
+            title: editTitle.trim(),
+            alt_text: editAltText.trim() || null,
+            category_id: editCategoryId || null,
+            category: newCategory,
+            model_id: editModel?.id || null,
+            model: editModel ? { id: editModel.id, name: editModel.name, slug: editModel.slug, thumbnail_url: editModel.thumbnail_url } : null,
+            celebrity_id: editCelebrity?.id || null,
+            celebrity: editCelebrity ? { id: editCelebrity.id, name: editCelebrity.name, slug: editCelebrity.slug, thumbnail_url: editCelebrity.thumbnail_url } : null,
+            creator_id: editCreator?.id || null,
+            creator: editCreator ? { id: editCreator.id, name: editCreator.name, slug: editCreator.slug, thumbnail_url: editCreator.thumbnail_url } : null,
+            image_tags: editTags.map(t => ({ tag: t })),
+          }
           : img
       )
     )

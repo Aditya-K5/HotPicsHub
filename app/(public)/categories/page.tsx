@@ -10,13 +10,13 @@ import { JsonLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
   title: 'Top Porn Categories & Nude Image Galleries',
-  description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
+  description: 'Explore all adult image categories on HotPicsHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/categories',
   },
   openGraph: {
-    title: 'Top Porn Categories & Nude Image Galleries | GoonerHub',
-    description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
+    title: 'Top Porn Categories & Nude Image Galleries | HotPicsHub',
+    description: 'Explore all adult image categories on HotPicsHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
     type: 'website',
     url: 'https://www.hotpicshub.online/categories',
     images: [
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Top Porn Categories — GoonerHub',
+        alt: 'Top Porn Categories — HotPicsHub',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Top Porn Categories & Nude Image Galleries | GoonerHub',
-    description: 'Explore all adult image categories on GoonerHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
+    title: 'Top Porn Categories & Nude Image Galleries | HotPicsHub',
+    description: 'Explore all adult image categories on HotPicsHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
     images: ['/og-image.png'],
   },
 }
@@ -60,8 +60,8 @@ export default async function CategoriesPage() {
         '@type': 'CollectionPage',
         '@id': 'https://www.hotpicshub.online/categories#webpage',
         url: 'https://www.hotpicshub.online/categories',
-        name: 'GoonerHub Categories: Find your Favorite Image Category',
-        description: 'Explore all image categories on GoonerHub. Find your favorite models, themes, and curated high-definition galleries.',
+        name: 'HotPicsHub Categories: Find your Favorite Image Category',
+        description: 'Explore all image categories on HotPicsHub. Find your favorite models, themes, and curated high-definition galleries.',
         breadcrumb: {
           '@id': 'https://www.hotpicshub.online/categories#breadcrumb',
         },

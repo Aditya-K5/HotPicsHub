@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const fullTitle = `${title} - Free HD Porn Pic`
   const description =
     image.description ||
-    `View full-size HD nude picture of ${image.model?.name || 'hot model'} in ${catName}. Free adult photo with download, stats, and related galleries on GoonerHub.`
+    `View full-size HD nude picture of ${image.model?.name || 'hot model'} in ${catName}. Free adult photo with download, stats, and related galleries on HotPicsHub.`
 
   return {
     title: fullTitle,
@@ -155,7 +155,7 @@ export default async function PhotoDetailPage({ params }: Props) {
               className="text-lg font-bold tracking-tight uppercase whitespace-nowrap select-none leading-none"
               style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
             >
-              Gooner&nbsp;Hub
+              HotPicsHub
             </Link>
             <div className="flex items-center gap-3">
               <Link

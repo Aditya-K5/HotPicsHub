@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-09-22T15:39:41.820Z",
+  "generatedAt": "2026-09-23T01:22:38.407Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -176,6 +176,7 @@
         "app/api/admin/upload/route.ts",
         "app/api/cron/sync-pornhub-ranks/route.ts",
         "app/api/events/route.ts",
+        "app/api/health/route.ts",
         "app/api/images/related/route.ts",
         "app/api/images/route.ts",
         "app/api/models/[slug]/route.ts",
@@ -185,6 +186,25 @@
       ],
       "risk": "HIGH",
       "centralFile": "app/api/admin/celebrities/[id]/route.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Cache (logger)",
+      "files": [
+        "lib/cache/counters.ts",
+        "lib/cache/keys.ts",
+        "lib/cache/logger.ts",
+        "lib/cache/redis.ts",
+        "lib/cache/http.ts",
+        "lib/cache/policy.ts",
+        "lib/cache/index.ts",
+        "lib/cache/store.ts",
+        "lib/cache/rate-limit.ts",
+        "lib/cache/invalidate.ts"
+      ],
+      "risk": "HIGH",
+      "centralFile": "lib/cache/logger.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -215,27 +235,13 @@
         "test/cache-policy.test.ts",
         "test/cache-store.test.ts",
         "test/fake-redis.ts",
-        "test/react-query.test.ts"
+        "test/rate-limit-and-counters.test.ts",
+        "test/react-query.test.ts",
+        "test/redis-failure-observability.test.ts",
+        "test/search-ranking.test.ts"
       ],
       "risk": "HIGH",
       "centralFile": "test/env.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Cache (keys)",
-      "files": [
-        "lib/cache/http.ts",
-        "lib/cache/policy.ts",
-        "lib/cache/index.ts",
-        "lib/cache/keys.ts",
-        "lib/cache/logger.ts",
-        "lib/cache/redis.ts",
-        "lib/cache/store.ts",
-        "lib/cache/invalidate.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/cache/policy.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -251,10 +257,44 @@
         "components/model-management.tsx",
         "components/model-selector.tsx",
         "components/model-similar-nav.tsx",
-        "lib/actions/model-actions.ts"
+        "lib/actions/model-actions.ts",
+        "recommendation-sql-test.mjs"
       ],
-      "risk": "LOW",
+      "risk": "MEDIUM",
       "centralFile": ".tokencap/constitution/schema-invariants.yaml",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": ". (guest-profile)",
+      "files": [
+        "guest-recommendation-test.mjs",
+        "lib/recommendation/guest-profile.ts",
+        "test/guest-viewer-modal.test.ts"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/recommendation/guest-profile.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Services (pornhub-rank-sync)",
+      "files": [
+        "lib/services/pornhub-rank-sync.ts",
+        "scripts/sync-pornhub-ranks.ts"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/services/pornhub-rank-sync.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Services",
+      "files": [
+        "scripts/generate-favicons.mjs"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "scripts/generate-favicons.mjs",
       "dependsOn": [],
       "usedBy": []
     },
@@ -284,6 +324,8 @@
         "lib/recommendation/types.ts",
         "lib/search-history.ts",
         "lib/seo/indexnow.ts",
+        "lib/services/search-personalization.ts",
+        "lib/services/search-ranking.ts",
         "lib/supabase/client.ts",
         "lib/supabase/public.ts",
         "lib/supabase/server.ts",
@@ -302,17 +344,6 @@
       ],
       "risk": "LOW",
       "centralFile": "lib/recommendation/diversity.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Services (pornhub-rank-sync)",
-      "files": [
-        "lib/services/pornhub-rank-sync.ts",
-        "scripts/sync-pornhub-ranks.ts"
-      ],
-      "risk": "LOW",
-      "centralFile": "lib/services/pornhub-rank-sync.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -342,8 +373,10 @@
     }
   ],
   "criticalFiles": [
-    "lib/queries/keys.ts",
     "test/env.ts",
+    "lib/queries/keys.ts",
+    "lib/cache/logger.ts",
+    "lib/cache/keys.ts",
     ".github/workflows/sync-pornhub-ranks.yml",
     ".tokencap/constitution/api-contracts.yaml",
     ".tokencap/constitution/constitution.yaml",
@@ -354,9 +387,7 @@
     "app/(public)/models/page.tsx",
     "app/admin/models/page.tsx",
     "app/api/admin/celebrities/[id]/route.ts",
-    "app/api/admin/celebrities/route.ts",
-    "app/api/admin/creators/[id]/route.ts",
-    "app/api/admin/creators/route.ts"
+    "app/api/admin/celebrities/route.ts"
   ],
   "architecture": {
     "style": "Modular",
@@ -418,6 +449,15 @@
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
     {
+      "cluster": "Cache (logger)",
+      "level": "HIGH",
+      "files": [
+        "lib/cache/logger.ts",
+        "lib/cache/keys.ts"
+      ],
+      "reason": "Cache (logger) contains 10 modules with elevated risk. Most-connected file: logger.ts (6 importers)."
+    },
+    {
       "cluster": "Queries (keys)",
       "level": "HIGH",
       "files": [
@@ -431,19 +471,78 @@
       "files": [
         "test/env.ts"
       ],
-      "reason": "Test (env) contains 8 modules with elevated risk. Most-connected file: env.ts (6 importers)."
+      "reason": "Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers)."
     },
     {
-      "cluster": "Cache (keys)",
+      "cluster": "Unclassified: .tokencap/constitution",
       "level": "MEDIUM",
       "files": [
-        "lib/cache/http.ts",
-        "lib/cache/policy.ts",
-        "lib/cache/index.ts",
-        "lib/cache/keys.ts",
-        "lib/cache/logger.ts"
+        ".tokencap/constitution/api-contracts.yaml",
+        ".tokencap/constitution/constitution.yaml"
       ],
-      "reason": "Cache (keys) contains 8 modules with elevated risk. Most-connected file: policy.ts (3 importers)."
+      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
+    },
+    {
+      "cluster": "Database",
+      "level": "MEDIUM",
+      "files": [
+        ".tokencap/constitution/schema-invariants.yaml",
+        "components/add-model-modal.tsx",
+        "components/model-card.tsx",
+        "components/model-form.tsx",
+        "components/model-gallery.tsx"
+      ],
+      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
+    },
+    {
+      "cluster": "Unclassified: app",
+      "level": "MEDIUM",
+      "files": [
+        "app/manifest.ts",
+        "app/not-found.tsx",
+        "app/robots.ts",
+        "app/sitemap.ts"
+      ],
+      "reason": "Unclassified: app contains 4 modules with elevated risk."
+    },
+    {
+      "cluster": "Unclassified: .",
+      "level": "MEDIUM",
+      "files": [
+        "check-users.ts",
+        "original-explore.tsx",
+        "pnpm-workspace.yaml",
+        "proxy.ts",
+        "verify-fix.cjs"
+      ],
+      "reason": "Unclassified: . contains 5 modules with elevated risk."
+    },
+    {
+      "cluster": ". (guest-profile)",
+      "level": "MEDIUM",
+      "files": [
+        "guest-recommendation-test.mjs",
+        "lib/recommendation/guest-profile.ts",
+        "test/guest-viewer-modal.test.ts"
+      ],
+      "reason": ". (guest-profile) contains 3 modules with elevated risk. Most-connected file: guest-profile.ts (2 importers)."
+    },
+    {
+      "cluster": "Services (pornhub-rank-sync)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/services/pornhub-rank-sync.ts",
+        "scripts/sync-pornhub-ranks.ts"
+      ],
+      "reason": "Services (pornhub-rank-sync) contains 2 modules with elevated risk. Most-connected file: pornhub-rank-sync.ts (1 importers)."
+    },
+    {
+      "cluster": "Services",
+      "level": "MEDIUM",
+      "files": [
+        "scripts/generate-favicons.mjs"
+      ],
+      "reason": "Services contain core business logic. Errors propagate to all dependent features."
     }
   ],
   "reviewGroups": [
@@ -508,7 +607,24 @@
         "app/api/admin/upload/route.ts",
         "app/api/cron/sync-pornhub-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (17 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (18 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Cache (logger) Review Group",
+      "files": [
+        "lib/cache/logger.ts",
+        "lib/cache/keys.ts",
+        "lib/cache/redis.ts",
+        "lib/cache/policy.ts",
+        "lib/cache/store.ts",
+        "lib/cache/counters.ts",
+        "lib/cache/index.ts",
+        "lib/cache/rate-limit.ts",
+        "lib/cache/http.ts",
+        "lib/cache/invalidate.ts"
+      ],
+      "reason": "Shared dependency chain (10 files). Central file: logger.ts with 6 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -536,27 +652,52 @@
         "test/cache-keys.test.ts",
         "test/cache-policy.test.ts",
         "test/cache-store.test.ts",
-        "test/react-query.test.ts"
+        "test/rate-limit-and-counters.test.ts",
+        "test/react-query.test.ts",
+        "test/redis-failure-observability.test.ts"
       ],
-      "reason": "Shared dependency chain (8 files). Central file: env.ts with 6 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     }
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 28,
+    "filesChanged": 88,
     "riskLevel": "CRITICAL",
     "featuresAdded": [
-      "Authentication System: Constitution 2026 09 22"
+      "Application Logic: Generate Favicons"
     ],
     "featuresModified": [
       "Authentication System",
+      "Authentication System: Brain",
       "Authentication System",
+      "Authentication System: Constitution History",
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
       "Authentication System",
-      "Documentation: AGENTS"
+      "Authentication System: Page",
+      "Authentication System: Auth Form",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer",
+      "Frontend Layer",
+      "Frontend Layer: Original Explore",
+      "Database Layer: Page",
+      "Application Logic: Guest Profile",
+      "Application Logic: Pornhub Rank Sync",
+      "Application Logic"
     ]
   },
   "rules": [

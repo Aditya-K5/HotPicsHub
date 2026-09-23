@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${tag.name} Porn Pics - Free ${tag.name} Sex Photos & Nude Galleries`
-  const description = `Browse the best free ${tag.name} porn pics and HD sex photos on GoonerHub. Discover top adult models, galleries, and high-resolution images tagged with ${tag.name}.`
+  const description = `Browse the best free ${tag.name} porn pics and HD sex photos on HotPicsHub. Discover top adult models, galleries, and high-resolution images tagged with ${tag.name}.`
 
   return {
     title,
@@ -140,8 +140,8 @@ export default async function TagDetailPage({ params }: Props) {
         '@type': 'CollectionPage',
         '@id': `https://www.hotpicshub.online/tags/${slug}#webpage`,
         url: `https://www.hotpicshub.online/tags/${slug}`,
-        name: `${tag.name} Porn Pics - Free ${tag.name} Sex Photos & Nude Galleries | GoonerHub`,
-        description: `Browse free HD ${tag.name} porn pics and nude adult galleries on GoonerHub.`,
+        name: `${tag.name} Porn Pics - Free ${tag.name} Sex Photos & Nude Galleries | HotPicsHub`,
+        description: `Browse free HD ${tag.name} porn pics and nude adult galleries on HotPicsHub.`,
         breadcrumb: {
           '@id': `https://www.hotpicshub.online/tags/${slug}#breadcrumb`,
         },
@@ -192,7 +192,7 @@ export default async function TagDetailPage({ params }: Props) {
     },
     {
       question: `Are all ${tag.name} pictures free to view and download?`,
-      answer: `Yes, all ${tag.name} photos on GoonerHub are 100% free with no paywalls or subscription required.`,
+      answer: `Yes, all ${tag.name} photos on HotPicsHub are 100% free with no paywalls or subscription required.`,
     },
     {
       question: `How frequently are new ${tag.name} photos added?`,

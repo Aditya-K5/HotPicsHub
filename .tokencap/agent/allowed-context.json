@@ -1,6 +1,7 @@
 {
   "other": [
     ".github/workflows/sync-pornhub-ranks*",
+    ".tokencap/constitution/**",
     "app/**",
     "check-users*",
     "original-explore*",
@@ -48,9 +49,11 @@
     "app/api/admin/indexnow/route*",
     "app/api/admin/models/[id]/route*",
     "app/api/admin/models/route*",
+    "app/api/admin/models/sync-ranks/route*",
     "app/api/admin/upload/route*",
     "app/api/cron/sync-pornhub-ranks/route*",
     "app/api/events/route*",
+    "app/api/health/route*",
     "app/api/images/related/route*",
     "app/api/images/route*",
     "app/api/models/[slug]/route*",
@@ -58,25 +61,25 @@
     "app/api/recommendations/route*",
     "app/api/search/suggestions/route*"
   ],
+  "cache-logger": [
+    "lib/cache/**"
+  ],
   "queries-keys": [
     "lib/queries/**"
   ],
   "test-env": [
     "test/**"
   ],
-  "cache-keys": [
-    "lib/cache/**"
-  ],
   "database": [
+    ".tokencap/constitution/schema-invariants*",
     "components/**",
-    "lib/actions/model-actions*"
+    "lib/actions/model-actions*",
+    "recommendation-sql-test*"
   ],
-  "utilities": [
-    "lib/**"
-  ],
-  "-diversity": [
-    "lib/recommendation/diversity*",
-    "recommendation-test*"
+  "-guest-profile": [
+    "guest-recommendation-test*",
+    "lib/recommendation/guest-profile*",
+    "test/guest-viewer-modal.test*"
   ],
   "services-pornhub-rank-sync": [
     "lib/services/pornhub-rank-sync*",
@@ -87,7 +90,22 @@
     "next.config*",
     "postcss.config*"
   ],
+  "services": [
+    "scripts/generate-favicons*"
+  ],
+  "-feed-merge": [
+    "feed-merge-test*",
+    "lib/recommendation/feed-merge*"
+  ],
+  "utilities": [
+    "lib/**"
+  ],
+  "-diversity": [
+    "lib/recommendation/diversity*",
+    "recommendation-test*"
+  ],
   "testing": [
+    "scripts/**",
     "search-logic-test*"
   ]
 }

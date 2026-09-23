@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${cat.name} Porn Pics - Free ${cat.name} Sex Photos & Nude Images`
-  const description = cat.description || `Browse the best ${cat.name} porn pics and high-resolution sex photos for free on GoonerHub. Updated daily with top models and galleries.`
+  const description = cat.description || `Browse the best ${cat.name} porn pics and high-resolution sex photos for free on HotPicsHub. Updated daily with top models and galleries.`
   const imageUrl = cat.thumbnail_url || '/og-image.png'
 
   return {
@@ -123,8 +123,8 @@ export default async function CategoryPage({ params }: Props) {
         '@type': 'CollectionPage',
         '@id': `https://www.hotpicshub.online/categories/${slug}#webpage`,
         url: `https://www.hotpicshub.online/categories/${slug}`,
-        name: `${category.name} Porn Pics - Free ${category.name} Sex Photos & Nude Images | GoonerHub`,
-        description: `Browse the best ${category.name} porn pics and high-resolution sex photos for free on GoonerHub.`,
+        name: `${category.name} Porn Pics - Free ${category.name} Sex Photos & Nude Images | HotPicsHub`,
+        description: `Browse the best ${category.name} porn pics and high-resolution sex photos for free on HotPicsHub.`,
         breadcrumb: {
           '@id': `https://www.hotpicshub.online/categories/${slug}#breadcrumb`,
         },
@@ -183,8 +183,8 @@ export default async function CategoryPage({ params }: Props) {
 
   const faqItems: FAQItem[] = [
     {
-      question: `Are all ${category.name} porn photos free on GoonerHub?`,
-      answer: `Yes, all ${category.name} porn pics and nude galleries on GoonerHub are 100% free to browse in full resolution with no paywalls, hidden fees, or subscription required.`,
+      question: `Are all ${category.name} porn photos free on HotPicsHub?`,
+      answer: `Yes, all ${category.name} porn pics and nude galleries on HotPicsHub are 100% free to browse in full resolution with no paywalls, hidden fees, or subscription required.`,
     },
     {
       question: `What image quality can I expect in the ${category.name} gallery?`,

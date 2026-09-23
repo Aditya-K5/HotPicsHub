@@ -26,9 +26,8 @@ type GateStatus =
 
 function persistVerification() {
   const secure = typeof window !== 'undefined' && window.location.protocol === 'https:'
-  document.cookie = `${AGE_COOKIE_NAME}=true; path=/; max-age=${AGE_COOKIE_MAX_AGE_SECONDS}; samesite=lax${
-    secure ? '; secure' : ''
-  }`
+  document.cookie = `${AGE_COOKIE_NAME}=true; path=/; max-age=${AGE_COOKIE_MAX_AGE_SECONDS}; samesite=lax${secure ? '; secure' : ''
+    }`
   try {
     window.localStorage.setItem(AGE_COOKIE_NAME, 'true')
   } catch {
@@ -131,7 +130,7 @@ export function AgeGate({
               className="text-sm font-semibold tracking-tight uppercase text-muted-foreground"
               style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
             >
-              Gooner Hub
+              HotPicsHub
             </span>
 
             <h2 id="age-gate-title" className="mt-4 text-xl font-semibold tracking-tight">

@@ -23,7 +23,7 @@ export function Footer() {
     { name: 'Rae Lil Black Naked', slug: 'rae-lil-black' },
     { name: 'Savannah Bond Photos', slug: 'savannah-bond' },
     { name: 'Scarlett Jones Nudes', slug: 'scarlett-jones' },
-    { name: 'Hikaru Nagi JAV', slug: 'hikaru-nagi' },
+
     { name: 'Jewelz Blu XXX', slug: 'jewelz-blu' },
     { name: 'Leana Lovings Pics', slug: 'leana-lovings' },
     { name: 'Gigi Allens Galleries', slug: 'gigi-allens' },
@@ -55,10 +55,10 @@ export function Footer() {
               className="text-lg font-bold tracking-tight uppercase"
               style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
             >
-              Gooner Hub
+              Hot Pics Hub
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              GoonerHub is a free adult photo directory and nude model archive. Browse thousands of high-definition porn pics, naked adult models, and curated erotic galleries updated daily.
+              Hot Pics Hub is a free adult photo directory and nude model archive. Browse thousands of high-definition porn pics, naked adult models, and curated erotic galleries updated daily.
             </p>
             <div className="mt-2 rounded-lg border border-border/60 bg-background/60 p-3 text-[11px] text-muted-foreground leading-normal">
               <span className="font-semibold text-foreground block mb-1">18+ Adult Content Notice</span>
@@ -187,7 +187,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} GoonerHub. Free Porn Pics & Sex Photos. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} HotPicsHub. Free Porn Pics & Sex Photos. All rights reserved.</p>
           <div className="flex items-center gap-4 text-[11px]">
             <span className="rounded border border-border/60 px-2 py-0.5">RTA-5042-1996-1400-1577-RTA</span>
             <span>18+ Adults Only</span>

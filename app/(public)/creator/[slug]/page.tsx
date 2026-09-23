@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const { stats, text } = parseDescription(creator.description || '')
-  let seoDescription = text || `View all high-resolution nude photos, leaked sex pics, and verified galleries of ${creator.name} on GoonerHub.`
+  let seoDescription = text || `View all high-resolution nude photos, leaked sex pics, and verified galleries of ${creator.name} on HotPicsHub.`
   
   if (Object.keys(stats).length > 0) {
     const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          alt: `${creator.name} Nude Pics & Leaked Photos | GoonerHub`,
+          alt: `${creator.name} Nude Pics & Leaked Photos | HotPicsHub`,
         },
       ],
     },
@@ -157,8 +157,8 @@ export default async function CreatorProfilePage({ params }: Props) {
         '@type': 'ProfilePage',
         '@id': `https://www.hotpicshub.online/creator/${slug}#webpage`,
         url: `https://www.hotpicshub.online/creator/${slug}`,
-        name: `${creator.name} Nude Pics & Leaked Photos | GoonerHub`,
-        description: text || `View all high-resolution nude photos and leaked sex pics of ${creator.name} on GoonerHub.`,
+        name: `${creator.name} Nude Pics & Leaked Photos | HotPicsHub`,
+        description: text || `View all high-resolution nude photos and leaked sex pics of ${creator.name} on HotPicsHub.`,
         mainEntity: {
           '@type': 'Person',
           name: creator.name,
@@ -342,8 +342,8 @@ export default async function CreatorProfilePage({ params }: Props) {
 
   const creatorFaqItems: FAQItem[] = [
     {
-      question: `How many nude photos of ${creator.name} are on GoonerHub?`,
-      answer: `GoonerHub currently features ${formattedImages.length} high-resolution photos and galleries of ${creator.name}, with new sets added regularly.`,
+      question: `How many nude photos of ${creator.name} are on HotPicsHub?`,
+      answer: `HotPicsHub currently features ${formattedImages.length} high-resolution photos and galleries of ${creator.name}, with new sets added regularly.`,
     },
     {
       question: `Are ${creator.name}'s pictures free to view and download?`,
@@ -366,7 +366,7 @@ export default async function CreatorProfilePage({ params }: Props) {
           ? `${creator.name} is featured across multiple categories including ${creatorCategories
               .map((c) => c.name)
               .join(', ')}.`
-          : `${creator.name} is featured in our verified creator galleries on GoonerHub.`,
+          : `${creator.name} is featured in our verified creator galleries on HotPicsHub.`,
     },
   ]
 

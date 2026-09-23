@@ -1,6 +1,5 @@
-<svg width="250" height="36" viewBox="0 0 250 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <text x="0" y="27" font-family='"Bank Gothic","Copperplate Gothic Bold","Wide Latin","Impact","Arial Black",sans-serif' font-weight="900" font-size="27" letter-spacing="2.5" fill="#ffffff">GOONER</text>
-  <text x="121" y="27" font-family='"Bank Gothic","Copperplate Gothic Bold","Wide Latin","Impact","Arial Black",sans-serif' font-weight="900" font-size="27" letter-spacing="2.5" fill="#f5c000"> HUB</text>
-  <rect x="208" y="5" width="36" height="13" rx="3" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" stroke-width="0.8"/>
-  <text x="226" y="14.5" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="7.5" letter-spacing="1" fill="#ffffff" text-anchor="middle">BETA</text>
+<svg width="270" height="36" viewBox="0 0 270 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <text x="0" y="27" font-family='"Bank Gothic","Copperplate Gothic Bold","Wide Latin","Impact","Arial Black",sans-serif' font-weight="900" font-size="24" letter-spacing="2" fill="#ffffff">HOTPICSHUB</text>
+  <rect x="228" y="5" width="36" height="13" rx="3" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" stroke-width="0.8"/>
+  <text x="246" y="14.5" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="7.5" letter-spacing="1" fill="#ffffff" text-anchor="middle">BETA</text>
 </svg>

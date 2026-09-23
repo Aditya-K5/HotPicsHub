@@ -1,21 +1,32 @@
 {
   "version": 2,
-  "runCount": 2,
-  "totalTokensSaved": 616008,
-  "lastBuildSavings": 351065,
-  "lastBuildAt": "2026-09-22T15:39:32.810Z",
+  "runCount": 8,
+  "totalTokensSaved": 2952108,
+  "lastBuildSavings": 388645,
+  "lastBuildAt": "2026-09-23T01:22:31.534Z",
   "notifiedMilestones": [
     50000,
     100000,
     200000,
     400000,
-    600000
+    600000,
+    800000,
+    1000000,
+    1200000,
+    1400000,
+    1600000,
+    1800000,
+    2000000,
+    2200000,
+    2400000,
+    2600000,
+    2800000
   ],
   "newMilestones": [
-    400000,
-    600000
+    2600000,
+    2800000
   ],
-  "notice": "TokenCap has saved 616,008 context tokens across 2 builds.",
+  "notice": "TokenCap has saved 2,952,108 context tokens across 8 builds.",
   "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
   "tokenizerProfile": "tokencap-estimate-v1",
   "runs": [
@@ -34,6 +45,60 @@
       "baselineTokens": 414982,
       "snapshotTokens": 63917,
       "savedTokens": 351065,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-09-22T17:44:19.224Z",
+      "profile": "balanced",
+      "baselineTokens": 445250,
+      "snapshotTokens": 49125,
+      "savedTokens": 396125,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-09-22T17:59:21.261Z",
+      "profile": "balanced",
+      "baselineTokens": 449947,
+      "snapshotTokens": 62311,
+      "savedTokens": 387636,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-09-22T18:03:41.449Z",
+      "profile": "balanced",
+      "baselineTokens": 452172,
+      "snapshotTokens": 64648,
+      "savedTokens": 387524,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-09-22T18:08:42.791Z",
+      "profile": "balanced",
+      "baselineTokens": 453108,
+      "snapshotTokens": 65034,
+      "savedTokens": 388074,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-09-22T18:11:44.992Z",
+      "profile": "balanced",
+      "baselineTokens": 453629,
+      "snapshotTokens": 65533,
+      "savedTokens": 388096,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-09-23T01:22:31.534Z",
+      "profile": "balanced",
+      "baselineTokens": 454078,
+      "snapshotTokens": 65433,
+      "savedTokens": 388645,
       "tokenizerProfile": "tokencap-estimate-v1",
       "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
     }

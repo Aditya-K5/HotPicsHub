@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-09-22T15:39:40.253Z",
+  "generatedAt": "2026-09-23T01:22:36.054Z",
   "rules": [
     {
       "id": "CONST-API-001",
@@ -260,6 +260,24 @@
       "severity": "HIGH",
       "confidence": 0.72,
       "source": "nextjs",
+      "description": "/api/health public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/health."
+      ],
+      "derivedFrom": [
+        "app/api/health/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-016",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
       "description": "/api/images/related public response structure must remain backward compatible.",
       "reason": "Public API endpoints form the contract between this service and its consumers.",
       "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
@@ -273,7 +291,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-016",
+      "id": "CONST-API-017",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -291,7 +309,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-017",
+      "id": "CONST-API-018",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -309,7 +327,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-018",
+      "id": "CONST-API-019",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -327,7 +345,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-019",
+      "id": "CONST-API-020",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -345,7 +363,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-020",
+      "id": "CONST-API-021",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -368,11 +386,11 @@
       "severity": "HIGH",
       "confidence": 0.85,
       "source": "sql",
-      "description": "UNIQUE constraint on (user_id, image_id, event_type, event_date) must not be removed without data audit.",
+      "description": "UNIQUE constraint on (user_id, event_key) must not be removed without data audit.",
       "reason": "SQL UNIQUE constraint prevents duplicate values in these columns.",
       "whatBreaks": "Data integrity violations. Duplicate values allowed.",
       "examples": [
-        "Do not DROP UNIQUE constraint on user_id, image_id, event_type, event_date."
+        "Do not DROP UNIQUE constraint on user_id, event_key."
       ],
       "derivedFrom": [
         "recommendation-migration.sql"
@@ -527,10 +545,13 @@
       "reason": "Rate limiting prevents brute-force attacks and denial-of-service.",
       "whatBreaks": "Brute-force login attacks. API abuse. Service degradation under load.",
       "examples": [
-        "Found in: app/api/events/route.ts"
+        "Found in: app/api/auth/login/route.ts, app/api/auth/register/route.ts"
       ],
       "derivedFrom": [
-        "app/api/events/route.ts"
+        "app/api/auth/login/route.ts",
+        "app/api/auth/register/route.ts",
+        "app/api/events/route.ts",
+        "lib/cache/index.ts"
       ],
       "relationships": [],
       "manual": false
@@ -571,7 +592,7 @@
         ".tokencap/constitution/compliance-rules.md",
         ".tokencap/constitution/constitution.md",
         ".tokencap/constitution/constitution.yaml",
-        ".tokencap/snapshot.md"
+        "components/add-model-modal.tsx"
       ],
       "relationships": [],
       "manual": false

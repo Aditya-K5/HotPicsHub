@@ -1,11 +1,11 @@
 # TokenCap Constitution Engine
-# Generated: 2026-09-22T15:39:40.253Z
+# Generated: 2026-09-23T01:22:36.054Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-09-22T15:39:40.253Z"
-  rule_count: 35
+  generated_at: "2026-09-23T01:22:36.054Z"
+  rule_count: 36
 
   score:
     total:            96
@@ -80,7 +80,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - ".tokencap/snapshot.md"
+        - "components/add-model-modal.tsx"
 
     - id: "CONST-COMP-002"
       category: "Compliance"
@@ -361,6 +361,21 @@ constitution:
       source: "nextjs"
       manual: false
       description: |-
+        /api/health public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/health/route.ts"
+
+    - id: "CONST-API-016"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
         /api/images/related public response structure must remain backward compatible.
       reason: |-
         Public API endpoints form the contract between this service and its consumers.
@@ -369,7 +384,7 @@ constitution:
       derived_from:
         - "app/api/images/related/route.ts"
 
-    - id: "CONST-API-016"
+    - id: "CONST-API-017"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -384,7 +399,7 @@ constitution:
       derived_from:
         - "app/api/images/route.ts"
 
-    - id: "CONST-API-017"
+    - id: "CONST-API-018"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -399,7 +414,7 @@ constitution:
       derived_from:
         - "app/api/models/route.ts"
 
-    - id: "CONST-API-018"
+    - id: "CONST-API-019"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -414,7 +429,7 @@ constitution:
       derived_from:
         - "app/api/models/[slug]/route.ts"
 
-    - id: "CONST-API-019"
+    - id: "CONST-API-020"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -429,7 +444,7 @@ constitution:
       derived_from:
         - "app/api/recommendations/route.ts"
 
-    - id: "CONST-API-020"
+    - id: "CONST-API-021"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -451,7 +466,7 @@ constitution:
       source: "sql"
       manual: false
       description: |-
-        UNIQUE constraint on (user_id, image_id, event_type, event_date) must not be removed without data audit.
+        UNIQUE constraint on (user_id, event_key) must not be removed without data audit.
       reason: |-
         SQL UNIQUE constraint prevents duplicate values in these columns.
       what_breaks: |-
@@ -552,4 +567,7 @@ constitution:
       what_breaks: |-
         Brute-force login attacks. API abuse. Service degradation under load.
       derived_from:
+        - "app/api/auth/login/route.ts"
+        - "app/api/auth/register/route.ts"
         - "app/api/events/route.ts"
+        - "lib/cache/index.ts"

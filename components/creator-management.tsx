@@ -31,17 +31,16 @@ function AdminSidebar() {
   return (
     <aside className="hidden min-h-screen w-64 shrink-0 border-r border-border p-6 md:block">
       <a href="/" className="flex items-center gap-2 font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-        <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
-        Gooner Hub Studio
+        <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />
+        HotPicsHub Studio
       </a>
       <nav className="mt-12 flex flex-col gap-2 text-sm">
         {adminNav.map(link => (
           <a
             key={link.href}
             href={link.href}
-            className={`rounded-xl px-3 py-2.5 transition ${
-              link.href === '/admin/creators' ? 'bg-muted' : 'text-muted-foreground hover:bg-muted'
-            }`}
+            className={`rounded-xl px-3 py-2.5 transition ${link.href === '/admin/creators' ? 'bg-muted' : 'text-muted-foreground hover:bg-muted'
+              }`}
           >
             {link.icon && <link.icon className="mr-2 inline size-4" />}{link.label}
           </a>
@@ -57,7 +56,7 @@ function AdminMobileNav() {
       <div className="flex items-center p-4">
         <a href="/" className="flex items-center gap-2 text-sm font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
           <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
-          Gooner Hub Studio
+          Hot Pics Hub Studio
         </a>
       </div>
       <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
@@ -65,9 +64,8 @@ function AdminMobileNav() {
           <a
             key={link.href}
             href={link.href}
-            className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${
-              link.href === '/admin/creators' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'
-            }`}
+            className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${link.href === '/admin/creators' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'
+              }`}
           >
             {link.label}
           </a>

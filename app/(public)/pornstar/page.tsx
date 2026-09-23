@@ -9,13 +9,13 @@ import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
 export const metadata: Metadata = {
   title: 'Top Pornstars - Nude Pics Directory',
-  description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on GoonerHub.',
+  description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on HotPicsHub.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/pornstar',
   },
   openGraph: {
-    title: 'Top Pornstars - Nude Pics Directory | GoonerHub',
-    description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on GoonerHub.',
+    title: 'Top Pornstars - Nude Pics Directory | HotPicsHub',
+    description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on HotPicsHub.',
     type: 'website',
     url: 'https://www.hotpicshub.online/pornstar',
     images: [
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Top Pornstars Directory — GoonerHub',
+        alt: 'Top Pornstars Directory — HotPicsHub',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Top Pornstars - Nude Pics Directory | GoonerHub',
-    description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on GoonerHub.',
+    title: 'Top Pornstars - Nude Pics Directory | HotPicsHub',
+    description: 'Browse full profiles and high-resolution nude photos of top pornstars and adult creators in full HD on HotPicsHub.',
     images: ['/og-image.png'],
   },
 }
@@ -74,8 +74,8 @@ export default async function PornstarDirectoryPage() {
         '@type': 'CollectionPage',
         '@id': 'https://www.hotpicshub.online/pornstar#webpage',
         url: 'https://www.hotpicshub.online/pornstar',
-        name: 'GoonerHub Pornstars: All Adult Performers and Creators',
-        description: 'Discover all adult pornstars on GoonerHub with high-definition photo sets and profiles.',
+        name: 'HotPicsHub Pornstars: All Adult Performers and Creators',
+        description: 'Discover all adult pornstars on HotPicsHub with high-definition photo sets and profiles.',
         breadcrumb: {
           '@id': 'https://www.hotpicshub.online/pornstar#breadcrumb',
         },
@@ -129,12 +129,12 @@ export default async function PornstarDirectoryPage() {
           <ModelGrid models={enrichedModels} isAdmin={isAdmin} />
 
           {/* SEO Content Section / Page Footer */}
-          <section className="mt-10 sm:mt-12 rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 md:p-6 text-foreground" aria-label="About Pornstars on GoonerHub">
+          <section className="mt-10 sm:mt-12 rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 md:p-6 text-foreground" aria-label="About Pornstars on HotPicsHub">
             <h2 className="text-xs sm:text-sm font-semibold tracking-tight text-foreground mb-1.5">
               Explore Free Pornstar Pictures &amp; Sexy Adult Galleries
             </h2>
             <p className="text-[11px] leading-relaxed text-muted-foreground">
-              Everyone loves a sizzling hot pornstar. That&apos;s why GoonerHub brings you thousands of the hottest girls in the adult industry in one place. Browse high-quality photos of the most beautiful women who love getting naked on camera and putting on an unforgettable show. From glamorous solo shots to hardcore scenes, our massive free image gallery captures every curve, every expression, and every wild moment in stunning detail. These luscious vixens are pure fire &mdash; explore the ultimate collection of free pornstar pictures and get lost in endless visual pleasure.
+              Everyone loves a sizzling hot pornstar. That&apos;s why HotPicsHub brings you thousands of the hottest girls in the adult industry in one place. Browse high-quality photos of the most beautiful women who love getting naked on camera and putting on an unforgettable show. From glamorous solo shots to hardcore scenes, our massive free image gallery captures every curve, every expression, and every wild moment in stunning detail. These luscious vixens are pure fire &mdash; explore the ultimate collection of free pornstar pictures and get lost in endless visual pleasure.
             </p>
           </section>
         </main>

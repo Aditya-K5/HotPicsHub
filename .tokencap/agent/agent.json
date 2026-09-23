@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-09-22T15:39:37.303Z",
+  "generatedAt": "2026-09-23T01:22:33.381Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -47,27 +47,33 @@
       },
       {
         "name": "API",
-        "size": 17,
+        "size": 18,
         "risk": "HIGH",
         "centralFile": "route.ts"
       },
       {
         "name": "Utilities",
-        "size": 16,
+        "size": 18,
         "risk": "LOW",
         "centralFile": "image-actions.ts"
       },
       {
         "name": "Database",
-        "size": 10,
-        "risk": "LOW",
+        "size": 11,
+        "risk": "MEDIUM",
         "centralFile": "schema-invariants.yaml"
       },
       {
-        "name": "Cache (keys)",
-        "size": 8,
-        "risk": "MEDIUM",
-        "centralFile": "policy.ts"
+        "name": "Test (env)",
+        "size": 11,
+        "risk": "HIGH",
+        "centralFile": "env.ts"
+      },
+      {
+        "name": "Cache (logger)",
+        "size": 10,
+        "risk": "HIGH",
+        "centralFile": "logger.ts"
       },
       {
         "name": "Queries (keys)",
@@ -76,16 +82,16 @@
         "centralFile": "keys.ts"
       },
       {
-        "name": "Test (env)",
-        "size": 8,
-        "risk": "HIGH",
-        "centralFile": "env.ts"
-      },
-      {
         "name": "Authentication",
         "size": 7,
         "risk": "HIGH",
         "centralFile": "page.tsx"
+      },
+      {
+        "name": ". (guest-profile)",
+        "size": 3,
+        "risk": "MEDIUM",
+        "centralFile": "guest-profile.ts"
       },
       {
         "name": "Config",
@@ -114,24 +120,30 @@
       {
         "name": "Services (pornhub-rank-sync)",
         "size": 2,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "pornhub-rank-sync.ts"
+      },
+      {
+        "name": "Services",
+        "size": 1,
+        "risk": "MEDIUM",
+        "centralFile": "generate-favicons.mjs"
       }
     ],
     "criticalChains": [],
     "evidence": []
   },
   "criticalFiles": [
-    "lib/queries/keys.ts",
     "test/env.ts",
+    "lib/queries/keys.ts",
+    "lib/cache/logger.ts",
+    "lib/cache/keys.ts",
     ".github/workflows/sync-pornhub-ranks.yml",
     ".tokencap/constitution/api-contracts.yaml",
     ".tokencap/constitution/constitution.yaml",
     ".tokencap/constitution/schema-invariants.yaml",
     "app/(public)/models/[slug]/loading.tsx",
-    "app/(public)/models/[slug]/page.tsx",
-    "app/(public)/models/loading.tsx",
-    "app/(public)/models/page.tsx"
+    "app/(public)/models/[slug]/page.tsx"
   ],
   "riskAreas": [
     {
@@ -186,6 +198,15 @@
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
     {
+      "cluster": "Cache (logger)",
+      "level": "HIGH",
+      "files": [
+        "lib/cache/logger.ts",
+        "lib/cache/keys.ts"
+      ],
+      "reason": "Cache (logger) contains 10 modules with elevated risk. Most-connected file: logger.ts (6 importers)."
+    },
+    {
       "cluster": "Queries (keys)",
       "level": "HIGH",
       "files": [
@@ -199,19 +220,78 @@
       "files": [
         "test/env.ts"
       ],
-      "reason": "Test (env) contains 8 modules with elevated risk. Most-connected file: env.ts (6 importers)."
+      "reason": "Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers)."
     },
     {
-      "cluster": "Cache (keys)",
+      "cluster": "Unclassified: .tokencap/constitution",
       "level": "MEDIUM",
       "files": [
-        "lib/cache/http.ts",
-        "lib/cache/policy.ts",
-        "lib/cache/index.ts",
-        "lib/cache/keys.ts",
-        "lib/cache/logger.ts"
+        ".tokencap/constitution/api-contracts.yaml",
+        ".tokencap/constitution/constitution.yaml"
       ],
-      "reason": "Cache (keys) contains 8 modules with elevated risk. Most-connected file: policy.ts (3 importers)."
+      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
+    },
+    {
+      "cluster": "Database",
+      "level": "MEDIUM",
+      "files": [
+        ".tokencap/constitution/schema-invariants.yaml",
+        "components/add-model-modal.tsx",
+        "components/model-card.tsx",
+        "components/model-form.tsx",
+        "components/model-gallery.tsx"
+      ],
+      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
+    },
+    {
+      "cluster": "Unclassified: app",
+      "level": "MEDIUM",
+      "files": [
+        "app/manifest.ts",
+        "app/not-found.tsx",
+        "app/robots.ts",
+        "app/sitemap.ts"
+      ],
+      "reason": "Unclassified: app contains 4 modules with elevated risk."
+    },
+    {
+      "cluster": "Unclassified: .",
+      "level": "MEDIUM",
+      "files": [
+        "check-users.ts",
+        "original-explore.tsx",
+        "pnpm-workspace.yaml",
+        "proxy.ts",
+        "verify-fix.cjs"
+      ],
+      "reason": "Unclassified: . contains 5 modules with elevated risk."
+    },
+    {
+      "cluster": ". (guest-profile)",
+      "level": "MEDIUM",
+      "files": [
+        "guest-recommendation-test.mjs",
+        "lib/recommendation/guest-profile.ts",
+        "test/guest-viewer-modal.test.ts"
+      ],
+      "reason": ". (guest-profile) contains 3 modules with elevated risk. Most-connected file: guest-profile.ts (2 importers)."
+    },
+    {
+      "cluster": "Services (pornhub-rank-sync)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/services/pornhub-rank-sync.ts",
+        "scripts/sync-pornhub-ranks.ts"
+      ],
+      "reason": "Services (pornhub-rank-sync) contains 2 modules with elevated risk. Most-connected file: pornhub-rank-sync.ts (1 importers)."
+    },
+    {
+      "cluster": "Services",
+      "level": "MEDIUM",
+      "files": [
+        "scripts/generate-favicons.mjs"
+      ],
+      "reason": "Services contain core business logic. Errors propagate to all dependent features."
     }
   ],
   "reviewGroups": [
@@ -276,7 +356,24 @@
         "app/api/admin/upload/route.ts",
         "app/api/cron/sync-pornhub-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (17 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (18 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Cache (logger) Review Group",
+      "files": [
+        "lib/cache/logger.ts",
+        "lib/cache/keys.ts",
+        "lib/cache/redis.ts",
+        "lib/cache/policy.ts",
+        "lib/cache/store.ts",
+        "lib/cache/counters.ts",
+        "lib/cache/index.ts",
+        "lib/cache/rate-limit.ts",
+        "lib/cache/http.ts",
+        "lib/cache/invalidate.ts"
+      ],
+      "reason": "Shared dependency chain (10 files). Central file: logger.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -304,9 +401,11 @@
         "test/cache-keys.test.ts",
         "test/cache-policy.test.ts",
         "test/cache-store.test.ts",
-        "test/react-query.test.ts"
+        "test/rate-limit-and-counters.test.ts",
+        "test/react-query.test.ts",
+        "test/redis-failure-observability.test.ts"
       ],
-      "reason": "Shared dependency chain (8 files). Central file: env.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     }
   ],
@@ -326,11 +425,11 @@
     "Frontend",
     "API",
     "Database",
-    "Cache (keys)",
-    "Queries (keys)",
     "Test (env)",
+    "Cache (logger)",
+    "Queries (keys)",
     "Authentication",
-    ". (feed-merge)"
+    ". (guest-profile)"
   ],
   "agentInjectHooks": {}
 }

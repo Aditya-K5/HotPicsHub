@@ -20,7 +20,8 @@ export interface GuestImage {
 
 export type GuestSignal = 'view' | 'favorite' | 'download' | 'search_click'
 
-const STORAGE_KEY = 'goonerhub:recommendation-profile:v1'
+const STORAGE_KEY = 'hotpicshub:recommendation-profile:v1'
+const LEGACY_STORAGE_KEY = 'goonerhub:recommendation-profile:v1'
 const MAX_SEEN = 200
 const SIGNAL_WEIGHT: Record<GuestSignal, number> = {
   view: 0.1,
@@ -49,7 +50,8 @@ function decayMap(values: Record<string, number>, factor: number): Record<string
 export function readGuestProfile(): GuestProfile {
   if (typeof window === 'undefined') return emptyProfile()
   try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '') as Partial<GuestProfile>
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY)
+    const parsed = JSON.parse(raw ?? '') as Partial<GuestProfile>
     if (!parsed || typeof parsed !== 'object') return emptyProfile()
     return {
       categories: parsed.categories && typeof parsed.categories === 'object' ? parsed.categories : {},

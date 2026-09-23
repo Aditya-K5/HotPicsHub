@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const { stats, text } = parseDescription(celebrity.description || '')
-  let seoDescription = text || `View all high-resolution nude photos, leaked sex pics, and verified galleries of ${celebrity.name} on GoonerHub.`
+  let seoDescription = text || `View all high-resolution nude photos, leaked sex pics, and verified galleries of ${celebrity.name} on HotPicsHub.`
   
   if (Object.keys(stats).length > 0) {
     const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          alt: `${celebrity.name} Nude Pics & Leaked Photos | GoonerHub`,
+          alt: `${celebrity.name} Nude Pics & Leaked Photos | HotPicsHub`,
         },
       ],
     },
@@ -157,8 +157,8 @@ export default async function CelebrityProfilePage({ params }: Props) {
         '@type': 'ProfilePage',
         '@id': `https://www.hotpicshub.online/celebrity/${slug}#webpage`,
         url: `https://www.hotpicshub.online/celebrity/${slug}`,
-        name: `${celebrity.name} Nude Pics & Leaked Photos | GoonerHub`,
-        description: text || `View all high-resolution nude photos and leaked sex pics of ${celebrity.name} on GoonerHub.`,
+        name: `${celebrity.name} Nude Pics & Leaked Photos | HotPicsHub`,
+        description: text || `View all high-resolution nude photos and leaked sex pics of ${celebrity.name} on HotPicsHub.`,
         mainEntity: {
           '@type': 'Person',
           name: celebrity.name,
@@ -342,8 +342,8 @@ export default async function CelebrityProfilePage({ params }: Props) {
 
   const celebrityFaqItems: FAQItem[] = [
     {
-      question: `How many nude photos of ${celebrity.name} are on GoonerHub?`,
-      answer: `GoonerHub currently features ${formattedImages.length} high-resolution photos and galleries of ${celebrity.name}, with new sets added regularly.`,
+      question: `How many nude photos of ${celebrity.name} are on HotPicsHub?`,
+      answer: `HotPicsHub currently features ${formattedImages.length} high-resolution photos and galleries of ${celebrity.name}, with new sets added regularly.`,
     },
     {
       question: `Are ${celebrity.name}'s pictures free to view and download?`,
@@ -366,7 +366,7 @@ export default async function CelebrityProfilePage({ params }: Props) {
           ? `${celebrity.name} is featured across multiple categories including ${celebrityCategories
               .map((c) => c.name)
               .join(', ')}.`
-          : `${celebrity.name} is featured in our verified celebrity galleries on GoonerHub.`,
+          : `${celebrity.name} is featured in our verified celebrity galleries on HotPicsHub.`,
     },
   ]
 

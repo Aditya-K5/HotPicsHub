@@ -1,7 +1,7 @@
 /**
  * lib/services/pornhub-rank-sync.ts
  *
- * Core service for syncing performer rankings between Pornhub and GoonerHub.
+ * Core service for syncing performer rankings between Pornhub and HotPicsHub.
  * Supports:
  * - Direct HTTP scraping with realistic browser emulation
  * - Polite rate limiting (1.8s - 2.5s jittered delay between requests)

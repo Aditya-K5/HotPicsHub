@@ -203,7 +203,7 @@ export function MobileSidebarDrawer({
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
             onClick={onClose}
           >
-            <span className="whitespace-nowrap leading-none">Gooner&nbsp;Hub</span>
+            <span className="whitespace-nowrap leading-none">HotPicsHub</span>
             <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 leading-none">
               BETA
             </span>

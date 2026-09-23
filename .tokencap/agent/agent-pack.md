@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-09-22T15:39:37.300Z
+**Generated:** 2026-09-23T01:22:33.378Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -46,16 +46,16 @@ No end-to-end layered dependency chain was verified from the import graph; treat
 
 ## 4. Important Files
 
-- `lib/queries/keys.ts`
 - `test/env.ts`
+- `lib/queries/keys.ts`
+- `lib/cache/logger.ts`
+- `lib/cache/keys.ts`
 - `.github/workflows/sync-pornhub-ranks.yml`
 - `.tokencap/constitution/api-contracts.yaml`
 - `.tokencap/constitution/constitution.yaml`
 - `.tokencap/constitution/schema-invariants.yaml`
 - `app/(public)/models/[slug]/loading.tsx`
 - `app/(public)/models/[slug]/page.tsx`
-- `app/(public)/models/loading.tsx`
-- `app/(public)/models/page.tsx`
 
 ---
 
@@ -66,7 +66,7 @@ No end-to-end layered dependency chain was verified from the import graph; treat
 - [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH: Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk.
 - [HIGH] **Unclassified: app/(public)/models** - HIGH: Unclassified: app/(public)/models contains 1 modules with elevated risk.
 - [HIGH] **API** - HIGH: API layer is the public contract. Breaking changes here break all consumers.
-- [HIGH] **Queries (keys)** - HIGH: Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers).
+- [HIGH] **Cache (logger)** - HIGH: Cache (logger) contains 10 modules with elevated risk. Most-connected file: logger.ts (6 importers).
 
 ---
 
@@ -113,7 +113,7 @@ Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. C
 
 ### [HIGH] API Review Group
 
-Shared dependency chain (17 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (18 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/api/admin/celebrities/[id]/route.ts`
 - `app/api/admin/celebrities/route.ts`
@@ -123,6 +123,19 @@ Shared dependency chain (17 files). Central file: route.ts with 0 importers. Cha
 - `app/api/admin/models/[id]/route.ts`
 - `app/api/admin/models/route.ts`
 - `app/api/admin/models/sync-ranks/route.ts`
+
+### [HIGH] Cache (logger) Review Group
+
+Shared dependency chain (10 files). Central file: logger.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+- `lib/cache/logger.ts`
+- `lib/cache/keys.ts`
+- `lib/cache/redis.ts`
+- `lib/cache/policy.ts`
+- `lib/cache/store.ts`
+- `lib/cache/counters.ts`
+- `lib/cache/index.ts`
+- `lib/cache/rate-limit.ts`
 
 ### [HIGH] Queries (keys) Review Group
 
@@ -139,7 +152,7 @@ Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Chang
 
 ### [HIGH] Test (env) Review Group
 
-Shared dependency chain (8 files). Central file: env.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `test/env.ts`
 - `test/fake-redis.ts`
@@ -148,7 +161,7 @@ Shared dependency chain (8 files). Central file: env.ts with 6 importers. Change
 - `test/cache-keys.test.ts`
 - `test/cache-policy.test.ts`
 - `test/cache-store.test.ts`
-- `test/react-query.test.ts`
+- `test/rate-limit-and-counters.test.ts`
 
 ---
 
@@ -157,11 +170,11 @@ Shared dependency chain (8 files). Central file: env.ts with 6 importers. Change
 - Frontend
 - API
 - Database
-- Cache (keys)
-- Queries (keys)
 - Test (env)
+- Cache (logger)
+- Queries (keys)
 - Authentication
-- . (feed-merge)
+- . (guest-profile)
 
 ---
 
@@ -177,11 +190,11 @@ Before making any changes:
 5. Never hard-code secrets or skip validation at API boundaries.
 
 The most important files in this project are:
-- `lib/queries/keys.ts`
 - `test/env.ts`
+- `lib/queries/keys.ts`
+- `lib/cache/logger.ts`
+- `lib/cache/keys.ts`
 - `.github/workflows/sync-pornhub-ranks.yml`
-- `.tokencap/constitution/api-contracts.yaml`
-- `.tokencap/constitution/constitution.yaml`
 
 Start here. Work methodically. Ask before making assumptions about intent.
 

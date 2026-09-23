@@ -27,7 +27,7 @@ function AdminSidebar({ active }: { active: string }) {
   return (
     <aside className="hidden min-h-screen w-64 shrink-0 border-r border-border p-6 md:block">
       <a href="/" className="flex items-center gap-2 font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-        <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />Gooner Hub Studio
+        <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />HotPicsHub Studio
       </a>
       <nav className="mt-12 flex flex-col gap-2 text-sm">
         {adminNav.map((link) => (
@@ -45,7 +45,7 @@ function AdminMobileNav({ active }: { active: string }) {
     <div className="border-b border-border md:hidden">
       <div className="flex items-center p-4">
         <a href="/" className="flex items-center gap-2 text-sm font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-          <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />Gooner Hub Studio
+          <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />HotPicsHub Studio
         </a>
       </div>
       <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
@@ -70,7 +70,7 @@ export function AdminCategories({
   const [editName, setEditName] = useState('')
   const [editSlug, setEditSlug] = useState('')
   const [editIsTopCategory, setEditIsTopCategory] = useState(false)
-  
+
   const [file, setFile] = useState<File | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
@@ -152,21 +152,21 @@ export function AdminCategories({
     if (!name) return
     const id = 'add-category'
     setBusy(id, true)
-    
+
     try {
       // Auto-generate slug
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
       const res = await createCategory(name, slug, isTopCategory)
-      
+
       if (res.error) {
         toast.error(res.error)
         setBusy(id, false)
         return
       }
-      
+
       if (res.category) {
         let newCat: Category = { ...res.category, thumbnail_url: null, is_top_category: isTopCategory }
-        
+
         if (file) {
           const form = new FormData()
           form.append('file', file)
@@ -198,7 +198,7 @@ export function AdminCategories({
   async function handleUpdate(e: React.FormEvent) {
     e.preventDefault()
     if (!editingCategory) return
-    
+
     const name = editName.trim()
     const slug = editSlug.trim()
     if (!name || !slug) {
@@ -208,7 +208,7 @@ export function AdminCategories({
 
     const id = 'update-category'
     setBusy(id, true)
-    
+
     try {
       let updatedCat = editingCategory
 
@@ -243,7 +243,7 @@ export function AdminCategories({
         const form = new FormData()
         form.append('file', file)
         const uploadRes = await uploadCategoryThumbnail(editingCategory.id, form)
-        
+
         if (uploadRes.error) {
           toast.error(`Thumbnail upload failed: ${uploadRes.error}`)
           setBusy(id, false)
@@ -350,10 +350,10 @@ export function AdminCategories({
                   </div>
 
                   <label className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <input 
-                      type="checkbox" 
-                      checked={isTopCategory} 
-                      onChange={e => setIsTopCategory(e.target.checked)} 
+                    <input
+                      type="checkbox"
+                      checked={isTopCategory}
+                      onChange={e => setIsTopCategory(e.target.checked)}
                       className="rounded border-input text-primary focus:ring-primary"
                     />
                     Mark as Top Category
@@ -364,7 +364,7 @@ export function AdminCategories({
                 </form>
               ) : (
                 <form onSubmit={handleUpdate} className="flex flex-col gap-4">
-                  
+
                   <div className="flex flex-col gap-1.5">
                     <label className="text-sm font-medium text-muted-foreground">Thumbnail</label>
                     <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-dashed border-border bg-muted/30">
@@ -423,10 +423,10 @@ export function AdminCategories({
                   </div>
 
                   <label className="flex items-center gap-2 text-sm text-muted-foreground mt-2">
-                    <input 
-                      type="checkbox" 
-                      checked={editIsTopCategory} 
-                      onChange={e => setEditIsTopCategory(e.target.checked)} 
+                    <input
+                      type="checkbox"
+                      checked={editIsTopCategory}
+                      onChange={e => setEditIsTopCategory(e.target.checked)}
                       className="rounded border-input text-primary focus:ring-primary"
                     />
                     Mark as Top Category
@@ -449,12 +449,12 @@ export function AdminCategories({
           <section>
             <div className="rounded-3xl border border-border bg-card p-6">
               <h2 className="font-semibold text-lg mb-4">All Categories</h2>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {categories.map(category => (
                   <div key={category.id} className={`group relative flex flex-col rounded-2xl border ${editingCategory?.id === category.id ? 'border-primary ring-1 ring-primary' : 'border-border'} bg-card overflow-hidden transition-all hover:border-foreground/30`}>
-                    
-                    <div 
+
+                    <div
                       className="aspect-video bg-muted w-full relative cursor-pointer"
                       onClick={() => startEdit(category)}
                     >
@@ -466,12 +466,12 @@ export function AdminCategories({
                           <span className="text-xs font-medium uppercase tracking-wider">No Image</span>
                         </div>
                       )}
-                      
+
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-medium">
                         Edit Category
                       </div>
                     </div>
-                    
+
                     <div className="p-3 flex items-center justify-between">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
