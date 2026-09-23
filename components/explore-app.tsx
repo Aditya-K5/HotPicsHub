@@ -787,7 +787,7 @@ export function ExploreApp({
   // Render
   // ------------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-canvas text-foreground">
+    <div className="min-h-screen bg-canvas text-foreground" suppressHydrationWarning>
       <Toaster theme="dark" />
 
       {/* Mobile sidebar drawer */}
