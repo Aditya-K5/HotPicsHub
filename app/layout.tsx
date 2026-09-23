@@ -28,8 +28,9 @@ export const metadata: Metadata = {
   keywords: ['porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'XXX images', 'adult galleries', 'hotpicshub'],
   generator: 'v0.app',
   other: {
-    rating: 'RTA-5042-1996-1400-1577-RTA',
+    rating: 'adult',
     RATING: 'RTA-5042-1996-1400-1577-RTA',
+    bingbot: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
   },
   openGraph: {
     type: 'website',
