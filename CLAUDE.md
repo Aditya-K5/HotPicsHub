@@ -58,9 +58,9 @@ Coding philosophy:
 
 Before major changes, read the Obsidian project documentation. After major changes, update it.
 
-When implementing a feature:
-1. Understand the existing architecture.
-2. Identify the smallest correct change.
-3. Implement it.
-4. Verify it.
+When implementing a feature or solving bugs:
+1. Reference relevant `.context/` files (e.g. `api-patterns.md`, `gotchas.md`, `caching.md`) before planning or coding.
+2. Understand the existing architecture and identify the smallest correct change.
+3. Implement and verify the change.
+4. Curate `.context/`: When solving a tricky bug or making an architectural decision, add 2–3 concise lines to `.context/gotchas.md` or `.context/decisions/`.
 5. Report files changed and verification performed.
