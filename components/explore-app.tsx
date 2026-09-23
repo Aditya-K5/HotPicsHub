@@ -1185,9 +1185,12 @@ export function ExploreApp({
                             contain: 'paint layout',
                           }}
                         >
-                          <a
-                            href={`?img=${image.id}`}
+                          <Link
+                            href={`/photo/${image.id}`}
                             onClick={(event) => {
+                              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
+                                return
+                              }
                               event.preventDefault()
                               handleOpenImage(image)
                             }}
@@ -1205,7 +1208,7 @@ export function ExploreApp({
                               priority={idx < 2}
                               loading={isAboveTheFold ? 'eager' : 'lazy'}
                             />
-                          </a>
+                          </Link>
                           <button
                             onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
                             aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
