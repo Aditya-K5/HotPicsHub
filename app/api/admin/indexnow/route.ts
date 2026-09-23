@@ -10,7 +10,7 @@ import {
 } from '@/lib/seo/indexnow'
 
 /**
- * Admin API route for IndexNow instant indexing.
+ * Admin API route for IndexNow instant indexing (Bing, Yandex, Seznam, Naver).
  *
  * GET: Returns status, configured key info, and host details.
  * POST: Submits either specific URLs or all site URLs across categories,

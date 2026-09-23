@@ -3,11 +3,13 @@ import 'server-only'
 import {
   getCategoriesWithCounts,
   getModelsWithCounts,
+  getCelebritiesWithCounts,
+  getCreatorsWithCounts,
   getTagsWithCounts,
   getGalleryImages,
 } from '@/lib/data/public-gallery'
 
-export const INDEXNOW_KEY = process.env.INDEXNOW_API_KEY || '3e25a933780c41c1b84ffa40e20ff6f2'
+export const INDEXNOW_KEY = process.env.INDEXNOW_API_KEY || '45243ed2d3724744a0417a0c31bd4f04'
 export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow'
 
 /**
@@ -174,13 +176,21 @@ export async function submitAllSiteUrlsToIndexNow(): Promise<SiteUrlsReport> {
   const baseUrl = `https://${host}`
 
   // Fetch all taxonomy and published photos in parallel
-  const [categories, models, tags, allImages] = await Promise.all([
+  const [categories, models, celebrities, creators, tags, allImages] = await Promise.all([
     getCategoriesWithCounts().catch((err) => {
       console.error('[IndexNow] Failed to fetch categories:', err)
       return []
     }),
     getModelsWithCounts().catch((err) => {
       console.error('[IndexNow] Failed to fetch models:', err)
+      return []
+    }),
+    getCelebritiesWithCounts().catch((err) => {
+      console.error('[IndexNow] Failed to fetch celebrities:', err)
+      return []
+    }),
+    getCreatorsWithCounts().catch((err) => {
+      console.error('[IndexNow] Failed to fetch creators:', err)
       return []
     }),
     getTagsWithCounts().catch((err) => {
@@ -196,12 +206,16 @@ export async function submitAllSiteUrlsToIndexNow(): Promise<SiteUrlsReport> {
   const staticUrls = [
     `${baseUrl}/`,
     `${baseUrl}/categories`,
-    `${baseUrl}/models`,
+    `${baseUrl}/pornstar`,
+    `${baseUrl}/celebrity`,
+    `${baseUrl}/creator`,
     `${baseUrl}/tags`,
   ]
 
   const categoryUrls = (categories || []).map((cat) => `${baseUrl}/categories/${cat.slug}`)
   const modelUrls = (models || []).map((model) => `${baseUrl}/models/${model.slug}`)
+  const celebrityUrls = (celebrities || []).map((c) => `${baseUrl}/celebrity/${c.slug}`)
+  const creatorUrls = (creators || []).map((c) => `${baseUrl}/creator/${c.slug}`)
   const tagUrls = (tags || [])
     .filter((t) => t.image_count > 0)
     .map((tag) => `${baseUrl}/tags/${tag.slug}`)
@@ -213,6 +227,8 @@ export async function submitAllSiteUrlsToIndexNow(): Promise<SiteUrlsReport> {
     ...staticUrls,
     ...categoryUrls,
     ...modelUrls,
+    ...celebrityUrls,
+    ...creatorUrls,
     ...tagUrls,
     ...photoUrls,
   ]
@@ -221,6 +237,8 @@ export async function submitAllSiteUrlsToIndexNow(): Promise<SiteUrlsReport> {
     static: staticUrls.length,
     categories: categoryUrls.length,
     models: modelUrls.length,
+    celebrities: celebrityUrls.length,
+    creators: creatorUrls.length,
     tags: tagUrls.length,
     photos: photoUrls.length,
   }
