@@ -1172,6 +1172,7 @@ export function ExploreApp({
                         ? `${image.width} / ${image.height}`
                         : image.ratio === 'aspect-[4/3]'
                           ? '4 / 3'
+                          : '3 / 4'
                       const descriptiveAlt = formatImageAltText({
                         altText: image.alt_text,
                         title: image.title,
