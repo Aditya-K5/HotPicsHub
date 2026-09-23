@@ -91,7 +91,24 @@ export default async function PhotoDetailPage({ params }: Props) {
       : {}
   )
 
-  const otherImages = relatedImages.filter((img) => img.id !== image.id).slice(0, 12)
+  let otherImages = relatedImages.filter((img) => img.id !== image.id).slice(0, 12)
+
+  // Ensure 12 related photos are always linked for optimal crawl depth and user engagement
+  if (otherImages.length < 12) {
+    const existingIds = new Set([image.id, ...otherImages.map((img) => img.id)])
+    const fallbackList = await getGalleryImages(
+      image.model?.id && image.category?.id
+        ? { categoryId: image.category.id, categorySlug: image.category.slug }
+        : {}
+    )
+    for (const extraImg of fallbackList) {
+      if (!existingIds.has(extraImg.id)) {
+        otherImages.push(extraImg)
+        existingIds.add(extraImg.id)
+        if (otherImages.length >= 12) break
+      }
+    }
+  }
 
   const catName = image.category?.name || 'Uncategorized'
   const catSlug = image.category?.slug
@@ -352,28 +369,41 @@ export default async function PhotoDetailPage({ params }: Props) {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-                {otherImages.map((rel) => (
-                  <Link
-                    key={rel.id}
-                    href={`/photo/${rel.id}`}
-                    className="group relative overflow-hidden rounded-xl border border-border/60 bg-muted/40 aspect-[3/4] block transition hover:border-foreground/30"
-                  >
-                    <CldImage
-                      src={rel.image_url}
-                      alt={rel.alt_text || rel.title || `${modelName ? `${modelName} - ` : ''}${catName} Sex Photo & HD Nude Pic`}
-                      width={rel.width || 400}
-                      height={rel.height || 600}
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                      className="h-full w-full object-cover transition duration-200 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2 opacity-0 transition group-hover:opacity-100">
-                      <p className="text-[11px] font-medium text-white truncate">
-                        {rel.title || `${modelName ? `${modelName} - ` : ''}${catName} Photo`}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
+                {otherImages.map((rel) => {
+                  const relCat = Array.isArray(rel.category) ? rel.category[0] : rel.category
+                  const relMdl = Array.isArray(rel.model) ? rel.model[0] : rel.model
+                  const relModelName = relMdl?.name || (rel.model_id === image.model?.id ? modelName : '')
+                  const relCatName = relCat?.name || (rel.category_id === image.category?.id ? catName : 'Adult')
+                  
+                  // SEO anchor keyword formatting (e.g. "{model} {category} picture")
+                  const relAnchorText = rel.alt_text || rel.title || `${relModelName ? `${relModelName} ` : ''}${relCatName} picture`
+                  const relCardLabel = rel.title || `${relModelName ? `${relModelName} ` : ''}${relCatName} Photo`
+
+                  return (
+                    <Link
+                      key={rel.id}
+                      href={`/photo/${rel.id}`}
+                      aria-label={`View ${relAnchorText}`}
+                      title={relAnchorText}
+                      className="group relative overflow-hidden rounded-xl border border-border/60 bg-muted/40 aspect-[3/4] block transition hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <CldImage
+                        src={rel.image_url}
+                        alt={relAnchorText}
+                        width={rel.width || 400}
+                        height={rel.height || 600}
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                        className="h-full w-full object-cover transition duration-200 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2 transition duration-200">
+                        <span className="block text-[11px] font-medium text-white/90 truncate">
+                          {relCardLabel}
+                        </span>
+                      </div>
+                    </Link>
+                  )
+                })}
               </div>
             </section>
           )}

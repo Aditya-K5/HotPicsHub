@@ -68,6 +68,55 @@ function parseDescription(description: string) {
   return { stats, text: textLines.join('\n\n').trim() }
 }
 
+function buildModelSeoOverview({
+  modelName,
+  bioText,
+  stats,
+  imageCount,
+  categories,
+}: {
+  modelName: string
+  bioText?: string
+  stats: Record<string, string>
+  imageCount: number
+  categories: Array<{ name: string; slug: string }>
+}) {
+  const catNames = categories.map((c) => c.name)
+  const categorySnippet =
+    catNames.length > 0
+      ? `including ${catNames.slice(0, 4).join(', ')}`
+      : 'curated adult photo galleries'
+
+  const measurementsList: string[] = []
+  if (stats['Height']) measurementsList.push(`standing ${stats['Height']}`)
+  if (stats['Weight']) measurementsList.push(`weighing ${stats['Weight']}`)
+  if (stats['Breast']) measurementsList.push(`with ${stats['Breast']} bra cup size`)
+  if (stats['Body Measurements'] || stats['Measurements']) {
+    measurementsList.push(`featuring ${stats['Body Measurements'] || stats['Measurements']} body proportions`)
+  }
+  if (stats['Ethnicity']) measurementsList.push(`of ${stats['Ethnicity']} descent`)
+  if (stats['Country of birth']) measurementsList.push(`originally from ${stats['Country of birth']}`)
+
+  const statsSentence =
+    measurementsList.length > 0
+      ? `Physical statistics and recorded attributes for ${modelName} include ${measurementsList.join(', ')}.`
+      : `Physical attributes, verified body measurements, and career details for ${modelName} are maintained and updated regularly on HotPicsHub.`
+
+  const bioParagraph = bioText
+    ? bioText
+    : `${modelName} is one of the most recognized adult entertainment models, celebrated for sultry photoshoots, sensual posing, and popular appearances across premium glamour productions and fan-favorite media.`
+
+  const longTailParagraph = `Fans looking for ${modelName} nude pics, erotic sex photos, and exclusive leaked OnlyFans pictures will find an authentic, high-resolution archive right here on HotPicsHub. Our galleries feature ${imageCount} verified images highlighting ${modelName} across multiple themes and outfits ${categorySnippet}. From intimate solo bedroom sets and provocative lingerie glamour shots to hardcore erotic photoshoots, every gallery is presented in full resolution with ultra-crisp detail.`
+
+  const closingParagraph = `${statsSentence} Every image is free to explore, with full zoom functionality and lightning-fast loading on mobile and desktop without forced registrations or paywalls. Discover the complete ${modelName} naked gallery below, explore similar popular pornstars, and bookmark this profile for the latest updates.`
+
+  return {
+    bioParagraph,
+    longTailParagraph,
+    closingParagraph,
+  }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const model = await getModelDetail(slug)
@@ -329,6 +378,14 @@ export default async function ModelPage({ params }: Props) {
     ).values()
   )
 
+  const seoOverview = buildModelSeoOverview({
+    modelName: model.name,
+    bioText: text,
+    stats,
+    imageCount: formattedImages.length,
+    categories: modelCategories,
+  })
+
   const modelFaqItems: FAQItem[] = [
     {
       question: `How many nude photos of ${model.name} are on HotPicsHub?`,
@@ -337,6 +394,10 @@ export default async function ModelPage({ params }: Props) {
     {
       question: `Are ${model.name}'s pictures free to view and download?`,
       answer: `Yes, all ${model.name} adult photos are completely free to view in full resolution and download without an account or subscription.`,
+    },
+    {
+      question: `Are there ${model.name} OnlyFans photos or leaked sets available?`,
+      answer: `HotPicsHub curates high-definition model photos, exclusive social media sets, and glamour photoshoots featuring ${model.name}. All available images are aggregated in original HD quality for free viewing.`,
     },
     ...(Object.keys(stats).length > 0
       ? [
@@ -347,7 +408,12 @@ export default async function ModelPage({ params }: Props) {
               .join(', ')}.`,
           },
         ]
-      : []),
+      : [
+          {
+            question: `What are ${model.name}'s body measurements?`,
+            answer: `Body measurements and profile physical statistics for ${model.name} are updated as verified data becomes available from official modeling agencies and verified profiles.`,
+          },
+        ]),
     {
       question: `What categories does ${model.name} appear in?`,
       answer:
@@ -360,9 +426,21 @@ export default async function ModelPage({ params }: Props) {
   ]
 
   const modelFooter = (
-    <div className="mt-8">
+    <div className="mt-8 space-y-6">
+      {/* 150-300 word Long-Tail Model SEO Section */}
+      <section className="rounded-2xl border border-border/60 bg-muted/20 p-6 md:p-8">
+        <h2 className="text-lg font-bold tracking-tight text-foreground md:text-xl mb-4">
+          About {model.name} — Nude Pics, OnlyFans Photos & Bio Measurements
+        </h2>
+        <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <p>{seoOverview.bioParagraph}</p>
+          <p>{seoOverview.longTailParagraph}</p>
+          <p>{seoOverview.closingParagraph}</p>
+        </div>
+      </section>
+
       {modelCategories.length > 0 && (
-        <section className="mb-6 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-6">
+        <section className="rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-6">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">
             Browse {model.name} by Category
           </h2>
