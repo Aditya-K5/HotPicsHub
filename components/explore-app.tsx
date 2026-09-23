@@ -26,6 +26,7 @@ import {
   removeLocalSearchHistory,
 } from '@/lib/search-history'
 import { CldImage } from 'next-cloudinary'
+import { formatImageAltText } from '@/lib/seo/image-seo'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { shuffleArray } from '@/lib/utils'
 import { queueEvent } from '@/lib/event-buffer'
@@ -1171,7 +1172,15 @@ export function ExploreApp({
                         ? `${image.width} / ${image.height}`
                         : image.ratio === 'aspect-[4/3]'
                           ? '4 / 3'
-                          : '3 / 4'
+                      const descriptiveAlt = formatImageAltText({
+                        altText: image.alt_text,
+                        title: image.title,
+                        modelName: image.model_name,
+                        categoryName: image.category,
+                        celebrityName: image.celebrity_name,
+                        creatorName: image.creator_name,
+                        id: image.id,
+                      })
 
                       return (
                         <article
@@ -1194,13 +1203,14 @@ export function ExploreApp({
                               event.preventDefault()
                               handleOpenImage(image)
                             }}
-                            aria-label={`View ${image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}`}
+                            aria-label={`View ${descriptiveAlt}`}
+                            title={descriptiveAlt}
                             className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
                             style={{ aspectRatio: itemAspectRatio }}
                           >
                             <CldImage
                               src={image.src}
-                              alt={image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
+                              alt={descriptiveAlt}
                               width={image.width || 600}
                               height={image.height || 800}
                               sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"

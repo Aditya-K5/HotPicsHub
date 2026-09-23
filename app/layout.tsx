@@ -130,6 +130,7 @@ export default async function RootLayout({
         <meta name="darkreader-lock" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link rel="alternate" type="application/rss+xml" title="HotPicsHub RSS Feed" href="/feed.xml" />
       </head>
       <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
         <QueryProvider>

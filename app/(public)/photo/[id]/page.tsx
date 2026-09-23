@@ -18,6 +18,8 @@ import {
   Folder,
 } from 'lucide-react'
 import type { Metadata } from 'next'
+import { formatImageAltText } from '@/lib/seo/image-seo'
+import { PhotoShareButton } from '@/components/photo-share-button'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,9 +40,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const catName = image.category?.name || 'Adult'
   const title = image.title || `${modelPrefix}${catName} Nude Photo #${image.id.slice(0, 8)}`
   const fullTitle = `${title} - Free HD Porn Pic`
+  const descriptiveAlt = formatImageAltText({
+    altText: image.alt_text,
+    title: image.title,
+    modelName: image.model?.name,
+    categoryName: catName,
+    id: image.id,
+  })
   const description =
     image.description ||
-    `View full-size HD nude picture of ${image.model?.name || 'hot model'} in ${catName}. Free adult photo with download, stats, and related galleries on HotPicsHub.`
+    `View full-size HD nude picture of ${image.model?.name || 'hot model'} in ${catName}. ${descriptiveAlt} Free download and related galleries on HotPicsHub.`
 
   return {
     title: fullTitle,
@@ -58,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: image.image_url,
           width: image.width || 1200,
           height: image.height || 800,
-          alt: title,
+          alt: descriptiveAlt,
         },
       ],
     },
@@ -115,6 +124,13 @@ export default async function PhotoDetailPage({ params }: Props) {
   const modelName = image.model?.name
   const modelSlug = image.model?.slug
   const photoName = image.title || `${modelName ? `${modelName} ` : ''}${catName} Photo #${image.id.slice(0, 8)}`
+  const descriptiveAlt = formatImageAltText({
+    altText: image.alt_text,
+    title: image.title,
+    modelName: modelName,
+    categoryName: catName,
+    id: image.id,
+  })
 
   const breadcrumbItems = [
     { name: 'Home', href: '/' },
@@ -132,9 +148,9 @@ export default async function PhotoDetailPage({ params }: Props) {
         '@id': `https://www.hotpicshub.online/photo/${id}#image`,
         url: `https://www.hotpicshub.online/photo/${id}`,
         contentUrl: image.image_url,
-        name: image.alt_text || photoName,
-        caption: image.alt_text || image.description || photoName,
-        description: image.alt_text || image.description || photoName,
+        name: descriptiveAlt,
+        caption: descriptiveAlt,
+        description: image.description || descriptiveAlt,
         width: image.width ? `${image.width} px` : undefined,
         height: image.height ? `${image.height} px` : undefined,
         datePublished: image.created_at,
@@ -208,7 +224,7 @@ export default async function PhotoDetailPage({ params }: Props) {
                 <PinchZoomImage className="w-full flex items-center justify-center">
                   <CldImage
                     src={image.image_url}
-                    alt={image.alt_text || photoName}
+                    alt={descriptiveAlt}
                     width={image.width || 1200}
                     height={image.height || 1600}
                     sizes="(max-width: 1024px) 100vw, 66vw"
@@ -244,6 +260,14 @@ export default async function PhotoDetailPage({ params }: Props) {
                   Photo ID: <span className="font-mono text-foreground/80">{image.id.slice(0, 8)}</span>
                 </span>
                 <div className="flex items-center gap-2">
+                  <PhotoShareButton
+                    photoId={image.id}
+                    imageUrl={image.image_url}
+                    title={descriptiveAlt}
+                    modelName={modelName}
+                    modelSlug={modelSlug}
+                    categoryName={catName}
+                  />
                   <a
                     href={image.image_url}
                     download
