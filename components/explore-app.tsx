@@ -862,7 +862,7 @@ export function ExploreApp({
               aria-label="HotPicsHub home"
             >
               <span
-                className="text-base sm:text-lg font-bold tracking-tight uppercase whitespace-nowrap leading-none"
+                className="text-base sm:text-lg font-bold tracking-tight uppercase whitespace-nowrap leading-none transition-all duration-300 hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.9)] hover:brightness-125"
                 style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
               >
                 Hot Pics Hub
@@ -1322,6 +1322,42 @@ export function ExploreApp({
                       )
                     })}
                   </div>
+                )}
+
+                {/* ── Progressive Batch Loading Sentinel & Indicator ─────── */}
+                {hasMoreImages && (
+                  <div
+                    ref={sentinelRef}
+                    className="my-8 flex flex-col items-center justify-center gap-2 py-4"
+                  >
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <div className="size-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                      <span>Loading more photos... ({renderedImages.length} of {allCurrentImages.length})</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, allCurrentImages.length))}
+                      className="mt-1 text-xs text-muted-foreground/80 underline hover:text-foreground md:hidden"
+                    >
+                      Click to load more
+                    </button>
+                  </div>
+                )}
+
+                {/* Non-JS crawler fallback: crawlable links to remaining photos in gallery */}
+                {allCurrentImages.length > INITIAL_BATCH_SIZE && (
+                  <noscript>
+                    <div className="my-6 rounded-lg border border-border/40 p-4 text-xs text-muted-foreground">
+                      <p className="mb-2 font-medium text-foreground">More photos in this gallery:</p>
+                      <div className="flex flex-wrap gap-2">
+                        {allCurrentImages.slice(INITIAL_BATCH_SIZE).map((img) => (
+                          <a key={img.id} href={`/photo/${img.id}`} className="underline hover:text-foreground">
+                            {img.title || `${img.category} photo #${img.id.slice(0, 8)}`}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </noscript>
                 )}
 
                 {/* ── Empty state ─────────────────────────────────────────── */}

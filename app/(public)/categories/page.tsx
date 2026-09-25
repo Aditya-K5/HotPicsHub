@@ -120,8 +120,8 @@ export default async function CategoriesPage() {
               </div>
               
               <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-                {topCategories.map((category) => (
-                  <CategoryCard key={category.id} category={category} />
+                {topCategories.map((category, idx) => (
+                  <CategoryCard key={category.id} category={category} priority={idx < 2} isAboveTheFold={idx < 4} />
                 ))}
               </div>
             </section>
@@ -136,8 +136,8 @@ export default async function CategoriesPage() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-              {allCategories.map((category) => (
-                <CategoryCard key={category.id} category={category} />
+              {allCategories.map((category, idx) => (
+                <CategoryCard key={category.id} category={category} isAboveTheFold={topCategories.length === 0 && idx < 4} />
               ))}
 
               {allCategories.length === 0 && (
@@ -154,7 +154,15 @@ export default async function CategoriesPage() {
   )
 }
 
-function CategoryCard({ category }: { category: any }) {
+function CategoryCard({ 
+  category, 
+  priority = false, 
+  isAboveTheFold = true 
+}: { 
+  category: any
+  priority?: boolean
+  isAboveTheFold?: boolean
+}) {
   const imageCount = category.image_count ?? category.images?.[0]?.count ?? 0
 
   return (
@@ -168,6 +176,8 @@ function CategoryCard({ category }: { category: any }) {
           alt={category.name} 
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          priority={priority}
+          loading={isAboveTheFold ? 'eager' : 'lazy'}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       ) : (

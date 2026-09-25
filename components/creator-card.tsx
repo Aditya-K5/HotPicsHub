@@ -14,7 +14,15 @@ export type CreatorCardData = {
   image_count: number
 }
 
-export function CreatorCard({ creator }: { creator: CreatorCardData }) {
+export function CreatorCard({
+  creator,
+  isPriority = false,
+  isAboveTheFold = true,
+}: {
+  creator: CreatorCardData
+  isPriority?: boolean
+  isAboveTheFold?: boolean
+}) {
   return (
     <Link
       href={`/creator/${creator.slug}`}
@@ -39,6 +47,8 @@ export function CreatorCard({ creator }: { creator: CreatorCardData }) {
           alt={creator.name}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+          priority={isPriority}
+          loading={isAboveTheFold ? 'eager' : 'lazy'}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
       ) : (

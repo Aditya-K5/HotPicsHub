@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useRef } from 'react'
 import { ModelCard, type ModelCardData } from '@/components/model-card'
 import { createClient } from '@/lib/supabase/client'
 import { User, Search, X, SlidersHorizontal, Flame, Sparkles, ArrowDownAZ, Image as ImageIcon, RotateCcw } from 'lucide-react'
@@ -127,6 +127,40 @@ export function ModelGrid({
 
     return result
   }, [rankedModels, searchTerm, selectedLetter, sortBy])
+
+  // Progressive batch loading: render initial 24 models to protect crawl budget & mobile memory
+  const INITIAL_BATCH_SIZE = 24
+  const BATCH_INCREMENT = 24
+  const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE)
+
+  useEffect(() => {
+    setVisibleCount(INITIAL_BATCH_SIZE)
+  }, [searchTerm, selectedLetter, sortBy])
+
+  const renderedModels = useMemo(() => {
+    return filteredModels.slice(0, visibleCount)
+  }, [filteredModels, visibleCount])
+
+  const hasMoreModels = visibleCount < filteredModels.length
+  const sentinelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!hasMoreModels) return
+    const sentinel = sentinelRef.current
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, filteredModels.length))
+        }
+      },
+      { rootMargin: '450px 0px' }
+    )
+
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [hasMoreModels, filteredModels.length])
 
   const hasActiveFilters = searchTerm.trim() !== '' || selectedLetter !== 'ALL' || sortBy !== 'popular'
 
@@ -307,17 +341,55 @@ export function ModelGrid({
         </div>
       ) : (
         /* ── Models Grid (2-col mobile, 3-4 col tablet, 4-5 col desktop) ─ */
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5 touch-pan-y">
-          {filteredModels.map((model, idx) => (
-            <ModelCard 
-              key={model.id} 
-              model={model} 
-              isAdmin={isAdmin}
-              isPriority={idx < 4}
-              isAboveTheFold={idx < 6}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5 touch-pan-y">
+            {renderedModels.map((model, idx) => (
+              <ModelCard 
+                key={model.id} 
+                model={model} 
+                isAdmin={isAdmin}
+                isPriority={idx < 4}
+                isAboveTheFold={idx < 6}
+              />
+            ))}
+          </div>
+
+          {/* ── Progressive Batch Loading Sentinel & Spinner ──────── */}
+          {hasMoreModels && (
+            <div
+              ref={sentinelRef}
+              className="my-8 flex flex-col items-center justify-center gap-2 py-4"
+            >
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <div className="size-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                <span>Loading more pornstars... ({renderedModels.length} of {filteredModels.length})</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, filteredModels.length))}
+                className="mt-1 text-xs text-muted-foreground/80 underline hover:text-foreground sm:hidden"
+              >
+                Click to load more
+              </button>
+            </div>
+          )}
+
+          {/* Non-JS crawler fallback: crawlable links to all pornstars */}
+          {filteredModels.length > INITIAL_BATCH_SIZE && (
+            <noscript>
+              <div className="my-6 rounded-lg border border-border/40 p-4 text-xs text-muted-foreground">
+                <p className="mb-2 font-medium text-foreground">More pornstars in this directory:</p>
+                <div className="flex flex-wrap gap-2">
+                  {filteredModels.slice(INITIAL_BATCH_SIZE).map((m) => (
+                    <a key={m.id} href={`/models/${m.slug}`} className="underline hover:text-foreground">
+                      {m.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </noscript>
+          )}
+        </>
       )}
     </div>
   )

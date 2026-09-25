@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect, useRef } from 'react'
 import { CelebrityCard, type CelebrityCardData } from '@/components/celebrity-card'
 import { Sparkles, Search, X, ArrowDownAZ, Image as ImageIcon, RotateCcw } from 'lucide-react'
 
@@ -50,6 +50,40 @@ export function CelebrityGrid({
 
     return result
   }, [initialCelebrities, searchTerm, selectedLetter, sortBy])
+
+  // Progressive batch loading: render initial 24 celebrities to protect crawl budget & mobile memory
+  const INITIAL_BATCH_SIZE = 24
+  const BATCH_INCREMENT = 24
+  const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE)
+
+  useEffect(() => {
+    setVisibleCount(INITIAL_BATCH_SIZE)
+  }, [searchTerm, selectedLetter, sortBy])
+
+  const renderedCelebrities = useMemo(() => {
+    return filteredCelebrities.slice(0, visibleCount)
+  }, [filteredCelebrities, visibleCount])
+
+  const hasMoreCelebrities = visibleCount < filteredCelebrities.length
+  const sentinelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!hasMoreCelebrities) return
+    const sentinel = sentinelRef.current
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, filteredCelebrities.length))
+        }
+      },
+      { rootMargin: '450px 0px' }
+    )
+
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [hasMoreCelebrities, filteredCelebrities.length])
 
   const hasActiveFilters = searchTerm.trim() !== '' || selectedLetter !== 'ALL' || sortBy !== 'popular'
 
@@ -162,11 +196,54 @@ export function CelebrityGrid({
 
       {/* ── Grid of Celebrities ─────────────────────────────────────── */}
       {filteredCelebrities.length > 0 ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 sm:gap-4">
-          {filteredCelebrities.map((celebrity) => (
-            <CelebrityCard key={celebrity.id} celebrity={celebrity} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 sm:gap-4">
+            {renderedCelebrities.map((celebrity, idx) => (
+              <CelebrityCard 
+                key={celebrity.id} 
+                celebrity={celebrity} 
+                isPriority={idx < 4}
+                isAboveTheFold={idx < 6}
+              />
+            ))}
+          </div>
+
+          {/* ── Progressive Batch Loading Sentinel & Spinner ──────── */}
+          {hasMoreCelebrities && (
+            <div
+              ref={sentinelRef}
+              className="my-8 flex flex-col items-center justify-center gap-2 py-4"
+            >
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <div className="size-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                <span>Loading more celebrities... ({renderedCelebrities.length} of {filteredCelebrities.length})</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, filteredCelebrities.length))}
+                className="mt-1 text-xs text-muted-foreground/80 underline hover:text-foreground sm:hidden"
+              >
+                Click to load more
+              </button>
+            </div>
+          )}
+
+          {/* Non-JS crawler fallback: crawlable links to all celebrities */}
+          {filteredCelebrities.length > INITIAL_BATCH_SIZE && (
+            <noscript>
+              <div className="my-6 rounded-lg border border-border/40 p-4 text-xs text-muted-foreground">
+                <p className="mb-2 font-medium text-foreground">More celebrities in this directory:</p>
+                <div className="flex flex-wrap gap-2">
+                  {filteredCelebrities.slice(INITIAL_BATCH_SIZE).map((c) => (
+                    <a key={c.id} href={`/celebrity/${c.slug}`} className="underline hover:text-foreground">
+                      {c.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </noscript>
+          )}
+        </>
       ) : (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/80 bg-muted/20 py-16 px-4 text-center">
           <div className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground mb-3">

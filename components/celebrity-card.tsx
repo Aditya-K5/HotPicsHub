@@ -14,7 +14,15 @@ export type CelebrityCardData = {
   image_count: number
 }
 
-export function CelebrityCard({ celebrity }: { celebrity: CelebrityCardData }) {
+export function CelebrityCard({
+  celebrity,
+  isPriority = false,
+  isAboveTheFold = true,
+}: {
+  celebrity: CelebrityCardData
+  isPriority?: boolean
+  isAboveTheFold?: boolean
+}) {
   return (
     <Link
       href={`/celebrity/${celebrity.slug}`}
@@ -39,6 +47,8 @@ export function CelebrityCard({ celebrity }: { celebrity: CelebrityCardData }) {
           alt={celebrity.name}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+          priority={isPriority}
+          loading={isAboveTheFold ? 'eager' : 'lazy'}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
       ) : (
