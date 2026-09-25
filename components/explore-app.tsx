@@ -584,8 +584,47 @@ export function ExploreApp({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { setShuffledImages(null) }, [displayed])
 
-  // The list actually rendered in the grid
-  const renderedImages = shuffledImages ?? displayed
+  // Full active image dataset (shuffled or natural order)
+  const allCurrentImages = useMemo(() => shuffledImages ?? displayed, [shuffledImages, displayed])
+
+  // Progressive batch loading: render initial 24 images to avoid saturating Googlebot/mobile network budgets
+  const INITIAL_BATCH_SIZE = 24
+  const BATCH_INCREMENT = 24
+  const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE)
+
+  // Reset visibleCount whenever the displayed collection changes (search/category/filter/shuffle)
+  useEffect(() => {
+    setVisibleCount(INITIAL_BATCH_SIZE)
+  }, [displayed, shuffledImages])
+
+  // The slice actually rendered in the DOM
+  const renderedImages = useMemo(() => {
+    return allCurrentImages.slice(0, visibleCount)
+  }, [allCurrentImages, visibleCount])
+
+  const hasMoreImages = visibleCount < allCurrentImages.length
+  const sentinelRef = useRef<HTMLDivElement>(null)
+
+  // IntersectionObserver to auto-load the next batch ahead of scroll
+  useEffect(() => {
+    if (!hasMoreImages) return
+
+    const sentinel = sentinelRef.current
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, allCurrentImages.length))
+        }
+      },
+      { rootMargin: '450px 0px' }
+    )
+
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [hasMoreImages, allCurrentImages.length])
+
   const impressedIdsRef = useRef(new Set<string>())
 
   // Measure exposure, not API delivery. A recommendation becomes an
@@ -653,7 +692,7 @@ export function ExploreApp({
       viewerCloseTimer.current = null
     }
     setViewerClosing(false)
-    const snapshot = [...displayed]
+    const snapshot = [...allCurrentImages]
     setViewerImages(snapshot)
     setViewerImageId(image.id)
     const idx = snapshot.findIndex((img) => img.id === image.id)
