@@ -8,31 +8,24 @@ export default async function AdminPage() {
   const supabase = await createAdminClient()
   
   
-  // Fetch stats concurrently
-  const [
-    { count: publishedCount },
-    { count: pendingCount },
-    { count: favoritesCount },
-    { data: publishedImages }
-  ] = await Promise.all([
-    supabase.from('images').select('*', { count: 'exact', head: true }).eq('is_published', true),
-    supabase.from('images').select('*', { count: 'exact', head: true }).eq('is_published', false),
-    supabase.from('favorites').select('*', { count: 'exact', head: true }),
-    supabase.from('images').select('created_at, views').eq('is_published', true)
-  ])
-
-  // Calculate Total Views
-  const totalViews = (publishedImages || []).reduce((sum, img) => sum + (img.views || 0), 0)
-  const formattedViews = totalViews > 999999 ? (totalViews / 1000000).toFixed(1) + 'M' : totalViews > 999 ? (totalViews / 1000).toFixed(1) + 'K' : totalViews.toString()
-
-  // Calculate Library Activity (Last 30 Days)
+  // Calculate 30-day window upfront
   const now = new Date()
   const thirtyDaysAgo = new Date()
   thirtyDaysAgo.setDate(now.getDate() - 29)
 
+  // Fetch only essential data: published count and recent 30-day activity (date-bounded)
+  const [
+    { count: publishedCount },
+    { data: recentImages }
+  ] = await Promise.all([
+    supabase.from('images').select('*', { count: 'exact', head: true }).eq('is_published', true),
+    supabase.from('images').select('created_at').eq('is_published', true).gte('created_at', thirtyDaysAgo.toISOString())
+  ])
+
+  // Calculate Library Activity (Last 30 Days)
   const dailyCounts = Array(30).fill(0)
 
-  ;(publishedImages || []).forEach(img => {
+  ;(recentImages || []).forEach(img => {
     const imgDate = new Date(img.created_at)
     if (imgDate >= thirtyDaysAgo) {
       const diffTime = now.getTime() - imgDate.getTime()
@@ -49,9 +42,6 @@ export default async function AdminPage() {
 
   const stats = {
     published: publishedCount || 0,
-    views: formattedViews,
-    favorites: favoritesCount || 0,
-    pending: pendingCount || 0
   }
 
   return (

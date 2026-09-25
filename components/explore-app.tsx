@@ -1463,11 +1463,11 @@ const uploadButtonClass =
   'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition select-none hover:bg-primary/80'
 
 export function AdminDashboard({
-  stats = { published: 0, views: '0', favorites: 0, pending: 0 },
+  stats = { published: 0 },
   libraryActivity = Array(30).fill(0),
   children,
 }: {
-  stats?: { published: number; views: string; favorites: number; pending: number }
+  stats?: { published: number }
   libraryActivity?: number[]
   children?: React.ReactNode
 }) {
@@ -1542,18 +1542,14 @@ export function AdminDashboard({
             </a>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ['Published images', stats.published.toString()],
-              ['Total views', stats.views],
-              ['Favorites', stats.favorites.toString()],
-              ['Pending review', stats.pending.toString()],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-2xl border border-border p-5">
-                <p className="text-sm text-muted-foreground">{label}</p>
-                <p className="mt-4 text-3xl font-semibold">{value}</p>
+          <div className="mt-8 max-w-sm">
+            <div className="rounded-2xl border border-border bg-card p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-sm text-muted-foreground">Published images</p>
+                <Images className="size-4 text-muted-foreground" />
               </div>
-            ))}
+              <p className="mt-3 text-3xl font-semibold">{stats.published.toLocaleString()}</p>
+            </div>
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
