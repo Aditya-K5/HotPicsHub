@@ -1,10 +1,10 @@
 # TokenCap Constitution Engine
-# Generated: 2026-09-23T01:22:36.054Z
+# Generated: 2026-09-25T05:21:02.464Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-09-23T01:22:36.054Z"
+  generated_at: "2026-09-25T05:21:02.464Z"
   rule_count: 36
 
   score:
@@ -29,7 +29,7 @@ constitution:
       what_breaks: |-
         All tables with FOREIGN KEY referencing public(image_id, tag_id) break.
       derived_from:
-        - "supabase-schema.sql"
+        - "scripts/migrations/supabase-schema.sql"
 
     - id: "CONST-SEC-001"
       category: "Security"
@@ -80,7 +80,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - "components/add-model-modal.tsx"
+        - ".tokencap/snapshot.md"
 
     - id: "CONST-COMP-002"
       category: "Compliance"
@@ -472,7 +472,7 @@ constitution:
       what_breaks: |-
         Data integrity violations. Duplicate values allowed.
       derived_from:
-        - "recommendation-migration.sql"
+        - "scripts/migrations/recommendation-migration.sql"
 
     - id: "CONST-SCHEMA-003"
       category: "Schema"
@@ -487,7 +487,7 @@ constitution:
       what_breaks: |-
         Data integrity violations. Duplicate values allowed.
       derived_from:
-        - "supabase-schema.sql"
+        - "scripts/migrations/supabase-schema.sql"
 
     - id: "CONST-ARCH-001"
       category: "Architecture"

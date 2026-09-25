@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-09-23T01:22:33.388Z",
+  "generatedAt": "2026-09-25T05:20:59.875Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -18,11 +18,11 @@
     "database",
     ".-(guest-profile)",
     "services-(pornhub-rank-sync)",
-    "config",
     "services",
     ".-(feed-merge)",
     "utilities",
     ".-(diversity)",
+    "config",
     "testing"
   ],
   "criticalFiles": [
@@ -192,11 +192,6 @@
       "lib/services/pornhub-rank-sync*",
       "scripts/sync-pornhub-ranks*"
     ],
-    "config": [
-      "next-env.d*",
-      "next.config*",
-      "postcss.config*"
-    ],
     "services": [
       "scripts/generate-favicons*"
     ],
@@ -210,6 +205,11 @@
     "-diversity": [
       "lib/recommendation/diversity*",
       "recommendation-test*"
+    ],
+    "config": [
+      "next-env.d*",
+      "next.config*",
+      "postcss.config*"
     ],
     "testing": [
       "scripts/**",
@@ -286,10 +286,6 @@
       "rules.md"
     ],
     "services-(pornhub-rank-sync)": [
-      "architecture.md",
-      "rules.md"
-    ],
-    "config": [
       "architecture.md",
       "rules.md"
     ],

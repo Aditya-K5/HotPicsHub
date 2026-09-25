@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-09-23T01:22:33.378Z
+**Generated:** 2026-09-25T05:20:59.866Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -25,7 +25,7 @@
 Modular
 ```
 
-No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Unclassified, API, Utilities, Database.
+No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Utilities, Unclassified, API, Database.
 
 ---
 
@@ -113,7 +113,7 @@ Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. C
 
 ### [HIGH] API Review Group
 
-Shared dependency chain (18 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (19 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/api/admin/celebrities/[id]/route.ts`
 - `app/api/admin/celebrities/route.ts`
@@ -174,7 +174,7 @@ Shared dependency chain (11 files). Central file: env.ts with 9 importers. Chang
 - Cache (logger)
 - Queries (keys)
 - Authentication
-- . (guest-profile)
+- Recommendation (guest-profile)
 
 ---
 

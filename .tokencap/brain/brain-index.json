@@ -18,14 +18,10 @@
     "app/not-found.tsx",
     "app/robots.ts",
     "app/sitemap.ts",
-    "check-users.ts",
-    "original-explore.tsx",
-    "pnpm-workspace.yaml",
     "proxy.ts",
     "scripts/cron-weekly-sync.ts",
     "scripts/diagnose-mobile-scroll.ts",
-    "scripts/indexnow-submit.mjs",
-    "verify-fix.cjs"
+    "scripts/indexnow-submit.mjs"
   ],
   "frontend": [
     "app/(public)/categories/[slug]/page.tsx",
@@ -82,6 +78,7 @@
     "components/footer.tsx",
     "components/image-skeleton.tsx",
     "components/image-viewer-modal.tsx",
+    "components/photo-share-button.tsx",
     "components/pinch-zoom-image.tsx",
     "components/providers/query-provider.tsx",
     "components/seo/breadcrumbs.tsx",
@@ -90,7 +87,6 @@
     "components/seo/json-ld.tsx",
     "components/sidebar.tsx",
     "components/tag-combobox.tsx",
-    "components/theme-provider.tsx",
     "components/ui/button.tsx",
     "components/ui/cld-image.tsx",
     "components/user-icon.tsx"
@@ -122,7 +118,8 @@
     "app/api/models/[slug]/route.ts",
     "app/api/models/route.ts",
     "app/api/recommendations/route.ts",
-    "app/api/search/suggestions/route.ts"
+    "app/api/search/suggestions/route.ts",
+    "app/feed.xml/route.ts"
   ],
   "cache (logger)": [
     "lib/cache/counters.ts",
@@ -170,10 +167,35 @@
     "components/model-selector.tsx",
     "components/model-similar-nav.tsx",
     "lib/actions/model-actions.ts",
-    "recommendation-sql-test.mjs"
+    "scripts/test-tools/recommendation-sql-test.mjs"
   ],
-  ". (guest-profile)": [
-    "guest-recommendation-test.mjs",
+  "utilities": [
+    "lib/actions/image-actions.ts",
+    "lib/actions/taxonomy-actions.ts",
+    "lib/admin-guard.ts",
+    "lib/cloudinary.ts",
+    "lib/data/gallery-queries.ts",
+    "lib/data/public-gallery.ts",
+    "lib/event-buffer.ts",
+    "lib/hooks/use-dwell-tracker.ts",
+    "lib/hooks/use-favorite-counts.ts",
+    "lib/normalize.ts",
+    "lib/recommendation/diversity.ts",
+    "lib/recommendation/feed-merge.ts",
+    "lib/recommendation/personalized-feed.ts",
+    "lib/recommendation/types.ts",
+    "lib/search-history.ts",
+    "lib/seo/image-seo.ts",
+    "lib/seo/indexnow.ts",
+    "lib/services/search-personalization.ts",
+    "lib/services/search-ranking.ts",
+    "lib/supabase/client.ts",
+    "lib/supabase/public.ts",
+    "lib/supabase/server.ts",
+    "lib/supabase/unwrap.ts",
+    "lib/utils.ts"
+  ],
+  "recommendation (guest-profile)": [
     "lib/recommendation/guest-profile.ts",
     "test/guest-viewer-modal.test.ts"
   ],
@@ -181,45 +203,22 @@
     "lib/services/pornhub-rank-sync.ts",
     "scripts/sync-pornhub-ranks.ts"
   ],
-  "services": [
-    "scripts/generate-favicons.mjs"
-  ],
-  ". (feed-merge)": [
-    "feed-merge-test.mjs",
-    "lib/recommendation/feed-merge.ts"
-  ],
-  "utilities": [
-    "lib/actions/image-actions.ts",
-    "lib/actions/taxonomy-actions.ts",
-    "lib/data/gallery-queries.ts",
-    "lib/data/public-gallery.ts",
-    "lib/event-buffer.ts",
-    "lib/hooks/use-dwell-tracker.ts",
-    "lib/hooks/use-favorite-counts.ts",
-    "lib/normalize.ts",
-    "lib/recommendation/personalized-feed.ts",
-    "lib/recommendation/types.ts",
-    "lib/search-history.ts",
-    "lib/seo/indexnow.ts",
-    "lib/services/search-personalization.ts",
-    "lib/services/search-ranking.ts",
-    "lib/supabase/client.ts",
-    "lib/supabase/public.ts",
-    "lib/supabase/server.ts",
-    "lib/utils.ts"
-  ],
-  ". (diversity)": [
-    "lib/recommendation/diversity.ts",
-    "recommendation-test.mjs"
-  ],
   "config": [
     "next-env.d.ts",
     "next.config.mjs",
     "postcss.config.mjs"
   ],
+  "services": [
+    "scripts/generate-favicons.mjs"
+  ],
   "testing": [
     "scripts/test-alt-text.ts",
     "scripts/test-pinch-zoom.ts",
-    "search-logic-test.mjs"
+    "scripts/test-tools/check-users.ts",
+    "scripts/test-tools/feed-merge-test.mjs",
+    "scripts/test-tools/guest-recommendation-test.mjs",
+    "scripts/test-tools/recommendation-test.mjs",
+    "scripts/test-tools/search-logic-test.mjs",
+    "scripts/test-tools/verify-fix.cjs"
   ]
 }

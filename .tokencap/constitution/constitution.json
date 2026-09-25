@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-09-23T01:22:36.054Z",
+  "generatedAt": "2026-09-25T05:21:02.464Z",
   "rules": [
     {
       "id": "CONST-API-001",
@@ -393,7 +393,7 @@
         "Do not DROP UNIQUE constraint on user_id, event_key."
       ],
       "derivedFrom": [
-        "recommendation-migration.sql"
+        "scripts/migrations/recommendation-migration.sql"
       ],
       "relationships": [],
       "manual": false
@@ -411,7 +411,7 @@
         "Do not ALTER or DROP the primary key of table public."
       ],
       "derivedFrom": [
-        "supabase-schema.sql"
+        "scripts/migrations/supabase-schema.sql"
       ],
       "relationships": [],
       "manual": false
@@ -429,7 +429,7 @@
         "Do not DROP UNIQUE constraint on user_id, image_id."
       ],
       "derivedFrom": [
-        "supabase-schema.sql"
+        "scripts/migrations/supabase-schema.sql"
       ],
       "relationships": [],
       "manual": false
@@ -592,7 +592,7 @@
         ".tokencap/constitution/compliance-rules.md",
         ".tokencap/constitution/constitution.md",
         ".tokencap/constitution/constitution.yaml",
-        "components/add-model-modal.tsx"
+        ".tokencap/snapshot.md"
       ],
       "relationships": [],
       "manual": false

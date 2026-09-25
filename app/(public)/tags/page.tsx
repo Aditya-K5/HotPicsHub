@@ -1,7 +1,5 @@
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
 import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { getTagsWithCounts, getCategoryList } from '@/lib/data/public-gallery'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -42,16 +40,10 @@ export const metadata: Metadata = {
 }
 
 export default async function TagsPage() {
-  const supabase = await createClient()
-
-  const [{ data: userResp }, categories, tags] = await Promise.all([
-    supabase.auth.getUser(),
+  const [categories, tags] = await Promise.all([
     getCategoryList(),
     getTagsWithCounts(),
   ])
-
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
 
   // Popular tags with at least 1 image, sorted by count descending
   const popularTags = [...tags].sort((a, b) => b.image_count - a.image_count).filter((t) => t.image_count > 0)
@@ -99,8 +91,6 @@ export default async function TagsPage() {
       <JsonLd data={jsonLd} />
       <ExploreApp
         initialCategories={categories || []}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
       >
         <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 md:py-8">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Tags' }]} className="mb-4" />

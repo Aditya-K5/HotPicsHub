@@ -572,29 +572,28 @@ export interface TagWithCounts {
 
 export async function fetchTagsWithCounts(): Promise<TagWithCounts[]> {
   const supabase = createPublicClient()
-  const { data: tags, error } = await supabase
+  const { data, error } = await supabase
     .from('tags')
-    .select('id, name, slug')
+    .select('id, name, slug, image_tags(count)')
     .order('name')
-  if (error) throw new Error(`Failed to load tags: ${error.message}`)
-  if (!tags || tags.length === 0) return []
 
-  const { data: tagLinks, error: linkErr } = await supabase
-    .from('image_tags')
-    .select('tag_id')
-
-  if (linkErr) throw new Error(`Failed to load tag links: ${linkErr.message}`)
-
-  const counts = new Map<string, number>()
-  for (const link of tagLinks || []) {
-    counts.set(link.tag_id, (counts.get(link.tag_id) || 0) + 1)
+  if (error) {
+    // Fallback if foreign relation is unavailable
+    const { data: fallbackTags, error: tagErr } = await supabase
+      .from('tags')
+      .select('id, name, slug')
+      .order('name')
+    if (tagErr) throw new Error(`Failed to load tags: ${tagErr.message}`)
+    return (fallbackTags || []).map((t) => ({ ...t, image_count: 0 }))
   }
 
-  return tags.map((t) => ({
+  return (data || []).map((t: any) => ({
     id: t.id,
     name: t.name,
     slug: t.slug,
-    image_count: counts.get(t.id) || 0,
+    image_count: Array.isArray(t.image_tags)
+      ? (t.image_tags[0]?.count ?? 0)
+      : (t.image_tags?.count ?? 0),
   }))
 }
 

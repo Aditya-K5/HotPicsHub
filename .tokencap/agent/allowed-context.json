@@ -85,11 +85,6 @@
     "lib/services/pornhub-rank-sync*",
     "scripts/sync-pornhub-ranks*"
   ],
-  "config": [
-    "next-env.d*",
-    "next.config*",
-    "postcss.config*"
-  ],
   "services": [
     "scripts/generate-favicons*"
   ],
@@ -103,6 +98,11 @@
   "-diversity": [
     "lib/recommendation/diversity*",
     "recommendation-test*"
+  ],
+  "config": [
+    "next-env.d*",
+    "next.config*",
+    "postcss.config*"
   ],
   "testing": [
     "scripts/**",
