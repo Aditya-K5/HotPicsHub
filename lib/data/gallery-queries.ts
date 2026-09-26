@@ -102,6 +102,7 @@ export interface FormattedPublicImage {
   ratio: string
   favorites_count: number
   created_at: string
+  views?: number | null
 }
 
 export interface PaginationMeta {
@@ -227,6 +228,7 @@ export const PUBLIC_IMAGE_LIST_SELECT = `
   is_published,
   created_at,
   favorites_count,
+  views,
   category:categories (id, name, slug),
   model:models (id, name, slug),
   celebrity:celebrities (id, name, slug),
@@ -296,6 +298,7 @@ export function formatPublicImage(row: PublicImageRow): FormattedPublicImage {
     ratio: (row.width ?? 1) >= (row.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
     favorites_count: row.favorites_count ?? 0,
     created_at: row.created_at,
+    views: row.views ?? 0,
   }
 }
 

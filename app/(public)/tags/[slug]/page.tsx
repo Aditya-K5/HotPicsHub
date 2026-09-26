@@ -115,6 +115,8 @@ export default async function TagDetailPage({ params }: Props) {
       width: img.width ?? undefined,
       height: img.height ?? undefined,
       favorites_count: img.favorites_count ?? 0,
+      views: (img as any).views ?? 0,
+      created_at: (img as any).created_at,
     }
   })
 

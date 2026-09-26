@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video } from 'lucide-react'
+import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -40,7 +40,23 @@ import {
   type GuestProfile,
 } from '@/lib/recommendation/guest-profile'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
+export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
+
+export type SortOption = 'newest' | 'oldest' | 'most_viewed'
+
+const SORT_LABELS: Record<SortOption, string> = {
+  newest: 'Newest',
+  oldest: 'Oldest',
+  most_viewed: 'Most Viewed',
+}
+
+function getUrlSort(): SortOption {
+  if (typeof window === 'undefined') return 'newest'
+  const s = new URLSearchParams(window.location.search).get('sort')?.toLowerCase()
+  if (s === 'oldest') return 'oldest'
+  if (s === 'most_viewed' || s === 'most-viewed' || s === 'views' || s === 'popular') return 'most_viewed'
+  return 'newest'
+}
 
 // ---------------------------------------------------------------------------
 // Utility: read the current ?q= from the browser URL (client-side only)
@@ -132,6 +148,23 @@ export function ExploreApp({
   const [favorites, setFavorites] = useState<string[]>(initialFavorites)
   const [showFavorites, setShowFavorites] = useState(initialShowFavorites)
   const [guestProfile, setGuestProfile] = useState<GuestProfile | null>(null)
+  const [sortBy, setSortBy] = useState<SortOption>('newest')
+  const [sortOpen, setSortOpen] = useState(false)
+  const sortDropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    setSortBy(getUrlSort())
+  }, [])
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (sortDropdownRef.current && !sortDropdownRef.current.contains(e.target as Node)) {
+        setSortOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   useEffect(() => {
     if (!isLoggedIn && personalizedFeed) setGuestProfile(readGuestProfile())
@@ -165,6 +198,8 @@ export function ExploreApp({
       width: img.width,
       height: img.height,
       favorites_count: img.favorites_count ?? 0,
+      views: (img as any).views ?? 0,
+      created_at: (img as any).created_at,
       category_slug: img.category_slug,
       model_name: img.model_name,
       model_slug: img.model_slug,
@@ -241,6 +276,7 @@ export function ExploreApp({
       const q = getUrlQuery()
       setInput(q)
       setQuery(q)
+      setSortBy(getUrlSort())
       if (!q) {
         setSearchResults(null)
       }
@@ -399,6 +435,17 @@ export function ExploreApp({
     }
   }
 
+  function handleSortChange(newSort: SortOption) {
+    setSortBy(newSort)
+    const url = new URL(window.location.href)
+    if (newSort === 'newest') {
+      url.searchParams.delete('sort')
+    } else {
+      url.searchParams.set('sort', newSort)
+    }
+    window.history.pushState({}, '', url.toString())
+  }
+
   function submitSearch(event: React.FormEvent) {
     event.preventDefault()
     setSearchOpen(false)
@@ -455,6 +502,8 @@ export function ExploreApp({
                 width: img.width,
                 height: img.height,
                 favorites_count: img.favorites_count ?? 0,
+                views: (img as any).views ?? 0,
+                created_at: (img as any).created_at ?? undefined,
                 category_slug: img.category_slug ?? undefined,
                 model_name: img.model_name ?? undefined,
                 model_slug: img.model_slug ?? undefined,
@@ -525,9 +574,31 @@ export function ExploreApp({
       query.trim() ||
       category ||
       showFavorites ||
+      sortBy !== 'newest' ||
       !personalizedFeed
     ) {
-      return base
+      if (sortBy === 'oldest') {
+        return [...base].sort((a, b) => {
+          const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+          const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+          return timeA - timeB
+        })
+      }
+      if (sortBy === 'most_viewed') {
+        return [...base].sort((a, b) => {
+          const vA = a.views ?? 0
+          const vB = b.views ?? 0
+          if (vB !== vA) return vB - vA
+          const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+          const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+          return timeB - timeA
+        })
+      }
+      return [...base].sort((a, b) => {
+        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+        return timeB - timeA
+      })
     }
 
     if (!isLoggedIn && guestProfile) {
@@ -536,14 +607,6 @@ export function ExploreApp({
 
     if (recommendations.length === 0) return base
 
-    // ── Personalized merge: reserved slots, never duplicates ─────────
-    // The ranking re-orders the feed rather than merely adding to it. The
-    // organic feed renders the whole published catalog, so the old "keep only
-    // recommendations that are not already rendered" filter always emptied the
-    // list and left the feed untouched. `mergePersonalizedFeed` reserves a slot
-    // every RECOMMENDATION_CADENCE images for the ranked recommendations, and
-    // the organic images they claim are moved — never dropped, never
-    // duplicated — instead of being discarded.
     return mergePersonalizedFeed(base, recommendations)
   }, [
     query,
@@ -552,6 +615,7 @@ export function ExploreApp({
     showFavorites,
     favorites,
     visibleImages,
+    sortBy,
     personalizedFeed,
     recommendations,
     isLoggedIn,
@@ -1158,7 +1222,88 @@ export function ExploreApp({
                     </div>
                   ) : null}
 
-                  <div className="ml-auto flex items-center gap-3">
+                  <div className="ml-auto flex items-center gap-2.5 sm:gap-3">
+                    {/* Sort By Dropdown (shown on home page / unscoped feed) */}
+                    {!headerContent && (
+                      <div className="relative" ref={sortDropdownRef}>
+                        <button
+                          type="button"
+                          onClick={() => setSortOpen((prev) => !prev)}
+                          className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
+                          aria-label="Sort images by"
+                          aria-haspopup="listbox"
+                          aria-expanded={sortOpen}
+                        >
+                          <ArrowUpDown className="size-3.5 text-muted-foreground" />
+                          <span>
+                            Sort: <strong className="font-semibold text-foreground">{SORT_LABELS[sortBy]}</strong>
+                          </span>
+                          <ChevronDown className={`size-3 transition-transform duration-150 ${sortOpen ? 'rotate-180' : ''}`} />
+                        </button>
+
+                        {sortOpen && (
+                          <div
+                            className="absolute right-0 top-full mt-1.5 z-40 w-36 overflow-hidden rounded-xl border border-border/80 bg-popover/95 p-1 shadow-xl backdrop-blur-md animate-in fade-in-0 zoom-in-95"
+                            role="listbox"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => { handleSortChange('newest'); setSortOpen(false); }}
+                              className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition ${
+                                sortBy === 'newest'
+                                  ? 'bg-muted text-foreground'
+                                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                              }`}
+                              role="option"
+                              aria-selected={sortBy === 'newest'}
+                            >
+                              <div className="flex items-center gap-2">
+                                <Sparkles className="size-3.5 text-amber-400" />
+                                <span>Newest</span>
+                              </div>
+                              {sortBy === 'newest' && <Check className="size-3.5 text-foreground" />}
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => { handleSortChange('oldest'); setSortOpen(false); }}
+                              className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition ${
+                                sortBy === 'oldest'
+                                  ? 'bg-muted text-foreground'
+                                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                              }`}
+                              role="option"
+                              aria-selected={sortBy === 'oldest'}
+                            >
+                              <div className="flex items-center gap-2">
+                                <Clock className="size-3.5 text-blue-400" />
+                                <span>Oldest</span>
+                              </div>
+                              {sortBy === 'oldest' && <Check className="size-3.5 text-foreground" />}
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => { handleSortChange('most_viewed'); setSortOpen(false); }}
+                              className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition ${
+                                sortBy === 'most_viewed'
+                                  ? 'bg-muted text-foreground'
+                                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                              }`}
+                              role="option"
+                              aria-selected={sortBy === 'most_viewed'}
+                            >
+                              <div className="flex items-center gap-2">
+                                <Eye className="size-3.5 text-emerald-400" />
+                                <span>Most Viewed</span>
+                              </div>
+                              {sortBy === 'most_viewed' && <Check className="size-3.5 text-foreground" />}
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     {/* Surprise Me button */}
                     <button
                       onClick={handleSurpriseMe}
