@@ -58,10 +58,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   if (Object.keys(stats).length > 0) {
     const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
-    seoDescription = `${celebrity.name} celebrity nude pics & bio (${statsStr}). ${seoDescription}`
+    seoDescription = `${celebrity.name} celebrity photos & bio (${statsStr}). ${seoDescription}`
   }
 
-  const title = `${celebrity.name} Nude Pics, Leaked Photos & Sex Galleries`
+  const title = `${celebrity.name} - Leaked Photos & Sex Galleries`
   const description = seoDescription.slice(0, 160)
   const imageUrl = celebrity.thumbnail_url || '/og-image.png'
 
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          alt: `${celebrity.name} Nude Pics & Leaked Photos | HotPicsHub`,
+          alt: `${celebrity.name} Leaked Photos | HotPicsHub`,
         },
       ],
     },
@@ -157,7 +157,7 @@ export default async function CelebrityProfilePage({ params }: Props) {
         '@type': 'ProfilePage',
         '@id': `https://www.hotpicshub.online/celebrity/${slug}#webpage`,
         url: `https://www.hotpicshub.online/celebrity/${slug}`,
-        name: `${celebrity.name} Nude Pics & Leaked Photos | HotPicsHub`,
+        name: `${celebrity.name} Leaked Photos | HotPicsHub`,
         description: text || `View all high-resolution nude photos and leaked sex pics of ${celebrity.name} on HotPicsHub.`,
         mainEntity: {
           '@type': 'Person',
@@ -223,7 +223,7 @@ export default async function CelebrityProfilePage({ params }: Props) {
           items={[
             { name: 'Home', href: '/' },
             { name: 'Celebrities', href: '/celebrity' },
-            { name: `${celebrity.name} Nude Pics` },
+            { name: celebrity.name },
           ]}
           className="mb-4"
         />
@@ -253,7 +253,7 @@ export default async function CelebrityProfilePage({ params }: Props) {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-                  {celebrity.name} Nude Pics
+                  {celebrity.name}
                 </h1>
                 <VerifiedBadge className="size-5 sm:size-6" />
                 <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 px-2 py-0.5 text-xs text-amber-300 border border-amber-500/30 font-medium">

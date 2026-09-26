@@ -13,7 +13,7 @@ export function Footer() {
   ]
 
   const models = [
-    { name: 'Eva Elfie Nude Pics', slug: 'eva-elfie' },
+    { name: 'Eva Elfie Photos', slug: 'eva-elfie' },
     { name: 'Lana Rhoades Photos', slug: 'lana-rhoades' },
     { name: 'Alyx Star Sex Photos', slug: 'alyx-star' },
     { name: 'Blake Blossom XXX', slug: 'blake-blossom' },

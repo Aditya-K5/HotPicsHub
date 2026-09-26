@@ -106,7 +106,7 @@ function buildModelSeoOverview({
     ? bioText
     : `${modelName} is one of the most recognized adult entertainment models, celebrated for sultry photoshoots, sensual posing, and popular appearances across premium glamour productions and fan-favorite media.`
 
-  const longTailParagraph = `Fans looking for ${modelName} nude pics, erotic sex photos, and exclusive leaked OnlyFans pictures will find an authentic, high-resolution archive right here on HotPicsHub. Our galleries feature ${imageCount} verified images highlighting ${modelName} across multiple themes and outfits ${categorySnippet}. From intimate solo bedroom sets and provocative lingerie glamour shots to hardcore erotic photoshoots, every gallery is presented in full resolution with ultra-crisp detail.`
+  const longTailParagraph = `Fans looking for ${modelName} photos, erotic sex photos, and exclusive leaked OnlyFans pictures will find an authentic, high-resolution archive right here on HotPicsHub. Our galleries feature ${imageCount} verified images highlighting ${modelName} across multiple themes and outfits ${categorySnippet}. From intimate solo bedroom sets and provocative lingerie glamour shots to hardcore erotic photoshoots, every gallery is presented in full resolution with ultra-crisp detail.`
 
   const closingParagraph = `${statsSentence} Every image is free to explore, with full zoom functionality and lightning-fast loading on mobile and desktop without forced registrations or paywalls. Discover the complete ${modelName} naked gallery below, explore similar popular pornstars, and bookmark this profile for the latest updates.`
 
@@ -133,10 +133,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   if (Object.keys(stats).length > 0) {
     const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
-    seoDescription = `${model.name} nude pics, bio & body measurements (${statsStr}). ${seoDescription}`
+    seoDescription = `${model.name} photos, bio & body measurements (${statsStr}). ${seoDescription}`
   }
 
-  const title = `${model.name} Nude Pics & Naked Photos - Hot XXX Galleries`
+  const title = `${model.name} - Naked Photos & Hot XXX Galleries`
   const description = seoDescription.slice(0, 160)
   const imageUrl = model.thumbnail_url || '/og-image.png'
 
@@ -154,7 +154,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          alt: `${model.name} Nude Pics & Naked Photos | HotPicsHub`,
+          alt: `${model.name} Naked Photos | HotPicsHub`,
         },
       ],
     },
@@ -232,7 +232,7 @@ export default async function ModelPage({ params }: Props) {
         '@type': 'ProfilePage',
         '@id': `https://www.hotpicshub.online/models/${slug}#webpage`,
         url: `https://www.hotpicshub.online/models/${slug}`,
-        name: `${model.name} Nude Pics & Naked Photos | HotPicsHub`,
+        name: `${model.name} Naked Photos | HotPicsHub`,
         description: text || `View all high-resolution nude photos and porn pics of ${model.name} on HotPicsHub.`,
         mainEntity: {
           '@type': 'Person',
@@ -300,7 +300,7 @@ export default async function ModelPage({ params }: Props) {
           items={[
             { name: 'Home', href: '/' },
             { name: 'Pornstars', href: '/pornstar' },
-            { name: `${model.name} Nude Pics` },
+            { name: model.name },
           ]}
           className="mb-4"
         />
@@ -330,7 +330,7 @@ export default async function ModelPage({ params }: Props) {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-                  {model.name} Nude Pics
+                  {model.name}
                 </h1>
                 <VerifiedBadge className="size-5 sm:size-6" />
               </div>
@@ -430,7 +430,7 @@ export default async function ModelPage({ params }: Props) {
       {/* 150-300 word Long-Tail Model SEO Section */}
       <section className="rounded-2xl border border-border/60 bg-muted/20 p-6 md:p-8">
         <h2 className="text-lg font-bold tracking-tight text-foreground md:text-xl mb-4">
-          About {model.name} — Nude Pics, OnlyFans Photos & Bio Measurements
+          About {model.name} — OnlyFans Photos & Bio Measurements
         </h2>
         <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
           <p>{seoOverview.bioParagraph}</p>
