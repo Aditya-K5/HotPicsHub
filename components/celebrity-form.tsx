@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { X, UploadCloud, Loader2, Sparkles, Trash2 } from 'lucide-react'
+import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 
 function generateSlug(name: string): string {
   return name
@@ -32,7 +33,7 @@ export function CelebrityForm({ initial, onClose, onSaved }: CelebrityFormProps)
   const isEdit = !!initial?.id
   const [name, setName] = useState(initial?.name || '')
   const [slug, setSlug] = useState(initial?.slug || '')
-  const [description, setDescription] = useState(initial?.description || '')
+  const [description, setDescription] = useState(initial?.description || DEFAULT_ABOUT_TEMPLATE)
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
@@ -265,17 +266,29 @@ export function CelebrityForm({ initial, onClose, onSaved }: CelebrityFormProps)
 
           {/* Bio / Description */}
           <label className="flex flex-col gap-2 text-sm">
-            <span>
-              Biography / Information{' '}
-              <span className="text-muted-foreground font-normal">(Optional)</span>
-            </span>
+            <div className="flex items-center justify-between">
+              <span>
+                Biography / Information / About{' '}
+                <span className="text-muted-foreground font-normal">(Optional)</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setDescription(DEFAULT_ABOUT_TEMPLATE)}
+                className="text-[11px] text-amber-400 hover:text-amber-300 font-medium transition"
+              >
+                Insert Template
+              </button>
+            </div>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder="Biography, filmography notes, stats, etc."
-              rows={4}
-              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-none leading-relaxed"
+              placeholder={`Height: \nWeight: \nFigure Measurements:     (breast-waist-hips)\n\nBiography, filmography notes, stats, etc.`}
+              rows={6}
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[130px] font-mono text-xs sm:text-sm"
             />
+            <p className="text-[11px] text-muted-foreground">
+              Stats (Height, Weight, Figure Measurements) and biography text will show in the scrollable &ldquo;About&rdquo; card on the celebrity profile page.
+            </p>
           </label>
 
           {/* Error message */}

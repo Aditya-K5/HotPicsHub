@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { X, UploadCloud, Loader2, User, Trash2 } from 'lucide-react'
+import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 // Slug generator
 function generateSlug(name: string): string {
   return name
@@ -32,8 +33,7 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
   const isEdit = !!initial?.id
   const [name, setName] = useState(initial?.name || '')
   const [slug, setSlug] = useState(initial?.slug || '')
-  const DEFAULT_MODEL_TEMPLATE = 'Height: \nWeight: \nBody Measurements: \n\n'
-  const [description, setDescription] = useState(initial?.description || (!isEdit ? DEFAULT_MODEL_TEMPLATE : ''))
+  const [description, setDescription] = useState(initial?.description || DEFAULT_ABOUT_TEMPLATE)
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
@@ -254,22 +254,26 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
           <label className="flex flex-col gap-2 text-sm">
             <div className="flex items-center justify-between">
               <span>
-                Description / About{' '}
+                Biography / Information / About{' '}
                 <span className="text-muted-foreground font-normal">(Optional)</span>
               </span>
-              <span className="text-[11px] text-amber-500 font-medium">
-                SEO Bio & Stats
-              </span>
+              <button
+                type="button"
+                onClick={() => setDescription(DEFAULT_ABOUT_TEMPLATE)}
+                className="text-[11px] text-amber-500 hover:text-amber-400 font-medium transition"
+              >
+                Insert Template
+              </button>
             </div>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder="Height: &#10;Weight: &#10;Body Measurements: &#10;&#10;About biography..."
+              placeholder={`Height: \nWeight: \nFigure Measurements:     (breast-waist-hips)\n\nAbout biography...`}
               rows={6}
-              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[130px]"
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[130px] font-mono text-xs sm:text-sm"
             />
             <p className="text-[11px] text-muted-foreground">
-              Stats (Height, Weight, Body Measurements) and any following about text are used for Google SEO ranking, Rich Snippets, and Schema.org metadata.
+              Stats (Height, Weight, Figure Measurements) and biography text will show in the scrollable &ldquo;About&rdquo; card on the profile page and power Google SEO rich snippets.
             </p>
           </label>
 

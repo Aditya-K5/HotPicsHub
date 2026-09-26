@@ -11,62 +11,12 @@ import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { FAQSection, type FAQItem } from '@/components/seo/faq-section'
 import { VerifiedBadge } from '@/components/model-card'
 import { ModelSimilarNav } from '@/components/model-similar-nav'
+import { parseDescription } from '@/lib/utils/parse-profile-description'
+import { ProfileAboutCard } from '@/components/profile-about-card'
 
 export const dynamic = 'force-dynamic'
 
 type Props = { params: Promise<{ slug: string }> }
-
-function parseDescription(description: string) {
-  if (!description) return { stats: {}, text: '' }
-  const lines = description.split('\n')
-  const stats: Record<string, string> = {}
-  const textLines: string[] = []
-
-  const statKeys = [
-    'Height',
-    'Weight',
-    'Body Measurements',
-    'Body measurements',
-    'Measurements',
-    'Ass',
-    'Breast',
-    'Ethnicity',
-    'Hair color',
-    'Country of birth',
-    'Tattoos',
-  ]
-
-  for (const rawLine of lines) {
-    const line = rawLine.trim()
-    if (!line) continue
-
-    let matched = false
-    for (const key of statKeys) {
-      if (line.toLowerCase().startsWith(key.toLowerCase() + ':')) {
-        const val = line.substring(line.indexOf(':') + 1).trim()
-        if (val) {
-          const canonicalKey = key.toLowerCase().includes('measurement')
-            ? 'Body Measurements'
-            : key
-          stats[canonicalKey] = val
-        }
-        matched = true
-        break
-      }
-    }
-
-    if (!matched) {
-      if (/^(about|bio):\s*/i.test(line)) {
-        const cleaned = line.replace(/^(about|bio):\s*/i, '').trim()
-        if (cleaned) textLines.push(cleaned)
-      } else {
-        textLines.push(line)
-      }
-    }
-  }
-
-  return { stats, text: textLines.join('\n\n').trim() }
-}
 
 function buildModelSeoOverview({
   modelName,
@@ -91,8 +41,8 @@ function buildModelSeoOverview({
   if (stats['Height']) measurementsList.push(`standing ${stats['Height']}`)
   if (stats['Weight']) measurementsList.push(`weighing ${stats['Weight']}`)
   if (stats['Breast']) measurementsList.push(`with ${stats['Breast']} bra cup size`)
-  if (stats['Body Measurements'] || stats['Measurements']) {
-    measurementsList.push(`featuring ${stats['Body Measurements'] || stats['Measurements']} body proportions`)
+  if (stats['Figure Measurements'] || stats['Body Measurements'] || stats['Measurements']) {
+    measurementsList.push(`featuring ${stats['Figure Measurements'] || stats['Body Measurements'] || stats['Measurements']} body proportions`)
   }
   if (stats['Ethnicity']) measurementsList.push(`of ${stats['Ethnicity']} descent`)
   if (stats['Country of birth']) measurementsList.push(`originally from ${stats['Country of birth']}`)
@@ -338,30 +288,11 @@ export default async function ModelPage({ params }: Props) {
                 {formattedImages.length}{' '}
                 {formattedImages.length === 1 ? 'image' : 'images'}
               </p>
-              {text && (
-                <div className="mt-3 max-w-2xl">
-                  <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                    About {model.name}
-                  </h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
-                    {text}
-                  </p>
-                </div>
-              )}
             </div>
           </div>
 
-          {/* Stats block */}
-          {Object.keys(stats).length > 0 && (
-            <div className="flex flex-col gap-1.5 text-sm shrink-0 sm:ml-auto bg-muted/30 p-4 rounded-xl border border-border/40 min-w-[200px]">
-              {Object.entries(stats).map(([key, val]) => (
-                <div key={key} className="flex items-center justify-between gap-6">
-                  <span className="text-muted-foreground">{key}</span>
-                  <span className="font-semibold text-foreground text-right">{val}</span>
-                </div>
-              ))}
-            </div>
-          )}
+          {/* About & Stats Box */}
+          <ProfileAboutCard name={model.name} stats={stats} text={text} />
         </div>
 
         {/* Top Similar Models Nav */}

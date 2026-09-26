@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { X, UploadCloud, Loader2, Sparkles } from 'lucide-react'
+import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 import type { CelebrityOption } from '@/components/celebrity-selector'
 
 interface AddCelebrityModalProps {
@@ -11,7 +12,7 @@ interface AddCelebrityModalProps {
 
 export function AddCelebrityModal({ onClose, onCreated }: AddCelebrityModalProps) {
   const [name, setName] = useState('')
-  const [description, setDescription] = useState('')
+  const [description, setDescription] = useState(DEFAULT_ABOUT_TEMPLATE)
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -186,16 +187,25 @@ export function AddCelebrityModal({ onClose, onCreated }: AddCelebrityModalProps
 
           {/* Description */}
           <label className="flex flex-col gap-2 text-sm">
-            <span>
-              Bio / Notes{' '}
-              <span className="text-muted-foreground font-normal">(Optional)</span>
-            </span>
+            <div className="flex items-center justify-between">
+              <span>
+                Biography / Information / About{' '}
+                <span className="text-muted-foreground font-normal">(Optional)</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setDescription(DEFAULT_ABOUT_TEMPLATE)}
+                className="text-[11px] text-amber-400 hover:text-amber-300 font-medium transition"
+              >
+                Insert Template
+              </button>
+            </div>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder="Short bio, known for, etc."
-              rows={3}
-              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-none"
+              placeholder={`Height: \nWeight: \nFigure Measurements:     (breast-waist-hips)\n\nShort bio, known for, etc.`}
+              rows={5}
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[120px] font-mono text-xs sm:text-sm"
             />
           </label>
 

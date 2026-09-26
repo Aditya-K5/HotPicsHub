@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { X, UploadCloud, Loader2, User } from 'lucide-react'
+import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 import type { ModelOption } from '@/components/model-selector'
 
 interface AddModelModalProps {
@@ -11,8 +12,7 @@ interface AddModelModalProps {
 
 export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
   const [name, setName] = useState('')
-  const DEFAULT_MODEL_TEMPLATE = 'Height: \nWeight: \nBody Measurements: \n\n'
-  const [description, setDescription] = useState(DEFAULT_MODEL_TEMPLATE)
+  const [description, setDescription] = useState(DEFAULT_ABOUT_TEMPLATE)
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -191,19 +191,23 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
           <label className="flex flex-col gap-2 text-sm">
             <div className="flex items-center justify-between">
               <span>
-                Description / About{' '}
+                Biography / Information / About{' '}
                 <span className="text-muted-foreground font-normal">(Optional)</span>
               </span>
-              <span className="text-[11px] text-amber-500 font-medium">
-                SEO Bio & Stats
-              </span>
+              <button
+                type="button"
+                onClick={() => setDescription(DEFAULT_ABOUT_TEMPLATE)}
+                className="text-[11px] text-amber-500 hover:text-amber-400 font-medium transition"
+              >
+                Insert Template
+              </button>
             </div>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder="Height: &#10;Weight: &#10;Body Measurements: &#10;&#10;About / bio text..."
+              placeholder={`Height: \nWeight: \nFigure Measurements:     (breast-waist-hips)\n\nAbout / bio text...`}
               rows={5}
-              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[120px]"
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[120px] font-mono text-xs sm:text-sm"
             />
           </label>
 
