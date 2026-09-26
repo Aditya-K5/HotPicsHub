@@ -1,4 +1,8 @@
+'use client'
+
 import * as React from 'react'
+import { distributeIntoColumns } from '@/lib/utils'
+import { useColumnCount } from '@/lib/hooks/use-column-count'
 
 // ---------------------------------------------------------------------------
 // Base shimmer block — accepts both className AND style
@@ -39,10 +43,28 @@ export function ImageSkeleton({ index = 0 }: { index?: number }) {
 // Masonry grid of image skeletons — matches real gallery columns exactly
 // ---------------------------------------------------------------------------
 export function ImageGridSkeleton({ count = 12 }: { count?: number }) {
+  const columnCount = useColumnCount()
+
+  // Pack the placeholders with the same shortest-column rule as the real
+  // gallery and the same height profile, so the loading silhouette — including
+  // the ragged bottom edge — matches the wall that replaces it.
+  const columns = React.useMemo(() => {
+    const placeholders = Array.from({ length: count }, (_, i) => i)
+    return distributeIntoColumns(
+      placeholders,
+      columnCount,
+      (index) => HEIGHTS[index % HEIGHTS.length] / 320
+    )
+  }, [count, columnCount])
+
   return (
-    <div className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4">
-      {Array.from({ length: count }).map((_, i) => (
-        <ImageSkeleton key={i} index={i} />
+    <div className="flex gap-3 md:gap-4">
+      {columns.map((column, columnIdx) => (
+        <div key={columnIdx} className="flex min-w-0 flex-1 flex-col">
+          {column.map(({ item: index }) => (
+            <ImageSkeleton key={index} index={index} />
+          ))}
+        </div>
       ))}
     </div>
   )

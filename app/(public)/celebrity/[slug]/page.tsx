@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { stats, text } = parseDescription(celebrity.description || '')
   let seoDescription = text || `View all high-resolution nude photos, leaked sex pics, and verified galleries of ${celebrity.name} on HotPicsHub.`
-  
+
   if (Object.keys(stats).length > 0) {
     const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
     seoDescription = `${celebrity.name} celebrity photos & bio (${statsStr}). ${seoDescription}`
@@ -194,18 +194,18 @@ export default async function CelebrityProfilePage({ params }: Props) {
 
   const celebrityHeader = (
     <header className="border-b border-border/60 bg-background">
-      <div className="mx-auto max-w-[1500px] px-4 py-6 md:px-8">
+      <div className="mx-auto max-w-[1500px] px-4 py-4 md:py-5 md:px-8">
         <Breadcrumbs
           items={[
             { name: 'Home', href: '/' },
             { name: 'Celebrities', href: '/celebrity' },
             { name: celebrity.name },
           ]}
-          className="mb-4"
+          className="mb-3"
         />
 
-        <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="flex items-center gap-5">
+        <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-8">
+          <div className="flex items-center gap-4 sm:gap-5 shrink-0">
             {/* Thumbnail */}
             <div
               className="relative shrink-0 overflow-hidden rounded-xl border border-border bg-muted"
@@ -313,21 +313,21 @@ export default async function CelebrityProfilePage({ params }: Props) {
     },
     ...(Object.keys(stats).length > 0
       ? [
-          {
-            question: `What are ${celebrity.name}'s bio details?`,
-            answer: `${celebrity.name}'s recorded details: ${Object.entries(stats)
-              .map(([k, v]) => `${k}: ${v}`)
-              .join(', ')}.`,
-          },
-        ]
+        {
+          question: `What are ${celebrity.name}'s bio details?`,
+          answer: `${celebrity.name}'s recorded details: ${Object.entries(stats)
+            .map(([k, v]) => `${k}: ${v}`)
+            .join(', ')}.`,
+        },
+      ]
       : []),
     {
       question: `What categories does ${celebrity.name} appear in?`,
       answer:
         celebrityCategories.length > 0
           ? `${celebrity.name} is featured across multiple categories including ${celebrityCategories
-              .map((c) => c.name)
-              .join(', ')}.`
+            .map((c) => c.name)
+            .join(', ')}.`
           : `${celebrity.name} is featured in our verified celebrity galleries on HotPicsHub.`,
     },
   ]

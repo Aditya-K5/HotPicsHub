@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "sync:ranks": "tsx scripts/sync-pornhub-ranks.ts",
-    "sync:ranks:daemon": "tsx scripts/cron-weekly-sync.ts"
+    "sync:ranks:daemon": "tsx scripts/cron-weekly-sync.ts",
+    "diagnose:masonry": "tsx scripts/diagnose-masonry.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { Heart, ImageOff, Loader2, Shuffle } from 'lucide-react'
-import { shuffleArray } from '@/lib/utils'
+import { shuffleArray, distributeIntoColumns, heightRatio } from '@/lib/utils'
+import { useColumnCount } from '@/lib/hooks/use-column-count'
 import { toast } from 'sonner'
 import { toggleFavorite, incrementViewCount } from '@/lib/actions/image-actions'
 import { CldImage } from 'next-cloudinary'
@@ -62,14 +63,14 @@ export function ModelGallery({
   const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
   const renderedImages = shuffledImages ?? images
 
-  const BATCH_SIZE = 24
-  const imageBatches = useMemo(() => {
-    const batches: GalleryImage[][] = []
-    for (let i = 0; i < renderedImages.length; i += BATCH_SIZE) {
-      batches.push(renderedImages.slice(i, i + BATCH_SIZE))
-    }
-    return batches
-  }, [renderedImages])
+  // Masonry packing — same approach as ExploreApp: each card joins the
+  // currently shortest column, so there are no batch seams and appending a page
+  // of results never moves a card that is already on screen.
+  const columnCount = useColumnCount()
+  const imageColumns = useMemo(
+    () => distributeIntoColumns(renderedImages, columnCount, heightRatio),
+    [renderedImages, columnCount]
+  )
 
   function handleSurpriseMe() {
     setShuffledImages(shuffleArray(images))
@@ -234,14 +235,10 @@ export function ModelGallery({
       </div>
 
       {/* Masonry gallery — identical to ExploreApp */}
-      <div ref={galleryRef}>
-        {imageBatches.map((batch, batchIdx) => (
-          <div
-            key={batchIdx}
-            className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4 touch-pan-y"
-          >
-            {batch.map((image, idxWithinBatch) => {
-              const idx = batchIdx * BATCH_SIZE + idxWithinBatch
+      <div ref={galleryRef} className="flex gap-3 touch-pan-y md:gap-4">
+        {imageColumns.map((column, columnIdx) => (
+          <div key={columnIdx} className="flex min-w-0 flex-1 flex-col">
+            {column.map(({ item: image, index: idx }) => {
               const isAboveTheFold = idx < 4
               const itemAspectRatio = image.width && image.height
                 ? `${image.width} / ${image.height}`

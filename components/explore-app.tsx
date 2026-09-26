@@ -28,8 +28,9 @@ import {
 import { CldImage } from 'next-cloudinary'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
-import { shuffleArray } from '@/lib/utils'
+import { shuffleArray, distributeIntoColumns, heightRatio } from '@/lib/utils'
 import { queueEvent } from '@/lib/event-buffer'
+import { useColumnCount } from '@/lib/hooks/use-column-count'
 import { mergePersonalizedFeed } from '@/lib/recommendation/feed-merge'
 import { useSearchSuggestions, useRecommendations } from '@/lib/queries'
 import {
@@ -602,16 +603,20 @@ export function ExploreApp({
     return allCurrentImages.slice(0, visibleCount)
   }, [allCurrentImages, visibleCount])
 
-  // Group rendered images into stable batches of INITIAL_BATCH_SIZE (24 images).
-  // Each batch renders in its own CSS multi-column container so that as more
-  // images load on scroll, existing columns never re-flow or rearrange.
-  const imageBatches = useMemo(() => {
-    const batches: GalleryImage[][] = []
-    for (let i = 0; i < renderedImages.length; i += INITIAL_BATCH_SIZE) {
-      batches.push(renderedImages.slice(i, i + INITIAL_BATCH_SIZE))
-    }
-    return batches
-  }, [renderedImages, INITIAL_BATCH_SIZE])
+  // Masonry packing. Every card is appended to whichever column is currently
+  // the shortest, so the wall stays continuous no matter how many pages load.
+  //
+  // This replaces the old "one CSS multi-column box per 24-card batch" trick.
+  // That approach left a ragged band (measured up to ~740px of dead space) at
+  // every batch boundary because each box re-balanced only its own 24 cards.
+  // Packing in JS is prefix-stable — appending a batch can never reposition a
+  // card that is already on screen — so the original goal (no re-flow while
+  // scrolling) still holds, without the seams.
+  const columnCount = useColumnCount()
+  const imageColumns = useMemo(
+    () => distributeIntoColumns(renderedImages, columnCount, heightRatio),
+    [renderedImages, columnCount]
+  )
 
   const hasMoreImages = visibleCount < allCurrentImages.length
   const sentinelRef = useRef<HTMLDivElement>(null)
@@ -1123,7 +1128,7 @@ export function ExploreApp({
               <main className={compactHeader
                 ? 'mx-auto max-w-[1500px] px-4 pb-10 pt-3 md:px-8'
                 : headerContent
-                  ? 'mx-auto max-w-[1500px] px-4 pb-16 pt-6 md:px-8'
+                  ? 'mx-auto max-w-[1500px] px-4 pb-16 pt-3 sm:pt-4 md:px-8'
                   : 'px-4 pb-16 pt-4 md:px-6 md:pt-6'
               }>
                 {/* ── Results header ─────────────────────────────────────── */}
@@ -1211,14 +1216,10 @@ export function ExploreApp({
                 {searching ? (
                   <ImageGridSkeleton count={12} />
                 ) : (
-                  <div ref={galleryRef}>
-                    {imageBatches.map((batch, batchIdx) => (
-                      <div
-                        key={batchIdx}
-                        className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4 touch-pan-y"
-                      >
-                        {batch.map((image, idxWithinBatch) => {
-                          const idx = batchIdx * INITIAL_BATCH_SIZE + idxWithinBatch
+                  <div ref={galleryRef} className="flex gap-3 touch-pan-y md:gap-4">
+                    {imageColumns.map((column, columnIdx) => (
+                      <div key={columnIdx} className="flex min-w-0 flex-1 flex-col">
+                        {column.map(({ item: image, index: idx }) => {
                           const isAboveTheFold = idx < 4
                           const itemAspectRatio = image.width && image.height
                             ? `${image.width} / ${image.height}`

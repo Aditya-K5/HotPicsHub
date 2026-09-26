@@ -4,59 +4,58 @@ export function parseDescription(description: string) {
   const stats: Record<string, string> = {}
   const textLines: string[] = []
 
-  const statKeys = [
-    'Height',
-    'Weight',
-    'Figure Measurements',
-    'Figure measurements',
-    'Body Measurements',
-    'Body measurements',
-    'Measurements',
-    'Breast',
-    'Ass',
-    'Ethnicity',
-    'Hair color',
-    'Country of birth',
-    'Tattoos',
-    'Occupation',
-    'Platform',
-    'Age',
-    'Known for',
-  ]
-
   for (const rawLine of lines) {
     const line = rawLine.trim()
     if (!line) continue
 
-    let matched = false
-    for (const key of statKeys) {
-      if (line.toLowerCase().startsWith(key.toLowerCase() + ':')) {
-        let val = line.substring(line.indexOf(':') + 1).trim()
-        
-        // Strip helper/hint text like "(breast-waist-hips)" if present
-        val = val.replace(/\(breast-waist-hips\)/gi, '').trim()
+    const colonIdx = line.indexOf(':')
+    if (colonIdx > 0 && colonIdx <= 30) {
+      const candidateKey = line.substring(0, colonIdx).trim()
+      let val = line.substring(colonIdx + 1).trim()
+
+      // Exclude Date of Birth
+      if (/^(date\s*of\s*birth|dob|birthday)$/i.test(candidateKey)) {
+        continue
+      }
+
+      const isBioHeader = /^(about|bio|biography|description|info|information|summary|overview)$/i.test(candidateKey)
+      const isValidKey = /^[A-Za-z\s_-]+$/.test(candidateKey)
+
+      if (!isBioHeader && isValidKey && val) {
+        // Strip helper/hint text like "(bust-waist-hips)", "(breast-waist-hips)", etc.
+        val = val.replace(/\((?:breast|bust|waist|hips)[^)]*\)/gi, '').trim()
 
         if (val) {
-          let canonicalKey = key
-          if (/^figure\s*measurements?$/i.test(key)) {
+          let canonicalKey = candidateKey
+          if (/^figure\s*measurements?$/i.test(candidateKey)) {
             canonicalKey = 'Figure Measurements'
-          } else if (/^(body\s*measurements?|measurements?)$/i.test(key)) {
+          } else if (/^(body\s*measurements?|measurements?)$/i.test(candidateKey)) {
             canonicalKey = 'Body Measurements'
+          } else if (/^(hair\s*color|hair)$/i.test(candidateKey)) {
+            canonicalKey = 'Hair Color'
+          } else if (/^(eye\s*color|eyes)$/i.test(candidateKey)) {
+            canonicalKey = 'Eye Color'
+          } else if (/^(country\s*of\s*birth|birthplace|birth\s*place)$/i.test(candidateKey)) {
+            canonicalKey = 'Country of Birth'
+          } else if (/^known\s*for$/i.test(candidateKey)) {
+            canonicalKey = 'Known For'
+          } else {
+            canonicalKey = candidateKey
+              .split(/\s+/)
+              .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+              .join(' ')
           }
           stats[canonicalKey] = val
+          continue
         }
-        matched = true
-        break
       }
     }
 
-    if (!matched) {
-      if (/^(about|bio|biography|information):\s*/i.test(line)) {
-        const cleaned = line.replace(/^(about|bio|biography|information):\s*/i, '').trim()
-        if (cleaned) textLines.push(cleaned)
-      } else {
-        textLines.push(line)
-      }
+    if (/^(about|bio|biography|information):\s*/i.test(line)) {
+      const cleaned = line.replace(/^(about|bio|biography|information):\s*/i, '').trim()
+      if (cleaned) textLines.push(cleaned)
+    } else {
+      textLines.push(line)
     }
   }
 
