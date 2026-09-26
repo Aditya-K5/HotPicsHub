@@ -602,6 +602,17 @@ export function ExploreApp({
     return allCurrentImages.slice(0, visibleCount)
   }, [allCurrentImages, visibleCount])
 
+  // Group rendered images into stable batches of INITIAL_BATCH_SIZE (24 images).
+  // Each batch renders in its own CSS multi-column container so that as more
+  // images load on scroll, existing columns never re-flow or rearrange.
+  const imageBatches = useMemo(() => {
+    const batches: GalleryImage[][] = []
+    for (let i = 0; i < renderedImages.length; i += INITIAL_BATCH_SIZE) {
+      batches.push(renderedImages.slice(i, i + INITIAL_BATCH_SIZE))
+    }
+    return batches
+  }, [renderedImages, INITIAL_BATCH_SIZE])
+
   const hasMoreImages = visibleCount < allCurrentImages.length
   const sentinelRef = useRef<HTMLDivElement>(null)
 
@@ -729,12 +740,10 @@ export function ExploreApp({
         recordSearchClick(image.id, query.trim()).catch(() => { })
       }
     } else if (personalizedFeed) {
-      setGuestProfile((current) =>
-        recordGuestInteraction(
-          image,
-          query.trim() ? 'search_click' : 'view',
-          current ?? readGuestProfile()
-        )
+      recordGuestInteraction(
+        image,
+        query.trim() ? 'search_click' : 'view',
+        readGuestProfile()
       )
     }
   }
@@ -802,9 +811,7 @@ export function ExploreApp({
     } else if (!isLoggedIn && personalizedFeed && image.id) {
       const fullImage = displayedRef.current.find((item) => item.id === image.id)
       if (fullImage) {
-        setGuestProfile((current) =>
-          recordGuestInteraction(fullImage, 'download', current ?? readGuestProfile())
-        )
+        recordGuestInteraction(fullImage, 'download', readGuestProfile())
       }
     }
   }
@@ -1204,123 +1211,131 @@ export function ExploreApp({
                 {searching ? (
                   <ImageGridSkeleton count={12} />
                 ) : (
-                  <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4 touch-pan-y">
-                    {renderedImages.map((image, idx) => {
-                      const isAboveTheFold = idx < 4
-                      const itemAspectRatio = image.width && image.height
-                        ? `${image.width} / ${image.height}`
-                        : image.ratio === 'aspect-[4/3]'
-                          ? '4 / 3'
-                          : '3 / 4'
-                      const descriptiveAlt = formatImageAltText({
-                        altText: image.alt_text,
-                        title: image.title,
-                        modelName: image.model_name,
-                        categoryName: image.category,
-                        celebrityName: image.celebrity_name,
-                        creatorName: image.creator_name,
-                        id: image.id,
-                      })
+                  <div ref={galleryRef}>
+                    {imageBatches.map((batch, batchIdx) => (
+                      <div
+                        key={batchIdx}
+                        className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4 touch-pan-y"
+                      >
+                        {batch.map((image, idxWithinBatch) => {
+                          const idx = batchIdx * INITIAL_BATCH_SIZE + idxWithinBatch
+                          const isAboveTheFold = idx < 4
+                          const itemAspectRatio = image.width && image.height
+                            ? `${image.width} / ${image.height}`
+                            : image.ratio === 'aspect-[4/3]'
+                              ? '4 / 3'
+                              : '3 / 4'
+                          const descriptiveAlt = formatImageAltText({
+                            altText: image.alt_text,
+                            title: image.title,
+                            modelName: image.model_name,
+                            categoryName: image.category,
+                            celebrityName: image.celebrity_name,
+                            creatorName: image.creator_name,
+                            id: image.id,
+                          })
 
-                      return (
-                        <article
-                          key={image.id}
-                          data-idx={idx}
-                          data-image-id={image.id}
-                          data-recommended={image.is_recommended ? 'true' : 'false'}
-                          className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${!isAboveTheFold ? 'gallery-card-deferred' : ''
-                            }`}
-                          style={{
-                            contain: 'paint layout',
-                          }}
-                        >
-                          <Link
-                            href={`/photo/${image.id}`}
-                            onClick={(event) => {
-                              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
-                                return
-                              }
-                              event.preventDefault()
-                              handleOpenImage(image)
-                            }}
-                            aria-label={`View ${descriptiveAlt}`}
-                            title={descriptiveAlt}
-                            className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
-                            style={{ aspectRatio: itemAspectRatio }}
-                          >
-                            <CldImage
-                              src={image.src}
-                              alt={descriptiveAlt}
-                              width={image.width || 600}
-                              height={image.height || 800}
-                              sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-                              className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-                              priority={idx < 2}
-                              loading={isAboveTheFold ? 'eager' : 'lazy'}
-                            />
-                          </Link>
-                          <button
-                            onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
-                            aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
-                            className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 focus-visible:opacity-100 ${favorites.includes(image.id)
-                              ? 'text-destructive opacity-100'
-                              : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
-                              }`}
-                          >
-                            <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
-                          </button>
-                          {/* Instagram-style favorite counter + contextual model & category links */}
-                          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
-                            <FavoriteCountBadge
-                              count={favoriteCounts[image.id] ?? 0}
-                              className="pointer-events-auto"
-                            />
-                            {(image.model_name || image.celebrity_name || image.creator_name || image.category) && (
-                              <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
-                                {image.celebrity_name && image.celebrity_slug && (
-                                  <Link
-                                    href={`/celebrity/${image.celebrity_slug}`}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 md:bg-amber-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-400 md:text-amber-500 hover:bg-amber-500/20 transition border border-amber-500/30 truncate max-w-[72px] sm:max-w-[100px]"
-                                  >
-                                    <Sparkles className="size-2.5 shrink-0" />
-                                    <span className="truncate">{image.celebrity_name}</span>
-                                  </Link>
-                                )}
-                                {image.creator_name && image.creator_slug && (
-                                  <Link
-                                    href={`/creator/${image.creator_slug}`}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="inline-flex items-center gap-1 rounded-md bg-pink-500/20 md:bg-pink-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-pink-400 hover:bg-pink-500/20 transition border border-pink-500/30 truncate max-w-[72px] sm:max-w-[100px]"
-                                  >
-                                    <Video className="size-2.5 shrink-0" />
-                                    <span className="truncate">{image.creator_name}</span>
-                                  </Link>
-                                )}
-                                {image.model_name && image.model_slug && (
-                                  <Link
-                                    href={`/models/${image.model_slug}`}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
-                                  >
-                                    {image.model_name}
-                                  </Link>
-                                )}
-                                {image.category && image.category_slug && (
-                                  <Link
-                                    href={`/categories/${image.category_slug}`}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="hidden sm:inline-block rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-background transition border border-border/50 truncate max-w-[85px]"
-                                  >
-                                    {image.category}
-                                  </Link>
+                          return (
+                            <article
+                              key={image.id}
+                              data-idx={idx}
+                              data-image-id={image.id}
+                              data-recommended={image.is_recommended ? 'true' : 'false'}
+                              className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${!isAboveTheFold ? 'gallery-card-deferred' : ''
+                                }`}
+                              style={{
+                                contain: 'paint layout',
+                              }}
+                            >
+                              <Link
+                                href={`/photo/${image.id}`}
+                                onClick={(event) => {
+                                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
+                                    return
+                                  }
+                                  event.preventDefault()
+                                  handleOpenImage(image)
+                                }}
+                                aria-label={`View ${descriptiveAlt}`}
+                                title={descriptiveAlt}
+                                className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
+                                style={{ aspectRatio: itemAspectRatio }}
+                              >
+                                <CldImage
+                                  src={image.src}
+                                  alt={descriptiveAlt}
+                                  width={image.width || 600}
+                                  height={image.height || 800}
+                                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                                  className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                                  priority={idx < 2}
+                                  loading={isAboveTheFold ? 'eager' : 'lazy'}
+                                />
+                              </Link>
+                              <button
+                                onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
+                                aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
+                                className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 focus-visible:opacity-100 ${favorites.includes(image.id)
+                                  ? 'text-destructive opacity-100'
+                                  : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
+                                  }`}
+                              >
+                                <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
+                              </button>
+                              {/* Instagram-style favorite counter + contextual model & category links */}
+                              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
+                                <FavoriteCountBadge
+                                  count={favoriteCounts[image.id] ?? 0}
+                                  className="pointer-events-auto"
+                                />
+                                {(image.model_name || image.celebrity_name || image.creator_name || image.category) && (
+                                  <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
+                                    {image.celebrity_name && image.celebrity_slug && (
+                                      <Link
+                                        href={`/celebrity/${image.celebrity_slug}`}
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 md:bg-amber-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-400 md:text-amber-500 hover:bg-amber-500/20 transition border border-amber-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                                      >
+                                        <Sparkles className="size-2.5 shrink-0" />
+                                        <span className="truncate">{image.celebrity_name}</span>
+                                      </Link>
+                                    )}
+                                    {image.creator_name && image.creator_slug && (
+                                      <Link
+                                        href={`/creator/${image.creator_slug}`}
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="inline-flex items-center gap-1 rounded-md bg-pink-500/20 md:bg-pink-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-pink-400 hover:bg-pink-500/20 transition border border-pink-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                                      >
+                                        <Video className="size-2.5 shrink-0" />
+                                        <span className="truncate">{image.creator_name}</span>
+                                      </Link>
+                                    )}
+                                    {image.model_name && image.model_slug && (
+                                      <Link
+                                        href={`/models/${image.model_slug}`}
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
+                                      >
+                                        {image.model_name}
+                                      </Link>
+                                    )}
+                                    {image.category && image.category_slug && (
+                                      <Link
+                                        href={`/categories/${image.category_slug}`}
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="hidden sm:inline-block rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-background transition border border-border/50 truncate max-w-[85px]"
+                                      >
+                                        {image.category}
+                                      </Link>
+                                    )}
+                                  </div>
                                 )}
                               </div>
-                            )}
-                          </div>
-                        </article>
-                      )
-                    })}
+                            </article>
+                          )
+                        })}
+                      </div>
+                    ))}
                   </div>
                 )}
 
@@ -1426,9 +1441,7 @@ export function ExploreApp({
             if (isLoggedIn) {
               queueEvent({ image_id: image.id, event_type: 'view' })
             } else if (personalizedFeed) {
-              setGuestProfile((current) =>
-                recordGuestInteraction(image, 'view', current ?? readGuestProfile())
-              )
+              recordGuestInteraction(image, 'view', readGuestProfile())
             }
           }}
           onClose={closeViewer}

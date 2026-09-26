@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { Heart, ImageOff, Loader2, Shuffle } from 'lucide-react'
 import { shuffleArray } from '@/lib/utils'
 import { toast } from 'sonner'
@@ -61,6 +61,15 @@ export function ModelGallery({
   // "Surprise Me" shuffle state
   const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
   const renderedImages = shuffledImages ?? images
+
+  const BATCH_SIZE = 24
+  const imageBatches = useMemo(() => {
+    const batches: GalleryImage[][] = []
+    for (let i = 0; i < renderedImages.length; i += BATCH_SIZE) {
+      batches.push(renderedImages.slice(i, i + BATCH_SIZE))
+    }
+    return batches
+  }, [renderedImages])
 
   function handleSurpriseMe() {
     setShuffledImages(shuffleArray(images))
@@ -225,62 +234,70 @@ export function ModelGallery({
       </div>
 
       {/* Masonry gallery — identical to ExploreApp */}
-      <div ref={galleryRef} className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4 touch-pan-y">
-        {renderedImages.map((image, idx) => {
-          const isAboveTheFold = idx < 4
-          const itemAspectRatio = image.width && image.height
-            ? `${image.width} / ${image.height}`
-            : image.ratio === 'aspect-[4/3]'
-            ? '4 / 3'
-            : '3 / 4'
+      <div ref={galleryRef}>
+        {imageBatches.map((batch, batchIdx) => (
+          <div
+            key={batchIdx}
+            className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4 touch-pan-y"
+          >
+            {batch.map((image, idxWithinBatch) => {
+              const idx = batchIdx * BATCH_SIZE + idxWithinBatch
+              const isAboveTheFold = idx < 4
+              const itemAspectRatio = image.width && image.height
+                ? `${image.width} / ${image.height}`
+                : image.ratio === 'aspect-[4/3]'
+                ? '4 / 3'
+                : '3 / 4'
 
-          return (
-            <article
-              key={image.id}
-              data-idx={idx}
-              className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${
-                !isAboveTheFold ? 'gallery-card-deferred' : ''
-              }`}
-              style={{
-                contain: 'paint layout',
-              }}
-            >
-              <button
-                onClick={() => handleOpenImage(image)}
-                aria-label={`View ${image.alt_text || image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} nude photo #${idx + 1}`}`}
-                className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
-                style={{ aspectRatio: itemAspectRatio }}
-              >
-                <CldImage
-                  src={image.src}
-                  alt={image.alt_text || image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} Nude Sex Photo #${idx + 1}`}
-                  width={image.width || 600}
-                  height={image.height || 800}
-                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-                  className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-                  priority={idx < 2}
-                  loading={isAboveTheFold ? 'eager' : 'lazy'}
-                />
-              </button>
-              <button
-                onClick={(e) => { e.stopPropagation(); handleToggleFavorite(image.id) }}
-                aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
-                className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 ${
-                  favorites.includes(image.id)
-                    ? 'text-destructive opacity-100'
-                    : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
-                }`}
-              >
-                <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
-              </button>
-              {/* Instagram-style favorite counter */}
-              <FavoriteCountBadge
-                count={favoriteCounts[image.id] ?? 0}
-                className="absolute bottom-3 left-3"
-              />
-            </article>
-          )
-        })}
+              return (
+                <article
+                  key={image.id}
+                  data-idx={idx}
+                  className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${
+                    !isAboveTheFold ? 'gallery-card-deferred' : ''
+                  }`}
+                  style={{
+                    contain: 'paint layout',
+                  }}
+                >
+                  <button
+                    onClick={() => handleOpenImage(image)}
+                    aria-label={`View ${image.alt_text || image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} nude photo #${idx + 1}`}`}
+                    className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
+                    style={{ aspectRatio: itemAspectRatio }}
+                  >
+                    <CldImage
+                      src={image.src}
+                      alt={image.alt_text || image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} Nude Sex Photo #${idx + 1}`}
+                      width={image.width || 600}
+                      height={image.height || 800}
+                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                      className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                      priority={idx < 2}
+                      loading={isAboveTheFold ? 'eager' : 'lazy'}
+                    />
+                  </button>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); handleToggleFavorite(image.id) }}
+                    aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
+                    className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 ${
+                      favorites.includes(image.id)
+                        ? 'text-destructive opacity-100'
+                        : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
+                    }`}
+                  >
+                    <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
+                  </button>
+                  {/* Instagram-style favorite counter */}
+                  <FavoriteCountBadge
+                    count={favoriteCounts[image.id] ?? 0}
+                    className="absolute bottom-3 left-3"
+                  />
+                </article>
+              )
+            })}
+          </div>
+        ))}
       </div>
 
       {/* Empty state */}
