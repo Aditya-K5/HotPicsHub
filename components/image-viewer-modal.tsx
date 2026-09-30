@@ -19,8 +19,6 @@ import { CldImage } from 'next-cloudinary'
 import { DotsRing } from '@/components/dots-ring'
 import { formatFavoriteCount } from '@/components/favorite-count-badge'
 import { toast } from 'sonner'
-import { useDwellTracker } from '@/lib/hooks/use-dwell-tracker'
-import { queueEvent } from '@/lib/event-buffer'
 import { useRelatedImages } from '@/lib/queries'
 
 export type ViewerImage = {
@@ -433,82 +431,20 @@ export function ImageViewerModal({
       .then(() => {
         setCopied(true)
         setTimeout(() => setCopied(false), 1600)
-        // Record share event for the recommendation system (spec §1c: weight 0.6)
-        if (isLoggedIn && image.id) {
-          queueEvent({ image_id: image.id, event_type: 'share' })
-        }
       })
       .catch(() => toast.error('Could not copy the link'))
   }
-
-  // ---------------------------------------------------------------------------
-  // Dwell time tracking
-  // ---------------------------------------------------------------------------
-  useDwellTracker(image?.id, isLoggedIn)
-
-  // ---------------------------------------------------------------------------
-  // Skip detection: track rapid navigation (<2s = implicit skip signal)
-  // ---------------------------------------------------------------------------
-  const lastNavTime = useRef<number>(Date.now())
-  const previousImageId = useRef<string | null>(image?.id ?? null)
-  useEffect(() => {
-    const now = Date.now()
-    const elapsed = now - lastNavTime.current
-    // If the user moved away from the previous image in <2s, record a skip
-    if (
-      previousImageId.current !== image?.id &&
-      elapsed < 2000 &&
-      elapsed > 100 &&
-      isLoggedIn &&
-      previousImageId.current
-    ) {
-      queueEvent({ image_id: previousImageId.current, event_type: 'skip' })
-    }
-    previousImageId.current = image?.id ?? null
-    lastNavTime.current = now
-  }, [image?.id, isLoggedIn])
 
   // ---------------------------------------------------------------------------
   // "More Like This" — cached via React Query with fallback
   // ---------------------------------------------------------------------------
   const { data: relatedData, isLoading: relatedLoading } = useRelatedImages(
     image?.id,
-    48,
-    recommendationScope ?? (isLoggedIn ? 'authenticated' : 'anonymous')
+    48
   )
   const related: ViewerImage[] = (relatedData && relatedData.length > 0)
     ? relatedData
     : (relatedLoading ? [] : getRelated(images, currentIndex))
-  const relatedImpressedIds = useRef(new Set<string>())
-
-  useEffect(() => {
-    if (!isLoggedIn || !relatedPanelRef.current || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting || entry.intersectionRatio < 0.6) continue
-          const element = entry.target as HTMLElement
-          const imageId = element.dataset.relatedImageId
-          if (!imageId || relatedImpressedIds.current.has(imageId)) continue
-          relatedImpressedIds.current.add(imageId)
-          queueEvent({
-            image_id: imageId,
-            event_type: 'impression',
-            payload: {
-              surface: 'more_like_this',
-              position: Number(element.dataset.relatedPosition ?? 0),
-            },
-          })
-          observer.unobserve(element)
-        }
-      },
-      { threshold: 0.6 }
-    )
-    relatedPanelRef.current
-      .querySelectorAll<HTMLElement>('[data-related-image-id]')
-      .forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
-  }, [isLoggedIn, related])
 
   // ---------------------------------------------------------------------------
   // Render
@@ -598,11 +534,6 @@ export function ImageViewerModal({
             onClick={() => {
               const photoUrl = typeof window !== 'undefined' ? `${window.location.origin}/photo/${image.id}` : ''
               navigator.share?.({ title: image.title, url: photoUrl })
-                .then(() => {
-                  if (isLoggedIn && image.id) {
-                    queueEvent({ image_id: image.id, event_type: 'share' })
-                  }
-                })
                 .catch(() => {})
             }}
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
@@ -850,9 +781,6 @@ export function ImageViewerModal({
                         if (relIdx >= 0) {
                           goTo(relIdx)
                           return
-                        }
-                        if (isLoggedIn) {
-                          queueEvent({ image_id: rel.id, event_type: 'view' })
                         }
                         window.location.assign(`/photo/${rel.id}`)
                       }}

@@ -15,7 +15,6 @@ import { Footer } from '@/components/footer'
 import {
   toggleFavorite,
   incrementViewCount,
-  recordSearchClick,
   recordSearchQuery,
   getSearchHistory,
   deleteSearchHistoryItem,
@@ -29,16 +28,8 @@ import { CldImage } from 'next-cloudinary'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { shuffleArray, distributeIntoColumns, heightRatio } from '@/lib/utils'
-import { queueEvent } from '@/lib/event-buffer'
 import { useColumnCount } from '@/lib/hooks/use-column-count'
-import { mergePersonalizedFeed } from '@/lib/recommendation/feed-merge'
-import { useSearchSuggestions, useRecommendations } from '@/lib/queries'
-import {
-  personalizeGuestFeed,
-  readGuestProfile,
-  recordGuestInteraction,
-  type GuestProfile,
-} from '@/lib/recommendation/guest-profile'
+import { useSearchSuggestions } from '@/lib/queries'
 
 export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
 
@@ -119,14 +110,9 @@ export function ExploreApp({
   initialShowFavorites?: boolean;
   isLoggedIn?: boolean;
   isAdmin?: boolean;
-  /** Seamlessly interleave personalized recommendations into the feed
-   *  (no separate "For You" section). Only enable on the unscoped home
-   *  feed — category/model pages keep their scoped galleries.
-   *  Pass `false` when the server already ranked the first page (see
-   *  `getPersonalizedFirstPage`): re-ranking an already-personalized HTML
-   *  payload is exactly the post-hydration reflow this avoids. */
+  /** @deprecated Recommendation system removed */
   personalizedFeed?: boolean;
-  /** Isolates the browser recommendation cache across account switches. */
+  /** @deprecated Recommendation system removed */
   recommendationUserId?: string;
   /** Rendered above the gallery (e.g. model/category header) */
   headerContent?: React.ReactNode;
@@ -147,7 +133,6 @@ export function ExploreApp({
   const [category, setCategory] = useState('')
   const [favorites, setFavorites] = useState<string[]>(initialFavorites)
   const [showFavorites, setShowFavorites] = useState(initialShowFavorites)
-  const [guestProfile, setGuestProfile] = useState<GuestProfile | null>(null)
   const [sortBy, setSortBy] = useState<SortOption>('newest')
   const [sortOpen, setSortOpen] = useState(false)
   const sortDropdownRef = useRef<HTMLDivElement>(null)
@@ -166,55 +151,15 @@ export function ExploreApp({
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  useEffect(() => {
-    if (!isLoggedIn && personalizedFeed) setGuestProfile(readGuestProfile())
-  }, [isLoggedIn, personalizedFeed])
-
   // Search results from the server (null = use client-side filter)
   const [searchResults, setSearchResults] = useState<GalleryImage[] | null>(null)
   const [searching, setSearching] = useState(false)
   const searchSeq = useRef(0)
 
-  // Seamless personalized recommendations (home feed). Fetched once and merged
-  // into the masonry grid — there is no separate "For You" section. Best-effort:
-  // the feed works without them.
-  //
-  // Guests are excluded deliberately: `/api/recommendations` answers an
-  // anonymous caller with the trending fallback, which is a subset of the
-  // organic feed — the request could only ever waste a round trip.
-  const { data: recData } = useRecommendations({
-    limit: 24,
-    enabled: Boolean(personalizedFeed) && isLoggedIn,
-    scope: recommendationUserId,
-  })
-  const recommendations: GalleryImage[] = useMemo(() => {
-    if (!recData || !Array.isArray(recData)) return []
-    return recData.map((img) => ({
-      id: img.id,
-      title: img.title ?? '',
-      category: img.category ?? 'Uncategorized',
-      src: img.src,
-      ratio: img.ratio ?? 'aspect-[3/4]',
-      width: img.width,
-      height: img.height,
-      favorites_count: img.favorites_count ?? 0,
-      views: (img as any).views ?? 0,
-      created_at: (img as any).created_at,
-      category_slug: img.category_slug,
-      model_name: img.model_name,
-      model_slug: img.model_slug,
-      celebrity_name: img.celebrity_name,
-      celebrity_slug: img.celebrity_slug,
-      creator_name: img.creator_name,
-      creator_slug: img.creator_slug,
-      is_recommended: img.is_recommended,
-    }))
-  }, [recData])
-
   // Realtime favorite counters (Instagram-style like count per image)
   const allImages = useMemo(
-    () => [...initialImages, ...(searchResults ?? []), ...recommendations],
-    [initialImages, searchResults, recommendations]
+    () => [...initialImages, ...(searchResults ?? [])],
+    [initialImages, searchResults]
   )
   const {
     counts: favoriteCounts,
@@ -601,13 +546,7 @@ export function ExploreApp({
       })
     }
 
-    if (!isLoggedIn && guestProfile) {
-      return personalizeGuestFeed(base, guestProfile)
-    }
-
-    if (recommendations.length === 0) return base
-
-    return mergePersonalizedFeed(base, recommendations)
+    return base
   }, [
     query,
     searchResults,
@@ -616,10 +555,6 @@ export function ExploreApp({
     favorites,
     visibleImages,
     sortBy,
-    personalizedFeed,
-    recommendations,
-    isLoggedIn,
-    guestProfile,
   ])
 
   useEffect(() => {
@@ -705,41 +640,7 @@ export function ExploreApp({
     return () => observer.disconnect()
   }, [hasMoreImages, allCurrentImages.length])
 
-  const impressedIdsRef = useRef(new Set<string>())
 
-  // Measure exposure, not API delivery. A recommendation becomes an
-  // impression only after most of its card is visible in the viewport.
-  useEffect(() => {
-    if (!isLoggedIn || !galleryRef.current || typeof IntersectionObserver === 'undefined') return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting || entry.intersectionRatio < 0.6) continue
-          const element = entry.target as HTMLElement
-          const imageId = element.dataset.imageId
-          if (!imageId || impressedIdsRef.current.has(imageId)) continue
-          impressedIdsRef.current.add(imageId)
-          queueEvent({
-            image_id: imageId,
-            event_type: 'impression',
-            payload: {
-              surface: 'for_you',
-              position: Number(element.dataset.idx ?? 0),
-            },
-          })
-          observer.unobserve(element)
-        }
-      },
-      { threshold: 0.6 }
-    )
-
-    const cards = galleryRef.current.querySelectorAll<HTMLElement>(
-      'article[data-recommended="true"]'
-    )
-    cards.forEach((card) => observer.observe(card))
-    return () => observer.disconnect()
-  }, [isLoggedIn, renderedImages])
 
   function handleSurpriseMe() {
     setShuffledImages(shuffleArray(displayed))
@@ -798,23 +699,7 @@ export function ExploreApp({
 
     await incrementViewCount(image.id)
 
-    // Record view event for the recommendation system
-    if (isLoggedIn) {
-      queueEvent({ image_id: image.id, event_type: 'view' })
 
-      // Record search → click for the recommendation system's short-term
-      // intent profile (7-day window, spec §1b). Fire-and-forget — the
-      // server action never throws into the UI flow.
-      if (query.trim()) {
-        recordSearchClick(image.id, query.trim()).catch(() => { })
-      }
-    } else if (personalizedFeed) {
-      recordGuestInteraction(
-        image,
-        query.trim() ? 'search_click' : 'view',
-        readGuestProfile()
-      )
-    }
   }
 
   async function handleToggleFavorite(id: string) {
@@ -850,10 +735,7 @@ export function ExploreApp({
       setFavoriteCount(id, res.favoritesCount)
     }
 
-    // Record favorite event for the recommendation system
-    if (isLoggedIn) {
-      queueEvent({ image_id: id, event_type: wasFavorited ? 'unfavorite' : 'favorite' })
-    }
+
   }
 
   async function handleDownload(image: { id?: string; src: string; title?: string }) {
@@ -874,15 +756,7 @@ export function ExploreApp({
       window.open(image.src, '_blank')
     }
 
-    // Record download event for the recommendation system
-    if (isLoggedIn && image.id) {
-      queueEvent({ image_id: image.id, event_type: 'download' })
-    } else if (!isLoggedIn && personalizedFeed && image.id) {
-      const fullImage = displayedRef.current.find((item) => item.id === image.id)
-      if (fullImage) {
-        recordGuestInteraction(fullImage, 'download', readGuestProfile())
-      }
-    }
+
   }
 
 
@@ -1386,7 +1260,6 @@ export function ExploreApp({
                               key={image.id}
                               data-idx={idx}
                               data-image-id={image.id}
-                              data-recommended={image.is_recommended ? 'true' : 'false'}
                               className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${!isAboveTheFold ? 'gallery-card-deferred' : ''
                                 }`}
                               style={{
@@ -1584,17 +1457,11 @@ export function ExploreApp({
             }
             if (!image) return
             await incrementViewCount(image.id)
-            if (isLoggedIn) {
-              queueEvent({ image_id: image.id, event_type: 'view' })
-            } else if (personalizedFeed) {
-              recordGuestInteraction(image, 'view', readGuestProfile())
-            }
           }}
           onClose={closeViewer}
           favorites={favorites}
           favoriteCounts={favoriteCounts}
           isLoggedIn={isLoggedIn}
-          recommendationScope={recommendationUserId}
           onToggleFavorite={handleToggleFavorite}
           onDownload={handleDownload}
           isClosing={viewerClosing}

@@ -474,53 +474,10 @@ export async function toggleFavorite(imageId: string) {
 // ===========================================================================
 
 /**
- * Record a dwell event directly from the server (spec §10).
- *
- * The client normally reports dwell time in batches via /api/events
- * (see lib/hooks/use-dwell-tracker.ts + lib/event-buffer.ts); this action
- * is the direct server-side path for callers that already have a server
- * round-trip in flight.
+ * Record a dwell event (no-op since recommendation system was removed).
  */
-export async function reportDwell(imageId: string, dwellMs: number) {
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) {
-      return { error: 'Must be logged in' }
-    }
-    if (!imageId || typeof dwellMs !== 'number' || Number.isNaN(dwellMs)) {
-      return { error: 'Invalid dwell payload' }
-    }
-
-    // Mirrors the spec's dwell lifecycle: minimum 2s to be meaningful,
-    // capped at 30s so idling provides no extra signal
-    const MIN_DWELL_MS = 2_000
-    const MAX_DWELL_MS = 30_000
-    const capped = Math.min(Math.max(0, Math.round(dwellMs)), MAX_DWELL_MS)
-    if (capped < MIN_DWELL_MS) {
-      return { success: true, skipped: true }
-    }
-
-    const adminClient = await createAdminClient()
-    const { error } = await adminClient.from('user_events').insert({
-      event_key: randomUUID(),
-      user_id: user.id,
-      image_id: imageId,
-      event_type: 'dwell',
-      payload: { dwell_ms: capped },
-    })
-
-    if (error) throw new Error(error.message)
-    await adminClient
-      .from('profiles')
-      .update({ profile_updated_at: null })
-      .eq('id', user.id)
-    await invalidateTags([CACHE_TAG.personalizedFeed(user.id)])
-    return { success: true }
-  } catch (error: any) {
-    console.error('Failed to record dwell:', error)
-    return { error: error.message }
-  }
+export async function reportDwell(_imageId: string, _dwellMs: number) {
+  return { success: true, skipped: true }
 }
 
 export async function incrementViewCount(imageId: string) {
@@ -562,110 +519,17 @@ export async function incrementViewCount(imageId: string) {
 }
 
 /**
- * Record a search → click pair (spec §1b, §10).
- *
- * Writes both the structured search event (short-term intent, 7-day window,
- * read by rebuild_user_profile) and the corresponding search_click
- * engagement event used by the long-term profile builder.
+ * Record a search click (no-op since recommendation system was removed).
  */
-export async function recordSearchClick(imageId: string, query: string) {
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) {
-      return { error: 'Must be logged in' }
-    }
-
-    const trimmed = (query ?? '').trim().slice(0, 200)
-    if (!trimmed || !imageId) {
-      return { error: 'Missing query or image' }
-    }
-
-    const adminClient = await createAdminClient()
-
-    // Short-term intent (7-day sliding window)
-    const { error: searchError } = await adminClient
-      .from('search_events')
-      .insert({
-        user_id: user.id,
-        query: trimmed,
-        image_id: imageId,
-        clicked: true,
-      })
-    if (searchError) throw new Error(searchError.message)
-
-    // Search intent is a repeatable signal; only network retries share a key.
-    const { error: eventError } = await adminClient.from('user_events').insert({
-      event_key: randomUUID(),
-      user_id: user.id,
-      image_id: imageId,
-      event_type: 'search_click',
-      payload: { query: trimmed },
-    })
-    if (eventError) throw new Error(eventError.message)
-
-    await adminClient
-      .from('profiles')
-      .update({ profile_updated_at: null })
-      .eq('id', user.id)
-    await invalidateTags([CACHE_TAG.personalizedFeed(user.id)])
-
-    return { success: true }
-  } catch (error: any) {
-    console.error('Failed to record search click:', error)
-    return { error: error.message }
-  }
+export async function recordSearchClick(_imageId: string, _query: string) {
+  return { success: true }
 }
 
 /**
- * Privacy control (spec §9): "Reset my recommendations".
- *
- * Deletes all recommendation signals for the current user and clears the
- * cached preference profile. Explicit user data (favorites) is NOT touched.
+ * Reset recommendations (no-op since recommendation system was removed).
  */
 export async function resetRecommendations() {
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) {
-      return { error: 'Must be logged in' }
-    }
-
-    const adminClient = await createAdminClient()
-
-    // Raw engagement events + short-term intent + quality metrics
-    const { error: eventsError } = await adminClient
-      .from('user_events')
-      .delete()
-      .eq('user_id', user.id)
-    if (eventsError) throw new Error(eventsError.message)
-
-    const { error: searchError } = await adminClient
-      .from('search_events')
-      .delete()
-      .eq('user_id', user.id)
-    if (searchError) throw new Error(searchError.message)
-
-    // Impressions are best-effort; failure is non-fatal
-    await adminClient
-      .from('recommendation_impressions')
-      .delete()
-      .eq('user_id', user.id)
-
-    // Clear the cached profile so the next request rebuilds from scratch
-    const { error: profileError } = await adminClient
-      .from('profiles')
-      .update({ recommendation_profile: {}, profile_updated_at: null })
-      .eq('id', user.id)
-    if (profileError) throw new Error(profileError.message)
-
-    await invalidateTags([CACHE_TAG.personalizedFeed(user.id)])
-
-    return { success: true }
-  } catch (error: any) {
-    console.error('Failed to reset recommendations:', error)
-    return { error: error.message }
-  }
+  return { success: true }
 }
 
 /**

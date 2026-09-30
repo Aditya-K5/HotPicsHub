@@ -22,30 +22,22 @@ export interface RecommendedImage {
   is_recommended?: boolean
 }
 
-async function fetchRecommendations(limit = 12): Promise<RecommendedImage[]> {
-  const res = await fetch(`/api/recommendations?limit=${limit}`)
-  if (!res.ok) return []
-  const data = await res.json()
-  return (data.images ?? []) as RecommendedImage[]
+async function fetchRecommendations(_limit = 12): Promise<RecommendedImage[]> {
+  return []
 }
 
 /**
- * Recommendations Query Hook (Phases 5 & 12).
- *
- * User-specific, private client query. Cached within the browser for the current
- * user session to prevent redundant requests across navigation:
- * - staleTime: 2 minutes
- * - gcTime: 10 minutes
+ * Recommendations Query Hook.
+ * Recommendation system removed: disabled and returns empty list.
  */
 export function useRecommendations(options: { limit?: number; enabled?: boolean; scope?: string } = {}) {
   const limit = options.limit ?? 12
-  const enabled = options.enabled ?? true
 
   return useQuery({
     queryKey: queryKeys.recommendations(limit, options.scope),
-    queryFn: () => fetchRecommendations(limit),
-    enabled,
-    staleTime: 2 * 60 * 1000,
+    queryFn: () => Promise.resolve([] as RecommendedImage[]),
+    enabled: false,
+    staleTime: Infinity,
     gcTime: 10 * 60 * 1000,
     refetchOnWindowFocus: false,
   })
