@@ -33,20 +33,22 @@ import { useSearchSuggestions } from '@/lib/queries'
 
 export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
 
-export type SortOption = 'newest' | 'oldest' | 'most_viewed'
+export type SortOption = 'default' | 'newest' | 'oldest' | 'most_viewed'
 
 const SORT_LABELS: Record<SortOption, string> = {
+  default: 'Default',
   newest: 'Newest',
   oldest: 'Oldest',
   most_viewed: 'Most Viewed',
 }
 
 function getUrlSort(): SortOption {
-  if (typeof window === 'undefined') return 'newest'
+  if (typeof window === 'undefined') return 'default'
   const s = new URLSearchParams(window.location.search).get('sort')?.toLowerCase()
   if (s === 'oldest') return 'oldest'
   if (s === 'most_viewed' || s === 'most-viewed' || s === 'views' || s === 'popular') return 'most_viewed'
-  return 'newest'
+  if (s === 'newest') return 'newest'
+  return 'default'
 }
 
 // ---------------------------------------------------------------------------
@@ -133,7 +135,7 @@ export function ExploreApp({
   const [category, setCategory] = useState('')
   const [favorites, setFavorites] = useState<string[]>(initialFavorites)
   const [showFavorites, setShowFavorites] = useState(initialShowFavorites)
-  const [sortBy, setSortBy] = useState<SortOption>('newest')
+  const [sortBy, setSortBy] = useState<SortOption>('default')
   const [sortOpen, setSortOpen] = useState(false)
   const sortDropdownRef = useRef<HTMLDivElement>(null)
 
@@ -381,13 +383,17 @@ export function ExploreApp({
   }
 
   function handleSortChange(newSort: SortOption) {
+    if (newSort === 'default') {
+      // Default button does nothing (does not re-shuffle)
+      setSortBy('default')
+      const url = new URL(window.location.href)
+      url.searchParams.delete('sort')
+      window.history.pushState({}, '', url.toString())
+      return
+    }
     setSortBy(newSort)
     const url = new URL(window.location.href)
-    if (newSort === 'newest') {
-      url.searchParams.delete('sort')
-    } else {
-      url.searchParams.set('sort', newSort)
-    }
+    url.searchParams.set('sort', newSort)
     window.history.pushState({}, '', url.toString())
   }
 
@@ -579,13 +585,40 @@ export function ExploreApp({
 
   // "Surprise Me" shuffle state — null means use the natural `displayed` order
   const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
+  const initialLandingShuffleDone = useRef(false)
+  const lastFilterRef = useRef({ category, query, showFavorites })
 
-  // Reset shuffle whenever the base displayed list changes (new filter/search)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { setShuffledImages(null) }, [displayed])
+  // Run Surprise Me shuffle when landing on site, and keep shuffled for new filters.
+  // The 'Default' button itself does nothing (no re-shuffle).
+  useEffect(() => {
+    const prev = lastFilterRef.current
+    const filterChanged =
+      prev.category !== category ||
+      prev.query !== query ||
+      prev.showFavorites !== showFavorites
+    lastFilterRef.current = { category, query, showFavorites }
+
+    if (!initialLandingShuffleDone.current && sortBy === 'default' && displayed.length > 0) {
+      initialLandingShuffleDone.current = true
+      setShuffledImages(shuffleArray(displayed))
+      return
+    }
+
+    if (filterChanged && sortBy === 'default') {
+      setShuffledImages(shuffleArray(displayed))
+    }
+  }, [category, query, showFavorites, displayed, sortBy])
 
   // Full active image dataset (shuffled or natural order)
-  const allCurrentImages = useMemo(() => shuffledImages ?? displayed, [shuffledImages, displayed])
+  const allCurrentImages = useMemo(() => {
+    if (shuffledImages && sortBy === 'default') {
+      if (showFavorites) {
+        return shuffledImages.filter((img) => favorites.includes(img.id))
+      }
+      return shuffledImages
+    }
+    return displayed
+  }, [shuffledImages, displayed, sortBy, showFavorites, favorites])
 
   // Progressive batch loading: render initial 24 images to avoid saturating Googlebot/mobile network budgets
   const INITIAL_BATCH_SIZE = 24
@@ -643,7 +676,11 @@ export function ExploreApp({
 
 
   function handleSurpriseMe() {
+    setSortBy('default')
     setShuffledImages(shuffleArray(displayed))
+    const url = new URL(window.location.href)
+    url.searchParams.delete('sort')
+    window.history.pushState({}, '', url.toString())
   }
 
   const hasActiveFilters = !!(query || category || showFavorites)
@@ -1120,6 +1157,23 @@ export function ExploreApp({
                             className="absolute right-0 top-full mt-1.5 z-40 w-36 overflow-hidden rounded-xl border border-border/80 bg-popover/95 p-1 shadow-xl backdrop-blur-md animate-in fade-in-0 zoom-in-95"
                             role="listbox"
                           >
+                            <button
+                              type="button"
+                              onClick={() => { handleSortChange('default'); setSortOpen(false); }}
+                              className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition ${
+                                sortBy === 'default'
+                                  ? 'bg-muted text-foreground'
+                                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                              }`}
+                              role="option"
+                              aria-selected={sortBy === 'default'}
+                            >
+                              <div className="flex items-center gap-2">
+                                <Shuffle className="size-3.5 text-purple-400" />
+                                <span>Default</span>
+                              </div>
+                              {sortBy === 'default' && <Check className="size-3.5 text-foreground" />}
+                            </button>
                             <button
                               type="button"
                               onClick={() => { handleSortChange('newest'); setSortOpen(false); }}
