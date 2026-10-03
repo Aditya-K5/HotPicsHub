@@ -29,7 +29,10 @@ type AdminImage = {
   model?: { id: string; name: string; slug: string; thumbnail_url: string | null } | null
   celebrity_id?: string | null
   celebrity?: { id: string; name: string; slug: string; thumbnail_url: string | null } | null
+  /** Uploader's profile id (images.creator_id → profiles). NOT the content creator. */
   creator_id?: string | null
+  /** Content-creator link (images.content_creator_id → creators). */
+  content_creator_id?: string | null
   creator?: { id: string; name: string; slug: string; thumbnail_url: string | null } | null
   image_tags: ImageTagRow[] | null
   is_published: boolean
@@ -146,9 +149,12 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
     const matchesName = (value: string | null | undefined) => (value || '').toLowerCase().includes(q)
 
     const result = images.filter(image => {
-      if (filterModel && image.model_id !== filterModel) return false
-      if (filterCelebrity && image.celebrity_id !== filterCelebrity) return false
-      if (filterCreator && image.creator_id !== filterCreator) return false
+      // Match on the embedded relation id — the same source the dropdowns are
+      // built from. NOTE: images.creator_id is the *uploader's profile id*, so
+      // the content creator lives in the embedded `creator` / content_creator_id.
+      if (filterModel && (image.model?.id ?? image.model_id) !== filterModel) return false
+      if (filterCelebrity && (image.celebrity?.id ?? image.celebrity_id) !== filterCelebrity) return false
+      if (filterCreator && (image.creator?.id ?? image.content_creator_id) !== filterCreator) return false
       if (!q) return true
       return (
         matchesName(image.title) ||
@@ -279,7 +285,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
             model: editModel ? { id: editModel.id, name: editModel.name, slug: editModel.slug, thumbnail_url: editModel.thumbnail_url } : null,
             celebrity_id: editCelebrity?.id || null,
             celebrity: editCelebrity ? { id: editCelebrity.id, name: editCelebrity.name, slug: editCelebrity.slug, thumbnail_url: editCelebrity.thumbnail_url } : null,
-            creator_id: editCreator?.id || null,
+            content_creator_id: editCreator?.id || null,
             creator: editCreator ? { id: editCreator.id, name: editCreator.name, slug: editCreator.slug, thumbnail_url: editCreator.thumbnail_url } : null,
             image_tags: editTags.map(t => ({ tag: t })),
           }
