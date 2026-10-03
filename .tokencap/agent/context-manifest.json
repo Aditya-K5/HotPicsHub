@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-03T14:34:08.864Z",
+  "generatedAt": "2026-10-03T16:39:28.196Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -251,6 +251,10 @@
       "rules.md",
       "risk-map.md",
       "review-rules.md"
+    ],
+    "unclassified:-.tokencap/constitution": [
+      "architecture.md",
+      "rules.md"
     ]
   },
   "files": {

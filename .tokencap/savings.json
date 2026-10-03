@@ -1,25 +1,25 @@
 {
   "baseline": {
-    "tokens": 383253,
-    "dollars": 0.958133
+    "tokens": 385556,
+    "dollars": 0.96389
   },
   "actual": {
-    "tokens": 41955,
-    "dollars": 0.104888
+    "tokens": 42794,
+    "dollars": 0.106985
   },
   "savings": {
-    "tokens": 341298,
-    "dollars": 0.853245,
-    "percent": 89.1
+    "tokens": 342762,
+    "dollars": 0.856905,
+    "percent": 88.9
   },
-  "generatedAt": "2026-10-03T14:34:07.315Z",
+  "generatedAt": "2026-10-03T16:39:27.265Z",
   "profile": "balanced",
   "stats": {
     "version": 2,
-    "runCount": 6,
-    "totalTokensSaved": 1854949,
-    "lastBuildSavings": 341298,
-    "lastBuildAt": "2026-10-03T14:34:07.315Z",
+    "runCount": 7,
+    "totalTokensSaved": 2197711,
+    "lastBuildSavings": 342762,
+    "lastBuildAt": "2026-10-03T16:39:27.265Z",
     "notifiedMilestones": [
       50000,
       100000,
@@ -31,13 +31,13 @@
       1200000,
       1400000,
       1600000,
-      1800000
+      1800000,
+      2000000
     ],
     "newMilestones": [
-      1600000,
-      1800000
+      2000000
     ],
-    "notice": "TokenCap has saved 1,854,949 context tokens across 6 builds.",
+    "notice": "TokenCap has saved 2,197,711 context tokens across 7 builds.",
     "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
     "tokenizerProfile": "tokencap-estimate-v1",
     "runs": [
@@ -92,6 +92,15 @@
         "baselineTokens": 383253,
         "snapshotTokens": 41955,
         "savedTokens": 341298,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-03T16:39:27.265Z",
+        "profile": "balanced",
+        "baselineTokens": 385556,
+        "snapshotTokens": 42794,
+        "savedTokens": 342762,
         "tokenizerProfile": "tokencap-estimate-v1",
         "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
       }

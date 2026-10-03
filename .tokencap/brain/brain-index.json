@@ -164,6 +164,12 @@
     "test/redis-failure-observability.test.ts",
     "test/search-ranking.test.ts"
   ],
+  "config": [
+    "lib/constants/admin-templates.ts",
+    "next-env.d.ts",
+    "next.config.mjs",
+    "postcss.config.mjs"
+  ],
   "database": [
     ".tokencap/constitution/schema-invariants.yaml",
     "components/add-model-modal.tsx",
@@ -204,12 +210,6 @@
     "lib/supabase/unwrap.ts",
     "lib/utils.ts",
     "lib/utils/parse-profile-description.ts"
-  ],
-  "config": [
-    "lib/constants/admin-templates.ts",
-    "next-env.d.ts",
-    "next.config.mjs",
-    "postcss.config.mjs"
   ],
   "recommendation (guest-profile)": [
     "lib/recommendation/guest-profile.ts",

@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-10-03T14:34:10.129Z",
+  "generatedAt": "2026-10-03T16:39:30.110Z",
   "rules": [
     {
       "id": "CONST-API-001",
@@ -610,7 +610,7 @@
         ".tokencap/constitution/compliance-rules.md",
         ".tokencap/constitution/constitution.md",
         ".tokencap/constitution/constitution.yaml",
-        ".tokencap/snapshot.md"
+        "components/add-model-modal.tsx"
       ],
       "relationships": [],
       "manual": false

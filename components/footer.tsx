@@ -134,6 +134,8 @@ export function Footer() {
               <li>
                 <a
                   href={process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-medium text-red-400 hover:text-red-300 transition-colors"
                 >
                   <span>HotPicsHub HD Videos</span>

@@ -10,7 +10,7 @@
 
 > **What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
 
-*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `components/add-model-modal.tsx`
 
 ## 🔴 CONST-COMP-002 — CRITICAL
 

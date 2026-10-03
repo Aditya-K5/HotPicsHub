@@ -82,7 +82,7 @@ function NavItem({
     return (
       <a
         href={href}
-        target="_self"
+        target="_blank"
         rel="noopener noreferrer"
         onClick={onClick}
         title={label}
