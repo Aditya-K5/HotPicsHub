@@ -26,7 +26,9 @@ type GateStatus =
 
 function persistVerification() {
   const secure = typeof window !== 'undefined' && window.location.protocol === 'https:'
-  document.cookie = `${AGE_COOKIE_NAME}=true; path=/; max-age=${AGE_COOKIE_MAX_AGE_SECONDS}; samesite=lax${secure ? '; secure' : ''}`
+  const isHotPicsHub = typeof window !== 'undefined' && window.location.hostname.endsWith('hotpicshub.online')
+  const domainAttr = isHotPicsHub ? '; domain=.hotpicshub.online' : ''
+  document.cookie = `${AGE_COOKIE_NAME}=true; path=/; max-age=${AGE_COOKIE_MAX_AGE_SECONDS}; samesite=lax${secure ? '; secure' : ''}${domainAttr}`
   try {
     window.localStorage.setItem(AGE_COOKIE_NAME, 'true')
   } catch {

@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { Home, Grid3x3, User, Sparkles, Video, Heart, X, Menu, Shield, LogIn, UserPlus } from 'lucide-react'
+import { Home, Grid3x3, User, Sparkles, Video, Heart, X, Menu, Shield, LogIn, UserPlus, Film } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
+
+const VIDEO_SITE_URL = process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'
 
 interface SidebarProps {
   categories?: SidebarCategory[]
@@ -29,6 +31,9 @@ function NavItem({
   active,
   onClick,
   isCollapsed,
+  badge,
+  badgeClassName,
+  external,
 }: {
   href: string
   icon: React.ElementType
@@ -36,30 +41,67 @@ function NavItem({
   active?: boolean
   onClick?: (e: React.MouseEvent) => void
   isCollapsed?: boolean
+  badge?: string
+  badgeClassName?: string
+  external?: boolean
 }) {
+  const isExternal = external || href.startsWith('http')
+  const content = (
+    <>
+      <Icon className={`shrink-0 ${isCollapsed ? 'size-[22px]' : 'size-[18px]'}`} />
+      <span className={`whitespace-nowrap transition-all duration-200 flex items-center justify-between flex-1 ${isCollapsed ? 'opacity-0 w-0 ml-0 hidden' : 'opacity-100 ml-3.5'}`}>
+        <span>{label}</span>
+        {badge && (
+          <span className={`inline-flex items-center rounded px-1.5 py-[1px] text-[9px] font-black uppercase tracking-wider ${badgeClassName || 'bg-red-500/20 text-red-400 border border-red-500/30'}`}>
+            {badge}
+          </span>
+        )}
+      </span>
+      
+      {/* Tooltip for collapsed mode */}
+      {isCollapsed && (
+        <div className="absolute left-[52px] z-50 rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-sm transition-opacity group-hover:opacity-100 pointer-events-none whitespace-nowrap flex items-center gap-1.5">
+          <span>{label}</span>
+          {badge && (
+            <span className="rounded bg-red-600 px-1 py-[1px] text-[8px] font-bold text-white">
+              {badge}
+            </span>
+          )}
+        </div>
+      )}
+    </>
+  )
+
+  const className = `group relative flex items-center rounded-xl py-3 text-[15px] font-medium transition-colors duration-200 overflow-hidden ${
+    active
+      ? 'bg-muted text-foreground'
+      : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+  } ${isCollapsed ? 'w-12 h-12 justify-center px-0 mx-auto' : 'w-full px-4'}`
+
+  if (isExternal) {
+    return (
+      <a
+        href={href}
+        target="_self"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        title={label}
+        className={className}
+      >
+        {content}
+      </a>
+    )
+  }
+
   return (
     <Link
       href={href}
       onClick={onClick}
       title={label}
       aria-current={active ? 'page' : undefined}
-      className={`group relative flex items-center rounded-xl py-3 text-[15px] font-medium transition-colors duration-200 overflow-hidden ${
-        active
-          ? 'bg-muted text-foreground'
-          : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-      } ${isCollapsed ? 'w-12 h-12 justify-center px-0 mx-auto' : 'w-full px-4'}`}
+      className={className}
     >
-      <Icon className={`shrink-0 ${isCollapsed ? 'size-[22px]' : 'size-[18px]'}`} />
-      <span className={`whitespace-nowrap transition-all duration-200 ${isCollapsed ? 'opacity-0 w-0 ml-0 hidden' : 'opacity-100 ml-3.5'}`}>
-        {label}
-      </span>
-      
-      {/* Tooltip for collapsed mode */}
-      {isCollapsed && (
-        <div className="absolute left-[52px] z-50 rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-sm transition-opacity group-hover:opacity-100 pointer-events-none whitespace-nowrap">
-          {label}
-        </div>
-      )}
+      {content}
     </Link>
   )
 }
@@ -83,6 +125,15 @@ export function Sidebar({
           icon={Home}
           label="Home"
           active={activePath === '/'}
+          isCollapsed={isCollapsed}
+        />
+
+        <NavItem
+          href={VIDEO_SITE_URL}
+          icon={Film}
+          label="HD Videos"
+          badge="HD"
+          badgeClassName="bg-red-500/20 text-red-400 border border-red-500/40"
           isCollapsed={isCollapsed}
         />
 
@@ -225,6 +276,15 @@ export function MobileSidebarDrawer({
             icon={Home}
             label="Home"
             active={activePath === '/'}
+            onClick={onClose}
+          />
+
+          <NavItem
+            href={VIDEO_SITE_URL}
+            icon={Film}
+            label="HD Videos"
+            badge="NEW"
+            badgeClassName="bg-red-500/20 text-red-400 border border-red-500/40"
             onClick={onClose}
           />
 

@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye } from 'lucide-react'
+import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye, Film } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -41,6 +41,8 @@ const SORT_LABELS: Record<SortOption, string> = {
   oldest: 'Oldest',
   most_viewed: 'Most Viewed',
 }
+
+const VIDEO_SITE_URL = process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'
 
 function getUrlSort(): SortOption {
   if (typeof window === 'undefined') return 'default'
@@ -1040,6 +1042,19 @@ export function ExploreApp({
             >
               <Search className="size-5" />
             </button>
+
+            {/* Videos Subdomain Redirect Button */}
+            <a
+              href={VIDEO_SITE_URL}
+              title="Watch Free HD Adult Videos on HotPicsHub Videos"
+              className="relative group flex items-center gap-1.5 rounded-full border border-red-500/40 bg-gradient-to-r from-red-600/20 via-pink-600/15 to-red-600/20 px-2.5 py-1.5 sm:px-3 text-xs font-semibold uppercase tracking-wider text-red-300 hover:text-white hover:border-red-400 hover:from-red-600/30 hover:to-pink-600/30 transition-all duration-200 shadow-[0_0_12px_rgba(239,68,68,0.2)] hover:shadow-[0_0_18px_rgba(239,68,68,0.45)]"
+            >
+              <Film className="size-3.5 text-red-500 group-hover:scale-110 transition-transform" />
+              <span className="hidden sm:inline">Videos</span>
+              <span className="rounded bg-red-600 px-1 py-[1px] text-[8px] font-black tracking-normal text-white">
+                HD
+              </span>
+            </a>
 
             {isLoggedIn ? (
               <>
