@@ -1,11 +1,11 @@
 # TokenCap Constitution Engine
-# Generated: 2026-09-26T06:10:13.922Z
+# Generated: 2026-10-03T14:34:10.129Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-09-26T06:10:13.922Z"
-  rule_count: 36
+  generated_at: "2026-10-03T14:34:10.129Z"
+  rule_count: 37
 
   score:
     total:            96
@@ -80,7 +80,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - "components/add-model-modal.tsx"
+        - ".tokencap/snapshot.md"
 
     - id: "CONST-COMP-002"
       category: "Compliance"
@@ -98,7 +98,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - "components/footer.tsx"
+        - ".tokencap/snapshot.md"
 
     - id: "CONST-FLOW-001"
       category: "CriticalFlow"
@@ -361,6 +361,21 @@ constitution:
       source: "nextjs"
       manual: false
       description: |-
+        /api/feedback public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/feedback/route.ts"
+
+    - id: "CONST-API-016"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
         /api/health public response structure must remain backward compatible.
       reason: |-
         Public API endpoints form the contract between this service and its consumers.
@@ -369,7 +384,7 @@ constitution:
       derived_from:
         - "app/api/health/route.ts"
 
-    - id: "CONST-API-016"
+    - id: "CONST-API-017"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -384,7 +399,7 @@ constitution:
       derived_from:
         - "app/api/images/related/route.ts"
 
-    - id: "CONST-API-017"
+    - id: "CONST-API-018"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -399,7 +414,7 @@ constitution:
       derived_from:
         - "app/api/images/route.ts"
 
-    - id: "CONST-API-018"
+    - id: "CONST-API-019"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -414,7 +429,7 @@ constitution:
       derived_from:
         - "app/api/models/route.ts"
 
-    - id: "CONST-API-019"
+    - id: "CONST-API-020"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -429,7 +444,7 @@ constitution:
       derived_from:
         - "app/api/models/[slug]/route.ts"
 
-    - id: "CONST-API-020"
+    - id: "CONST-API-021"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -444,7 +459,7 @@ constitution:
       derived_from:
         - "app/api/recommendations/route.ts"
 
-    - id: "CONST-API-021"
+    - id: "CONST-API-022"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -569,5 +584,5 @@ constitution:
       derived_from:
         - "app/api/auth/login/route.ts"
         - "app/api/auth/register/route.ts"
-        - "app/api/events/route.ts"
+        - "app/api/feedback/route.ts"
         - "lib/cache/index.ts"

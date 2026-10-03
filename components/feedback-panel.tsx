@@ -14,50 +14,13 @@ import { Button } from '@/components/ui/button'
  *   2. "Feedback & suggestion"
  *
  * Submissions are POSTed to /api/feedback, which emails them to the operator.
- * The panel pops open once per browser session (after the age gate is passed)
- * and can always be reopened from the right-edge tab.
+ * The panel only opens when the visitor clicks the right-edge tab.
  */
-
-const PROMPT_SEEN_KEY = 'hph_feedback_prompt_seen'
-const AGE_VERIFIED_KEY = 'age_verified'
-/** Emitted by the AgeGate component once a visitor confirms they are 18+. */
-const AGE_VERIFIED_EVENT = 'hph:age-verified'
 
 const MAX_ADMIN_LENGTH = 1000
 const MAX_FEEDBACK_LENGTH = 4000
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
-
-/** Mirrors AgeGate's persistence (cookie with localStorage fallback). */
-function isAgeVerified(): boolean {
-  if (typeof document === 'undefined') return false
-  const hasCookie = document.cookie
-    .split('; ')
-    .some((entry) => entry === `${AGE_VERIFIED_KEY}=true`)
-  if (hasCookie) return true
-  try {
-    return window.localStorage.getItem(AGE_VERIFIED_KEY) === 'true'
-  } catch {
-    return false
-  }
-}
-
-function hasSeenPrompt(): boolean {
-  try {
-    return window.sessionStorage.getItem(PROMPT_SEEN_KEY) === 'true'
-  } catch {
-    // sessionStorage unavailable (private mode etc.) — fall back to prompting
-    return false
-  }
-}
-
-function markPromptSeen(): void {
-  try {
-    window.sessionStorage.setItem(PROMPT_SEEN_KEY, 'true')
-  } catch {
-    // ignore
-  }
-}
 
 export function FeedbackPanel() {
   const pathname = usePathname()
@@ -68,24 +31,6 @@ export function FeedbackPanel() {
   const [feedback, setFeedback] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const feedbackRef = useRef<HTMLTextAreaElement>(null)
-
-  // Show the survey once per browser session, but only after the age gate has
-  // been cleared so the prompt never appears behind it or before it.
-  useEffect(() => {
-    const openIfEligible = () => {
-      if (hasSeenPrompt()) return
-      markPromptSeen()
-      setOpen(true)
-    }
-
-    if (isAgeVerified()) {
-      openIfEligible()
-      return
-    }
-
-    window.addEventListener(AGE_VERIFIED_EVENT, openIfEligible)
-    return () => window.removeEventListener(AGE_VERIFIED_EVENT, openIfEligible)
-  }, [])
 
   const close = useCallback(() => setOpen(false), [])
 

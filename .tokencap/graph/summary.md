@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 9/26/2026, 11:40:12 AM
+Generated: 10/3/2026, 8:04:07 PM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,17 +8,10 @@ Generated: 9/26/2026, 11:40:12 AM
 
 ## Changed Files
 
-- app/(public)/celebrity/[slug]/page.tsx
-- app/(public)/creator/[slug]/page.tsx
-- app/(public)/models/[slug]/page.tsx
-- components/explore-app.tsx
-- components/image-skeleton.tsx
-- components/model-gallery.tsx
-- components/profile-about-card.tsx
-- lib/hooks/use-column-count.ts
-- lib/utils.ts
-- lib/utils/parse-profile-description.ts
-- scripts/diagnose-masonry.ts
+- .tokencap/constitution/api-contracts.yaml
+- .tokencap/constitution/constitution.yaml
+- components/age-gate.tsx
+- components/feedback-panel.tsx
 
 ## File Relationships
 
@@ -123,10 +116,10 @@ test/search-ranking.test.ts
 
 ## Important Nodes
 
-- lib/hooks/use-column-count.ts — hook *(changed)*
+- lib/hooks/use-column-count.ts — hook
 - lib/hooks/use-dwell-tracker.ts — hook
 - lib/hooks/use-favorite-counts.ts — hook
-- lib/utils/parse-profile-description.ts — utility *(changed)*
+- lib/utils/parse-profile-description.ts — utility
 - test/admin-invalidation-wiring.test.ts — test
 - test/cache-invalidation.test.ts — test
 - test/cache-keys.test.ts — test
@@ -140,9 +133,9 @@ test/search-ranking.test.ts
 - app/(public)/categories/[slug]/page.tsx — route
 - app/(public)/categories/page.tsx — route
 - app/(public)/celebrities/page.tsx — route
-- app/(public)/celebrity/[slug]/page.tsx — route *(changed)*
+- app/(public)/celebrity/[slug]/page.tsx — route
 - app/(public)/celebrity/page.tsx — route
-- app/(public)/creator/[slug]/page.tsx — route *(changed)*
+- app/(public)/creator/[slug]/page.tsx — route
 - app/(public)/creator/page.tsx — route
 - app/(public)/creators/page.tsx — route
 - app/(public)/favorites/page.tsx — route
@@ -176,6 +169,7 @@ test/search-ranking.test.ts
 - app/api/auth/register/route.ts — api
 - app/api/cron/sync-pornhub-ranks/route.ts — api
 - app/api/events/route.ts — api
+- app/api/feedback/route.ts — api
 - app/api/health/route.ts — api
 - app/api/images/related/route.ts — api
 - app/api/images/route.ts — api
@@ -200,7 +194,7 @@ test/search-ranking.test.ts
 - components/admin-images.tsx — component
 - components/admin-pornstar-rank-sync-card.tsx — component
 - components/admin-tags.tsx — component
-- components/age-gate.tsx — component
+- components/age-gate.tsx — component *(changed)*
 - components/auth-form.tsx — component
 - components/bulk-uploader.tsx — component
 - components/celebrity-card.tsx — component
@@ -208,28 +202,31 @@ test/search-ranking.test.ts
 - components/celebrity-grid.tsx — component
 - components/celebrity-management.tsx — component
 - components/celebrity-selector.tsx — component
+- components/celebrity-similar-nav.tsx — component
 - components/cloudinary-uploader.tsx — component
 - components/creator-card.tsx — component
 - components/creator-form.tsx — component
 - components/creator-grid.tsx — component
 - components/creator-management.tsx — component
 - components/creator-selector.tsx — component
+- components/creator-similar-nav.tsx — component
 - components/dots-ring.tsx — component
-- components/explore-app.tsx — component *(changed)*
+- components/explore-app.tsx — component
 - components/favorite-count-badge.tsx — component
+- components/feedback-panel.tsx — component *(changed)*
 - components/footer.tsx — component
-- components/image-skeleton.tsx — component *(changed)*
+- components/image-skeleton.tsx — component
 - components/image-viewer-modal.tsx — component
 - components/model-card.tsx — component
 - components/model-form.tsx — component
-- components/model-gallery.tsx — component *(changed)*
+- components/model-gallery.tsx — component
 - components/model-grid.tsx — component
 - components/model-management.tsx — component
 - components/model-selector.tsx — component
 - components/model-similar-nav.tsx — component
 - components/photo-share-button.tsx — component
 - components/pinch-zoom-image.tsx — component
-- components/profile-about-card.tsx — component *(changed)*
+- components/profile-about-card.tsx — component
 - components/providers/query-provider.tsx — component
 - components/seo/breadcrumbs.tsx — component
 - components/seo/faq-section.tsx — component
@@ -244,7 +241,7 @@ test/search-ranking.test.ts
 - lib/services/search-personalization.ts — service
 - lib/services/search-ranking.ts — service
 - app/(public)/models/[slug]/loading.tsx — database
-- app/(public)/models/[slug]/page.tsx — database *(changed)*
+- app/(public)/models/[slug]/page.tsx — database
 - app/(public)/models/loading.tsx — database
 - app/(public)/models/page.tsx — database
 - app/admin/models/page.tsx — database
@@ -258,16 +255,16 @@ test/search-ranking.test.ts
 
 ## All Scanned Files
 
-Total: 201 JS/TS files scanned.
+Total: 205 JS/TS files scanned.
 
 ### 🛣️ Route (28)
 
 - app/(public)/categories/[slug]/page.tsx
 - app/(public)/categories/page.tsx
 - app/(public)/celebrities/page.tsx
-- app/(public)/celebrity/[slug]/page.tsx *(changed)*
+- app/(public)/celebrity/[slug]/page.tsx
 - app/(public)/celebrity/page.tsx
-- app/(public)/creator/[slug]/page.tsx *(changed)*
+- app/(public)/creator/[slug]/page.tsx
 - app/(public)/creator/page.tsx
 - app/(public)/creators/page.tsx
 - app/(public)/favorites/page.tsx
@@ -291,7 +288,7 @@ Total: 201 JS/TS files scanned.
 - app/feed.xml/route.ts
 - app/layout.tsx
 
-### 🔌 Api (16)
+### 🔌 Api (17)
 
 - app/api/admin/celebrities/[id]/route.ts
 - app/api/admin/celebrities/route.ts
@@ -304,13 +301,14 @@ Total: 201 JS/TS files scanned.
 - app/api/auth/register/route.ts
 - app/api/cron/sync-pornhub-ranks/route.ts
 - app/api/events/route.ts
+- app/api/feedback/route.ts
 - app/api/health/route.ts
 - app/api/images/related/route.ts
 - app/api/images/route.ts
 - app/api/recommendations/route.ts
 - app/api/search/suggestions/route.ts
 
-### 🧩 Component (59)
+### 🧩 Component (62)
 
 - app/(public)/categories/[slug]/loading.tsx
 - app/(public)/categories/loading.tsx
@@ -331,7 +329,7 @@ Total: 201 JS/TS files scanned.
 - components/admin-images.tsx
 - components/admin-pornstar-rank-sync-card.tsx
 - components/admin-tags.tsx
-- components/age-gate.tsx
+- components/age-gate.tsx *(changed)*
 - components/auth-form.tsx
 - components/bulk-uploader.tsx
 - components/celebrity-card.tsx
@@ -339,28 +337,31 @@ Total: 201 JS/TS files scanned.
 - components/celebrity-grid.tsx
 - components/celebrity-management.tsx
 - components/celebrity-selector.tsx
+- components/celebrity-similar-nav.tsx
 - components/cloudinary-uploader.tsx
 - components/creator-card.tsx
 - components/creator-form.tsx
 - components/creator-grid.tsx
 - components/creator-management.tsx
 - components/creator-selector.tsx
+- components/creator-similar-nav.tsx
 - components/dots-ring.tsx
-- components/explore-app.tsx *(changed)*
+- components/explore-app.tsx
 - components/favorite-count-badge.tsx
+- components/feedback-panel.tsx *(changed)*
 - components/footer.tsx
-- components/image-skeleton.tsx *(changed)*
+- components/image-skeleton.tsx
 - components/image-viewer-modal.tsx
 - components/model-card.tsx
 - components/model-form.tsx
-- components/model-gallery.tsx *(changed)*
+- components/model-gallery.tsx
 - components/model-grid.tsx
 - components/model-management.tsx
 - components/model-selector.tsx
 - components/model-similar-nav.tsx
 - components/photo-share-button.tsx
 - components/pinch-zoom-image.tsx
-- components/profile-about-card.tsx *(changed)*
+- components/profile-about-card.tsx
 - components/providers/query-provider.tsx
 - components/seo/breadcrumbs.tsx
 - components/seo/faq-section.tsx
@@ -381,7 +382,7 @@ Total: 201 JS/TS files scanned.
 ### 🗄️ Database (10)
 
 - app/(public)/models/[slug]/loading.tsx
-- app/(public)/models/[slug]/page.tsx *(changed)*
+- app/(public)/models/[slug]/page.tsx
 - app/(public)/models/loading.tsx
 - app/(public)/models/page.tsx
 - app/admin/models/page.tsx
@@ -399,8 +400,8 @@ Total: 201 JS/TS files scanned.
 ### 📄 Unknown (69)
 
 - .github/workflows/sync-pornhub-ranks.yml
-- .tokencap/constitution/api-contracts.yaml
-- .tokencap/constitution/constitution.yaml
+- .tokencap/constitution/api-contracts.yaml *(changed)*
+- .tokencap/constitution/constitution.yaml *(changed)*
 - .tokencap/constitution/schema-invariants.yaml
 - app/manifest.ts
 - app/robots.ts
@@ -447,11 +448,11 @@ Total: 201 JS/TS files scanned.
 - lib/supabase/public.ts
 - lib/supabase/server.ts
 - lib/supabase/unwrap.ts
-- lib/utils.ts *(changed)*
+- lib/utils.ts
 - next-env.d.ts
 - proxy.ts
 - scripts/cron-weekly-sync.ts
-- scripts/diagnose-masonry.ts *(changed)*
+- scripts/diagnose-masonry.ts
 - scripts/diagnose-mobile-scroll.ts
 - scripts/generate-favicons.mjs
 - scripts/indexnow-submit.mjs

@@ -1,22 +1,22 @@
 # TokenCap Notes
 
-<!-- Managed by TokenCap. Generated 2026-09-26T06:10:15.587Z. -->
+<!-- Managed by TokenCap. Generated 2026-10-03T14:34:11.278Z. -->
 
 ## Current Task
 
-Working on `main` with 15 uncommitted files:
-- .gitignore
-- app/(public)/celebrity/[slug]/page.tsx
-- app/(public)/creator/[slug]/page.tsx
-- app/(public)/models/[slug]/page.tsx
-- components/explore-app.tsx
-- components/image-skeleton.tsx
-- components/model-gallery.tsx
-- components/profile-about-card.tsx
-- lib/utils.ts
-- lib/utils/parse-profile-description.ts
-- package.json
-- tsconfig.tsbuildinfo
+Working on `main` with 33 uncommitted files:
+- .tokencap/agent/START_HERE.md
+- .tokencap/agent/agent-pack.md
+- .tokencap/agent/agent.json
+- .tokencap/agent/allowed-context.json
+- .tokencap/agent/architecture.md
+- .tokencap/agent/context-manifest.json
+- .tokencap/agent/model-instructions.md
+- .tokencap/agent/review-rules.md
+- .tokencap/agent/risk-map.md
+- .tokencap/agent/rules.md
+- .tokencap/agent/skills.md
+- .tokencap/agent/tech-stack.md
 
 ## Developer Intent
 
@@ -24,18 +24,29 @@ Not inferred from local repository evidence.
 
 ## Known Issues
 
-- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
 
 ## Recent Commits
 
-- e0a380b feat: add forms, modals, and public profile pages for creators, models, and celebrities
-- 3b17cbd feat: add dynamic profile pages and footer component
-- dc53b2b feat: add model gallery, explore app, and recommendation queries
-- 9178205 feat: add admin dashboard page and explore application component
-- f752674 feat: add tag pages, gallery queries, and tokencap configuration
-- 2f9ae21 feat: add categories page and components for celebrities, creators, and models
-- 63370e0 feat: create ExploreApp component for interactive gallery browsing and search
-- 05eae7c feat: add ExploreApp component for gallery search, filtering, and recommendations
+- b2420f8 feat: add feedback API route and interactive feedback panel component
+- 42d17d6 feat: add AdminImagesLibrary component for managing and filtering images
+- 0e4dad1 feat: add admin image management library and celebrity/creator directory pages and components
+- 6eec3eb feat: add footer component and token cap constitution history file
+- 029c7ae feat: add explore-app component and clean up recommendation system database migration
+- ece0242 feat: add search personalization, recommendations, event tracking, and explore components
+- 027f270 feat: add public gallery pages, data queries, and explore components
+- c7abf38 feat: add public profile pages, UI components, utility hooks, and tokencap configurations
 
 ## Constraints
 

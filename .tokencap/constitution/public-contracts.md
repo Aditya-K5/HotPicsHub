@@ -144,6 +144,16 @@
 
 ## 🟠 CONST-API-015 — HIGH
 
+**/api/feedback public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/feedback/route.ts`
+
+## 🟠 CONST-API-016 — HIGH
+
 **/api/health public response structure must remain backward compatible.**
 
 > **Why:** Public API endpoints form the contract between this service and its consumers.
@@ -152,7 +162,7 @@
 
 *Files:* `app/api/health/route.ts`
 
-## 🟠 CONST-API-016 — HIGH
+## 🟠 CONST-API-017 — HIGH
 
 **/api/images/related public response structure must remain backward compatible.**
 
@@ -162,7 +172,7 @@
 
 *Files:* `app/api/images/related/route.ts`
 
-## 🟠 CONST-API-017 — HIGH
+## 🟠 CONST-API-018 — HIGH
 
 **/api/images public response structure must remain backward compatible.**
 
@@ -172,7 +182,7 @@
 
 *Files:* `app/api/images/route.ts`
 
-## 🟠 CONST-API-018 — HIGH
+## 🟠 CONST-API-019 — HIGH
 
 **/api/models public response structure must remain backward compatible.**
 
@@ -182,7 +192,7 @@
 
 *Files:* `app/api/models/route.ts`
 
-## 🟠 CONST-API-019 — HIGH
+## 🟠 CONST-API-020 — HIGH
 
 **/api/models/[slug] public response structure must remain backward compatible.**
 
@@ -192,7 +202,7 @@
 
 *Files:* `app/api/models/[slug]/route.ts`
 
-## 🟠 CONST-API-020 — HIGH
+## 🟠 CONST-API-021 — HIGH
 
 **/api/recommendations public response structure must remain backward compatible.**
 
@@ -202,7 +212,7 @@
 
 *Files:* `app/api/recommendations/route.ts`
 
-## 🟠 CONST-API-021 — HIGH
+## 🟠 CONST-API-022 — HIGH
 
 **/api/search/suggestions public response structure must remain backward compatible.**
 

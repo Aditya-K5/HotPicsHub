@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-09-26T06:10:12.827Z
+**Generated:** 2026-10-03T14:34:08.861Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -63,7 +63,7 @@ No end-to-end layered dependency chain was verified from the import graph; treat
 
 ## 5. High-Risk Areas
 
-- [HIGH] **Frontend** - HIGH: Frontend contains 67 modules with elevated risk.
+- [HIGH] **Frontend** - HIGH: Frontend contains 70 modules with elevated risk.
 - [HIGH] **Authentication** - HIGH: Authentication controls access to the entire application. Bugs here cause security breaches.
 - [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH: Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk.
 - [HIGH] **Unclassified: app/(public)/models** - HIGH: Unclassified: app/(public)/models contains 1 modules with elevated risk.
@@ -78,7 +78,7 @@ When any of these files change, review ALL files in the group together:
 
 ### [HIGH] Frontend Review Group
 
-Shared dependency chain (67 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (70 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/(public)/categories/[slug]/page.tsx`
 - `app/(public)/categories/page.tsx`
@@ -115,7 +115,7 @@ Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. C
 
 ### [HIGH] API Review Group
 
-Shared dependency chain (19 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (20 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/api/admin/celebrities/[id]/route.ts`
 - `app/api/admin/celebrities/route.ts`

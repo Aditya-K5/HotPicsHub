@@ -85,43 +85,49 @@ CONST-API-014: /api/events public response structure must remain backward compat
   source:     nextjs
   derivedFrom: app/api/events/route.ts
 
-CONST-API-015: /api/health public response structure must remain backward compatible.
+CONST-API-015: /api/feedback public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/feedback/route.ts
+
+CONST-API-016: /api/health public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/health/route.ts
 
-CONST-API-016: /api/images/related public response structure must remain backward compatible.
+CONST-API-017: /api/images/related public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/images/related/route.ts
 
-CONST-API-017: /api/images public response structure must remain backward compatible.
+CONST-API-018: /api/images public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/images/route.ts
 
-CONST-API-018: /api/models public response structure must remain backward compatible.
+CONST-API-019: /api/models public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/models/route.ts
 
-CONST-API-019: /api/models/[slug] public response structure must remain backward compatible.
+CONST-API-020: /api/models/[slug] public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/models/[slug]/route.ts
 
-CONST-API-020: /api/recommendations public response structure must remain backward compatible.
+CONST-API-021: /api/recommendations public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/recommendations/route.ts
 
-CONST-API-021: /api/search/suggestions public response structure must remain backward compatible.
+CONST-API-022: /api/search/suggestions public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs

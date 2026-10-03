@@ -49,6 +49,7 @@
     "app/api/admin/upload/route*",
     "app/api/cron/sync-pornhub-ranks/route*",
     "app/api/events/route*",
+    "app/api/feedback/route*",
     "app/api/health/route*",
     "app/api/images/related/route*",
     "app/api/images/route*",

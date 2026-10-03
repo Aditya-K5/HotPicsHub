@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-09-26T06:10:15.759Z",
+  "generatedAt": "2026-10-03T14:34:11.454Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -115,15 +115,18 @@
         "components/celebrity-grid.tsx",
         "components/celebrity-management.tsx",
         "components/celebrity-selector.tsx",
+        "components/celebrity-similar-nav.tsx",
         "components/cloudinary-uploader.tsx",
         "components/creator-card.tsx",
         "components/creator-form.tsx",
         "components/creator-grid.tsx",
         "components/creator-management.tsx",
         "components/creator-selector.tsx",
+        "components/creator-similar-nav.tsx",
         "components/dots-ring.tsx",
         "components/explore-app.tsx",
         "components/favorite-count-badge.tsx",
+        "components/feedback-panel.tsx",
         "components/footer.tsx",
         "components/image-skeleton.tsx",
         "components/image-viewer-modal.tsx",
@@ -176,6 +179,7 @@
         "app/api/admin/upload/route.ts",
         "app/api/cron/sync-pornhub-ranks/route.ts",
         "app/api/events/route.ts",
+        "app/api/feedback/route.ts",
         "app/api/health/route.ts",
         "app/api/images/related/route.ts",
         "app/api/images/route.ts",
@@ -261,7 +265,7 @@
         "lib/actions/model-actions.ts",
         "scripts/test-tools/recommendation-sql-test.mjs"
       ],
-      "risk": "MEDIUM",
+      "risk": "LOW",
       "centralFile": ".tokencap/constitution/schema-invariants.yaml",
       "dependsOn": [],
       "usedBy": []
@@ -296,7 +300,7 @@
         "lib/utils.ts",
         "lib/utils/parse-profile-description.ts"
       ],
-      "risk": "MEDIUM",
+      "risk": "LOW",
       "centralFile": "lib/actions/image-actions.ts",
       "dependsOn": [],
       "usedBy": []
@@ -397,7 +401,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 67 modules with elevated risk."
+      "reason": "Frontend contains 70 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -466,39 +470,13 @@
       "reason": "Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers)."
     },
     {
-      "cluster": "Database",
+      "cluster": "Unclassified: .tokencap/constitution",
       "level": "MEDIUM",
       "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx"
+        ".tokencap/constitution/api-contracts.yaml",
+        ".tokencap/constitution/constitution.yaml"
       ],
-      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
-    },
-    {
-      "cluster": "Utilities",
-      "level": "MEDIUM",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/gallery-queries.ts"
-      ],
-      "reason": "Utilities contains 26 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: scripts",
-      "level": "MEDIUM",
-      "files": [
-        "scripts/cron-weekly-sync.ts",
-        "scripts/diagnose-masonry.ts",
-        "scripts/diagnose-mobile-scroll.ts",
-        "scripts/indexnow-submit.mjs"
-      ],
-      "reason": "Unclassified: scripts contains 4 modules with elevated risk."
+      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
     }
   ],
   "reviewGroups": [
@@ -516,7 +494,7 @@
         "app/(public)/favorites/page.tsx",
         "app/(public)/models/[slug]/page.tsx"
       ],
-      "reason": "Shared dependency chain (67 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (70 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -563,7 +541,7 @@
         "app/api/admin/upload/route.ts",
         "app/api/cron/sync-pornhub-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (19 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (20 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -618,22 +596,21 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 15,
-    "riskLevel": "HIGH",
+    "filesChanged": 33,
+    "riskLevel": "CRITICAL",
     "featuresAdded": [
-      "Application Logic: Use Column Count",
-      "Application Logic: Diagnose Masonry",
-      "Authentication System: .Tokencap"
+      "Authentication System: Constitution 2026 10 03"
     ],
     "featuresModified": [
-      "Application Logic: .Gitignore",
-      "Application Logic: Utils",
-      "Application Logic: Parse Profile Description",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer",
-      "Database Layer: Page",
-      "Configuration: Package.Json"
+      "Authentication System",
+      "Authentication System: Brain",
+      "Authentication System",
+      "Authentication System: Notes",
+      "Authentication System: Summary",
+      "Authentication System: Memory",
+      "Authentication System",
+      "Frontend Layer: Components",
+      "Configuration: Tsconfig"
     ]
   },
   "rules": [
