@@ -78,6 +78,9 @@ export function AgeGate({
   const confirmAge = useCallback(() => {
     persistVerification()
     setStatus('verified')
+    // Let other client components (e.g. the feedback prompt) know the visitor
+    // cleared the gate, so nothing pops up behind or before it.
+    window.dispatchEvent(new Event('hph:age-verified'))
   }, [])
 
   const denyAge = useCallback(() => setStatus('denied'), [])

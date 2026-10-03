@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from 'next'
 import { Michroma } from 'next/font/google'
 import { cookies } from 'next/headers'
 import { AgeGate } from '@/components/age-gate'
+import { FeedbackPanel } from '@/components/feedback-panel'
 
 const bankGothicFallback = Michroma({
   subsets: ['latin'],
@@ -135,6 +136,7 @@ export default async function RootLayout({
       <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
         <QueryProvider>
           <AgeGate verified={ageVerified}>{children}</AgeGate>
+          <FeedbackPanel />
           {process.env.NODE_ENV === 'production' && <Analytics />}
           <SpeedInsights />
         </QueryProvider>
