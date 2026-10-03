@@ -15,7 +15,7 @@ export function CelebrityGrid({
 }) {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedLetter, setSelectedLetter] = useState('ALL')
-  const [sortBy, setSortBy] = useState<SortOption>('popular')
+  const [sortBy, setSortBy] = useState<SortOption>('alphabetical')
 
   // Filter & Sort
   const filteredCelebrities = useMemo(() => {
@@ -85,12 +85,12 @@ export function CelebrityGrid({
     return () => observer.disconnect()
   }, [hasMoreCelebrities, filteredCelebrities.length])
 
-  const hasActiveFilters = searchTerm.trim() !== '' || selectedLetter !== 'ALL' || sortBy !== 'popular'
+  const hasActiveFilters = searchTerm.trim() !== '' || selectedLetter !== 'ALL' || sortBy !== 'alphabetical'
 
   function resetFilters() {
     setSearchTerm('')
     setSelectedLetter('ALL')
-    setSortBy('popular')
+    setSortBy('alphabetical')
   }
 
   return (
@@ -103,19 +103,6 @@ export function CelebrityGrid({
           <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
             <button
               type="button"
-              onClick={() => setSortBy('popular')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                sortBy === 'popular'
-                  ? 'bg-primary text-primary-foreground shadow-sm'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <ImageIcon className="size-3.5" />
-              <span>Most Photos</span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => setSortBy('alphabetical')}
               className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 sortBy === 'alphabetical'
@@ -125,6 +112,19 @@ export function CelebrityGrid({
             >
               <ArrowDownAZ className="size-3.5" />
               <span>A–Z</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSortBy('popular')}
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                sortBy === 'popular'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
+            >
+              <ImageIcon className="size-3.5" />
+              <span>Most Photos</span>
             </button>
           </div>
 

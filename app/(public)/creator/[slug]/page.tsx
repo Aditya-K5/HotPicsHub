@@ -13,6 +13,7 @@ import { VerifiedBadge } from '@/components/model-card'
 import { Video } from 'lucide-react'
 import { parseDescription } from '@/lib/utils/parse-profile-description'
 import { ProfileAboutCard } from '@/components/profile-about-card'
+import { CreatorSimilarNav } from '@/components/creator-similar-nav'
 
 export const dynamic = 'force-dynamic'
 
@@ -192,7 +193,7 @@ export default async function CreatorProfilePage({ params }: Props) {
     ],
   }
 
-  const relatedCreators = (allCreators || []).filter((c) => c.slug !== slug).slice(0, 10)
+  const relatedCreators = (allCreators || []).filter((c) => c.slug !== slug).slice(0, 20)
 
   const creatorHeader = (
     <header className="border-b border-border/60 bg-background">
@@ -250,48 +251,8 @@ export default async function CreatorProfilePage({ params }: Props) {
           <ProfileAboutCard name={creator.name} stats={stats} text={text} />
         </div>
 
-        {/* Related Creators horizontal strip */}
-        {relatedCreators.length > 0 && (
-          <div className="mt-6 border-t border-border/40 pt-4">
-            <div className="flex items-center justify-between mb-2.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Other Popular Creators
-              </span>
-              <Link href="/creator" className="text-xs text-muted-foreground hover:text-foreground transition">
-                View all →
-              </Link>
-            </div>
-            <div className="relative">
-              <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none" style={{ maskImage: 'linear-gradient(to right, black calc(100% - 48px), transparent)', WebkitMaskImage: 'linear-gradient(to right, black calc(100% - 48px), transparent)' }}>
-                {relatedCreators.map((rc) => (
-                  <Link
-                    key={rc.id}
-                    href={`/creator/${rc.slug}`}
-                    className="group flex flex-col items-center gap-1.5 shrink-0 rounded-lg p-1 transition hover:bg-muted/40"
-                    style={{ width: 72 }}
-                  >
-                    <div className="relative h-14 w-14 overflow-hidden rounded-full border border-border group-hover:border-foreground/40 bg-muted">
-                      {rc.thumbnail_url ? (
-                        <CldImage
-                          src={rc.thumbnail_url}
-                          alt={`${rc.name} photo`}
-                          fill
-                          sizes="56px"
-                          className="object-cover transition group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center text-xs">👤</div>
-                      )}
-                    </div>
-                    <span className="text-xs text-center line-clamp-1 text-foreground/80 group-hover:text-foreground">
-                      {rc.name}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Creator Similar Carousel Nav */}
+        <CreatorSimilarNav creators={relatedCreators} />
       </div>
     </header>
   )

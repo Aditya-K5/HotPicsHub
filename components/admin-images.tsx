@@ -1,7 +1,7 @@
 'use client'
 
-import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Sparkles, Video, Grid3x3 } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Sparkles, Video, Grid3x3, Search, ArrowUpDown, Filter } from 'lucide-react'
+import { useState, useEffect, useMemo } from 'react'
 import { Toaster, toast } from 'sonner'
 import { deleteImage, togglePublishImage, updateImageMetadata } from '@/lib/actions/image-actions'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
@@ -34,6 +34,31 @@ type AdminImage = {
   image_tags: ImageTagRow[] | null
   is_published: boolean
   created_at?: string
+}
+
+type SortOption = 'newest' | 'oldest' | 'model-asc' | 'model-desc'
+
+type PersonRef = { id: string; name: string; slug: string; thumbnail_url: string | null }
+
+/** Collapse models / celebrities / creators into unique filter options sorted by name. */
+function uniquePeople(people: (PersonRef | null | undefined)[]): PersonRef[] {
+  const byId = new Map<string, PersonRef>()
+  for (const person of people) {
+    if (person) byId.set(person.id, person)
+  }
+  return Array.from(byId.values()).sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+  )
+}
+
+/** Comparator for the "model name" sorts — images without a model sink to the bottom. */
+function byModelName(a: AdminImage, b: AdminImage): number {
+  const aName = a.model?.name
+  const bName = b.model?.name
+  if (!aName && !bName) return 0
+  if (!aName) return 1
+  if (!bName) return -1
+  return aName.localeCompare(bName, undefined, { sensitivity: 'base' })
 }
 
 /** Display-only label for untitled images (stored value stays empty). */
@@ -91,6 +116,13 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   const [images, setImages] = useState<AdminImage[]>(initialImages)
   const [loading, setLoading] = useState<Record<string, boolean>>({})
 
+  // Library toolbar: search, sorting and person filters
+  const [searchQuery, setSearchQuery] = useState('')
+  const [sortBy, setSortBy] = useState<SortOption>('newest')
+  const [filterModel, setFilterModel] = useState('')
+  const [filterCelebrity, setFilterCelebrity] = useState('')
+  const [filterCreator, setFilterCreator] = useState('')
+
   // Edit modal state
   const [editing, setEditing] = useState<AdminImage | null>(null)
   const [editTitle, setEditTitle] = useState('')
@@ -102,6 +134,62 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   const [editTags, setEditTags] = useState<Tag[]>([])
   const [allTags, setAllTags] = useState<Tag[]>([])
   const [saving, setSaving] = useState(false)
+
+  // Filter options come from the already-loaded library, so we only list people
+  // who actually have images and avoid extra queries.
+  const modelOptions = useMemo(() => uniquePeople(images.map(img => img.model)), [images])
+  const celebrityOptions = useMemo(() => uniquePeople(images.map(img => img.celebrity)), [images])
+  const creatorOptions = useMemo(() => uniquePeople(images.map(img => img.creator)), [images])
+
+  const filteredImages = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim()
+    const matchesName = (value: string | null | undefined) => (value || '').toLowerCase().includes(q)
+
+    const result = images.filter(image => {
+      if (filterModel && image.model_id !== filterModel) return false
+      if (filterCelebrity && image.celebrity_id !== filterCelebrity) return false
+      if (filterCreator && image.creator_id !== filterCreator) return false
+      if (!q) return true
+      return (
+        matchesName(image.title) ||
+        matchesName(image.alt_text) ||
+        matchesName(image.model?.name) ||
+        matchesName(image.celebrity?.name) ||
+        matchesName(image.creator?.name) ||
+        (image.image_tags || []).some(row => matchesName(row.tag?.name))
+      )
+    })
+
+    const uploadedAt = (image: AdminImage) => (image.created_at ? new Date(image.created_at).getTime() : 0)
+
+    return result.sort((a, b) => {
+      switch (sortBy) {
+        case 'oldest': {
+          const diff = uploadedAt(a) - uploadedAt(b)
+          return diff !== 0 ? diff : a.id.localeCompare(b.id)
+        }
+        case 'model-asc':
+          return byModelName(a, b)
+        case 'model-desc':
+          return byModelName(b, a)
+        case 'newest':
+        default: {
+          const diff = uploadedAt(b) - uploadedAt(a)
+          return diff !== 0 ? diff : b.id.localeCompare(a.id)
+        }
+      }
+    })
+  }, [images, searchQuery, sortBy, filterModel, filterCelebrity, filterCreator])
+
+  const hasActiveFilters = Boolean(searchQuery || filterModel || filterCelebrity || filterCreator)
+
+  function resetFilters() {
+    setSearchQuery('')
+    setFilterModel('')
+    setFilterCelebrity('')
+    setFilterCreator('')
+    setSortBy('newest')
+  }
 
   // Lock page scroll while the edit modal is open
   useEffect(() => {
@@ -249,8 +337,96 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
           <p className="mt-2 text-sm text-muted-foreground">Manage your uploaded images.</p>
         </div>
 
+        {/* Search, sort & person filters */}
+        <div className="mb-8 flex flex-col gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative w-full sm:max-w-sm sm:flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+              <input
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder="Search by model, celebrity, creator or title..."
+                aria-label="Search images"
+                className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 sm:ml-auto">
+              <ArrowUpDown className="size-4 shrink-0 text-muted-foreground" />
+              <span className="whitespace-nowrap text-xs font-medium text-muted-foreground">Sort by:</span>
+              <select
+                value={sortBy}
+                onChange={e => setSortBy(e.target.value as SortOption)}
+                aria-label="Sort images"
+                className="h-10 rounded-xl border border-input bg-background px-3 text-sm font-medium text-foreground outline-none focus:ring-4 focus:ring-ring/10 transition cursor-pointer"
+              >
+                <option value="newest">Newest upload</option>
+                <option value="oldest">Oldest upload</option>
+                <option value="model-asc">Model name (A → Z)</option>
+                <option value="model-desc">Model name (Z → A)</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+              <Filter className="size-3.5" /> Filter:
+            </span>
+
+            <select
+              value={filterModel}
+              onChange={e => setFilterModel(e.target.value)}
+              aria-label="Filter by pornstar"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition cursor-pointer"
+            >
+              <option value="">All pornstars</option>
+              {modelOptions.map(person => (
+                <option key={person.id} value={person.id}>{person.name}</option>
+              ))}
+            </select>
+
+            <select
+              value={filterCelebrity}
+              onChange={e => setFilterCelebrity(e.target.value)}
+              aria-label="Filter by celebrity"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition cursor-pointer"
+            >
+              <option value="">All celebrities</option>
+              {celebrityOptions.map(person => (
+                <option key={person.id} value={person.id}>{person.name}</option>
+              ))}
+            </select>
+
+            <select
+              value={filterCreator}
+              onChange={e => setFilterCreator(e.target.value)}
+              aria-label="Filter by creator"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition cursor-pointer"
+            >
+              <option value="">All creators</option>
+              {creatorOptions.map(person => (
+                <option key={person.id} value={person.id}>{person.name}</option>
+              ))}
+            </select>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-input px-3 text-sm text-muted-foreground transition hover:bg-muted"
+              >
+                <X className="size-3.5" /> Clear
+              </button>
+            )}
+
+            <span className="text-xs text-muted-foreground sm:ml-auto">
+              Showing {filteredImages.length} of {images.length} image{images.length === 1 ? '' : 's'}
+            </span>
+          </div>
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {images.map(image => (
+          {filteredImages.map(image => (
             <div key={image.id} className="overflow-hidden rounded-xl border border-border bg-card">
               <div className="aspect-square bg-muted relative">
                 <CldImage src={image.image_url} alt={displayTitle(image)} fill className="h-full w-full object-cover" />
@@ -318,9 +494,21 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
               </div>
             </div>
           ))}
-          {images.length === 0 && (
+          {filteredImages.length === 0 && (
             <div className="col-span-full py-12 text-center text-muted-foreground">
-              No images found. <a href="/admin/upload" className="underline">Upload one now</a>.
+              {hasActiveFilters ? (
+                <>
+                  No images match your filters.{' '}
+                  <button type="button" onClick={resetFilters} className="underline">
+                    Clear filters
+                  </button>
+                  .
+                </>
+              ) : (
+                <>
+                  No images found. <a href="/admin/upload" className="underline">Upload one now</a>.
+                </>
+              )}
             </div>
           )}
         </div>
