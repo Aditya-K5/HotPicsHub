@@ -9,7 +9,7 @@ export function Footer() {
     { name: 'E-Girl Nude Galleries', slug: 'e-girl' },
     { name: 'Desi Sex Photos', slug: 'desi-' },
     { name: 'Hollywood Babes', slug: 'hollywood' },
-    { name: 'Bollywood Nudes', slug: 'bollywood' },
+    { name: 'Hot Bollywood Pics', slug: 'bollywood' },
   ]
 
   const models = [
