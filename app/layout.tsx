@@ -132,6 +132,35 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="alternate" type="application/rss+xml" title="HotPicsHub RSS Feed" href="/feed.xml" />
+        <script
+          id="strip-extension-attributes"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var strip = function() {
+                    var els = document.querySelectorAll('[bis_skin_checked], [bis_register], [cz-shortcut-listen]');
+                    for (var i = 0; i < els.length; i++) {
+                      els[i].removeAttribute('bis_skin_checked');
+                      els[i].removeAttribute('bis_register');
+                      els[i].removeAttribute('cz-shortcut-listen');
+                    }
+                  };
+                  strip();
+                  if (typeof MutationObserver !== 'undefined') {
+                    var observer = new MutationObserver(strip);
+                    observer.observe(document.documentElement, {
+                      attributes: true,
+                      subtree: true,
+                      attributeFilter: ['bis_skin_checked', 'bis_register', 'cz-shortcut-listen']
+                    });
+                    setTimeout(function() { observer.disconnect(); }, 5000);
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
       <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
         <QueryProvider>

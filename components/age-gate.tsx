@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Shield } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -26,8 +26,7 @@ type GateStatus =
 
 function persistVerification() {
   const secure = typeof window !== 'undefined' && window.location.protocol === 'https:'
-  document.cookie = `${AGE_COOKIE_NAME}=true; path=/; max-age=${AGE_COOKIE_MAX_AGE_SECONDS}; samesite=lax${secure ? '; secure' : ''
-    }`
+  document.cookie = `${AGE_COOKIE_NAME}=true; path=/; max-age=${AGE_COOKIE_MAX_AGE_SECONDS}; samesite=lax${secure ? '; secure' : ''}`
   try {
     window.localStorage.setItem(AGE_COOKIE_NAME, 'true')
   } catch {
@@ -41,7 +40,7 @@ export function AgeGate({
 }: {
   /** Server-read cookie state, determined before any HTML is sent. */
   verified: boolean
-  children: React.ReactNode
+  children: ReactNode
 }) {
   // Seed from the server so verified visitors never see the gate and
   // unverified visitors never receive rendered gallery content (no flash).
