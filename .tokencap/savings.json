@@ -1,25 +1,25 @@
 {
   "baseline": {
-    "tokens": 385556,
-    "dollars": 0.96389
+    "tokens": 387012,
+    "dollars": 0.96753
   },
   "actual": {
-    "tokens": 42794,
-    "dollars": 0.106985
+    "tokens": 66005,
+    "dollars": 0.165012
   },
   "savings": {
-    "tokens": 342762,
-    "dollars": 0.856905,
-    "percent": 88.9
+    "tokens": 321007,
+    "dollars": 0.8025180000000001,
+    "percent": 82.9
   },
-  "generatedAt": "2026-10-03T16:39:27.265Z",
+  "generatedAt": "2026-10-08T18:55:31.889Z",
   "profile": "balanced",
   "stats": {
     "version": 2,
-    "runCount": 7,
-    "totalTokensSaved": 2197711,
-    "lastBuildSavings": 342762,
-    "lastBuildAt": "2026-10-03T16:39:27.265Z",
+    "runCount": 8,
+    "totalTokensSaved": 2518718,
+    "lastBuildSavings": 321007,
+    "lastBuildAt": "2026-10-08T18:55:31.889Z",
     "notifiedMilestones": [
       50000,
       100000,
@@ -32,12 +32,15 @@
       1400000,
       1600000,
       1800000,
-      2000000
+      2000000,
+      2200000,
+      2400000
     ],
     "newMilestones": [
-      2000000
+      2200000,
+      2400000
     ],
-    "notice": "TokenCap has saved 2,197,711 context tokens across 7 builds.",
+    "notice": "TokenCap has saved 2,518,718 context tokens across 8 builds.",
     "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
     "tokenizerProfile": "tokencap-estimate-v1",
     "runs": [
@@ -101,6 +104,15 @@
         "baselineTokens": 385556,
         "snapshotTokens": 42794,
         "savedTokens": 342762,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-08T18:55:31.889Z",
+        "profile": "balanced",
+        "baselineTokens": 387012,
+        "snapshotTokens": 66005,
+        "savedTokens": 321007,
         "tokenizerProfile": "tokencap-estimate-v1",
         "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
       }

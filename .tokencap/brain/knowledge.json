@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-03T16:39:31.574Z",
+  "generatedAt": "2026-10-08T18:55:36.728Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -187,7 +187,8 @@
         "app/api/models/route.ts",
         "app/api/recommendations/route.ts",
         "app/api/search/suggestions/route.ts",
-        "app/feed.xml/route.ts"
+        "app/feed.xml/route.ts",
+        "app/sitemap-images.xml/route.ts"
       ],
       "risk": "HIGH",
       "centralFile": "app/api/admin/celebrities/[id]/route.ts",
@@ -543,7 +544,7 @@
         "app/api/admin/upload/route.ts",
         "app/api/cron/sync-pornhub-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (20 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (21 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -598,18 +599,21 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 27,
+    "filesChanged": 30,
     "riskLevel": "CRITICAL",
-    "featuresAdded": [],
+    "featuresAdded": [
+      "Authentication System: Constitution 2026 10 08"
+    ],
     "featuresModified": [
       "Authentication System",
       "Authentication System",
-      "Authentication System: Constitution 2026 10 03",
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
       "Authentication System",
-      "Frontend Layer: Explore App",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Layout",
       "Application Logic: Next Env.D",
       "Configuration: Tsconfig"
     ]

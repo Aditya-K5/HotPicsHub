@@ -8,13 +8,15 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Top Pornstars - Nude Pics Directory',
+  title: {
+    absolute: 'Hot Pornstars Photos & Videos – Nude Pics of Top Adult Stars | HotPicsHub',
+  },
   description: 'Free pornstar nude pics & sexy photo galleries | HotPicsHub. Explore high-res sets of top adult stars, official profiles & trending galleries.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/pornstar',
   },
   openGraph: {
-    title: 'Top Pornstars - Nude Pics Directory | HotPicsHub',
+    title: 'Hot Pornstars Photos & Videos – Nude Pics of Top Adult Stars | HotPicsHub',
     description: 'Free pornstar nude pics & sexy photo galleries | HotPicsHub. Explore high-res sets of top adult stars, official profiles & trending galleries.',
     type: 'website',
     url: 'https://www.hotpicshub.online/pornstar',
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Top Pornstars - Nude Pics Directory | HotPicsHub',
+    title: 'Hot Pornstars Photos & Videos – Nude Pics of Top Adult Stars | HotPicsHub',
     description: 'Free pornstar nude pics & sexy photo galleries | HotPicsHub. Explore high-res sets of top adult stars, official profiles & trending galleries.',
     images: ['/og-image.png'],
   },

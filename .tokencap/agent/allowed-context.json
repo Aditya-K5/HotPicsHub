@@ -68,6 +68,12 @@
   "test-env": [
     "test/**"
   ],
+  "config": [
+    "lib/constants/admin-templates*",
+    "next-env.d*",
+    "next.config*",
+    "postcss.config*"
+  ],
   "database": [
     ".tokencap/constitution/schema-invariants*",
     "components/**",
@@ -76,12 +82,6 @@
   ],
   "utilities": [
     "lib/**"
-  ],
-  "config": [
-    "lib/constants/admin-templates*",
-    "next-env.d*",
-    "next.config*",
-    "postcss.config*"
   ],
   "recommendation-guest-profile": [
     "lib/recommendation/guest-profile*",

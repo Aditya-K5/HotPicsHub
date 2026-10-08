@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/3/2026, 10:09:27 PM
+Generated: 10/9/2026, 12:25:32 AM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,7 +8,9 @@ Generated: 10/3/2026, 10:09:27 PM
 
 ## Changed Files
 
-- components/explore-app.tsx
+- app/(public)/celebrity/page.tsx
+- app/(public)/page.tsx
+- app/layout.tsx
 - next-env.d.ts
 
 ## File Relationships
@@ -132,13 +134,13 @@ test/search-ranking.test.ts
 - app/(public)/categories/page.tsx — route
 - app/(public)/celebrities/page.tsx — route
 - app/(public)/celebrity/[slug]/page.tsx — route
-- app/(public)/celebrity/page.tsx — route
+- app/(public)/celebrity/page.tsx — route *(changed)*
 - app/(public)/creator/[slug]/page.tsx — route
 - app/(public)/creator/page.tsx — route
 - app/(public)/creators/page.tsx — route
 - app/(public)/favorites/page.tsx — route
 - app/(public)/login/page.tsx — route
-- app/(public)/page.tsx — route
+- app/(public)/page.tsx — route *(changed)*
 - app/(public)/photo/[id]/page.tsx — route
 - app/(public)/pornstar/page.tsx — route
 - app/(public)/register/page.tsx — route
@@ -155,7 +157,8 @@ test/search-ranking.test.ts
 - app/admin/tags/page.tsx — route
 - app/admin/upload/page.tsx — route
 - app/feed.xml/route.ts — route
-- app/layout.tsx — route
+- app/layout.tsx — route *(changed)*
+- app/sitemap-images.xml/route.ts — route
 - app/api/admin/celebrities/[id]/route.ts — api
 - app/api/admin/celebrities/route.ts — api
 - app/api/admin/creators/[id]/route.ts — api
@@ -209,7 +212,7 @@ test/search-ranking.test.ts
 - components/creator-selector.tsx — component
 - components/creator-similar-nav.tsx — component
 - components/dots-ring.tsx — component
-- components/explore-app.tsx — component *(changed)*
+- components/explore-app.tsx — component
 - components/favorite-count-badge.tsx — component
 - components/feedback-panel.tsx — component
 - components/footer.tsx — component
@@ -253,21 +256,21 @@ test/search-ranking.test.ts
 
 ## All Scanned Files
 
-Total: 205 JS/TS files scanned.
+Total: 206 JS/TS files scanned.
 
-### 🛣️ Route (28)
+### 🛣️ Route (29)
 
 - app/(public)/categories/[slug]/page.tsx
 - app/(public)/categories/page.tsx
 - app/(public)/celebrities/page.tsx
 - app/(public)/celebrity/[slug]/page.tsx
-- app/(public)/celebrity/page.tsx
+- app/(public)/celebrity/page.tsx *(changed)*
 - app/(public)/creator/[slug]/page.tsx
 - app/(public)/creator/page.tsx
 - app/(public)/creators/page.tsx
 - app/(public)/favorites/page.tsx
 - app/(public)/login/page.tsx
-- app/(public)/page.tsx
+- app/(public)/page.tsx *(changed)*
 - app/(public)/photo/[id]/page.tsx
 - app/(public)/pornstar/page.tsx
 - app/(public)/register/page.tsx
@@ -284,7 +287,8 @@ Total: 205 JS/TS files scanned.
 - app/admin/tags/page.tsx
 - app/admin/upload/page.tsx
 - app/feed.xml/route.ts
-- app/layout.tsx
+- app/layout.tsx *(changed)*
+- app/sitemap-images.xml/route.ts
 
 ### 🔌 Api (17)
 
@@ -344,7 +348,7 @@ Total: 205 JS/TS files scanned.
 - components/creator-selector.tsx
 - components/creator-similar-nav.tsx
 - components/dots-ring.tsx
-- components/explore-app.tsx *(changed)*
+- components/explore-app.tsx
 - components/favorite-count-badge.tsx
 - components/feedback-panel.tsx
 - components/footer.tsx

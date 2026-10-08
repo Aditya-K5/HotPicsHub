@@ -8,14 +8,16 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Celebrities - Hot & Sexy Photos',
-  description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous stars and Bollywood and Hollywood actresses updated daily.',
+  title: {
+    absolute: 'Celebrity Sexy Nude Pics – Bollywood & Hollywood Actress | HotPicsHub',
+  },
+  description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous Stars and Bollywood and Hollywood Actress updated daily.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/celebrity',
   },
   openGraph: {
-    title: 'Celebrities - Hot & Sexy Photos | HotPicsHub',
-    description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous stars and Bollywood and Hollywood actresses updated daily.',
+    title: 'Celebrity Sexy Nude Pics – Bollywood & Hollywood Actress | HotPicsHub',
+    description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous Stars and Bollywood and Hollywood Actress updated daily.',
     type: 'website',
     url: 'https://www.hotpicshub.online/celebrity',
     images: [
@@ -29,8 +31,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Celebrities - Hot & Sexy Photos | HotPicsHub',
-    description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous stars and Bollywood and Hollywood actresses updated daily.',
+    title: 'Celebrity Sexy Nude Pics – Bollywood & Hollywood Actress | HotPicsHub',
+    description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous Stars and Bollywood and Hollywood Actress updated daily.',
     images: ['/og-image.png'],
   },
 }
@@ -100,9 +102,9 @@ export default async function CelebrityDirectoryPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <ExploreApp 
-        initialCategories={categories || []} 
-        isLoggedIn={!!user} 
+      <ExploreApp
+        initialCategories={categories || []}
+        isLoggedIn={!!user}
         isAdmin={isAdmin}
       >
         <main className="mx-auto max-w-[1500px] px-3.5 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8">
@@ -111,14 +113,14 @@ export default async function CelebrityDirectoryPage() {
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
-                  Popular Celebrity 
+                  Popular Celebrity
                 </h1>
                 <span className="inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-muted-foreground">
                   {enrichedCelebrities.length}
                 </span>
               </div>
               <p className="mt-1 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-                Browse verified profiles, high-resolution nude galleries, and exclusive photo collections of famous celebrities.
+                Browse verified profiles, high-resolution Sexy galleries, Hot and exclusive photo collections of famous celebrities.
               </p>
             </div>
           </div>

@@ -1,4 +1,4 @@
-<!-- TokenCap v1.6 Savings: baseline 385,556 tok → actual 42,794 tok (88.9% saved) -->
+<!-- TokenCap v1.6 Savings: baseline 387,012 tok → actual 66,005 tok (82.9% saved) -->
 # AI ENTRY POINT
 
 This repository has been indexed by TokenCap.
@@ -21,12 +21,12 @@ Do not rediscover the repository from scratch.
 
 | Field | Value |
 | --- | --- |
-| Generated | 2026-10-03T16:39:25.131Z |
+| Generated | 2026-10-08T18:55:29.861Z |
 | Workspace | c:\Users\ap106\Downloads\V0-fixed |
 | Profile | balanced |
-| Selected files | 43 |
-| Source bytes | 219989 |
-| Estimated source tokens | 51091 |
+| Selected files | 86 |
+| Source bytes | 219972 |
+| Estimated source tokens | 56198 |
 
 ## Read First
 
@@ -41,13 +41,13 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 | Field | Value |
 | --- | --- |
-| Read order | components/footer.tsx > next-env.d.ts > components/sidebar.tsx > components/explore-app.tsx > .context/decisions/README.md |
-| Primary anchors | components/footer.tsx, next-env.d.ts, components/sidebar.tsx |
+| Read order | app/(public)/celebrity/page.tsx > app/(public)/page.tsx > app/layout.tsx > next-env.d.ts > .context/decisions/README.md |
+| Primary anchors | app/(public)/celebrity/page.tsx, app/(public)/page.tsx, app/layout.tsx |
 | Changed files | 5 |
-| TODO notes | 0 |
-| File budget used | 48% |
+| TODO notes | 24 |
+| File budget used | 96% |
 | Source budget used | 100% |
-| Token estimate | 51091 |
+| Token estimate | 56198 |
 | Contents mode | enabled |
 
 ## Handoff Guidelines
@@ -66,21 +66,21 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 Recent commits:
 ```text
+8686ccf feat: add domain redirects, SEO headers, and new public pages
+ce032f9 chore: initialize TokenCap agent context and project configuration files
 0d0531e feat: implement age verification gate and core gallery explore application components
 f36eec4 feat: add age verification gate component and integrate into layout
 067cc59 feat: initialize TokenCap constitution engine and core architecture configuration
 b2420f8 feat: add feedback API route and interactive feedback panel component
 42d17d6 feat: add AdminImagesLibrary component for managing and filtering images
 0e4dad1 feat: add admin image management library and celebrity/creator directory pages and components
-6eec3eb feat: add footer component and token cap constitution history file
-029c7ae feat: add explore-app component and clean up recommendation system database migration
 ```
 
 Status:
 ```text
- M components/explore-app.tsx
- M components/footer.tsx
- M components/sidebar.tsx
+ M app/(public)/celebrity/page.tsx
+ M app/(public)/page.tsx
+ M app/layout.tsx
  M next-env.d.ts
  M tsconfig.tsbuildinfo
 ```
@@ -165,6 +165,7 @@ app/api/recommendations/
 app/api/search/
 app/api/search/suggestions/
 app/feed.xml/
+app/sitemap-images.xml/
 components/
 components/providers/
 components/seo/
@@ -307,18 +308,17 @@ app/api/images/related/route.ts
 app/api/images/route.ts
 app/api/models/[slug]/route.ts
 app/api/models/route.ts
-app/api/recommendations/route.ts
-... 160 more entries omitted
+... 162 more entries omitted
 ```
 
 ## File Manifest
 
 | File | Bytes | Score | Why |
 | --- | ---: | ---: | --- |
-| components/footer.tsx | 9148 | 120 | changed |
+| app/(public)/celebrity/page.tsx | 4852 | 120 | changed |
+| app/(public)/page.tsx | 5611 | 120 | changed |
+| app/layout.tsx | 6091 | 120 | changed |
 | next-env.d.ts | 303 | 120 | changed |
-| components/sidebar.tsx | 12560 | 119 | changed |
-| components/explore-app.tsx | 77820 | 114 | changed |
 | .context/decisions/README.md | 434 | 105 | project-metadata, high-signal-doc |
 | .tokencap/agent/START_HERE.md | 1242 | 105 | project-metadata, high-signal-doc |
 | next.config.mjs | 2012 | 70 | project-metadata |
@@ -356,14 +356,57 @@ app/api/recommendations/route.ts
 | .context/security.md | 2069 | 0 | context |
 | .github/workflows/sync-pornhub-ranks.yml | 1647 | 0 | context |
 | .tokencap/agent/agent-pack.md | 6766 | 0 | context |
-| public/3e25a933780c41c1b84ffa40e20ff6f2.txt | 32 | 0 | context |
-| public/45243ed2d3724744a0417a0c31bd4f04.txt | 33 | 0 | context |
+| .tokencap/agent/agent.json | 11251 | 0 | context |
+| .tokencap/agent/allowed-context.json | 2606 | 0 | context |
+| .tokencap/agent/context-manifest.json | 6809 | 0 | context |
+| .tokencap/agent/detail/index.md | 463 | 0 | context |
+| .tokencap/agent/model-instructions.md | 2471 | 0 | context |
+| .tokencap/agent/review-rules.md | 4034 | 0 | context |
+| .tokencap/agent/risk-map.md | 2441 | 0 | context |
+| .tokencap/agent/rules.md | 2128 | 0 | context |
+| .tokencap/agent/skills.md | 2073 | 0 | context |
+| .tokencap/agent/tech-stack.md | 537 | 0 | context |
+| .tokencap/brain/brain-index.json | 7777 | 0 | context |
+| .tokencap/constitution/api-contracts.yaml | 4451 | 0 | context |
+| .tokencap/constitution/compliance-rules.md | 1141 | 0 | context |
+| .tokencap/constitution/critical-flows.md | 926 | 0 | context |
+| .tokencap/constitution/public-contracts.md | 7693 | 0 | context |
+| .tokencap/constitution/schema-invariants.yaml | 634 | 0 | context |
+| .tokencap/constitution/security-boundaries.md | 1231 | 0 | context |
+| .tokencap/debug/notes.md | 499 | 0 | context |
+| .tokencap/memory/current.md | 2770 | 0 | context |
+| .tokencap/memory/dev-notes.md | 3879 | 0 | context |
+| .tokencap/savings.json | 3481 | 0 | context |
+| .tokencap/stats.json | 2997 | 0 | context |
+| .vercel/project.json | 120 | 0 | context |
+| .vscode/settings.json | 122 | 0 | context |
+| AGENTS.md | 381 | 0 | context |
+| ai_context/constraints.md | 1397 | 0 | context |
+| ai_context/decisions/0001-admin-pornhub-ranking-synchronization.md | 600 | 0 | context |
+| ai_context/INDEX.md | 354 | 0 | context |
+| ai_context/memory.md | 1059 | 0 | context |
+| ai_context/project.md | 1390 | 0 | context |
+| app/(public)/categories/[slug]/loading.tsx | 602 | 0 | context |
+| app/(public)/categories/loading.tsx | 834 | 0 | context |
+| app/(public)/celebrities/page.tsx | 119 | 0 | context |
+| app/(public)/celebrity/[slug]/loading.tsx | 376 | 0 | context |
+| app/(public)/celebrity/loading.tsx | 372 | 0 | context |
+| app/(public)/creator/[slug]/loading.tsx | 374 | 0 | context |
+| app/(public)/creator/loading.tsx | 370 | 0 | context |
+| app/(public)/creators/page.tsx | 114 | 0 | context |
+| app/(public)/favorites/loading.tsx | 494 | 0 | context |
+| app/(public)/loading.tsx | 319 | 0 | context |
+| app/(public)/login/page.tsx | 321 | 0 | context |
+| app/(public)/models/[slug]/loading.tsx | 372 | 0 | context |
+| app/(public)/models/loading.tsx | 369 | 0 | context |
+| app/(public)/models/page.tsx | 145 | 0 | context |
+| app/admin/pornstars/page.tsx | 126 | 0 | context |
 
 ## Changed Files
 
--  M components/explore-app.tsx
--  M components/footer.tsx
--  M components/sidebar.tsx
+-  M app/(public)/celebrity/page.tsx
+-  M app/(public)/page.tsx
+-  M app/layout.tsx
 -  M next-env.d.ts
 -  M tsconfig.tsbuildinfo
 
@@ -372,294 +415,533 @@ app/api/recommendations/route.ts
 ### Unstaged Changes Diff
 
 ```diff
-// … lines 1–60
-diff --git a/components/explore-app.tsx b/components/explore-app.tsx
-index fe67d75..21627d8 100644
---- a/components/explore-app.tsx
-+++ b/components/explore-app.tsx
-@@ -1043,14 +1043,16 @@ export function ExploreApp({
-               <Search className="size-5" />
-             </button>
- 
--            {/* Videos Subdomain Redirect Button */}
-+            {/* Videos Subdomain Redirect Button (Desktop only; mobile uses navigation drawer) */}
-             <a
-               href={VIDEO_SITE_URL}
-+              target="_blank"
-+              rel="noopener noreferrer"
-               title="Watch Free HD Adult Videos on HotPicsHub Videos"
--              className="relative group flex items-center gap-1.5 rounded-full border border-red-500/40 bg-gradient-to-r from-red-600/20 via-pink-600/15 to-red-600/20 px-2.5 py-1.5 sm:px-3 text-xs font-semibold uppercase tracking-wider text-red-300 hover:text-white hover:border-red-400 hover:from-red-600/30 hover:to-pink-600/30 transition-all duration-200 shadow-[0_0_12px_rgba(239,68,68,0.2)] hover:shadow-[0_0_18px_rgba(239,68,68,0.45)]"
-+              className="relative group hidden md:flex items-center gap-1.5 rounded-full border border-red-500/40 bg-gradient-to-r from-red-600/20 via-pink-600/15 to-red-600/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-red-300 hover:text-white hover:border-red-400 hover:from-red-600/30 hover:to-pink-600/30 transition-all duration-200 shadow-[0_0_12px_rgba(239,68,68,0.2)] hover:shadow-[0_0_18px_rgba(239,68,68,0.45)]"
-             >
-               <Film className="size-3.5 text-red-500 group-hover:scale-110 transition-transform" />
--              <span className="hidden sm:inline">Videos</span>
-+              <span>Videos</span>
-               <span className="rounded bg-red-600 px-1 py-[1px] text-[8px] font-black tracking-normal text-white">
-                 HD
-               </span>
-diff --git a/components/footer.tsx b/components/footer.tsx
-index 0eed0a1..ac017a6 100644
---- a/components/footer.tsx
-+++ b/components/footer.tsx
-@@ -134,6 +134,8 @@ export function Footer() {
-               <li>
-                 <a
-                   href={process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'}
-+                  target="_blank"
-+                  rel="noopener noreferrer"
-                   className="inline-flex items-center gap-1.5 font-medium text-red-400 hover:text-red-300 transition-colors"
-                 >
-                   <span>HotPicsHub HD Videos</span>
-diff --git a/components/sidebar.tsx b/components/sidebar.tsx
-index 6d04d68..e81ca90 100644
---- a/components/sidebar.tsx
-+++ b/components/sidebar.tsx
-@@ -82,7 +82,7 @@ function NavItem({
-     return (
-       <a
-         href={href}
--        target="_self"
-+        target="_blank"
-         rel="noopener noreferrer"
-         onClick={onClick}
-         title={label}
-diff --git a/next-env.d.ts b/next-env.d.ts
-index ce4e94a..a419cbe 100644
---- a/next-env.d.ts
-+++ b/next-env.d.ts
-@@ -1,7 +1,7 @@
- /// <reference types="next" />
- /// <reference types="next/image-types/global" />
--import "./.next/types/routes.d.ts";
--import "./.next/types/root-params.d.ts";
-+import "./.next/dev/types/routes.d.ts";
+// … lines 1–6
+diff --git a/app/(public)/celebrity/page.tsx b/app/(public)/celebrity/page.tsx
+index a0c9583..cc5b29c 100644
+--- a/app/(public)/celebrity/page.tsx
++++ b/app/(public)/celebrity/page.tsx
+@@ -8,14 +8,14 @@ import { JsonLd } from '@/components/seo/json-ld'
+ import { Breadcrumbs } from '@/components/seo/breadcrumbs'
+// … lines 34–39
+ }
+@@ -100,9 +100,9 @@ export default async function CelebrityDirectoryPage() {
+   return (
+     <>
+       <JsonLd data={jsonLd} />
+-      <ExploreApp 
+// … lines 47–52
+         <main className="mx-auto max-w-[1500px] px-3.5 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8">
+@@ -111,14 +111,14 @@ export default async function CelebrityDirectoryPage() {
+             <div>
+               <div className="flex items-center gap-2.5">
+                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+-                  Popular Celebrity
 ```
 
 ## TODO / FIXME / HACK Notes
 
-No TODO/FIXME/HACK notes found in selected files.
+- .tokencap/memory/current.md:24 - .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:25 - .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:26 - .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:27 - .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/current.md:28 - .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:29 - .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:30 - .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:31 - .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:32 - .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:33 - .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:34 - .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:35 - .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/dev-notes.md:27 - .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/dev-notes.md:28 - .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/dev-notes.md:29 - .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/dev-notes.md:30 - .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/dev-notes.md:31 - .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/dev-notes.md:32 - .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/dev-notes.md:33 - .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/dev-notes.md:34 - .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/dev-notes.md:35 - .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detect
+- .tokencap/memory/dev-notes.md:36 - .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers dete
+- .tokencap/memory/dev-notes.md:37 - .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/dev-notes.md:38 - .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
 
 ## Selected File Context
 
-### components/footer.tsx
+### app/(public)/celebrity/page.tsx
 
 | Field | Value |
 | --- | --- |
-| Bytes | 9148 |
+| Bytes | 4852 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
 
 
 ```tsx
-import Link from 'next/link'
+import { CelebrityGrid } from '@/components/celebrity-grid'
+import { createClient } from '@/lib/supabase/server'
+import { ExploreApp } from '@/components/explore-app'
+import { isUserAdmin } from '@/lib/auth-admin'
+import { getCelebritiesWithCounts, getCategoryList } from '@/lib/data/public-gallery'
+import type { Metadata } from 'next'
+import { JsonLd } from '@/components/seo/json-ld'
+import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
-export function Footer() {
-  const categories = [
-    { name: 'Asian Porn Pics', slug: 'asian' },
-    { name: 'JAV Sex Photos', slug: 'jav' },
-    { name: 'Top Pornstars', slug: 'pornstars' },
-    { name: 'Anime & Hentai', slug: 'anime' },
-    { name: 'E-Girl Nude Galleries', slug: 'e-girl' },
-    { name: 'Desi Sex Photos', slug: 'desi-' },
-    { name: 'Hollywood Babes', slug: 'hollywood' },
-    { name: 'Hot Bollywood Pics', slug: 'bollywood' },
-  ]
+export const metadata: Metadata = {
+  title: 'Celebrities - Hot & sexy Photos',
+  description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous Stars and Bollywood and Hollywood Actress updated daily.',
+  alternates: {
+    canonical: 'https://www.hotpicshub.online/celebrity',
+  },
+  openGraph: {
+    title: 'Celebrities - Hot & sexy Photos | HotPicsHub',
+    description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous Stars and Bollywood and Hollywood Actress updated daily.',
+    type: 'website',
+    url: 'https://www.hotpicshub.online/celebrity',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Popular Celebrity — HotPicsHub',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Celebrities - Hot & sexy Photos | HotPicsHub',
+    description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous Stars and Bollywood and Hollywood Actress updated daily.',
+    images: ['/og-image.png'],
+  },
+}
 
-  const models = [
-    { name: 'Eva Elfie Photos', slug: 'eva-elfie' },
-    { name: 'Lana Rhoades Photos', slug: 'lana-rhoades' },
-    { name: 'Alyx Star Sex Photos', slug: 'alyx-star' },
-    { name: 'Blake Blossom XXX', slug: 'blake-blossom' },
-    { name: 'Sweetie Fox Nudes', slug: 'sweetie-fox' },
-    { name: 'Mia Melano Galleries', slug: 'mia-melano' },
-    { name: 'Leah Gotti Hot Pics', slug: 'leah-gotti' },
-    { name: 'Rae Lil Black Naked', slug: 'rae-lil-black' },
-    { name: 'Savannah Bond Photos', slug: 'savannah-bond' },
-    { name: 'Scarlett Jones Nudes', slug: 'scarlett-jones' },
+export const dynamic = 'force-dynamic'
 
-    { name: 'Jewelz Blu XXX', slug: 'jewelz-blu' },
-    { name: 'Leana Lovings Pics', slug: 'leana-lovings' },
-    { name: 'Gigi Allens Galleries', slug: 'gigi-allens' },
-    { name: 'Comatozze Hot Photos', slug: 'comatozze' },
-  ]
+export default async function CelebrityDirectoryPage() {
+  const supabase = await createClient()
 
-  const popularTags = [
-    { name: 'Sexy', slug: 'sexy' },
-    { name: 'Big Boobs', slug: 'big-boobs' },
-    { name: 'Anime', slug: 'anime' },
-    { name: 'Brunette', slug: 'brunette' },
-    { name: 'Blonde', slug: 'blonde' },
-    { name: 'Hot', slug: 'hot' },
-    { name: 'Busty', slug: 'busty' },
-    { name: 'Asian', slug: 'asian' },
-    { name: 'Porn Star', slug: 'porn-star' },
-    { name: 'Cosplay', slug: 'cosplay' },
-    { name: 'Lingerie', slug: 'lingerie' },
-    { name: 'Petite', slug: 'petite' },
-  ]
+  // Parallel fetch: user auth, categories for sidebar, and celebrities with counts
+  const [
+    { data: userResp },
+    categories,
+    celebrities,
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    getCategoryList(),
+    getCelebritiesWithCounts(),
+  ])
+
+  const user = userResp?.user
+  const isAdmin = isUserAdmin(user)
+
+  const enrichedCelebrities = celebrities.map((c) => ({
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    description: c.description,
+    thumbnail_url: c.thumbnail_url,
+    image_count: c.image_count,
+  }))
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': 'https://www.hotpicshub.online/celebrity#webpage',
+        url: 'https://www.hotpicshub.online/celebrity',
+        name: 'HotPicsHub Celebrities: All Famous Celebrity Nude Galleries & Profiles',
+        description: 'Discover famous celebrities on HotPicsHub with high-definition photo sets, leaked pics, and profiles.',
+        breadcrumb: {
+          '@id': 'https://www.hotpicshub.online/celebrity#breadcrumb',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': 'https://www.hotpicshub.online/celebrity#breadcrumb',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://www.hotpicshub.online/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Celebrities',
+            item: 'https://www.hotpicshub.online/celebrity',
+          },
+        ],
+      },
+    ],
+  }
 
   return (
-    <footer className="mt-16 border-t border-border/60 bg-muted/20 text-foreground" aria-label="Site footer">
-      <div className="mx-auto max-w-[1500px] px-4 py-12 md:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Col 1: About & Compliance */}
-          <div className="flex flex-col gap-3">
-            <div
-              className="text-lg font-bold tracking-tight uppercase"
-              style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
-            >
-              Hot Pics Hub
+    <>
+      <JsonLd data={jsonLd} />
+      <ExploreApp
+        initialCategories={categories || []}
+        isLoggedIn={!!user}
+        isAdmin={isAdmin}
+      >
+        <main className="mx-auto max-w-[1500px] px-3.5 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8">
+          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Celebrities' }]} className="mb-3 sm:mb-4" />
+          <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 border-b border-border/40 pb-4 sm:pb-5">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+                  Popular Celebrity
+                </h1>
+                <span className="inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-muted-foreground">
+                  {enrichedCelebrities.length}
+                </span>
+              </div>
+              <p className="mt-1 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                Browse verified profiles, high-resolution Sexy galleries, Hot and exclusive photo collections of famous celebrities.
+              </p>
             </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Hot Pics Hub is a free adult photo directory and nude model archive. Browse thousands of high-definition porn pics, naked adult models, and curated erotic galleries updated daily.
+          </div>
+          <CelebrityGrid celebrities={enrichedCelebrities} />
+        </main>
+      </ExploreApp>
+    </>
+  )
+}
+```
+
+### app/(public)/page.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 5611 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
+
+
+```tsx
+import { ExploreApp, type GalleryImage } from '@/components/explore-app'
+import { createClient } from '@/lib/supabase/server'
+import { isUserAdmin } from '@/lib/auth-admin'
+import { getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
+import type { Metadata } from 'next'
+
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
+  },
+  description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
+  alternates: {
+    canonical: 'https://www.hotpicshub.online/',
+  },
+  openGraph: {
+    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
+    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
+    url: 'https://www.hotpicshub.online/',
+  },
+}
+
+import { JsonLd } from '@/components/seo/json-ld'
+
+export default async function Page() {
+  const supabase = await createClient()
+
+  const [{ data: userResp }, images, categories] = await Promise.all([
+    supabase.auth.getUser(),
+    getGalleryImages(),
+    getCategoryList(),
+  ])
+
+  let favorites: string[] = []
+  if (userResp?.user) {
+    const { data } = await supabase
+      .from('favorites')
+      .select('image_id')
+      .eq('user_id', userResp.user.id)
+    if (data) favorites = data.map((f) => f.image_id)
+  }
+
+  // Format images for the frontend
+  const formattedImages: GalleryImage[] = images.map((img) => {
+    const cat = Array.isArray(img.category) ? img.category[0] : img.category
+    const mdl = Array.isArray(img.model) ? img.model[0] : img.model
+    return {
+      id: img.id,
+      title: img.title,
+      alt_text: (img as any).alt_text || undefined,
+      description: img.description || '',
+      category: cat?.name || 'Uncategorized',
+      category_slug: cat?.slug || undefined,
+      model_name: mdl?.name || undefined,
+      model_slug: mdl?.slug || undefined,
+      src: img.image_url,
+      ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
+      favorites_count: img.favorites_count ?? 0,
+      views: (img as any).views ?? 0,
+      created_at: img.created_at,
+      width: img.width ?? undefined,
+      height: img.height ?? undefined,
+    }
+  })
+
+  const user = userResp?.user
+  const isAdmin = isUserAdmin(user)
+
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://www.hotpicshub.online/#website',
+        url: 'https://www.hotpicshub.online/',
+        name: 'HotPicsHub',
+        alternateName: ['hotpicshub', 'Hot Pics Hub', 'hotpicshub.online', 'HotPicsHub Online'],
+        description: 'HotPicsHub is the premier free adult photo platform featuring high-resolution nude galleries of models, pornstars, and celebrities.',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: 'https://www.hotpicshub.online/?q={search_term_string}',
+          },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@type': 'Organization',
+        '@id': 'https://www.hotpicshub.online/#organization',
+        name: 'HotPicsHub',
+        alternateName: ['hotpicshub', 'Hot Pics Hub', 'hotpicshub.online'],
+        url: 'https://www.hotpicshub.online/',
+        logo: 'https://www.hotpicshub.online/icon.png',
+      },
+      {
+        '@type': 'ImageGallery',
+        '@id': 'https://www.hotpicshub.online/#gallery',
+        name: 'HotPicsHub Free HD Adult Photo Gallery',
+        url: 'https://www.hotpicshub.online/',
+        description: 'Curated high definition gallery of models and themes on HotPicsHub',
+        image: formattedImages.slice(0, 30).map((img) => ({
+          '@type': 'ImageObject',
+          name: img.title || `${img.category} image`,
+          contentUrl: img.src,
+          caption: `${img.title || 'HD Photo'} on HotPicsHub`,
+        })),
+      },
+    ],
+  }
+
+  return (
+    <>
+      <JsonLd data={websiteJsonLd} />
+      <ExploreApp 
+        initialImages={formattedImages} 
+        initialFavorites={favorites}
+        isLoggedIn={!!user}
+        isAdmin={isAdmin}
+        initialCategories={categories || []}
+        footerContent={
+          <section className="mt-14 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-8 text-foreground" aria-label="About HotPicsHub">
+            <h2 className="text-sm font-semibold tracking-tight text-foreground sm:text-base">
+              About HotPicsHub: Free HD Porn Pics &amp; Sexy Photos
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
+              Welcome to <strong>HotPicsHub</strong> &mdash; your destination for the finest collection of free HD adult photography, hot pics hd, and nude galleries. At HotPicsHub, we showcase thousands of handpicked high-resolution images of top pornstars, erotic models, and celebrated creators updated daily. Whether you are looking for stunning glamour photoshoots, solo sets, or categorized adult galleries, HotPicsHub provides fast, high-quality, and free access across mobile and desktop.
             </p>
-            <div className="mt-2 rounded-lg border border-border/60 bg-background/60 p-3 text-[11px] text-muted-foreground leading-normal">
-              <span className="font-semibold text-foreground block mb-1">18+ Adult Content Notice</span>
-              This website contains sexually explicit material intended solely for consenting adults aged 18 and older (or legal age in your jurisdiction). Labeled with RTA (Restricted to Adults) website classification.
-            </div>
-          </div>
+          </section>
+        }
+      />
+    </>
+  )
+}
+```
 
-          {/* Col 2: Categories */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-              Popular Categories
-            </h3>
-            <ul className="flex flex-col gap-2 text-xs">
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={`/categories/${c.slug}`}
-                    className="text-muted-foreground hover:text-foreground transition-colors hover:underline"
-                  >
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-1">
-                <Link
-                  href="/categories"
-                  className="font-semibold text-foreground/90 hover:text-foreground transition-colors"
-                >
-                  View All Categories →
-                </Link>
-              </li>
-            </ul>
-          </div>
+### app/layout.tsx
 
-          {/* Col 3: Models */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-              Top Pornstars
-            </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 text-xs">
-              {models.map((m) => (
-                <li key={m.slug}>
-                  <Link
-                    href={`/models/${m.slug}`}
-                    className="text-muted-foreground hover:text-foreground transition-colors hover:underline truncate block"
-                  >
-                    {m.name}
-                  </Link>
-                </li>
-              ))}
-              <li className="col-span-full pt-1">
-                <Link
-                  href="/pornstar"
-                  className="font-semibold text-foreground/90 hover:text-foreground transition-colors"
-                >
-                  View All Pornstars Directory →
-                </Link>
-              </li>
-            </ul>
-          </div>
+| Field | Value |
+| --- | --- |
+| Bytes | 6091 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
 
-          {/* Col 4: Quick Links & Legal */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-              Directory & Legal
-            </h3>
-            <ul className="flex flex-col gap-2 text-xs">
-              <li>
-                <Link href="/" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Home Feed
-                </Link>
-              </li>
-              <li>
-                <a
-                  href={process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'}
-                  className="inline-flex items-center gap-1.5 font-medium text-red-400 hover:text-red-300 transition-colors"
-                >
-                  <span>HotPicsHub HD Videos</span>
-                  <span className="rounded bg-red-600/30 border border-red-500/40 px-1 py-[1px] text-[9px] font-bold text-red-300">
-                    NEW
-                  </span>
-                </a>
-              </li>
-              <li>
-                <Link href="/categories" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Categories Directory
-                </Link>
-              </li>
-              <li>
-                <Link href="/pornstar" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Pornstars Directory
-                </Link>
-              </li>
-              <li>
-                <Link href="/tags" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Tags & Themes Directory
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="/sitemap.xml"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Image Sitemap (XML)
-                </a>
-              </li>
-            </ul>
-            <div className="mt-5 text-[11px] text-muted-foreground/80 leading-relaxed border-t border-border/40 pt-3">
-              <p>All records required by 18 U.S.C. 2257 are maintained by respective content keepers. All models were at least 18 years old at the time of creation.</p>
-            </div>
-          </div>
-        </div>
 
-        {/* Popular Tags Row */}
-        <div className="mt-8 border-t border-border/40 pt-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-muted-foreground mr-1">Trending Tags:</span>
-            {popularTags.map((tag) => (
-              <Link
-                key={tag.slug}
-                href={`/tags/${tag.slug}`}
-                className="rounded-full border border-border/50 bg-background/50 px-2.5 py-0.5 text-xs text-muted-foreground transition hover:border-foreground/30 hover:text-foreground hover:bg-muted/40"
-              >
-                #{tag.name}
-              </Link>
-            ))}
-            <Link
-              href="/tags"
-              className="text-xs font-semibold text-foreground/80 hover:text-foreground transition-colors ml-1"
-            >
-              All Tags →
-            </Link>
-          </div>
-        </div>
+```tsx
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
+import type { Metadata, Viewport } from 'next'
+import { Michroma } from 'next/font/google'
+import { cookies } from 'next/headers'
+import { AgeGate } from '@/components/age-gate'
+import { FeedbackPanel } from '@/components/feedback-panel'
 
-        {/* Bottom Bar */}
-        <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} HotPicsHub. Free Porn Pics & Sex Photos. All rights reserved.</p>
-          <div className="flex items-center gap-4 text-[11px]">
-            <span className="rounded border border-border/60 px-2 py-0.5">RTA-5042-1996-1400-1577-RTA</span>
-            <span>18+ Adults Only</span>
-          </div>
-        </div>
-      </div>
-    </footer>
+const bankGothicFallback = Michroma({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-bankgothic',
+  display: 'swap',
+})
+import { QueryProvider } from '@/components/providers/query-provider'
+import './globals.css'
+
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hotpicshub.online'),
+  alternates: {
+    canonical: '/',
+  },
+  title: {
+    default: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
+    template: '%s | HotPicsHub',
+  },
+  description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
+  keywords: ['porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'XXX images', 'adult galleries', 'hotpicshub'],
+  generator: 'v0.app',
+  other: {
+    rating: 'adult',
+    RATING: 'RTA-5042-1996-1400-1577-RTA',
+    bingbot: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://www.hotpicshub.online',
+    siteName: 'HotPicsHub',
+    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
+    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'HotPicsHub — Free Porn Pics & High Resolution Sex Photos',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
+    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
+    images: ['/og-image.png'],
+  },
+  icons: {
+    icon: [
+      {
+        url: '/favicon.ico',
+        sizes: '48x48',
+        type: 'image/x-icon',
+      },
+      {
+        url: '/favicon.ico',
+        sizes: 'any',
+      },
+      {
+        url: '/icon-48x48.png',
+        sizes: '48x48',
+        type: 'image/png',
+      },
+      {
+        url: '/icon-32x32.png',
+        sizes: '32x32',
+        type: 'image/png',
+      },
+      {
+        url: '/icon.png',
+        sizes: '512x512',
+        type: 'image/png',
+      },
+    ],
+    apple: [
+      {
+        url: '/apple-icon.png',
+        sizes: '180x180',
+        type: 'image/png',
+      },
+    ],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+      'max-snippet': -1,
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '[REDACTED:ENTROPY]',
+    other: {
+      'msvalidate.01': process.env.BING_SITE_VERIFICATION || 'F719BE1D05D771F68F14F6C13305795B',
+    },
+  },
+}
+
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+  themeColor: '#000000',
+}
+
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  // Read the age-verification cookie on the server so returning verified
+  // users experience zero overlay or flash, while allowing search engine
+  // crawlers to index the underlying page content.
+  const cookieStore = await cookies()
+  const ageVerified = cookieStore.get('age_verified')?.value === 'true'
+
+  return (
+    <html lang="en" suppressHydrationWarning className="dark">
+      <head>
+        <meta name="darkreader-lock" />
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link rel="alternate" type="application/rss+xml" title="HotPicsHub RSS Feed" href="/feed.xml" />
+        <script
+          id="strip-extension-attributes"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var strip = function() {
+                    var els = document.querySelectorAll('[bis_skin_checked], [bis_register], [cz-shortcut-listen]');
+                    for (var i = 0; i < els.length; i++) {
+                      els[i].removeAttribute('bis_skin_checked');
+                      els[i].removeAttribute('bis_register');
+                      els[i].removeAttribute('cz-shortcut-listen');
+                    }
+                  };
+                  strip();
+                  if (typeof MutationObserver !== 'undefined') {
+                    var observer = new MutationObserver(strip);
+                    observer.observe(document.documentElement, {
+                      attributes: true,
+                      subtree: true,
+                      attributeFilter: ['bis_skin_checked', 'bis_register', 'cz-shortcut-listen']
+                    });
+                    setTimeout(function() { observer.disconnect(); }, 5000);
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
+        <QueryProvider>
+          <AgeGate verified={ageVerified}>{children}</AgeGate>
+          <FeedbackPanel />
+          {process.env.NODE_ENV === 'production' && <Analytics />}
+          <SpeedInsights />
+        </QueryProvider>
+      </body>
+    </html>
   )
 }
 ```
@@ -682,618 +964,6 @@ import "./.next/dev/types/root-params.d.ts";
 
 // NOTE: This file should not be edited
 // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
-```
-
-### components/sidebar.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 12560 |
-| Score | 119 |
-| Why | changed |
-| Status | Full content |
-
-
-```tsx
-'use client'
-
-import { useEffect, useRef } from 'react'
-import Link from 'next/link'
-import { Home, Grid3x3, User, Sparkles, Video, Heart, X, Menu, Shield, LogIn, UserPlus, Film } from 'lucide-react'
-
-export type SidebarCategory = { id: string; name: string; slug?: string }
-
-const VIDEO_SITE_URL = process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'
-
-interface SidebarProps {
-  categories?: SidebarCategory[]
-  activePath?: string
-  isLoggedIn?: boolean
-  /** Controlled open state for mobile drawer (optional) */
-  mobileOpen?: boolean
-  onMobileClose?: () => void
-  isCollapsed?: boolean
-  onExpand?: () => void
-  isFavoritesActive?: boolean
-  onFavoritesClick?: () => void
-}
-
-// ---------------------------------------------------------------------------
-// Shared nav item renderer
-// ---------------------------------------------------------------------------
-function NavItem({
-  href,
-  icon: Icon,
-  label,
-  active,
-  onClick,
-  isCollapsed,
-  badge,
-  badgeClassName,
-  external,
-}: {
-  href: string
-  icon: React.ElementType
-  label: string
-  active?: boolean
-  onClick?: (e: React.MouseEvent) => void
-  isCollapsed?: boolean
-  badge?: string
-  badgeClassName?: string
-  external?: boolean
-}) {
-  const isExternal = external || href.startsWith('http')
-  const content = (
-    <>
-      <Icon className={`shrink-0 ${isCollapsed ? 'size-[22px]' : 'size-[18px]'}`} />
-      <span className={`whitespace-nowrap transition-all duration-200 flex items-center justify-between flex-1 ${isCollapsed ? 'opacity-0 w-0 ml-0 hidden' : 'opacity-100 ml-3.5'}`}>
-        <span>{label}</span>
-        {badge && (
-          <span className={`inline-flex items-center rounded px-1.5 py-[1px] text-[9px] font-black uppercase tracking-wider ${badgeClassName || 'bg-red-500/20 text-red-400 border border-red-500/30'}`}>
-            {badge}
-          </span>
-        )}
-      </span>
-      
-      {/* Tooltip for collapsed mode */}
-      {isCollapsed && (
-        <div className="absolute left-[52px] z-50 rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-sm transition-opacity group-hover:opacity-100 pointer-events-none whitespace-nowrap flex items-center gap-1.5">
-          <span>{label}</span>
-          {badge && (
-            <span className="rounded bg-red-600 px-1 py-[1px] text-[8px] font-bold text-white">
-              {badge}
-            </span>
-          )}
-        </div>
-      )}
-    </>
-  )
-
-  const className = `group relative flex items-center rounded-xl py-3 text-[15px] font-medium transition-colors duration-200 overflow-hidden ${
-    active
-      ? 'bg-muted text-foreground'
-      : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-  } ${isCollapsed ? 'w-12 h-12 justify-center px-0 mx-auto' : 'w-full px-4'}`
-
-  if (isExternal) {
-    return (
-      <a
-        href={href}
-        target="_self"
-        rel="noopener noreferrer"
-        onClick={onClick}
-        title={label}
-        className={className}
-      >
-        {content}
-      </a>
-    )
-  }
-
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      title={label}
-      aria-current={active ? 'page' : undefined}
-      className={className}
-    >
-      {content}
-    </Link>
-  )
-}
-
-export function Sidebar({
-  categories = [],
-  activePath,
-  isLoggedIn,
-  isCollapsed,
-  isFavoritesActive,
-  onFavoritesClick,
-}: SidebarProps) {
-  return (
-    <aside
-      className="hidden md:flex w-full shrink-0 flex-col bg-background h-full"
-      aria-label="Main navigation"
-    >
-      <div className={`flex flex-col gap-1.5 py-4 ${isCollapsed ? 'px-3' : 'px-3'}`}>
-        <NavItem
-          href="/"
-          icon={Home}
-          label="Home"
-          active={activePath === '/'}
-          isCollapsed={isCollapsed}
-        />
-
-        <NavItem
-          href={VIDEO_SITE_URL}
-          icon={Film}
-          label="HD Videos"
-          badge="HD"
-          badgeClassName="bg-red-500/20 text-red-400 border border-red-500/40"
-          isCollapsed={isCollapsed}
-        />
-
-        <NavItem
-          href="/categories"
-          icon={Grid3x3}
-          label="Categories"
-          active={activePath?.startsWith('/categories') ?? false}
-          isCollapsed={isCollapsed}
-        />
-
-        <NavItem
-          href="/pornstar"
-          icon={User}
-          label="Pornstars"
-          active={activePath?.startsWith('/pornstar') || activePath?.startsWith('/models') || false}
-          isCollapsed={isCollapsed}
-        />
-
-        <NavItem
-          href="/celebrity"
-          icon={Sparkles}
-          label="Celebrities"
-          active={activePath?.startsWith('/celebrity') || activePath?.startsWith('/celebrities') || false}
-          isCollapsed={isCollapsed}
-        />
-
-        <NavItem
-          href="/creator"
-          icon={Video}
-          label="Creators"
-          active={activePath?.startsWith('/creator') || activePath?.startsWith('/creators') || false}
-          isCollapsed={isCollapsed}
-        />
-
-        {isLoggedIn && (
-          <NavItem
-            href="/favorites"
-            icon={Heart}
-            label="Favorites"
-            active={isFavoritesActive || activePath === '/favorites'}
-            isCollapsed={isCollapsed}
-          />
-        )}
-      </div>
-    </aside>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Mobile drawer
-// ---------------------------------------------------------------------------
-export function MobileSidebarDrawer({
-  categories = [],
-  activePath,
-  isLoggedIn,
-  isAdmin,
-  open,
-  onClose,
-  isFavoritesActive,
-}: {
-  categories?: SidebarCategory[]
-  activePath?: string
-  isLoggedIn?: boolean
-  isAdmin?: boolean
-  open: boolean
-  onClose: () => void
-  isFavoritesActive?: boolean
-  onFavoritesClick?: () => void
-}) {
-  const drawerRef = useRef<HTMLDivElement>(null)
-
-  // Close on Escape key
-  useEffect(() => {
-    if (!open) return
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, onClose])
-
-  // Lock body scroll when drawer is open
-  useEffect(() => {
-    if (!open) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = prev }
-  }, [open])
-
-  if (!open) return null
-
-  return (
-    <div
-      className="fixed inset-0 z-50 md:hidden"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Navigation menu"
-    >
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Drawer */}
-      <div
-        ref={drawerRef}
-        className="absolute left-0 top-0 bottom-0 w-72 bg-background border-r border-border shadow-2xl flex flex-col"
-        style={{ animation: 'slideInLeft 200ms ease-out' }}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-border/60 px-4 py-4">
-          <Link
-            href="/"
-            className="flex items-center text-base font-semibold tracking-tight uppercase whitespace-nowrap select-none"
-            style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
-            onClick={onClose}
-          >
-            <span className="whitespace-nowrap leading-none">HotPicsHub</span>
-            <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 leading-none">
-              BETA
-            </span>
-          </Link>
-          <button
-            type="button"
-            onClick={onClose}
-            className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition"
-            aria-label="Close navigation menu"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
-
-        {/* Nav */}
-        <nav className="flex flex-col gap-1 overflow-y-auto p-4">
-          <NavItem
-            href="/"
-            icon={Home}
-            label="Home"
-            active={activePath === '/'}
-            onClick={onClose}
-          />
-
-          <NavItem
-            href={VIDEO_SITE_URL}
-            icon={Film}
-            label="HD Videos"
-            badge="NEW"
-            badgeClassName="bg-red-500/20 text-red-400 border border-red-500/40"
-            onClick={onClose}
-          />
-
-          <NavItem
-            href="/categories"
-            icon={Grid3x3}
-            label="Categories"
-            active={activePath?.startsWith('/categories') ?? false}
-            onClick={onClose}
-          />
-
-          <NavItem
-            href="/pornstar"
-            icon={User}
-            label="Pornstars"
-            active={activePath?.startsWith('/pornstar') || activePath?.startsWith('/models') || false}
-            onClick={onClose}
-          />
-
-          <NavItem
-            href="/celebrity"
-            icon={Sparkles}
-            label="Celebrities"
-            active={activePath?.startsWith('/celebrity') || activePath?.startsWith('/celebrities') || false}
-            onClick={onClose}
-          />
-
-          <NavItem
-            href="/creator"
-            icon={Video}
-            label="Creators"
-            active={activePath?.startsWith('/creator') || activePath?.startsWith('/creators') || false}
-            onClick={onClose}
-          />
-
-          {isLoggedIn && (
-            <NavItem
-              href="/favorites"
-              icon={Heart}
-              label="Favorites"
-              active={isFavoritesActive || activePath === '/favorites'}
-              onClick={onClose}
-            />
-          )}
-
-          {/* Category links for crawler and mobile discovery */}
-          {categories.length > 0 && (
-            <div className="mt-2 flex flex-col gap-1 border-t border-border/60 pt-3">
-              <span className="px-4 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                Browse Categories
-              </span>
-              {categories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/categories/${cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  onClick={onClose}
-                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
-                    activePath === `/categories/${cat.slug}`
-                      ? 'bg-muted text-foreground'
-                      : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                  }`}
-                >
-                  {cat.name}
-                </Link>
-              ))}
-            </div>
-          )}
-
-          {/* Admin dashboard (mobile) */}
-          {isLoggedIn && isAdmin && (
-            <NavItem
-              href="/admin"
-              icon={Shield}
-              label="Admin Dashboard"
-              onClick={onClose}
-            />
-          )}
-
-          {/* Auth links (mobile) — moved here from the removed header hamburger menu */}
-          {!isLoggedIn && (
-            <div className="mt-2 flex flex-col gap-2 border-t border-border/60 pt-4">
-              <NavItem
-                href="/login"
-                icon={LogIn}
-                label="Log in"
-                onClick={onClose}
-              />
-              <NavItem
-                href="/register"
-                icon={UserPlus}
-                label="Register"
-                onClick={onClose}
-              />
-            </div>
-          )}
-        </nav>
-      </div>
-
-      <style>{`
-        @keyframes slideInLeft {
-          from { transform: translateX(-100%); }
-          to { transform: translateX(0); }
-        }
-      `}</style>
-    </div>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Hamburger button (for the header)
-// ---------------------------------------------------------------------------
-export function HamburgerButton({
-  onClick,
-  className,
-}: {
-  onClick: () => void
-  className?: string
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label="Open navigation menu"
-      className={`grid size-9 place-items-center rounded-full border border-border text-muted-foreground transition hover:bg-muted hover:text-foreground md:hidden ${className ?? ''}`}
-    >
-      <Menu className="size-4" />
-    </button>
-  )
-}
-```
-
-### components/explore-app.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 77820 |
-| Score | 114 |
-| Why | changed |
-| Status | Truncated (budget limit) |
-
-**Structural Outline:**
-  - `fn getUrlSort` (line 47)
-  - `fn getUrlQuery` (line 59)
-  - `fn getUrlImageId` (line 64)
-  - `fn pushSearchUrl` (line 72)
-  - `fn pushImageUrl` (line 83)
-  - `fn ExploreApp` (line 97)
-  - `fn handleClickOutside` (line 149)
-  - `fn handlePopState` (line 224)
-  - `fn handleShortcut` (line 251)
-  - `fn handleClickOutside` (line 287)
-  - `fn selectSuggestion` (line 305)
-  - `fn handleSearchKeyDown` (line 316)
-  - `fn commitSearch` (line 344)
-  - `fn removeHistoryItem` (line 378)
-  - `fn handleSortChange` (line 387)
-  - `fn submitSearch` (line 402)
-  - `fn matchesQuery` (line 490)
-  - `fn handleSurpriseMe` (line 680)
-  - `fn clearAllFilters` (line 701)
-  - `fn handleOpenImage` (line 709)
-  - `fn handleToggleFavorite` (line 744)
-  - `fn handleDownload` (line 780)
-  - `fn closeViewer` (line 802)
-  - `fn AdminDashboard` (line 1560)
-
-
-```tsx
-// … lines 1–57
-'use client'
-
-import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
-import { useRouter, usePathname } from 'next/navigation'
-import Link from 'next/link'
-import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye, Film } from 'lucide-react'
-import { ImageViewerModal } from '@/components/image-viewer-modal'
-import { FavoriteCountBadge } from '@/components/favorite-count-badge'
-import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
-import { UserIcon } from '@/components/user-icon'
-import { Toaster, toast } from 'sonner'
-import { Sidebar, MobileSidebarDrawer, HamburgerButton } from '@/components/sidebar'
-import { Footer } from '@/components/footer'
-
-import {
-  toggleFavorite,
-  incrementViewCount,
-  recordSearchQuery,
-  getSearchHistory,
-  deleteSearchHistoryItem,
-} from '@/lib/actions/image-actions'
-import {
-  readLocalSearchHistory,
-  addLocalSearchHistory,
-  removeLocalSearchHistory,
-} from '@/lib/search-history'
-import { CldImage } from 'next-cloudinary'
-import { formatImageAltText } from '@/lib/seo/image-seo'
-import { ImageGridSkeleton } from '@/components/image-skeleton'
-import { shuffleArray, distributeIntoColumns, heightRatio } from '@/lib/utils'
-import { useColumnCount } from '@/lib/hooks/use-column-count'
-import { useSearchSuggestions } from '@/lib/queries'
-
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
-
-export type SortOption = 'default' | 'newest' | 'oldest' | 'most_viewed'
-
-const SORT_LABELS: Record<SortOption, string> = {
-  default: 'Default',
-  newest: 'Newest',
-  oldest: 'Oldest',
-  most_viewed: 'Most Viewed',
-}
-
-const VIDEO_SITE_URL = process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'
-
-function getUrlSort(): SortOption {
-  if (typeof window === 'undefined') return 'default'
-  const s = new URLSearchParams(window.location.search).get('sort')?.toLowerCase()
-  if (s === 'oldest') return 'oldest'
-  if (s === 'most_viewed' || s === 'most-viewed' || s === 'views' || s === 'popular') return 'most_viewed'
-  if (s === 'newest') return 'newest'
-  return 'default'
-}
-
-// ---------------------------------------------------------------------------
-// Utility: read the current ?q= from the browser URL (client-side only)
-// … lines 63–68
-
-function getUrlImageId(): string {
-  if (typeof window === 'undefined') return ''
-  return new URLSearchParams(window.location.search).get('img')?.trim() ?? ''
-}
-
-// … lines 82–87
-
-function pushImageUrl(imgId: string | null) {
-  if (typeof window === 'undefined') return
-  const url = new URL(window.location.href)
-  if (imgId) {
-    url.searchParams.set('img', imgId)
-// … lines 148–153
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (sortDropdownRef.current && !sortDropdownRef.current.contains(e.target as Node)) {
-        setSortOpen(false)
-      }
-    }
-// … lines 250–255
-  useEffect(() => {
-    function handleShortcut(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        searchRef.current?.focus()
-        searchRef.current?.select()
-// … lines 302–307
-  // ------------------------------------------------------------------
-  function selectSuggestion(label: string) {
-    setSearchOpen(false)
-    setMobileSearchOpen(false)
-    setActiveIdx(-1)
-    setInput(label)
-// … lines 341–346
-  // ------------------------------------------------------------------
-  function commitSearch(term: string) {
-    const trimmed = term.replace(/\s+/g, ' ').trim()
-    setQuery(trimmed)
-
-    // Remember the search for the history dropdown (most-recent-first,
-// … lines 384–389
-
-  function handleSortChange(newSort: SortOption) {
-    if (newSort === 'default') {
-      // Default button does nothing (does not re-shuffle)
-      setSortBy('default')
-      const url = new URL(window.location.href)
-// … lines 487–492
-  // ------------------------------------------------------------------
-  function matchesQuery(image: GalleryImage, q: string) {
-    const haystack = `${image.title} ${image.description} ${image.category}`.toLowerCase()
-    return q
-      .toLowerCase()
-      .split(/\s+/)
-// … lines 696–701
-  // ------------------------------------------------------------------
-  function clearAllFilters() {
-    setQuery('')
-    setInput('')
-    setCategory('')
-    setShowFavorites(false)
-// … lines 739–744
-
-  async function handleToggleFavorite(id: string) {
-    if (!isLoggedIn) {
-      toast('Register to add in your favourites', {
-        action: {
-          label: 'Register',
-// … lines 797–802
-
-  function closeViewer() {
-    if (viewerCloseTimer.current !== null) return
-    setViewerClosing(true)
-    pushImageUrl(null)
-    viewerCloseTimer.current = window.setTimeout(() => {
-// … lines 1555–1560
-
-export function AdminDashboard({
-  stats = { published: 0 },
-  libraryActivity = Array(30).fill(0),
-  children,
-}: {
-
-_Not shown (ask if needed): getUrlQuery, pushSearchUrl, ExploreApp, handlePopState, handleClickOutside, handleSearchKeyDown, removeHistoryItem, submitSearch, handleSurpriseMe, handleOpenImage, handleDownload._
 ```
 
 ### .context/decisions/README.md
@@ -1334,7 +1004,7 @@ Keep entries to **2–3 concise lines** to keep context lean and actionable:
 ```markdown
 # START HERE - my-project
 
-> Generated by TokenCap - 2026-10-03T14:34:08.863Z
+> Generated by TokenCap - 2026-10-03T16:39:28.194Z
 
 Project type: Next.js + React + TypeScript
 Architecture: Modular
@@ -1655,7 +1325,7 @@ The application enforces strict separation of Supabase client contexts:
 ```markdown
 # Architecture - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-03T14:34:08.858Z
+> Generated by TokenCap v0.8 - 2026-10-03T16:39:28.188Z
 
 ---
 
@@ -4856,7 +4526,7 @@ jobs:
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-10-03T14:34:08.861Z
+**Generated:** 2026-10-03T16:39:28.191Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -5053,30 +4723,3197 @@ The most important files in this project are:
 Start here. Work methodically. Ask before making assumptions about intent.
 ```
 
-### public/3e25a933780c41c1b84ffa40e20ff6f2.txt
+### .tokencap/agent/agent.json
 
 | Field | Value |
 | --- | --- |
-| Bytes | 32 |
+| Bytes | 11251 |
 | Score | 0 |
 | Why | context |
 | Status | Full content |
 
 
-```txt
-3e25a933780c41c1b84ffa40e20ff6f2
+```json
+{
+  "version": "0.8",
+  "projectName": "my-project",
+  "generatedAt": "2026-10-03T16:39:28.192Z",
+  "projectType": "Next.js",
+  "techStack": {
+    "languages": [
+      "TypeScript"
+    ],
+    "frameworks": [
+      "Next.js",
+      "React"
+    ],
+    "databases": [],
+    "auth": [],
+    "testing": [
+      "Playwright"
+    ],
+    "buildTools": [
+      "Tailwind CSS"
+    ],
+    "cloudSdks": [
+      "Vercel"
+    ],
+    "payments": [],
+    "externalServices": [
+      "External API via NEXT_PUBLIC_SUPABASE_URL: https://owlvukupgfjmjuhwuhql.supabase.co"
+    ]
+  },
+  "architecture": {
+    "style": "Modular",
+    "layers": [
+      "Modular"
+    ],
+    "clusters": [
+      {
+        "name": "Frontend",
+        "size": 70,
+        "risk": "HIGH",
+        "centralFile": "page.tsx"
+      },
+      {
+        "name": "Utilities",
+        "size": 26,
+        "risk": "LOW",
+        "centralFile": "image-actions.ts"
+      },
+      {
+        "name": "Unclassified",
+        "size": 25,
+        "risk": "HIGH",
+        "centralFile": "sync-pornhub-ranks.yml"
+      },
+      {
+        "name": "API",
+        "size": 20,
+        "risk": "HIGH",
+        "centralFile": "route.ts"
+      },
+      {
+        "name": "Database",
+        "size": 11,
+        "risk": "LOW",
+        "centralFile": "schema-invariants.yaml"
+      },
+      {
+        "name": "Test (env)",
+        "size": 11,
+        "risk": "HIGH",
+        "centralFile": "env.ts"
+      },
+      {
+        "name": "Cache (logger)",
+        "size": 10,
+        "risk": "HIGH",
+        "centralFile": "logger.ts"
+      },
+      {
+        "name": "Queries (keys)",
+        "size": 8,
+        "risk": "HIGH",
+        "centralFile": "keys.ts"
+      },
+      {
+        "name": "Testing",
+        "size": 8,
+        "risk": "LOW",
+        "centralFile": "test-alt-text.ts"
+      },
+      {
+        "name": "Authentication",
+        "size": 7,
+        "risk": "HIGH",
+        "centralFile": "page.tsx"
+      },
+      {
+        "name": "Config",
+        "size": 4,
+        "risk": "MEDIUM",
+        "centralFile": "admin-templates.ts"
+      },
+      {
+        "name": "Recommendation (guest-profile)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "guest-profile.ts"
+      },
+      {
+        "name": "Services (pornhub-rank-sync)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "pornhub-rank-sync.ts"
+      },
+      {
+        "name": "Services",
+        "size": 1,
+        "risk": "LOW",
+        "centralFile": "generate-favicons.mjs"
+      }
+    ],
+    "criticalChains": [],
+    "evidence": []
+  },
+  "criticalFiles": [
+    "test/env.ts",
+    "lib/queries/keys.ts",
+    "lib/cache/logger.ts",
+    "lib/cache/keys.ts",
+    ".github/workflows/sync-pornhub-ranks.yml",
+    ".tokencap/constitution/api-contracts.yaml",
+    ".tokencap/constitution/constitution.yaml",
+    ".tokencap/constitution/schema-invariants.yaml",
+    "app/(public)/models/[slug]/loading.tsx",
+    "app/(public)/models/[slug]/page.tsx"
+  ],
+  "riskAreas": [
+    {
+      "cluster": "Frontend",
+      "level": "HIGH",
+      "files": [
+        "app/(public)/models/[slug]/page.tsx",
+        "app/(public)/models/page.tsx",
+        "app/admin/models/page.tsx"
+      ],
+      "reason": "Frontend contains 70 modules with elevated risk."
+    },
+    {
+      "cluster": "Authentication",
+      "level": "HIGH",
+      "files": [
+        "app/api/auth/login/route.ts",
+        "app/api/auth/logout/route.ts",
+        "app/api/auth/register/route.ts"
+      ],
+      "reason": "Authentication controls access to the entire application. Bugs here cause security breaches."
+    },
+    {
+      "cluster": "Unclassified: app/(public)/models/[slug]",
+      "level": "HIGH",
+      "files": [
+        "app/(public)/models/[slug]/loading.tsx"
+      ],
+      "reason": "Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk."
+    },
+    {
+      "cluster": "Unclassified: app/(public)/models",
+      "level": "HIGH",
+      "files": [
+        "app/(public)/models/loading.tsx"
+      ],
+      "reason": "Unclassified: app/(public)/models contains 1 modules with elevated risk."
+    },
+    {
+      "cluster": "API",
+      "level": "HIGH",
+      "files": [
+        "app/api/admin/celebrities/[id]/route.ts",
+        "app/api/admin/celebrities/route.ts",
+        "app/api/admin/creators/[id]/route.ts",
+        "app/api/admin/creators/route.ts",
+        "app/api/admin/indexnow/route.ts",
+        "app/api/admin/models/[id]/route.ts",
+        "app/api/admin/models/route.ts",
+        "app/api/admin/models/sync-ranks/route.ts"
+      ],
+      "reason": "API layer is the public contract. Breaking changes here break all consumers."
+    },
+    {
+      "cluster": "Cache (logger)",
+      "level": "HIGH",
+      "files": [
+        "lib/cache/logger.ts",
+        "lib/cache/keys.ts"
+      ],
+      "reason": "Cache (logger) contains 10 modules with elevated risk. Most-connected file: logger.ts (6 importers)."
+    },
+    {
+      "cluster": "Queries (keys)",
+      "level": "HIGH",
+      "files": [
+        "lib/queries/keys.ts"
+      ],
+      "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
+    },
+    {
+      "cluster": "Test (env)",
+      "level": "HIGH",
+      "files": [
+        "test/env.ts"
+      ],
+      "reason": "Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers)."
+    },
+    {
+      "cluster": "Config",
+      "level": "MEDIUM",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
+    }
+  ],
+  "reviewGroups": [
+    {
+      "name": "Frontend Review Group",
+      "files": [
+        "app/(public)/categories/[slug]/page.tsx",
+        "app/(public)/categories/page.tsx",
+        "app/(public)/celebrities/page.tsx",
+        "app/(public)/celebrity/[slug]/page.tsx",
+        "app/(public)/celebrity/page.tsx",
+        "app/(public)/creator/[slug]/page.tsx",
+        "app/(public)/creator/page.tsx",
+        "app/(public)/creators/page.tsx",
+        "app/(public)/favorites/page.tsx",
+        "app/(public)/models/[slug]/page.tsx"
+      ],
+      "reason": "Shared dependency chain (70 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Authentication Review Group",
+      "files": [
+        "app/(public)/login/page.tsx",
+        "app/api/auth/login/route.ts",
+        "app/api/auth/logout/route.ts",
+        "app/api/auth/register/route.ts",
+        "components/auth-form.tsx",
+        "lib/actions/auth-actions.ts",
+        "lib/auth-admin.ts"
+      ],
+      "reason": "Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Unclassified: app/(public)/models/[slug] Review Group",
+      "files": [
+        "app/(public)/models/[slug]/loading.tsx"
+      ],
+      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Unclassified: app/(public)/models Review Group",
+      "files": [
+        "app/(public)/models/loading.tsx"
+      ],
+      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "API Review Group",
+      "files": [
+        "app/api/admin/celebrities/[id]/route.ts",
+        "app/api/admin/celebrities/route.ts",
+        "app/api/admin/creators/[id]/route.ts",
+        "app/api/admin/creators/route.ts",
+        "app/api/admin/indexnow/route.ts",
+        "app/api/admin/models/[id]/route.ts",
+        "app/api/admin/models/route.ts",
+        "app/api/admin/models/sync-ranks/route.ts",
+        "app/api/admin/upload/route.ts",
+        "app/api/cron/sync-pornhub-ranks/route.ts"
+      ],
+      "reason": "Shared dependency chain (20 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Cache (logger) Review Group",
+      "files": [
+        "lib/cache/logger.ts",
+        "lib/cache/keys.ts",
+        "lib/cache/redis.ts",
+        "lib/cache/policy.ts",
+        "lib/cache/store.ts",
+        "lib/cache/counters.ts",
+        "lib/cache/index.ts",
+        "lib/cache/rate-limit.ts",
+        "lib/cache/http.ts",
+        "lib/cache/invalidate.ts"
+      ],
+      "reason": "Shared dependency chain (10 files). Central file: logger.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Queries (keys) Review Group",
+      "files": [
+        "lib/queries/keys.ts",
+        "lib/queries/categories.ts",
+        "lib/queries/images.ts",
+        "lib/queries/related-images.ts",
+        "lib/queries/search.ts",
+        "lib/queries/models.ts",
+        "lib/queries/recommendations.ts",
+        "lib/queries/index.ts"
+      ],
+      "reason": "Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Test (env) Review Group",
+      "files": [
+        "test/env.ts",
+        "test/fake-redis.ts",
+        "test/admin-invalidation-wiring.test.ts",
+        "test/cache-invalidation.test.ts",
+        "test/cache-keys.test.ts",
+        "test/cache-policy.test.ts",
+        "test/cache-store.test.ts",
+        "test/rate-limit-and-counters.test.ts",
+        "test/react-query.test.ts",
+        "test/redis-failure-observability.test.ts"
+      ],
+      "reason": "Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    }
+  ],
+  "rules": [
+    "Business logic belongs in services",
+    "Data models are defined in models/ - do not write SQL/ORM queries elsewhere",
+    "Custom React hooks live in hooks/ - prefix with 'use'",
+    "Shared utilities live in utils/ - keep them pure and side-effect free",
+    "API route handlers live in api/ - keep them thin, delegate to services",
+    "Magic strings and numbers are defined in constants/",
+    "Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts",
+    "Use Server Components by default; add 'use client' only when necessary",
+    "API routes live in app/api/ as route.ts files",
+    "E2E tests use Playwright - live in e2e/ or playwright/ directory",
+    "Use TypeScript strictly - avoid `any` types",
+    "Write tests for all service-layer functions"
+  ],
+  "coreFeatures": [
+    "Frontend",
+    "API",
+    "Database",
+    "Test (env)",
+    "Cache (logger)",
+    "Queries (keys)",
+    "Authentication",
+    "Recommendation (guest-profile)"
+  ],
+  "agentInjectHooks": {}
+}
 ```
 
-### public/45243ed2d3724744a0417a0c31bd4f04.txt
+### .tokencap/agent/allowed-context.json
 
 | Field | Value |
 | --- | --- |
-| Bytes | 33 |
+| Bytes | 2606 |
 | Score | 0 |
 | Why | context |
 | Status | Full content |
 
 
-```txt
-45243ed2d3724744a0417a0c31bd4f04
+```json
+{
+  "other": [
+    ".github/workflows/sync-pornhub-ranks*",
+    ".tokencap/constitution/**",
+    "app/**",
+    "proxy*",
+    "scripts/**"
+  ],
+  "frontend": [
+    "app/(public)/categories/[slug]/page*",
+    "app/(public)/categories/page*",
+    "app/(public)/celebrities/page*",
+    "app/(public)/celebrity/[slug]/page*",
+    "app/(public)/celebrity/page*",
+    "app/(public)/creator/[slug]/page*",
+    "app/(public)/creator/page*",
+    "app/(public)/creators/page*",
+    "app/(public)/favorites/page*",
+    "app/(public)/models/[slug]/page*",
+    "app/(public)/models/page*",
+    "app/(public)/page*",
+    "app/(public)/photo/[id]/page*",
+    "app/(public)/pornstar/page*",
+    "app/(public)/register/page*",
+    "app/(public)/tags/[slug]/page*",
+    "app/(public)/tags/page*",
+    "app/admin/**",
+    "app/layout*",
+    "components/**"
+  ],
+  "authentication": [
+    "app/(public)/login/page*",
+    "app/api/auth/login/route*",
+    "app/api/auth/logout/route*",
+    "app/api/auth/register/route*",
+    "components/auth-form*",
+    "lib/actions/auth-actions*",
+    "lib/auth-admin*"
+  ],
+  "api": [
+    "app/api/admin/celebrities/[id]/route*",
+    "app/api/admin/celebrities/route*",
+    "app/api/admin/creators/[id]/route*",
+    "app/api/admin/creators/route*",
+    "app/api/admin/indexnow/route*",
+    "app/api/admin/models/[id]/route*",
+    "app/api/admin/models/route*",
+    "app/api/admin/models/sync-ranks/route*",
+    "app/api/admin/upload/route*",
+    "app/api/cron/sync-pornhub-ranks/route*",
+    "app/api/events/route*",
+    "app/api/feedback/route*",
+    "app/api/health/route*",
+    "app/api/images/related/route*",
+    "app/api/images/route*",
+    "app/api/models/[slug]/route*",
+    "app/api/models/route*",
+    "app/api/recommendations/route*",
+    "app/api/search/suggestions/route*",
+    "app/feed.xml/route*"
+  ],
+  "cache-logger": [
+    "lib/cache/**"
+  ],
+  "queries-keys": [
+    "lib/queries/**"
+  ],
+  "test-env": [
+    "test/**"
+  ],
+  "database": [
+    ".tokencap/constitution/schema-invariants*",
+    "components/**",
+    "lib/actions/model-actions*",
+    "scripts/test-tools/recommendation-sql-test*"
+  ],
+  "utilities": [
+    "lib/**"
+  ],
+  "config": [
+    "lib/constants/admin-templates*",
+    "next-env.d*",
+    "next.config*",
+    "postcss.config*"
+  ],
+  "recommendation-guest-profile": [
+    "lib/recommendation/guest-profile*",
+    "test/guest-viewer-modal.test*"
+  ],
+  "services-pornhub-rank-sync": [
+    "lib/services/pornhub-rank-sync*",
+    "scripts/sync-pornhub-ranks*"
+  ],
+  "services": [
+    "scripts/generate-favicons*"
+  ],
+  "testing": [
+    "scripts/**"
+  ]
+}
+```
+
+### .tokencap/agent/context-manifest.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 6809 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-10-03T16:39:28.196Z",
+  "entry": "START_HERE.md",
+  "project": {
+    "name": "my-project",
+    "type": "Next.js + React + TypeScript",
+    "architectureStyle": "Modular"
+  },
+  "clusters": [
+    "other",
+    "frontend",
+    "authentication",
+    "api",
+    "cache-(logger)",
+    "queries-(keys)",
+    "test-(env)",
+    "database",
+    "utilities",
+    "config",
+    "recommendation-(guest-profile)",
+    "services-(pornhub-rank-sync)",
+    "services",
+    "testing"
+  ],
+  "criticalFiles": [
+    "test/env.ts",
+    "lib/queries/keys.ts",
+    "lib/cache/logger.ts",
+    "lib/cache/keys.ts",
+    ".github/workflows/sync-pornhub-ranks.yml",
+    ".tokencap/constitution/api-contracts.yaml",
+    ".tokencap/constitution/constitution.yaml",
+    ".tokencap/constitution/schema-invariants.yaml",
+    "app/(public)/models/[slug]/loading.tsx",
+    "app/(public)/models/[slug]/page.tsx"
+  ],
+  "riskAreas": [
+    {
+      "cluster": "frontend",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "authentication",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "unclassified:-app/(public)/models/[slug]",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "unclassified:-app/(public)/models",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "api",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "cache-(logger)",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "queries-(keys)",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "test-(env)",
+      "level": "HIGH"
+    }
+  ],
+  "reviewGroups": [
+    {
+      "name": "Frontend Review Group",
+      "fileCount": 10
+    },
+    {
+      "name": "Authentication Review Group",
+      "fileCount": 7
+    },
+    {
+      "name": "Unclassified: app/(public)/models/[slug] Review Group",
+      "fileCount": 1
+    },
+    {
+      "name": "Unclassified: app/(public)/models Review Group",
+      "fileCount": 1
+    },
+    {
+      "name": "API Review Group",
+      "fileCount": 10
+    },
+    {
+      "name": "Cache (logger) Review Group",
+      "fileCount": 10
+    },
+    {
+      "name": "Queries (keys) Review Group",
+      "fileCount": 8
+    },
+    {
+      "name": "Test (env) Review Group",
+      "fileCount": 10
+    }
+  ],
+  "allowedContext": {
+    "other": [
+      ".github/workflows/sync-pornhub-ranks*",
+      ".tokencap/constitution/**",
+      "app/**",
+      "proxy*",
+      "scripts/**"
+    ],
+    "frontend": [
+      "app/(public)/categories/[slug]/page*",
+      "app/(public)/categories/page*",
+      "app/(public)/celebrities/page*",
+      "app/(public)/celebrity/[slug]/page*",
+      "app/(public)/celebrity/page*",
+      "app/(public)/creator/[slug]/page*",
+      "app/(public)/creator/page*",
+      "app/(public)/creators/page*",
+      "app/(public)/favorites/page*",
+      "app/(public)/models/[slug]/page*",
+      "app/(public)/models/page*",
+      "app/(public)/page*",
+      "app/(public)/photo/[id]/page*",
+      "app/(public)/pornstar/page*",
+      "app/(public)/register/page*",
+      "app/(public)/tags/[slug]/page*",
+      "app/(public)/tags/page*",
+      "app/admin/**",
+      "app/layout*",
+      "components/**"
+    ],
+    "authentication": [
+      "app/(public)/login/page*",
+      "app/api/auth/login/route*",
+      "app/api/auth/logout/route*",
+      "app/api/auth/register/route*",
+      "components/auth-form*",
+      "lib/actions/auth-actions*",
+      "lib/auth-admin*"
+    ],
+    "api": [
+      "app/api/admin/celebrities/[id]/route*",
+      "app/api/admin/celebrities/route*",
+      "app/api/admin/creators/[id]/route*",
+      "app/api/admin/creators/route*",
+      "app/api/admin/indexnow/route*",
+      "app/api/admin/models/[id]/route*",
+      "app/api/admin/models/route*",
+      "app/api/admin/models/sync-ranks/route*",
+      "app/api/admin/upload/route*",
+      "app/api/cron/sync-pornhub-ranks/route*",
+      "app/api/events/route*",
+      "app/api/feedback/route*",
+      "app/api/health/route*",
+      "app/api/images/related/route*",
+      "app/api/images/route*",
+      "app/api/models/[slug]/route*",
+      "app/api/models/route*",
+      "app/api/recommendations/route*",
+      "app/api/search/suggestions/route*",
+      "app/feed.xml/route*"
+    ],
+    "cache-logger": [
+      "lib/cache/**"
+    ],
+    "queries-keys": [
+      "lib/queries/**"
+    ],
+    "test-env": [
+      "test/**"
+    ],
+    "database": [
+      ".tokencap/constitution/schema-invariants*",
+      "components/**",
+      "lib/actions/model-actions*",
+      "scripts/test-tools/recommendation-sql-test*"
+    ],
+    "utilities": [
+      "lib/**"
+    ],
+    "config": [
+      "lib/constants/admin-templates*",
+      "next-env.d*",
+      "next.config*",
+      "postcss.config*"
+    ],
+    "recommendation-guest-profile": [
+      "lib/recommendation/guest-profile*",
+      "test/guest-viewer-modal.test*"
+    ],
+    "services-pornhub-rank-sync": [
+      "lib/services/pornhub-rank-sync*",
+      "scripts/sync-pornhub-ranks*"
+    ],
+    "services": [
+      "scripts/generate-favicons*"
+    ],
+    "testing": [
+      "scripts/**"
+    ]
+  },
+  "recommendedReads": {
+    "frontend": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "authentication": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "unclassified:-app/(public)/models/[slug]": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "unclassified:-app/(public)/models": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "api": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "cache-(logger)": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "queries-(keys)": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "test-(env)": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "unclassified:-.tokencap/constitution": [
+      "architecture.md",
+      "rules.md"
+    ]
+  },
+  "files": {
+    "entry": "START_HERE.md",
+    "intelligence": "agent-pack.md",
+    "allowedContext": "allowed-context.json",
+    "modelInstructions": "model-instructions.md",
+    "architecture": "architecture.md",
+    "rules": "rules.md",
+    "reviewRules": "review-rules.md",
+    "riskMap": "risk-map.md",
+    "techStack": "tech-stack.md",
+    "skills": "skills.md",
+    "machineReadable": "agent.json"
+  },
+  "meta": {
+    "tokencapVersion": "1.0.0",
+    "description": "Self-Loading Universal Context Layer - machine-readable repository intelligence index.",
+    "usage": "Read entry file first, then use allowedContext and recommendedReads for navigation."
+  }
+}
+```
+
+### .tokencap/agent/detail/index.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 463 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Detail Index
+
+Read only the document relevant to the current task.
+
+- `../agent-pack.md`: complete project intelligence
+- `../architecture.md`: architecture and dependency chains
+- `../rules.md`: conventions
+- `../review-rules.md`: review groups
+- `../risk-map.md`: risky areas
+- `../tech-stack.md`: detected technology
+- `../skills.md`: agent skills
+- `../ui-map.md`: compact screen and UI context
+- `../context-manifest.json`: machine-readable index
+```
+
+### .tokencap/agent/model-instructions.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2471 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Model Instructions - my-project
+
+> Generated by TokenCap v1.0.0 - 2026-10-03T16:39:28.195Z
+
+---
+
+## Before Touching Code
+
+1. Read `START_HERE.md` - repository overview
+2. Read `agent-pack.md` - full project intelligence
+3. Use `allowed-context.json` - locate files for your task
+4. Read `risk-map.md` before modifying HIGH or CRITICAL areas
+
+---
+
+## Architecture
+
+Modular
+
+---
+
+## Where Things Live
+
+- **Other** -> `.github/workflows/sync-pornhub-ranks*, .tokencap/constitution/**`
+- **Frontend** -> `app/(public)/categories/[slug]/page*, app/(public)/categories/page*`
+- **Authentication** -> `app/(public)/login/page*, app/api/auth/login/route*`
+- **Api** -> `app/api/admin/celebrities/[id]/route*, app/api/admin/celebrities/route*`
+- **Cache logger** -> `lib/cache/**`
+- **Queries keys** -> `lib/queries/**`
+- **Test env** -> `test/**`
+- **Database** -> `.tokencap/constitution/schema-invariants*, components/**`
+
+---
+
+## Non-Negotiable Rules
+
+- Business logic belongs in services
+- Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+- Custom React hooks live in hooks/ - prefix with 'use'
+- Shared utilities live in utils/ - keep them pure and side-effect free
+- API route handlers live in api/ - keep them thin, delegate to services
+- Magic strings and numbers are defined in constants/
+- Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts
+- Use Server Components by default; add 'use client' only when necessary
+
+---
+
+## High-Risk Files - Extra Care Required
+
+- [HIGH] `app/(public)/models/[slug]/page.tsx`
+- [HIGH] `app/(public)/models/page.tsx`
+- [HIGH] `app/admin/models/page.tsx`
+- [HIGH] `app/api/auth/login/route.ts`
+- [HIGH] `app/api/auth/logout/route.ts`
+- [HIGH] `app/api/auth/register/route.ts`
+
+---
+
+## Do Not
+
+- Scan the full repository unless the task specifically requires it
+- Make assumptions about architecture - read `architecture.md` first
+- Modify HIGH or CRITICAL files without checking `risk-map.md`
+- Change files in multiple clusters in one pass without checking review groups
+- Create new patterns that contradict `rules.md`
+
+---
+
+## Navigation
+
+| Tool | How to use it |
+|---|---|
+| Find files for a feature | Look up topic in `allowed-context.json` |
+| Understand the full project | Read `agent-pack.md` |
+| Check what changed recently | Read `TOKENCAP.md` Recent Changes section |
+| Understand dependencies | Read `architecture.md` |
+| Know what to review together | Read `review-rules.md` |
+```
+
+### .tokencap/agent/review-rules.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 4034 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Review Rules - my-project
+
+> Generated by TokenCap v0.8 - 2026-10-03T16:39:28.189Z
+> When reviewing changes in any of these groups, review ALL listed files together.
+
+---
+
+## Frontend Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (70 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/(public)/categories/[slug]/page.tsx`
+- `app/(public)/categories/page.tsx`
+- `app/(public)/celebrities/page.tsx`
+- `app/(public)/celebrity/[slug]/page.tsx`
+- `app/(public)/celebrity/page.tsx`
+- `app/(public)/creator/[slug]/page.tsx`
+- `app/(public)/creator/page.tsx`
+- `app/(public)/creators/page.tsx`
+- `app/(public)/favorites/page.tsx`
+- `app/(public)/models/[slug]/page.tsx`
+
+---
+
+## Authentication Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/(public)/login/page.tsx`
+- `app/api/auth/login/route.ts`
+- `app/api/auth/logout/route.ts`
+- `app/api/auth/register/route.ts`
+- `components/auth-form.tsx`
+- `lib/actions/auth-actions.ts`
+- `lib/auth-admin.ts`
+
+---
+
+## Unclassified: app/(public)/models/[slug] Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/(public)/models/[slug]/loading.tsx`
+
+---
+
+## Unclassified: app/(public)/models Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/(public)/models/loading.tsx`
+
+---
+
+## API Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (20 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `app/api/admin/celebrities/[id]/route.ts`
+- `app/api/admin/celebrities/route.ts`
+- `app/api/admin/creators/[id]/route.ts`
+- `app/api/admin/creators/route.ts`
+- `app/api/admin/indexnow/route.ts`
+- `app/api/admin/models/[id]/route.ts`
+- `app/api/admin/models/route.ts`
+- `app/api/admin/models/sync-ranks/route.ts`
+- `app/api/admin/upload/route.ts`
+- `app/api/cron/sync-pornhub-ranks/route.ts`
+
+---
+
+## Cache (logger) Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (10 files). Central file: logger.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `lib/cache/logger.ts`
+- `lib/cache/keys.ts`
+- `lib/cache/redis.ts`
+- `lib/cache/policy.ts`
+- `lib/cache/store.ts`
+- `lib/cache/counters.ts`
+- `lib/cache/index.ts`
+- `lib/cache/rate-limit.ts`
+- `lib/cache/http.ts`
+- `lib/cache/invalidate.ts`
+
+---
+
+## Queries (keys) Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `lib/queries/keys.ts`
+- `lib/queries/categories.ts`
+- `lib/queries/images.ts`
+- `lib/queries/related-images.ts`
+- `lib/queries/search.ts`
+- `lib/queries/models.ts`
+- `lib/queries/recommendations.ts`
+- `lib/queries/index.ts`
+
+---
+
+## Test (env) Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `test/env.ts`
+- `test/fake-redis.ts`
+- `test/admin-invalidation-wiring.test.ts`
+- `test/cache-invalidation.test.ts`
+- `test/cache-keys.test.ts`
+- `test/cache-policy.test.ts`
+- `test/cache-store.test.ts`
+- `test/rate-limit-and-counters.test.ts`
+- `test/react-query.test.ts`
+- `test/redis-failure-observability.test.ts`
+
+---
+```
+
+### .tokencap/agent/risk-map.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2441 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Risk Map - my-project
+
+> Generated by TokenCap v0.8 - 2026-10-03T16:39:28.190Z
+
+---
+
+## Summary
+
+[HIGH] **HIGH clusters:** Frontend, Authentication, Unclassified: app/(public)/models/[slug], Unclassified: app/(public)/models, API, Cache (logger), Queries (keys), Test (env)
+
+---
+
+## Risk Areas
+
+### [HIGH] Frontend
+
+**Risk Level:** HIGH
+
+**Why:** Frontend contains 70 modules with elevated risk.
+
+**Key Files:**
+
+- `app/(public)/models/[slug]/page.tsx`
+- `app/(public)/models/page.tsx`
+- `app/admin/models/page.tsx`
+
+### [HIGH] Authentication
+
+**Risk Level:** HIGH
+
+**Why:** Authentication controls access to the entire application. Bugs here cause security breaches.
+
+**Key Files:**
+
+- `app/api/auth/login/route.ts`
+- `app/api/auth/logout/route.ts`
+- `app/api/auth/register/route.ts`
+
+### [HIGH] Unclassified: app/(public)/models/[slug]
+
+**Risk Level:** HIGH
+
+**Why:** Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk.
+
+**Key Files:**
+
+- `app/(public)/models/[slug]/loading.tsx`
+
+### [HIGH] Unclassified: app/(public)/models
+
+**Risk Level:** HIGH
+
+**Why:** Unclassified: app/(public)/models contains 1 modules with elevated risk.
+
+**Key Files:**
+
+- `app/(public)/models/loading.tsx`
+
+### [HIGH] API
+
+**Risk Level:** HIGH
+
+**Why:** API layer is the public contract. Breaking changes here break all consumers.
+
+**Key Files:**
+
+- `app/api/admin/celebrities/[id]/route.ts`
+- `app/api/admin/celebrities/route.ts`
+- `app/api/admin/creators/[id]/route.ts`
+- `app/api/admin/creators/route.ts`
+- `app/api/admin/indexnow/route.ts`
+- `app/api/admin/models/[id]/route.ts`
+
+### [HIGH] Cache (logger)
+
+**Risk Level:** HIGH
+
+**Why:** Cache (logger) contains 10 modules with elevated risk. Most-connected file: logger.ts (6 importers).
+
+**Key Files:**
+
+- `lib/cache/logger.ts`
+- `lib/cache/keys.ts`
+
+### [HIGH] Queries (keys)
+
+**Risk Level:** HIGH
+
+**Why:** Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers).
+
+**Key Files:**
+
+- `lib/queries/keys.ts`
+
+### [HIGH] Test (env)
+
+**Risk Level:** HIGH
+
+**Why:** Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers).
+
+**Key Files:**
+
+- `test/env.ts`
+
+### [MEDIUM] Config
+
+**Risk Level:** MEDIUM
+
+**Why:** Configuration controls runtime behavior. Misconfiguration causes outages.
+
+**Key Files:**
+
+- `lib/constants/admin-templates.ts`
+- `next-env.d.ts`
+- `next.config.mjs`
+- `postcss.config.mjs`
+```
+
+### .tokencap/agent/rules.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2128 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Project Rules - my-project
+
+> Generated by TokenCap v0.8 - 2026-10-03T16:39:28.188Z
+> These rules are inferred automatically from the project structure and tech stack.
+
+---
+
+## Folder Conventions
+
+### `services/`
+
+**Rule:** Business logic belongs in services
+
+**Example:** `lib/services/pornhub-rank-sync.ts`
+
+### `models/`
+
+**Rule:** Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+
+**Example:** `app/(public)/models/[slug]/loading.tsx`
+
+### `hooks/`
+
+**Rule:** Custom React hooks live in hooks/ - prefix with 'use'
+
+**Example:** `lib/hooks/use-column-count.ts`
+
+### `utils/`
+
+**Rule:** Shared utilities live in utils/ - keep them pure and side-effect free
+
+**Example:** `lib/utils/parse-profile-description.ts`
+
+### `api/`
+
+**Rule:** API route handlers live in api/ - keep them thin, delegate to services
+
+**Example:** `app/api/admin/celebrities/[id]/route.ts`
+
+### `constants/`
+
+**Rule:** Magic strings and numbers are defined in constants/
+
+**Example:** `lib/constants/admin-templates.ts`
+
+---
+
+## Technology-Specific Rules
+
+### Next.js
+
+- Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts
+- Use Server Components by default; add 'use client' only when necessary
+- API routes live in app/api/ as route.ts files
+
+### Playwright
+
+- E2E tests use Playwright - live in e2e/ or playwright/ directory
+
+---
+
+## Quick Reference
+
+All conventions at a glance:
+
+- Business logic belongs in services
+- Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+- Custom React hooks live in hooks/ - prefix with 'use'
+- Shared utilities live in utils/ - keep them pure and side-effect free
+- API route handlers live in api/ - keep them thin, delegate to services
+- Magic strings and numbers are defined in constants/
+- Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts
+- Use Server Components by default; add 'use client' only when necessary
+- API routes live in app/api/ as route.ts files
+- E2E tests use Playwright - live in e2e/ or playwright/ directory
+- Use TypeScript strictly - avoid `any` types
+- Write tests for all service-layer functions
+```
+
+### .tokencap/agent/skills.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2073 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Agent Skills - my-project
+
+> Generated by TokenCap v0.8 - 2026-10-03T16:39:28.190Z
+> This file teaches an AI agent the essential knowledge needed to work on this project.
+
+---
+
+## Project Type
+
+You are working on a **Next.js** project.
+
+---
+
+## Core Features
+
+- Frontend
+- API
+- Database
+- Test (env)
+- Cache (logger)
+- Queries (keys)
+- Authentication
+- Recommendation (guest-profile)
+
+---
+
+## Architecture
+
+```
+Modular
+```
+
+---
+
+## Project Conventions
+
+Follow these rules when writing or reviewing code:
+
+- Business logic belongs in services
+- Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+- Custom React hooks live in hooks/ - prefix with 'use'
+- Shared utilities live in utils/ - keep them pure and side-effect free
+- API route handlers live in api/ - keep them thin, delegate to services
+- Magic strings and numbers are defined in constants/
+- Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts
+- Use Server Components by default; add 'use client' only when necessary
+- API routes live in app/api/ as route.ts files
+- E2E tests use Playwright - live in e2e/ or playwright/ directory
+- Use TypeScript strictly - avoid `any` types
+- Write tests for all service-layer functions
+
+---
+
+## Important Files
+
+These files are critical - understand them before making changes:
+
+- `test/env.ts`
+- `lib/queries/keys.ts`
+- `lib/cache/logger.ts`
+- `lib/cache/keys.ts`
+- `.github/workflows/sync-pornhub-ranks.yml`
+- `.tokencap/constitution/api-contracts.yaml`
+- `.tokencap/constitution/constitution.yaml`
+- `.tokencap/constitution/schema-invariants.yaml`
+- `app/(public)/models/[slug]/loading.tsx`
+- `app/(public)/models/[slug]/page.tsx`
+
+---
+
+## High-Risk Areas
+
+Changes to these areas require extra care and thorough review:
+
+- [HIGH] **Frontend** - HIGH
+- [HIGH] **Authentication** - HIGH
+- [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH
+- [HIGH] **Unclassified: app/(public)/models** - HIGH
+- [HIGH] **API** - HIGH
+- [HIGH] **Cache (logger)** - HIGH
+- [HIGH] **Queries (keys)** - HIGH
+- [HIGH] **Test (env)** - HIGH
+```
+
+### .tokencap/agent/tech-stack.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 537 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Tech Stack - my-project
+
+> Generated by TokenCap v0.8 - 2026-10-03T16:39:28.187Z
+
+---
+
+## Languages
+
+- TypeScript
+
+## Frameworks
+
+- Next.js
+- React
+
+## Testing
+
+- Playwright
+
+## Build Tools
+
+- Tailwind CSS
+
+## Cloud SDKs
+
+- Vercel
+
+## Other Dependencies
+
+- @base-ui/react
+- @supabase/ssr
+- @supabase/supabase-js
+- @tanstack/react-query
+- @upstash/redis
+- @vercel/analytics
+- @vercel/speed-insights
+- class-variance-authority
+
+## External Services
+
+- External API via NEXT_PUBLIC_SUPABASE_URL: https://owlvukupgfjmjuhwuhql.supabase.co
+```
+
+### .tokencap/brain/brain-index.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 7777 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "other": [
+    ".github/workflows/sync-pornhub-ranks.yml",
+    ".tokencap/constitution/api-contracts.yaml",
+    ".tokencap/constitution/constitution.yaml",
+    "app/(public)/categories/[slug]/loading.tsx",
+    "app/(public)/categories/loading.tsx",
+    "app/(public)/celebrity/[slug]/loading.tsx",
+    "app/(public)/celebrity/loading.tsx",
+    "app/(public)/creator/[slug]/loading.tsx",
+    "app/(public)/creator/loading.tsx",
+    "app/(public)/favorites/loading.tsx",
+    "app/(public)/loading.tsx",
+    "app/(public)/models/[slug]/loading.tsx",
+    "app/(public)/models/loading.tsx",
+    "app/(public)/pornstar/loading.tsx",
+    "app/(public)/tags/[slug]/loading.tsx",
+    "app/(public)/tags/loading.tsx",
+    "app/manifest.ts",
+    "app/not-found.tsx",
+    "app/robots.ts",
+    "app/sitemap.ts",
+    "proxy.ts",
+    "scripts/cron-weekly-sync.ts",
+    "scripts/diagnose-masonry.ts",
+    "scripts/diagnose-mobile-scroll.ts",
+    "scripts/indexnow-submit.mjs"
+  ],
+  "frontend": [
+    "app/(public)/categories/[slug]/page.tsx",
+    "app/(public)/categories/page.tsx",
+    "app/(public)/celebrities/page.tsx",
+    "app/(public)/celebrity/[slug]/page.tsx",
+    "app/(public)/celebrity/page.tsx",
+    "app/(public)/creator/[slug]/page.tsx",
+    "app/(public)/creator/page.tsx",
+    "app/(public)/creators/page.tsx",
+    "app/(public)/favorites/page.tsx",
+    "app/(public)/models/[slug]/page.tsx",
+    "app/(public)/models/page.tsx",
+    "app/(public)/page.tsx",
+    "app/(public)/photo/[id]/page.tsx",
+    "app/(public)/pornstar/page.tsx",
+    "app/(public)/register/page.tsx",
+    "app/(public)/tags/[slug]/page.tsx",
+    "app/(public)/tags/page.tsx",
+    "app/admin/bulk-upload/page.tsx",
+    "app/admin/categories/page.tsx",
+    "app/admin/celebrities/page.tsx",
+    "app/admin/creators/page.tsx",
+    "app/admin/images/page.tsx",
+    "app/admin/layout.tsx",
+    "app/admin/models/page.tsx",
+    "app/admin/page.tsx",
+    "app/admin/pornstars/page.tsx",
+    "app/admin/tags/page.tsx",
+    "app/admin/upload/page.tsx",
+    "app/layout.tsx",
+    "components/add-celebrity-modal.tsx",
+    "components/add-creator-modal.tsx",
+    "components/admin-categories.tsx",
+    "components/admin-images.tsx",
+    "components/admin-pornstar-rank-sync-card.tsx",
+    "components/admin-tags.tsx",
+    "components/age-gate.tsx",
+    "components/bulk-uploader.tsx",
+    "components/celebrity-card.tsx",
+    "components/celebrity-form.tsx",
+    "components/celebrity-grid.tsx",
+    "components/celebrity-management.tsx",
+    "components/celebrity-selector.tsx",
+    "components/celebrity-similar-nav.tsx",
+    "components/cloudinary-uploader.tsx",
+    "components/creator-card.tsx",
+    "components/creator-form.tsx",
+    "components/creator-grid.tsx",
+    "components/creator-management.tsx",
+    "components/creator-selector.tsx",
+    "components/creator-similar-nav.tsx",
+    "components/dots-ring.tsx",
+    "components/explore-app.tsx",
+    "components/favorite-count-badge.tsx",
+    "components/feedback-panel.tsx",
+    "components/footer.tsx",
+    "components/image-skeleton.tsx",
+    "components/image-viewer-modal.tsx",
+    "components/photo-share-button.tsx",
+    "components/pinch-zoom-image.tsx",
+    "components/profile-about-card.tsx",
+    "components/providers/query-provider.tsx",
+    "components/seo/breadcrumbs.tsx",
+    "components/seo/faq-section.tsx",
+    "components/seo/indexnow-admin-card.tsx",
+    "components/seo/json-ld.tsx",
+    "components/sidebar.tsx",
+    "components/tag-combobox.tsx",
+    "components/ui/button.tsx",
+    "components/ui/cld-image.tsx",
+    "components/user-icon.tsx"
+  ],
+  "authentication": [
+    "app/(public)/login/page.tsx",
+    "app/api/auth/login/route.ts",
+    "app/api/auth/logout/route.ts",
+    "app/api/auth/register/route.ts",
+    "components/auth-form.tsx",
+    "lib/actions/auth-actions.ts",
+    "lib/auth-admin.ts"
+  ],
+  "api": [
+    "app/api/admin/celebrities/[id]/route.ts",
+    "app/api/admin/celebrities/route.ts",
+    "app/api/admin/creators/[id]/route.ts",
+    "app/api/admin/creators/route.ts",
+    "app/api/admin/indexnow/route.ts",
+    "app/api/admin/models/[id]/route.ts",
+    "app/api/admin/models/route.ts",
+    "app/api/admin/models/sync-ranks/route.ts",
+    "app/api/admin/upload/route.ts",
+    "app/api/cron/sync-pornhub-ranks/route.ts",
+    "app/api/events/route.ts",
+    "app/api/feedback/route.ts",
+    "app/api/health/route.ts",
+    "app/api/images/related/route.ts",
+    "app/api/images/route.ts",
+    "app/api/models/[slug]/route.ts",
+    "app/api/models/route.ts",
+    "app/api/recommendations/route.ts",
+    "app/api/search/suggestions/route.ts",
+    "app/feed.xml/route.ts"
+  ],
+  "cache (logger)": [
+    "lib/cache/counters.ts",
+    "lib/cache/keys.ts",
+    "lib/cache/logger.ts",
+    "lib/cache/redis.ts",
+    "lib/cache/http.ts",
+    "lib/cache/policy.ts",
+    "lib/cache/index.ts",
+    "lib/cache/store.ts",
+    "lib/cache/rate-limit.ts",
+    "lib/cache/invalidate.ts"
+  ],
+  "queries (keys)": [
+    "lib/queries/categories.ts",
+    "lib/queries/keys.ts",
+    "lib/queries/images.ts",
+    "lib/queries/index.ts",
+    "lib/queries/related-images.ts",
+    "lib/queries/search.ts",
+    "lib/queries/models.ts",
+    "lib/queries/recommendations.ts"
+  ],
+  "test (env)": [
+    "test/admin-invalidation-wiring.test.ts",
+    "test/env.ts",
+    "test/cache-invalidation.test.ts",
+    "test/cache-keys.test.ts",
+    "test/cache-policy.test.ts",
+    "test/cache-store.test.ts",
+    "test/fake-redis.ts",
+    "test/rate-limit-and-counters.test.ts",
+    "test/react-query.test.ts",
+    "test/redis-failure-observability.test.ts",
+    "test/search-ranking.test.ts"
+  ],
+  "config": [
+    "lib/constants/admin-templates.ts",
+    "next-env.d.ts",
+    "next.config.mjs",
+    "postcss.config.mjs"
+  ],
+  "database": [
+    ".tokencap/constitution/schema-invariants.yaml",
+    "components/add-model-modal.tsx",
+    "components/model-card.tsx",
+    "components/model-form.tsx",
+    "components/model-gallery.tsx",
+    "components/model-grid.tsx",
+    "components/model-management.tsx",
+    "components/model-selector.tsx",
+    "components/model-similar-nav.tsx",
+    "lib/actions/model-actions.ts",
+    "scripts/test-tools/recommendation-sql-test.mjs"
+  ],
+  "utilities": [
+    "lib/actions/image-actions.ts",
+    "lib/actions/taxonomy-actions.ts",
+    "lib/admin-guard.ts",
+    "lib/cloudinary.ts",
+    "lib/data/gallery-queries.ts",
+    "lib/data/public-gallery.ts",
+    "lib/event-buffer.ts",
+    "lib/hooks/use-column-count.ts",
+    "lib/hooks/use-dwell-tracker.ts",
+    "lib/hooks/use-favorite-counts.ts",
+    "lib/normalize.ts",
+    "lib/recommendation/diversity.ts",
+    "lib/recommendation/feed-merge.ts",
+    "lib/recommendation/personalized-feed.ts",
+    "lib/recommendation/types.ts",
+    "lib/search-history.ts",
+    "lib/seo/image-seo.ts",
+    "lib/seo/indexnow.ts",
+    "lib/services/search-personalization.ts",
+    "lib/services/search-ranking.ts",
+    "lib/supabase/client.ts",
+    "lib/supabase/public.ts",
+    "lib/supabase/server.ts",
+    "lib/supabase/unwrap.ts",
+    "lib/utils.ts",
+    "lib/utils/parse-profile-description.ts"
+  ],
+  "recommendation (guest-profile)": [
+    "lib/recommendation/guest-profile.ts",
+    "test/guest-viewer-modal.test.ts"
+  ],
+  "services (pornhub-rank-sync)": [
+    "lib/services/pornhub-rank-sync.ts",
+    "scripts/sync-pornhub-ranks.ts"
+  ],
+  "services": [
+    "scripts/generate-favicons.mjs"
+  ],
+  "testing": [
+    "scripts/test-alt-text.ts",
+    "scripts/test-pinch-zoom.ts",
+    "scripts/test-tools/check-users.ts",
+    "scripts/test-tools/feed-merge-test.mjs",
+    "scripts/test-tools/guest-recommendation-test.mjs",
+    "scripts/test-tools/recommendation-test.mjs",
+    "scripts/test-tools/search-logic-test.mjs",
+    "scripts/test-tools/verify-fix.cjs"
+  ]
+}
+```
+
+### .tokencap/constitution/api-contracts.yaml
+
+| Field | Value |
+| --- | --- |
+| Bytes | 4451 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```yaml
+# API Contracts
+# TokenCap Constitution Engine
+
+CONST-API-001: /api/admin/celebrities public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/celebrities/route.ts
+
+CONST-API-002: /api/admin/celebrities/[id] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/celebrities/[id]/route.ts
+
+CONST-API-003: /api/admin/creators public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/creators/route.ts
+
+CONST-API-004: /api/admin/creators/[id] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/creators/[id]/route.ts
+
+CONST-API-005: /api/admin/indexnow public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/indexnow/route.ts
+
+CONST-API-006: /api/admin/models public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/route.ts
+
+CONST-API-007: /api/admin/models/sync-ranks public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/sync-ranks/route.ts
+
+CONST-API-008: /api/admin/models/[id] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/[id]/route.ts
+
+CONST-API-009: /api/admin/upload public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/upload/route.ts
+
+CONST-API-010: /api/auth/login public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/auth/login/route.ts
+
+CONST-API-011: /api/auth/logout public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/auth/logout/route.ts
+
+CONST-API-012: /api/auth/register public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/auth/register/route.ts
+
+CONST-API-013: /api/cron/sync-pornhub-ranks public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/cron/sync-pornhub-ranks/route.ts
+
+CONST-API-014: /api/events public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/events/route.ts
+
+CONST-API-015: /api/feedback public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/feedback/route.ts
+
+CONST-API-016: /api/health public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/health/route.ts
+
+CONST-API-017: /api/images/related public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/images/related/route.ts
+
+CONST-API-018: /api/images public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/images/route.ts
+
+CONST-API-019: /api/models public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/models/route.ts
+
+CONST-API-020: /api/models/[slug] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/models/[slug]/route.ts
+
+CONST-API-021: /api/recommendations public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/recommendations/route.ts
+
+CONST-API-022: /api/search/suggestions public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/search/suggestions/route.ts
+```
+
+### .tokencap/constitution/compliance-rules.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1141 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Compliance Rules
+
+> TokenCap Constitution Engine
+
+## 🔴 CONST-COMP-001 — CRITICAL
+
+**Payment processing (PCI-DSS) — all Stripe/payment code requires compliance review.**
+
+> **Why:** PCI-DSS requires that all payment card data handling meets security standards. Any change to payment flows must be reviewed.
+
+> **What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
+
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `components/add-model-modal.tsx`
+
+## 🔴 CONST-COMP-002 — CRITICAL
+
+**GDPR compliance — personal data handling must preserve user rights (consent, erasure, portability).**
+
+> **Why:** GDPR requires explicit consent for data collection, the right to erasure, and data portability. Removing these breaks legal compliance.
+
+> **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
+
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
+```
+
+### .tokencap/constitution/critical-flows.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 926 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Critical Flows
+
+> TokenCap Constitution Engine
+
+## 🔴 CONST-FLOW-001 — CRITICAL
+
+**Authentication Flow is repository-critical and must remain intact end-to-end.**
+
+> **Why:** Every protected page and authenticated feature depends on this flow working correctly.
+
+> **What breaks:** Users cannot log in. All authenticated features become unreachable. Sessions invalidated.
+
+*Files:* `app/(public)/login/page.tsx`, `app/api/auth/login/route.ts`, `app/api/auth/logout/route.ts`, `app/api/auth/register/route.ts`, `components/auth-form.tsx`
+
+## 🔴 CONST-FLOW-002 — CRITICAL
+
+**User Registration Flow must remain functional. New users must be able to create accounts.**
+
+> **Why:** Registration is the entry point for all new users. Breaking it stops user growth.
+
+> **What breaks:** New users cannot create accounts. User acquisition blocked.
+
+*Files:* `app/(public)/register/page.tsx`, `app/api/auth/register/route.ts`
+```
+
+### .tokencap/constitution/public-contracts.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 7693 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Public API Contracts
+
+> TokenCap Constitution Engine
+
+## 🟠 CONST-API-001 — HIGH
+
+**/api/admin/celebrities public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/celebrities/route.ts`
+
+## 🟠 CONST-API-002 — HIGH
+
+**/api/admin/celebrities/[id] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/celebrities/[id]/route.ts`
+
+## 🟠 CONST-API-003 — HIGH
+
+**/api/admin/creators public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/creators/route.ts`
+
+## 🟠 CONST-API-004 — HIGH
+
+**/api/admin/creators/[id] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/creators/[id]/route.ts`
+
+## 🟠 CONST-API-005 — HIGH
+
+**/api/admin/indexnow public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/indexnow/route.ts`
+
+## 🟠 CONST-API-006 — HIGH
+
+**/api/admin/models public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/route.ts`
+
+## 🟠 CONST-API-007 — HIGH
+
+**/api/admin/models/sync-ranks public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/sync-ranks/route.ts`
+
+## 🟠 CONST-API-008 — HIGH
+
+**/api/admin/models/[id] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/[id]/route.ts`
+
+## 🟠 CONST-API-009 — HIGH
+
+**/api/admin/upload public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/upload/route.ts`
+
+## 🟠 CONST-API-010 — HIGH
+
+**/api/auth/login public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/auth/login/route.ts`
+
+## 🟠 CONST-API-011 — HIGH
+
+**/api/auth/logout public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/auth/logout/route.ts`
+
+## 🟠 CONST-API-012 — HIGH
+
+**/api/auth/register public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/auth/register/route.ts`
+
+## 🟠 CONST-API-013 — HIGH
+
+**/api/cron/sync-pornhub-ranks public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/cron/sync-pornhub-ranks/route.ts`
+
+## 🟠 CONST-API-014 — HIGH
+
+**/api/events public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/events/route.ts`
+
+## 🟠 CONST-API-015 — HIGH
+
+**/api/feedback public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/feedback/route.ts`
+
+## 🟠 CONST-API-016 — HIGH
+
+**/api/health public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/health/route.ts`
+
+## 🟠 CONST-API-017 — HIGH
+
+**/api/images/related public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/images/related/route.ts`
+
+## 🟠 CONST-API-018 — HIGH
+
+**/api/images public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/images/route.ts`
+
+## 🟠 CONST-API-019 — HIGH
+
+**/api/models public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/models/route.ts`
+
+## 🟠 CONST-API-020 — HIGH
+
+**/api/models/[slug] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/models/[slug]/route.ts`
+
+## 🟠 CONST-API-021 — HIGH
+
+**/api/recommendations public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/recommendations/route.ts`
+
+## 🟠 CONST-API-022 — HIGH
+
+**/api/search/suggestions public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/search/suggestions/route.ts`
+```
+
+### .tokencap/constitution/schema-invariants.yaml
+
+| Field | Value |
+| --- | --- |
+| Bytes | 634 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```yaml
+# Schema Invariants
+# TokenCap Constitution Engine
+
+CONST-SCHEMA-001: UNIQUE constraint on (user_id, event_key) must not be removed without data audit.
+  severity:   HIGH
+  confidence: 0.85
+  derivedFrom: scripts/migrations/recommendation-migration.sql
+
+CONST-SCHEMA-002: public(image_id, tag_id) primary key must not change type or be removed.
+  severity:   IMMUTABLE
+  confidence: 0.95
+  derivedFrom: scripts/migrations/supabase-schema.sql
+
+CONST-SCHEMA-003: UNIQUE constraint on (user_id, image_id) must not be removed without data audit.
+  severity:   HIGH
+  confidence: 0.85
+  derivedFrom: scripts/migrations/supabase-schema.sql
+```
+
+### .tokencap/constitution/security-boundaries.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1231 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Security Boundaries
+
+> TokenCap Constitution Engine
+
+## 🔴 CONST-SEC-001 — CRITICAL
+
+**Environment secrets must never be hardcoded in source files.**
+
+> **Why:** Secrets committed to source are exposed via version control history and repository access.
+
+> **What breaks:** Security breach. API keys, database credentials, and tokens compromised.
+
+*Files:* `app/api/admin/celebrities/route.ts`, `app/api/admin/celebrities/[id]/route.ts`, `app/api/admin/creators/route.ts`, `app/api/admin/creators/[id]/route.ts`
+
+## 🟠 CONST-SEC-002 — HIGH
+
+**Rate limiting must not be removed from public endpoints.**
+
+> **Why:** Rate limiting prevents brute-force attacks and denial-of-service.
+
+> **What breaks:** Brute-force login attacks. API abuse. Service degradation under load.
+
+*Files:* `app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`, `app/api/feedback/route.ts`, `lib/cache/index.ts`
+
+## 🔴 CONST-SEC-003 — CRITICAL
+
+**Environment variable files (.env) must never be committed to version control.**
+
+> **Why:** .env files contain secrets. Committing them exposes credentials to all repository users.
+
+> **What breaks:** All secrets in .env become public. Immediate security incident.
+
+*Files:* `.env.local`
+```
+
+### .tokencap/debug/notes.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 499 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Debug Notes
+
+<!-- Managed by TokenCap. Generated 2026-10-03T16:39:31.241Z. -->
+
+## Problem
+
+No active failure has been captured.
+
+## Error Logs
+
+```
+No captured error output is available.
+```
+
+## Stack Trace
+
+```
+No captured stack trace is available.
+```
+
+## Failed Tests
+
+- No captured failed tests.
+
+## Attempted Fixes
+
+- No attempted fixes captured in this debug session.
+
+## Suspected Files
+
+- No suspected files inferred yet.
+
+## Unresolved Questions
+
+- No unresolved questions inferred yet.
+```
+
+### .tokencap/memory/current.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2770 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Memory
+
+Generated: October 3, 2026 at 10:09 PM
+
+**Branch:** `main`
+
+## Current Task
+
+Working on `main` with 7 uncommitted files:
+- .tokencap/graph/summary.md
+- .tokencap/savings.json
+- .tokencap/snapshot.md
+- .tokencap/stats.json
+- components/explore-app.tsx
+- next-env.d.ts
+- tsconfig.tsbuildinfo
+
+## Developer Intent
+
+Not inferred from local repository evidence.
+
+## Known Issues
+
+- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+
+## Constraints
+
+- No additional constraints inferred.
+
+## Decisions Made
+
+- No decisions inferred from the current repository state.
+
+## Recent Changed Files
+
+- .tokencap/debug/notes.md
+- .tokencap/graph/summary.md
+- .tokencap/memory/dev-notes.md
+- .tokencap/savings.json
+- .tokencap/snapshot.md
+- .tokencap/stats.json
+- components/explore-app.tsx
+- next-env.d.ts
+- tsconfig.tsbuildinfo
+
+## Next Steps
+
+- Review the changed files and recent commits listed above.
+```
+
+### .tokencap/memory/dev-notes.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3879 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Notes
+
+<!-- Managed by TokenCap. Generated 2026-10-03T16:39:31.240Z. -->
+
+## Current Task
+
+Working on `main` with 27 uncommitted files:
+- .tokencap/agent/START_HERE.md
+- .tokencap/agent/agent-pack.md
+- .tokencap/agent/agent.json
+- .tokencap/agent/architecture.md
+- .tokencap/agent/context-manifest.json
+- .tokencap/agent/model-instructions.md
+- .tokencap/agent/review-rules.md
+- .tokencap/agent/risk-map.md
+- .tokencap/agent/rules.md
+- .tokencap/agent/skills.md
+- .tokencap/agent/tech-stack.md
+- .tokencap/constitution/compliance-rules.md
+
+## Developer Intent
+
+Not inferred from local repository evidence.
+
+## Known Issues
+
+- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+
+## Recent Commits
+
+- 0d0531e feat: implement age verification gate and core gallery explore application components
+- f36eec4 feat: add age verification gate component and integrate into layout
+- 067cc59 feat: initialize TokenCap constitution engine and core architecture configuration
+- b2420f8 feat: add feedback API route and interactive feedback panel component
+- 42d17d6 feat: add AdminImagesLibrary component for managing and filtering images
+- 0e4dad1 feat: add admin image management library and celebrity/creator directory pages and components
+- 6eec3eb feat: add footer component and token cap constitution history file
+- 029c7ae feat: add explore-app component and clean up recommendation system database migration
+
+## Constraints
+
+- No additional constraints inferred.
+
+## Decisions Made
+
+- No decisions inferred from the current repository state.
+
+## Next Steps
+
+- Review the changed files and recent commits listed above.
+```
+
+### .tokencap/savings.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3481 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "baseline": {
+    "tokens": 385556,
+    "dollars": 0.96389
+  },
+  "actual": {
+    "tokens": 42794,
+    "dollars": 0.106985
+  },
+  "savings": {
+    "tokens": 342762,
+    "dollars": 0.856905,
+    "percent": 88.9
+  },
+  "generatedAt": "2026-10-03T16:39:27.265Z",
+  "profile": "balanced",
+  "stats": {
+    "version": 2,
+    "runCount": 7,
+    "totalTokensSaved": 2197711,
+    "lastBuildSavings": 342762,
+    "lastBuildAt": "2026-10-03T16:39:27.265Z",
+    "notifiedMilestones": [
+      50000,
+      100000,
+      200000,
+      400000,
+      600000,
+      800000,
+      1000000,
+      1200000,
+      1400000,
+      1600000,
+      1800000,
+      2000000
+    ],
+    "newMilestones": [
+      2000000
+    ],
+    "notice": "TokenCap has saved 2,197,711 context tokens across 7 builds.",
+    "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
+    "tokenizerProfile": "tokencap-estimate-v1",
+    "runs": [
+      {
+        "generatedAt": "2026-09-26T05:55:41.557Z",
+        "profile": "balanced",
+        "baselineTokens": 300875,
+        "snapshotTokens": 49357,
+        "savedTokens": 251518,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-09-26T06:01:50.510Z",
+        "profile": "balanced",
+        "baselineTokens": 365863,
+        "snapshotTokens": 50181,
+        "savedTokens": 315682,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-09-26T06:09:27.585Z",
+        "profile": "balanced",
+        "baselineTokens": 366494,
+        "snapshotTokens": 50091,
+        "savedTokens": 316403,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-09-26T06:10:11.985Z",
+        "profile": "balanced",
+        "baselineTokens": 366557,
+        "snapshotTokens": 50091,
+        "savedTokens": 316466,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-03T14:33:25.567Z",
+        "profile": "balanced",
+        "baselineTokens": 376655,
+        "snapshotTokens": 63073,
+        "savedTokens": 313582,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-03T14:34:07.315Z",
+        "profile": "balanced",
+        "baselineTokens": 383253,
+        "snapshotTokens": 41955,
+        "savedTokens": 341298,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-03T16:39:27.265Z",
+        "profile": "balanced",
+        "baselineTokens": 385556,
+        "snapshotTokens": 42794,
+        "savedTokens": 342762,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      }
+    ]
+  }
+}
+```
+
+### .tokencap/stats.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2997 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "version": 2,
+  "runCount": 7,
+  "totalTokensSaved": 2197711,
+  "lastBuildSavings": 342762,
+  "lastBuildAt": "2026-10-03T16:39:27.265Z",
+  "notifiedMilestones": [
+    50000,
+    100000,
+    200000,
+    400000,
+    600000,
+    800000,
+    1000000,
+    1200000,
+    1400000,
+    1600000,
+    1800000,
+    2000000
+  ],
+  "newMilestones": [
+    2000000
+  ],
+  "notice": "TokenCap has saved 2,197,711 context tokens across 7 builds.",
+  "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
+  "tokenizerProfile": "tokencap-estimate-v1",
+  "runs": [
+    {
+      "generatedAt": "2026-09-26T05:55:41.557Z",
+      "profile": "balanced",
+      "baselineTokens": 300875,
+      "snapshotTokens": 49357,
+      "savedTokens": 251518,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-09-26T06:01:50.510Z",
+      "profile": "balanced",
+      "baselineTokens": 365863,
+      "snapshotTokens": 50181,
+      "savedTokens": 315682,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-09-26T06:09:27.585Z",
+      "profile": "balanced",
+      "baselineTokens": 366494,
+      "snapshotTokens": 50091,
+      "savedTokens": 316403,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-09-26T06:10:11.985Z",
+      "profile": "balanced",
+      "baselineTokens": 366557,
+      "snapshotTokens": 50091,
+      "savedTokens": 316466,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-10-03T14:33:25.567Z",
+      "profile": "balanced",
+      "baselineTokens": 376655,
+      "snapshotTokens": 63073,
+      "savedTokens": 313582,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-10-03T14:34:07.315Z",
+      "profile": "balanced",
+      "baselineTokens": 383253,
+      "snapshotTokens": 41955,
+      "savedTokens": 341298,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-10-03T16:39:27.265Z",
+      "profile": "balanced",
+      "baselineTokens": 385556,
+      "snapshotTokens": 42794,
+      "savedTokens": 342762,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    }
+  ]
+}
+```
+
+### .vercel/project.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 120 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{"projectId":"[REDACTED:ENTROPY]","orgId":"team_NOvcph2gdd8iUYATRvvOEs5y","projectName":"v0-fixed-1-copy"}
+```
+
+### .vscode/settings.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 122 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore"
+}
+```
+
+### AGENTS.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 381 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Start Here
+
+Project intelligence is generated locally in `.tokencap/`.
+
+1. Read `.tokencap/agent/START_HERE.md`.
+2. Use `.tokencap/agent/allowed-context.json` to find task-relevant files.
+3. Use the connected TokenCap MCP server for overview, search, impact, memory, and debug context.
+4. Do not scan the repository broadly unless the generated context is insufficient.
+```
+
+### ai_context/constraints.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1397 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Constraints
+
+<!-- Human-curated. The agent-context server reads this file and never writes it. -->
+
+## Hard rules
+
+1. **Secret Isolation**: Never expose `SUPABASE_SERVICE_ROLE_KEY`, `CLOUDINARY_API_SECRET`, or `ADMIN_USER_ID` to the browser. Never create `NEXT_PUBLIC_ADMIN_USER_ID`.
+2. **Server-Only Containment**: Any file using private server keys/tokens MUST import `'server-only'`.
+3. **No Legacy Middleware**: Do not create or edit `middleware.ts`. Next.js 16 uses `proxy.ts`.
+4. **Normalized Tags**: Never store tags as comma-separated strings on the `images` table. Always use `images` → `image_tags` → `tags`.
+5. **Admin RBAC Verification**: Admin privileges must be validated server-side using the authenticated user session (`auth.uid() === ADMIN_USER_ID`).
+6. **Compensating Rollbacks**: Always destroy Cloudinary uploads if the subsequent Supabase record insertion fails.
+7. **Cache Privacy**: Never store user-specific state (`is_favorited`, auth state) in public Redis cache keys.
+
+## Good practices
+
+1. **Keyset Pagination**: Use cursor-based pagination `(created_at, id)` instead of `OFFSET` for gallery feeds.
+2. **Versioned Cache Keys**: Prefix Redis cache keys with schema versions (e.g. `v1:feed:...`).
+3. **Smallest Correct Change**: Inspect before modifying, reuse existing utilities in `lib/`, and avoid adding third-party dependencies without explicit user request.
+```
+
+### ai_context/decisions/0001-admin-pornhub-ranking-synchronization.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 600 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# 0001. Admin Pornhub Ranking Synchronization
+
+- Date: 2026-09-22
+- Status: accepted
+
+## Context
+
+Admin needs a 1-click button to sync pornstar rankings with Pornhub and immediately see updated ranks.
+
+## Decision
+
+Create POST /api/admin/models/sync-ranks with admin session validation, add Sync Rankings button and PH Rank column in ModelManagement table, and add a PornstarRankSyncCard in the main admin dashboard.
+
+## Consequences
+
+Rankings can be triggered anytime by authenticated admins, automatically updating Supabase and revalidating Next.js cache paths (/pornstar, /models, /admin/models).
+```
+
+### ai_context/INDEX.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 354 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+<!-- AUTO-GENERATED by agent-context-mcp. Do not edit by hand. -->
+# AI Context Index — my-project
+
+Updated: 2026-09-22
+
+## Core documents
+- project.md — Project: GoonerHub
+- constraints.md — Constraints
+- memory.md — 3 conventions
+
+## Decisions (1)
+- 0001 — Admin Pornhub Ranking Synchronization (2026-09-22)
+
+## Plans (0)
+- none recorded yet
+```
+
+### ai_context/memory.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1059 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Project memory
+
+## Conventions
+
+- (2026-09-22) Pornstar rankings can be triggered in the Admin UI via POST /api/admin/models/sync-ranks, which checks server-side admin credentials, queries Pornhub with polite rate-limiting, falls back gracefully to lib/data/pornhub-top100-seed.json, and revalidates /pornstar, /models, and /admin/models.
+- (2026-09-22) Upstash Redis connected via Vercel integration marketplace uses UPSTASH_KV_REST_API_* or UPSTASH_REDIS_REST_*. lib/cache/redis.ts handles automatic resolution for both Vercel marketplace aliases and standard Upstash env vars. Rate limiting and temporary counters are exported from @/lib/cache.
+- (2026-09-22) Two-tier counter architecture: Redis provides ephemeral rolling-window velocity counters (e.g. 24h views, 7d search query frequency, 60s rate limit windows); Supabase is the durable source of truth (user_events, search_events, images.favorites_count). Redis counters must never be queried as lifetime totals. flushCounterToDatabase provides safe atomic write-behind with compensating rollback.
+```
+
+### ai_context/project.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1390 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Project: GoonerHub
+
+<!-- Human-curated. The agent-context server reads this file and never writes it. -->
+
+A media browsing, curation, and community platform built with Next.js 16 (React 19), Supabase (PostgreSQL, Auth, Realtime), Upstash Redis (Cache-Aside), and Cloudinary (Media Storage & Transformations).
+
+## Architecture
+
+- **Frontend**: Next.js 16 App Router, React 19, Tailwind CSS v4, Base UI / Radix.
+- **Routing & Guarding**: `proxy.ts` handles cookie refreshes and admin route authorization.
+- **Database & Auth**: Supabase PostgreSQL with strict Row Level Security (RLS), stored procedures (`toggle_favorite`, `sync_favorites_count`), and trigger-based count synchronization.
+- **Cache Layer**: Upstash Redis cache-aside caching with versioned keys (`v1:feed:...`) for public gallery and metadata.
+- **Storage**: Cloudinary for responsive image optimization, CDN delivery, and transformations.
+
+## Glossary
+
+- **Public Client (`createPublicClient`)**: Supabase client using anon key without cookies; deterministic, cacheable queries.
+- **Server Client (`createClient`)**: Supabase client using user session cookies for authenticated user actions.
+- **Admin Client (`createAdminClient`)**: Supabase client with service_role key; bypasses RLS for system tasks.
+- **Compensating Rollback**: Cleanup of Cloudinary assets if the corresponding Supabase insert fails during upload.
+```
+
+### app/(public)/categories/[slug]/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 602 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, Skeleton, ImageGridSkeleton } from '@/components/image-skeleton'
+
+export default function CategoryDetailLoading() {
+  return (
+    <AppShellSkeleton>
+      <header className="border-b border-border/60 bg-background px-4 py-3 md:px-8">
+        <div className="mx-auto max-w-[1500px]">
+          <Skeleton className="h-3 w-24" />
+          <Skeleton className="mt-1.5 h-7 w-40 md:w-56" />
+        </div>
+      </header>
+      <main className="mx-auto max-w-[1500px] px-4 pb-10 pt-3 md:px-8">
+        <ImageGridSkeleton count={12} />
+      </main>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/categories/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 834 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, PageHeaderSkeleton, CategoryGridSkeleton, Skeleton } from '@/components/image-skeleton'
+
+export default function CategoriesLoading() {
+  return (
+    <AppShellSkeleton>
+      <div className="mx-auto w-full max-w-7xl p-4 md:p-8 flex flex-col gap-12">
+        {/* Top Categories */}
+        <section>
+          <div className="mb-6 flex items-center gap-3">
+            <Skeleton className="h-8 w-44 md:h-9" />
+            <Skeleton className="size-6 rounded-full" />
+          </div>
+          <CategoryGridSkeleton count={4} />
+        </section>
+
+        {/* All Categories */}
+        <section>
+          <div className="mb-6">
+            <Skeleton className="h-8 w-40 md:h-9" />
+          </div>
+          <CategoryGridSkeleton count={8} />
+        </section>
+      </div>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/celebrities/page.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 119 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { redirect } from 'next/navigation'
+
+export default function CelebritiesRedirect() {
+  redirect('/celebrity')
+}
+```
+
+### app/(public)/celebrity/[slug]/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 376 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, ModelHeaderSkeleton, ImageGridSkeleton } from '@/components/image-skeleton'
+
+export default function CelebrityDetailLoading() {
+  return (
+    <AppShellSkeleton>
+      <ModelHeaderSkeleton />
+      <main className="mx-auto max-w-[1500px] px-4 pb-16 pt-8 md:px-8">
+        <ImageGridSkeleton count={12} />
+      </main>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/celebrity/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 372 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, PageHeaderSkeleton, ModelGridSkeleton } from '@/components/image-skeleton'
+
+export default function CelebrityLoading() {
+  return (
+    <AppShellSkeleton>
+      <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 md:py-8">
+        <PageHeaderSkeleton />
+        <ModelGridSkeleton count={12} />
+      </main>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/creator/[slug]/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 374 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, ModelHeaderSkeleton, ImageGridSkeleton } from '@/components/image-skeleton'
+
+export default function CreatorDetailLoading() {
+  return (
+    <AppShellSkeleton>
+      <ModelHeaderSkeleton />
+      <main className="mx-auto max-w-[1500px] px-4 pb-16 pt-8 md:px-8">
+        <ImageGridSkeleton count={12} />
+      </main>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/creator/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 370 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, PageHeaderSkeleton, ModelGridSkeleton } from '@/components/image-skeleton'
+
+export default function CreatorLoading() {
+  return (
+    <AppShellSkeleton>
+      <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 md:py-8">
+        <PageHeaderSkeleton />
+        <ModelGridSkeleton count={12} />
+      </main>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/creators/page.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 114 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { redirect } from 'next/navigation'
+
+export default function CreatorsRedirect() {
+  redirect('/creator')
+}
+```
+
+### app/(public)/favorites/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 494 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, ImageGridSkeleton, Skeleton } from '@/components/image-skeleton'
+
+export default function FavoritesLoading() {
+  return (
+    <AppShellSkeleton>
+      <main className="px-4 pb-16 pt-4 md:px-6 md:pt-6">
+        <div className="mb-4 flex items-end justify-between gap-4">
+          <Skeleton className="h-10 w-48 md:h-11" />
+          <Skeleton className="h-4 w-24" />
+        </div>
+        <ImageGridSkeleton count={12} />
+      </main>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 319 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, PageHeaderSkeleton, ImageGridSkeleton } from '@/components/image-skeleton'
+
+export default function HomeLoading() {
+  return (
+    <AppShellSkeleton>
+      <main className="px-4 pb-16 pt-4 md:px-6 md:pt-6">
+        <ImageGridSkeleton count={16} />
+      </main>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/login/page.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 321 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AuthForm } from '@/components/auth-form'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Login to HotPicsHub',
+  description: 'Sign in to your HotPicsHub account.',
+  alternates: {
+    canonical: '/login',
+  },
+}
+
+export default function LoginPage() {
+  return <AuthForm />
+}
+```
+
+### app/(public)/models/[slug]/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 372 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, ModelHeaderSkeleton, ImageGridSkeleton } from '@/components/image-skeleton'
+
+export default function ModelDetailLoading() {
+  return (
+    <AppShellSkeleton>
+      <ModelHeaderSkeleton />
+      <main className="mx-auto max-w-[1500px] px-4 pb-16 pt-8 md:px-8">
+        <ImageGridSkeleton count={12} />
+      </main>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/models/loading.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 369 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { AppShellSkeleton, PageHeaderSkeleton, ModelGridSkeleton } from '@/components/image-skeleton'
+
+export default function ModelsLoading() {
+  return (
+    <AppShellSkeleton>
+      <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-8 md:py-8">
+        <PageHeaderSkeleton />
+        <ModelGridSkeleton count={12} />
+      </main>
+    </AppShellSkeleton>
+  )
+}
+```
+
+### app/(public)/models/page.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 145 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import { redirect, RedirectType } from 'next/navigation'
+
+export default function ModelsPage() {
+  redirect('/pornstar', RedirectType.replace)
+}
+```
+
+### app/admin/pornstars/page.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 126 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```tsx
+import AdminModelsPage from '@/app/admin/models/page'
+
+export const dynamic = 'force-dynamic'
+
+export default AdminModelsPage
 ```

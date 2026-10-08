@@ -127,7 +127,8 @@
     "app/api/models/route.ts",
     "app/api/recommendations/route.ts",
     "app/api/search/suggestions/route.ts",
-    "app/feed.xml/route.ts"
+    "app/feed.xml/route.ts",
+    "app/sitemap-images.xml/route.ts"
   ],
   "cache (logger)": [
     "lib/cache/counters.ts",

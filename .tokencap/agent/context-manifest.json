@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-03T16:39:28.196Z",
+  "generatedAt": "2026-10-08T18:55:32.737Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -15,9 +15,9 @@
     "cache-(logger)",
     "queries-(keys)",
     "test-(env)",
+    "config",
     "database",
     "utilities",
-    "config",
     "recommendation-(guest-profile)",
     "services-(pornhub-rank-sync)",
     "services",
@@ -173,6 +173,12 @@
     "test-env": [
       "test/**"
     ],
+    "config": [
+      "lib/constants/admin-templates*",
+      "next-env.d*",
+      "next.config*",
+      "postcss.config*"
+    ],
     "database": [
       ".tokencap/constitution/schema-invariants*",
       "components/**",
@@ -181,12 +187,6 @@
     ],
     "utilities": [
       "lib/**"
-    ],
-    "config": [
-      "lib/constants/admin-templates*",
-      "next-env.d*",
-      "next.config*",
-      "postcss.config*"
     ],
     "recommendation-guest-profile": [
       "lib/recommendation/guest-profile*",
@@ -252,7 +252,7 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "unclassified:-.tokencap/constitution": [
+    "config": [
       "architecture.md",
       "rules.md"
     ]

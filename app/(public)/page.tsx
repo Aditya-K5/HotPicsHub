@@ -8,15 +8,15 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'HotPicsHub: Free HD Porn Pics, Sexy Photos & Nude Galleries',
+    absolute: 'Free Hot and Sexy Pics of Pornstar & Celebrity Photo Galleries | HotPicsHub',
   },
-  description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, popular actresses & erotic photos updated daily.',
+  description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/',
   },
   openGraph: {
-    title: 'HotPicsHub: Free HD Porn Pics, Sexy Photos & Nude Galleries',
-    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, popular actresses & erotic photos updated daily.',
+    title: 'Free Hot and Sexy Pics of Pornstar & Celebrity Photo Galleries | HotPicsHub',
+    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
     url: 'https://www.hotpicshub.online/',
   },
 }
