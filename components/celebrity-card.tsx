@@ -44,7 +44,7 @@ export function CelebrityCard({
       {celebrity.thumbnail_url ? (
         <CldImage
           src={celebrity.thumbnail_url}
-          alt={celebrity.name}
+          alt={`${celebrity.name} Hot & Sexy Photos`}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
           priority={isPriority}

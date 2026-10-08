@@ -35,10 +35,21 @@ export function formatImageAltText({
   // Strip "#uuid" if present in title
   cleanTitle = cleanTitle.replace(/#\w{6,}/gi, '').trim()
 
+  const isCelebrity = Boolean(
+    celebrityName ||
+    ['bollywood', 'hollywood', 'celebrity'].includes(category.toLowerCase())
+  )
+
   const actionPhrase = cleanTitle
     ? `featuring ${cleanTitle}`
-    : 'sensual poses during erotic photoshoot'
+    : isCelebrity
+    ? 'in glamorous photoshoot poses'
+    : 'sensual poses during glamour photoshoot'
 
-  // Construct a natural 10-15 word descriptive caption
-  return `${subject} posing in ${category} photoshoot ${actionPhrase}, high-resolution HD adult nude picture`
+  // Construct a natural descriptive caption optimized for Google Image Search
+  if (isCelebrity) {
+    return `${subject} in ${category} photoshoot ${actionPhrase}, high-resolution HD hot & sexy celebrity photo`
+  }
+
+  return `${subject} posing in ${category} photoshoot ${actionPhrase}, high-resolution HD hot photo`
 }

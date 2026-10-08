@@ -51,11 +51,18 @@ export async function GET() {
         id: img.id,
       })
 
+      const isCelebrity = Boolean(
+        celebrityName ||
+        ['bollywood', 'hollywood', 'celebrity'].includes(catName.toLowerCase())
+      )
+
       const imageTitle = personName
-        ? `${personName} ${catName !== 'Uncategorized' ? catName : ''} HD Photo - HotPicsHub`
+        ? `${personName} ${catName !== 'Uncategorized' ? catName : ''} ${isCelebrity ? 'Hot & Sexy HD Photo' : 'HD Photo'} - HotPicsHub`
         : img.title || `${catName} HD Sexy Photo - HotPicsHub`
 
-      const imageCaption = `${descriptiveAlt}. High-resolution free porn pic on HotPicsHub.`
+      const imageCaption = isCelebrity
+        ? `${descriptiveAlt}. High-resolution HD celebrity photo & wallpaper on HotPicsHub.`
+        : `${descriptiveAlt}. High-resolution HD photo on HotPicsHub.`
 
       return `  <url>
     <loc>${xmlEscape(pageUrl)}</loc>

@@ -31,20 +31,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const { stats, text } = parseDescription(celebrity.description || '')
-  let seoDescription = text || `View all high-resolution nude photos, leaked sex pics, and verified galleries of ${celebrity.name} on HotPicsHub.`
+  let seoDescription = text || `Browse high-resolution hot & sexy photos, photoshoot galleries, and verified profile of ${celebrity.name} on HotPicsHub.`
 
   if (Object.keys(stats).length > 0) {
     const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
-    seoDescription = `${celebrity.name} celebrity photos & bio (${statsStr}). ${seoDescription}`
+    seoDescription = `${celebrity.name} hot celebrity photos & bio (${statsStr}). ${seoDescription}`
   }
 
-  const title = `${celebrity.name} - Leaked Photos & Sex Galleries`
+  const title = `${celebrity.name} Hot & Sexy Photos, HD Gallery`
   const description = seoDescription.slice(0, 160)
   const imageUrl = celebrity.thumbnail_url || '/og-image.png'
 
   return {
     title,
     description,
+    other: {
+      rating: 'general',
+    },
     alternates: {
       canonical: `https://www.hotpicshub.online/celebrity/${slug}`,
     },
@@ -56,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          alt: `${celebrity.name} Leaked Photos | HotPicsHub`,
+          alt: `${celebrity.name} Hot & Sexy Photos | HotPicsHub`,
         },
       ],
     },
@@ -136,8 +139,8 @@ export default async function CelebrityProfilePage({ params }: Props) {
         '@type': 'ProfilePage',
         '@id': `https://www.hotpicshub.online/celebrity/${slug}#webpage`,
         url: `https://www.hotpicshub.online/celebrity/${slug}`,
-        name: `${celebrity.name} Leaked Photos | HotPicsHub`,
-        description: text || `View all high-resolution nude photos and leaked sex pics of ${celebrity.name} on HotPicsHub.`,
+        name: `${celebrity.name} Hot & Sexy Photos | HotPicsHub`,
+        description: text || `Browse high-resolution hot & sexy photos and photoshoot galleries of ${celebrity.name} on HotPicsHub.`,
         mainEntity: {
           '@type': 'Person',
           name: celebrity.name,
@@ -267,7 +270,7 @@ export default async function CelebrityProfilePage({ params }: Props) {
 
   const celebrityFaqItems: FAQItem[] = [
     {
-      question: `How many nude photos of ${celebrity.name} are on HotPicsHub?`,
+      question: `How many hot and sexy photos of ${celebrity.name} are on HotPicsHub?`,
       answer: `HotPicsHub currently features ${formattedImages.length} high-resolution photos and galleries of ${celebrity.name}, with new sets added regularly.`,
     },
     {

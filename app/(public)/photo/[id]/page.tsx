@@ -36,24 +36,47 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
-  const modelPrefix = image.model?.name ? `${image.model.name} ` : ''
-  const catName = image.category?.name || 'Adult'
-  const title = image.title || `${modelPrefix}${catName} Nude Photo #${image.id.slice(0, 8)}`
-  const fullTitle = `${title} - Free HD Porn Pic`
+  const catName = image.category?.name || 'Photos'
+  const modelName = image.model?.name || ''
+  const celebName = image.celebrity?.name || ''
+  const isCelebrity = Boolean(
+    celebName ||
+    ['bollywood', 'hollywood', 'celebrity'].includes(catName.toLowerCase())
+  )
+
+  const personName = celebName || modelName
   const descriptiveAlt = formatImageAltText({
     altText: image.alt_text,
     title: image.title,
-    modelName: image.model?.name,
+    modelName: modelName,
+    celebrityName: celebName,
     categoryName: catName,
     id: image.id,
   })
-  const description =
-    image.description ||
-    `View full-size HD nude picture of ${image.model?.name || 'hot model'} in ${catName}. ${descriptiveAlt} Free download and related galleries on HotPicsHub.`
+
+  let fullTitle: string
+  let description: string
+
+  if (isCelebrity) {
+    const titleBase = image.title || `${personName || 'Celebrity'} ${catName !== 'Uncategorized' ? catName : ''} Hot & Sexy Photo #${image.id.slice(0, 8)}`
+    fullTitle = `${titleBase} | HotPicsHub`
+    description =
+      image.description ||
+      `View full-size HD hot & sexy photo of ${personName || 'celebrity'} in ${catName}. ${descriptiveAlt} Free high-resolution wallpaper & photo on HotPicsHub.`
+  } else {
+    const titleBase = image.title || `${personName ? `${personName} ` : ''}${catName} Photo #${image.id.slice(0, 8)}`
+    fullTitle = `${titleBase} | HotPicsHub`
+    description =
+      image.description ||
+      `View full-size HD photo of ${personName || 'model'} in ${catName}. ${descriptiveAlt} Free download and gallery on HotPicsHub.`
+  }
 
   return {
     title: fullTitle,
     description,
+    other: {
+      rating: 'general',
+    },
     alternates: {
       canonical: `https://www.hotpicshub.online/photo/${id}`,
     },
@@ -123,11 +146,15 @@ export default async function PhotoDetailPage({ params }: Props) {
   const catSlug = image.category?.slug
   const modelName = image.model?.name
   const modelSlug = image.model?.slug
-  const photoName = image.title || `${modelName ? `${modelName} ` : ''}${catName} Photo #${image.id.slice(0, 8)}`
+  const celebName = image.celebrity?.name
+  const celebSlug = image.celebrity?.slug
+  const personName = celebName || modelName
+  const photoName = image.title || `${personName ? `${personName} ` : ''}${catName} Photo #${image.id.slice(0, 8)}`
   const descriptiveAlt = formatImageAltText({
     altText: image.alt_text,
     title: image.title,
     modelName: modelName,
+    celebrityName: celebName,
     categoryName: catName,
     id: image.id,
   })
@@ -136,7 +163,11 @@ export default async function PhotoDetailPage({ params }: Props) {
     { name: 'Home', href: '/' },
     { name: 'Categories', href: '/categories' },
     ...(catSlug ? [{ name: `${catName}`, href: `/categories/${catSlug}` }] : []),
-    ...(modelSlug ? [{ name: modelName || 'Model', href: `/models/${modelSlug}` }] : []),
+    ...(celebSlug
+      ? [{ name: celebName || 'Celebrity', href: `/celebrity/${celebSlug}` }]
+      : modelSlug
+      ? [{ name: modelName || 'Model', href: `/models/${modelSlug}` }]
+      : []),
     { name: `Photo #${image.id.slice(0, 8)}` },
   ]
 
@@ -154,7 +185,15 @@ export default async function PhotoDetailPage({ params }: Props) {
         width: image.width ? `${image.width} px` : undefined,
         height: image.height ? `${image.height} px` : undefined,
         datePublished: image.created_at,
-        ...(modelName
+        ...(celebName
+          ? {
+              author: {
+                '@type': 'Person',
+                name: celebName,
+                url: celebSlug ? `https://www.hotpicshub.online/celebrity/${celebSlug}` : undefined,
+              },
+            }
+          : modelName
           ? {
               author: {
                 '@type': 'Person',
@@ -264,8 +303,8 @@ export default async function PhotoDetailPage({ params }: Props) {
                     photoId={image.id}
                     imageUrl={image.image_url}
                     title={descriptiveAlt}
-                    modelName={modelName}
-                    modelSlug={modelSlug}
+                    modelName={personName}
+                    modelSlug={celebSlug || modelSlug}
                     categoryName={catName}
                   />
                   <a

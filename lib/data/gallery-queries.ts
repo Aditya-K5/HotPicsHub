@@ -666,6 +666,7 @@ export interface ImageDetailData {
   favorites_count: number
   category: { id: string; name: string; slug: string } | null
   model: { id: string; name: string; slug: string } | null
+  celebrity?: { id: string; name: string; slug: string } | null
   tags: Array<{ id: string; name: string; slug: string }>
   prevImageId: string | null
   nextImageId: string | null
@@ -688,6 +689,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
       favorites_count,
       category:categories (id, name, slug),
       model:models (id, name, slug),
+      celebrity:celebrities (id, name, slug),
       image_tags (tag:tags (id, name, slug))
     `)
     .eq('id', id)
@@ -722,6 +724,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
 
   const category = joinedOne(data.category) as { id: string; name: string; slug: string } | null
   const model = joinedOne(data.model) as { id: string; name: string; slug: string } | null
+  const celebrity = joinedOne((data as any).celebrity) as { id: string; name: string; slug: string } | null
   const rawTags = (data.image_tags as unknown as Array<{ tag: { id: string; name: string; slug: string } | { id: string; name: string; slug: string }[] | null }> | null) ?? []
   const tags: Array<{ id: string; name: string; slug: string }> = []
 
@@ -745,6 +748,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
     favorites_count: data.favorites_count ?? 0,
     category,
     model,
+    celebrity,
     tags,
     prevImageId: prevData?.id ?? null,
     nextImageId: nextData?.id ?? null,

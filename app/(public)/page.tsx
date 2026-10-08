@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.hotpicshub.online/',
   },
+  other: {
+    rating: 'general',
+  },
   openGraph: {
     title: 'Free Hot and Sexy Pics of Pornstar & Celebrity Photo Galleries | HotPicsHub',
     description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',

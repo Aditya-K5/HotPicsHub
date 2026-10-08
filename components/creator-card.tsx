@@ -44,7 +44,7 @@ export function CreatorCard({
       {creator.thumbnail_url ? (
         <CldImage
           src={creator.thumbnail_url}
-          alt={creator.name}
+          alt={`${creator.name} Photos`}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
           priority={isPriority}

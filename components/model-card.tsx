@@ -109,7 +109,7 @@ export function ModelCard({
       {model.thumbnail_url ? (
         <CldImage
           src={model.thumbnail_url}
-          alt={model.name}
+          alt={`${model.name} HD Photos`}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
           priority={isPriority}
