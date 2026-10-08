@@ -89,6 +89,28 @@ export function PhotoShareButton({
               </div>
             </div>
 
+            {/* Share to X */}
+            <div className="flex items-center justify-between rounded-xl border border-border/70 bg-muted/20 p-3">
+              <div className="flex items-center gap-2">
+                <svg className="size-4 fill-current text-foreground shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                <div className="text-left">
+                  <p className="text-xs font-semibold text-foreground">Share to X (Twitter)</p>
+                  <p className="text-[11px] text-muted-foreground">Post photo to @Aditya475737905</p>
+                </div>
+              </div>
+              <a
+                href={`https://x.com/intent/tweet?url=${encodeURIComponent(photoUrl)}&text=${encodeURIComponent(title)}&via=Aditya475737905`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-foreground px-3 py-1.5 text-xs font-medium text-background hover:bg-foreground/90 transition shadow-sm"
+              >
+                <span>Post on X</span>
+                <span className="text-[10px]">↗</span>
+              </a>
+            </div>
+
             {/* Forum BBCode */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">

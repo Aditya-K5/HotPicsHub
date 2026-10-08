@@ -34,6 +34,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@Aditya475737905',
+    creator: '@Aditya475737905',
     title: 'Celebrity Sexy Nude Pics – Bollywood & Hollywood Actress | HotPicsHub',
     description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous Stars and Bollywood and Hollywood Actress updated daily.',
     images: ['/og-image.png'],

@@ -169,6 +169,19 @@ export function Footer() {
                   Image Sitemap (XML)
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://x.com/Aditya475737905"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <svg className="size-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                  <span>Follow on X (@Aditya475737905)</span>
+                </a>
+              </li>
             </ul>
             <div className="mt-5 text-[11px] text-muted-foreground/80 leading-relaxed border-t border-border/40 pt-3">
               <p>All records required by 18 U.S.C. 2257 are maintained by respective content keepers. All models were at least 18 years old at the time of creation.</p>
@@ -200,7 +213,21 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} HotPicsHub. Free Porn Pics & Sex Photos. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p>© {new Date().getFullYear()} HotPicsHub. Free Porn Pics &amp; Sex Photos. All rights reserved.</p>
+            <a
+              href="https://x.com/Aditya475737905"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+              title="Official X Profile"
+            >
+              <svg className="size-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <span>@Aditya475737905</span>
+            </a>
+          </div>
           <div className="flex items-center gap-4 text-[11px]">
             <span className="rounded border border-border/60 px-2 py-0.5">RTA-5042-1996-1400-1577-RTA</span>
             <span>18+ Adults Only</span>

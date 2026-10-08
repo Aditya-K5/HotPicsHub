@@ -31,6 +31,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@Aditya475737905',
+    creator: '@Aditya475737905',
     title: 'Hot Pornstars Photos & Videos – Nude Pics of Top Adult Stars | HotPicsHub',
     description: 'Free pornstar nude pics & sexy photo galleries | HotPicsHub. Explore high-res sets of top adult stars, official profiles & trending galleries.',
     images: ['/og-image.png'],
