@@ -11,11 +11,19 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/admin/', '/api/', '/favorites', '/auth/'],
       },
       {
+        userAgent: 'Googlebot-Image',
+        allow: '/',
+        disallow: ['/admin/', '/api/'],
+      },
+      {
         userAgent: 'bingbot',
         allow: '/',
         disallow: ['/admin/', '/api/', '/favorites', '/auth/'],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: [
+      `${baseUrl}/sitemap.xml`,
+      `${baseUrl}/sitemap-images.xml`,
+    ],
   }
 }

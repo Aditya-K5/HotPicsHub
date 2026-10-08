@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   title: {
-    default: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
+    default: 'HotPicsHub: Free HD Porn Pics, Sexy Photos & Nude Galleries',
     template: '%s | HotPicsHub',
   },
-  description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on HotPicsHub.',
-  keywords: ['porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'XXX images', 'adult galleries', 'hotpicshub'],
+  description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, popular actresses & erotic photos updated daily.',
+  keywords: ['hotpicshub', 'hot pics hd', 'porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'XXX images', 'adult galleries'],
   generator: 'v0.app',
   other: {
     rating: 'adult',
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://www.hotpicshub.online',
     siteName: 'HotPicsHub',
-    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
-    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on HotPicsHub.',
+    title: 'HotPicsHub: Free HD Porn Pics, Sexy Photos & Nude Galleries',
+    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, popular actresses & erotic photos updated daily.',
     images: [
       {
         url: '/og-image.png',
@@ -51,8 +51,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
-    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on HotPicsHub.',
+    title: 'HotPicsHub: Free HD Porn Pics, Sexy Photos & Nude Galleries',
+    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, popular actresses & erotic photos updated daily.',
     images: ['/og-image.png'],
   },
   icons: {

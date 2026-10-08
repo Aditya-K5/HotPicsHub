@@ -8,14 +8,14 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Celebrities - Hot & sexy Photos',
-  description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on HotPicsHub.',
+  title: 'Celebrities - Hot & Sexy Photos',
+  description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous stars and Bollywood and Hollywood actresses updated daily.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/celebrity',
   },
   openGraph: {
-    title: 'Celebrities - Hot & sexy Photos | HotPicsHub',
-    description: 'Browse full profiles, high-resolution nude photos, leaked sex pics, and verified galleries of famous celebrities in full HD on HotPicsHub.',
+    title: 'Celebrities - Hot & Sexy Photos | HotPicsHub',
+    description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous stars and Bollywood and Hollywood actresses updated daily.',
     type: 'website',
     url: 'https://www.hotpicshub.online/celebrity',
     images: [
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Celebrities - Hot & sexy Photos | HotPicsHub',
-    description: 'Browse full profiles, high-resolution sexy photos, leaked sex pics, and verified galleries of famous celebrities in full HD on HotPicsHub.',
+    title: 'Celebrities - Hot & Sexy Photos | HotPicsHub',
+    description: 'Hot & sexy celebrity photos on HotPicsHub. Browse high-resolution nude galleries, exclusive pics & verified profiles of famous stars and Bollywood and Hollywood actresses updated daily.',
     images: ['/og-image.png'],
   },
 }

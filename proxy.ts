@@ -3,10 +3,41 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { isUserAdmin } from '@/lib/auth-admin'
 
 export async function proxy(request: NextRequest) {
+  const host = request.headers.get('host') || ''
+
+  // 1. Permanent 301 redirect for old Vercel deployment domain or non-canonical Vercel domains
+  // Transfer all crawl signals, canonical ranking, and link equity to the official domain.
+  if (
+    host.includes('gooner-hub.vercel.app') ||
+    (host.endsWith('.vercel.app') && !host.includes('localhost'))
+  ) {
+    const targetUrl = new URL(
+      request.nextUrl.pathname + request.nextUrl.search,
+      'https://www.hotpicshub.online'
+    )
+    return NextResponse.redirect(targetUrl, { status: 301 })
+  }
+
+  // 2. Enforce canonical www domain for apex requests
+  if (host === 'hotpicshub.online') {
+    const targetUrl = new URL(
+      request.nextUrl.pathname + request.nextUrl.search,
+      'https://www.hotpicshub.online'
+    )
+    return NextResponse.redirect(targetUrl, { status: 301 })
+  }
+
   let supabaseResponse = NextResponse.next({
     request,
   })
 
+  // 3. Set global search engine image preview and snippet directives
+  supabaseResponse.headers.set(
+    'X-Robots-Tag',
+    'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  )
+
+  // 4. Supabase Client for authentication & route protection
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -20,6 +51,10 @@ export async function proxy(request: NextRequest) {
           supabaseResponse = NextResponse.next({
             request,
           })
+          supabaseResponse.headers.set(
+            'X-Robots-Tag',
+            'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+          )
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
           )
@@ -37,16 +72,14 @@ export async function proxy(request: NextRequest) {
   // Protect /admin routes
   if (isAdminRoute) {
     if (!user) {
-      // Not logged in, redirect to login
       const url = request.nextUrl.clone()
       url.pathname = '/login'
       return NextResponse.redirect(url)
     }
 
     if (!isUserAdmin(user)) {
-      // Logged in but not admin, return 403 or redirect
       const url = request.nextUrl.clone()
-      url.pathname = '/' // Redirect to home for now
+      url.pathname = '/'
       return NextResponse.redirect(url)
     }
   }
@@ -57,11 +90,11 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Match all request paths except for the ones starting with:
+     * Match all request paths except for:
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
-     * Feel free to modify this pattern to include more paths.
+     * - static media files (svg, png, jpg, jpeg, gif, webp)
      */
     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],

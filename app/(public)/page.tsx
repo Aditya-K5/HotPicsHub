@@ -8,15 +8,15 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
+    absolute: 'HotPicsHub: Free HD Porn Pics, Sexy Photos & Nude Galleries',
   },
-  description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on HotPicsHub.',
+  description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, popular actresses & erotic photos updated daily.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/',
   },
   openGraph: {
-    title: 'Free Porn Pics & Sex Photos - Models, Categories & Nude Galleries | HotPicsHub',
-    description: 'Browse thousands of high-resolution porn pics, naked models, and NSFW galleries for free. Discover your favorite models and categories on HotPicsHub.',
+    title: 'HotPicsHub: Free HD Porn Pics, Sexy Photos & Nude Galleries',
+    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, popular actresses & erotic photos updated daily.',
     url: 'https://www.hotpicshub.online/',
   },
 }
@@ -75,7 +75,8 @@ export default async function Page() {
         '@id': 'https://www.hotpicshub.online/#website',
         url: 'https://www.hotpicshub.online/',
         name: 'HotPicsHub',
-        description: 'Free Images of Your Favorite Model - XXX, Sexy, Hot',
+        alternateName: ['hotpicshub', 'Hot Pics Hub', 'hotpicshub.online', 'HotPicsHub Online'],
+        description: 'HotPicsHub is the premier free adult photo platform featuring high-resolution nude galleries of models, pornstars, and celebrities.',
         potentialAction: {
           '@type': 'SearchAction',
           target: {
@@ -89,20 +90,21 @@ export default async function Page() {
         '@type': 'Organization',
         '@id': 'https://www.hotpicshub.online/#organization',
         name: 'HotPicsHub',
+        alternateName: ['hotpicshub', 'Hot Pics Hub', 'hotpicshub.online'],
         url: 'https://www.hotpicshub.online/',
         logo: 'https://www.hotpicshub.online/icon.png',
       },
       {
         '@type': 'ImageGallery',
         '@id': 'https://www.hotpicshub.online/#gallery',
-        name: 'HotPicsHub Image Gallery',
+        name: 'HotPicsHub Free HD Adult Photo Gallery',
         url: 'https://www.hotpicshub.online/',
-        description: 'Curated high definition gallery of models and themes',
-        image: formattedImages.slice(0, 20).map((img) => ({
+        description: 'Curated high definition gallery of models and themes on HotPicsHub',
+        image: formattedImages.slice(0, 30).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${img.category} image`,
           contentUrl: img.src,
-          caption: img.title || `${img.category} image`,
+          caption: `${img.title || 'HD Photo'} on HotPicsHub`,
         })),
       },
     ],
@@ -117,6 +119,16 @@ export default async function Page() {
         isLoggedIn={!!user}
         isAdmin={isAdmin}
         initialCategories={categories || []}
+        footerContent={
+          <section className="mt-14 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-8 text-foreground" aria-label="About HotPicsHub">
+            <h2 className="text-sm font-semibold tracking-tight text-foreground sm:text-base">
+              About HotPicsHub: Free HD Porn Pics &amp; Sexy Photos
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
+              Welcome to <strong>HotPicsHub</strong> &mdash; your destination for the finest collection of free HD adult photography, hot pics hd, and nude galleries. At HotPicsHub, we showcase thousands of handpicked high-resolution images of top pornstars, erotic models, and celebrated creators updated daily. Whether you are looking for stunning glamour photoshoots, solo sets, or categorized adult galleries, HotPicsHub provides fast, high-quality, and free access across mobile and desktop.
+            </p>
+          </section>
+        }
       />
     </>
   )
