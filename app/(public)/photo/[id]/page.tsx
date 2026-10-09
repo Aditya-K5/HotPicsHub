@@ -54,17 +54,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     id: image.id,
   })
 
+  const rawTitle = (image.title && image.title.trim()) || ''
   let fullTitle: string
   let description: string
 
-  if (isCelebrity) {
-    const titleBase = image.title || `${personName || 'Celebrity'} ${catName !== 'Uncategorized' ? catName : ''} Hot & Sexy Photo #${image.id.slice(0, 8)}`
+  if (rawTitle) {
+    fullTitle = `${rawTitle} | HotPicsHub`
+    description =
+      image.description ||
+      (isCelebrity
+        ? `View full-size HD hot & sexy photo of ${rawTitle} in ${catName}. ${descriptiveAlt} Free high-resolution wallpaper & photo on HotPicsHub.`
+        : `View full-size HD photo of ${rawTitle} in ${catName}. ${descriptiveAlt} Free download and gallery on HotPicsHub.`)
+  } else if (isCelebrity) {
+    const titleBase = `${personName || 'Celebrity'} ${catName !== 'Uncategorized' ? catName : ''} Hot & Sexy Photo #${image.id.slice(0, 8)}`
     fullTitle = `${titleBase} | HotPicsHub`
     description =
       image.description ||
       `View full-size HD hot & sexy photo of ${personName || 'celebrity'} in ${catName}. ${descriptiveAlt} Free high-resolution wallpaper & photo on HotPicsHub.`
   } else {
-    const titleBase = image.title || `${personName ? `${personName} ` : ''}${catName} Photo #${image.id.slice(0, 8)}`
+    const titleBase = `${personName ? `${personName} ` : ''}${catName} Photo #${image.id.slice(0, 8)}`
     fullTitle = `${titleBase} | HotPicsHub`
     description =
       image.description ||
@@ -181,8 +189,8 @@ export default async function PhotoDetailPage({ params }: Props) {
         '@id': `https://www.hotpicshub.online/photo/${id}#image`,
         url: `https://www.hotpicshub.online/photo/${id}`,
         contentUrl: image.image_url,
-        name: descriptiveAlt,
-        caption: descriptiveAlt,
+        name: (image.title && image.title.trim()) || photoName,
+        caption: (image.title && image.title.trim()) || descriptiveAlt,
         description: image.description || descriptiveAlt,
         width: image.width ? `${image.width} px` : undefined,
         height: image.height ? `${image.height} px` : undefined,

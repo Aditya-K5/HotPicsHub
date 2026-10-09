@@ -56,9 +56,11 @@ export async function GET() {
         ['bollywood', 'hollywood', 'celebrity'].includes(catName.toLowerCase())
       )
 
-      const imageTitle = personName
+      const imageTitle = (img.title && img.title.trim())
+        ? img.title.trim()
+        : personName
         ? `${personName} ${catName !== 'Uncategorized' ? catName : ''} ${isCelebrity ? 'Hot & Sexy HD Photo' : 'HD Photo'} - HotPicsHub`
-        : img.title || `${catName} HD Sexy Photo - HotPicsHub`
+        : `${catName} HD Sexy Photo - HotPicsHub`
 
       const imageCaption = isCelebrity
         ? `${descriptiveAlt}. High-resolution HD celebrity photo & wallpaper on HotPicsHub.`
