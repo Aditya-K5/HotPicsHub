@@ -89,9 +89,7 @@ export function AgeGate({
 
   return (
     <>
-      <div className={status !== 'verified' ? 'pointer-events-none select-none' : undefined}>
-        {children}
-      </div>
+      {children}
 
       {status === 'checking' && (
         <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm" aria-hidden="true" />

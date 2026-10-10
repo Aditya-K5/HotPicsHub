@@ -15,7 +15,7 @@ import { parseDescription } from '@/lib/utils/parse-profile-description'
 import { ProfileAboutCard } from '@/components/profile-about-card'
 import { CelebritySimilarNav } from '@/components/celebrity-similar-nav'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -38,15 +38,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     seoDescription = `${celebrity.name} hot celebrity photos & bio (${statsStr}). ${seoDescription}`
   }
 
-  const title = `${celebrity.name} Hot & Sexy Photos, HD Gallery`
+  const title = `${celebrity.name} Hot & Sexy Photos, HD Pics & Wallpapers | HotPicsHub`
   const description = seoDescription.slice(0, 160)
   const imageUrl = celebrity.thumbnail_url || '/og-image.png'
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
+    keywords: [
+      `${celebrity.name} hot photo`,
+      `${celebrity.name} hot pic`,
+      `${celebrity.name} hot pics`,
+      `sexy ${celebrity.name}`,
+      `${celebrity.name} sexy photos`,
+      `${celebrity.name} hd wallpaper`,
+      `${celebrity.name} hot photoshoot`,
+      'hotpicshub',
+    ],
     other: {
-      rating: 'general',
+      'RATING': 'RTA-5042-1996-1400-1577-RTA',
     },
     alternates: {
       canonical: `https://www.hotpicshub.online/celebrity/${slug}`,
@@ -56,6 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: 'profile',
       url: `https://www.hotpicshub.online/celebrity/${slug}`,
+      siteName: 'HotPicsHub',
       images: [
         {
           url: imageUrl,
@@ -188,11 +201,16 @@ export default async function CelebrityProfilePage({ params }: Props) {
         '@id': `https://www.hotpicshub.online/celebrity/${slug}#gallery`,
         name: `${celebrity.name} Celebrity Photo Gallery`,
         url: `https://www.hotpicshub.online/celebrity/${slug}`,
-        image: formattedImages.slice(0, 20).map((img) => ({
+        image: formattedImages.slice(0, 30).map((img) => ({
           '@type': 'ImageObject',
-          name: img.title || `${celebrity.name} photo`,
+          name: img.title || `${celebrity.name} hot sexy photo`,
           contentUrl: img.src,
-          caption: img.title || `${celebrity.name} photo`,
+          caption: img.title || `${celebrity.name} hot pic on HotPicsHub`,
+          keywords: `${celebrity.name} hot photo, ${celebrity.name} hot pic, ${celebrity.name} hot pics, sexy ${celebrity.name}`,
+          author: {
+            '@type': 'Person',
+            name: celebrity.name,
+          },
         })),
       },
     ],

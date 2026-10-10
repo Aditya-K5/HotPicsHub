@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.hotpicshub.online/',
   },
   other: {
-    rating: 'general',
+    'RATING': 'RTA-5042-1996-1400-1577-RTA',
   },
   openGraph: {
     title: 'Free Hot and Sexy Pics of Pornstar & Celebrity Photo Galleries | HotPicsHub',
@@ -114,11 +114,15 @@ export default async function Page() {
         name: 'HotPicsHub Free HD Adult Photo Gallery',
         url: 'https://www.hotpicshub.online/',
         description: 'Curated high definition gallery of models and themes on HotPicsHub',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': 'https://www.hotpicshub.online/',
+        },
         image: formattedImages.slice(0, 30).map((img) => ({
           '@type': 'ImageObject',
-          name: img.title || `${img.category} image`,
+          name: img.title || `${img.model_name ? img.model_name + ' ' : ''}${img.category} hot photo`,
           contentUrl: img.src,
-          caption: `${img.title || 'HD Photo'} on HotPicsHub`,
+          caption: `${img.title || (img.model_name ? img.model_name + ' Hot Photo' : 'HD Photo')} on HotPicsHub`,
         })),
       },
     ],

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.hotpicshub.online/celebrity',
   },
   other: {
-    rating: 'general',
+    'RATING': 'RTA-5042-1996-1400-1577-RTA',
   },
   openGraph: {
     title: 'Celebrity Sexy Nude Pics – Bollywood & Hollywood Actress | HotPicsHub',

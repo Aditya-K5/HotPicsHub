@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   keywords: ['porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'XXX images', 'adult galleries', 'hotpicshub'],
   generator: 'v0.app',
   other: {
-    rating: 'general',
+    'RATING': 'RTA-5042-1996-1400-1577-RTA',
     bingbot: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
   },
   openGraph: {
@@ -130,6 +130,7 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning className="dark">
       <head>
         <meta name="darkreader-lock" />
+        <meta name="RATING" content="RTA-5042-1996-1400-1577-RTA" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="alternate" type="application/rss+xml" title="HotPicsHub RSS Feed" href="/feed.xml" />

@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
 import { getImageDetail, getGalleryImages } from '@/lib/data/public-gallery'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -21,7 +20,7 @@ import type { Metadata } from 'next'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { PhotoShareButton } from '@/components/photo-share-button'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600 // ISR: re-render at most every hour for optimal crawl speed
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -59,20 +58,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let description: string
 
   if (rawTitle) {
-    fullTitle = `${rawTitle} | HotPicsHub`
+    const formattedTitle = (personName && !rawTitle.toLowerCase().includes(personName.toLowerCase()))
+      ? `${personName} - ${rawTitle} Hot Photo | HotPicsHub`
+      : `${rawTitle} | HotPicsHub`
+    fullTitle = formattedTitle
     description =
       image.description ||
       (isCelebrity
-        ? `View full-size HD hot & sexy photo of ${rawTitle} in ${catName}. ${descriptiveAlt} Free high-resolution wallpaper & photo on HotPicsHub.`
-        : `View full-size HD photo of ${rawTitle} in ${catName}. ${descriptiveAlt} Free download and gallery on HotPicsHub.`)
+        ? `View full-size HD hot & sexy photo of ${personName || rawTitle} in ${catName}. ${descriptiveAlt} Free high-resolution wallpaper & photo on HotPicsHub.`
+        : `View full-size HD photo of ${personName || rawTitle} in ${catName}. ${descriptiveAlt} Free download and gallery on HotPicsHub.`)
   } else if (isCelebrity) {
-    const titleBase = `${personName || 'Celebrity'} ${catName !== 'Uncategorized' ? catName : ''} Hot & Sexy Photo #${image.id.slice(0, 8)}`
+    const titleBase = `${personName || 'Celebrity'} Hot & Sexy ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo`
     fullTitle = `${titleBase} | HotPicsHub`
     description =
       image.description ||
       `View full-size HD hot & sexy photo of ${personName || 'celebrity'} in ${catName}. ${descriptiveAlt} Free high-resolution wallpaper & photo on HotPicsHub.`
   } else {
-    const titleBase = `${personName ? `${personName} ` : ''}${catName} Photo #${image.id.slice(0, 8)}`
+    const titleBase = `${personName ? `${personName} ` : ''}Hot ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo`
     fullTitle = `${titleBase} | HotPicsHub`
     description =
       image.description ||
@@ -82,8 +84,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: fullTitle,
     description,
+    keywords: personName
+      ? [
+          `${personName} hot photo`,
+          `${personName} hot pic`,
+          `${personName} hot pics`,
+          `sexy ${personName}`,
+          `${personName} sexy photo`,
+          `${personName} ${catName.toLowerCase()} photo`,
+          'hotpicshub',
+        ]
+      : [`hot ${catName.toLowerCase()} photo`, 'hotpicshub'],
     other: {
-      rating: 'general',
+      'RATING': 'RTA-5042-1996-1400-1577-RTA',
+      'thumbnail': image.image_url,
     },
     alternates: {
       canonical: `https://www.hotpicshub.online/photo/${id}`,
@@ -93,6 +107,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: 'article',
       url: `https://www.hotpicshub.online/photo/${id}`,
+      siteName: 'HotPicsHub',
       images: [
         {
           url: image.image_url,
@@ -115,12 +130,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PhotoDetailPage({ params }: Props) {
   const { id } = await params
-  const supabase = await createClient()
-
-  const [{ data: userResp }, image] = await Promise.all([
-    supabase.auth.getUser(),
-    getImageDetail(id),
-  ])
+  const image = await getImageDetail(id)
 
   if (!image) notFound()
 
@@ -159,7 +169,17 @@ export default async function PhotoDetailPage({ params }: Props) {
   const celebName = image.celebrity?.name
   const celebSlug = image.celebrity?.slug
   const personName = celebName || modelName
-  const photoName = image.title || `${personName ? `${personName} ` : ''}${catName} Photo #${image.id.slice(0, 8)}`
+  const isCelebrity = Boolean(
+    celebName ||
+    ['bollywood', 'hollywood', 'celebrity'].includes(catName.toLowerCase())
+  )
+  const rawTitle = (image.title && image.title.trim()) || ''
+  const photoName =
+    rawTitle ||
+    (isCelebrity
+      ? `${personName || 'Celebrity'} Hot & Sexy ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo`
+      : `${personName ? `${personName} ` : ''}Hot ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo`)
+
   const descriptiveAlt = formatImageAltText({
     altText: image.alt_text,
     title: image.title,
@@ -178,7 +198,7 @@ export default async function PhotoDetailPage({ params }: Props) {
       : modelSlug
       ? [{ name: modelName || 'Model', href: `/models/${modelSlug}` }]
       : []),
-    { name: `Photo #${image.id.slice(0, 8)}` },
+    { name: rawTitle || (personName ? `${personName} Photo` : 'Photo') },
   ]
 
   const jsonLd = {
@@ -189,12 +209,17 @@ export default async function PhotoDetailPage({ params }: Props) {
         '@id': `https://www.hotpicshub.online/photo/${id}#image`,
         url: `https://www.hotpicshub.online/photo/${id}`,
         contentUrl: image.image_url,
-        name: (image.title && image.title.trim()) || photoName,
-        caption: (image.title && image.title.trim()) || descriptiveAlt,
+        name: rawTitle || photoName,
+        caption: rawTitle || descriptiveAlt,
         description: image.description || descriptiveAlt,
         width: image.width ? `${image.width} px` : undefined,
         height: image.height ? `${image.height} px` : undefined,
         datePublished: image.created_at,
+        ...(isCelebrity && personName
+          ? {
+              keywords: `${personName} hot photo, ${personName} hot pic, ${personName} hot pics, ${personName} sexy photo, ${personName} hd wallpaper`,
+            }
+          : {}),
         ...(celebName
           ? {
               author: {

@@ -56,21 +56,33 @@ export async function GET() {
         ['bollywood', 'hollywood', 'celebrity'].includes(catName.toLowerCase())
       )
 
-      const imageTitle = (img.title && img.title.trim())
-        ? img.title.trim()
-        : personName
-        ? `${personName} ${catName !== 'Uncategorized' ? catName : ''} ${isCelebrity ? 'Hot & Sexy HD Photo' : 'HD Photo'} - HotPicsHub`
-        : `${catName} HD Sexy Photo - HotPicsHub`
+      const hasCustomTitle = Boolean(img.title && img.title.trim())
+      const cleanCustomTitle = hasCustomTitle ? img.title.trim() : ''
+
+      let imageTitle: string
+      if (hasCustomTitle) {
+        imageTitle = (personName && !cleanCustomTitle.toLowerCase().includes(personName.toLowerCase()))
+          ? `${personName} - ${cleanCustomTitle} Hot Photo | HotPicsHub`
+          : `${cleanCustomTitle} | HotPicsHub`
+      } else if (personName) {
+        imageTitle = isCelebrity
+          ? `${personName} Hot Pic - ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}HD Sexy Celebrity Photo | HotPicsHub`
+          : `${personName} Hot ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo | HotPicsHub`
+      } else {
+        imageTitle = `Hot ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo | HotPicsHub`
+      }
 
       const imageCaption = isCelebrity
-        ? `${descriptiveAlt}. High-resolution HD celebrity photo & wallpaper on HotPicsHub.`
+        ? `${personName || 'Celebrity'} hot photo, sexy pics & high-resolution HD wallpaper. ${descriptiveAlt} - HotPicsHub`
         : `${descriptiveAlt}. High-resolution HD photo on HotPicsHub.`
+
+      const priority = (isCelebrity || celebrityName) ? '0.9' : '0.7'
 
       return `  <url>
     <loc>${xmlEscape(pageUrl)}</loc>
     <lastmod>${lastMod}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>${priority}</priority>
     <image:image>
       <image:loc>${xmlEscape(img.image_url)}</image:loc>
       <image:title>${xmlEscape(imageTitle)}</image:title>

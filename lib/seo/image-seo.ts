@@ -48,8 +48,8 @@ export function formatImageAltText({
 
   // Construct a natural descriptive caption optimized for Google Image Search
   if (isCelebrity) {
-    return `${subject} in ${category} photoshoot ${actionPhrase}, high-resolution HD hot & sexy celebrity photo`
+    return `${subject} hot sexy photo${cleanTitle ? ' - ' + cleanTitle : ''}, HD ${category} celebrity pic | HotPicsHub`
   }
 
-  return `${subject} posing in ${category} photoshoot ${actionPhrase}, high-resolution HD hot photo`
+  return `${subject} hot ${category} photo${cleanTitle ? ' - ' + cleanTitle : ''}, HD high-resolution adult pic | HotPicsHub`
 }

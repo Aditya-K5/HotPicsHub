@@ -116,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/celebrity`,
       lastModified: currentDate,
       changeFrequency: 'daily',
-      priority: 0.8,
+      priority: 0.9,
       images: (celebrities || [])
         .map((c) => c.thumbnail_url)
         .filter((url): url is string => Boolean(url))
@@ -183,7 +183,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/celebrity/${celebrity.slug}`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
-      priority: 0.7,
+      priority: 0.9,
       images: combinedImages.length > 0 ? combinedImages : undefined,
     }
   })
@@ -215,13 +215,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const photoRoutes: MetadataRoute.Sitemap = (allImages || [])
     .filter((img) => Boolean(img.id))
-    .map((img) => ({
-      url: `${baseUrl}/photo/${img.id}`,
-      lastModified: img.created_at ? new Date(img.created_at) : currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-      images: img.image_url ? [img.image_url] : undefined,
-    }))
+    .map((img) => {
+      const isCeleb = Boolean(
+        img.celebrity_id ||
+        (Array.isArray(img.celebrity) && img.celebrity.length > 0) ||
+        (img.celebrity && (img.celebrity as any).name)
+      )
+      return {
+        url: `${baseUrl}/photo/${img.id}`,
+        lastModified: img.created_at ? new Date(img.created_at) : currentDate,
+        changeFrequency: 'monthly',
+        priority: isCeleb ? 0.8 : 0.6,
+        images: img.image_url ? [img.image_url] : undefined,
+      }
+    })
 
   return [
     ...staticRoutes,
