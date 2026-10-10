@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-08T18:55:36.728Z",
+  "generatedAt": "2026-10-10T16:06:45.537Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -252,19 +252,6 @@
       "usedBy": []
     },
     {
-      "name": "Config",
-      "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/constants/admin-templates.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
       "name": "Database",
       "files": [
         ".tokencap/constitution/schema-invariants.yaml",
@@ -316,6 +303,19 @@
       ],
       "risk": "LOW",
       "centralFile": "lib/actions/image-actions.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Config",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "risk": "LOW",
+      "centralFile": "lib/constants/admin-templates.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -471,15 +471,13 @@
       "reason": "Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers)."
     },
     {
-      "cluster": "Config",
+      "cluster": "Unclassified: .tokencap/constitution",
       "level": "MEDIUM",
       "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
+        ".tokencap/constitution/api-contracts.yaml",
+        ".tokencap/constitution/constitution.yaml"
       ],
-      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
+      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
     }
   ],
   "reviewGroups": [
@@ -599,23 +597,23 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 30,
+    "filesChanged": 31,
     "riskLevel": "CRITICAL",
     "featuresAdded": [
-      "Authentication System: Constitution 2026 10 08"
+      "Authentication System: Constitution 2026 10 10",
+      "Application Logic: .Cursor"
     ],
     "featuresModified": [
       "Authentication System",
+      "Authentication System: Brain",
       "Authentication System",
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
       "Authentication System",
       "Frontend Layer: Page",
-      "Frontend Layer: Page",
       "Frontend Layer: Layout",
-      "Application Logic: Next Env.D",
-      "Configuration: Tsconfig"
+      "Frontend Layer: Components"
     ]
   },
   "rules": [

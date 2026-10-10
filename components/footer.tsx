@@ -58,7 +58,7 @@ export function Footer() {
               Hot Pics Hub
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Hot Pics Hub is a free adult photo directory and nude model archive. Browse thousands of high-definition porn pics, naked adult models, and curated erotic galleries updated daily.
+              Hot Pics Hub (HotPicsHub) is your premiere destination for free Hot & sexy HD photos, celebrity pics, and nude model galleries. Explore 10,000 of high-resolution photos of your favorite models, pornstars, celebrities, and actresses updated daily.
             </p>
             <div className="mt-2 rounded-lg border border-border/60 bg-background/60 p-3 text-[11px] text-muted-foreground leading-normal">
               <span className="font-semibold text-foreground block mb-1">Content Notice</span>
@@ -214,7 +214,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <div className="flex flex-wrap items-center gap-3">
-            <p>© {new Date().getFullYear()} HotPicsHub. Free Porn Pics &amp; Sex Photos. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} HotPicsHub. Free HD Adult Photos &amp; Actresses Pics. All rights reserved.</p>
             <a
               href="https://x.com/Aditya475737905"
               target="_blank"

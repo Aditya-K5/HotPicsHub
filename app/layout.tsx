@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     default: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
     template: '%s | HotPicsHub',
   },
-  description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD hot pics, celebrity photos, and adult model galleries. Explore thousands of high-resolution photo sets updated daily.',
-  keywords: ['HotPicsHub', 'Hot Pics Hub', 'hot pics hub', 'hotpicshub', 'porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'celebrity hot photo', 'hot pics hd'],
+  description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD adult photos, celebrity pics, and nude model galleries. Explore exclusive high-resolution photos of your favorite models, pornstars, and celebrities updated daily.',
+  keywords: ['HotPicsHub', 'Hot Pics Hub', 'hot pics hub', 'hotpicshub', 'free hd adult photos', 'celebrity pics', 'porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'celebrity hot photo', 'hot pics hd'],
   generator: 'v0.app',
   other: {
     bingbot: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',

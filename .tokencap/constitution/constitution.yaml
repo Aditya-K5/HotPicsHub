@@ -1,10 +1,10 @@
 # TokenCap Constitution Engine
-# Generated: 2026-10-08T18:55:35.341Z
+# Generated: 2026-10-10T16:06:44.271Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-10-08T18:55:35.341Z"
+  generated_at: "2026-10-10T16:06:44.271Z"
   rule_count: 37
 
   score:

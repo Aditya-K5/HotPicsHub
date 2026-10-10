@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/9/2026, 12:25:32 AM
+Generated: 10/10/2026, 9:36:42 PM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,10 +8,11 @@ Generated: 10/9/2026, 12:25:32 AM
 
 ## Changed Files
 
-- app/(public)/celebrity/page.tsx
+- .tokencap/constitution/constitution.yaml
 - app/(public)/page.tsx
 - app/layout.tsx
-- next-env.d.ts
+- components/explore-app.tsx
+- components/footer.tsx
 
 ## File Relationships
 
@@ -134,7 +135,7 @@ test/search-ranking.test.ts
 - app/(public)/categories/page.tsx — route
 - app/(public)/celebrities/page.tsx — route
 - app/(public)/celebrity/[slug]/page.tsx — route
-- app/(public)/celebrity/page.tsx — route *(changed)*
+- app/(public)/celebrity/page.tsx — route
 - app/(public)/creator/[slug]/page.tsx — route
 - app/(public)/creator/page.tsx — route
 - app/(public)/creators/page.tsx — route
@@ -212,10 +213,10 @@ test/search-ranking.test.ts
 - components/creator-selector.tsx — component
 - components/creator-similar-nav.tsx — component
 - components/dots-ring.tsx — component
-- components/explore-app.tsx — component
+- components/explore-app.tsx — component *(changed)*
 - components/favorite-count-badge.tsx — component
 - components/feedback-panel.tsx — component
-- components/footer.tsx — component
+- components/footer.tsx — component *(changed)*
 - components/image-skeleton.tsx — component
 - components/image-viewer-modal.tsx — component
 - components/model-card.tsx — component
@@ -264,7 +265,7 @@ Total: 206 JS/TS files scanned.
 - app/(public)/categories/page.tsx
 - app/(public)/celebrities/page.tsx
 - app/(public)/celebrity/[slug]/page.tsx
-- app/(public)/celebrity/page.tsx *(changed)*
+- app/(public)/celebrity/page.tsx
 - app/(public)/creator/[slug]/page.tsx
 - app/(public)/creator/page.tsx
 - app/(public)/creators/page.tsx
@@ -348,10 +349,10 @@ Total: 206 JS/TS files scanned.
 - components/creator-selector.tsx
 - components/creator-similar-nav.tsx
 - components/dots-ring.tsx
-- components/explore-app.tsx
+- components/explore-app.tsx *(changed)*
 - components/favorite-count-badge.tsx
 - components/feedback-panel.tsx
-- components/footer.tsx
+- components/footer.tsx *(changed)*
 - components/image-skeleton.tsx
 - components/image-viewer-modal.tsx
 - components/model-card.tsx
@@ -403,7 +404,7 @@ Total: 206 JS/TS files scanned.
 
 - .github/workflows/sync-pornhub-ranks.yml
 - .tokencap/constitution/api-contracts.yaml
-- .tokencap/constitution/constitution.yaml
+- .tokencap/constitution/constitution.yaml *(changed)*
 - .tokencap/constitution/schema-invariants.yaml
 - app/manifest.ts
 - app/robots.ts
@@ -451,7 +452,7 @@ Total: 206 JS/TS files scanned.
 - lib/supabase/server.ts
 - lib/supabase/unwrap.ts
 - lib/utils.ts
-- next-env.d.ts *(changed)*
+- next-env.d.ts
 - proxy.ts
 - scripts/cron-weekly-sync.ts
 - scripts/diagnose-masonry.ts

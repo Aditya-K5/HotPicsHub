@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "sitecritic": {
+      "url": "https://www.sitecritic.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer sk_live_9bdf41aaaf44711b9e9f979bd38f9abc70eaff66b8af3196"
+      }
+    }
+  }
+}

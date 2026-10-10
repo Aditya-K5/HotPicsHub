@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-08T18:55:32.731Z",
+  "generatedAt": "2026-10-10T16:06:42.785Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -96,7 +96,7 @@
       {
         "name": "Config",
         "size": 4,
-        "risk": "MEDIUM",
+        "risk": "LOW",
         "centralFile": "admin-templates.ts"
       },
       {
@@ -211,15 +211,13 @@
       "reason": "Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers)."
     },
     {
-      "cluster": "Config",
+      "cluster": "Unclassified: .tokencap/constitution",
       "level": "MEDIUM",
       "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
+        ".tokencap/constitution/api-contracts.yaml",
+        ".tokencap/constitution/constitution.yaml"
       ],
-      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
+      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
     }
   ],
   "reviewGroups": [

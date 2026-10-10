@@ -10,14 +10,26 @@ export const metadata: Metadata = {
   title: {
     absolute: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
   },
-  description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD hot pics, celebrity photos, and adult model galleries. Explore thousands of high-resolution photo sets updated daily.',
+  description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD sexy photos, celebrity pics, and nude model galleries. Explore 1,000 of high-resolution photos of your favorite models, actresses, pornstars, and celebrities updated daily.',
   alternates: {
     canonical: 'https://www.hotpicshub.online/',
   },
-  keywords: ['HotPicsHub', 'Hot Pics Hub', 'hot pics hub', 'hotpicshub', 'porn pics', 'free porn pictures', 'nude models', 'celebrity hot photo', 'hot pics hd'],
+  keywords: [
+    'HotPicsHub',
+    'Hot Pics Hub',
+    'hot pics hub',
+    'hotpicshub',
+    'free hd adult photos',
+    'celebrity pics',
+    'porn pics',
+    'free porn pictures',
+    'nude models',
+    'celebrity hot photo',
+    'hot pics hd',
+  ],
   openGraph: {
     title: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
-    description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD hot pics, celebrity photos, and adult model galleries. Explore thousands of high-resolution photo sets updated daily.',
+    description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD adult photos, celebrity pics, and nude model galleries. Explore exclusive high-resolution photos of your favorite models, pornstars, and celebrities updated daily.',
     url: 'https://www.hotpicshub.online/',
     siteName: 'HotPicsHub',
   },
@@ -26,7 +38,7 @@ export const metadata: Metadata = {
     site: '@Aditya475737905',
     creator: '@Aditya475737905',
     title: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
-    description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD hot pics, celebrity photos, and adult model galleries. Explore thousands of high-resolution photo sets updated daily.',
+    description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD adult photos, celebrity pics, and nude model galleries. Explore 1000 of high-resolution photos of your favorite models, pornstars, and celebrities updated daily.',
     images: ['/og-image.png'],
   },
 }
@@ -140,10 +152,10 @@ export default async function Page() {
         footerContent={
           <section className="mt-14 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-8 text-foreground" aria-label="About HotPicsHub">
             <h2 className="text-sm font-semibold tracking-tight text-foreground sm:text-base">
-              About HotPicsHub (Hot Pics Hub): Free HD Adult &amp; Celebrity Photos
+              About HotPicsHub (Hot Pics Hub): Free HD Adult Photos &amp; Celebrity Pics
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
-              Welcome to <strong>HotPicsHub</strong> (also known as <strong>Hot Pics Hub</strong>) &mdash; your premier destination for the finest collection of free HD hot pics, celebrity photo galleries, and nude adult models updated daily. At HotPicsHub, we showcase thousands of handpicked high-resolution images of top Bollywood and Hollywood actresses, verified adult models, and celebrated creators. Whether you are looking for stunning celebrity glamour photoshoots or categorized adult galleries, HotPicsHub provides fast, high-quality, and free access across mobile and desktop.
+              Welcome to <strong>HotPicsHub</strong> (also known as <strong>Hot Pics Hub</strong>) &mdash; your premier destination for the finest collection of free HD adult photos, celebrity pics, and nude model galleries updated daily. Explore exclusive high-resolution photos of your favorite models, pornstars, and celebrities across 1000s of handpicked photo sets. Whether you are looking for stunning celebrity glamour photoshoots or categorized adult galleries, HotPicsHub provides fast, high-quality, and completely free access across mobile and desktop.
             </p>
           </section>
         }
