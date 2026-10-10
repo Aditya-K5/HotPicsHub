@@ -61,8 +61,8 @@ export function Footer() {
               Hot Pics Hub is a free adult photo directory and nude model archive. Browse thousands of high-definition porn pics, naked adult models, and curated erotic galleries updated daily.
             </p>
             <div className="mt-2 rounded-lg border border-border/60 bg-background/60 p-3 text-[11px] text-muted-foreground leading-normal">
-              <span className="font-semibold text-foreground block mb-1">18+ Adult Content Notice</span>
-              This website contains sexually explicit material intended solely for consenting adults aged 18 and older (or legal age in your jurisdiction). Labeled with RTA (Restricted to Adults) website classification.
+              <span className="font-semibold text-foreground block mb-1">Content Notice</span>
+              This website contains mature glamour and photoshoot material intended for consenting adults (or legal age in your jurisdiction).
             </div>
           </div>
 
@@ -227,10 +227,6 @@ export function Footer() {
               </svg>
               <span>@Aditya475737905</span>
             </a>
-          </div>
-          <div className="flex items-center gap-4 text-[11px]">
-            <span className="rounded border border-border/60 px-2 py-0.5">RTA-5042-1996-1400-1577-RTA</span>
-            <span>18+ Adults Only</span>
           </div>
         </div>
       </div>

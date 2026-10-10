@@ -105,7 +105,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ]
       : [`hot ${catName.toLowerCase()} photo`, 'hotpicshub'],
     other: {
-      'RATING': 'RTA-5042-1996-1400-1577-RTA',
       'thumbnail': image.image_url,
     },
     alternates: {

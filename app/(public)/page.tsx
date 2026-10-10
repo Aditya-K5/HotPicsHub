@@ -15,9 +15,6 @@ export const metadata: Metadata = {
     canonical: 'https://www.hotpicshub.online/',
   },
   keywords: ['HotPicsHub', 'Hot Pics Hub', 'hot pics hub', 'hotpicshub', 'porn pics', 'free porn pictures', 'nude models', 'celebrity hot photo', 'hot pics hd'],
-  other: {
-    'RATING': 'RTA-5042-1996-1400-1577-RTA',
-  },
   openGraph: {
     title: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
     description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD hot pics, celebrity photos, and adult model galleries. Explore thousands of high-resolution photo sets updated daily.',

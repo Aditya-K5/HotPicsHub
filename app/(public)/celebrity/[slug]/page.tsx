@@ -57,9 +57,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${celebrity.name} hot photoshoot`,
       'hotpicshub',
     ],
-    other: {
-      'RATING': 'RTA-5042-1996-1400-1577-RTA',
-    },
     alternates: {
       canonical: `https://www.hotpicshub.online/celebrity/${slug}`,
     },
