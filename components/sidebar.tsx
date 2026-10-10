@@ -6,8 +6,6 @@ import { Home, Grid3x3, User, Sparkles, Video, Heart, X, Menu, Shield, LogIn, Us
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
-const VIDEO_SITE_URL = process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'
-
 interface SidebarProps {
   categories?: SidebarCategory[]
   activePath?: string
@@ -129,11 +127,12 @@ export function Sidebar({
         />
 
         <NavItem
-          href={VIDEO_SITE_URL}
+          href="/videos"
           icon={Film}
           label="HD Videos"
-          badge="HD"
-          badgeClassName="bg-red-500/20 text-red-400 border border-red-500/40"
+          badge="SOON"
+          badgeClassName="bg-amber-500/20 text-amber-400 border border-amber-500/40"
+          active={activePath === '/videos'}
           isCollapsed={isCollapsed}
         />
 
@@ -280,11 +279,12 @@ export function MobileSidebarDrawer({
           />
 
           <NavItem
-            href={VIDEO_SITE_URL}
+            href="/videos"
             icon={Film}
             label="HD Videos"
-            badge="NEW"
-            badgeClassName="bg-red-500/20 text-red-400 border border-red-500/40"
+            badge="SOON"
+            badgeClassName="bg-amber-500/20 text-amber-400 border border-amber-500/40"
+            active={activePath === '/videos'}
             onClick={onClose}
           />
 

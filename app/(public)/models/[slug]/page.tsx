@@ -247,17 +247,17 @@ export default async function ModelPage({ params }: Props) {
 
   const modelHeader = (
     <header className="border-b border-border/60 bg-background">
-      <div className="mx-auto max-w-[1500px] px-4 py-4 md:py-5 md:px-8">
+      <div className="mx-auto max-w-[1500px] px-4 py-3 md:py-3.5 md:px-8">
         <Breadcrumbs
           items={[
             { name: 'Home', href: '/' },
             { name: 'Pornstars', href: '/pornstar' },
             { name: model.name },
           ]}
-          className="mb-3"
+          className="mb-1.5"
         />
 
-        <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-8">
+        <div className="mt-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-6">
           <div className="flex items-center gap-4 sm:gap-5 shrink-0">
             {/* Thumbnail */}
             <div

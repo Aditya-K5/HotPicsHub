@@ -42,8 +42,6 @@ const SORT_LABELS: Record<SortOption, string> = {
   most_viewed: 'Most Viewed',
 }
 
-const VIDEO_SITE_URL = process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'
-
 function getUrlSort(): SortOption {
   if (typeof window === 'undefined') return 'default'
   const s = new URLSearchParams(window.location.search).get('sort')?.toLowerCase()
@@ -834,7 +832,7 @@ export function ExploreApp({
           HEADER
       ================================================================ */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md md:backdrop-blur-xl">
-        <div className="relative mx-auto flex h-16 max-w-[1500px] items-center justify-between px-4 md:justify-start md:gap-6 md:px-6">
+        <div className="relative mx-auto flex h-14 max-w-[1500px] items-center justify-between px-4 md:justify-start md:gap-6 md:px-6">
           {/* Hamburger for mobile sidebar */}
           <div className={`flex shrink-0 items-center ${mobileSearchOpen ? 'hidden md:hidden' : ''}`}>
             <HamburgerButton
@@ -1043,21 +1041,6 @@ export function ExploreApp({
               <Search className="size-5" />
             </button>
 
-            {/* Videos Subdomain Redirect Button (Desktop only; mobile uses navigation drawer) */}
-            <a
-              href={VIDEO_SITE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Watch Free HD Adult Videos on HotPicsHub Videos"
-              className="relative group hidden md:flex items-center gap-1.5 rounded-full border border-red-500/40 bg-gradient-to-r from-red-600/20 via-pink-600/15 to-red-600/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-red-300 hover:text-white hover:border-red-400 hover:from-red-600/30 hover:to-pink-600/30 transition-all duration-200 shadow-[0_0_12px_rgba(239,68,68,0.2)] hover:shadow-[0_0_18px_rgba(239,68,68,0.45)]"
-            >
-              <Film className="size-3.5 text-red-500 group-hover:scale-110 transition-transform" />
-              <span>Videos</span>
-              <span className="rounded bg-red-600 px-1 py-[1px] text-[8px] font-black tracking-normal text-white">
-                HD
-              </span>
-            </a>
-
             {isLoggedIn ? (
               <>
                 {isAdmin && (
@@ -1097,7 +1080,7 @@ export function ExploreApp({
       <div className="mx-auto flex max-w-[1500px]">
         {/* Desktop Sidebar (Permanently Collapsed) */}
         <div
-          className="hidden md:block transition-all duration-300 ease-in-out border-r border-border/60 bg-background shrink-0 sticky top-16 h-[calc(100vh-64px)] z-30 w-[72px]"
+          className="hidden md:block transition-all duration-300 ease-in-out border-r border-border/60 bg-background shrink-0 sticky top-14 h-[calc(100vh-56px)] z-30 w-[72px]"
         >
           <Sidebar
             categories={initialCategories}
@@ -1118,30 +1101,30 @@ export function ExploreApp({
               {headerContent}
 
               <main className={compactHeader
-                ? 'mx-auto max-w-[1500px] px-4 pb-10 pt-3 md:px-8'
+                ? 'mx-auto max-w-[1500px] px-4 pb-10 pt-2 md:px-8'
                 : headerContent
-                  ? 'mx-auto max-w-[1500px] px-4 pb-16 pt-3 sm:pt-4 md:px-8'
-                  : 'px-4 pb-16 pt-4 md:px-6 md:pt-6'
+                  ? 'mx-auto max-w-[1500px] px-4 pb-16 pt-2 md:pt-2.5 md:px-8'
+                  : 'px-4 pb-16 pt-2 md:px-6 md:pt-3'
               }>
                 {/* ── Results header ─────────────────────────────────────── */}
                 <div className={compactHeader
-                  ? 'mb-3 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-3'
-                  : 'mb-4 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-3 sm:gap-4'
+                  ? 'mb-2 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-2.5'
+                  : 'mb-2.5 md:mb-3 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-2.5 sm:gap-3'
                 }>
                   {(query || category || showFavorites) ? (
                     <div>
                       {query && (
-                        <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                        <p className="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                           Search results for
                         </p>
                       )}
-                      <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                      <h1 className="text-3xl font-semibold tracking-tight md:text-4xl leading-tight">
                         {showFavorites ? 'Your Favorites' : query ? `"${query}"` : category}
                       </h1>
                     </div>
                   ) : !headerContent ? (
                     <div>
-                      <h1 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
+                      <h1 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl leading-snug">
                       Hot Pics Hub &mdash; 1,000 of Free HD Adult Photos &amp; Sexy Celebrity Galleries
                       </h1>
                     </div>

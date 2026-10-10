@@ -132,17 +132,15 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href={process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-red-400 hover:text-red-300 transition-colors"
+                <Link
+                  href="/videos"
+                  className="inline-flex items-center gap-1.5 font-medium text-amber-400 hover:text-amber-300 transition-colors"
                 >
                   <span>HotPicsHub HD Videos</span>
-                  <span className="rounded bg-red-600/30 border border-red-500/40 px-1 py-[1px] text-[9px] font-bold text-red-300">
-                    NEW
+                  <span className="rounded bg-amber-600/30 border border-amber-500/40 px-1 py-[1px] text-[9px] font-bold text-amber-300">
+                    SOON
                   </span>
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href="/categories" className="text-muted-foreground hover:text-foreground transition-colors">

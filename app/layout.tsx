@@ -3,6 +3,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { Michroma } from 'next/font/google'
 import { FeedbackPanel } from '@/components/feedback-panel'
+import { BackToTop } from '@/components/back-to-top'
 
 const bankGothicFallback = Michroma({
   subsets: ['latin'],
@@ -158,6 +159,7 @@ export default function RootLayout({
         <QueryProvider>
           {children}
           <FeedbackPanel />
+          <BackToTop />
           {process.env.NODE_ENV === 'production' && <Analytics />}
           <SpeedInsights />
         </QueryProvider>

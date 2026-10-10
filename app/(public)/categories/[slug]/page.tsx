@@ -204,7 +204,7 @@ export default async function CategoryPage({ params }: Props) {
 
   const categoryHeader = (
     <header className="border-b border-border/60 bg-background">
-      <div className="mx-auto max-w-[1500px] px-4 py-3 md:px-8">
+      <div className="mx-auto max-w-[1500px] px-4 py-2.5 md:py-3 md:px-8">
         <Breadcrumbs
           items={[
             { name: 'Home', href: '/' },

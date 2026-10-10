@@ -20,6 +20,7 @@ import { DotsRing } from '@/components/dots-ring'
 import { formatFavoriteCount } from '@/components/favorite-count-badge'
 import { toast } from 'sonner'
 import { useRelatedImages } from '@/lib/queries'
+import { BackToTop } from '@/components/back-to-top'
 
 export type ViewerImage = {
   id: string
@@ -815,6 +816,13 @@ export function ImageViewerModal({
           )}
         </div>
       </div>
+
+      {/* Back to top FAB for "More Like This" images scroll */}
+      <BackToTop
+        containerRefs={[scrollPaneRef, relatedPanelRef]}
+        resetKey={image?.id || currentIndex}
+        className="z-50 border-white/20 bg-black/80 text-white shadow-2xl hover:bg-black/95 hover:border-white/40 focus-visible:ring-white/50"
+      />
     </div>
   )
 }

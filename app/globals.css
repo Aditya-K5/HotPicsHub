@@ -164,12 +164,24 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
   }
+}
+
+/* Button transitions for smooth hover states */
+button,
+[role="button"] {
+  transition: all 0.2s ease;
+}
+
+button:hover,
+[role="button"]:hover {
+  transition: all 0.2s ease;
 }
 
 /* Defer rendering calculations for off-screen gallery items to make mobile scrolling silky smooth */
