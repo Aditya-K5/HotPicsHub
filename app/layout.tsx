@@ -2,8 +2,6 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { Michroma } from 'next/font/google'
-import { cookies } from 'next/headers'
-import { AgeGate } from '@/components/age-gate'
 import { FeedbackPanel } from '@/components/feedback-panel'
 
 const bankGothicFallback = Michroma({
@@ -115,17 +113,11 @@ export const viewport: Viewport = {
   themeColor: '#000000',
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  // Read the age-verification cookie on the server so returning verified
-  // users experience zero overlay or flash, while allowing search engine
-  // crawlers to index the underlying page content.
-  const cookieStore = await cookies()
-  const ageVerified = cookieStore.get('age_verified')?.value === 'true'
-
   return (
     <html lang="en" suppressHydrationWarning className="dark">
       <head>
@@ -166,7 +158,7 @@ export default async function RootLayout({
       </head>
       <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
         <QueryProvider>
-          <AgeGate verified={ageVerified}>{children}</AgeGate>
+          {children}
           <FeedbackPanel />
           {process.env.NODE_ENV === 'production' && <Analytics />}
           <SpeedInsights />
