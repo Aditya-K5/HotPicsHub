@@ -20,11 +20,11 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   title: {
-    default: 'Free Hot and Sexy Pics of Pornstar & Celebrity Photo Galleries | HotPicsHub',
+    default: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
     template: '%s | HotPicsHub',
   },
-  description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
-  keywords: ['porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'XXX images', 'adult galleries', 'hotpicshub'],
+  description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD hot pics, celebrity photos, and adult model galleries. Explore thousands of high-resolution photo sets updated daily.',
+  keywords: ['HotPicsHub', 'Hot Pics Hub', 'hot pics hub', 'hotpicshub', 'porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'celebrity hot photo', 'hot pics hd'],
   generator: 'v0.app',
   other: {
     'RATING': 'RTA-5042-1996-1400-1577-RTA',

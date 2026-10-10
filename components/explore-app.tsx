@@ -1142,10 +1142,10 @@ export function ExploreApp({
                   ) : !headerContent ? (
                     <div>
                       <h1 className="text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl">
-                        HotPicsHub: Free HD Porn Pics &amp; Sexy Photos
+                        HotPicsHub (Hot Pics Hub) — Free HD Adult Photos &amp; Celebrity Pics
                       </h1>
                       <p className="mt-1 text-xs text-muted-foreground md:text-sm max-w-2xl">
-                        Explore exclusive high-resolution photos of your favorite models, pornstars, and celebrities on HotPicsHub.
+                        Explore exclusive high-resolution photos of your favorite models, pornstars, and celebrities on HotPicsHub (Hot Pics Hub).
                       </p>
                     </div>
                   ) : null}
