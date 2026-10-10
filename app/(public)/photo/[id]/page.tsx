@@ -58,10 +58,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let description: string
 
   if (rawTitle) {
-    const formattedTitle = (personName && !rawTitle.toLowerCase().includes(personName.toLowerCase()))
-      ? `${personName} - ${rawTitle} Hot Photo | HotPicsHub`
-      : `${rawTitle} | HotPicsHub`
-    fullTitle = formattedTitle
+    const lower = rawTitle.toLowerCase()
+    const hasHot = lower.includes('hot') || lower.includes('sexy')
+    const hasPhotoWord = lower.includes('photo') || lower.includes('pic')
+    let base = rawTitle
+    if (personName && !lower.includes(personName.toLowerCase())) {
+      base = `${personName} - ${rawTitle}`
+    }
+    if (!hasHot && !hasPhotoWord) {
+      base = `${base} Hot & Sexy Photo`
+    } else if (!hasPhotoWord) {
+      base = `${base} Photo`
+    }
+    fullTitle = `${base} | HotPicsHub`
     description =
       image.description ||
       (isCelebrity

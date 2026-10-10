@@ -4,7 +4,6 @@ import {
   getModelsWithCounts,
   getCelebritiesWithCounts,
   getCreatorsWithCounts,
-  getTagsWithCounts,
   getGalleryImages,
 } from '@/lib/data/public-gallery'
 
@@ -14,8 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hotpicshub.online').replace(/\/+$/, '')
   const currentDate = new Date()
 
-  // Fetch categories, models, celebrities, creators, tags, and published images in parallel
-  const [categories, models, celebrities, creators, tags, allImages] = await Promise.all([
+  // Fetch categories, models, celebrities, creators, and published images in parallel
+  const [categories, models, celebrities, creators, allImages] = await Promise.all([
     getCategoriesWithCounts().catch((err) => {
       console.error('Failed to fetch categories for sitemap:', err)
       return []
@@ -30,10 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     getCreatorsWithCounts().catch((err) => {
       console.error('Failed to fetch creators for sitemap:', err)
-      return []
-    }),
-    getTagsWithCounts().catch((err) => {
-      console.error('Failed to fetch tags for sitemap:', err)
       return []
     }),
     getGalleryImages().catch((err) => {
@@ -132,12 +127,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .filter((url): url is string => Boolean(url))
         .slice(0, 50),
     },
-    {
-      url: `${baseUrl}/tags`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
   ]
 
   const categoryRoutes: MetadataRoute.Sitemap = (categories || []).map((cat) => {
@@ -204,39 +193,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   })
 
-  const tagRoutes: MetadataRoute.Sitemap = (tags || [])
-    .filter((t) => t.image_count > 0)
-    .map((tag) => ({
-      url: `${baseUrl}/tags/${tag.slug}`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    }))
-
-  const photoRoutes: MetadataRoute.Sitemap = (allImages || [])
-    .filter((img) => Boolean(img.id))
-    .map((img) => {
-      const isCeleb = Boolean(
-        img.celebrity_id ||
-        (Array.isArray(img.celebrity) && img.celebrity.length > 0) ||
-        (img.celebrity && (img.celebrity as any).name)
-      )
-      return {
-        url: `${baseUrl}/photo/${img.id}`,
-        lastModified: img.created_at ? new Date(img.created_at) : currentDate,
-        changeFrequency: 'monthly',
-        priority: isCeleb ? 0.8 : 0.6,
-        images: img.image_url ? [img.image_url] : undefined,
-      }
-    })
-
   return [
     ...staticRoutes,
     ...categoryRoutes,
     ...modelRoutes,
     ...celebrityRoutes,
     ...creatorRoutes,
-    ...tagRoutes,
-    ...photoRoutes,
   ]
 }

@@ -15,6 +15,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.hotpicshub.online/tags',
   },
+  robots: {
+    index: false,
+    follow: true,
+  },
   openGraph: {
     title: 'Top Porn Tags & NSFW Image Themes | HotPicsHub',
     description:
