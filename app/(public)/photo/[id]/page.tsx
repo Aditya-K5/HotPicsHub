@@ -496,8 +496,8 @@ export default async function PhotoDetailPage({ params }: Props) {
                       <CldImage
                         src={rel.image_url}
                         alt={relAnchorText}
-                        width={rel.width || 400}
-                        height={rel.height || 600}
+                        width={Math.min(rel.width || 400, 400)}
+                        height={rel.width && rel.height ? Math.round(Math.min(rel.width || 400, 400) * (rel.height / rel.width)) : 600}
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                         className="h-full w-full object-cover transition duration-200 group-hover:scale-105"
                         loading="lazy"

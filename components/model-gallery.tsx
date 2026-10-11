@@ -6,7 +6,7 @@ import { shuffleArray, distributeIntoColumns, heightRatio } from '@/lib/utils'
 import { useColumnCount } from '@/lib/hooks/use-column-count'
 import { toast } from 'sonner'
 import { toggleFavorite, incrementViewCount } from '@/lib/actions/image-actions'
-import { CldImage } from 'next-cloudinary'
+import { CldImage } from '@/components/ui/cld-image'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
@@ -240,6 +240,14 @@ export function ModelGallery({
                 ? '4 / 3'
                 : '3 / 4'
 
+              const isLcp = idx === 0
+              const thumbWidth = Math.min(image.width || 600, 600)
+              const thumbHeight = image.width && image.height
+                ? Math.round(thumbWidth * (image.height / image.width))
+                : image.ratio === 'aspect-[4/3]'
+                  ? Math.round(thumbWidth * 0.75)
+                  : Math.round(thumbWidth * 1.33)
+
               return (
                 <article
                   key={image.id}
@@ -260,12 +268,14 @@ export function ModelGallery({
                     <CldImage
                       src={image.src}
                       alt={image.alt_text || image.title || `${image.model_name || modelSlug.replace(/-/g, ' ')} Nude Sex Photo #${idx + 1}`}
-                      width={image.width || 600}
-                      height={image.height || 800}
-                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                      width={thumbWidth}
+                      height={thumbHeight}
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
                       className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-                      priority={idx < 2}
+                      priority={isLcp}
                       loading={isAboveTheFold ? 'eager' : 'lazy'}
+                      format="auto"
+                      quality="auto"
                     />
                   </button>
                   <button

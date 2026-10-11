@@ -24,7 +24,7 @@ import {
   addLocalSearchHistory,
   removeLocalSearchHistory,
 } from '@/lib/search-history'
-import { CldImage } from 'next-cloudinary'
+import { CldImage } from '@/components/ui/cld-image'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { shuffleArray, distributeIntoColumns, heightRatio } from '@/lib/utils'
@@ -585,11 +585,9 @@ export function ExploreApp({
 
   // "Surprise Me" shuffle state — null means use the natural `displayed` order
   const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
-  const initialLandingShuffleDone = useRef(false)
   const lastFilterRef = useRef({ category, query, showFavorites })
 
-  // Run Surprise Me shuffle when landing on site, and keep shuffled for new filters.
-  // The 'Default' button itself does nothing (no re-shuffle).
+  // Keep shuffle scoped to explicit user actions. If filters change, reset to natural order.
   useEffect(() => {
     const prev = lastFilterRef.current
     const filterChanged =
@@ -598,16 +596,10 @@ export function ExploreApp({
       prev.showFavorites !== showFavorites
     lastFilterRef.current = { category, query, showFavorites }
 
-    if (!initialLandingShuffleDone.current && sortBy === 'default' && displayed.length > 0) {
-      initialLandingShuffleDone.current = true
-      setShuffledImages(shuffleArray(displayed))
-      return
+    if (filterChanged && shuffledImages !== null) {
+      setShuffledImages(null)
     }
-
-    if (filterChanged && sortBy === 'default') {
-      setShuffledImages(shuffleArray(displayed))
-    }
-  }, [category, query, showFavorites, displayed, sortBy])
+  }, [category, query, showFavorites, shuffledImages])
 
   // Full active image dataset (shuffled or natural order)
   const allCurrentImages = useMemo(() => {
@@ -620,9 +612,9 @@ export function ExploreApp({
     return displayed
   }, [shuffledImages, displayed, sortBy, showFavorites, favorites])
 
-  // Progressive batch loading: render initial 24 images to avoid saturating Googlebot/mobile network budgets
-  const INITIAL_BATCH_SIZE = 24
-  const BATCH_INCREMENT = 24
+  // Progressive batch loading: render initial 12 images to cover first screen without saturating network/CPU budgets
+  const INITIAL_BATCH_SIZE = 12
+  const BATCH_INCREMENT = 16
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE)
 
   // Reset visibleCount whenever the displayed collection changes (search/category/filter/shuffle)
@@ -637,13 +629,6 @@ export function ExploreApp({
 
   // Masonry packing. Every card is appended to whichever column is currently
   // the shortest, so the wall stays continuous no matter how many pages load.
-  //
-  // This replaces the old "one CSS multi-column box per 24-card batch" trick.
-  // That approach left a ragged band (measured up to ~740px of dead space) at
-  // every batch boundary because each box re-balanced only its own 24 cards.
-  // Packing in JS is prefix-stable — appending a batch can never reposition a
-  // card that is already on screen — so the original goal (no re-flow while
-  // scrolling) still holds, without the seams.
   const columnCount = useColumnCount()
   const imageColumns = useMemo(
     () => distributeIntoColumns(renderedImages, columnCount, heightRatio),
@@ -652,26 +637,40 @@ export function ExploreApp({
 
   const hasMoreImages = visibleCount < allCurrentImages.length
   const sentinelRef = useRef<HTMLDivElement>(null)
+  const [isObserverReady, setIsObserverReady] = useState(false)
+  const isLoadingBatch = useRef(false)
+
+  // Activate infinite scroll observer only after initial content mounts to avoid cascading loops
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsObserverReady(true)
+    }, 250)
+    return () => clearTimeout(timer)
+  }, [])
 
   // IntersectionObserver to auto-load the next batch ahead of scroll
   useEffect(() => {
-    if (!hasMoreImages) return
+    if (!hasMoreImages || !isObserverReady) return
 
     const sentinel = sentinelRef.current
     if (!sentinel || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
+        if (entries[0]?.isIntersecting && !isLoadingBatch.current) {
+          isLoadingBatch.current = true
           setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, allCurrentImages.length))
+          setTimeout(() => {
+            isLoadingBatch.current = false
+          }, 150)
         }
       },
-      { rootMargin: '450px 0px' }
+      { rootMargin: '180px 0px' }
     )
 
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [hasMoreImages, allCurrentImages.length])
+  }, [hasMoreImages, allCurrentImages.length, isObserverReady])
 
 
 
@@ -1291,6 +1290,7 @@ export function ExploreApp({
                       <div key={columnIdx} className="flex min-w-0 flex-1 flex-col">
                         {column.map(({ item: image, index: idx }) => {
                           const isAboveTheFold = idx < 4
+                          const isLcp = idx === 0
                           const itemAspectRatio = image.width && image.height
                             ? `${image.width} / ${image.height}`
                             : image.ratio === 'aspect-[4/3]'
@@ -1305,6 +1305,15 @@ export function ExploreApp({
                             creatorName: image.creator_name,
                             id: image.id,
                           })
+
+                          // Cap thumbnail dimension for gallery masonry cards (~175px mobile, max ~320px desktop).
+                          // Even at 2x DPR, 600px width delivers razor-sharp HD while preventing multi-megabyte payloads.
+                          const thumbWidth = Math.min(image.width || 600, 600)
+                          const thumbHeight = image.width && image.height
+                            ? Math.round(thumbWidth * (image.height / image.width))
+                            : image.ratio === 'aspect-[4/3]'
+                              ? Math.round(thumbWidth * 0.75)
+                              : Math.round(thumbWidth * 1.33)
 
                           return (
                             <article
@@ -1334,12 +1343,14 @@ export function ExploreApp({
                                 <CldImage
                                   src={image.src}
                                   alt={descriptiveAlt}
-                                  width={image.width || 600}
-                                  height={image.height || 800}
-                                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                                  width={thumbWidth}
+                                  height={thumbHeight}
+                                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
                                   className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-                                  priority={idx < 2}
+                                  priority={isLcp}
                                   loading={isAboveTheFold ? 'eager' : 'lazy'}
+                                  format="auto"
+                                  quality="auto"
                                 />
                               </Link>
                               <button

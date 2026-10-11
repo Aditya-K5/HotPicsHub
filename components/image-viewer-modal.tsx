@@ -15,7 +15,7 @@ import {
   Sparkles,
   Video,
 } from 'lucide-react'
-import { CldImage } from 'next-cloudinary'
+import { CldImage } from '@/components/ui/cld-image'
 import { DotsRing } from '@/components/dots-ring'
 import { formatFavoriteCount } from '@/components/favorite-count-badge'
 import { toast } from 'sonner'
