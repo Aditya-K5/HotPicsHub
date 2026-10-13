@@ -7,12 +7,6 @@ export function cn(...inputs: ClassValue[]) {
 
 /**
  * Unbiased Fisher–Yates shuffle. Returns a NEW array; the input is not mutated.
- *
- * Used to randomize the gallery image order on every page load. The shuffled
- * order is ephemeral by design — it is never persisted (no localStorage, no
- * database) so each fresh page load can produce a different order. Call it
- * AFTER any filtering/query so filters apply first, then the matching results
- * are randomized.
  */
 export function shuffleArray<T>(items: readonly T[]): T[] {
   const arr = [...items]
@@ -23,6 +17,68 @@ export function shuffleArray<T>(items: readonly T[]): T[] {
     arr[j] = tmp
   }
   return arr
+}
+
+/**
+ * Pseudo-random generator (Mulberry32) for deterministic seeding.
+ */
+function createSeededRandom(seed: number | string) {
+  let s = typeof seed === 'number' ? seed : 0
+  if (typeof seed === 'string') {
+    for (let i = 0; i < seed.length; i++) {
+      s = ((s << 5) - s + seed.charCodeAt(i)) | 0
+    }
+  }
+  return function () {
+    let t = (s += 0x6d2b79f5)
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+/**
+ * Deterministic Fisher–Yates shuffle using a seed.
+ * Given the same seed and items, produces the exact same permutation.
+ * Preserves session consistency across back/forward and multi-page navigation.
+ */
+export function seededShuffleArray<T>(items: readonly T[], seed: number | string): T[] {
+  const random = createSeededRandom(seed)
+  const arr = [...items]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    const tmp = arr[i]
+    arr[i] = arr[j]
+    arr[j] = tmp
+  }
+  return arr
+}
+
+/**
+ * Restores an image array according to a stored ID order (e.g. from sessionStorage).
+ * Any newly added items not present in storedIds are appended at the end.
+ */
+export function applyStoredOrder<T extends { id: string }>(
+  items: readonly T[],
+  storedIds: readonly string[]
+): T[] {
+  if (!storedIds || storedIds.length === 0) return [...items]
+  const map = new Map<string, T>()
+  for (const item of items) {
+    map.set(item.id, item)
+  }
+  const ordered: T[] = []
+  for (const id of storedIds) {
+    const item = map.get(id)
+    if (item) {
+      ordered.push(item)
+      map.delete(id)
+    }
+  }
+  for (const remaining of map.values()) {
+    ordered.push(remaining)
+  }
+  return ordered
 }
 
 // ---------------------------------------------------------------------------

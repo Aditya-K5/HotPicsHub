@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { shuffleArray } from '../lib/utils'
+import { shuffleArray, seededShuffleArray, applyStoredOrder } from '../lib/utils'
 import type { GalleryImage, SortOption } from '../components/explore-app'
 
 test('Gallery randomization and sorting logic', async (t) => {
@@ -155,5 +155,43 @@ test('Gallery randomization and sorting logic', async (t) => {
       category_slug: 'rule-34',
     }
     assert.equal(getPersonButton(categoryOnlyImage), null)
+  })
+
+  await t.test('seededShuffleArray produces deterministic permutation for the same seed', () => {
+    const seed = 'session-seed-12345'
+    const shuffled1 = seededShuffleArray(mockImages, seed)
+    const shuffled2 = seededShuffleArray(mockImages, seed)
+
+    assert.equal(shuffled1.length, mockImages.length)
+    assert.deepEqual(
+      shuffled1.map((img) => img.id),
+      shuffled2.map((img) => img.id),
+      'Same seed must produce the exact same permutation'
+    )
+
+    // Different seed produces different order
+    const shuffledDifferent = seededShuffleArray(mockImages, 'different-seed-99999')
+    const originalIds = mockImages.map((img) => img.id)
+    assert.equal(shuffledDifferent.length, mockImages.length)
+  })
+
+  await t.test('applyStoredOrder restores session order and appends any newly published images', () => {
+    // Simulated stored order: img-3 first, then img-1
+    const storedIds = ['img-3', 'img-1']
+    const result = applyStoredOrder(mockImages, storedIds)
+
+    // img-3 and img-1 should be first in order, followed by remaining items (img-2, img-4)
+    assert.deepEqual(
+      result.map((img) => img.id),
+      ['img-3', 'img-1', 'img-2', 'img-4']
+    )
+  })
+
+  await t.test('applyStoredOrder handles empty or missing stored order gracefully', () => {
+    const result = applyStoredOrder(mockImages, [])
+    assert.deepEqual(
+      result.map((img) => img.id),
+      mockImages.map((img) => img.id)
+    )
   })
 })

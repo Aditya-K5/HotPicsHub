@@ -27,7 +27,7 @@ import {
 import { CldImage } from '@/components/ui/cld-image'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
-import { shuffleArray, distributeIntoColumns, heightRatio } from '@/lib/utils'
+import { shuffleArray, distributeIntoColumns, heightRatio, applyStoredOrder } from '@/lib/utils'
 import { useColumnCount } from '@/lib/hooks/use-column-count'
 import { useSearchSuggestions } from '@/lib/queries'
 
@@ -90,10 +90,59 @@ function pushImageUrl(imgId: string | null) {
 }
 
 // ---------------------------------------------------------------------------
+// Landing gallery session storage & consistent ordering
+// ---------------------------------------------------------------------------
+const LANDING_GALLERY_STORAGE_KEY = 'hph_landing_gallery_data'
+
+export function getStoredLandingGallery(): {
+  seed?: string
+  imageIds?: string[]
+  images?: GalleryImage[]
+  timestamp?: number
+} | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = sessionStorage.getItem(LANDING_GALLERY_STORAGE_KEY)
+    if (!raw) return null
+    return JSON.parse(raw)
+  } catch {
+    return null
+  }
+}
+
+export function saveLandingGalleryToStorage(
+  seed: string | undefined,
+  images: GalleryImage[]
+) {
+  if (typeof window === 'undefined' || !images || images.length === 0) return
+  try {
+    const payload = {
+      seed,
+      imageIds: images.map((img) => img.id),
+      images,
+      timestamp: Date.now(),
+    }
+    sessionStorage.setItem(LANDING_GALLERY_STORAGE_KEY, JSON.stringify(payload))
+  } catch {
+    try {
+      sessionStorage.setItem(
+        LANDING_GALLERY_STORAGE_KEY,
+        JSON.stringify({
+          seed,
+          imageIds: images.map((img) => img.id),
+          timestamp: Date.now(),
+        })
+      )
+    } catch {}
+  }
+}
+
+// ---------------------------------------------------------------------------
 // ExploreApp
 // ---------------------------------------------------------------------------
 export function ExploreApp({
   initialImages = [],
+  gallerySeed,
   initialCategories = [],
   initialFavorites = [],
   initialShowFavorites = false,
@@ -107,6 +156,7 @@ export function ExploreApp({
   children,
 }: {
   initialImages?: GalleryImage[];
+  gallerySeed?: string;
   initialCategories?: Array<{ id: string; name: string; slug?: string }>;
   initialFavorites?: string[];
   initialShowFavorites?: boolean;
@@ -139,6 +189,39 @@ export function ExploreApp({
   const [sortOpen, setSortOpen] = useState(false)
   const sortDropdownRef = useRef<HTMLDivElement>(null)
 
+  // Effective gallery images: initialized from initialImages.
+  // On landing page ('/'), restores saved session order so back/forward or browsing across pages
+  // doesn't re-randomize or rearrange the cards.
+  const [effectiveImages, setEffectiveImages] = useState<GalleryImage[]>(initialImages)
+
+  useEffect(() => {
+    if (pathname === '/') {
+      const stored = getStoredLandingGallery()
+      if (stored?.imageIds && stored.imageIds.length > 0) {
+        setEffectiveImages(applyStoredOrder(initialImages, stored.imageIds))
+        return
+      }
+    }
+    setEffectiveImages(initialImages)
+  }, [initialImages, pathname])
+
+  useEffect(() => {
+    if (pathname === '/' && initialImages.length > 0) {
+      const existing = getStoredLandingGallery()
+      if (!existing) {
+        saveLandingGalleryToStorage(gallerySeed, initialImages)
+      }
+      if (gallerySeed && typeof document !== 'undefined') {
+        const hasCookie = document.cookie
+          .split(';')
+          .some((c) => c.trim().startsWith('hph_gallery_seed='))
+        if (!hasCookie) {
+          document.cookie = `hph_gallery_seed=${encodeURIComponent(gallerySeed)}; path=/; SameSite=Lax`
+        }
+      }
+    }
+  }, [pathname, gallerySeed, initialImages])
+
   useEffect(() => {
     setSortBy(getUrlSort())
   }, [])
@@ -160,8 +243,8 @@ export function ExploreApp({
 
   // Realtime favorite counters (Instagram-style like count per image)
   const allImages = useMemo(
-    () => [...initialImages, ...(searchResults ?? [])],
-    [initialImages, searchResults]
+    () => [...effectiveImages, ...(searchResults ?? [])],
+    [effectiveImages, searchResults]
   )
   const {
     counts: favoriteCounts,
@@ -498,13 +581,13 @@ export function ExploreApp({
   // ------------------------------------------------------------------
   const visibleImages = useMemo(
     () =>
-      initialImages.filter(
+      effectiveImages.filter(
         (image) =>
           (!category || image.category === category) &&
           (!query || matchesQuery(image, query)) &&
           (!showFavorites || favorites.includes(image.id))
       ),
-    [initialImages, category, query, showFavorites, favorites]
+    [effectiveImages, category, query, showFavorites, favorites]
   )
 
   // When a search is active, use server results (includes tag matches).
