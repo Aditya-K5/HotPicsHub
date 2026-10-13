@@ -176,7 +176,9 @@ export default async function PhotoDetailPage({ params }: Props) {
   const modelSlug = image.model?.slug
   const celebName = image.celebrity?.name
   const celebSlug = image.celebrity?.slug
-  const personName = celebName || modelName
+  const creatorName = image.creator?.name
+  const creatorSlug = image.creator?.slug
+  const personName = celebName || creatorName || modelName
   const isCelebrity = Boolean(
     celebName ||
     ['bollywood', 'hollywood', 'celebrity'].includes(catName.toLowerCase())
@@ -387,6 +389,34 @@ export default async function PhotoDetailPage({ params }: Props) {
                         className="font-semibold text-foreground hover:underline"
                       >
                         {modelName} →
+                      </Link>
+                    </div>
+                  )}
+
+                  {celebName && celebSlug && (
+                    <div className="py-2.5 flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-muted-foreground">
+                        <User className="size-3.5" /> Celebrity:
+                      </span>
+                      <Link
+                        href={`/celebrity/${celebSlug}`}
+                        className="font-semibold text-foreground hover:underline"
+                      >
+                        {celebName} →
+                      </Link>
+                    </div>
+                  )}
+
+                  {creatorName && creatorSlug && (
+                    <div className="py-2.5 flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-muted-foreground">
+                        <User className="size-3.5" /> Creator:
+                      </span>
+                      <Link
+                        href={`/creator/${creatorSlug}`}
+                        className="font-semibold text-foreground hover:underline"
+                      >
+                        {creatorName} →
                       </Link>
                     </div>
                   )}

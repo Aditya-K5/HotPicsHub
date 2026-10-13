@@ -692,23 +692,21 @@ export function ImageViewerModal({
                 {image.celebrity_name && image.celebrity_slug && (
                   <a
                     href={`/celebrity/${image.celebrity_slug}`}
-                    className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs text-amber-300 transition hover:bg-amber-500/30 hover:text-amber-200 border border-amber-500/30"
+                    className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70 transition hover:bg-white/25 hover:text-white"
                     aria-label={`View all ${image.celebrity_name} images`}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <Sparkles className="size-3 shrink-0" />
-                    <span>{image.celebrity_name}</span>
+                    {image.celebrity_name}
                   </a>
                 )}
                 {image.creator_name && image.creator_slug && (
                   <a
                     href={`/creator/${image.creator_slug}`}
-                    className="inline-flex items-center gap-1 rounded-full bg-pink-500/20 px-2.5 py-0.5 text-xs text-pink-300 transition hover:bg-pink-500/30 hover:text-pink-200 border border-pink-500/30"
+                    className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70 transition hover:bg-white/25 hover:text-white"
                     aria-label={`View all ${image.creator_name} images`}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <Video className="size-3 shrink-0" />
-                    <span>{image.creator_name}</span>
+                    {image.creator_name}
                   </a>
                 )}
                 {image.model_name && image.model_slug && (

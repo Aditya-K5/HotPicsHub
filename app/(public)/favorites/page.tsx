@@ -54,7 +54,7 @@ export default async function FavoritesPage() {
   let imagesResp: any[] = []
   if (favorites.length > 0) {
     const { data } = await supabase.from('images')
-      .select('*, category:categories(name, slug), model:models(name, slug)')
+      .select('*, category:categories(name, slug), model:models(name, slug), celebrity:celebrities(name, slug), creator:creators(name, slug)')
       .in('id', favorites)
       .eq('is_published', true)
       .order('created_at', { ascending: false })
@@ -63,14 +63,22 @@ export default async function FavoritesPage() {
 
   // Format images for the frontend
   const formattedImages = imagesResp.map(img => {
+    const cat = Array.isArray(img.category) ? img.category[0] : img.category
+    const mdl = Array.isArray(img.model) ? img.model[0] : img.model
+    const cel = Array.isArray(img.celebrity) ? img.celebrity[0] : img.celebrity
+    const cre = Array.isArray(img.creator) ? img.creator[0] : img.creator
     return {
       id: img.id,
       title: img.title,
       description: img.description || '',
-      category: img.category?.name || 'Uncategorized',
-      category_slug: img.category?.slug || undefined,
-      model_name: img.model?.name || undefined,
-      model_slug: img.model?.slug || undefined,
+      category: cat?.name || 'Uncategorized',
+      category_slug: cat?.slug || undefined,
+      model_name: mdl?.name || undefined,
+      model_slug: mdl?.slug || undefined,
+      celebrity_name: cel?.name || undefined,
+      celebrity_slug: cel?.slug || undefined,
+      creator_name: cre?.name || undefined,
+      creator_slug: cre?.slug || undefined,
       src: img.image_url,
       ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       favorites_count: img.favorites_count ?? 0,

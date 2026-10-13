@@ -105,4 +105,48 @@ test('Gallery randomization and sorting logic', async (t) => {
     const result = sortGalleryImages(mockImages, 'most_viewed')
     assert.deepEqual(result.map((img) => img.id), ['img-2', 'img-3', 'img-1', 'img-4'])
   })
+
+  await t.test('resolves profile link targets for model, celebrity, and creator', () => {
+    const modelImage: GalleryImage = {
+      ...mockImages[0],
+      model_name: 'Hikaru Nagi',
+      model_slug: 'hikaru-nagi',
+    }
+    const celebrityImage: GalleryImage = {
+      ...mockImages[1],
+      celebrity_name: 'Scarlett Johansson',
+      celebrity_slug: 'scarlett-johansson',
+    }
+    const creatorImage: GalleryImage = {
+      ...mockImages[2],
+      creator_name: 'Amouranth',
+      creator_slug: 'amouranth',
+    }
+
+    function getPersonButton(img: GalleryImage) {
+      if (img.celebrity_name && img.celebrity_slug) {
+        return { name: img.celebrity_name, href: `/celebrity/${img.celebrity_slug}` }
+      }
+      if (img.creator_name && img.creator_slug) {
+        return { name: img.creator_name, href: `/creator/${img.creator_slug}` }
+      }
+      if (img.model_name && img.model_slug) {
+        return { name: img.model_name, href: `/models/${img.model_slug}` }
+      }
+      return null
+    }
+
+    assert.deepEqual(getPersonButton(modelImage), {
+      name: 'Hikaru Nagi',
+      href: '/models/hikaru-nagi',
+    })
+    assert.deepEqual(getPersonButton(celebrityImage), {
+      name: 'Scarlett Johansson',
+      href: '/celebrity/scarlett-johansson',
+    })
+    assert.deepEqual(getPersonButton(creatorImage), {
+      name: 'Amouranth',
+      href: '/creator/amouranth',
+    })
+  })
 })

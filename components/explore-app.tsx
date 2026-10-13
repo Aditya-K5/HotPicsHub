@@ -1372,20 +1372,20 @@ export function ExploreApp({
                                       <Link
                                         href={`/celebrity/${image.celebrity_slug}`}
                                         onClick={(e) => e.stopPropagation()}
-                                        className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 md:bg-amber-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-400 md:text-amber-500 hover:bg-amber-500/20 transition border border-amber-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                                        className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
+                                        title={image.celebrity_name}
                                       >
-                                        <Sparkles className="size-2.5 shrink-0" />
-                                        <span className="truncate">{image.celebrity_name}</span>
+                                        {image.celebrity_name}
                                       </Link>
                                     )}
                                     {image.creator_name && image.creator_slug && (
                                       <Link
                                         href={`/creator/${image.creator_slug}`}
                                         onClick={(e) => e.stopPropagation()}
-                                        className="inline-flex items-center gap-1 rounded-md bg-pink-500/20 md:bg-pink-500/10 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-pink-400 hover:bg-pink-500/20 transition border border-pink-500/30 truncate max-w-[72px] sm:max-w-[100px]"
+                                        className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
+                                        title={image.creator_name}
                                       >
-                                        <Video className="size-2.5 shrink-0" />
-                                        <span className="truncate">{image.creator_name}</span>
+                                        {image.creator_name}
                                       </Link>
                                     )}
                                     {image.model_name && image.model_slug && (
@@ -1393,6 +1393,7 @@ export function ExploreApp({
                                         href={`/models/${image.model_slug}`}
                                         onClick={(e) => e.stopPropagation()}
                                         className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
+                                        title={image.model_name}
                                       >
                                         {image.model_name}
                                       </Link>

@@ -106,6 +106,8 @@ export default async function TagDetailPage({ params }: Props) {
   const formattedImages = images.map((img) => {
     const cat = Array.isArray(img.category) ? img.category[0] : img.category
     const mdl = Array.isArray(img.model) ? img.model[0] : img.model
+    const cel = Array.isArray(img.celebrity) ? img.celebrity[0] : img.celebrity
+    const cre = Array.isArray(img.creator) ? img.creator[0] : img.creator
     return {
       id: img.id,
       title: img.title ?? '',
@@ -113,6 +115,10 @@ export default async function TagDetailPage({ params }: Props) {
       category_slug: cat?.slug ?? undefined,
       model_name: mdl?.name ?? undefined,
       model_slug: mdl?.slug ?? undefined,
+      celebrity_name: cel?.name ?? undefined,
+      celebrity_slug: cel?.slug ?? undefined,
+      creator_name: cre?.name ?? undefined,
+      creator_slug: cre?.slug ?? undefined,
       src: img.image_url,
       ratio: (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       description: img.description ?? '',
