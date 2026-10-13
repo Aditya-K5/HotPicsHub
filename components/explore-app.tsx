@@ -1360,13 +1360,13 @@ export function ExploreApp({
                               >
                                 <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
                               </button>
-                              {/* Instagram-style favorite counter + contextual model & category links */}
+                              {/* Instagram-style favorite counter + contextual person (celebrity, creator, model) links */}
                               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
                                 <FavoriteCountBadge
                                   count={favoriteCounts[image.id] ?? 0}
                                   className="pointer-events-auto"
                                 />
-                                {(image.model_name || image.celebrity_name || image.creator_name || image.category) && (
+                                {(image.model_name || image.celebrity_name || image.creator_name) && (
                                   <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
                                     {image.celebrity_name && image.celebrity_slug && (
                                       <Link
@@ -1396,15 +1396,6 @@ export function ExploreApp({
                                         title={image.model_name}
                                       >
                                         {image.model_name}
-                                      </Link>
-                                    )}
-                                    {image.category && image.category_slug && (
-                                      <Link
-                                        href={`/categories/${image.category_slug}`}
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="hidden sm:inline-block rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-background transition border border-border/50 truncate max-w-[85px]"
-                                      >
-                                        {image.category}
                                       </Link>
                                     )}
                                   </div>

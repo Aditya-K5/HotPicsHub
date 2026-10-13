@@ -148,5 +148,12 @@ test('Gallery randomization and sorting logic', async (t) => {
       name: 'Amouranth',
       href: '/creator/amouranth',
     })
+
+    const categoryOnlyImage: GalleryImage = {
+      ...mockImages[3],
+      category: 'Rule-34',
+      category_slug: 'rule-34',
+    }
+    assert.equal(getPersonButton(categoryOnlyImage), null)
   })
 })

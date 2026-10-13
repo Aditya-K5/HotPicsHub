@@ -38,12 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const catName = image.category?.name || 'Photos'
   const modelName = image.model?.name || ''
   const celebName = image.celebrity?.name || ''
+  const creatorName = image.creator?.name || ''
   const isCelebrity = Boolean(
     celebName ||
     ['bollywood', 'hollywood', 'celebrity'].includes(catName.toLowerCase())
   )
 
-  const personName = celebName || modelName
+  const personName = celebName || creatorName || modelName
   const descriptiveAlt = formatImageAltText({
     altText: image.alt_text,
     title: image.title,
@@ -236,6 +237,14 @@ export default async function PhotoDetailPage({ params }: Props) {
                 '@type': 'Person',
                 name: celebName,
                 url: celebSlug ? `https://www.hotpicshub.online/celebrity/${celebSlug}` : undefined,
+              },
+            }
+          : creatorName
+          ? {
+              author: {
+                '@type': 'Person',
+                name: creatorName,
+                url: creatorSlug ? `https://www.hotpicshub.online/creator/${creatorSlug}` : undefined,
               },
             }
           : modelName
