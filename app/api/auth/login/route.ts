@@ -17,7 +17,8 @@ export async function POST(request: Request) {
   }
 
   const supabase = await createClient()
-  const { email, password } = await request.json()
+  const { email: rawEmail, password } = await request.json()
+  const email = (rawEmail || '').trim().toLowerCase()
 
   if (!email || !password) {
     return NextResponse.json({ error: 'Email and password are required' }, { status: 400 })

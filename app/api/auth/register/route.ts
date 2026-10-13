@@ -17,7 +17,8 @@ export async function POST(request: Request) {
   }
 
   const supabase = await createClient()
-  const { email, password, display_name } = await request.json()
+  const { email: rawEmail, password, display_name } = await request.json()
+  const email = (rawEmail || '').trim().toLowerCase()
 
   if (!email || !password) {
     return NextResponse.json({ error: 'Email and password are required' }, { status: 400 })
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
     password,
     options: {
       data: {
-        display_name: display_name || '',
+        display_name: display_name ? display_name.trim() : '',
       },
     },
   })
@@ -41,5 +42,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message }, { status: 400 })
   }
 
-  return NextResponse.json({ user: data.user, session: data.session })
+  if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    return NextResponse.json({ error: 'An account with this email already exists.' }, { status: 409 })
+  }
+
+  return NextResponse.json({ 
+    user: data.user, 
+    session: data.session,
+    needsEmailConfirmation: !data.session,
+  })
 }

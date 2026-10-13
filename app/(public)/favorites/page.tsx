@@ -44,7 +44,7 @@ export default async function FavoritesPage() {
 
   const user = userResp?.user
   if (!user) {
-    redirect('/login')
+    redirect('/login?redirectTo=/favorites')
   }
 
   // We only fetch favorite images for the user

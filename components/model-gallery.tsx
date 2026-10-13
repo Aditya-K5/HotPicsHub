@@ -157,8 +157,14 @@ export function ModelGallery({
 
   async function handleToggleFavorite(id: string) {
     if (!isLoggedIn) {
-      toast('Register to add to your favourites', {
-        action: { label: 'Register', onClick: () => { window.location.href = '/register' } }
+      const currentPath = typeof window !== 'undefined' ? (window.location.pathname + window.location.search) : '/'
+      toast('Create an account to save your favorites', {
+        action: {
+          label: 'Register',
+          onClick: () => {
+            window.location.href = `/register?redirectTo=${encodeURIComponent(currentPath)}`
+          },
+        },
       })
       return
     }
