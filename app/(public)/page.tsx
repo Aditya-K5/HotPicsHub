@@ -44,6 +44,7 @@ export const metadata: Metadata = {
 }
 
 import { JsonLd } from '@/components/seo/json-ld'
+import { shuffleArray } from '@/lib/utils'
 
 export default async function Page() {
   const supabase = await createClient()
@@ -63,28 +64,30 @@ export default async function Page() {
     if (data) favorites = data.map((f) => f.image_id)
   }
 
-  // Format images for the frontend
-  const formattedImages: GalleryImage[] = images.map((img) => {
-    const cat = Array.isArray(img.category) ? img.category[0] : img.category
-    const mdl = Array.isArray(img.model) ? img.model[0] : img.model
-    return {
-      id: img.id,
-      title: img.title,
-      alt_text: (img as any).alt_text || undefined,
-      description: img.description || '',
-      category: cat?.name || 'Uncategorized',
-      category_slug: cat?.slug || undefined,
-      model_name: mdl?.name || undefined,
-      model_slug: mdl?.slug || undefined,
-      src: img.image_url,
-      ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
-      favorites_count: img.favorites_count ?? 0,
-      views: (img as any).views ?? 0,
-      created_at: img.created_at,
-      width: img.width ?? undefined,
-      height: img.height ?? undefined,
-    }
-  })
+  // Format images for the frontend (randomized by default on the landing page)
+  const formattedImages: GalleryImage[] = shuffleArray(
+    images.map((img) => {
+      const cat = Array.isArray(img.category) ? img.category[0] : img.category
+      const mdl = Array.isArray(img.model) ? img.model[0] : img.model
+      return {
+        id: img.id,
+        title: img.title,
+        alt_text: (img as any).alt_text || undefined,
+        description: img.description || '',
+        category: cat?.name || 'Uncategorized',
+        category_slug: cat?.slug || undefined,
+        model_name: mdl?.name || undefined,
+        model_slug: mdl?.slug || undefined,
+        src: img.image_url,
+        ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
+        favorites_count: img.favorites_count ?? 0,
+        views: (img as any).views ?? 0,
+        created_at: img.created_at,
+        width: img.width ?? undefined,
+        height: img.height ?? undefined,
+      }
+    })
+  )
 
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)

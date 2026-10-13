@@ -521,30 +521,24 @@ export function ExploreApp({
         )
         : visibleImages
 
-    if (
-      query.trim() ||
-      category ||
-      showFavorites ||
-      sortBy !== 'newest' ||
-      !personalizedFeed
-    ) {
-      if (sortBy === 'oldest') {
-        return [...base].sort((a, b) => {
-          const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
-          const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
-          return timeA - timeB
-        })
-      }
-      if (sortBy === 'most_viewed') {
-        return [...base].sort((a, b) => {
-          const vA = a.views ?? 0
-          const vB = b.views ?? 0
-          if (vB !== vA) return vB - vA
-          const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
-          const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
-          return timeB - timeA
-        })
-      }
+    if (sortBy === 'oldest') {
+      return [...base].sort((a, b) => {
+        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+        return timeA - timeB
+      })
+    }
+    if (sortBy === 'most_viewed') {
+      return [...base].sort((a, b) => {
+        const vA = a.views ?? 0
+        const vB = b.views ?? 0
+        if (vB !== vA) return vB - vA
+        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+        return timeB - timeA
+      })
+    }
+    if (sortBy === 'newest') {
       return [...base].sort((a, b) => {
         const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
         const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
