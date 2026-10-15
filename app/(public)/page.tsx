@@ -171,7 +171,11 @@ export default async function Page() {
         isAdmin={isAdmin}
         initialCategories={categories || []}
         footerContent={
-          <section className="mt-14 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-8 text-foreground" aria-label="About HotPicsHub">
+          <section
+            key="about-hotpicshub"
+            className="mt-14 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-8 text-foreground"
+            aria-label="About HotPicsHub"
+          >
             <h2 className="text-sm font-semibold tracking-tight text-foreground sm:text-base">
               About HotPicsHub (Hot Pics Hub): Free HD Adult Photos &amp; Celebrity Pics
             </h2>
