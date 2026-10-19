@@ -1159,6 +1159,14 @@ export function ExploreApp({
 
             {isLoggedIn ? (
               <>
+                <Link
+                  href="/upload"
+                  className="flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/60 hover:bg-muted text-foreground px-3 py-1.5 text-xs font-semibold transition hover:border-foreground/30 shadow-sm"
+                  title="Upload image"
+                >
+                  <Upload className="size-3.5 text-primary" />
+                  <span className="hidden sm:inline">Upload</span>
+                </Link>
                 {isAdmin && (
                   <a
                     href="/admin"
@@ -1171,6 +1179,14 @@ export function ExploreApp({
               </>
             ) : (
               <>
+                <Link
+                  href="/upload"
+                  className="hidden sm:flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/40 hover:bg-muted text-foreground px-3 py-1.5 text-xs font-semibold transition hover:border-foreground/30"
+                  title="Upload image"
+                >
+                  <Upload className="size-3.5 text-muted-foreground" />
+                  <span>Upload</span>
+                </Link>
                 <Link
                   href="/login"
                   className="grid size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground md:hidden"

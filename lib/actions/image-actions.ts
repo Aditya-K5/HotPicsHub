@@ -398,6 +398,8 @@ export async function togglePublishImage(imageId: string, currentStatus: boolean
     
     revalidatePath('/')
     revalidatePath('/admin/images')
+    revalidatePath('/profile')
+    revalidatePath('/user/[id]', 'page')
     revalidatePath('/models')
     revalidatePath('/models/[slug]', 'page')
     revalidatePath('/celebrity')
@@ -419,6 +421,20 @@ export async function togglePublishImage(imageId: string, currentStatus: boolean
   } catch (error: any) {
     return { error: error.message }
   }
+}
+
+/**
+ * Explicit admin moderation action to take down an image from public views.
+ */
+export async function takeDownImage(imageId: string) {
+  return togglePublishImage(imageId, true)
+}
+
+/**
+ * Explicit admin moderation action to restore/republish an image.
+ */
+export async function restoreImage(imageId: string) {
+  return togglePublishImage(imageId, false)
 }
 
 export async function toggleFavorite(imageId: string) {

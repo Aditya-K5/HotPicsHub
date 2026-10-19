@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { logout, updateDisplayName } from '@/lib/actions/auth-actions'
 import { toast } from 'sonner'
-import { Loader2, LogOut, Edit2, Check, X, Shield } from 'lucide-react'
+import { Loader2, LogOut, Edit2, Check, X, Shield, User as UserIconLucide, Upload } from 'lucide-react'
 
 export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean } = {}) {
   const [initial, setInitial] = useState<string | null>(null)
@@ -69,23 +70,22 @@ export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean }
     setLoading(false)
   }
 
-
-
   if (!initial) return null
 
   return (
     <div className="relative" ref={dropdownRef}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground select-none hover:opacity-90 transition" 
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground select-none hover:opacity-90 transition shadow-sm" 
         title="User Profile"
+        aria-label="User Profile"
       >
         {initial}
       </button>
 
       {isOpen && (
         <div className="absolute right-0 top-12 z-50 w-64 rounded-2xl border border-border bg-popover p-4 shadow-xl">
-          <div className="flex flex-col gap-1 pb-4 mb-4 border-b border-border">
+          <div className="flex flex-col gap-1 pb-3 mb-3 border-b border-border">
             {isEditing ? (
               <div className="flex items-center gap-2">
                 <input 
@@ -106,10 +106,11 @@ export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean }
               </div>
             ) : (
               <div className="flex items-center justify-between group">
-                <p className="font-medium truncate pr-2">{displayName}</p>
+                <p className="font-semibold text-sm truncate pr-2">{displayName}</p>
                 <button 
                   onClick={() => setIsEditing(true)}
                   className="text-muted-foreground opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition hover:text-foreground"
+                  aria-label="Edit display name"
                 >
                   <Edit2 className="size-3.5" />
                 </button>
@@ -118,20 +119,39 @@ export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean }
             {!isEditing && <p className="text-xs text-muted-foreground truncate">{email}</p>}
           </div>
 
-          {isAdmin && (
-            <a 
-              href="/admin" 
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground py-2.5 text-sm font-medium transition hover:opacity-90 mb-2"
+          <div className="flex flex-col gap-1 mb-3">
+            <Link
+              href="/profile"
+              onClick={() => setIsOpen(false)}
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-foreground hover:bg-muted transition"
             >
-              <Shield className="size-4" />
-              Admin Dashboard
-            </a>
-          )}
+              <UserIconLucide className="size-4 text-muted-foreground" />
+              My Profile &amp; Uploads
+            </Link>
 
+            <Link
+              href="/upload"
+              onClick={() => setIsOpen(false)}
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-foreground hover:bg-muted transition"
+            >
+              <Upload className="size-4 text-primary" />
+              Upload Photo
+            </Link>
 
+            {isAdmin && (
+              <a 
+                href="/admin" 
+                onClick={() => setIsOpen(false)}
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-foreground hover:bg-muted transition"
+              >
+                <Shield className="size-4 text-amber-500" />
+                Admin Dashboard
+              </a>
+            )}
+          </div>
 
           <form action={logout}>
-            <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-destructive/10 text-destructive py-2.5 text-sm font-medium transition hover:bg-destructive/20">
+            <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-destructive/10 text-destructive py-2 text-sm font-medium transition hover:bg-destructive/20">
               <LogOut className="size-4" />
               Log out
             </button>

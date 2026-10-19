@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { Home, Grid3x3, User, Sparkles, Video, Heart, X, Menu, Shield, LogIn, UserPlus, Film } from 'lucide-react'
+import { Home, Grid3x3, User, Sparkles, Video, Heart, X, Menu, Shield, LogIn, UserPlus, Film, Upload } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -177,6 +177,14 @@ export function Sidebar({
             isCollapsed={isCollapsed}
           />
         )}
+
+        <NavItem
+          href="/upload"
+          icon={Upload}
+          label="Upload"
+          active={activePath === '/upload'}
+          isCollapsed={isCollapsed}
+        />
       </div>
     </aside>
   )
@@ -321,14 +329,31 @@ export function MobileSidebarDrawer({
           />
 
           {isLoggedIn && (
-            <NavItem
-              href="/favorites"
-              icon={Heart}
-              label="Favorites"
-              active={isFavoritesActive || activePath === '/favorites'}
-              onClick={onClose}
-            />
+            <>
+              <NavItem
+                href="/favorites"
+                icon={Heart}
+                label="Favorites"
+                active={isFavoritesActive || activePath === '/favorites'}
+                onClick={onClose}
+              />
+              <NavItem
+                href="/profile"
+                icon={User}
+                label="My Profile"
+                active={activePath === '/profile'}
+                onClick={onClose}
+              />
+            </>
           )}
+
+          <NavItem
+            href="/upload"
+            icon={Upload}
+            label="Upload Image"
+            active={activePath === '/upload'}
+            onClick={onClose}
+          />
 
           {/* Category links for crawler and mobile discovery */}
           {categories.length > 0 && (
