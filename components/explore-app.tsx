@@ -75,7 +75,8 @@ function pushSearchUrl(q: string) {
   } else {
     url.searchParams.delete('q')
   }
-  window.history.pushState({}, '', url.toString())
+  const state = typeof window.history.state === 'object' && window.history.state !== null ? window.history.state : {}
+  window.history.replaceState(state, '', url.toString())
 }
 
 function pushImageUrl(imgId: string | null) {
@@ -86,7 +87,8 @@ function pushImageUrl(imgId: string | null) {
   } else {
     url.searchParams.delete('img')
   }
-  window.history.pushState({}, '', url.toString())
+  const state = typeof window.history.state === 'object' && window.history.state !== null ? window.history.state : {}
+  window.history.replaceState(state, '', url.toString())
 }
 
 // ---------------------------------------------------------------------------
@@ -140,11 +142,15 @@ export function saveLandingGalleryToStorage(
 // ---------------------------------------------------------------------------
 // ExploreApp
 // ---------------------------------------------------------------------------
+const EMPTY_IMAGES: GalleryImage[] = []
+const EMPTY_CATEGORIES: Array<{ id: string; name: string; slug?: string }> = []
+const EMPTY_FAVORITES: string[] = []
+
 export function ExploreApp({
-  initialImages = [],
+  initialImages = EMPTY_IMAGES,
   gallerySeed,
-  initialCategories = [],
-  initialFavorites = [],
+  initialCategories = EMPTY_CATEGORIES,
+  initialFavorites = EMPTY_FAVORITES,
   initialShowFavorites = false,
   isLoggedIn = false,
   isAdmin = false,
@@ -192,20 +198,49 @@ export function ExploreApp({
   // Effective gallery images: initialized from initialImages.
   // On landing page ('/'), restores saved session order so back/forward or browsing across pages
   // doesn't re-randomize or rearrange the cards.
-  const [effectiveImages, setEffectiveImages] = useState<GalleryImage[]>(initialImages)
-
-  useEffect(() => {
-    if (pathname === '/') {
+  const [effectiveImages, setEffectiveImages] = useState<GalleryImage[]>(() => {
+    if (typeof window !== 'undefined' && pathname === '/' && initialImages.length > 0) {
       const stored = getStoredLandingGallery()
       if (stored?.imageIds && stored.imageIds.length > 0) {
-        setEffectiveImages(applyStoredOrder(initialImages, stored.imageIds))
+        return applyStoredOrder(initialImages, stored.imageIds)
+      }
+    }
+    return initialImages
+  })
+
+  useEffect(() => {
+    // If children is provided (e.g. /pornstar, /categories, /celebrities, etc.), ExploreApp is only an app shell
+    if (children) return
+
+    if (pathname === '/') {
+      const stored = getStoredLandingGallery()
+      const storedIds = stored?.imageIds
+      if (storedIds && storedIds.length > 0 && initialImages.length > 0) {
+        setEffectiveImages((prev) => {
+          const reordered = applyStoredOrder(initialImages, storedIds)
+          if (
+            prev.length === reordered.length &&
+            prev.every((img, idx) => img.id === reordered[idx]?.id)
+          ) {
+            return prev
+          }
+          return reordered
+        })
         return
       }
     }
-    setEffectiveImages(initialImages)
-  }, [initialImages, pathname])
+
+    setEffectiveImages((prev) => {
+      if (prev === initialImages || (prev.length === 0 && initialImages.length === 0)) {
+        return prev
+      }
+      return initialImages
+    })
+  }, [initialImages, pathname, children])
 
   useEffect(() => {
+    if (children) return
+
     if (pathname === '/' && initialImages.length > 0) {
       const existing = getStoredLandingGallery()
       if (!existing) {
@@ -220,7 +255,7 @@ export function ExploreApp({
         }
       }
     }
-  }, [pathname, gallerySeed, initialImages])
+  }, [pathname, gallerySeed, initialImages, children])
 
   useEffect(() => {
     setSortBy(getUrlSort())
@@ -242,10 +277,10 @@ export function ExploreApp({
   const searchSeq = useRef(0)
 
   // Realtime favorite counters (Instagram-style like count per image)
-  const allImages = useMemo(
-    () => [...effectiveImages, ...(searchResults ?? [])],
-    [effectiveImages, searchResults]
-  )
+  const allImages = useMemo(() => {
+    if (children) return EMPTY_IMAGES
+    return [...effectiveImages, ...(searchResults ?? [])]
+  }, [children, effectiveImages, searchResults])
   const {
     counts: favoriteCounts,
     applyDelta: applyFavoriteDelta,
@@ -466,18 +501,19 @@ export function ExploreApp({
   }
 
   function handleSortChange(newSort: SortOption) {
+    const state = typeof window.history.state === 'object' && window.history.state !== null ? window.history.state : {}
     if (newSort === 'default') {
       // Default button does nothing (does not re-shuffle)
       setSortBy('default')
       const url = new URL(window.location.href)
       url.searchParams.delete('sort')
-      window.history.pushState({}, '', url.toString())
+      window.history.replaceState(state, '', url.toString())
       return
     }
     setSortBy(newSort)
     const url = new URL(window.location.href)
     url.searchParams.set('sort', newSort)
-    window.history.pushState({}, '', url.toString())
+    window.history.replaceState(state, '', url.toString())
   }
 
   function submitSearch(event: React.FormEvent) {
@@ -756,7 +792,8 @@ export function ExploreApp({
     setShuffledImages(shuffleArray(displayed))
     const url = new URL(window.location.href)
     url.searchParams.delete('sort')
-    window.history.pushState({}, '', url.toString())
+    const state = typeof window.history.state === 'object' && window.history.state !== null ? window.history.state : {}
+    window.history.replaceState(state, '', url.toString())
   }
 
   const hasActiveFilters = !!(query || category || showFavorites)

@@ -37,37 +37,52 @@ export async function proxy(request: NextRequest) {
     'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
   )
 
-  // 4. Supabase Client for authentication & route protection
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
-          supabaseResponse = NextResponse.next({
-            request,
-          })
-          supabaseResponse.headers.set(
-            'X-Robots-Tag',
-            'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-          )
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          )
-        },
-      },
-    }
+  const isAdminRoute = request.nextUrl.pathname.startsWith('/admin')
+  const hasAuthCookies = request.cookies.getAll().some(
+    (c) => c.name.startsWith('sb-') && c.name.includes('-auth-token')
   )
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  let user = null
 
-  const isAdminRoute = request.nextUrl.pathname.startsWith('/admin')
+  // 4. Supabase Client for authentication & route protection (only when auth context is needed)
+  if (
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
+    (isAdminRoute || hasAuthCookies)
+  ) {
+    try {
+      const supabase = createServerClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        {
+          cookies: {
+            getAll() {
+              return request.cookies.getAll()
+            },
+            setAll(cookiesToSet) {
+              cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
+              supabaseResponse = NextResponse.next({
+                request,
+              })
+              supabaseResponse.headers.set(
+                'X-Robots-Tag',
+                'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+              )
+              cookiesToSet.forEach(({ name, value, options }) =>
+                supabaseResponse.cookies.set(name, value, options)
+              )
+            },
+          },
+        }
+      )
+
+      const { data } = await supabase.auth.getUser()
+      user = data?.user ?? null
+    } catch (err) {
+      console.warn('[proxy] auth.getUser failed gracefully:', err)
+      user = null
+    }
+  }
 
   // Protect /admin routes
   if (isAdminRoute) {

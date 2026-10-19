@@ -119,7 +119,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang="en" suppressHydrationWarning className="dark" data-scroll-behavior="smooth">
       <head>
         <meta name="darkreader-lock" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
@@ -130,26 +130,17 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                try {
-                  var strip = function() {
+                if (typeof window === 'undefined') return;
+                window.addEventListener('load', function() {
+                  try {
                     var els = document.querySelectorAll('[bis_skin_checked], [bis_register], [cz-shortcut-listen]');
                     for (var i = 0; i < els.length; i++) {
                       els[i].removeAttribute('bis_skin_checked');
                       els[i].removeAttribute('bis_register');
                       els[i].removeAttribute('cz-shortcut-listen');
                     }
-                  };
-                  strip();
-                  if (typeof MutationObserver !== 'undefined') {
-                    var observer = new MutationObserver(strip);
-                    observer.observe(document.documentElement, {
-                      attributes: true,
-                      subtree: true,
-                      attributeFilter: ['bis_skin_checked', 'bis_register', 'cz-shortcut-listen']
-                    });
-                    setTimeout(function() { observer.disconnect(); }, 5000);
-                  }
-                } catch (e) {}
+                  } catch (e) {}
+                });
               })();
             `,
           }}
