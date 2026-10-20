@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { Home, Grid3x3, User, Sparkles, Video, Heart, X, Menu, Shield, LogIn, UserPlus, Film, Upload } from 'lucide-react'
+import { Home, Grid3x3, User, Sparkles, Video, Bookmark, X, Menu, Shield, LogIn, UserPlus, Film, Upload } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -171,8 +171,8 @@ export function Sidebar({
         {isLoggedIn && (
           <NavItem
             href="/favorites"
-            icon={Heart}
-            label="Favorites"
+            icon={Bookmark}
+            label="Saved"
             active={isFavoritesActive || activePath === '/favorites'}
             isCollapsed={isCollapsed}
           />
@@ -332,8 +332,8 @@ export function MobileSidebarDrawer({
             <>
               <NavItem
                 href="/favorites"
-                icon={Heart}
-                label="Favorites"
+                icon={Bookmark}
+                label="Saved"
                 active={isFavoritesActive || activePath === '/favorites'}
                 onClick={onClose}
               />

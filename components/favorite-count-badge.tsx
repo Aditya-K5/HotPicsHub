@@ -1,6 +1,6 @@
 'use client'
 
-import { Heart, Eye, ThumbsDown } from 'lucide-react'
+import { ThumbsUp, Eye, ThumbsDown } from 'lucide-react'
 
 /**
  * Format a counter into human-friendly representation:
@@ -20,7 +20,7 @@ export function formatFavoriteCount(count: number): string {
 }
 
 /**
- * Stats counter badge for gallery cards: displays Views, Likes (heart/thumbs), and Dislikes.
+ * Stats counter badge for gallery cards: displays Views, Likes (thumbs up), and Dislikes (thumbs down).
  */
 export function FavoriteCountBadge({
   count,
@@ -52,8 +52,8 @@ export function FavoriteCountBadge({
       )}
 
       {/* Likes */}
-      <span className="flex items-center gap-1 text-rose-300" title={`${count.toLocaleString()} likes`}>
-        <Heart className="size-3 fill-current text-rose-400" aria-hidden="true" />
+      <span className="flex items-center gap-1 text-white" title={`${count.toLocaleString()} likes`}>
+        <ThumbsUp className="size-2.5 fill-white text-white" aria-hidden="true" />
         <span className="tabular-nums font-semibold">{formatFavoriteCount(count)}</span>
       </span>
 

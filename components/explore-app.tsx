@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Heart, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye, Film } from 'lucide-react'
+import { Search, Bookmark, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye, Film } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -856,7 +856,7 @@ export function ExploreApp({
   async function handleToggleFavorite(id: string) {
     if (!isLoggedIn) {
       const currentPath = typeof window !== 'undefined' ? (window.location.pathname + window.location.search) : '/'
-      toast('Create an account to save your favorites', {
+      toast('Create an account to save photos', {
         action: {
           label: 'Register',
           onClick: () => {
@@ -1489,13 +1489,14 @@ export function ExploreApp({
                               </Link>
                               <button
                                 onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
-                                aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
+                                aria-label={favorites.includes(image.id) ? 'Remove from saved' : 'Save photo'}
+                                title={favorites.includes(image.id) ? 'Saved' : 'Save'}
                                 className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 focus-visible:opacity-100 ${favorites.includes(image.id)
-                                  ? 'text-destructive opacity-100'
-                                  : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
+                                  ? 'text-amber-500 opacity-100 shadow-sm'
+                                  : 'text-foreground opacity-100 hover:text-amber-500 md:opacity-60 md:group-hover:opacity-100'
                                   }`}
                               >
-                                <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
+                                <Bookmark className={`size-4 ${favorites.includes(image.id) ? 'fill-current text-amber-500' : ''}`} />
                               </button>
                               {/* Instagram-style favorite counter + contextual person (celebrity, creator, model) links */}
                               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import {
   X,
-  Heart,
+  Bookmark,
   ThumbsUp,
   ThumbsDown,
   Eye,
@@ -174,9 +174,7 @@ export function ImageViewerModal({
     ? localDislikes[image.id] ?? (image.dislikes_count ?? 0)
     : 0
   const viewsCount = image ? (image.views ?? 0) : 0
-  const userVote = image
-    ? userVotes[image.id] ?? (favorites.includes(image.id) ? 'like' : null)
-    : null
+  const userVote = image ? (userVotes[image.id] ?? null) : null
 
   const handleLike = useCallback(() => {
     if (!image) return
@@ -204,9 +202,8 @@ export function ImageViewerModal({
       }))
     }
 
-    onToggleFavorite(image.id)
     toggleReaction(image.id, 'like', userVote)
-  }, [image, userVote, currentLikes, currentDislikes, onToggleFavorite])
+  }, [image, userVote, currentLikes, currentDislikes])
 
   const handleDislike = useCallback(() => {
     if (!image) return
@@ -232,13 +229,15 @@ export function ImageViewerModal({
         ...prev,
         [image.id]: Math.max(0, currentLikes - 1),
       }))
-      if (favorites.includes(image.id)) {
-        onToggleFavorite(image.id)
-      }
     }
 
     toggleReaction(image.id, 'dislike', userVote)
-  }, [image, userVote, currentLikes, currentDislikes, favorites, onToggleFavorite])
+  }, [image, userVote, currentLikes, currentDislikes])
+
+  const handleSave = useCallback(() => {
+    if (!image) return
+    onToggleFavorite(image.id)
+  }, [image, onToggleFavorite])
 
   // Resolve position within the visual order (for counter + boundary detection)
   const visualPos = visualOrder
@@ -556,20 +555,20 @@ export function ImageViewerModal({
   // desktop Instagram-style vertical rail on the left of the image.
   const actionButtons = (rail: boolean) => (
     <>
-      {/* Like (Heart / ThumbsUp) */}
+      {/* Like (ThumbsUp) */}
       <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
         <button
           onClick={handleLike}
           className={`grid size-11 place-items-center rounded-full transition active:scale-95 ${
             userVote === 'like'
-              ? 'text-rose-400 bg-rose-500/20 shadow-sm'
+              ? 'text-white bg-white/20 border border-white/30 shadow-sm'
               : 'text-white/90 hover:bg-white/10 hover:text-white'
           }`}
           aria-label="Like photo"
           title="Like"
         >
-          <Heart
-            className={`size-5 ${userVote === 'like' ? 'fill-current text-rose-400' : ''}`}
+          <ThumbsUp
+            className={`size-5 ${userVote === 'like' ? 'fill-white text-white' : ''}`}
           />
         </button>
         {currentLikes > 0 && (
@@ -610,6 +609,24 @@ export function ImageViewerModal({
             {formatMetricCount(currentDislikes)}
           </span>
         )}
+      </div>
+
+      {/* Save (Bookmark) */}
+      <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
+        <button
+          onClick={handleSave}
+          className={`grid size-11 place-items-center rounded-full transition active:scale-95 ${
+            favorites.includes(image.id)
+              ? 'text-amber-400 bg-amber-500/20 shadow-sm'
+              : 'text-white/90 hover:bg-white/10 hover:text-white'
+          }`}
+          aria-label={favorites.includes(image.id) ? 'Remove from saved' : 'Save photo'}
+          title={favorites.includes(image.id) ? 'Saved' : 'Save'}
+        >
+          <Bookmark
+            className={`size-5 ${favorites.includes(image.id) ? 'fill-current text-amber-400' : ''}`}
+          />
+        </button>
       </div>
 
       {/* Views Indicator */}

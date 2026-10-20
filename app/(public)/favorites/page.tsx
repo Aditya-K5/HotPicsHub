@@ -19,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
     'Your'
 
   return {
-    title: `${userName} Favorite Images - Free Hot Photos, Sexy Models, Full HD | HotPicsHub`,
-    description: `${userName} favorite images on HotPicsHub.`,
+    title: `${userName}'s Saved Photos - Free Hot Photos, Sexy Models, Full HD | HotPicsHub`,
+    description: `${userName}'s saved photos on HotPicsHub.`,
     alternates: {
       canonical: '/favorites',
     },

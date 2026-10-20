@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import {
   Upload,
   Eye,
-  Heart,
+  ThumbsUp,
   ThumbsDown,
   Calendar,
   Trash2,
@@ -238,7 +238,7 @@ export function ProfileView({
               {profile.stats.totalFavorites.toLocaleString()}
             </span>
             <span className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-0.5">
-              Favorites
+              Likes
             </span>
           </div>
         </div>
@@ -355,8 +355,8 @@ export function ProfileView({
                           <Eye className="size-3" /> {img.views.toLocaleString()}
                         </span>
                         <div className="flex items-center gap-1">
-                          <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-rose-300" title={`${img.favorites_count} likes`}>
-                            <Heart className="size-3 fill-current text-rose-400" /> {img.favorites_count.toLocaleString()}
+                          <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white" title={`${img.favorites_count} likes`}>
+                            <ThumbsUp className="size-3 fill-white text-white" /> {img.favorites_count.toLocaleString()}
                           </span>
                           {(img.dislikes_count ?? 0) > 0 && (
                             <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white/70" title={`${img.dislikes_count} dislikes`}>
@@ -447,7 +447,7 @@ export function ProfileView({
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <Heart className={`size-3.5 ${activitySubTab === 'liked' ? 'fill-rose-500 text-rose-500' : ''}`} />
+                <ThumbsUp className={`size-3.5 ${activitySubTab === 'liked' ? 'fill-foreground text-foreground' : ''}`} />
                 <span>Liked Photos</span>
                 <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] bg-muted/80 font-bold">
                   {likedImages.length}
@@ -477,8 +477,8 @@ export function ProfileView({
             <div>
               {likedImages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-border bg-card">
-                  <div className="size-14 rounded-2xl bg-rose-500/10 text-rose-500 grid place-items-center mb-3.5 shadow-sm">
-                    <Heart className="size-6 fill-rose-500/30" />
+                  <div className="size-14 rounded-2xl bg-muted text-foreground grid place-items-center mb-3.5 shadow-sm">
+                    <ThumbsUp className="size-6 fill-foreground/30" />
                   </div>
                   <h3 className="text-base font-bold tracking-tight text-foreground mb-1">
                     No liked photos yet
@@ -633,8 +633,8 @@ function ActivityCard({ image, type, isLoading, onRemove }: ActivityCardProps) {
         {/* Activity Tag Badge (Top Left) */}
         <div className="absolute top-2 left-2 z-10 pointer-events-none">
           {type === 'liked' ? (
-            <span className="inline-flex items-center gap-1 rounded-md bg-rose-950/80 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-rose-300 border border-rose-500/40 shadow-sm">
-              <Heart className="size-2.5 fill-rose-400 text-rose-400" />
+            <span className="inline-flex items-center gap-1 rounded-md bg-zinc-800/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white border border-white/20 shadow-sm">
+              <ThumbsUp className="size-2.5 fill-white text-white" />
               Liked
             </span>
           ) : (
@@ -651,8 +651,8 @@ function ActivityCard({ image, type, isLoading, onRemove }: ActivityCardProps) {
             <Eye className="size-3" /> {image.views.toLocaleString()}
           </span>
           <div className="flex items-center gap-1">
-            <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-rose-300" title={`${image.favorites_count} likes`}>
-              <Heart className="size-3 fill-current text-rose-400" /> {image.favorites_count.toLocaleString()}
+            <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white" title={`${image.favorites_count} likes`}>
+              <ThumbsUp className="size-3 fill-white text-white" /> {image.favorites_count.toLocaleString()}
             </span>
             {(image.dislikes_count ?? 0) > 0 && (
               <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white/70" title={`${image.dislikes_count} dislikes`}>
@@ -703,7 +703,7 @@ function ActivityCard({ image, type, isLoading, onRemove }: ActivityCardProps) {
               <Loader2 className="size-3 animate-spin" />
             ) : type === 'liked' ? (
               <>
-                <Heart className="size-3 fill-rose-500" />
+                <ThumbsUp className="size-3 fill-foreground" />
                 <span className="hidden sm:inline">Unlike</span>
               </>
             ) : (

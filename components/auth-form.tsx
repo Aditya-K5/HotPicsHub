@@ -15,7 +15,7 @@ import {
   RefreshCw,
   KeyRound,
   ShieldCheck,
-  Heart,
+  Bookmark,
   Zap,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -704,8 +704,8 @@ function AuthFormContent({ register = false }: AuthFormProps) {
                     <span className="text-[11px] font-medium leading-tight">Instant HD Access</span>
                   </div>
                   <div className="flex flex-col items-center gap-1">
-                    <Heart className="size-4 text-rose-500" />
-                    <span className="text-[11px] font-medium leading-tight">Save Favorites</span>
+                    <Bookmark className="size-4 text-amber-500" />
+                    <span className="text-[11px] font-medium leading-tight">Save Photos</span>
                   </div>
                   <div className="flex flex-col items-center gap-1">
                     <ShieldCheck className="size-4 text-emerald-500" />

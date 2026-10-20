@@ -1,9 +1,10 @@
 'use client'
 
 import { useState, useEffect, useCallback, useTransition } from 'react'
-import { ThumbsUp, ThumbsDown, Eye } from 'lucide-react'
+import { ThumbsUp, ThumbsDown, Eye, Bookmark } from 'lucide-react'
 import { formatMetricCount } from '@/lib/hooks/use-image-reactions'
-import { toggleReaction, incrementViewCount } from '@/lib/actions/image-actions'
+import { toggleReaction, incrementViewCount, toggleFavorite } from '@/lib/actions/image-actions'
+import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
 
 interface PhotoEngagementBarProps {
@@ -11,6 +12,7 @@ interface PhotoEngagementBarProps {
   initialLikes?: number
   initialDislikes?: number
   initialViews?: number
+  initialSaved?: boolean
   variant?: 'default' | 'compact' | 'rail'
   className?: string
   autoIncrementView?: boolean
@@ -49,6 +51,7 @@ export function PhotoEngagementBar({
   initialLikes = 0,
   initialDislikes = 0,
   initialViews = 0,
+  initialSaved = false,
   variant = 'default',
   className = '',
   autoIncrementView = false,
@@ -56,12 +59,28 @@ export function PhotoEngagementBar({
   const [likes, setLikes] = useState(initialLikes)
   const [dislikes, setDislikes] = useState(initialDislikes)
   const [views, setViews] = useState(initialViews)
+  const [isSaved, setIsSaved] = useState(initialSaved)
   const [userVote, setUserVote] = useState<'like' | 'dislike' | null>(null)
   const [isPending, startTransition] = useTransition()
 
-  // Hydrate local vote on mount
+  // Hydrate local vote and save status on mount
   useEffect(() => {
     setUserVote(getSavedVote(imageId))
+
+    const supabase = createClient()
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) {
+        supabase
+          .from('favorites')
+          .select('image_id')
+          .eq('user_id', user.id)
+          .eq('image_id', imageId)
+          .maybeSingle()
+          .then(({ data }) => {
+            if (data) setIsSaved(true)
+          })
+      }
+    })
   }, [imageId])
 
   // Sync if initial props change
@@ -69,7 +88,24 @@ export function PhotoEngagementBar({
     setLikes(initialLikes)
     setDislikes(initialDislikes)
     setViews(initialViews)
-  }, [initialLikes, initialDislikes, initialViews])
+    setIsSaved(initialSaved)
+  }, [initialLikes, initialDislikes, initialViews, initialSaved])
+
+  const handleToggleSave = useCallback(async () => {
+    setIsSaved((prev) => !prev)
+    try {
+      const res = await toggleFavorite(imageId)
+      if (res?.error) {
+        setIsSaved((prev) => !prev)
+        toast.error(res.error)
+      } else {
+        toast.success(res?.isFavorited ? 'Saved to your collection' : 'Removed from saved')
+      }
+    } catch {
+      setIsSaved((prev) => !prev)
+      toast.error('Failed to update save status')
+    }
+  }, [imageId])
 
   // Auto increment view if requested (e.g. on full photo page load)
   useEffect(() => {
@@ -145,11 +181,11 @@ export function PhotoEngagementBar({
             aria-label="Like this photo"
             className={`grid size-11 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
               userVote === 'like'
-                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-lg shadow-emerald-500/10'
+                ? 'bg-white/20 text-white border border-white/30 shadow-lg shadow-white/5'
                 : 'text-white/80 hover:bg-white/10 hover:text-white'
             }`}
           >
-            <ThumbsUp className={`size-5 ${userVote === 'like' ? 'fill-current' : ''}`} />
+            <ThumbsUp className={`size-5 ${userVote === 'like' ? 'fill-white text-white' : ''}`} />
           </button>
           <span className="text-[11px] font-semibold text-white/70 tabular-nums select-none mt-0.5">
             {formatMetricCount(likes)}
@@ -173,6 +209,23 @@ export function PhotoEngagementBar({
           <span className="text-[11px] font-semibold text-white/70 tabular-nums select-none mt-0.5">
             {formatMetricCount(dislikes)}
           </span>
+        </div>
+
+        {/* Save (Bookmark) */}
+        <div className="flex flex-col items-center">
+          <button
+            type="button"
+            onClick={handleToggleSave}
+            aria-label={isSaved ? 'Remove from saved' : 'Save this photo'}
+            className={`grid size-11 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+              isSaved
+                ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-lg shadow-amber-500/10'
+                : 'text-white/80 hover:bg-white/10 hover:text-white'
+            }`}
+            title={isSaved ? 'Saved' : 'Save'}
+          >
+            <Bookmark className={`size-5 ${isSaved ? 'fill-current' : ''}`} />
+          </button>
         </div>
 
         {/* Total Views */}
@@ -199,11 +252,11 @@ export function PhotoEngagementBar({
             handleVote('like')
           }}
           className={`flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-semibold transition active:scale-95 ${
-            userVote === 'like' ? 'text-emerald-400 bg-emerald-500/20' : 'text-white/80 hover:text-white'
+            userVote === 'like' ? 'text-white bg-white/20' : 'text-white/80 hover:text-white'
           }`}
           title="Like"
         >
-          <ThumbsUp className={`size-3.5 ${userVote === 'like' ? 'fill-current' : ''}`} />
+          <ThumbsUp className={`size-3.5 ${userVote === 'like' ? 'fill-white text-white' : ''}`} />
           <span className="tabular-nums">{formatMetricCount(likes)}</span>
         </button>
 
@@ -222,6 +275,22 @@ export function PhotoEngagementBar({
         >
           <ThumbsDown className={`size-3.5 ${userVote === 'dislike' ? 'fill-current' : ''}`} />
           <span className="tabular-nums">{formatMetricCount(dislikes)}</span>
+        </button>
+
+        <span className="text-white/20 select-none">|</span>
+
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            handleToggleSave()
+          }}
+          className={`flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-semibold transition active:scale-95 ${
+            isSaved ? 'text-amber-400 bg-amber-500/20' : 'text-white/80 hover:text-white'
+          }`}
+          title={isSaved ? 'Saved' : 'Save'}
+        >
+          <Bookmark className={`size-3.5 ${isSaved ? 'fill-current' : ''}`} />
         </button>
 
         <span className="text-white/20 select-none">|</span>
@@ -248,11 +317,11 @@ export function PhotoEngagementBar({
           aria-label={`Like photo (${likes} likes)`}
           className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 ${
             userVote === 'like'
-              ? 'bg-emerald-500 text-white shadow-sm font-bold'
+              ? 'bg-foreground text-background shadow-sm font-bold'
               : 'text-foreground/80 hover:bg-muted hover:text-foreground'
           }`}
         >
-          <ThumbsUp className={`size-4 ${userVote === 'like' ? 'fill-current text-white' : 'text-emerald-500'}`} />
+          <ThumbsUp className={`size-4 ${userVote === 'like' ? 'fill-current text-background' : 'text-foreground/80'}`} />
           <span className="tabular-nums">{formatMetricCount(likes)}</span>
           <span className="hidden sm:inline font-normal opacity-80">Like</span>
         </button>
@@ -272,6 +341,24 @@ export function PhotoEngagementBar({
         >
           <ThumbsDown className={`size-4 ${userVote === 'dislike' ? 'fill-current text-white' : 'text-rose-500'}`} />
           <span className="tabular-nums">{formatMetricCount(dislikes)}</span>
+        </button>
+
+        <div className="h-4 w-px bg-border/60 mx-0.5" />
+
+        {/* Save Button */}
+        <button
+          type="button"
+          onClick={handleToggleSave}
+          aria-label={isSaved ? 'Remove from saved' : 'Save photo'}
+          className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 ${
+            isSaved
+              ? 'bg-amber-500 text-white shadow-sm font-bold'
+              : 'text-foreground/80 hover:bg-muted hover:text-foreground'
+          }`}
+          title={isSaved ? 'Saved' : 'Save'}
+        >
+          <Bookmark className={`size-4 ${isSaved ? 'fill-current text-white' : 'text-amber-500'}`} />
+          <span className="hidden sm:inline font-normal opacity-80">{isSaved ? 'Saved' : 'Save'}</span>
         </button>
       </div>
 

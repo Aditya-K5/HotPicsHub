@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
-import { Heart, ImageOff, Loader2, Shuffle } from 'lucide-react'
+import { Bookmark, ImageOff, Loader2, Shuffle } from 'lucide-react'
 import { shuffleArray, distributeIntoColumns, heightRatio } from '@/lib/utils'
 import { useColumnCount } from '@/lib/hooks/use-column-count'
 import { toast } from 'sonner'
@@ -160,7 +160,7 @@ export function ModelGallery({
   async function handleToggleFavorite(id: string) {
     if (!isLoggedIn) {
       const currentPath = typeof window !== 'undefined' ? (window.location.pathname + window.location.search) : '/'
-      toast('Create an account to save your favorites', {
+      toast('Create an account to save photos', {
         action: {
           label: 'Register',
           onClick: () => {
@@ -288,14 +288,15 @@ export function ModelGallery({
                   </button>
                   <button
                     onClick={(e) => { e.stopPropagation(); handleToggleFavorite(image.id) }}
-                    aria-label={favorites.includes(image.id) ? 'Remove from favorites' : 'Add to favorites'}
+                    aria-label={favorites.includes(image.id) ? 'Remove from saved' : 'Save photo'}
+                    title={favorites.includes(image.id) ? 'Saved' : 'Save'}
                     className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 ${
                       favorites.includes(image.id)
-                        ? 'text-destructive opacity-100'
-                        : 'text-foreground opacity-100 hover:text-destructive md:opacity-60 md:group-hover:opacity-100'
+                        ? 'text-amber-500 opacity-100 shadow-sm'
+                        : 'text-foreground opacity-100 hover:text-amber-500 md:opacity-60 md:group-hover:opacity-100'
                     }`}
                   >
-                    <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
+                    <Bookmark className={`size-4 ${favorites.includes(image.id) ? 'fill-current text-amber-500' : ''}`} />
                   </button>
                   {/* Instagram-style favorite and stats counter */}
                   <FavoriteCountBadge
