@@ -559,22 +559,22 @@ export function ImageViewerModal({
       <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
         <button
           onClick={handleLike}
-          className={`grid size-11 place-items-center rounded-full transition active:scale-95 ${
+          className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
             userVote === 'like'
-              ? 'text-white bg-white/20 border border-white/30 shadow-sm'
-              : 'text-white/90 hover:bg-white/10 hover:text-white'
+              ? 'text-white bg-white/20 shadow-md ring-1 ring-white/30'
+              : 'text-white/80 hover:bg-white/10 hover:text-white'
           }`}
           aria-label="Like photo"
           title="Like"
         >
           <ThumbsUp
-            className={`size-5 ${userVote === 'like' ? 'fill-white text-white' : ''}`}
+            className={`size-5 transition-transform ${userVote === 'like' ? 'fill-white text-white scale-105' : ''}`}
           />
         </button>
         {currentLikes > 0 && (
           <span
-            className={`select-none text-xs font-medium text-white/70 tabular-nums ${
-              rail ? '-mt-1' : 'mr-1 -ml-1 pr-1'
+            className={`select-none text-[11px] font-semibold text-white/80 tabular-nums ${
+              rail ? 'mt-1' : 'mr-1 -ml-1 pr-1'
             }`}
             aria-label={`${currentLikes} likes`}
           >
@@ -587,22 +587,22 @@ export function ImageViewerModal({
       <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
         <button
           onClick={handleDislike}
-          className={`grid size-11 place-items-center rounded-full transition active:scale-95 ${
+          className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
             userVote === 'dislike'
-              ? 'text-rose-400 bg-rose-500/20 shadow-sm'
-              : 'text-white/70 hover:bg-white/10 hover:text-white'
+              ? 'text-rose-400 bg-rose-500/20 shadow-md ring-1 ring-rose-500/30'
+              : 'text-white/80 hover:bg-white/10 hover:text-white'
           }`}
           aria-label="Dislike photo"
           title="Dislike"
         >
           <ThumbsDown
-            className={`size-4.5 ${userVote === 'dislike' ? 'fill-current text-rose-400' : ''}`}
+            className={`size-4.5 transition-transform ${userVote === 'dislike' ? 'fill-current text-rose-400 scale-105' : ''}`}
           />
         </button>
         {currentDislikes > 0 && (
           <span
-            className={`select-none text-xs font-medium text-white/70 tabular-nums ${
-              rail ? '-mt-1' : 'mr-1 -ml-1 pr-1'
+            className={`select-none text-[11px] font-semibold text-white/80 tabular-nums ${
+              rail ? 'mt-1' : 'mr-1 -ml-1 pr-1'
             }`}
             aria-label={`${currentDislikes} dislikes`}
           >
@@ -615,29 +615,29 @@ export function ImageViewerModal({
       <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
         <button
           onClick={handleSave}
-          className={`grid size-11 place-items-center rounded-full transition active:scale-95 ${
+          className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
             favorites.includes(image.id)
-              ? 'text-amber-400 bg-amber-500/20 shadow-sm'
-              : 'text-white/90 hover:bg-white/10 hover:text-white'
+              ? 'text-amber-400 bg-amber-500/20 shadow-md ring-1 ring-amber-500/30'
+              : 'text-white/80 hover:bg-white/10 hover:text-white'
           }`}
           aria-label={favorites.includes(image.id) ? 'Remove from saved' : 'Save photo'}
           title={favorites.includes(image.id) ? 'Saved' : 'Save'}
         >
           <Bookmark
-            className={`size-5 ${favorites.includes(image.id) ? 'fill-current text-amber-400' : ''}`}
+            className={`size-5 transition-transform ${favorites.includes(image.id) ? 'fill-current text-amber-400 scale-105' : ''}`}
           />
         </button>
       </div>
 
       {/* Views Indicator */}
       <div
-        className={`flex items-center ${rail ? 'flex-col py-1 border-t border-white/10 mt-1' : 'gap-1 px-1 text-white/50'} select-none`}
+        className={`flex items-center ${rail ? 'flex-col pt-1.5 mt-0.5 border-t border-white/10 w-full' : 'gap-1 px-1 text-white/50'} select-none`}
         title={`${viewsCount.toLocaleString()} Total Views`}
       >
         <div className="grid size-7 place-items-center text-white/50">
           <Eye className="size-3.5" />
         </div>
-        <span className="text-[10px] font-medium tabular-nums text-white/60 -mt-1">
+        <span className="text-[10px] font-medium tabular-nums text-white/60 -mt-0.5">
           {formatMetricCount(viewsCount)}
         </span>
       </div>
@@ -645,7 +645,7 @@ export function ImageViewerModal({
       {/* Download */}
       <button
         onClick={() => onDownload(image)}
-        className="grid size-11 place-items-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-white"
+        className="grid size-10 place-items-center rounded-full text-white/80 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-90"
         aria-label="Download"
       >
         <Download className="size-5" />
@@ -655,7 +655,7 @@ export function ImageViewerModal({
       <button
         aria-expanded={shareOpen}
         onClick={() => setShareOpen(!shareOpen)}
-        className="grid size-11 place-items-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-white"
+        className="grid size-10 place-items-center rounded-full text-white/80 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-90"
         aria-label="Share"
       >
         <Share2 className="size-5" />
@@ -769,8 +769,8 @@ export function ImageViewerModal({
             />
           )}
 
-          {/* Instagram-style vertical action rail (desktop, right side) */}
-          <div className={`absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full bg-black/40 py-2 backdrop-blur-sm md:flex md:right-4 transition-opacity duration-200 ${isPinching ? 'opacity-0' : 'opacity-100'}`}>
+          {/* Modern floating vertical action rail (desktop, right side) */}
+          <div className={`absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2.5 rounded-full bg-black/60 p-2 border border-white/10 backdrop-blur-md shadow-2xl md:flex md:right-5 transition-opacity duration-200 ${isPinching ? 'opacity-0' : 'opacity-100'}`}>
             {actionButtons(true)}
           </div>
 

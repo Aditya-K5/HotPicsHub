@@ -172,22 +172,22 @@ export function PhotoEngagementBar({
   // ── Vertical Rail Variant (for Desktop Lightbox modal) ───────────────
   if (variant === 'rail') {
     return (
-      <div className={`flex flex-col items-center gap-3 ${className}`}>
+      <div className={`flex flex-col items-center gap-2.5 rounded-full bg-black/60 p-2 border border-white/10 backdrop-blur-md shadow-2xl ${className}`}>
         {/* Like */}
         <div className="flex flex-col items-center">
           <button
             type="button"
             onClick={() => handleVote('like')}
             aria-label="Like this photo"
-            className={`grid size-11 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+            className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
               userVote === 'like'
-                ? 'bg-white/20 text-white border border-white/30 shadow-lg shadow-white/5'
+                ? 'bg-white/20 text-white shadow-md ring-1 ring-white/30'
                 : 'text-white/80 hover:bg-white/10 hover:text-white'
             }`}
           >
-            <ThumbsUp className={`size-5 ${userVote === 'like' ? 'fill-white text-white' : ''}`} />
+            <ThumbsUp className={`size-5 transition-transform ${userVote === 'like' ? 'fill-white text-white scale-105' : ''}`} />
           </button>
-          <span className="text-[11px] font-semibold text-white/70 tabular-nums select-none mt-0.5">
+          <span className="text-[11px] font-semibold text-white/80 tabular-nums select-none mt-1">
             {formatMetricCount(likes)}
           </span>
         </div>
@@ -198,15 +198,15 @@ export function PhotoEngagementBar({
             type="button"
             onClick={() => handleVote('dislike')}
             aria-label="Dislike this photo"
-            className={`grid size-11 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+            className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
               userVote === 'dislike'
-                ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 shadow-lg shadow-rose-500/10'
+                ? 'bg-rose-500/20 text-rose-400 shadow-md ring-1 ring-rose-500/30'
                 : 'text-white/80 hover:bg-white/10 hover:text-white'
             }`}
           >
-            <ThumbsDown className={`size-5 ${userVote === 'dislike' ? 'fill-current' : ''}`} />
+            <ThumbsDown className={`size-4.5 transition-transform ${userVote === 'dislike' ? 'fill-current text-rose-400 scale-105' : ''}`} />
           </button>
-          <span className="text-[11px] font-semibold text-white/70 tabular-nums select-none mt-0.5">
+          <span className="text-[11px] font-semibold text-white/80 tabular-nums select-none mt-1">
             {formatMetricCount(dislikes)}
           </span>
         </div>
@@ -217,23 +217,23 @@ export function PhotoEngagementBar({
             type="button"
             onClick={handleToggleSave}
             aria-label={isSaved ? 'Remove from saved' : 'Save this photo'}
-            className={`grid size-11 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+            className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
               isSaved
-                ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-lg shadow-amber-500/10'
+                ? 'bg-amber-500/20 text-amber-400 shadow-md ring-1 ring-amber-500/30'
                 : 'text-white/80 hover:bg-white/10 hover:text-white'
             }`}
             title={isSaved ? 'Saved' : 'Save'}
           >
-            <Bookmark className={`size-5 ${isSaved ? 'fill-current' : ''}`} />
+            <Bookmark className={`size-5 transition-transform ${isSaved ? 'fill-current text-amber-400 scale-105' : ''}`} />
           </button>
         </div>
 
         {/* Total Views */}
-        <div className="flex flex-col items-center pt-1 border-t border-white/10">
-          <div className="grid size-9 place-items-center rounded-full text-white/50" title={`${views.toLocaleString()} Total Views`}>
-            <Eye className="size-4" />
+        <div className="flex flex-col items-center pt-1.5 mt-0.5 border-t border-white/10 w-full">
+          <div className="grid size-7 place-items-center text-white/50" title={`${views.toLocaleString()} Total Views`}>
+            <Eye className="size-3.5" />
           </div>
-          <span className="text-[10px] font-medium text-white/60 tabular-nums select-none -mt-1">
+          <span className="text-[10px] font-medium text-white/60 tabular-nums select-none -mt-0.5">
             {formatMetricCount(views)}
           </span>
         </div>
