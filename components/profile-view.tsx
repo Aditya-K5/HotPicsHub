@@ -7,6 +7,7 @@ import {
   Upload,
   Eye,
   Heart,
+  ThumbsDown,
   Calendar,
   Trash2,
   ExternalLink,
@@ -268,14 +269,21 @@ export function ProfileView({ profile, initialUploads }: ProfileViewProps) {
                         )}
                       </div>
 
-                      {/* View & Favorite stats */}
+                      {/* View, Like & Dislike stats */}
                       <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-semibold text-white/90 drop-shadow-md pointer-events-none">
-                        <span className="flex items-center gap-1 bg-black/60 px-1.5 py-0.5 rounded-md backdrop-blur-sm">
+                        <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm" title={`${img.views} views`}>
                           <Eye className="size-3" /> {img.views.toLocaleString()}
                         </span>
-                        <span className="flex items-center gap-1 bg-black/60 px-1.5 py-0.5 rounded-md backdrop-blur-sm">
-                          <Heart className="size-3" /> {img.favorites_count.toLocaleString()}
-                        </span>
+                        <div className="flex items-center gap-1">
+                          <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-rose-300" title={`${img.favorites_count} likes`}>
+                            <Heart className="size-3 fill-current text-rose-400" /> {img.favorites_count.toLocaleString()}
+                          </span>
+                          {(img.dislikes_count ?? 0) > 0 && (
+                            <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white/70" title={`${img.dislikes_count} dislikes`}>
+                              <ThumbsDown className="size-2.5 text-white/60" /> {(img.dislikes_count ?? 0).toLocaleString()}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
 

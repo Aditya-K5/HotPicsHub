@@ -31,7 +31,7 @@ import { shuffleArray, distributeIntoColumns, heightRatio, applyStoredOrder } fr
 import { useColumnCount } from '@/lib/hooks/use-column-count'
 import { useSearchSuggestions } from '@/lib/queries'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
+export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; dislikes_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
 
 export type SortOption = 'default' | 'newest' | 'oldest' | 'most_viewed'
 
@@ -572,6 +572,7 @@ export function ExploreApp({
                 width: img.width,
                 height: img.height,
                 favorites_count: img.favorites_count ?? 0,
+                dislikes_count: (img as any).dislikes_count ?? 0,
                 views: (img as any).views ?? 0,
                 created_at: (img as any).created_at ?? undefined,
                 category_slug: img.category_slug ?? undefined,
@@ -1500,6 +1501,8 @@ export function ExploreApp({
                               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
                                 <FavoriteCountBadge
                                   count={favoriteCounts[image.id] ?? 0}
+                                  views={image.views ?? 0}
+                                  dislikes={image.dislikes_count ?? 0}
                                   className="pointer-events-auto"
                                 />
                                 {(image.model_name || image.celebrity_name || image.creator_name) && (

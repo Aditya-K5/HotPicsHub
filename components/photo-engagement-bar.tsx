@@ -1,0 +1,291 @@
+'use client'
+
+import { useState, useEffect, useCallback, useTransition } from 'react'
+import { ThumbsUp, ThumbsDown, Eye } from 'lucide-react'
+import { formatMetricCount } from '@/lib/hooks/use-image-reactions'
+import { toggleReaction, incrementViewCount } from '@/lib/actions/image-actions'
+import { toast } from 'sonner'
+
+interface PhotoEngagementBarProps {
+  imageId: string
+  initialLikes?: number
+  initialDislikes?: number
+  initialViews?: number
+  variant?: 'default' | 'compact' | 'rail'
+  className?: string
+  autoIncrementView?: boolean
+}
+
+const STORAGE_KEY = 'hotpicshub_reactions_v1'
+
+function getSavedVote(id: string): 'like' | 'dislike' | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return null
+    const map = JSON.parse(raw)
+    return map[id] ?? null
+  } catch {
+    return null
+  }
+}
+
+function persistVote(id: string, vote: 'like' | 'dislike' | null) {
+  if (typeof window === 'undefined') return
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    const map = raw ? JSON.parse(raw) : {}
+    if (vote) {
+      map[id] = vote
+    } else {
+      delete map[id]
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(map))
+  } catch {}
+}
+
+export function PhotoEngagementBar({
+  imageId,
+  initialLikes = 0,
+  initialDislikes = 0,
+  initialViews = 0,
+  variant = 'default',
+  className = '',
+  autoIncrementView = false,
+}: PhotoEngagementBarProps) {
+  const [likes, setLikes] = useState(initialLikes)
+  const [dislikes, setDislikes] = useState(initialDislikes)
+  const [views, setViews] = useState(initialViews)
+  const [userVote, setUserVote] = useState<'like' | 'dislike' | null>(null)
+  const [isPending, startTransition] = useTransition()
+
+  // Hydrate local vote on mount
+  useEffect(() => {
+    setUserVote(getSavedVote(imageId))
+  }, [imageId])
+
+  // Sync if initial props change
+  useEffect(() => {
+    setLikes(initialLikes)
+    setDislikes(initialDislikes)
+    setViews(initialViews)
+  }, [initialLikes, initialDislikes, initialViews])
+
+  // Auto increment view if requested (e.g. on full photo page load)
+  useEffect(() => {
+    if (!autoIncrementView || !imageId) return
+
+    // Avoid duplicate increments in same session
+    const viewedKey = `viewed_${imageId}`
+    if (sessionStorage.getItem(viewedKey)) return
+    sessionStorage.setItem(viewedKey, '1')
+
+    setViews((prev) => prev + 1)
+    incrementViewCount(imageId).then((res) => {
+      if (res?.views) setViews(res.views)
+    })
+  }, [autoIncrementView, imageId])
+
+  const handleVote = useCallback(
+    (action: 'like' | 'dislike') => {
+      const prevVote = userVote
+      const isCancelling = prevVote === action
+      const newVote = isCancelling ? null : action
+
+      // 1. Optimistic UI update
+      setUserVote(newVote)
+      persistVote(imageId, newVote)
+
+      if (action === 'like') {
+        if (isCancelling) {
+          setLikes((l) => Math.max(0, l - 1))
+        } else {
+          setLikes((l) => l + 1)
+          if (prevVote === 'dislike') {
+            setDislikes((d) => Math.max(0, d - 1))
+          }
+        }
+      } else {
+        // Dislike action
+        if (isCancelling) {
+          setDislikes((d) => Math.max(0, d - 1))
+        } else {
+          setDislikes((d) => d + 1)
+          if (prevVote === 'like') {
+            setLikes((l) => Math.max(0, l - 1))
+          }
+        }
+      }
+
+      // 2. Server transition
+      startTransition(async () => {
+        try {
+          const res = await toggleReaction(imageId, action, prevVote)
+          if (res?.success) {
+            if (typeof res.likesCount === 'number') setLikes(res.likesCount)
+            if (typeof res.dislikesCount === 'number') setDislikes(res.dislikesCount)
+          }
+        } catch (err) {
+          console.error('Failed to submit reaction:', err)
+        }
+      })
+    },
+    [imageId, userVote]
+  )
+
+  // ── Vertical Rail Variant (for Desktop Lightbox modal) ───────────────
+  if (variant === 'rail') {
+    return (
+      <div className={`flex flex-col items-center gap-3 ${className}`}>
+        {/* Like */}
+        <div className="flex flex-col items-center">
+          <button
+            type="button"
+            onClick={() => handleVote('like')}
+            aria-label="Like this photo"
+            className={`grid size-11 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+              userVote === 'like'
+                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-lg shadow-emerald-500/10'
+                : 'text-white/80 hover:bg-white/10 hover:text-white'
+            }`}
+          >
+            <ThumbsUp className={`size-5 ${userVote === 'like' ? 'fill-current' : ''}`} />
+          </button>
+          <span className="text-[11px] font-semibold text-white/70 tabular-nums select-none mt-0.5">
+            {formatMetricCount(likes)}
+          </span>
+        </div>
+
+        {/* Dislike */}
+        <div className="flex flex-col items-center">
+          <button
+            type="button"
+            onClick={() => handleVote('dislike')}
+            aria-label="Dislike this photo"
+            className={`grid size-11 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+              userVote === 'dislike'
+                ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 shadow-lg shadow-rose-500/10'
+                : 'text-white/80 hover:bg-white/10 hover:text-white'
+            }`}
+          >
+            <ThumbsDown className={`size-5 ${userVote === 'dislike' ? 'fill-current' : ''}`} />
+          </button>
+          <span className="text-[11px] font-semibold text-white/70 tabular-nums select-none mt-0.5">
+            {formatMetricCount(dislikes)}
+          </span>
+        </div>
+
+        {/* Total Views */}
+        <div className="flex flex-col items-center pt-1 border-t border-white/10">
+          <div className="grid size-9 place-items-center rounded-full text-white/50" title={`${views.toLocaleString()} Total Views`}>
+            <Eye className="size-4" />
+          </div>
+          <span className="text-[10px] font-medium text-white/60 tabular-nums select-none -mt-1">
+            {formatMetricCount(views)}
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  // ── Compact Variant (for Mobile Bars & Card Overlays) ─────────────────
+  if (variant === 'compact') {
+    return (
+      <div className={`inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-md px-2 py-1 border border-white/15 text-white shadow-md ${className}`}>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            handleVote('like')
+          }}
+          className={`flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-semibold transition active:scale-95 ${
+            userVote === 'like' ? 'text-emerald-400 bg-emerald-500/20' : 'text-white/80 hover:text-white'
+          }`}
+          title="Like"
+        >
+          <ThumbsUp className={`size-3.5 ${userVote === 'like' ? 'fill-current' : ''}`} />
+          <span className="tabular-nums">{formatMetricCount(likes)}</span>
+        </button>
+
+        <span className="text-white/20 select-none">|</span>
+
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            handleVote('dislike')
+          }}
+          className={`flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-semibold transition active:scale-95 ${
+            userVote === 'dislike' ? 'text-rose-400 bg-rose-500/20' : 'text-white/80 hover:text-white'
+          }`}
+          title="Dislike"
+        >
+          <ThumbsDown className={`size-3.5 ${userVote === 'dislike' ? 'fill-current' : ''}`} />
+          <span className="tabular-nums">{formatMetricCount(dislikes)}</span>
+        </button>
+
+        <span className="text-white/20 select-none">|</span>
+
+        <div className="flex items-center gap-1 px-1 text-xs font-medium text-white/60" title={`${views.toLocaleString()} views`}>
+          <Eye className="size-3.5 text-white/50" />
+          <span className="tabular-nums">{formatMetricCount(views)}</span>
+        </div>
+      </div>
+    )
+  }
+
+  // ── Default Showcase Variant (Photo detail page & Main Viewers) ─────
+  return (
+    <div
+      className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card/60 p-3 sm:px-4 sm:py-3 backdrop-blur-md shadow-sm ${className}`}
+    >
+      {/* Left: Like & Dislike Segmented Controller */}
+      <div className="flex items-center gap-1 rounded-xl bg-muted/50 p-1 border border-border/40">
+        {/* Like Button */}
+        <button
+          type="button"
+          onClick={() => handleVote('like')}
+          aria-label={`Like photo (${likes} likes)`}
+          className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 ${
+            userVote === 'like'
+              ? 'bg-emerald-500 text-white shadow-sm font-bold'
+              : 'text-foreground/80 hover:bg-muted hover:text-foreground'
+          }`}
+        >
+          <ThumbsUp className={`size-4 ${userVote === 'like' ? 'fill-current text-white' : 'text-emerald-500'}`} />
+          <span className="tabular-nums">{formatMetricCount(likes)}</span>
+          <span className="hidden sm:inline font-normal opacity-80">Like</span>
+        </button>
+
+        <div className="h-4 w-px bg-border/60 mx-0.5" />
+
+        {/* Dislike Button */}
+        <button
+          type="button"
+          onClick={() => handleVote('dislike')}
+          aria-label={`Dislike photo (${dislikes} dislikes)`}
+          className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 ${
+            userVote === 'dislike'
+              ? 'bg-rose-500 text-white shadow-sm font-bold'
+              : 'text-foreground/80 hover:bg-muted hover:text-foreground'
+          }`}
+        >
+          <ThumbsDown className={`size-4 ${userVote === 'dislike' ? 'fill-current text-white' : 'text-rose-500'}`} />
+          <span className="tabular-nums">{formatMetricCount(dislikes)}</span>
+        </button>
+      </div>
+
+      {/* Right: Total Views pill */}
+      <div
+        className="flex items-center gap-2 rounded-xl bg-muted/40 px-3.5 py-1.5 border border-border/40 text-xs sm:text-sm font-medium text-muted-foreground"
+        title={`${views.toLocaleString()} Total Views`}
+      >
+        <Eye className="size-4 text-primary" />
+        <span className="tabular-nums font-bold text-foreground">
+          {views.toLocaleString()}
+        </span>
+        <span className="text-muted-foreground text-xs">views</span>
+      </div>
+    </div>
+  )
+}

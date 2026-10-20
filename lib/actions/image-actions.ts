@@ -482,6 +482,207 @@ export async function toggleFavorite(imageId: string) {
   }
 }
 
+/**
+ * Toggle like or dislike reaction on an image. Supports both authenticated users
+ * (stored in DB + synced) and guests (with local vote delta support).
+ */
+export async function toggleReaction(
+  imageId: string,
+  reaction: 'like' | 'dislike',
+  clientPreviousVote?: 'like' | 'dislike' | null
+) {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (user) {
+      // 1. Try atomic RPC first
+      const { data, error } = await supabase.rpc('toggle_image_reaction', {
+        p_image_id: imageId,
+        p_reaction: reaction,
+        p_user_id: user.id,
+      })
+
+      if (!error && data && data.success) {
+        revalidatePath('/')
+        revalidatePath(`/photo/${imageId}`)
+        return {
+          success: true,
+          reaction: data.reaction as 'like' | 'dislike' | null,
+          likesCount: (data.likes_count ?? 0) as number,
+          dislikesCount: (data.dislikes_count ?? 0) as number,
+        }
+      }
+
+      // 2. Fallback using admin client if RPC is not installed
+      const supabaseAdmin = await createAdminClient()
+
+      let existingReaction: 'like' | 'dislike' | null = null
+      try {
+        const { data: existingRow } = await supabaseAdmin
+          .from('image_reactions')
+          .select('reaction')
+          .eq('user_id', user.id)
+          .eq('image_id', imageId)
+          .maybeSingle()
+
+        if (existingRow) {
+          existingReaction = existingRow.reaction as 'like' | 'dislike'
+        }
+      } catch {
+        // Table not created yet
+      }
+
+      const { data: currentImage } = await supabaseAdmin
+        .from('images')
+        .select('favorites_count, dislikes_count')
+        .eq('id', imageId)
+        .single()
+
+      let likes = currentImage?.favorites_count ?? 0
+      let dislikes = (currentImage as any)?.dislikes_count ?? 0
+      let nextReaction: 'like' | 'dislike' | null = null
+
+      if (existingReaction === reaction) {
+        // Toggle off
+        nextReaction = null
+        if (reaction === 'like') likes = Math.max(0, likes - 1)
+        else dislikes = Math.max(0, dislikes - 1)
+
+        try {
+          await supabaseAdmin
+            .from('image_reactions')
+            .delete()
+            .eq('user_id', user.id)
+            .eq('image_id', imageId)
+        } catch {}
+      } else if (existingReaction) {
+        // Switching reaction
+        nextReaction = reaction
+        if (reaction === 'like') {
+          likes += 1
+          dislikes = Math.max(0, dislikes - 1)
+        } else {
+          dislikes += 1
+          likes = Math.max(0, likes - 1)
+        }
+
+        try {
+          await supabaseAdmin
+            .from('image_reactions')
+            .update({ reaction, created_at: new Date().toISOString() })
+            .eq('user_id', user.id)
+            .eq('image_id', imageId)
+        } catch {}
+      } else {
+        // New reaction
+        nextReaction = reaction
+        if (reaction === 'like') likes += 1
+        else dislikes += 1
+
+        try {
+          await supabaseAdmin
+            .from('image_reactions')
+            .insert({ user_id: user.id, image_id: imageId, reaction })
+        } catch {}
+      }
+
+      try {
+        await supabaseAdmin
+          .from('images')
+          .update({ favorites_count: likes, dislikes_count: dislikes })
+          .eq('id', imageId)
+      } catch {
+        await supabaseAdmin
+          .from('images')
+          .update({ favorites_count: likes })
+          .eq('id', imageId)
+      }
+
+      revalidatePath('/')
+      revalidatePath(`/photo/${imageId}`)
+      return {
+        success: true,
+        reaction: nextReaction,
+        likesCount: likes,
+        dislikesCount: dislikes,
+      }
+    } else {
+      // Guest vote fallback
+      const supabaseAdmin = await createAdminClient()
+      const { data: currentImage } = await supabaseAdmin
+        .from('images')
+        .select('favorites_count, dislikes_count')
+        .eq('id', imageId)
+        .single()
+
+      let likes = currentImage?.favorites_count ?? 0
+      let dislikes = (currentImage as any)?.dislikes_count ?? 0
+
+      if (clientPreviousVote === reaction) {
+        // Toggling off
+        if (reaction === 'like') likes = Math.max(0, likes - 1)
+        else dislikes = Math.max(0, dislikes - 1)
+      } else if (clientPreviousVote) {
+        // Switching
+        if (reaction === 'like') {
+          likes += 1
+          dislikes = Math.max(0, dislikes - 1)
+        } else {
+          dislikes += 1
+          likes = Math.max(0, likes - 1)
+        }
+      } else {
+        // New vote
+        if (reaction === 'like') likes += 1
+        else dislikes += 1
+      }
+
+      try {
+        await supabaseAdmin
+          .from('images')
+          .update({ favorites_count: likes, dislikes_count: dislikes })
+          .eq('id', imageId)
+      } catch {
+        await supabaseAdmin
+          .from('images')
+          .update({ favorites_count: likes })
+          .eq('id', imageId)
+      }
+
+      return {
+        success: true,
+        reaction: clientPreviousVote === reaction ? null : reaction,
+        likesCount: likes,
+        dislikesCount: dislikes,
+      }
+    }
+  } catch (error: any) {
+    console.error('Failed to toggle image reaction:', error)
+    return { error: error.message }
+  }
+}
+
+export async function getUserReaction(imageId: string): Promise<'like' | 'dislike' | null> {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) return null
+
+    const { data } = await supabase
+      .from('image_reactions')
+      .select('reaction')
+      .eq('user_id', user.id)
+      .eq('image_id', imageId)
+      .maybeSingle()
+
+    return (data?.reaction as 'like' | 'dislike') ?? null
+  } catch {
+    return null
+  }
+}
+
+
 
 // ===========================================================================
 // Recommendation event actions (spec §1, §9, §10)

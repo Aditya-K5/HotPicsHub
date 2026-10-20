@@ -71,6 +71,7 @@ export interface PublicImageRow {
   is_published: boolean
   created_at: string
   favorites_count: number
+  dislikes_count?: number | null
   views?: number | null
   category: CategoryRef | CategoryRef[] | null
   model: ModelRef | ModelRef[] | null
@@ -101,6 +102,7 @@ export interface FormattedPublicImage {
   creator_slug?: string | null
   ratio: string
   favorites_count: number
+  dislikes_count?: number | null
   created_at: string
   views?: number | null
 }
@@ -130,6 +132,8 @@ export interface ModelPageImage {
   category_slug?: string
   ratio: string
   favorites_count: number
+  dislikes_count?: number | null
+  views?: number | null
 }
 
 export interface PaginatedModelImages {
@@ -228,6 +232,30 @@ export const PUBLIC_IMAGE_LIST_SELECT = `
   is_published,
   created_at,
   favorites_count,
+  dislikes_count,
+  views,
+  category:categories (id, name, slug),
+  model:models (id, name, slug),
+  celebrity:celebrities (id, name, slug),
+  creator:creators (id, name, slug)
+`
+
+export const PUBLIC_IMAGE_LIST_SELECT_LEGACY = `
+  id,
+  title,
+  alt_text,
+  description,
+  image_url,
+  cloudinary_public_id,
+  width,
+  height,
+  category_id,
+  model_id,
+  celebrity_id,
+  content_creator_id,
+  is_published,
+  created_at,
+  favorites_count,
   views,
   category:categories (id, name, slug),
   model:models (id, name, slug),
@@ -252,6 +280,7 @@ export const SEARCH_IMAGE_SELECT = `
   is_published,
   created_at,
   favorites_count,
+  dislikes_count,
   views,
   category:categories (id, name, slug),
   model:models (id, name, slug),
@@ -297,6 +326,7 @@ export function formatPublicImage(row: PublicImageRow): FormattedPublicImage {
     creator_slug: creator?.slug ?? null,
     ratio: (row.width ?? 1) >= (row.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
     favorites_count: row.favorites_count ?? 0,
+    dislikes_count: row.dislikes_count ?? 0,
     created_at: row.created_at,
     views: row.views ?? 0,
   }
@@ -353,7 +383,24 @@ export async function fetchPublishedImages(
   if (options.celebrityId) query = query.eq('celebrity_id', options.celebrityId)
   if (options.creatorId) query = query.eq('content_creator_id', options.creatorId)
 
-  const { data, error } = await query
+  let { data, error } = await query
+  if (error && error.message && error.message.includes('dislikes_count')) {
+    // Graceful fallback for environments before migration
+    let fallbackQuery = supabase
+      .from('images')
+      .select(PUBLIC_IMAGE_LIST_SELECT_LEGACY)
+      .eq('is_published', true)
+      .order('created_at', { ascending: false })
+
+    if (options.categoryId) fallbackQuery = fallbackQuery.eq('category_id', options.categoryId)
+    if (options.modelId) fallbackQuery = fallbackQuery.eq('model_id', options.modelId)
+    if (options.celebrityId) fallbackQuery = fallbackQuery.eq('celebrity_id', options.celebrityId)
+    if (options.creatorId) fallbackQuery = fallbackQuery.eq('content_creator_id', options.creatorId)
+
+    const fallbackRes = await fallbackQuery
+    data = fallbackRes.data as any
+    error = fallbackRes.error
+  }
   if (error) throw new Error(`Failed to load published images: ${error.message}`)
   return (data ?? []) as PublicImageRow[]
 }
@@ -664,6 +711,8 @@ export interface ImageDetailData {
   height: number | null
   created_at: string
   favorites_count: number
+  dislikes_count?: number
+  views?: number
   category: { id: string; name: string; slug: string } | null
   model: { id: string; name: string; slug: string } | null
   celebrity?: { id: string; name: string; slug: string } | null
@@ -675,7 +724,7 @@ export interface ImageDetailData {
 
 export async function fetchImageDetail(id: string): Promise<ImageDetailData | null> {
   const supabase = createPublicClient()
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from('images')
     .select(`
       id,
@@ -688,6 +737,8 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
       height,
       created_at,
       favorites_count,
+      dislikes_count,
+      views,
       category:categories (id, name, slug),
       model:models (id, name, slug),
       celebrity:celebrities (id, name, slug),
@@ -697,6 +748,34 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
     .eq('id', id)
     .eq('is_published', true)
     .single()
+
+  if (error && error.message && error.message.includes('dislikes_count')) {
+    const fallbackRes = await supabase
+      .from('images')
+      .select(`
+        id,
+        title,
+        alt_text,
+        description,
+        image_url,
+        cloudinary_public_id,
+        width,
+        height,
+        created_at,
+        favorites_count,
+        views,
+        category:categories (id, name, slug),
+        model:models (id, name, slug),
+        celebrity:celebrities (id, name, slug),
+        creator:creators (id, name, slug),
+        image_tags (tag:tags (id, name, slug))
+      `)
+      .eq('id', id)
+      .eq('is_published', true)
+      .single()
+    data = fallbackRes.data as any
+    error = fallbackRes.error
+  }
 
   if (error) {
     if (error.code === 'PGRST116') return null
@@ -749,6 +828,8 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
     height: data.height,
     created_at: data.created_at,
     favorites_count: data.favorites_count ?? 0,
+    dislikes_count: (data as any).dislikes_count ?? 0,
+    views: (data as any).views ?? 0,
     category,
     model,
     celebrity,

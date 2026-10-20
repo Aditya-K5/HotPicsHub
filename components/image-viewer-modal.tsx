@@ -4,6 +4,9 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import {
   X,
   Heart,
+  ThumbsUp,
+  ThumbsDown,
+  Eye,
   Download,
   Share2,
   Copy,
@@ -18,6 +21,8 @@ import {
 import { CldImage } from '@/components/ui/cld-image'
 import { DotsRing } from '@/components/dots-ring'
 import { formatFavoriteCount } from '@/components/favorite-count-badge'
+import { formatMetricCount } from '@/lib/hooks/use-image-reactions'
+import { toggleReaction } from '@/lib/actions/image-actions'
 import { toast } from 'sonner'
 import { useRelatedImages } from '@/lib/queries'
 import { BackToTop } from '@/components/back-to-top'
@@ -33,6 +38,8 @@ export type ViewerImage = {
   width?: number
   height?: number
   favorites_count?: number
+  dislikes_count?: number
+  views?: number
   /** Category slug for linking to the category page */
   category_slug?: string
   /** Model (pornstar) name + slug for linking to the model page */
@@ -147,6 +154,91 @@ export function ImageViewerModal({
   const favoriteCount = image
     ? favoriteCounts?.[image.id] ?? image.favorites_count ?? 0
     : 0
+
+  // Reaction & Views state
+  const [localDislikes, setLocalDislikes] = useState<Record<string, number>>({})
+  const [localLikes, setLocalLikes] = useState<Record<string, number>>({})
+  const [userVotes, setUserVotes] = useState<Record<string, 'like' | 'dislike'>>({})
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('hotpicshub_reactions_v1')
+      if (raw) setUserVotes(JSON.parse(raw))
+    } catch {}
+  }, [])
+
+  const currentLikes = image
+    ? localLikes[image.id] ?? (favoriteCounts?.[image.id] ?? image.favorites_count ?? 0)
+    : 0
+  const currentDislikes = image
+    ? localDislikes[image.id] ?? (image.dislikes_count ?? 0)
+    : 0
+  const viewsCount = image ? (image.views ?? 0) : 0
+  const userVote = image
+    ? userVotes[image.id] ?? (favorites.includes(image.id) ? 'like' : null)
+    : null
+
+  const handleLike = useCallback(() => {
+    if (!image) return
+    const isRemoving = userVote === 'like'
+    const nextVote = isRemoving ? null : 'like'
+
+    setUserVotes((prev) => {
+      const next = { ...prev }
+      if (nextVote) next[image.id] = nextVote
+      else delete next[image.id]
+      try {
+        localStorage.setItem('hotpicshub_reactions_v1', JSON.stringify(next))
+      } catch {}
+      return next
+    })
+
+    setLocalLikes((prev) => ({
+      ...prev,
+      [image.id]: Math.max(0, currentLikes + (isRemoving ? -1 : 1)),
+    }))
+    if (userVote === 'dislike') {
+      setLocalDislikes((prev) => ({
+        ...prev,
+        [image.id]: Math.max(0, currentDislikes - 1),
+      }))
+    }
+
+    onToggleFavorite(image.id)
+    toggleReaction(image.id, 'like', userVote)
+  }, [image, userVote, currentLikes, currentDislikes, onToggleFavorite])
+
+  const handleDislike = useCallback(() => {
+    if (!image) return
+    const isRemoving = userVote === 'dislike'
+    const nextVote = isRemoving ? null : 'dislike'
+
+    setUserVotes((prev) => {
+      const next = { ...prev }
+      if (nextVote) next[image.id] = nextVote
+      else delete next[image.id]
+      try {
+        localStorage.setItem('hotpicshub_reactions_v1', JSON.stringify(next))
+      } catch {}
+      return next
+    })
+
+    setLocalDislikes((prev) => ({
+      ...prev,
+      [image.id]: Math.max(0, currentDislikes + (isRemoving ? -1 : 1)),
+    }))
+    if (userVote === 'like') {
+      setLocalLikes((prev) => ({
+        ...prev,
+        [image.id]: Math.max(0, currentLikes - 1),
+      }))
+      if (favorites.includes(image.id)) {
+        onToggleFavorite(image.id)
+      }
+    }
+
+    toggleReaction(image.id, 'dislike', userVote)
+  }, [image, userVote, currentLikes, currentDislikes, favorites, onToggleFavorite])
 
   // Resolve position within the visual order (for counter + boundary detection)
   const visualPos = visualOrder
@@ -464,27 +556,74 @@ export function ImageViewerModal({
   // desktop Instagram-style vertical rail on the left of the image.
   const actionButtons = (rail: boolean) => (
     <>
-      {/* Favorite */}
-      <button
-        onClick={() => onToggleFavorite(image.id)}
-        className="grid size-11 place-items-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-white"
-        aria-label="Favorite"
-      >
-        <Heart
-          className={`size-5 ${favorites.includes(image.id) ? 'fill-current text-rose-400' : ''}`}
-        />
-      </button>
-      {/* Favorite counter */}
-      {favoriteCount > 0 && (
-        <span
-          className={`select-none text-xs font-medium text-white/70 tabular-nums ${
-            rail ? '-mt-1' : 'mr-1 -ml-1 pr-1'
+      {/* Like (Heart / ThumbsUp) */}
+      <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
+        <button
+          onClick={handleLike}
+          className={`grid size-11 place-items-center rounded-full transition active:scale-95 ${
+            userVote === 'like'
+              ? 'text-rose-400 bg-rose-500/20 shadow-sm'
+              : 'text-white/90 hover:bg-white/10 hover:text-white'
           }`}
-          aria-label={`${favoriteCount} ${favoriteCount === 1 ? 'favorite' : 'favorites'}`}
+          aria-label="Like photo"
+          title="Like"
         >
-          {formatFavoriteCount(favoriteCount)}
+          <Heart
+            className={`size-5 ${userVote === 'like' ? 'fill-current text-rose-400' : ''}`}
+          />
+        </button>
+        {currentLikes > 0 && (
+          <span
+            className={`select-none text-xs font-medium text-white/70 tabular-nums ${
+              rail ? '-mt-1' : 'mr-1 -ml-1 pr-1'
+            }`}
+            aria-label={`${currentLikes} likes`}
+          >
+            {formatMetricCount(currentLikes)}
+          </span>
+        )}
+      </div>
+
+      {/* Dislike (ThumbsDown) */}
+      <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
+        <button
+          onClick={handleDislike}
+          className={`grid size-11 place-items-center rounded-full transition active:scale-95 ${
+            userVote === 'dislike'
+              ? 'text-rose-400 bg-rose-500/20 shadow-sm'
+              : 'text-white/70 hover:bg-white/10 hover:text-white'
+          }`}
+          aria-label="Dislike photo"
+          title="Dislike"
+        >
+          <ThumbsDown
+            className={`size-4.5 ${userVote === 'dislike' ? 'fill-current text-rose-400' : ''}`}
+          />
+        </button>
+        {currentDislikes > 0 && (
+          <span
+            className={`select-none text-xs font-medium text-white/70 tabular-nums ${
+              rail ? '-mt-1' : 'mr-1 -ml-1 pr-1'
+            }`}
+            aria-label={`${currentDislikes} dislikes`}
+          >
+            {formatMetricCount(currentDislikes)}
+          </span>
+        )}
+      </div>
+
+      {/* Views Indicator */}
+      <div
+        className={`flex items-center ${rail ? 'flex-col py-1 border-t border-white/10 mt-1' : 'gap-1 px-1 text-white/50'} select-none`}
+        title={`${viewsCount.toLocaleString()} Total Views`}
+      >
+        <div className="grid size-7 place-items-center text-white/50">
+          <Eye className="size-3.5" />
+        </div>
+        <span className="text-[10px] font-medium tabular-nums text-white/60 -mt-1">
+          {formatMetricCount(viewsCount)}
         </span>
-      )}
+      </div>
 
       {/* Download */}
       <button
@@ -685,9 +824,28 @@ export function ImageViewerModal({
           {/* Title + category/model overlay (replaces the old bottom info panel) */}
           <div className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-3 pt-10 md:px-6 transition-opacity duration-200 ${isPinching ? 'opacity-0' : 'opacity-100'}`}>
             <div className="flex items-end justify-between gap-3">
-              <h2 className="min-w-0 line-clamp-2 md:truncate text-sm font-semibold text-white">
-                {image.title}
-              </h2>
+              <div className="min-w-0">
+                <h2 className="line-clamp-2 md:truncate text-sm font-semibold text-white">
+                  {image.title}
+                </h2>
+                {/* Stats badge showing Total Views, Likes, and Dislikes */}
+                <div className="flex items-center gap-2 mt-1 text-[11px] font-medium text-white/75">
+                  <span className="flex items-center gap-1 text-white/90">
+                    <Eye className="size-3 text-white/60" />
+                    <span>{formatMetricCount(viewsCount)} views</span>
+                  </span>
+                  <span className="text-white/30">•</span>
+                  <span className="flex items-center gap-1 text-emerald-400">
+                    <ThumbsUp className="size-3" />
+                    <span>{formatMetricCount(currentLikes)}</span>
+                  </span>
+                  <span className="text-white/30">•</span>
+                  <span className="flex items-center gap-1 text-rose-400">
+                    <ThumbsDown className="size-3" />
+                    <span>{formatMetricCount(currentDislikes)}</span>
+                  </span>
+                </div>
+              </div>
               <div className="pointer-events-auto flex shrink-0 items-center gap-2">
                 {image.celebrity_name && image.celebrity_slug && (
                   <a

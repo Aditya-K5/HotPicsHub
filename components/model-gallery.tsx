@@ -23,6 +23,8 @@ export type GalleryImage = {
   width?: number
   height?: number
   favorites_count?: number
+  dislikes_count?: number
+  views?: number
   category_slug?: string
   model_name?: string
   model_slug?: string
@@ -295,9 +297,11 @@ export function ModelGallery({
                   >
                     <Heart className={`size-4 ${favorites.includes(image.id) ? 'fill-current' : ''}`} />
                   </button>
-                  {/* Instagram-style favorite counter */}
+                  {/* Instagram-style favorite and stats counter */}
                   <FavoriteCountBadge
                     count={favoriteCounts[image.id] ?? 0}
+                    views={image.views}
+                    dislikes={image.dislikes_count}
                     className="absolute bottom-3 left-3"
                   />
                 </article>

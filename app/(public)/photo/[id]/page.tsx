@@ -15,10 +15,14 @@ import {
   Hash,
   User,
   Folder,
+  Eye,
+  ThumbsUp,
+  ThumbsDown,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { PhotoShareButton } from '@/components/photo-share-button'
+import { PhotoEngagementBar } from '@/components/photo-engagement-bar'
 
 export const revalidate = 3600 // ISR: re-render at most every hour for optimal crawl speed
 
@@ -373,6 +377,16 @@ export default async function PhotoDetailPage({ params }: Props) {
                   </a>
                 </div>
               </div>
+
+              {/* Interactive Engagement Bar: Views, Likes, Dislikes */}
+              <PhotoEngagementBar
+                imageId={image.id}
+                initialLikes={image.favorites_count ?? 0}
+                initialDislikes={image.dislikes_count ?? 0}
+                initialViews={image.views ?? 0}
+                autoIncrementView={true}
+                className="w-full mt-3.5"
+              />
             </div>
 
             {/* Right: Meta, Model, Category, Tags Information */}
@@ -458,6 +472,33 @@ export default async function PhotoDetailPage({ params }: Props) {
                       </span>
                     </div>
                   )}
+
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-muted-foreground">
+                      <Eye className="size-3.5" /> Total Views:
+                    </span>
+                    <span className="font-semibold text-foreground tabular-nums">
+                      {(image.views ?? 0).toLocaleString()}
+                    </span>
+                  </div>
+
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-emerald-500">
+                      <ThumbsUp className="size-3.5" /> Likes:
+                    </span>
+                    <span className="font-semibold text-foreground tabular-nums">
+                      {(image.favorites_count ?? 0).toLocaleString()}
+                    </span>
+                  </div>
+
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-rose-500">
+                      <ThumbsDown className="size-3.5" /> Dislikes:
+                    </span>
+                    <span className="font-semibold text-foreground tabular-nums">
+                      {(image.dislikes_count ?? 0).toLocaleString()}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Tags associated with this image */}

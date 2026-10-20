@@ -33,6 +33,7 @@ export type UserUploadItem = {
   height?: number | null
   views: number
   favorites_count: number
+  dislikes_count?: number
   is_published: boolean
   created_at: string
   category?: { id: string; name: string; slug: string } | null
@@ -159,6 +160,7 @@ export async function getUserUploads(
       height: row.height,
       views: row.views || 0,
       favorites_count: row.favorites_count || 0,
+      dislikes_count: (row as any).dislikes_count || 0,
       is_published: row.is_published,
       created_at: row.created_at,
       category: unwrapJoin(row.category) as any,
