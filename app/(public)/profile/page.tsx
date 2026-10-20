@@ -5,16 +5,26 @@ import { isUserAdmin } from '@/lib/auth-admin'
 import { ExploreApp } from '@/components/explore-app'
 import { ProfileView } from '@/components/profile-view'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
-import { getUserProfile, getUserUploads } from '@/lib/actions/profile-actions'
+import { getUserProfile, getUserUploads, getUserLikedImages, getUserSavedImages } from '@/lib/actions/profile-actions'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'My Profile & Uploads | HotPicsHub',
-  description: 'Manage your profile and track your uploaded adult photos on HotPicsHub.',
+  title: 'My Profile & Activity | HotPicsHub',
+  description: 'Manage your profile, track your uploaded photos, and review your liked and saved photos on HotPicsHub.',
   robots: { index: false, follow: false },
 }
 
-export default async function ProfilePage() {
+type ProfilePageProps = {
+  searchParams?: Promise<{ tab?: string; sub?: string }>
+}
+
+export default async function ProfilePage({ searchParams }: ProfilePageProps) {
+  const resolvedSearchParams = searchParams ? await searchParams : {}
+  const tab = resolvedSearchParams.tab === 'activity' || resolvedSearchParams.tab === 'settings' 
+    ? resolvedSearchParams.tab 
+    : 'uploads'
+  const sub = resolvedSearchParams.sub === 'saved' ? 'saved' : 'liked'
+
   const supabase = await createClient()
 
   const [{ data: userResp }, categories] = await Promise.all([
@@ -29,10 +39,17 @@ export default async function ProfilePage() {
 
   const isAdmin = isUserAdmin(user)
 
-  // Fetch current user's profile data and uploads
-  const [{ data: profile, error: profileErr }, { images: uploads }] = await Promise.all([
+  // Fetch current user's profile data, uploads, liked photos, and saved photos in parallel
+  const [
+    { data: profile, error: profileErr },
+    { images: uploads },
+    { images: likedImages },
+    { images: savedImages },
+  ] = await Promise.all([
     getUserProfile(user.id),
     getUserUploads(user.id, 1, 60),
+    getUserLikedImages(user.id, 1, 60),
+    getUserSavedImages(user.id, 1, 60),
   ])
 
   if (!profile || profileErr) {
@@ -53,7 +70,14 @@ export default async function ProfilePage() {
           ]}
         />
 
-        <ProfileView profile={profile} initialUploads={uploads} />
+        <ProfileView
+          profile={profile}
+          initialUploads={uploads}
+          initialLikedImages={likedImages}
+          initialSavedImages={savedImages}
+          initialTab={tab}
+          initialSubTab={sub}
+        />
       </div>
     </ExploreApp>
   )

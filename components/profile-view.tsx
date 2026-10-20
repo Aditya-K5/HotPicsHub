@@ -17,26 +17,46 @@ import {
   Loader2,
   Folder,
   Image as ImageIcon,
+  Bookmark,
+  Activity,
+  Compass,
 } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { toast } from 'sonner'
+import { toggleReaction, toggleFavorite } from '@/lib/actions/image-actions'
 
 import {
   deleteUserImage,
   updateUserProfile,
   type UserProfileData,
   type UserUploadItem,
+  type UserActivityItem,
 } from '@/lib/actions/profile-actions'
 
 interface ProfileViewProps {
   profile: UserProfileData
   initialUploads: UserUploadItem[]
+  initialLikedImages?: UserActivityItem[]
+  initialSavedImages?: UserActivityItem[]
+  initialTab?: 'uploads' | 'activity' | 'settings'
+  initialSubTab?: 'liked' | 'saved'
 }
 
-export function ProfileView({ profile, initialUploads }: ProfileViewProps) {
+export function ProfileView({
+  profile,
+  initialUploads,
+  initialLikedImages = [],
+  initialSavedImages = [],
+  initialTab = 'uploads',
+  initialSubTab = 'liked',
+}: ProfileViewProps) {
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState<'uploads' | 'settings'>('uploads')
+  const [activeTab, setActiveTab] = useState<'uploads' | 'activity' | 'settings'>(initialTab)
+  const [activitySubTab, setActivitySubTab] = useState<'liked' | 'saved'>(initialSubTab)
   const [uploads, setUploads] = useState<UserUploadItem[]>(initialUploads)
+  const [likedImages, setLikedImages] = useState<UserActivityItem[]>(initialLikedImages)
+  const [savedImages, setSavedImages] = useState<UserActivityItem[]>(initialSavedImages)
+  const [actionInProgressId, setActionInProgressId] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
   // Settings form state
@@ -45,6 +65,50 @@ export function ProfileView({ profile, initialUploads }: ProfileViewProps) {
   const [savingSettings, setSavingSettings] = useState(false)
 
   const isOwner = profile.isOwner
+
+  const handleUnlike = async (image: UserActivityItem) => {
+    setActionInProgressId(image.id)
+    // Optimistic removal from liked list
+    setLikedImages((prev) => prev.filter((img) => img.id !== image.id))
+
+    // Keep localStorage cache in sync
+    try {
+      const raw = localStorage.getItem('hotpicshub_reactions_v1')
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        delete parsed[image.id]
+        localStorage.setItem('hotpicshub_reactions_v1', JSON.stringify(parsed))
+      }
+    } catch {}
+
+    const res = await toggleReaction(image.id, 'like', 'like')
+    setActionInProgressId(null)
+
+    if (res.error) {
+      setLikedImages((prev) => [image, ...prev])
+      toast.error('Failed to remove like: ' + res.error)
+    } else {
+      toast.success('Removed from liked photos')
+      router.refresh()
+    }
+  }
+
+  const handleUnsave = async (image: UserActivityItem) => {
+    setActionInProgressId(image.id)
+    // Optimistic removal from saved list
+    setSavedImages((prev) => prev.filter((img) => img.id !== image.id))
+
+    const res = await toggleFavorite(image.id)
+    setActionInProgressId(null)
+
+    if (res.error) {
+      setSavedImages((prev) => [image, ...prev])
+      toast.error('Failed to remove save: ' + res.error)
+    } else {
+      toast.success('Removed from saved photos')
+      router.refresh()
+    }
+  }
 
   const handleDelete = async (image: UserUploadItem) => {
     if (!confirm(`Are you sure you want to delete "${image.title}"? This cannot be undone.`)) {
@@ -182,26 +246,42 @@ export function ProfileView({ profile, initialUploads }: ProfileViewProps) {
 
       {/* Navigation Tabs (Only for owner) */}
       {isOwner && (
-        <div className="flex items-center gap-2 border-b border-border/60 pb-1">
+        <div className="flex items-center gap-2 border-b border-border/60 pb-1 overflow-x-auto scrollbar-none">
           <button
+            type="button"
             onClick={() => setActiveTab('uploads')}
-            className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+            className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 ${
               activeTab === 'uploads'
-                ? 'bg-muted text-foreground'
+                ? 'bg-muted text-foreground shadow-sm'
                 : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
             }`}
           >
-            My Uploads ({uploads.length})
+            <Upload className="size-4" />
+            <span>My Uploads ({uploads.length})</span>
           </button>
           <button
-            onClick={() => setActiveTab('settings')}
-            className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-              activeTab === 'settings'
-                ? 'bg-muted text-foreground'
+            type="button"
+            onClick={() => setActiveTab('activity')}
+            className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 ${
+              activeTab === 'activity'
+                ? 'bg-muted text-foreground shadow-sm'
                 : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
             }`}
           >
-            Profile Settings
+            <Activity className="size-4 text-primary" />
+            <span>My Activity ({likedImages.length + savedImages.length})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('settings')}
+            className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 ${
+              activeTab === 'settings'
+                ? 'bg-muted text-foreground shadow-sm'
+                : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+            }`}
+          >
+            <Edit3 className="size-4" />
+            <span>Profile Settings</span>
           </button>
         </div>
       )}
@@ -341,6 +421,139 @@ export function ProfileView({ profile, initialUploads }: ProfileViewProps) {
         </div>
       )}
 
+      {/* Tab: My Activity (Liked & Saved Photos) */}
+      {isOwner && activeTab === 'activity' && (
+        <div className="flex flex-col gap-6 w-full">
+          {/* Sub-header & Sub-tabs */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-card border border-border shadow-sm">
+            <div className="flex flex-col gap-1">
+              <h2 className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
+                <Activity className="size-5 text-primary" />
+                My Activity
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Review and manage all the photos you&apos;ve liked and saved across HotPicsHub.
+              </p>
+            </div>
+
+            {/* Sub-tab pills */}
+            <div className="inline-flex items-center p-1 rounded-xl bg-muted/70 border border-border/50 shrink-0 self-start sm:self-auto shadow-inner">
+              <button
+                type="button"
+                onClick={() => setActivitySubTab('liked')}
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  activitySubTab === 'liked'
+                    ? 'bg-background text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <Heart className={`size-3.5 ${activitySubTab === 'liked' ? 'fill-rose-500 text-rose-500' : ''}`} />
+                <span>Liked Photos</span>
+                <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] bg-muted/80 font-bold">
+                  {likedImages.length}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActivitySubTab('saved')}
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  activitySubTab === 'saved'
+                    ? 'bg-background text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <Bookmark className={`size-3.5 ${activitySubTab === 'saved' ? 'fill-amber-500 text-amber-500' : ''}`} />
+                <span>Saved Photos</span>
+                <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] bg-muted/80 font-bold">
+                  {savedImages.length}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Sub-tab: Liked Photos */}
+          {activitySubTab === 'liked' && (
+            <div>
+              {likedImages.length === 0 ? (
+                <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-border bg-card">
+                  <div className="size-14 rounded-2xl bg-rose-500/10 text-rose-500 grid place-items-center mb-3.5 shadow-sm">
+                    <Heart className="size-6 fill-rose-500/30" />
+                  </div>
+                  <h3 className="text-base font-bold tracking-tight text-foreground mb-1">
+                    No liked photos yet
+                  </h3>
+                  <p className="text-xs text-muted-foreground max-w-sm mb-5 leading-relaxed">
+                    Whenever you like photos while exploring the gallery, they will be saved here so you can easily revisit them anytime.
+                  </p>
+                  <Link
+                    href="/"
+                    className={buttonVariants({
+                      variant: 'default',
+                      className: 'rounded-xl h-9 bg-primary text-primary-foreground font-semibold px-5 flex items-center justify-center shadow-md',
+                    })}
+                  >
+                    <Compass className="size-4 mr-1.5" /> Explore Gallery
+                  </Link>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+                  {likedImages.map((img) => (
+                    <ActivityCard
+                      key={`liked-${img.id}`}
+                      image={img}
+                      type="liked"
+                      isLoading={actionInProgressId === img.id}
+                      onRemove={() => handleUnlike(img)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Sub-tab: Saved Photos */}
+          {activitySubTab === 'saved' && (
+            <div>
+              {savedImages.length === 0 ? (
+                <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-border bg-card">
+                  <div className="size-14 rounded-2xl bg-amber-500/10 text-amber-500 grid place-items-center mb-3.5 shadow-sm">
+                    <Bookmark className="size-6 fill-amber-500/30" />
+                  </div>
+                  <h3 className="text-base font-bold tracking-tight text-foreground mb-1">
+                    No saved photos yet
+                  </h3>
+                  <p className="text-xs text-muted-foreground max-w-sm mb-5 leading-relaxed">
+                    Bookmark photos you want to keep in your private collection. Saved photos stay organized and readily accessible here.
+                  </p>
+                  <Link
+                    href="/"
+                    className={buttonVariants({
+                      variant: 'default',
+                      className: 'rounded-xl h-9 bg-primary text-primary-foreground font-semibold px-5 flex items-center justify-center shadow-md',
+                    })}
+                  >
+                    <Compass className="size-4 mr-1.5" /> Explore Gallery
+                  </Link>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+                  {savedImages.map((img) => (
+                    <ActivityCard
+                      key={`saved-${img.id}`}
+                      image={img}
+                      type="saved"
+                      isLoading={actionInProgressId === img.id}
+                      onRemove={() => handleUnsave(img)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Tab: Settings */}
       {isOwner && activeTab === 'settings' && (
         <div className="max-w-xl rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
@@ -397,3 +610,112 @@ export function ProfileView({ profile, initialUploads }: ProfileViewProps) {
     </div>
   )
 }
+
+interface ActivityCardProps {
+  image: UserActivityItem
+  type: 'liked' | 'saved'
+  isLoading: boolean
+  onRemove: () => void
+}
+
+function ActivityCard({ image, type, isLoading, onRemove }: ActivityCardProps) {
+  return (
+    <div className="group relative flex flex-col rounded-2xl overflow-hidden bg-card border border-border shadow-sm transition-all duration-200 hover:shadow-md hover:border-foreground/20">
+      {/* Thumbnail */}
+      <Link href={`/photo/${image.id}`} className="relative aspect-[3/4] w-full bg-black overflow-hidden block">
+        <img
+          src={image.image_url}
+          alt={image.title}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+        />
+
+        {/* Activity Tag Badge (Top Left) */}
+        <div className="absolute top-2 left-2 z-10 pointer-events-none">
+          {type === 'liked' ? (
+            <span className="inline-flex items-center gap-1 rounded-md bg-rose-950/80 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-rose-300 border border-rose-500/40 shadow-sm">
+              <Heart className="size-2.5 fill-rose-400 text-rose-400" />
+              Liked
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 rounded-md bg-amber-950/80 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-500/40 shadow-sm">
+              <Bookmark className="size-2.5 fill-amber-400 text-amber-400" />
+              Saved
+            </span>
+          )}
+        </div>
+
+        {/* View, Like & Dislike stats overlay */}
+        <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-semibold text-white/90 drop-shadow-md pointer-events-none">
+          <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm" title={`${image.views} views`}>
+            <Eye className="size-3" /> {image.views.toLocaleString()}
+          </span>
+          <div className="flex items-center gap-1">
+            <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-rose-300" title={`${image.favorites_count} likes`}>
+              <Heart className="size-3 fill-current text-rose-400" /> {image.favorites_count.toLocaleString()}
+            </span>
+            {(image.dislikes_count ?? 0) > 0 && (
+              <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white/70" title={`${image.dislikes_count} dislikes`}>
+                <ThumbsDown className="size-2.5 text-white/60" /> {(image.dislikes_count ?? 0).toLocaleString()}
+              </span>
+            )}
+          </div>
+        </div>
+      </Link>
+
+      {/* Card Body & Actions */}
+      <div className="p-3 flex flex-col justify-between flex-1 gap-2">
+        <div className="min-w-0">
+          <Link href={`/photo/${image.id}`} className="hover:underline">
+            <h4 className="text-xs sm:text-sm font-bold text-foreground truncate" title={image.title}>
+              {image.title}
+            </h4>
+          </Link>
+          {image.category && (
+            <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+              {image.category.name}
+            </p>
+          )}
+        </div>
+
+        {/* Action buttons */}
+        <div className="flex items-center justify-between pt-2 border-t border-border/40">
+          <Link
+            href={`/photo/${image.id}`}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
+          >
+            <ExternalLink className="size-3" /> View
+          </Link>
+
+          <button
+            type="button"
+            onClick={onRemove}
+            disabled={isLoading}
+            className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold transition ${
+              type === 'liked'
+                ? 'text-rose-500 hover:bg-rose-500/10'
+                : 'text-amber-500 hover:bg-amber-500/10'
+            }`}
+            title={type === 'liked' ? 'Remove from Liked' : 'Remove from Saved'}
+            aria-label={type === 'liked' ? `Unlike ${image.title}` : `Unsave ${image.title}`}
+          >
+            {isLoading ? (
+              <Loader2 className="size-3 animate-spin" />
+            ) : type === 'liked' ? (
+              <>
+                <Heart className="size-3 fill-rose-500" />
+                <span className="hidden sm:inline">Unlike</span>
+              </>
+            ) : (
+              <>
+                <Bookmark className="size-3 fill-amber-500" />
+                <span className="hidden sm:inline">Unsave</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+

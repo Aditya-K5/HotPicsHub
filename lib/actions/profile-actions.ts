@@ -39,6 +39,22 @@ export type UserUploadItem = {
   category?: { id: string; name: string; slug: string } | null
 }
 
+export type UserActivityItem = {
+  id: string
+  title: string
+  image_url: string
+  cloudinary_public_id?: string
+  width?: number | null
+  height?: number | null
+  views: number
+  favorites_count: number
+  dislikes_count?: number
+  is_published: boolean
+  created_at: string
+  activity_at?: string
+  category?: { id: string; name: string; slug: string } | null
+}
+
 /**
  * Fetch profile data and aggregate statistics for a given user.
  * If targetUserId is not provided, defaults to the currently authenticated user.
@@ -173,6 +189,178 @@ export async function getUserUploads(
   } catch (err: any) {
     console.error('[getUserUploads] Error:', err)
     return { images: [], total: 0, error: err?.message || 'Failed to load uploads' }
+  }
+}
+
+/**
+ * Internal helper to fetch and map images by IDs, preserving the ordered sequence
+ * and attaching activity timestamps.
+ */
+async function fetchImagesByIds(
+  supabaseAdmin: any,
+  imageIds: string[],
+  activityDateMap?: Map<string, string>
+): Promise<UserActivityItem[]> {
+  if (imageIds.length === 0) return []
+
+  const { data, error } = await supabaseAdmin
+    .from('images')
+    .select('id, title, image_url, cloudinary_public_id, width, height, views, favorites_count, dislikes_count, is_published, created_at, category:categories(id, name, slug)')
+    .in('id', imageIds)
+    .eq('is_published', true)
+
+  let rows = data
+  if (error) {
+    // Fallback if dislikes_count doesn't exist yet on remote DB
+    const { data: fallbackData } = await supabaseAdmin
+      .from('images')
+      .select('id, title, image_url, cloudinary_public_id, width, height, views, favorites_count, is_published, created_at, category:categories(id, name, slug)')
+      .in('id', imageIds)
+      .eq('is_published', true)
+    rows = fallbackData || []
+  }
+
+  if (!rows || rows.length === 0) return []
+
+  const rowMap = new Map((rows as any[]).map((r: any) => [r.id, r]))
+  const result: UserActivityItem[] = []
+
+  for (const id of imageIds) {
+    const row: any = rowMap.get(id)
+    if (row) {
+      result.push({
+        id: row.id,
+        title: row.title || 'Untitled',
+        image_url: row.image_url,
+        cloudinary_public_id: row.cloudinary_public_id,
+        width: row.width,
+        height: row.height,
+        views: row.views || 0,
+        favorites_count: row.favorites_count || 0,
+        dislikes_count: (row as any).dislikes_count || 0,
+        is_published: row.is_published,
+        created_at: row.created_at,
+        activity_at: activityDateMap?.get(id) || row.created_at,
+        category: unwrapJoin(row.category) as any,
+      })
+    }
+  }
+
+  return result
+}
+
+/**
+ * Fetch paginated liked images for a user.
+ */
+export async function getUserLikedImages(
+  targetUserId?: string,
+  page = 1,
+  limit = 48
+): Promise<{ images: UserActivityItem[]; total: number; error?: string }> {
+  try {
+    const supabase = await createClient()
+    const { data: { user: currentUser } } = await supabase.auth.getUser()
+
+    const resolvedUserId = targetUserId || currentUser?.id
+    if (!resolvedUserId) {
+      return { images: [], total: 0, error: 'User not specified' }
+    }
+
+    const supabaseAdmin = await createAdminClient()
+    const offset = (page - 1) * limit
+
+    const { data: reactionRows, count, error: reactionError } = await supabaseAdmin
+      .from('image_reactions')
+      .select('image_id, created_at', { count: 'exact' })
+      .eq('user_id', resolvedUserId)
+      .eq('reaction', 'like')
+      .order('created_at', { ascending: false })
+      .range(offset, offset + limit - 1)
+
+    if (reactionError) {
+      if (reactionError.code === '42P01' || /does not exist/i.test(reactionError.message)) {
+        return { images: [], total: 0 }
+      }
+      return { images: [], total: 0, error: reactionError.message }
+    }
+
+    if (!reactionRows || reactionRows.length === 0) {
+      return { images: [], total: 0 }
+    }
+
+    const imageIds = reactionRows.map((r: any) => r.image_id)
+    const dateMap = new Map<string, string>(reactionRows.map((r: any) => [r.image_id, r.created_at]))
+    const images = await fetchImagesByIds(supabaseAdmin, imageIds, dateMap)
+
+    return {
+      images,
+      total: count || images.length,
+    }
+  } catch (err: any) {
+    console.error('[getUserLikedImages] Error:', err)
+    return { images: [], total: 0, error: err?.message || 'Failed to load liked images' }
+  }
+}
+
+/**
+ * Fetch paginated saved (bookmarked/favorited) images for a user.
+ */
+export async function getUserSavedImages(
+  targetUserId?: string,
+  page = 1,
+  limit = 48
+): Promise<{ images: UserActivityItem[]; total: number; error?: string }> {
+  try {
+    const supabase = await createClient()
+    const { data: { user: currentUser } } = await supabase.auth.getUser()
+
+    const resolvedUserId = targetUserId || currentUser?.id
+    if (!resolvedUserId) {
+      return { images: [], total: 0, error: 'User not specified' }
+    }
+
+    const supabaseAdmin = await createAdminClient()
+    const offset = (page - 1) * limit
+
+    // Try favorites by user_id
+    let { data: favRows, count, error: favError } = await supabaseAdmin
+      .from('favorites')
+      .select('image_id, created_at', { count: 'exact' })
+      .eq('user_id', resolvedUserId)
+      .order('created_at', { ascending: false })
+      .range(offset, offset + limit - 1)
+
+    // Legacy fallback to profile_id if user_id column didn't match
+    if (favError) {
+      const { data: legacyRows, count: legacyCount, error: legacyError } = await supabaseAdmin
+        .from('favorites')
+        .select('image_id, created_at', { count: 'exact' })
+        .eq('profile_id', resolvedUserId)
+        .order('created_at', { ascending: false })
+        .range(offset, offset + limit - 1)
+
+      if (legacyError || !legacyRows || legacyRows.length === 0) {
+        return { images: [], total: 0 }
+      }
+      favRows = legacyRows
+      count = legacyCount
+    }
+
+    if (!favRows || favRows.length === 0) {
+      return { images: [], total: 0 }
+    }
+
+    const imageIds = favRows.map((r: any) => r.image_id)
+    const dateMap = new Map<string, string>(favRows.map((r: any) => [r.image_id, r.created_at]))
+    const images = await fetchImagesByIds(supabaseAdmin, imageIds, dateMap)
+
+    return {
+      images,
+      total: count || images.length,
+    }
+  } catch (err: any) {
+    console.error('[getUserSavedImages] Error:', err)
+    return { images: [], total: 0, error: err?.message || 'Failed to load saved images' }
   }
 }
 

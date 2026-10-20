@@ -4,8 +4,7 @@ import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { logout, updateDisplayName } from '@/lib/actions/auth-actions'
-import { toast } from 'sonner'
-import { Loader2, LogOut, Edit2, Check, X, Shield, User as UserIconLucide, Upload } from 'lucide-react'
+import { Loader2, LogOut, Edit2, Check, X, Shield, User as UserIconLucide, Upload, Activity } from 'lucide-react'
 
 export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean } = {}) {
   const [initial, setInitial] = useState<string | null>(null)
@@ -127,6 +126,15 @@ export function UserIcon({ isAdmin: isAdminProp = false }: { isAdmin?: boolean }
             >
               <UserIconLucide className="size-4 text-muted-foreground" />
               My Profile &amp; Uploads
+            </Link>
+
+            <Link
+              href="/profile?tab=activity"
+              onClick={() => setIsOpen(false)}
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-foreground hover:bg-muted transition"
+            >
+              <Activity className="size-4 text-primary" />
+              My Activity
             </Link>
 
             <Link
