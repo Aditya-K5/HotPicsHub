@@ -74,6 +74,16 @@ test('Gallery randomization and sorting logic', async (t) => {
         return timeB - timeA
       })
     }
+    if (sortBy === 'most_liked') {
+      return [...base].sort((a, b) => {
+        const lA = a.favorites_count ?? 0
+        const lB = b.favorites_count ?? 0
+        if (lB !== lA) return lB - lA
+        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+        return timeB - timeA
+      })
+    }
     if (sortBy === 'newest') {
       return [...base].sort((a, b) => {
         const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
@@ -104,6 +114,17 @@ test('Gallery randomization and sorting logic', async (t) => {
   await t.test('most_viewed sort orders images by views descending', () => {
     const result = sortGalleryImages(mockImages, 'most_viewed')
     assert.deepEqual(result.map((img) => img.id), ['img-2', 'img-3', 'img-1', 'img-4'])
+  })
+
+  await t.test('most_liked sort orders images by likes (favorites_count) descending', () => {
+    const imagesWithLikes: GalleryImage[] = [
+      { ...mockImages[0], favorites_count: 10 },
+      { ...mockImages[1], favorites_count: 50 },
+      { ...mockImages[2], favorites_count: 200 },
+      { ...mockImages[3], favorites_count: 0 },
+    ]
+    const result = sortGalleryImages(imagesWithLikes, 'most_liked')
+    assert.deepEqual(result.map((img) => img.id), ['img-3', 'img-2', 'img-1', 'img-4'])
   })
 
   await t.test('resolves profile link targets for model, celebrity, and creator', () => {

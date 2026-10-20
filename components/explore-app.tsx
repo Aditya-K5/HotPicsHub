@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Bookmark, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye, Film } from 'lucide-react'
+import { Search, Bookmark, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye, Film, ThumbsUp } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -33,13 +33,14 @@ import { useSearchSuggestions } from '@/lib/queries'
 
 export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; dislikes_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
 
-export type SortOption = 'default' | 'newest' | 'oldest' | 'most_viewed'
+export type SortOption = 'default' | 'newest' | 'oldest' | 'most_viewed' | 'most_liked'
 
 const SORT_LABELS: Record<SortOption, string> = {
   default: 'Default',
+  most_liked: 'Most Liked',
+  most_viewed: 'Most Viewed',
   newest: 'Newest',
   oldest: 'Oldest',
-  most_viewed: 'Most Viewed',
 }
 
 function getUrlSort(): SortOption {
@@ -47,6 +48,7 @@ function getUrlSort(): SortOption {
   const s = new URLSearchParams(window.location.search).get('sort')?.toLowerCase()
   if (s === 'oldest') return 'oldest'
   if (s === 'most_viewed' || s === 'most-viewed' || s === 'views' || s === 'popular') return 'most_viewed'
+  if (s === 'most_liked' || s === 'most-liked' || s === 'liked' || s === 'likes' || s === 'like') return 'most_liked'
   if (s === 'newest') return 'newest'
   return 'default'
 }
@@ -648,6 +650,16 @@ export function ExploreApp({
         return timeA - timeB
       })
     }
+    if (sortBy === 'most_liked') {
+      return [...base].sort((a, b) => {
+        const lA = favoriteCounts[a.id] ?? a.favorites_count ?? 0
+        const lB = favoriteCounts[b.id] ?? b.favorites_count ?? 0
+        if (lB !== lA) return lB - lA
+        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+        return timeB - timeA
+      })
+    }
     if (sortBy === 'most_viewed') {
       return [...base].sort((a, b) => {
         const vA = a.views ?? 0
@@ -675,6 +687,7 @@ export function ExploreApp({
     favorites,
     visibleImages,
     sortBy,
+    favoriteCounts,
   ])
 
   useEffect(() => {
@@ -1338,6 +1351,24 @@ export function ExploreApp({
                                 <span>Oldest</span>
                               </div>
                               {sortBy === 'oldest' && <Check className="size-3.5 text-foreground" />}
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => { handleSortChange('most_liked'); setSortOpen(false); }}
+                              className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition ${
+                                sortBy === 'most_liked'
+                                  ? 'bg-muted text-foreground'
+                                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                              }`}
+                              role="option"
+                              aria-selected={sortBy === 'most_liked'}
+                            >
+                              <div className="flex items-center gap-2">
+                                <ThumbsUp className="size-3.5 text-rose-400" />
+                                <span>Most Liked</span>
+                              </div>
+                              {sortBy === 'most_liked' && <Check className="size-3.5 text-foreground" />}
                             </button>
 
                             <button
