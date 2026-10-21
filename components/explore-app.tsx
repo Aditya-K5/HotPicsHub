@@ -150,6 +150,7 @@ const EMPTY_FAVORITES: string[] = []
 
 export function ExploreApp({
   initialImages = EMPTY_IMAGES,
+  totalCount,
   gallerySeed,
   initialCategories = EMPTY_CATEGORIES,
   initialFavorites = EMPTY_FAVORITES,
@@ -164,6 +165,7 @@ export function ExploreApp({
   children,
 }: {
   initialImages?: GalleryImage[];
+  totalCount?: number;
   gallerySeed?: string;
   initialCategories?: Array<{ id: string; name: string; slug?: string }>;
   initialFavorites?: string[];
@@ -203,6 +205,9 @@ export function ExploreApp({
   const [effectiveImages, setEffectiveImages] = useState<GalleryImage[]>(() => {
     if (typeof window !== 'undefined' && pathname === '/' && initialImages.length > 0) {
       const stored = getStoredLandingGallery()
+      if (stored?.images && stored.images.length >= initialImages.length) {
+        return stored.images
+      }
       if (stored?.imageIds && stored.imageIds.length > 0) {
         return applyStoredOrder(initialImages, stored.imageIds)
       }
@@ -762,7 +767,75 @@ export function ExploreApp({
     [renderedImages, columnCount]
   )
 
-  const hasMoreImages = visibleCount < allCurrentImages.length
+  // Track pagination from /api/images for the public feed
+  const [page, setPage] = useState(1)
+  const [hasMoreFromApi, setHasMoreFromApi] = useState(() => {
+    if (totalCount !== undefined) {
+      return initialImages.length < totalCount
+    }
+    return true
+  })
+  const [loadingMore, setLoadingMore] = useState(false)
+
+  const loadNextPage = useCallback(async () => {
+    if (loadingMore || !hasMoreFromApi) return
+    if (searchResults !== null || category || showFavorites) return
+    setLoadingMore(true)
+    try {
+      const nextPage = page + 1
+      const queryParams = new URLSearchParams({
+        page: String(nextPage),
+        limit: '24',
+      })
+      if (gallerySeed) queryParams.set('seed', gallerySeed)
+      const res = await fetch(`/api/images?${queryParams.toString()}`)
+      if (!res.ok) throw new Error('Failed to load next page')
+      const data = await res.json()
+      const newItems: GalleryImage[] = (data.images || []).map((img: any) => ({
+        id: img.id,
+        title: img.title ?? '',
+        category: img.category ?? 'Uncategorized',
+        category_slug: img.category_slug ?? undefined,
+        model_name: img.model_name ?? undefined,
+        model_slug: img.model_slug ?? undefined,
+        celebrity_name: img.celebrity_name ?? undefined,
+        celebrity_slug: img.celebrity_slug ?? undefined,
+        creator_name: img.creator_name ?? undefined,
+        creator_slug: img.creator_slug ?? undefined,
+        src: img.image_url || img.src,
+        ratio: img.ratio,
+        description: img.description ?? '',
+        width: img.width,
+        height: img.height,
+        favorites_count: img.favorites_count ?? 0,
+        dislikes_count: img.dislikes_count ?? 0,
+        views: img.views ?? 0,
+        created_at: img.created_at,
+      }))
+
+      if (newItems.length > 0) {
+        setEffectiveImages((prev) => {
+          const ids = new Set(prev.map((i) => i.id))
+          const filtered = newItems.filter((i) => !ids.has(i.id))
+          const updated = [...prev, ...filtered]
+          if (pathname === '/') {
+            saveLandingGalleryToStorage(gallerySeed, updated)
+          }
+          return updated
+        })
+        setPage(nextPage)
+      }
+      setHasMoreFromApi(data.pagination?.hasMore ?? (newItems.length === 24))
+    } catch (err) {
+      console.error('Error loading more images:', err)
+    } finally {
+      setLoadingMore(false)
+    }
+  }, [loadingMore, hasMoreFromApi, searchResults, category, showFavorites, page, gallerySeed, pathname])
+
+  const hasMoreImages =
+    visibleCount < allCurrentImages.length ||
+    (searchResults === null && !category && !showFavorites && hasMoreFromApi)
   const sentinelRef = useRef<HTMLDivElement>(null)
   const [isObserverReady, setIsObserverReady] = useState(false)
   const isLoadingBatch = useRef(false)
@@ -786,18 +859,24 @@ export function ExploreApp({
       (entries) => {
         if (entries[0]?.isIntersecting && !isLoadingBatch.current) {
           isLoadingBatch.current = true
-          setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, allCurrentImages.length))
+          setVisibleCount((prev) => {
+            const next = prev + BATCH_INCREMENT
+            if (next + BATCH_INCREMENT >= effectiveImages.length && hasMoreFromApi && !loadingMore) {
+              loadNextPage()
+            }
+            return next
+          })
           setTimeout(() => {
             isLoadingBatch.current = false
           }, 150)
         }
       },
-      { rootMargin: '180px 0px' }
+      { rootMargin: '300px 0px' }
     )
 
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [hasMoreImages, allCurrentImages.length, isObserverReady])
+  }, [hasMoreImages, allCurrentImages.length, isObserverReady, effectiveImages.length, hasMoreFromApi, loadingMore, loadNextPage])
 
 
 
@@ -1409,7 +1488,10 @@ export function ExploreApp({
                           <Loader2 className="size-3.5 animate-spin" /> Searching…
                         </span>
                       ) : (
-                        `${displayed.length} ${displayed.length === 1 ? 'image' : 'images'}`
+                        (() => {
+                          const count = !hasActiveFilters && totalCount ? totalCount : displayed.length
+                          return `${count} ${count === 1 ? 'image' : 'images'}`
+                        })()
                       )}
                     </p>
                   </div>
@@ -1454,7 +1536,7 @@ export function ExploreApp({
                     {imageColumns.map((column, columnIdx) => (
                       <div key={columnIdx} className="flex min-w-0 flex-1 flex-col">
                         {column.map(({ item: image, index: idx }) => {
-                          const isAboveTheFold = idx < 4
+                          const isAboveTheFold = idx < 2
                           const isLcp = idx === 0
                           const itemAspectRatio = image.width && image.height
                             ? `${image.width} / ${image.height}`
@@ -1513,7 +1595,8 @@ export function ExploreApp({
                                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
                                   className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
                                   priority={isLcp}
-                                  loading={isAboveTheFold ? 'eager' : 'lazy'}
+                                  loading={isLcp ? 'eager' : 'lazy'}
+                                  decoding="async"
                                   format="auto"
                                   quality="auto"
                                 />

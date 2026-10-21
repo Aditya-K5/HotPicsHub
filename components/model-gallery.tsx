@@ -241,7 +241,7 @@ export function ModelGallery({
         {imageColumns.map((column, columnIdx) => (
           <div key={columnIdx} className="flex min-w-0 flex-1 flex-col">
             {column.map(({ item: image, index: idx }) => {
-              const isAboveTheFold = idx < 4
+              const isAboveTheFold = idx < 2
               const itemAspectRatio = image.width && image.height
                 ? `${image.width} / ${image.height}`
                 : image.ratio === 'aspect-[4/3]'
@@ -281,7 +281,8 @@ export function ModelGallery({
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
                       className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
                       priority={isLcp}
-                      loading={isAboveTheFold ? 'eager' : 'lazy'}
+                      loading={isLcp ? 'eager' : 'lazy'}
+                      decoding="async"
                       format="auto"
                       quality="auto"
                     />

@@ -2,11 +2,19 @@
 
 import { CldImage as NextCldImage, type CldImageProps } from "next-cloudinary";
 
-export function CldImage(props: CldImageProps) {
+export function CldImage({
+  format = "auto",
+  quality = "auto",
+  dpr = "auto",
+  decoding = "async",
+  ...props
+}: CldImageProps) {
   return (
     <NextCldImage
-      format={props.format ?? "auto"}
-      quality={props.quality ?? "auto"}
+      format={format}
+      quality={quality}
+      dpr={dpr}
+      decoding={decoding}
       {...props}
     />
   );

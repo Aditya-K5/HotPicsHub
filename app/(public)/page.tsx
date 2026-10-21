@@ -164,7 +164,8 @@ export default async function Page() {
     <>
       <JsonLd data={websiteJsonLd} />
       <ExploreApp 
-        initialImages={formattedImages} 
+        initialImages={formattedImages.slice(0, 24)} 
+        totalCount={formattedImages.length}
         gallerySeed={gallerySeed}
         initialFavorites={favorites}
         isLoggedIn={!!user}
