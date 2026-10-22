@@ -123,26 +123,35 @@ export function Footer() {
           {/* Col 4: Quick Links & Legal */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-              Directory & Legal
+              Legal, Safety & Compliance
             </h3>
             <ul className="flex flex-col gap-2 text-xs">
               <li>
-                <Link href="/" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Home Feed
+                <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
+                  Terms of Service (18+)
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/videos"
-                  className="inline-flex items-center gap-1.5 font-medium text-amber-400 hover:text-amber-300 transition-colors"
-                >
-                  <span>HotPicsHub HD Videos</span>
-                  <span className="rounded bg-amber-600/30 border border-amber-500/40 px-1 py-[1px] text-[9px] font-bold text-amber-300">
-                    SOON
-                  </span>
+                <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
+                  Privacy Policy
                 </Link>
               </li>
               <li>
+                <Link href="/dmca" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
+                  DMCA Copyright Takedown
+                </Link>
+              </li>
+              <li>
+                <Link href="/2257" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
+                  18 U.S.C. § 2257 Compliance
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
+                  Contact Us &amp; Model Removal
+                </Link>
+              </li>
+              <li className="pt-1 border-t border-border/40">
                 <Link href="/categories" className="text-muted-foreground hover:text-foreground transition-colors">
                   Categories Directory
                 </Link>
@@ -154,7 +163,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/tags" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Tags & Themes Directory
+                  Tags &amp; Themes
                 </Link>
               </li>
               <li>
@@ -181,8 +190,9 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <div className="mt-5 text-[11px] text-muted-foreground/80 leading-relaxed border-t border-border/40 pt-3">
-              <p>All records required by 18 U.S.C. 2257 are maintained by respective content keepers. All models were at least 18 years old at the time of creation.</p>
+            <div className="mt-4 rounded-lg border border-red-500/20 bg-red-950/15 p-2.5 text-[11px] text-muted-foreground leading-relaxed">
+              <span className="font-semibold text-red-300 block mb-0.5">Strict Zero Tolerance</span>
+              No child sexual abuse material (CSAM) or under-18 photos. All depicted persons were at least 18 years old at the time of creation. Records required by 18 U.S.C. § 2257 are maintained by respective content keepers.
             </div>
           </div>
         </div>
@@ -209,8 +219,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+        {/* Bottom Bar with Legal Links */}
+        <div className="mt-8 border-t border-border/60 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <div className="flex flex-wrap items-center gap-3">
             <p>© {new Date().getFullYear()} HotPicsHub. Free HD Adult Photos &amp; Actresses Pics. All rights reserved.</p>
             <a
@@ -225,6 +235,28 @@ export function Footer() {
               </svg>
               <span>@Aditya475737905</span>
             </a>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+            <Link href="/terms" className="hover:text-foreground transition-colors">
+              Terms of Service
+            </Link>
+            <span className="text-border">•</span>
+            <Link href="/privacy" className="hover:text-foreground transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="text-border">•</span>
+            <Link href="/dmca" className="hover:text-foreground transition-colors">
+              DMCA Notice
+            </Link>
+            <span className="text-border">•</span>
+            <Link href="/2257" className="hover:text-foreground transition-colors">
+              18 U.S.C. 2257
+            </Link>
+            <span className="text-border">•</span>
+            <Link href="/contact" className="hover:text-foreground transition-colors font-medium text-foreground">
+              Contact &amp; Takedown
+            </Link>
           </div>
         </div>
       </div>
