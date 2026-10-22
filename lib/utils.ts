@@ -155,4 +155,77 @@ export function distributeIntoColumns<T>(
   return columns
 }
 
+export type MasonryState<T> = {
+  columnCount: number
+  columns: MasonryColumn<T>[]
+  heights: number[]
+  itemCount: number
+}
+
+/**
+ * Incremental masonry packing: reuses existing column assignments and heights
+ * when items are appended, avoiding full O(N) recalculation and preserving
+ * object identity for already-rendered items so React can skip virtual DOM diffing.
+ */
+export function distributeIntoColumnsIncremental<T>(
+  items: readonly T[],
+  columnCount: number,
+  measure: (item: T) => number = () => 1,
+  prevState?: MasonryState<T> | null
+): { columns: MasonryColumn<T>[]; state: MasonryState<T> } {
+  const count = Math.max(1, Math.floor(columnCount) || 1)
+
+  // Re-use previous state if column count is unchanged and new items are merely appended
+  if (
+    prevState &&
+    prevState.columnCount === count &&
+    prevState.itemCount <= items.length &&
+    prevState.columns.length === count
+  ) {
+    const columns: MasonryColumn<T>[] = prevState.columns.map((col) => [...col])
+    const heights = [...prevState.heights]
+
+    for (let index = prevState.itemCount; index < items.length; index++) {
+      const item = items[index]
+      let shortest = 0
+      for (let c = 1; c < count; c++) {
+        if (heights[c] < heights[shortest] - 1e-6) shortest = c
+      }
+      heights[shortest] += Math.max(measure(item), 0.01) + GUTTER_UNIT
+      columns[shortest].push({ item, index })
+    }
+
+    const state: MasonryState<T> = {
+      columnCount: count,
+      columns,
+      heights,
+      itemCount: items.length,
+    }
+    return { columns, state }
+  }
+
+  // Full recalculation if column count changed or items were replaced/reordered
+  const columns: MasonryColumn<T>[] = Array.from({ length: count }, () => [])
+  const heights = new Array<number>(count).fill(0)
+
+  for (let index = 0; index < items.length; index++) {
+    const item = items[index]
+    let shortest = 0
+    for (let c = 1; c < count; c++) {
+      if (heights[c] < heights[shortest] - 1e-6) shortest = c
+    }
+    heights[shortest] += Math.max(measure(item), 0.01) + GUTTER_UNIT
+    columns[shortest].push({ item, index })
+  }
+
+  const state: MasonryState<T> = {
+    columnCount: count,
+    columns,
+    heights,
+    itemCount: items.length,
+  }
+
+  return { columns, state }
+}
+
 

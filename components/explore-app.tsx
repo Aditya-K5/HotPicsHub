@@ -27,7 +27,8 @@ import {
 import { CldImage } from '@/components/ui/cld-image'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
-import { shuffleArray, distributeIntoColumns, heightRatio, applyStoredOrder } from '@/lib/utils'
+import { GalleryCard } from '@/components/gallery-card'
+import { shuffleArray, distributeIntoColumns, distributeIntoColumnsIncremental, type MasonryState, heightRatio, applyStoredOrder } from '@/lib/utils'
 import { useColumnCount } from '@/lib/hooks/use-column-count'
 import { useSearchSuggestions } from '@/lib/queries'
 
@@ -751,48 +752,76 @@ export function ExploreApp({
     return displayed
   }, [shuffledImages, displayed, sortBy, showFavorites, favorites])
 
-  // Progressive batch loading: render 24 images initially to fill full viewport, advance in 24-image batches
+  // Progressive batch loading: render 24 images initially for instant LCP, advance in 36-image chunks
   const INITIAL_BATCH_SIZE = 24
-  const BATCH_INCREMENT = 24
+  const BATCH_INCREMENT = 36
+  const PREFETCH_BUFFER_THRESHOLD = 48
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE)
 
-  // Reset visibleCount whenever the displayed collection changes (search/category/filter/shuffle)
+  // Reset visibleCount whenever the user explicitly changes filters, search, sort, or shuffle
   useEffect(() => {
     setVisibleCount(INITIAL_BATCH_SIZE)
-  }, [displayed, shuffledImages])
+  }, [category, query, showFavorites, sortBy, shuffledImages])
 
   // The slice actually rendered in the DOM
   const renderedImages = useMemo(() => {
     return allCurrentImages.slice(0, visibleCount)
   }, [allCurrentImages, visibleCount])
 
-  // Masonry packing. Every card is appended to whichever column is currently
-  // the shortest, so the wall stays continuous no matter how many pages load.
+  // Incremental masonry packing: preserves existing column assignments and element references
+  // when cards are appended, completely bypassing virtual DOM diffing on already rendered cards.
   const columnCount = useColumnCount()
-  const imageColumns = useMemo(
-    () => distributeIntoColumns(renderedImages, columnCount, heightRatio),
-    [renderedImages, columnCount]
-  )
+  const masonryStateRef = useRef<MasonryState<GalleryImage> | null>(null)
+  const prevItemsRef = useRef<GalleryImage[]>([])
 
-  // Track pagination from /api/images for the public feed
+  const imageColumns = useMemo(() => {
+    // If the image collection was reset (filters changed, sort changed, search changed),
+    // clear the incremental state to re-pack from index 0.
+    if (
+      !masonryStateRef.current ||
+      masonryStateRef.current.columnCount !== columnCount ||
+      renderedImages.length < masonryStateRef.current.itemCount ||
+      (prevItemsRef.current.length > 0 && renderedImages[0]?.id !== prevItemsRef.current[0]?.id)
+    ) {
+      masonryStateRef.current = null
+    }
+
+    const { columns, state } = distributeIntoColumnsIncremental(
+      renderedImages,
+      columnCount,
+      heightRatio,
+      masonryStateRef.current
+    )
+    masonryStateRef.current = state
+    prevItemsRef.current = renderedImages
+    return columns
+  }, [renderedImages, columnCount])
+
+  const isLandingFeed = pathname === '/'
+  // Track pagination from /api/images for the public home feed
   const [page, setPage] = useState(1)
   const [hasMoreFromApi, setHasMoreFromApi] = useState(() => {
+    if (!isLandingFeed) return false
     if (totalCount !== undefined) {
       return initialImages.length < totalCount
     }
     return true
   })
   const [loadingMore, setLoadingMore] = useState(false)
+  const fetchingRef = useRef(false)
+  const allImagesLengthRef = useRef(allCurrentImages.length)
+  allImagesLengthRef.current = allCurrentImages.length
 
   const loadNextPage = useCallback(async () => {
-    if (loadingMore || !hasMoreFromApi) return
+    if (!isLandingFeed || fetchingRef.current || !hasMoreFromApi) return
     if (searchResults !== null || category || showFavorites) return
+    fetchingRef.current = true
     setLoadingMore(true)
     try {
       const nextPage = page + 1
       const queryParams = new URLSearchParams({
         page: String(nextPage),
-        limit: '24',
+        limit: '36',
       })
       if (gallerySeed) queryParams.set('seed', gallerySeed)
       const res = await fetch(`/api/images?${queryParams.toString()}`)
@@ -834,42 +863,45 @@ export function ExploreApp({
         })
         setPage(nextPage)
       }
-      setHasMoreFromApi(data.pagination?.hasMore ?? (newItems.length === 24))
+      setHasMoreFromApi(data.pagination?.hasMore ?? (newItems.length === 36))
     } catch (err) {
       console.error('Error loading more images:', err)
     } finally {
+      fetchingRef.current = false
       setLoadingMore(false)
     }
-  }, [loadingMore, hasMoreFromApi, searchResults, category, showFavorites, page, gallerySeed, pathname])
+  }, [isLandingFeed, hasMoreFromApi, searchResults, category, showFavorites, page, gallerySeed, pathname])
 
-  // Proactive background prefetching: whenever remaining buffer falls below 36, load next API page ahead of scroll
+  // Proactive background prefetching: whenever remaining buffer falls below 48, load next API page ahead of scroll
   useEffect(() => {
-    if (searchResults !== null || category || showFavorites) return
-    if (!hasMoreFromApi || loadingMore) return
+    if (!isLandingFeed || searchResults !== null || category || showFavorites) return
+    if (!hasMoreFromApi || fetchingRef.current) return
     const remaining = effectiveImages.length - visibleCount
-    if (remaining < 36) {
+    if (remaining < PREFETCH_BUFFER_THRESHOLD) {
       loadNextPage()
     }
-  }, [visibleCount, effectiveImages.length, hasMoreFromApi, loadingMore, searchResults, category, showFavorites, loadNextPage])
-
-  // Pre-decode upcoming image assets in the background for instant display
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    const nextBatch = allCurrentImages.slice(visibleCount, visibleCount + 16)
-    for (const img of nextBatch) {
-      if (img.src) {
-        const pre = new Image()
-        pre.src = img.src
-      }
-    }
-  }, [visibleCount, allCurrentImages])
+  }, [isLandingFeed, visibleCount, effectiveImages.length, hasMoreFromApi, searchResults, category, showFavorites, loadNextPage])
 
   const hasMoreImages =
     visibleCount < allCurrentImages.length ||
-    (searchResults === null && !category && !showFavorites && hasMoreFromApi)
+    (isLandingFeed && searchResults === null && !category && !showFavorites && hasMoreFromApi)
   const sentinelRef = useRef<HTMLDivElement>(null)
 
-  // Anticipatory IntersectionObserver: triggers 1200px ahead so scroll is 100% seamless
+  // Fast auto-advance helper: safely advance visibleCount with a minimum interval
+  const lastAdvanceTimeRef = useRef(0)
+  const advanceChunk = useCallback(() => {
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now()
+    if (now - lastAdvanceTimeRef.current < 80) return
+    lastAdvanceTimeRef.current = now
+    setVisibleCount((prev) => {
+      if (prev >= allImagesLengthRef.current) return prev
+      return Math.min(prev + BATCH_INCREMENT, allImagesLengthRef.current)
+    })
+  }, [])
+
+  // Dual-trigger infinite scroll engine:
+  // 1. High-margin IntersectionObserver (1400px rootMargin)
+  // 2. Passive RAF-throttled scroll velocity listener for fast momentum flicking
   useEffect(() => {
     if (!hasMoreImages) return
 
@@ -879,15 +911,37 @@ export function ExploreApp({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, allCurrentImages.length))
+          advanceChunk()
         }
       },
-      { rootMargin: '1200px 0px' }
+      { rootMargin: '1400px 0px' }
     )
 
     observer.observe(sentinel)
-    return () => observer.disconnect()
-  }, [hasMoreImages, allCurrentImages.length])
+
+    // Passive scroll listener fallback for high-speed flick gestures
+    let ticking = false
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollBottom = window.innerHeight + window.scrollY
+          const docHeight = document.documentElement.scrollHeight
+          if (docHeight - scrollBottom < 1600) {
+            advanceChunk()
+          }
+          ticking = false
+        })
+        ticking = true
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [hasMoreImages, advanceChunk])
 
 
 
@@ -1615,129 +1669,19 @@ export function ExploreApp({
                   <div ref={galleryRef} className="flex gap-3 touch-pan-y md:gap-4">
                     {imageColumns.map((column, columnIdx) => (
                       <div key={columnIdx} className="flex min-w-0 flex-1 flex-col">
-                        {column.map(({ item: image, index: idx }) => {
-                          const isAboveTheFold = idx < 4
-                          const isLcp = idx < 2
-                          const itemAspectRatio = image.width && image.height
-                            ? `${image.width} / ${image.height}`
-                            : image.ratio === 'aspect-[4/3]'
-                              ? '4 / 3'
-                              : '3 / 4'
-                          const descriptiveAlt = formatImageAltText({
-                            altText: image.alt_text,
-                            title: image.title,
-                            modelName: image.model_name,
-                            categoryName: image.category,
-                            celebrityName: image.celebrity_name,
-                            creatorName: image.creator_name,
-                            id: image.id,
-                          })
-
-                          // Cap thumbnail dimension for gallery masonry cards (~175px mobile, max ~320px desktop).
-                          // Even at 2x DPR, 600px width delivers razor-sharp HD while preventing multi-megabyte payloads.
-                          const thumbWidth = Math.min(image.width || 600, 600)
-                          const thumbHeight = image.width && image.height
-                            ? Math.round(thumbWidth * (image.height / image.width))
-                            : image.ratio === 'aspect-[4/3]'
-                              ? Math.round(thumbWidth * 0.75)
-                              : Math.round(thumbWidth * 1.33)
-
-                          return (
-                            <article
-                              key={image.id}
-                              data-idx={idx}
-                              data-image-id={image.id}
-                              className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${!isAboveTheFold ? 'gallery-card-deferred' : ''
-                                }`}
-                              style={{
-                                contain: 'paint layout',
-                              }}
-                            >
-                              <Link
-                                href={`/photo/${image.id}`}
-                                onClick={(event) => {
-                                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
-                                    return
-                                  }
-                                  event.preventDefault()
-                                  handleOpenImage(image)
-                                }}
-                                aria-label={`View ${descriptiveAlt}`}
-                                title={descriptiveAlt}
-                                className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
-                                style={{ aspectRatio: itemAspectRatio }}
-                              >
-                                <CldImage
-                                  src={image.src}
-                                  alt={descriptiveAlt}
-                                  width={thumbWidth}
-                                  height={thumbHeight}
-                                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
-                                  className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-                                  priority={isLcp}
-                                  loading={isAboveTheFold ? 'eager' : 'lazy'}
-                                  decoding="async"
-                                  format="auto"
-                                  quality="auto"
-                                />
-                              </Link>
-                              <button
-                                onClick={(event) => { event.stopPropagation(); handleToggleFavorite(image.id) }}
-                                aria-label={favorites.includes(image.id) ? 'Remove from saved' : 'Save photo'}
-                                title={favorites.includes(image.id) ? 'Saved' : 'Save'}
-                                className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 focus-visible:opacity-100 ${favorites.includes(image.id)
-                                  ? 'text-amber-500 opacity-100 shadow-sm'
-                                  : 'text-foreground opacity-100 hover:text-amber-500 md:opacity-60 md:group-hover:opacity-100'
-                                  }`}
-                              >
-                                <Bookmark className={`size-4 ${favorites.includes(image.id) ? 'fill-current text-amber-500' : ''}`} />
-                              </button>
-                              {/* Instagram-style favorite counter + contextual person (celebrity, creator, model) links */}
-                              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
-                                <FavoriteCountBadge
-                                  count={favoriteCounts[image.id] ?? 0}
-                                  views={image.views ?? 0}
-                                  dislikes={image.dislikes_count ?? 0}
-                                  className="pointer-events-auto"
-                                />
-                                {(image.model_name || image.celebrity_name || image.creator_name) && (
-                                  <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
-                                    {image.celebrity_name && image.celebrity_slug && (
-                                      <Link
-                                        href={`/celebrity/${image.celebrity_slug}`}
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
-                                        title={image.celebrity_name}
-                                      >
-                                        {image.celebrity_name}
-                                      </Link>
-                                    )}
-                                    {image.creator_name && image.creator_slug && (
-                                      <Link
-                                        href={`/creator/${image.creator_slug}`}
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
-                                        title={image.creator_name}
-                                      >
-                                        {image.creator_name}
-                                      </Link>
-                                    )}
-                                    {image.model_name && image.model_slug && (
-                                      <Link
-                                        href={`/models/${image.model_slug}`}
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
-                                        title={image.model_name}
-                                      >
-                                        {image.model_name}
-                                      </Link>
-                                    )}
-                                  </div>
-                                )}
-                              </div>
-                            </article>
-                          )
-                        })}
+                        {column.map(({ item: image, index: idx }) => (
+                          <GalleryCard
+                            key={image.id}
+                            image={image}
+                            idx={idx}
+                            isAboveTheFold={idx < 4}
+                            isLcp={idx < 2}
+                            isFavorite={favorites.includes(image.id)}
+                            favoriteCount={favoriteCounts[image.id] ?? image.favorites_count ?? 0}
+                            onOpenImage={handleOpenImage}
+                            onToggleFavorite={handleToggleFavorite}
+                          />
+                        ))}
                       </div>
                     ))}
                   </div>
@@ -1747,15 +1691,28 @@ export function ExploreApp({
                 {hasMoreImages && (
                   <div
                     ref={sentinelRef}
-                    className="w-full py-6 flex items-center justify-center min-h-[48px]"
+                    className="w-full py-8 flex items-center justify-center min-h-[56px]"
                     aria-live="polite"
                   >
                     {loadingMore && (
-                      <div className="flex items-center gap-2.5 rounded-full border border-border/60 bg-muted/60 px-4 py-1.5 text-xs text-muted-foreground shadow-sm backdrop-blur-sm animate-in fade-in duration-200">
+                      <div className="flex items-center gap-2.5 rounded-full border border-border/60 bg-muted/70 px-4 py-2 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-md animate-in fade-in duration-200">
                         <div className="size-3.5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
                         <span>Loading more photos...</span>
                       </div>
                     )}
+                  </div>
+                )}
+
+                {/* ── End of Gallery Notice ─────── */}
+                {!hasMoreImages && displayed.length > 0 && !searching && (
+                  <div className="w-full py-12 flex flex-col items-center justify-center gap-2 text-center text-muted-foreground animate-in fade-in duration-300">
+                    <div className="flex items-center gap-2 text-xs font-medium tracking-wide uppercase text-foreground/80">
+                      <Sparkles className="size-3.5 text-amber-500" />
+                      <span>You&apos;re all caught up</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground/70">
+                      Showing all {displayed.length} photos
+                    </p>
                   </div>
                 )}
 
