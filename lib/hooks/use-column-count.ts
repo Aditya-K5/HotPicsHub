@@ -26,7 +26,7 @@ export const GALLERY_COLUMN_QUERIES = [
  * the real viewport value *before the browser paints*, so no wrong-column-count
  * frame is ever shown.
  */
-export const DEFAULT_GALLERY_COLUMNS = 4
+export const DEFAULT_GALLERY_COLUMNS = 2
 
 // `useLayoutEffect` warns during SSR, `useEffect` is too late on the client.
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect

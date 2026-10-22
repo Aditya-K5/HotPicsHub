@@ -34,6 +34,13 @@ export function FeedbackPanel() {
 
   const close = useCallback(() => setOpen(false), [])
 
+  // Listen for open-feedback custom event (e.g. from mobile drawer / footer)
+  useEffect(() => {
+    const handleOpen = () => setOpen(true)
+    window.addEventListener('open-feedback', handleOpen)
+    return () => window.removeEventListener('open-feedback', handleOpen)
+  }, [])
+
   // Escape closes the panel and page scroll is locked while it is open.
   useEffect(() => {
     if (!open) return
@@ -114,7 +121,7 @@ export function FeedbackPanel() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open feedback and suggestion form"
-          className="fixed right-0 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-1.5 rounded-l-xl border border-r-0 border-border bg-card px-2 py-3 text-muted-foreground shadow-lg transition-colors hover:bg-muted hover:text-foreground"
+          className="fixed right-0 top-1/2 z-40 hidden sm:flex -translate-y-1/2 flex-col items-center gap-1.5 rounded-l-xl border border-r-0 border-border bg-card px-2 py-3 text-muted-foreground shadow-lg transition-colors hover:bg-muted hover:text-foreground"
         >
           <MessageSquare className="size-4" />
           <span className="text-[11px] font-semibold uppercase tracking-wider [writing-mode:vertical-rl]">

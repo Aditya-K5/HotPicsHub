@@ -36,6 +36,8 @@ export const metadata: Metadata = {
   },
 }
 
+export const revalidate = 3600
+
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
 export default async function CategoriesPage() {
@@ -175,7 +177,7 @@ function CategoryCard({
           src={category.thumbnail_url} 
           alt={category.name} 
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           priority={priority}
           loading={isAboveTheFold ? 'eager' : 'lazy'}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

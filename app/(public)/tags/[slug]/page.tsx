@@ -15,7 +15,7 @@ import {
 import { Hash } from 'lucide-react'
 import type { Metadata } from 'next'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 type Props = { params: Promise<{ slug: string }> }
 

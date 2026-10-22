@@ -89,6 +89,8 @@ interface ImageViewerModalProps {
   onDownload: (image: ViewerImage) => void
   /** Whether the close animation is playing */
   isClosing?: boolean
+  /** Called when an image is selected from "More Like This" */
+  onSelectImage?: (image: ViewerImage) => void
   /**
    * Optional visual order: array of image-array indices sorted by their
    * visual left-to-right, top-to-bottom position in the gallery grid.
@@ -148,6 +150,7 @@ export function ImageViewerModal({
   images,
   currentIndex,
   onNavigate,
+  onSelectImage,
   onClose,
   favorites,
   favoriteCounts,
@@ -250,9 +253,8 @@ export function ImageViewerModal({
   }, [image, onToggleFavorite])
 
   // Resolve position within the visual order (for counter + boundary detection)
-  const visualPos = visualOrder
-    ? visualOrder.indexOf(currentIndex)
-    : currentIndex
+  const visualIndexInOrder = visualOrder ? visualOrder.indexOf(currentIndex) : -1
+  const visualPos = visualIndexInOrder !== -1 ? visualIndexInOrder : currentIndex
   const totalCount = images.length
 
   const [imageLoaded, setImageLoaded] = useState(false)
@@ -446,7 +448,7 @@ export function ImageViewerModal({
     relatedPanelRef.current?.scrollTo({ top: 0, behavior: 'auto' })
     // Mobile: return to the main image so a tapped related thumbnail is visible
     scrollPaneRef.current?.scrollTo({ top: 0, behavior: 'auto' })
-  }, [currentIndex])
+  }, [image?.id, currentIndex])
 
   // Lock body scroll while viewer is open
   useEffect(() => {
@@ -467,9 +469,9 @@ export function ImageViewerModal({
   // Navigation helpers
   // ---------------------------------------------------------------------------
   // When visualOrder is provided, navigate by visual position; otherwise by array index.
-  const hasPrev = visualOrder ? visualPos > 0 : currentIndex > 0
-  const hasNext = visualOrder
-    ? visualPos < visualOrder.length - 1
+  const hasPrev = visualOrder && visualIndexInOrder !== -1 ? visualIndexInOrder > 0 : currentIndex > 0
+  const hasNext = visualOrder && visualIndexInOrder !== -1
+    ? visualIndexInOrder < visualOrder.length - 1
     : currentIndex < images.length - 1
 
   const goTo = useCallback(
@@ -481,22 +483,22 @@ export function ImageViewerModal({
   )
 
   const goPrev = useCallback(() => {
-    if (visualOrder) {
-      const prevPos = visualPos - 1
+    if (visualOrder && visualIndexInOrder !== -1) {
+      const prevPos = visualIndexInOrder - 1
       if (prevPos >= 0) goTo(visualOrder[prevPos])
     } else {
       goTo(currentIndex - 1)
     }
-  }, [currentIndex, visualPos, visualOrder, goTo])
+  }, [currentIndex, visualIndexInOrder, visualOrder, goTo])
 
   const goNext = useCallback(() => {
-    if (visualOrder) {
-      const nextPos = visualPos + 1
+    if (visualOrder && visualIndexInOrder !== -1) {
+      const nextPos = visualIndexInOrder + 1
       if (nextPos < visualOrder.length) goTo(visualOrder[nextPos])
     } else {
       goTo(currentIndex + 1)
     }
-  }, [currentIndex, visualPos, visualOrder, goTo])
+  }, [currentIndex, visualIndexInOrder, visualOrder, goTo])
 
   // ---------------------------------------------------------------------------
   // Keyboard handler
@@ -1056,15 +1058,22 @@ export function ImageViewerModal({
                     : '3 / 4'
                   return (
                     <button
+                      type="button"
                       key={rel.id}
                       data-related-image-id={rel.id}
                       data-related-position={relatedPosition}
                       onClick={() => {
+                        if (isLoggedIn) {
+                          queueEvent({ image_id: rel.id, event_type: 'view' })
+                        }
+                        if (onSelectImage) {
+                          onSelectImage(rel)
+                          return
+                        }
                         if (relIdx >= 0) {
                           goTo(relIdx)
                           return
                         }
-                        window.location.assign(`/photo/${rel.id}`)
                       }}
                       aria-label={`View ${rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} sex photo`}`}
                       title={rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}

@@ -902,7 +902,20 @@ export async function fetchBrowseImages(options: BrowseImagesOptions): Promise<P
   if (categorySlug) query = query.eq('category.slug', categorySlug)
 
   const { data, error, count } = await query.range(from, to)
-  if (error) throw new Error(`Failed to load images: ${error.message}`)
+  if (error) {
+    if (error.code === 'PGRST103' || (error.message && error.message.includes('Requested range not satisfiable'))) {
+      return {
+        images: [],
+        pagination: {
+          page,
+          limit,
+          total: count ?? 0,
+          totalPages: Math.ceil((count ?? 0) / limit),
+        },
+      }
+    }
+    throw new Error(`Failed to load images: ${error.message}`)
+  }
 
   const total = count ?? 0
   return {
@@ -947,7 +960,20 @@ export async function fetchModelImagesPage(
     .order('created_at', { ascending: false })
     .range(from, to)
 
-  if (error) throw new Error(`Failed to load model images: ${error.message}`)
+  if (error) {
+    if (error.code === 'PGRST103' || (error.message && error.message.includes('Requested range not satisfiable'))) {
+      return {
+        images: [],
+        pagination: {
+          page,
+          limit,
+          total: count ?? 0,
+          totalPages: Math.ceil((count ?? 0) / limit),
+        },
+      }
+    }
+    throw new Error(`Failed to load model images: ${error.message}`)
+  }
 
   const images = ((data ?? []) as PublicImageRow[]).map<ModelPageImage>((row) => {
     const category = joinedOne(row.category)

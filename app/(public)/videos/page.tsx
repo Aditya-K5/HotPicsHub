@@ -6,6 +6,8 @@ import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { MatrixComingSoon } from '@/components/matrix-coming-soon'
 import type { Metadata } from 'next'
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: 'HotPicsHub HD Videos — Matrix Protocol Coming Soon',
   description:

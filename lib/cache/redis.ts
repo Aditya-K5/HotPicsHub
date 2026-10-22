@@ -81,6 +81,7 @@ function resolveClient(): CacheStoreClient | null {
     return new Redis({
       url: credentials.url,
       token: credentials.token,
+      cache: 'default',
       // Values are stored as JSON envelopes; deserialisation is required for
       // the cache to round-trip objects.
       automaticDeserialization: true,

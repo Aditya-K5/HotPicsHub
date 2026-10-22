@@ -744,9 +744,9 @@ export function ExploreApp({
     return displayed
   }, [shuffledImages, displayed, sortBy, showFavorites, favorites])
 
-  // Progressive batch loading: render initial 12 images to cover first screen without saturating network/CPU budgets
-  const INITIAL_BATCH_SIZE = 12
-  const BATCH_INCREMENT = 16
+  // Progressive batch loading: render 24 images initially to fill full viewport, advance in 24-image batches
+  const INITIAL_BATCH_SIZE = 24
+  const BATCH_INCREMENT = 24
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE)
 
   // Reset visibleCount whenever the displayed collection changes (search/category/filter/shuffle)
@@ -835,50 +835,52 @@ export function ExploreApp({
     }
   }, [loadingMore, hasMoreFromApi, searchResults, category, showFavorites, page, gallerySeed, pathname])
 
+  // Proactive background prefetching: whenever remaining buffer falls below 36, load next API page ahead of scroll
+  useEffect(() => {
+    if (searchResults !== null || category || showFavorites) return
+    if (!hasMoreFromApi || loadingMore) return
+    const remaining = effectiveImages.length - visibleCount
+    if (remaining < 36) {
+      loadNextPage()
+    }
+  }, [visibleCount, effectiveImages.length, hasMoreFromApi, loadingMore, searchResults, category, showFavorites, loadNextPage])
+
+  // Pre-decode upcoming image assets in the background for instant display
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const nextBatch = allCurrentImages.slice(visibleCount, visibleCount + 16)
+    for (const img of nextBatch) {
+      if (img.src) {
+        const pre = new Image()
+        pre.src = img.src
+      }
+    }
+  }, [visibleCount, allCurrentImages])
+
   const hasMoreImages =
     visibleCount < allCurrentImages.length ||
     (searchResults === null && !category && !showFavorites && hasMoreFromApi)
   const sentinelRef = useRef<HTMLDivElement>(null)
-  const [isObserverReady, setIsObserverReady] = useState(false)
-  const isLoadingBatch = useRef(false)
 
-  // Activate infinite scroll observer only after initial content mounts to avoid cascading loops
+  // Anticipatory IntersectionObserver: triggers 1200px ahead so scroll is 100% seamless
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsObserverReady(true)
-    }, 250)
-    return () => clearTimeout(timer)
-  }, [])
-
-  // IntersectionObserver to auto-load the next batch ahead of scroll
-  useEffect(() => {
-    if (!hasMoreImages || !isObserverReady) return
+    if (!hasMoreImages) return
 
     const sentinel = sentinelRef.current
     if (!sentinel || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting && !isLoadingBatch.current) {
-          isLoadingBatch.current = true
-          setVisibleCount((prev) => {
-            const next = prev + BATCH_INCREMENT
-            if (next + BATCH_INCREMENT >= effectiveImages.length && hasMoreFromApi && !loadingMore) {
-              loadNextPage()
-            }
-            return next
-          })
-          setTimeout(() => {
-            isLoadingBatch.current = false
-          }, 150)
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, allCurrentImages.length))
         }
       },
-      { rootMargin: '300px 0px' }
+      { rootMargin: '1200px 0px' }
     )
 
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [hasMoreImages, allCurrentImages.length, isObserverReady, effectiveImages.length, hasMoreFromApi, loadingMore, loadNextPage])
+  }, [hasMoreImages, allCurrentImages.length])
 
 
 
@@ -1538,8 +1540,8 @@ export function ExploreApp({
                     {imageColumns.map((column, columnIdx) => (
                       <div key={columnIdx} className="flex min-w-0 flex-1 flex-col">
                         {column.map(({ item: image, index: idx }) => {
-                          const isAboveTheFold = idx < 2
-                          const isLcp = idx === 0
+                          const isAboveTheFold = idx < 4
+                          const isLcp = idx < 2
                           const itemAspectRatio = image.width && image.height
                             ? `${image.width} / ${image.height}`
                             : image.ratio === 'aspect-[4/3]'
@@ -1597,7 +1599,7 @@ export function ExploreApp({
                                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
                                   className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
                                   priority={isLcp}
-                                  loading={isLcp ? 'eager' : 'lazy'}
+                                  loading={isAboveTheFold ? 'eager' : 'lazy'}
                                   decoding="async"
                                   format="auto"
                                   quality="auto"
@@ -1665,23 +1667,19 @@ export function ExploreApp({
                   </div>
                 )}
 
-                {/* ── Progressive Batch Loading Sentinel & Indicator ─────── */}
+                {/* ── Seamless Infinite Scroll Sentinel ─────── */}
                 {hasMoreImages && (
                   <div
                     ref={sentinelRef}
-                    className="my-8 flex flex-col items-center justify-center gap-2 py-4"
+                    className="w-full py-6 flex items-center justify-center min-h-[48px]"
+                    aria-live="polite"
                   >
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <div className="size-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                      <span>Loading more photos... ({renderedImages.length} of {allCurrentImages.length})</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, allCurrentImages.length))}
-                      className="mt-1 text-xs text-muted-foreground/80 underline hover:text-foreground md:hidden"
-                    >
-                      Click to load more
-                    </button>
+                    {loadingMore && (
+                      <div className="flex items-center gap-2.5 rounded-full border border-border/60 bg-muted/60 px-4 py-1.5 text-xs text-muted-foreground shadow-sm backdrop-blur-sm animate-in fade-in duration-200">
+                        <div className="size-3.5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                        <span>Loading more photos...</span>
+                      </div>
+                    )}
                   </div>
                 )}
 

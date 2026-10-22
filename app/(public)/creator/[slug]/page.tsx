@@ -15,7 +15,7 @@ import { parseDescription } from '@/lib/utils/parse-profile-description'
 import { ProfileAboutCard } from '@/components/profile-about-card'
 import { CreatorSimilarNav } from '@/components/creator-similar-nav'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 type Props = { params: Promise<{ slug: string }> }
 

@@ -58,8 +58,17 @@ export function MatrixComingSoon() {
     resize()
     window.addEventListener('resize', resize)
 
+    let isVisible = true
+    const observer = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => {
+          isVisible = entry?.isIntersecting ?? true
+        })
+      : null
+    if (observer) observer.observe(canvas)
+
     const render = (currentTime: number) => {
       animationFrameId = requestAnimationFrame(render)
+      if (!isVisible) return
 
       const delta = currentTime - lastTime
       if (delta < interval) return
@@ -94,6 +103,7 @@ export function MatrixComingSoon() {
     return () => {
       cancelAnimationFrame(animationFrameId)
       window.removeEventListener('resize', resize)
+      observer?.disconnect()
     }
   }, [])
 

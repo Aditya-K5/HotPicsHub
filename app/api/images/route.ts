@@ -1,9 +1,58 @@
+import { getOrSetCache } from '@/lib/cache'
+import { cacheKeys, CACHE_TAG } from '@/lib/cache/keys'
 import { jsonNoStore, jsonPublic } from '@/lib/cache/http'
-import { HTTP_CACHE } from '@/lib/cache/policy'
+import { CACHE_TTL, HTTP_CACHE } from '@/lib/cache/policy'
 import { getImageBrowsePage, getSearchImagePage, getGalleryImages } from '@/lib/data/public-gallery'
 import { loadSearchPersonalization } from '@/lib/services/search-personalization'
 import { createClient } from '@/lib/supabase/server'
 import { seededShuffleArray } from '@/lib/utils'
+
+/** In-memory memoization for seeded feeds to make next-page pagination instantaneous (<5ms) */
+const SEEDED_FEED_TTL_MS = 60_000
+const seededFeedCache = new Map<string, { images: any[]; expiresAt: number }>()
+
+async function getCachedSeededImages(seed: string, categorySlug?: string | null) {
+  const memoKey = `${seed}:${categorySlug || ''}`
+  const now = Date.now()
+  const hit = seededFeedCache.get(memoKey)
+  if (hit && hit.expiresAt > now) {
+    return hit.images
+  }
+
+  const allImages = await getGalleryImages({ categorySlug: categorySlug ?? undefined })
+  const baseImages = allImages.map((img) => {
+    const cat = Array.isArray(img.category) ? img.category[0] : img.category
+    const mdl = Array.isArray(img.model) ? img.model[0] : img.model
+    const cel = Array.isArray(img.celebrity) ? img.celebrity[0] : img.celebrity
+    const cre = Array.isArray(img.creator) ? img.creator[0] : img.creator
+    return {
+      id: img.id,
+      title: img.title,
+      alt_text: (img as any).alt_text || undefined,
+      description: img.description || '',
+      category: cat?.name || 'Uncategorized',
+      category_slug: cat?.slug || undefined,
+      model_name: mdl?.name || undefined,
+      model_slug: mdl?.slug || undefined,
+      celebrity_name: cel?.name || undefined,
+      celebrity_slug: cel?.slug || undefined,
+      creator_name: cre?.name || undefined,
+      creator_slug: cre?.slug || undefined,
+      image_url: img.image_url,
+      src: img.image_url,
+      ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
+      favorites_count: img.favorites_count ?? 0,
+      dislikes_count: (img as any).dislikes_count ?? 0,
+      views: (img as any).views ?? 0,
+      created_at: img.created_at,
+      width: img.width ?? undefined,
+      height: img.height ?? undefined,
+    }
+  })
+  const shuffled = seededShuffleArray(baseImages, seed)
+  seededFeedCache.set(memoKey, { images: shuffled, expiresAt: now + SEEDED_FEED_TTL_MS })
+  return shuffled
+}
 
 /**
  * Public images API.
@@ -64,52 +113,31 @@ export async function GET(request: Request) {
 
     const seed = searchParams.get('seed')
     if (seed) {
-      const allImages = await getGalleryImages({ categorySlug: categorySlug ?? undefined })
-      const baseImages = allImages.map((img) => {
-        const cat = Array.isArray(img.category) ? img.category[0] : img.category
-        const mdl = Array.isArray(img.model) ? img.model[0] : img.model
-        const cel = Array.isArray(img.celebrity) ? img.celebrity[0] : img.celebrity
-        const cre = Array.isArray(img.creator) ? img.creator[0] : img.creator
-        return {
-          id: img.id,
-          title: img.title,
-          alt_text: (img as any).alt_text || undefined,
-          description: img.description || '',
-          category: cat?.name || 'Uncategorized',
-          category_slug: cat?.slug || undefined,
-          model_name: mdl?.name || undefined,
-          model_slug: mdl?.slug || undefined,
-          celebrity_name: cel?.name || undefined,
-          celebrity_slug: cel?.slug || undefined,
-          creator_name: cre?.name || undefined,
-          creator_slug: cre?.slug || undefined,
-          image_url: img.image_url,
-          src: img.image_url,
-          ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
-          favorites_count: img.favorites_count ?? 0,
-          dislikes_count: (img as any).dislikes_count ?? 0,
-          views: (img as any).views ?? 0,
-          created_at: img.created_at,
-          width: img.width ?? undefined,
-          height: img.height ?? undefined,
-        }
-      })
-      const shuffled = seededShuffleArray(baseImages, seed)
-      const from = (page - 1) * limit
-      const to = from + limit
-      return jsonPublic(
-        {
-          images: shuffled.slice(from, to),
-          pagination: {
-            page,
-            limit,
-            total: shuffled.length,
-            totalPages: Math.ceil(shuffled.length / limit),
-            hasMore: to < shuffled.length,
-          },
+      const cacheKey = cacheKeys.imagesBrowse({ page, limit, seed, category: categorySlug ?? '' })
+      const tags = [CACHE_TAG.images, ...(categorySlug ? [CACHE_TAG.category(categorySlug)] : [])]
+
+      const payload = await getOrSetCache(
+        cacheKey,
+        CACHE_TTL.imagesBrowse,
+        async () => {
+          const shuffled = await getCachedSeededImages(seed, categorySlug)
+          const from = (page - 1) * limit
+          const to = from + limit
+          return {
+            images: shuffled.slice(from, to),
+            pagination: {
+              page,
+              limit,
+              total: shuffled.length,
+              totalPages: Math.ceil(shuffled.length / limit),
+              hasMore: to < shuffled.length,
+            },
+          }
         },
-        HTTP_CACHE.images
+        { tags }
       )
+
+      return jsonPublic(payload, HTTP_CACHE.images)
     }
 
     const payload = await getImageBrowsePage({ page, limit, categorySlug })

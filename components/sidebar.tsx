@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { Home, Grid3x3, User, Sparkles, Video, Bookmark, X, Menu, Shield, LogIn, UserPlus, Film, Upload, Trophy } from 'lucide-react'
+import { Home, Grid3x3, User, Sparkles, Video, Bookmark, X, Menu, Shield, LogIn, UserPlus, Film, Upload, Trophy, MessageSquare } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -403,6 +403,21 @@ export function MobileSidebarDrawer({
               onClick={onClose}
             />
           )}
+
+          {/* Feedback & Suggestions item in mobile drawer */}
+          <button
+            type="button"
+            onClick={() => {
+              onClose()
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('open-feedback'))
+              }
+            }}
+            className="flex items-center rounded-xl py-3 px-4 text-[15px] font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors duration-200"
+          >
+            <MessageSquare className="size-[18px] shrink-0" />
+            <span className="ml-3.5">Feedback &amp; Suggestions</span>
+          </button>
 
           {/* Auth links (mobile) — moved here from the removed header hamburger menu */}
           {!isLoggedIn && (

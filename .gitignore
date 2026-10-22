@@ -21,3 +21,4 @@ node_modules
 # Screenshots from the masonry layout diagnostic
 # (scripts/diagnose-masonry.ts)
 masonry-diagnostic/
+scratch/

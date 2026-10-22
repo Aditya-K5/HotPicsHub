@@ -4,7 +4,7 @@ import { isUserAdmin } from '@/lib/auth-admin'
 import { getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: {
@@ -45,20 +45,11 @@ export const metadata: Metadata = {
 
 import { JsonLd } from '@/components/seo/json-ld'
 import { seededShuffleArray } from '@/lib/utils'
-import { cookies } from 'next/headers'
 
 export default async function Page() {
   const supabase = await createClient()
 
-  const cookieStore = await cookies()
-  const existingSeed = cookieStore.get('hph_gallery_seed')?.value
-  const gallerySeed = existingSeed || String(Date.now() ^ Math.floor(Math.random() * 1000000000))
-
-  if (!existingSeed) {
-    try {
-      cookieStore.set('hph_gallery_seed', gallerySeed, { path: '/', sameSite: 'lax' })
-    } catch {}
-  }
+  const gallerySeed = 'landing-feed'
 
   const [{ data: userResp }, images, categories] = await Promise.all([
     supabase.auth.getUser(),

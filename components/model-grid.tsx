@@ -155,7 +155,7 @@ export function ModelGrid({
           setVisibleCount((prev) => Math.min(prev + BATCH_INCREMENT, filteredModels.length))
         }
       },
-      { rootMargin: '450px 0px' }
+      { rootMargin: '1000px 0px' }
     )
 
     observer.observe(sentinel)

@@ -173,15 +173,15 @@
   }
 }
 
-/* Button transitions for smooth hover states */
+/* Button transitions: target paint & transform properties to avoid layout thrashing on mobile touch */
 button,
 [role="button"] {
-  transition: all 0.2s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 button:hover,
 [role="button"]:hover {
-  transition: all 0.2s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 /* Defer rendering calculations for off-screen gallery items to make mobile scrolling silky smooth */
