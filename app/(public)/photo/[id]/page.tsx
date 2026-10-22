@@ -491,7 +491,7 @@ export default async function PhotoDetailPage({ params }: Props) {
                     </div>
                   )}
 
-                  {catSlug && (
+                  {catSlug && catSlug.toLowerCase() !== 'uncategorized' && (!catName || catName.toLowerCase() !== 'uncategorized') && (
                     <div className="py-2.5 flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-muted-foreground">
                         <Folder className="size-3.5" /> Category:

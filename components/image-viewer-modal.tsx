@@ -702,12 +702,12 @@ export function ImageViewerModal({
           <Share2 className="size-4.5 sm:size-5" />
         </button>
 
-        {/* Share dropdown — opens to the RIGHT on mobile (since rail is on the left) and to the LEFT on desktop */}
+        {/* Share dropdown — opens to the LEFT of the share button so it never overflows the right edge */}
         {shareOpen && (
           <div
             className={`absolute z-30 w-36 rounded-xl border border-white/10 bg-neutral-900 p-1 shadow-xl ${
               rail
-                ? 'left-full top-1/2 ml-2 -translate-y-1/2 md:left-auto md:right-full md:ml-0 md:mr-2'
+                ? 'right-full top-1/2 mr-2 -translate-y-1/2'
                 : 'right-0 top-12'
             }`}
           >
@@ -756,14 +756,7 @@ export function ImageViewerModal({
       }}
     >
       {/* ── Top bar ─────────────────────────────────────────────────── */}
-      <div className="flex shrink-0 items-center justify-between px-4 py-3 md:px-6">
-        {/* Image counter */}
-        <span className="text-xs font-medium text-white/50 tabular-nums">
-          {totalCount > 0
-            ? `Image ${visualPos + 1} of ${totalCount}`
-            : ''}
-        </span>
-
+      <div className="flex shrink-0 items-center justify-end px-4 py-3 md:px-6">
         {/* Close */}
         <button
           onClick={onClose}
@@ -804,12 +797,12 @@ export function ImageViewerModal({
             />
           )}
 
-          {/* Floating vertical action rail: LEFT side on mobile, RIGHT side on desktop */}
+          {/* Floating vertical action rail: on the right side */}
           <div
             onTouchStart={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}
             onTouchEnd={(e) => e.stopPropagation()}
-            className={`absolute left-2.5 sm:left-3 top-1/2 z-20 -translate-y-1/2 flex flex-col items-center gap-1.5 sm:gap-2 rounded-full bg-black/60 p-1.5 sm:p-2 border border-white/10 backdrop-blur-md shadow-2xl transition-opacity duration-200 md:left-auto md:right-5 md:gap-2.5 md:p-2 ${
+            className={`absolute right-2.5 sm:right-3 md:right-5 top-1/2 z-20 -translate-y-1/2 flex flex-col items-center gap-1.5 sm:gap-2 md:gap-2.5 rounded-full bg-black/60 p-1.5 sm:p-2 border border-white/10 backdrop-blur-md shadow-2xl transition-opacity duration-200 ${
               isPinching ? 'opacity-0 pointer-events-none' : 'opacity-100'
             }`}
           >
@@ -962,14 +955,16 @@ export function ImageViewerModal({
                     {image.model_name}
                   </a>
                 )}
-                <a
-                  href={image.category_slug ? `/categories/${image.category_slug}` : '/categories'}
-                  className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70 transition hover:bg-white/25 hover:text-white"
-                  aria-label={`View all images in ${image.category}`}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {image.category}
-                </a>
+                {image.category && image.category.toLowerCase() !== 'uncategorized' && (
+                  <a
+                    href={image.category_slug ? `/categories/${image.category_slug}` : '/categories'}
+                    className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70 transition hover:bg-white/25 hover:text-white"
+                    aria-label={`View all images in ${image.category}`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {image.category}
+                  </a>
+                )}
               </div>
             </div>
           </div>
