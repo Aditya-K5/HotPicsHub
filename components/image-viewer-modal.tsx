@@ -19,6 +19,8 @@ import {
   Sparkles,
   Video,
   MessageSquare,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
 import { DotsRing } from '@/components/dots-ring'
@@ -260,6 +262,7 @@ export function ImageViewerModal({
   const [imageLoaded, setImageLoaded] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [isFullView, setIsFullView] = useState(false)
   const [activePanel, setActivePanel] = useState<'related' | 'comments'>('related')
   const [commentsCount, setCommentsCount] = useState<number>(0)
 
@@ -513,8 +516,16 @@ export function ImageViewerModal({
         return
 
       if (e.key === 'Escape') {
-        if (shareOpen) setShareOpen(false)
-        else onClose()
+        if (shareOpen) {
+          setShareOpen(false)
+        } else if (isFullView) {
+          setIsFullView(false)
+        } else {
+          onClose()
+        }
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault()
+        setIsFullView((prev) => !prev)
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault()
         goPrev()
@@ -525,7 +536,7 @@ export function ImageViewerModal({
     }
     document.addEventListener('keydown', handleKey)
     return () => document.removeEventListener('keydown', handleKey)
-  }, [onClose, goPrev, goNext, shareOpen])
+  }, [onClose, goPrev, goNext, shareOpen, isFullView])
 
   // ---------------------------------------------------------------------------
   // Share / copy link
@@ -682,6 +693,24 @@ export function ImageViewerModal({
         </span>
       </div>
 
+      {/* Full view toggle */}
+      <button
+        onClick={() => setIsFullView(!isFullView)}
+        className={`grid size-9 sm:size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+          isFullView
+            ? 'text-white bg-white/20 shadow-md ring-1 ring-white/30'
+            : 'text-white/80 hover:bg-white/10 hover:text-white'
+        }`}
+        aria-label={isFullView ? 'Exit full view' : 'Full view'}
+        title={isFullView ? 'Exit full view (F)' : 'Full view (F)'}
+      >
+        {isFullView ? (
+          <Minimize2 className="size-4.5 sm:size-5" />
+        ) : (
+          <Maximize2 className="size-4.5 sm:size-5" />
+        )}
+      </button>
+
       {/* Download */}
       <button
         onClick={() => onDownload(image)}
@@ -756,7 +785,19 @@ export function ImageViewerModal({
       }}
     >
       {/* ── Top bar ─────────────────────────────────────────────────── */}
-      <div className="flex shrink-0 items-center justify-end px-4 py-3 md:px-6">
+      <div className="flex shrink-0 items-center justify-end gap-2 px-4 py-3 md:px-6">
+        {/* Full view toggle */}
+        <button
+          onClick={() => setIsFullView(!isFullView)}
+          className={`grid size-9 place-items-center rounded-full transition-all duration-200 hover:bg-white/10 hover:text-white ${
+            isFullView ? 'text-white bg-white/15' : 'text-white/80'
+          }`}
+          aria-label={isFullView ? 'Exit full view' : 'Full view'}
+          title={isFullView ? 'Exit full view (F)' : 'Full view (F)'}
+        >
+          {isFullView ? <Minimize2 className="size-5" /> : <Maximize2 className="size-5" />}
+        </button>
+
         {/* Close */}
         <button
           onClick={onClose}
@@ -774,18 +815,28 @@ export function ImageViewerModal({
       <div
         ref={scrollPaneRef}
         style={{ WebkitOverflowScrolling: 'touch' }}
-        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain scroll-smooth md:flex-row md:overflow-y-hidden ${contentClass}`}
+        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden ${
+          isFullView
+            ? 'overflow-y-hidden md:flex-row'
+            : 'overflow-y-auto overscroll-contain scroll-smooth md:flex-row md:overflow-y-hidden'
+        } ${contentClass}`}
       >
-        {/* LEFT — current image (~45% of the screen on desktop) */}
+        {/* LEFT — current image (~46% in split mode, 100% in full view mode) */}
         <div
           ref={photoContainerRef}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           onTouchCancel={handleTouchCancel}
-          className={`relative flex h-[65vh] sm:h-[60vh] md:h-auto md:w-[46%] shrink-0 items-center justify-center border-b border-white/10 bg-black/40 md:border-b-0 md:border-r select-none ${
+          onDoubleClick={() => setIsFullView((prev) => !prev)}
+          className={`relative flex shrink-0 items-center justify-center bg-black/40 select-none transition-[width,height] duration-300 ${
+            isFullView
+              ? 'h-full w-full flex-1 border-0'
+              : 'h-[65vh] sm:h-[60vh] md:h-auto md:w-[46%] border-b border-white/10 md:border-b-0 md:border-r'
+          } ${
             isPinching ? 'overflow-visible z-40' : 'overflow-hidden touch-pan-y'
           }`}
+          title={isFullView ? 'Double click to exit full view' : 'Double click for full view'}
         >
           {/* Instagram-style backdrop dimming during pinch zoom */}
           {(isPinching || isPinchResetting) && pinchScale > 1 && (
@@ -852,9 +903,13 @@ export function ImageViewerModal({
               alt={image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
               width={image.width || 1920}
               height={image.height || 1080}
-              sizes="(max-width: 768px) 100vw, 46vw"
+              sizes={isFullView ? '100vw' : '(max-width: 768px) 100vw, 46vw'}
               priority
-              className={`block max-h-[calc(65vh-56px)] sm:max-h-[calc(60vh-56px)] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl md:max-h-[calc(100vh-130px)] ${
+              className={`block select-none rounded-lg object-contain shadow-2xl transition-[max-height,max-width] duration-300 ${
+                isFullView
+                  ? 'max-h-[calc(100vh-80px)] w-auto max-w-[96vw]'
+                  : 'max-h-[calc(65vh-56px)] sm:max-h-[calc(60vh-56px)] md:max-h-[calc(100vh-130px)] w-auto max-w-full'
+              } ${
                 imageLoaded ? 'opacity-100' : 'opacity-0'
               }`}
               onLoad={() => setImageLoaded(true)}
@@ -866,7 +921,9 @@ export function ImageViewerModal({
             onClick={goNext}
             disabled={!hasNext}
             aria-label="Next image"
-            className={`absolute right-3 z-10 hidden md:grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 md:right-24 ${
+            className={`absolute z-10 hidden md:grid size-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/70 ${
+              isFullView ? 'right-4 md:right-20' : 'right-3 md:right-24'
+            } ${
               hasNext ? 'opacity-100' : 'pointer-events-none opacity-0'
             } ${isPinching ? 'opacity-0' : ''}`}
           >
@@ -970,143 +1027,145 @@ export function ImageViewerModal({
           </div>
         </div>
 
-        {/* RIGHT — related images or comments (~55% of the screen).
-            Mobile: sized by its content so the page above scrolls as one.
-            Desktop: fills the remaining width and scrolls on its own. */}
-        <div
-          ref={relatedPanelRef}
-          className="shrink-0 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain flex flex-col"
-          style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.2) transparent' }}
-        >
-          {/* Navigation tab bar between More Like This and Comments */}
-          <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-black/85 px-4 py-2.5 backdrop-blur-md shrink-0">
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setActivePanel('related')}
-                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
-                  activePanel === 'related'
-                    ? 'bg-white text-black shadow-md'
-                    : 'text-white/60 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                More Like This
-              </button>
-              <button
-                type="button"
-                onClick={() => setActivePanel('comments')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all ${
-                  activePanel === 'comments'
-                    ? 'bg-white text-black shadow-md'
-                    : 'text-white/60 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                <MessageSquare className="size-3" />
-                <span>Comments</span>
-                {commentsCount > 0 && (
-                  <span className={`rounded-full px-1.5 py-[1px] text-[10px] tabular-nums font-bold ${
-                    activePanel === 'comments' ? 'bg-black text-white' : 'bg-white/20 text-white'
-                  }`}>
-                    {commentsCount}
-                  </span>
-                )}
-              </button>
+        {/* RIGHT — related images or comments (~55% of the screen in split mode). */}
+        {!isFullView && (
+          <div
+            ref={relatedPanelRef}
+            className="shrink-0 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain flex flex-col animate-in fade-in-0 duration-200"
+            style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.2) transparent' }}
+          >
+            {/* Navigation tab bar between More Like This and Comments */}
+            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-black/85 px-4 py-2.5 backdrop-blur-md shrink-0">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setActivePanel('related')}
+                  className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                    activePanel === 'related'
+                      ? 'bg-white text-black shadow-md'
+                      : 'text-white/60 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  More Like This
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActivePanel('comments')}
+                  className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                    activePanel === 'comments'
+                      ? 'bg-white text-black shadow-md'
+                      : 'text-white/60 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  <MessageSquare className="size-3" />
+                  <span>Comments</span>
+                  {commentsCount > 0 && (
+                    <span className={`rounded-full px-1.5 py-[1px] text-[10px] tabular-nums font-bold ${
+                      activePanel === 'comments' ? 'bg-black text-white' : 'bg-white/20 text-white'
+                    }`}>
+                      {commentsCount}
+                    </span>
+                  )}
+                </button>
+              </div>
             </div>
-          </div>
 
-          {activePanel === 'comments' ? (
-            <CommentsPanel
-              imageId={image.id}
-              isLoggedIn={isLoggedIn}
-              compact={true}
-              onCommentCountChange={setCommentsCount}
-              className="flex-1 min-h-[420px]"
-            />
-          ) : relatedLoading && related.length === 0 ? (
-            /* Skeleton masonry while the server ranks related images */
-            <div className="p-4 md:p-5 flex-1">
-              <div className="mb-3 flex items-center gap-2">
-                <p className="text-xs font-medium uppercase tracking-widest text-white/40">
-                  More Like This
-                </p>
-                <Loader2 className="size-3 animate-spin text-white/30" />
-              </div>
-              <div className="columns-2 gap-3 lg:columns-3">
-                {Array.from({ length: 9 }).map((_, i) => (
-                  <RelatedImageSkeleton key={i} index={i} />
-                ))}
-              </div>
-            </div>
-          ) : related.length > 0 ? (
-            <div className="p-4 md:p-5 flex-1">
-              <div className="mb-3 flex items-center gap-2">
-                <p className="text-xs font-medium uppercase tracking-widest text-white/40">
-                  More Like This
-                </p>
-                {relatedLoading && (
+            {activePanel === 'comments' ? (
+              <CommentsPanel
+                imageId={image.id}
+                isLoggedIn={isLoggedIn}
+                compact={true}
+                onCommentCountChange={setCommentsCount}
+                className="flex-1 min-h-[420px]"
+              />
+            ) : relatedLoading && related.length === 0 ? (
+              /* Skeleton masonry while the server ranks related images */
+              <div className="p-4 md:p-5 flex-1">
+                <div className="mb-3 flex items-center gap-2">
+                  <p className="text-xs font-medium uppercase tracking-widest text-white/40">
+                    More Like This
+                  </p>
                   <Loader2 className="size-3 animate-spin text-white/30" />
-                )}
+                </div>
+                <div className="columns-2 gap-3 lg:columns-3">
+                  {Array.from({ length: 9 }).map((_, i) => (
+                    <RelatedImageSkeleton key={i} index={i} />
+                  ))}
+                </div>
               </div>
-              <div className="columns-2 gap-3 lg:columns-3 touch-pan-y">
-                {related.map((rel, relatedPosition) => {
-                  const relIdx = images.findIndex((img) => img.id === rel.id)
-                  const relAspectRatio = rel.width && rel.height
-                    ? `${rel.width} / ${rel.height}`
-                    : '3 / 4'
-                  return (
-                    <button
-                      type="button"
-                      key={rel.id}
-                      data-related-image-id={rel.id}
-                      data-related-position={relatedPosition}
-                      onClick={() => {
-                        if (onSelectImage) {
-                          onSelectImage(rel)
-                          return
-                        }
-                        if (relIdx >= 0) {
-                          goTo(relIdx)
-                          return
-                        }
-                      }}
-                      aria-label={`View ${rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} sex photo`}`}
-                      title={rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}
-                      className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 outline-none [@media(hover:hover)]:transition [@media(hover:hover)]:hover:border-white/40 focus-visible:ring-2 focus-visible:ring-white/50"
-                      style={{ aspectRatio: relAspectRatio }}
-                    >
-                      <CldImage
-                        src={rel.src}
-                        alt={rel.alt_text || rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}
-                        width={rel.width || 600}
-                        height={rel.height || 800}
-                        sizes="(max-width: 768px) 45vw, 18vw"
-                        className="h-full w-full object-cover [@media(hover:hover)]:transition [@media(hover:hover)]:duration-200 [@media(hover:hover)]:group-hover:scale-[1.03] [@media(hover:hover)]:group-hover:opacity-90"
-                        loading="lazy"
-                      />
-                      <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/80 to-transparent px-2 pb-1.5 pt-6 text-left text-[11px] text-white/85 opacity-0 [@media(hover:hover)]:transition [@media(hover:hover)]:group-hover:opacity-100">
-                        {rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'}`}
-                      </span>
-                    </button>
-                  )
-                })}
+            ) : related.length > 0 ? (
+              <div className="p-4 md:p-5 flex-1">
+                <div className="mb-3 flex items-center gap-2">
+                  <p className="text-xs font-medium uppercase tracking-widest text-white/40">
+                    More Like This
+                  </p>
+                  {relatedLoading && (
+                    <Loader2 className="size-3 animate-spin text-white/30" />
+                  )}
+                </div>
+                <div className="columns-2 gap-3 lg:columns-3 touch-pan-y">
+                  {related.map((rel, relatedPosition) => {
+                    const relIdx = images.findIndex((img) => img.id === rel.id)
+                    const relAspectRatio = rel.width && rel.height
+                      ? `${rel.width} / ${rel.height}`
+                      : '3 / 4'
+                    return (
+                      <button
+                        type="button"
+                        key={rel.id}
+                        data-related-image-id={rel.id}
+                        data-related-position={relatedPosition}
+                        onClick={() => {
+                          if (onSelectImage) {
+                            onSelectImage(rel)
+                            return
+                          }
+                          if (relIdx >= 0) {
+                            goTo(relIdx)
+                            return
+                          }
+                        }}
+                        aria-label={`View ${rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} sex photo`}`}
+                        title={rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}
+                        className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 outline-none [@media(hover:hover)]:transition [@media(hover:hover)]:hover:border-white/40 focus-visible:ring-2 focus-visible:ring-white/50"
+                        style={{ aspectRatio: relAspectRatio }}
+                      >
+                        <CldImage
+                          src={rel.src}
+                          alt={rel.alt_text || rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'} Sex Photo`}
+                          width={rel.width || 600}
+                          height={rel.height || 800}
+                          sizes="(max-width: 768px) 45vw, 18vw"
+                          className="h-full w-full object-cover [@media(hover:hover)]:transition [@media(hover:hover)]:duration-200 [@media(hover:hover)]:group-hover:scale-[1.03] [@media(hover:hover)]:group-hover:opacity-90"
+                          loading="lazy"
+                        />
+                        <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/80 to-transparent px-2 pb-1.5 pt-6 text-left text-[11px] text-white/85 opacity-0 [@media(hover:hover)]:transition [@media(hover:hover)]:group-hover:opacity-100">
+                          {rel.title || `${rel.model_name ? `${rel.model_name} ` : ''}${rel.category || 'Adult'}`}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
-          ) : (
-            // min-h keeps the centred message from collapsing on mobile,
-            // where the panel has no flex height of its own
-            <div className="flex h-full min-h-40 items-center justify-center p-8 text-center md:min-h-0 flex-1">
-              <p className="text-sm text-white/50">No related images yet</p>
-            </div>
-          )}
-        </div>
+            ) : (
+              // min-h keeps the centred message from collapsing on mobile,
+              // where the panel has no flex height of its own
+              <div className="flex h-full min-h-40 items-center justify-center p-8 text-center md:min-h-0 flex-1">
+                <p className="text-sm text-white/50">No related images yet</p>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Back to top FAB for "More Like This" images scroll */}
-      <BackToTop
-        containerRefs={[scrollPaneRef, relatedPanelRef]}
-        resetKey={image?.id || currentIndex}
-        className="z-50 border-white/20 bg-black/80 text-white shadow-2xl hover:bg-black/95 hover:border-white/40 focus-visible:ring-white/50"
-      />
+      {!isFullView && (
+        <BackToTop
+          containerRefs={[scrollPaneRef, relatedPanelRef]}
+          resetKey={image?.id || currentIndex}
+          className="z-50 border-white/20 bg-black/80 text-white shadow-2xl hover:bg-black/95 hover:border-white/40 focus-visible:ring-white/50"
+        />
+      )}
     </div>
   )
 }
