@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, useCallback } from 'react'
+import Link from 'next/link'
 import {
   X,
   Bookmark,
@@ -17,6 +18,7 @@ import {
   ExternalLink,
   Sparkles,
   Video,
+  MessageSquare,
 } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
 import { DotsRing } from '@/components/dots-ring'
@@ -26,6 +28,8 @@ import { toggleReaction } from '@/lib/actions/image-actions'
 import { toast } from 'sonner'
 import { useRelatedImages } from '@/lib/queries'
 import { BackToTop } from '@/components/back-to-top'
+import { CommentsPanel } from '@/components/comments-panel'
+import { UserRankBadge } from '@/components/user-rank-badge'
 
 export type ViewerImage = {
   id: string
@@ -51,6 +55,12 @@ export type ViewerImage = {
   /** Creator name + slug for linking to the creator page */
   creator_name?: string
   creator_slug?: string
+  /** Uploader user details */
+  uploader_id?: string | null
+  uploader_name?: string | null
+  uploader_avatar?: string | null
+  uploader_rank_tier?: number
+  uploader_rank_title?: string
 }
 
 interface ImageViewerModalProps {
@@ -248,6 +258,8 @@ export function ImageViewerModal({
   const [imageLoaded, setImageLoaded] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [activePanel, setActivePanel] = useState<'related' | 'comments'>('related')
+  const [commentsCount, setCommentsCount] = useState<number>(0)
 
   const imageWrapperRef = useRef<HTMLDivElement>(null)
   // Scroll-to-top whenever the viewed image changes (see effect below)
@@ -629,6 +641,32 @@ export function ImageViewerModal({
         </button>
       </div>
 
+      {/* Comments */}
+      <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
+        <button
+          onClick={() => setActivePanel(activePanel === 'comments' ? 'related' : 'comments')}
+          className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+            activePanel === 'comments'
+              ? 'text-white bg-primary shadow-md ring-1 ring-primary/40'
+              : 'text-white/80 hover:bg-white/10 hover:text-white'
+          }`}
+          aria-label="View comments"
+          title="Comments"
+        >
+          <MessageSquare className="size-5" />
+        </button>
+        {commentsCount > 0 && (
+          <span
+            className={`select-none text-[11px] font-semibold text-white/80 tabular-nums ${
+              rail ? 'mt-1' : 'mr-1 -ml-1 pr-1'
+            }`}
+            aria-label={`${commentsCount} comments`}
+          >
+            {formatMetricCount(commentsCount)}
+          </span>
+        )}
+      </div>
+
       {/* Views Indicator */}
       <div
         className={`flex items-center ${rail ? 'flex-col pt-1.5 mt-0.5 border-t border-white/10 w-full' : 'gap-1 px-1 text-white/50'} select-none`}
@@ -862,6 +900,32 @@ export function ImageViewerModal({
                     <span>{formatMetricCount(currentDislikes)}</span>
                   </span>
                 </div>
+
+                {/* Uploader attribution ("Uploaded by Whom") */}
+                <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
+                  {image.uploader_id ? (
+                    <Link
+                      href={`/user/${image.uploader_id}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-2.5 py-0.5 text-[11px] font-medium text-white transition border border-white/15 backdrop-blur-sm"
+                      title={`Uploaded by ${image.uploader_name || 'Contributor'}`}
+                    >
+                      <span className="size-3.5 rounded-full bg-primary/60 border border-white/30 text-[8px] font-black grid place-items-center uppercase select-none">
+                        {(image.uploader_name || 'U').charAt(0)}
+                      </span>
+                      <span className="text-white/80">
+                        Uploaded by <span className="text-white font-semibold underline decoration-white/30">{image.uploader_name || 'Contributor'}</span>
+                      </span>
+                      {image.uploader_rank_tier && (
+                        <UserRankBadge tier={image.uploader_rank_tier} title={image.uploader_rank_title} size="xs" />
+                      )}
+                    </Link>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-[10px] text-white/50">
+                      Uploaded by HotPicsHub Community
+                    </span>
+                  )}
+                </div>
               </div>
               <div className="pointer-events-auto flex shrink-0 items-center gap-2">
                 {image.celebrity_name && image.celebrity_slug && (
@@ -907,17 +971,61 @@ export function ImageViewerModal({
           </div>
         </div>
 
-        {/* RIGHT — related images in a masonry layout (~55% of the screen).
+        {/* RIGHT — related images or comments (~55% of the screen).
             Mobile: sized by its content so the page above scrolls as one.
             Desktop: fills the remaining width and scrolls on its own. */}
         <div
           ref={relatedPanelRef}
-          className="shrink-0 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain"
+          className="shrink-0 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain flex flex-col"
           style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.2) transparent' }}
         >
-          {relatedLoading && related.length === 0 ? (
+          {/* Navigation tab bar between More Like This and Comments */}
+          <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-black/85 px-4 py-2.5 backdrop-blur-md shrink-0">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setActivePanel('related')}
+                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                  activePanel === 'related'
+                    ? 'bg-white text-black shadow-md'
+                    : 'text-white/60 hover:text-white hover:bg-white/10'
+                }`}
+              >
+                More Like This
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePanel('comments')}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                  activePanel === 'comments'
+                    ? 'bg-white text-black shadow-md'
+                    : 'text-white/60 hover:text-white hover:bg-white/10'
+                }`}
+              >
+                <MessageSquare className="size-3" />
+                <span>Comments</span>
+                {commentsCount > 0 && (
+                  <span className={`rounded-full px-1.5 py-[1px] text-[10px] tabular-nums font-bold ${
+                    activePanel === 'comments' ? 'bg-black text-white' : 'bg-white/20 text-white'
+                  }`}>
+                    {commentsCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {activePanel === 'comments' ? (
+            <CommentsPanel
+              imageId={image.id}
+              isLoggedIn={isLoggedIn}
+              compact={true}
+              onCommentCountChange={setCommentsCount}
+              className="flex-1 min-h-[420px]"
+            />
+          ) : relatedLoading && related.length === 0 ? (
             /* Skeleton masonry while the server ranks related images */
-            <div className="p-4 md:p-5">
+            <div className="p-4 md:p-5 flex-1">
               <div className="mb-3 flex items-center gap-2">
                 <p className="text-xs font-medium uppercase tracking-widest text-white/40">
                   More Like This
@@ -931,7 +1039,7 @@ export function ImageViewerModal({
               </div>
             </div>
           ) : related.length > 0 ? (
-            <div className="p-4 md:p-5">
+            <div className="p-4 md:p-5 flex-1">
               <div className="mb-3 flex items-center gap-2">
                 <p className="text-xs font-medium uppercase tracking-widest text-white/40">
                   More Like This
@@ -983,7 +1091,7 @@ export function ImageViewerModal({
           ) : (
             // min-h keeps the centred message from collapsing on mobile,
             // where the panel has no flex height of its own
-            <div className="flex h-full min-h-40 items-center justify-center p-8 text-center md:min-h-0">
+            <div className="flex h-full min-h-40 items-center justify-center p-8 text-center md:min-h-0 flex-1">
               <p className="text-sm text-white/50">No related images yet</p>
             </div>
           )}

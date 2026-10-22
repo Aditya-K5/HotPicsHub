@@ -100,6 +100,7 @@ export interface FormattedPublicImage {
   creator_id?: string | null
   creator_name?: string | null
   creator_slug?: string | null
+  uploader_id?: string | null
   ratio: string
   favorites_count: number
   dislikes_count?: number | null
@@ -228,6 +229,7 @@ export const PUBLIC_IMAGE_LIST_SELECT = `
   category_id,
   model_id,
   celebrity_id,
+  creator_id,
   content_creator_id,
   is_published,
   created_at,
@@ -252,6 +254,7 @@ export const PUBLIC_IMAGE_LIST_SELECT_LEGACY = `
   category_id,
   model_id,
   celebrity_id,
+  creator_id,
   content_creator_id,
   is_published,
   created_at,
@@ -276,6 +279,7 @@ export const SEARCH_IMAGE_SELECT = `
   category_id,
   model_id,
   celebrity_id,
+  creator_id,
   content_creator_id,
   is_published,
   created_at,
@@ -324,6 +328,7 @@ export function formatPublicImage(row: PublicImageRow): FormattedPublicImage {
     creator_id: row.content_creator_id ?? row.creator_id ?? null,
     creator_name: creator?.name ?? null,
     creator_slug: creator?.slug ?? null,
+    uploader_id: row.creator_id ?? null,
     ratio: (row.width ?? 1) >= (row.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
     favorites_count: row.favorites_count ?? 0,
     dislikes_count: row.dislikes_count ?? 0,
@@ -700,6 +705,15 @@ export async function fetchImagesForTag(tagId: string): Promise<PublicImageRow[]
 // Single Image Detail
 // ---------------------------------------------------------------------------
 
+export interface ImageUploaderInfo {
+  id: string
+  name: string
+  avatar_url: string | null
+  rank_tier?: number
+  rank_title?: string
+  rank_badge_color?: string
+}
+
 export interface ImageDetailData {
   id: string
   title: string | null
@@ -717,6 +731,7 @@ export interface ImageDetailData {
   model: { id: string; name: string; slug: string } | null
   celebrity?: { id: string; name: string; slug: string } | null
   creator?: { id: string; name: string; slug: string } | null
+  uploader?: ImageUploaderInfo | null
   tags: Array<{ id: string; name: string; slug: string }>
   prevImageId: string | null
   nextImageId: string | null
@@ -736,6 +751,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
       width,
       height,
       created_at,
+      creator_id,
       favorites_count,
       dislikes_count,
       views,
@@ -762,6 +778,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
         width,
         height,
         created_at,
+        creator_id,
         favorites_count,
         views,
         category:categories (id, name, slug),
@@ -817,6 +834,25 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
     }
   }
 
+  // Fetch uploader info if creator_id exists
+  let uploader: ImageUploaderInfo | null = null
+  const uploaderId = (data as any).creator_id
+  if (uploaderId) {
+    const { data: uploaderProfile } = await supabase
+      .from('profiles')
+      .select('id, name, avatar_url')
+      .eq('id', uploaderId)
+      .maybeSingle()
+
+    if (uploaderProfile) {
+      uploader = {
+        id: uploaderProfile.id,
+        name: uploaderProfile.name || 'Contributor',
+        avatar_url: uploaderProfile.avatar_url || null,
+      }
+    }
+  }
+
   return {
     id: data.id,
     title: data.title,
@@ -834,6 +870,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
     model,
     celebrity,
     creator,
+    uploader,
     tags,
     prevImageId: prevData?.id ?? null,
     nextImageId: nextData?.id ?? null,

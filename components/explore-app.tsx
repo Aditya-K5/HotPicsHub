@@ -31,7 +31,7 @@ import { shuffleArray, distributeIntoColumns, heightRatio, applyStoredOrder } fr
 import { useColumnCount } from '@/lib/hooks/use-column-count'
 import { useSearchSuggestions } from '@/lib/queries'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; dislikes_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; is_recommended?: boolean }
+export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; dislikes_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; uploader_id?: string | null; uploader_name?: string | null; is_recommended?: boolean }
 
 export type SortOption = 'default' | 'newest' | 'oldest' | 'most_viewed' | 'most_liked'
 
@@ -802,6 +802,8 @@ export function ExploreApp({
         celebrity_slug: img.celebrity_slug ?? undefined,
         creator_name: img.creator_name ?? undefined,
         creator_slug: img.creator_slug ?? undefined,
+        uploader_id: img.uploader_id ?? undefined,
+        uploader_name: img.uploader_name ?? undefined,
         src: img.image_url || img.src,
         ratio: img.ratio,
         description: img.description ?? '',

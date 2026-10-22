@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Footer } from '@/components/footer'
 import { CldImage } from '@/components/ui/cld-image'
 import { PinchZoomImage } from '@/components/pinch-zoom-image'
+import { createClient } from '@/lib/supabase/server'
 import {
   ChevronLeft,
   ChevronRight,
@@ -18,11 +19,14 @@ import {
   Eye,
   ThumbsUp,
   ThumbsDown,
+  Trophy,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { PhotoShareButton } from '@/components/photo-share-button'
 import { PhotoEngagementBar } from '@/components/photo-engagement-bar'
+import { CommentsPanel } from '@/components/comments-panel'
+import { UserRankBadge } from '@/components/user-rank-badge'
 
 export const revalidate = 3600 // ISR: re-render at most every hour for optimal crawl speed
 
@@ -143,7 +147,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PhotoDetailPage({ params }: Props) {
   const { id } = await params
-  const image = await getImageDetail(id)
+  const supabase = await createClient()
+  const [{ data: userResp }, image] = await Promise.all([
+    supabase.auth.getUser(),
+    getImageDetail(id),
+  ])
+  const currentUser = userResp?.user
 
   if (!image) notFound()
 
@@ -306,6 +315,13 @@ export default async function PhotoDetailPage({ params }: Props) {
               >
                 Tags
               </Link>
+              <Link
+                href="/leaderboard"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 transition ml-1"
+              >
+                <Trophy className="size-3" />
+                <span>Leaderboard</span>
+              </Link>
             </div>
           </div>
         </header>
@@ -387,6 +403,13 @@ export default async function PhotoDetailPage({ params }: Props) {
                 autoIncrementView={true}
                 className="w-full mt-3.5"
               />
+
+              {/* Photo Comments Section */}
+              <CommentsPanel
+                imageId={image.id}
+                isLoggedIn={!!currentUser}
+                className="w-full mt-6 rounded-2xl border border-border/80 overflow-hidden shadow-md"
+              />
             </div>
 
             {/* Right: Meta, Model, Category, Tags Information */}
@@ -402,6 +425,30 @@ export default async function PhotoDetailPage({ params }: Props) {
                 )}
 
                 <div className="mt-6 divide-y divide-border/40 text-xs">
+                  {/* Uploader Attribution ("Uploaded by Whom") */}
+                  {image.uploader ? (
+                    <div className="py-2.5 flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-muted-foreground">
+                        <User className="size-3.5 text-primary" /> Uploaded by:
+                      </span>
+                      <Link
+                        href={`/user/${image.uploader.id}`}
+                        className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:underline"
+                      >
+                        <span>{image.uploader.name}</span>
+                        {image.uploader.rank_tier && (
+                          <UserRankBadge tier={image.uploader.rank_tier} title={image.uploader.rank_title} size="xs" />
+                        )}
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="py-2.5 flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-muted-foreground">
+                        <User className="size-3.5 text-muted-foreground" /> Uploaded by:
+                      </span>
+                      <span className="text-muted-foreground">HotPicsHub Community</span>
+                    </div>
+                  )}
                   {modelName && modelSlug && (
                     <div className="py-2.5 flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-muted-foreground">

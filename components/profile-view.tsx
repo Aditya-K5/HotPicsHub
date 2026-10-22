@@ -20,10 +20,13 @@ import {
   Bookmark,
   Activity,
   Compass,
+  Trophy,
+  Sparkles,
 } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { toggleReaction, toggleFavorite } from '@/lib/actions/image-actions'
+import { UserRankBadge } from '@/components/user-rank-badge'
 
 import {
   deleteUserImage,
@@ -171,6 +174,15 @@ export function ProfileView({
                     Admin
                   </span>
                 )}
+                {profile.rank && (
+                  <UserRankBadge
+                    tier={profile.rank.tier}
+                    title={profile.rank.title}
+                    points={profile.stats.points}
+                    size="sm"
+                    showPoints={true}
+                  />
+                )}
               </div>
 
               {isOwner && profile.email && (
@@ -214,7 +226,7 @@ export function ProfileView({
         </div>
 
         {/* Aggregate Stats Cards */}
-        <div className="grid grid-cols-3 gap-3 sm:gap-4 mt-8 pt-6 border-t border-border/60">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-border/60">
           <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl bg-muted/30 border border-border/40 text-center">
             <span className="text-xl sm:text-2xl font-black text-foreground">
               {profile.stats.totalUploads.toLocaleString()}
@@ -241,7 +253,37 @@ export function ProfileView({
               Likes
             </span>
           </div>
+
+          <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl bg-primary/10 border border-primary/30 text-center">
+            <span className="text-xl sm:text-2xl font-black text-primary">
+              {(profile.stats.points || 0).toLocaleString()}
+            </span>
+            <span className="text-[11px] sm:text-xs font-semibold text-primary uppercase tracking-wider mt-0.5 flex items-center gap-1">
+              <Trophy className="size-3" /> Rep Points
+            </span>
+          </div>
         </div>
+
+        {/* Reputation Level Progress Bar */}
+        {profile.rank && profile.rank.nextTierTitle && (
+          <div className="mt-5 p-4 rounded-2xl border border-border/50 bg-background/50 flex flex-col gap-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-foreground flex items-center gap-1.5">
+                <Sparkles className="size-3.5 text-amber-400" />
+                Level Progress: <span className={profile.rank.textColor}>{profile.rank.title}</span>
+              </span>
+              <span className="text-muted-foreground tabular-nums">
+                {profile.rank.pointsToNext} pts to {profile.rank.nextTierTitle}
+              </span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
+              <div
+                className="h-full bg-gradient-to-r from-primary to-amber-400 transition-all duration-500 rounded-full"
+                style={{ width: `${profile.rank.progressPercent}%` }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Navigation Tabs (Only for owner) */}
