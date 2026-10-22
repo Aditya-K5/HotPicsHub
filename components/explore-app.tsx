@@ -945,8 +945,78 @@ export function ExploreApp({
     }
 
     await incrementViewCount(image.id)
+  }
 
+  async function handleSelectViewerImage(newImage: {
+    id: string
+    title?: string | null
+    category?: string | null
+    category_slug?: string | null
+    src: string
+    ratio?: string
+    width?: number
+    height?: number
+    description?: string | null
+    favorites_count?: number
+    dislikes_count?: number
+    views?: number
+    model_name?: string | null
+    model_slug?: string | null
+    celebrity_name?: string | null
+    celebrity_slug?: string | null
+    creator_name?: string | null
+    creator_slug?: string | null
+    created_at?: string
+    alt_text?: string | null
+  }) {
+    if (viewerCloseTimer.current) {
+      clearTimeout(viewerCloseTimer.current)
+      viewerCloseTimer.current = null
+    }
+    setViewerClosing(false)
+    const list = viewerImages.length > 0 ? viewerImages : displayed
+    const existingIdx = list.findIndex((img) => img.id === newImage.id)
+    if (existingIdx >= 0) {
+      setViewerIndex(existingIdx)
+      setViewerImageId(newImage.id)
+      pushImageUrl(newImage.id)
+      await incrementViewCount(newImage.id)
+      return
+    }
 
+    const galleryImg: GalleryImage = {
+      id: newImage.id,
+      title: newImage.title || '',
+      category: newImage.category || 'Uncategorized',
+      category_slug: newImage.category_slug || undefined,
+      src: newImage.src,
+      ratio: newImage.ratio || (newImage.width && newImage.height ? `${newImage.width}/${newImage.height}` : '3/4'),
+      width: newImage.width,
+      height: newImage.height,
+      description: newImage.description || '',
+      favorites_count: newImage.favorites_count || 0,
+      dislikes_count: newImage.dislikes_count || 0,
+      views: newImage.views || 0,
+      model_name: newImage.model_name || undefined,
+      model_slug: newImage.model_slug || undefined,
+      celebrity_name: newImage.celebrity_name || undefined,
+      celebrity_slug: newImage.celebrity_slug || undefined,
+      creator_name: newImage.creator_name || undefined,
+      creator_slug: newImage.creator_slug || undefined,
+      created_at: newImage.created_at,
+    }
+
+    const currentIdx = viewerIndex !== null && viewerIndex >= 0 ? viewerIndex : list.length - 1
+    const nextList = [
+      ...list.slice(0, currentIdx + 1),
+      galleryImg,
+      ...list.slice(currentIdx + 1),
+    ]
+    setViewerImages(nextList)
+    setViewerIndex(currentIdx + 1)
+    setViewerImageId(newImage.id)
+    pushImageUrl(newImage.id)
+    await incrementViewCount(newImage.id)
   }
 
   async function handleToggleFavorite(id: string) {
@@ -1763,6 +1833,7 @@ export function ExploreApp({
             if (!image) return
             await incrementViewCount(image.id)
           }}
+          onSelectImage={handleSelectViewerImage}
           onClose={closeViewer}
           favorites={favorites}
           favoriteCounts={favoriteCounts}

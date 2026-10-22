@@ -573,7 +573,7 @@ export function ImageViewerModal({
       <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
         <button
           onClick={handleLike}
-          className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+          className={`grid size-9 sm:size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
             userVote === 'like'
               ? 'text-white bg-white/20 shadow-md ring-1 ring-white/30'
               : 'text-white/80 hover:bg-white/10 hover:text-white'
@@ -582,13 +582,13 @@ export function ImageViewerModal({
           title="Like"
         >
           <ThumbsUp
-            className={`size-5 transition-transform ${userVote === 'like' ? 'fill-white text-white scale-105' : ''}`}
+            className={`size-4.5 sm:size-5 transition-transform ${userVote === 'like' ? 'fill-white text-white scale-105' : ''}`}
           />
         </button>
         {currentLikes > 0 && (
           <span
-            className={`select-none text-[11px] font-semibold text-white/80 tabular-nums ${
-              rail ? 'mt-1' : 'mr-1 -ml-1 pr-1'
+            className={`select-none text-[10px] sm:text-[11px] font-semibold text-white/80 tabular-nums ${
+              rail ? 'mt-0.5' : 'mr-1 -ml-1 pr-1'
             }`}
             aria-label={`${currentLikes} likes`}
           >
@@ -601,7 +601,7 @@ export function ImageViewerModal({
       <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
         <button
           onClick={handleDislike}
-          className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+          className={`grid size-9 sm:size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
             userVote === 'dislike'
               ? 'text-rose-400 bg-rose-500/20 shadow-md ring-1 ring-rose-500/30'
               : 'text-white/80 hover:bg-white/10 hover:text-white'
@@ -610,13 +610,13 @@ export function ImageViewerModal({
           title="Dislike"
         >
           <ThumbsDown
-            className={`size-4.5 transition-transform ${userVote === 'dislike' ? 'fill-current text-rose-400 scale-105' : ''}`}
+            className={`size-4 sm:size-4.5 transition-transform ${userVote === 'dislike' ? 'fill-current text-rose-400 scale-105' : ''}`}
           />
         </button>
         {currentDislikes > 0 && (
           <span
-            className={`select-none text-[11px] font-semibold text-white/80 tabular-nums ${
-              rail ? 'mt-1' : 'mr-1 -ml-1 pr-1'
+            className={`select-none text-[10px] sm:text-[11px] font-semibold text-white/80 tabular-nums ${
+              rail ? 'mt-0.5' : 'mr-1 -ml-1 pr-1'
             }`}
             aria-label={`${currentDislikes} dislikes`}
           >
@@ -629,7 +629,7 @@ export function ImageViewerModal({
       <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
         <button
           onClick={handleSave}
-          className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+          className={`grid size-9 sm:size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
             favorites.includes(image.id)
               ? 'text-amber-400 bg-amber-500/20 shadow-md ring-1 ring-amber-500/30'
               : 'text-white/80 hover:bg-white/10 hover:text-white'
@@ -638,7 +638,7 @@ export function ImageViewerModal({
           title={favorites.includes(image.id) ? 'Saved' : 'Save'}
         >
           <Bookmark
-            className={`size-5 transition-transform ${favorites.includes(image.id) ? 'fill-current text-amber-400 scale-105' : ''}`}
+            className={`size-4.5 sm:size-5 transition-transform ${favorites.includes(image.id) ? 'fill-current text-amber-400 scale-105' : ''}`}
           />
         </button>
       </div>
@@ -647,7 +647,7 @@ export function ImageViewerModal({
       <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
         <button
           onClick={() => setActivePanel(activePanel === 'comments' ? 'related' : 'comments')}
-          className={`grid size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
+          className={`grid size-9 sm:size-10 place-items-center rounded-full transition-all duration-200 active:scale-90 ${
             activePanel === 'comments'
               ? 'text-white bg-primary shadow-md ring-1 ring-primary/40'
               : 'text-white/80 hover:bg-white/10 hover:text-white'
@@ -655,12 +655,12 @@ export function ImageViewerModal({
           aria-label="View comments"
           title="Comments"
         >
-          <MessageSquare className="size-5" />
+          <MessageSquare className="size-4.5 sm:size-5" />
         </button>
         {commentsCount > 0 && (
           <span
-            className={`select-none text-[11px] font-semibold text-white/80 tabular-nums ${
-              rail ? 'mt-1' : 'mr-1 -ml-1 pr-1'
+            className={`select-none text-[10px] sm:text-[11px] font-semibold text-white/80 tabular-nums ${
+              rail ? 'mt-0.5' : 'mr-1 -ml-1 pr-1'
             }`}
             aria-label={`${commentsCount} comments`}
           >
@@ -671,13 +671,13 @@ export function ImageViewerModal({
 
       {/* Views Indicator */}
       <div
-        className={`flex items-center ${rail ? 'flex-col pt-1.5 mt-0.5 border-t border-white/10 w-full' : 'gap-1 px-1 text-white/50'} select-none`}
+        className={`flex items-center ${rail ? 'flex-col pt-1 mt-0.5 border-t border-white/10 w-full' : 'gap-1 px-1 text-white/50'} select-none`}
         title={`${viewsCount.toLocaleString()} Total Views`}
       >
-        <div className="grid size-7 place-items-center text-white/50">
-          <Eye className="size-3.5" />
+        <div className="grid size-6 sm:size-7 place-items-center text-white/50">
+          <Eye className="size-3 sm:size-3.5" />
         </div>
-        <span className="text-[10px] font-medium tabular-nums text-white/60 -mt-0.5">
+        <span className="text-[9px] sm:text-[10px] font-medium tabular-nums text-white/60 -mt-0.5">
           {formatMetricCount(viewsCount)}
         </span>
       </div>
@@ -685,61 +685,62 @@ export function ImageViewerModal({
       {/* Download */}
       <button
         onClick={() => onDownload(image)}
-        className="grid size-10 place-items-center rounded-full text-white/80 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-90"
+        className="grid size-9 sm:size-10 place-items-center rounded-full text-white/80 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-90"
         aria-label="Download"
       >
-        <Download className="size-5" />
+        <Download className="size-4.5 sm:size-5" />
       </button>
 
       {/* Share */}
-      <button
-        aria-expanded={shareOpen}
-        onClick={() => setShareOpen(!shareOpen)}
-        className="grid size-10 place-items-center rounded-full text-white/80 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-90"
-        aria-label="Share"
-      >
-        <Share2 className="size-5" />
-      </button>
-
-      {/* Share dropdown — opens to the LEFT of the share button so it never
-          overflows the right edge or covers the nav arrows */}
-      {shareOpen && (
-        <div
-          className={`absolute z-30 w-36 rounded-xl border border-white/10 bg-neutral-900 p-1 shadow-xl ${
-            rail
-              ? 'right-full top-1/2 mr-2 -translate-y-1/2'
-              : 'right-0 top-12'
-          }`}
+      <div className="relative">
+        <button
+          aria-expanded={shareOpen}
+          onClick={() => setShareOpen(!shareOpen)}
+          className="grid size-9 sm:size-10 place-items-center rounded-full text-white/80 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-90"
+          aria-label="Share"
         >
-          <button
-            onClick={copyLink}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
+          <Share2 className="size-4.5 sm:size-5" />
+        </button>
+
+        {/* Share dropdown — opens to the RIGHT on mobile (since rail is on the left) and to the LEFT on desktop */}
+        {shareOpen && (
+          <div
+            className={`absolute z-30 w-36 rounded-xl border border-white/10 bg-neutral-900 p-1 shadow-xl ${
+              rail
+                ? 'left-full top-1/2 ml-2 -translate-y-1/2 md:left-auto md:right-full md:ml-0 md:mr-2'
+                : 'right-0 top-12'
+            }`}
           >
-            {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
-            {copied ? 'Copied' : 'Copy photo link'}
-          </button>
-          <a
-            href={`/photo/${image.id}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
-          >
-            <ExternalLink className="size-3" />
-            Open photo page
-          </a>
-          <button
-            onClick={() => {
-              const photoUrl = typeof window !== 'undefined' ? `${window.location.origin}/photo/${image.id}` : ''
-              navigator.share?.({ title: image.title, url: photoUrl })
-                .catch(() => {})
-            }}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
-          >
-            <Share2 className="size-3" />
-            Native share
-          </button>
-        </div>
-      )}
+            <button
+              onClick={copyLink}
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
+            >
+              {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+              {copied ? 'Copied' : 'Copy photo link'}
+            </button>
+            <a
+              href={`/photo/${image.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
+            >
+              <ExternalLink className="size-3" />
+              Open photo page
+            </a>
+            <button
+              onClick={() => {
+                const photoUrl = typeof window !== 'undefined' ? `${window.location.origin}/photo/${image.id}` : ''
+                navigator.share?.({ title: image.title, url: photoUrl })
+                  .catch(() => {})
+              }}
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
+            >
+              <Share2 className="size-3" />
+              Native share
+            </button>
+          </div>
+        )}
+      </div>
     </>
   )
 
@@ -762,12 +763,6 @@ export function ImageViewerModal({
             ? `Image ${visualPos + 1} of ${totalCount}`
             : ''}
         </span>
-
-        {/* Action buttons — horizontal row on mobile; on desktop they live in the
-            vertical rail beside the image instead */}
-        <div className="relative flex items-center gap-1 md:hidden">
-          {actionButtons(false)}
-        </div>
 
         {/* Close */}
         <button
@@ -809,8 +804,15 @@ export function ImageViewerModal({
             />
           )}
 
-          {/* Modern floating vertical action rail (desktop, right side) */}
-          <div className={`absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2.5 rounded-full bg-black/60 p-2 border border-white/10 backdrop-blur-md shadow-2xl md:flex md:right-5 transition-opacity duration-200 ${isPinching ? 'opacity-0' : 'opacity-100'}`}>
+          {/* Floating vertical action rail: LEFT side on mobile, RIGHT side on desktop */}
+          <div
+            onTouchStart={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            onTouchEnd={(e) => e.stopPropagation()}
+            className={`absolute left-2.5 sm:left-3 top-1/2 z-20 -translate-y-1/2 flex flex-col items-center gap-1.5 sm:gap-2 rounded-full bg-black/60 p-1.5 sm:p-2 border border-white/10 backdrop-blur-md shadow-2xl transition-opacity duration-200 md:left-auto md:right-5 md:gap-2.5 md:p-2 ${
+              isPinching ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
+          >
             {actionButtons(true)}
           </div>
 
@@ -1063,9 +1065,6 @@ export function ImageViewerModal({
                       data-related-image-id={rel.id}
                       data-related-position={relatedPosition}
                       onClick={() => {
-                        if (isLoggedIn) {
-                          queueEvent({ image_id: rel.id, event_type: 'view' })
-                        }
                         if (onSelectImage) {
                           onSelectImage(rel)
                           return
