@@ -869,21 +869,8 @@ export function ImageViewerModal({
           <span>{isFullView ? 'Exit' : 'Back'}</span>
         </button>
 
-        {/* Right controls: Full view toggle + Close */}
+        {/* Right controls: Close */}
         <div className="flex items-center gap-1.5 sm:gap-2 ml-auto">
-          {/* Full view toggle */}
-          <button
-            type="button"
-            onClick={() => setIsFullView(!isFullView)}
-            className={`grid size-9 place-items-center rounded-full transition-all duration-200 hover:bg-white/10 hover:text-white ${
-              isFullView ? 'text-white bg-white/15' : 'text-white/80'
-            }`}
-            aria-label={isFullView ? 'Exit full view' : 'Full view'}
-            title={isFullView ? 'Exit full view (F)' : 'Full view (F)'}
-          >
-            {isFullView ? <Minimize2 className="size-5" /> : <Maximize2 className="size-5" />}
-          </button>
-
           {/* Close */}
           <button
             type="button"
