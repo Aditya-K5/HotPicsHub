@@ -101,8 +101,7 @@ export default function Compliance2257Page() {
           <div className="rounded-xl border border-border/80 bg-background/90 p-5 font-mono text-xs space-y-1.5">
             <p className="font-bold text-foreground text-sm font-sans mb-1">HotPicsHub 2257 Compliance Operations</p>
             <p>Compliance Officer: <span className="text-foreground">Records &amp; Legal Affairs Desk</span></p>
-            <p>Email: <a href="mailto:compliance@hotpicshub.online" className="text-primary underline">compliance@hotpicshub.online</a></p>
-            <p>Backup Email: <a href="mailto:hotpicshub@proton.me" className="text-primary underline">hotpicshub@proton.me</a></p>
+            <p>Official Email: <a href="mailto:hotpicshub@proton.me" className="text-primary underline">hotpicshub@proton.me</a></p>
             <p className="text-[11px] text-muted-foreground pt-2 font-sans">
               * Please include the specific URL(s) and identification of the content for any official inquiry.
             </p>

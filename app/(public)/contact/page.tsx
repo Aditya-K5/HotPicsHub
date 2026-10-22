@@ -17,7 +17,7 @@ export default function ContactPage() {
   return (
     <LegalPageShell
       title="Contact Us & Support Center"
-      subtitle="Have questions, DMCA copyright requests, model removal inquiries, or compliance notices? Reach our team directly via the secure form below or through our dedicated departmental email addresses."
+      subtitle="Have questions, DMCA copyright requests, model removal inquiries, or compliance notices? Reach our team directly via the secure form below or via hotpicshub@proton.me."
       lastUpdated="October 2026"
     >
       <div className="space-y-10">
@@ -32,10 +32,10 @@ export default function ContactPage() {
               For copyright holders and studios seeking fast-track removal under 17 U.S.C. § 512.
             </p>
             <a
-              href="mailto:dmca@hotpicshub.online"
+              href="mailto:hotpicshub@proton.me?subject=DMCA%20Takedown%20Request"
               className="inline-block pt-1 font-mono text-xs font-semibold text-primary underline"
             >
-              dmca@hotpicshub.online
+              hotpicshub@proton.me
             </a>
           </div>
 
@@ -48,10 +48,10 @@ export default function ContactPage() {
               For models requesting personal image takedowns or 18 U.S.C. § 2257 record inspections.
             </p>
             <a
-              href="mailto:compliance@hotpicshub.online"
+              href="mailto:hotpicshub@proton.me?subject=2257%20Compliance%20or%20Model%20Removal"
               className="inline-block pt-1 font-mono text-xs font-semibold text-amber-400 underline"
             >
-              compliance@hotpicshub.online
+              hotpicshub@proton.me
             </a>
           </div>
 
@@ -64,7 +64,7 @@ export default function ContactPage() {
               For technical support, account issues, business partnerships, and user feedback.
             </p>
             <a
-              href="mailto:hotpicshub@proton.me"
+              href="mailto:hotpicshub@proton.me?subject=General%20Support%20Inquiry"
               className="inline-block pt-1 font-mono text-xs font-semibold text-emerald-400 underline"
             >
               hotpicshub@proton.me

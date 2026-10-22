@@ -33,11 +33,11 @@ export default function DmcaPage() {
               </p>
               <div className="pt-2">
                 <a
-                  href="mailto:dmca@hotpicshub.online"
+                  href="mailto:hotpicshub@proton.me"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition shadow-sm"
                 >
                   <Mail className="size-3.5" />
-                  <span>Email DMCA Agent: dmca@hotpicshub.online</span>
+                  <span>Email DMCA Agent: hotpicshub@proton.me</span>
                 </a>
               </div>
             </div>
@@ -69,7 +69,7 @@ export default function DmcaPage() {
           </p>
           <p className="text-xs text-muted-foreground leading-relaxed">
             If you wish to have photos depicting you removed from our gallery, simply email our compliance desk directly at{' '}
-            <a href="mailto:dmca@hotpicshub.online" className="text-primary underline font-mono">dmca@hotpicshub.online</a>{' '}
+            <a href="mailto:hotpicshub@proton.me" className="text-primary underline font-mono">hotpicshub@proton.me</a>{' '}
             or submit a ticket via our{' '}
             <Link href="/contact" className="text-primary underline">
               Contact Center
@@ -139,8 +139,7 @@ export default function DmcaPage() {
           <div className="rounded-xl border border-border/80 bg-background/90 p-5 font-mono text-xs space-y-1.5">
             <p className="font-bold text-foreground text-sm font-sans mb-1">HotPicsHub Copyright Compliance Dept.</p>
             <p>Designated DMCA Agent: <span className="text-foreground">Compliance Operations Team</span></p>
-            <p>Email: <a href="mailto:dmca@hotpicshub.online" className="text-primary underline">dmca@hotpicshub.online</a></p>
-            <p>Backup Email: <a href="mailto:hotpicshub@proton.me" className="text-primary underline">hotpicshub@proton.me</a></p>
+            <p>Email: <a href="mailto:hotpicshub@proton.me" className="text-primary underline">hotpicshub@proton.me</a></p>
             <p>Web Form: <Link href="/contact" className="text-primary underline font-sans">https://www.hotpicshub.online/contact</Link></p>
             <p className="text-[11px] text-muted-foreground pt-2 font-sans">
               * Note: Sending notice to our designated email guarantees fast electronic routing to the active on-call compliance officer.

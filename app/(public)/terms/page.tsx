@@ -156,9 +156,7 @@ export default function TermsPage() {
             or email us directly at:
           </p>
           <div className="rounded-lg border border-border/80 bg-background/80 p-4 font-mono text-xs text-foreground space-y-1">
-            <p>General &amp; Legal Inquiries: <a href="mailto:hotpicshub@proton.me" className="text-primary underline">hotpicshub@proton.me</a></p>
-            <p>DMCA Copyright Notices: <a href="mailto:dmca@hotpicshub.online" className="text-primary underline">dmca@hotpicshub.online</a></p>
-            <p>2257 &amp; Content Compliance: <a href="mailto:compliance@hotpicshub.online" className="text-primary underline">compliance@hotpicshub.online</a></p>
+            <p>Official Contact &amp; Compliance Email: <a href="mailto:hotpicshub@proton.me" className="text-primary underline">hotpicshub@proton.me</a></p>
           </div>
         </section>
       </div>
