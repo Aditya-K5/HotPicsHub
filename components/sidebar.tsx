@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Home, Grid3x3, User, Sparkles, Video, Bookmark, X, Menu, Shield, LogIn, UserPlus, Film, Upload, Trophy, MessageSquare } from 'lucide-react'
 
@@ -46,35 +46,33 @@ function NavItem({
   const isExternal = external || href.startsWith('http')
   const content = (
     <>
-      <Icon className={`shrink-0 ${isCollapsed ? 'size-[22px]' : 'size-[18px]'}`} />
-      <span className={`whitespace-nowrap transition-all duration-200 flex items-center justify-between flex-1 ${isCollapsed ? 'opacity-0 w-0 ml-0 hidden' : 'opacity-100 ml-3.5'}`}>
-        <span>{label}</span>
+      <Icon className="size-5 shrink-0" />
+      <div
+        className={`ml-3.5 flex items-center justify-between flex-1 min-w-0 transition-all duration-200 ease-out whitespace-nowrap ${
+          isCollapsed
+            ? 'opacity-0 max-w-0 -translate-x-2 pointer-events-none'
+            : 'opacity-100 max-w-[200px] translate-x-0'
+        }`}
+      >
+        <span className="truncate">{label}</span>
         {badge && (
-          <span className={`inline-flex items-center rounded px-1.5 py-[1px] text-[9px] font-black uppercase tracking-wider ${badgeClassName || 'bg-red-500/20 text-red-400 border border-red-500/30'}`}>
+          <span
+            className={`ml-2 inline-flex items-center rounded px-1.5 py-[1px] text-[9px] font-black uppercase tracking-wider shrink-0 ${
+              badgeClassName || 'bg-red-500/20 text-red-400 border border-red-500/30'
+            }`}
+          >
             {badge}
           </span>
         )}
-      </span>
-      
-      {/* Tooltip for collapsed mode */}
-      {isCollapsed && (
-        <div className="absolute left-[52px] z-50 rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-sm transition-opacity group-hover:opacity-100 pointer-events-none whitespace-nowrap flex items-center gap-1.5">
-          <span>{label}</span>
-          {badge && (
-            <span className="rounded bg-red-600 px-1 py-[1px] text-[8px] font-bold text-white">
-              {badge}
-            </span>
-          )}
-        </div>
-      )}
+      </div>
     </>
   )
 
-  const className = `group relative flex items-center rounded-xl py-3 text-[15px] font-medium transition-colors duration-200 overflow-hidden ${
+  const className = `group relative flex items-center rounded-xl h-11 text-[15px] font-medium transition-colors duration-150 overflow-hidden w-full px-3.5 select-none ${
     active
-      ? 'bg-muted text-foreground'
+      ? 'bg-muted text-foreground font-semibold'
       : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-  } ${isCollapsed ? 'w-12 h-12 justify-center px-0 mx-auto' : 'w-full px-4'}`
+  }`
 
   if (isExternal) {
     return (
@@ -108,22 +106,84 @@ export function Sidebar({
   categories = [],
   activePath,
   isLoggedIn,
-  isCollapsed,
+  isCollapsed = true,
   isFavoritesActive,
   onFavoritesClick,
 }: SidebarProps) {
+  const [isHovered, setIsHovered] = useState(false)
+  const leaveTimerRef = useRef<NodeJS.Timeout | null>(null)
+  const asideRef = useRef<HTMLElement>(null)
+
+  const handleMouseEnter = () => {
+    if (leaveTimerRef.current) {
+      clearTimeout(leaveTimerRef.current)
+      leaveTimerRef.current = null
+    }
+    setIsHovered(true)
+  }
+
+  const handleMouseLeave = () => {
+    leaveTimerRef.current = setTimeout(() => {
+      setIsHovered(false)
+    }, 140)
+  }
+
+  // Collapse immediately upon route change
+  useEffect(() => {
+    setIsHovered(false)
+  }, [activePath])
+
+  // Click outside listener for safety
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (asideRef.current && !asideRef.current.contains(e.target as Node)) {
+        setIsHovered(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  // Clean up timer on unmount
+  useEffect(() => {
+    return () => {
+      if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current)
+    }
+  }, [])
+
+  const effectiveCollapsed = isCollapsed && !isHovered
+
+  const handleItemClick = (e: React.MouseEvent, originalOnClick?: (e: React.MouseEvent) => void) => {
+    setIsHovered(false)
+    originalOnClick?.(e)
+  }
+
   return (
     <aside
-      className="hidden md:flex w-full shrink-0 flex-col bg-background h-full"
+      ref={asideRef}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onFocusCapture={() => setIsHovered(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+          setIsHovered(false)
+        }
+      }}
+      className={`hidden md:flex flex-col bg-[#181818] h-full absolute top-0 left-0 transition-[width,box-shadow,border-color] duration-300 ease-out border-r border-white/10 z-30 select-none overflow-x-hidden ${
+        isHovered
+          ? 'w-60 shadow-[8px_0_30px_rgba(0,0,0,0.6)] border-white/15'
+          : 'w-[72px] shadow-none'
+      }`}
       aria-label="Main navigation"
     >
-      <div className={`flex flex-col gap-1.5 py-4 ${isCollapsed ? 'px-3' : 'px-3'}`}>
+      <div className="flex flex-col gap-1.5 py-4 px-3 flex-1 overflow-y-auto overflow-x-hidden">
         <NavItem
           href="/"
           icon={Home}
           label="Home"
           active={activePath === '/'}
-          isCollapsed={isCollapsed}
+          isCollapsed={effectiveCollapsed}
+          onClick={(e) => handleItemClick(e)}
         />
 
         <NavItem
@@ -133,7 +193,8 @@ export function Sidebar({
           badge="SOON"
           badgeClassName="bg-amber-500/20 text-amber-400 border border-amber-500/40"
           active={activePath === '/videos'}
-          isCollapsed={isCollapsed}
+          isCollapsed={effectiveCollapsed}
+          onClick={(e) => handleItemClick(e)}
         />
 
         <NavItem
@@ -141,7 +202,8 @@ export function Sidebar({
           icon={Grid3x3}
           label="Categories"
           active={activePath?.startsWith('/categories') ?? false}
-          isCollapsed={isCollapsed}
+          isCollapsed={effectiveCollapsed}
+          onClick={(e) => handleItemClick(e)}
         />
 
         <NavItem
@@ -149,7 +211,8 @@ export function Sidebar({
           icon={User}
           label="Pornstars"
           active={activePath?.startsWith('/pornstar') || activePath?.startsWith('/models') || false}
-          isCollapsed={isCollapsed}
+          isCollapsed={effectiveCollapsed}
+          onClick={(e) => handleItemClick(e)}
         />
 
         <NavItem
@@ -157,7 +220,8 @@ export function Sidebar({
           icon={Sparkles}
           label="Celebrities"
           active={activePath?.startsWith('/celebrity') || activePath?.startsWith('/celebrities') || false}
-          isCollapsed={isCollapsed}
+          isCollapsed={effectiveCollapsed}
+          onClick={(e) => handleItemClick(e)}
         />
 
         <NavItem
@@ -165,7 +229,8 @@ export function Sidebar({
           icon={Video}
           label="Creators"
           active={activePath?.startsWith('/creator') || activePath?.startsWith('/creators') || false}
-          isCollapsed={isCollapsed}
+          isCollapsed={effectiveCollapsed}
+          onClick={(e) => handleItemClick(e)}
         />
 
         <NavItem
@@ -173,7 +238,8 @@ export function Sidebar({
           icon={Trophy}
           label="Leaderboard"
           active={activePath === '/leaderboard'}
-          isCollapsed={isCollapsed}
+          isCollapsed={effectiveCollapsed}
+          onClick={(e) => handleItemClick(e)}
         />
 
         {isLoggedIn && (
@@ -182,7 +248,8 @@ export function Sidebar({
             icon={Bookmark}
             label="Saved"
             active={isFavoritesActive || activePath === '/favorites'}
-            isCollapsed={isCollapsed}
+            isCollapsed={effectiveCollapsed}
+            onClick={(e) => handleItemClick(e, onFavoritesClick)}
           />
         )}
 
@@ -191,7 +258,8 @@ export function Sidebar({
           icon={Upload}
           label="Upload"
           active={activePath === '/upload'}
-          isCollapsed={isCollapsed}
+          isCollapsed={effectiveCollapsed}
+          onClick={(e) => handleItemClick(e)}
         />
       </div>
     </aside>
@@ -258,7 +326,7 @@ export function MobileSidebarDrawer({
       {/* Drawer */}
       <div
         ref={drawerRef}
-        className="absolute left-0 top-0 bottom-0 w-72 bg-background border-r border-border shadow-2xl flex flex-col"
+        className="absolute left-0 top-0 bottom-0 w-72 bg-[#181818] border-r border-white/10 shadow-2xl flex flex-col"
         style={{ animation: 'slideInLeft 200ms ease-out' }}
       >
         {/* Header */}

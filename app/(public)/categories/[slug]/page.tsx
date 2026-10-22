@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
-  const title = `${cat.name} Porn Pics - Free ${cat.name} Sex Photos & Nude Images`
-  const description = cat.description || `Browse the best ${cat.name} porn pics and high-resolution sex photos for free on HotPicsHub. Updated daily with top models and galleries.`
+  const title = cat.seo_title || `${cat.name} Porn Pics - Free ${cat.name} Sex Photos & Nude Images`
+  const description = cat.seo_description || cat.description || `Browse the best ${cat.name} porn pics and high-resolution sex photos for free on HotPicsHub. Updated daily with top models and galleries.`
   const imageUrl = cat.thumbnail_url || '/og-image.png'
 
   return {
@@ -131,8 +131,8 @@ export default async function CategoryPage({ params }: Props) {
         '@type': 'CollectionPage',
         '@id': `https://www.hotpicshub.online/categories/${slug}#webpage`,
         url: `https://www.hotpicshub.online/categories/${slug}`,
-        name: `${category.name} Porn Pics - Free ${category.name} Sex Photos & Nude Images | HotPicsHub`,
-        description: `Browse the best ${category.name} porn pics and high-resolution sex photos for free on HotPicsHub.`,
+        name: category.seo_title || `${category.name} Porn Pics - Free ${category.name} Sex Photos & Nude Images | HotPicsHub`,
+        description: category.seo_description || `Browse the best ${category.name} porn pics and high-resolution sex photos for free on HotPicsHub.`,
         breadcrumb: {
           '@id': `https://www.hotpicshub.online/categories/${slug}#breadcrumb`,
         },
@@ -220,10 +220,10 @@ export default async function CategoryPage({ params }: Props) {
           className="mb-1"
         />
         <h1 className="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
-          {category.name} Porn Pics
+          {category.seo_title || `${category.name} Porn Pics`}
         </h1>
         <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed max-w-3xl">
-          {categoryIntroText}
+          {category.seo_description || categoryIntroText}
         </p>
         {relatedCategories.length > 0 && (
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5 overflow-x-auto pb-0.5">

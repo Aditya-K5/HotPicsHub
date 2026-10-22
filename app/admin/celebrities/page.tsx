@@ -13,7 +13,7 @@ export default async function AdminCelebritiesPage() {
   // Fetch celebrities for initial render
   const { data: celebrities } = await supabase
     .from('celebrities')
-    .select('id, name, slug, description, thumbnail_url, created_at')
+    .select('id, name, slug, description, seo_title, seo_description, thumbnail_url, created_at')
     .order('created_at', { ascending: false })
 
   const celebrityIds = (celebrities || []).map(c => c.id)

@@ -56,6 +56,8 @@ export async function POST(request: Request) {
     const formData = await request.formData()
     const name = (formData.get('name') as string || '').trim()
     const description = (formData.get('description') as string || '').trim()
+    const seo_title = (formData.get('seo_title') as string || '').trim() || null
+    const seo_description = (formData.get('seo_description') as string || '').trim() || null
     let slug = (formData.get('slug') as string || '').trim()
     const thumbnailFile = formData.get('thumbnail') as File | null
 
@@ -96,6 +98,8 @@ export async function POST(request: Request) {
         name,
         slug,
         description: description || null,
+        seo_title,
+        seo_description,
         thumbnail_url: thumbnailUrl,
         thumbnail_public_id: thumbnailPublicId,
       })

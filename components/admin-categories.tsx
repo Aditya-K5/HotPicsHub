@@ -7,7 +7,15 @@ import { Toaster, toast } from 'sonner'
 import { createCategory, updateCategory, uploadCategoryThumbnail, removeCategoryThumbnail, deleteCategory } from '@/lib/actions/taxonomy-actions'
 import { CldImage } from '@/components/ui/cld-image'
 
-type Category = { id: string, name: string, slug: string, thumbnail_url: string | null, is_top_category: boolean }
+type Category = {
+  id: string
+  name: string
+  slug: string
+  seo_title?: string | null
+  seo_description?: string | null
+  thumbnail_url: string | null
+  is_top_category: boolean
+}
 
 const MAX_FILE_SIZE_MB = 15
 
@@ -64,10 +72,14 @@ export function AdminCategories({
   const [categories, setCategories] = useState<Category[]>(initialCategories)
 
   const [categoryName, setCategoryName] = useState('')
+  const [categorySeoTitle, setCategorySeoTitle] = useState('')
+  const [categorySeoDescription, setCategorySeoDescription] = useState('')
   const [isTopCategory, setIsTopCategory] = useState(false)
   const [editingCategory, setEditingCategory] = useState<Category | null>(null)
   const [editName, setEditName] = useState('')
   const [editSlug, setEditSlug] = useState('')
+  const [editSeoTitle, setEditSeoTitle] = useState('')
+  const [editSeoDescription, setEditSeoDescription] = useState('')
   const [editIsTopCategory, setEditIsTopCategory] = useState(false)
 
   const [file, setFile] = useState<File | null>(null)
@@ -127,6 +139,8 @@ export function AdminCategories({
     setEditingCategory(cat)
     setEditName(cat.name)
     setEditSlug(cat.slug)
+    setEditSeoTitle(cat.seo_title || '')
+    setEditSeoDescription(cat.seo_description || '')
     setEditIsTopCategory(cat.is_top_category)
     setFile(null)
     setRemoveThumbnail(false)
@@ -138,6 +152,8 @@ export function AdminCategories({
     setEditingCategory(null)
     setEditName('')
     setEditSlug('')
+    setEditSeoTitle('')
+    setEditSeoDescription('')
     setEditIsTopCategory(false)
     setFile(null)
     setRemoveThumbnail(false)
@@ -154,7 +170,7 @@ export function AdminCategories({
     try {
       // Auto-generate slug
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
-      const res = await createCategory(name, slug, isTopCategory)
+      const res = await createCategory(name, slug, isTopCategory, categorySeoTitle, categorySeoDescription)
 
       if (res.error) {
         toast.error(res.error)
@@ -163,7 +179,13 @@ export function AdminCategories({
       }
 
       if (res.category) {
-        let newCat: Category = { ...res.category, thumbnail_url: null, is_top_category: isTopCategory }
+        let newCat: Category = {
+          ...res.category,
+          thumbnail_url: null,
+          is_top_category: isTopCategory,
+          seo_title: categorySeoTitle.trim() || null,
+          seo_description: categorySeoDescription.trim() || null,
+        }
 
         if (file) {
           const form = new FormData()
@@ -181,6 +203,8 @@ export function AdminCategories({
 
         setCategories(current => [...current, newCat])
         setCategoryName('')
+        setCategorySeoTitle('')
+        setCategorySeoDescription('')
         setIsTopCategory(false)
         setFile(null)
         setRemoveThumbnail(false)
@@ -210,9 +234,24 @@ export function AdminCategories({
     try {
       let updatedCat = editingCategory
 
-      // 1. Update text/boolean metadata if changed
-      if (name !== editingCategory.name || slug !== editingCategory.slug || editIsTopCategory !== editingCategory.is_top_category) {
-        const res = await updateCategory(editingCategory.id, name, slug, editIsTopCategory)
+      // 1. Update text/boolean/SEO metadata if changed
+      const titleChanged = editSeoTitle.trim() !== (editingCategory.seo_title || '')
+      const descChanged = editSeoDescription.trim() !== (editingCategory.seo_description || '')
+      if (
+        name !== editingCategory.name ||
+        slug !== editingCategory.slug ||
+        editIsTopCategory !== editingCategory.is_top_category ||
+        titleChanged ||
+        descChanged
+      ) {
+        const res = await updateCategory(
+          editingCategory.id,
+          name,
+          slug,
+          editIsTopCategory,
+          editSeoTitle,
+          editSeoDescription
+        )
         if (res.error) {
           toast.error(res.error)
           setBusy(id, false)
@@ -347,6 +386,45 @@ export function AdminCategories({
                     </div>
                   </div>
 
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
+                        SEO Title
+                        <span className="rounded-md bg-primary/10 px-1.5 py-0.2 text-[10px] font-semibold text-primary">SEO</span>
+                        <span className="text-xs font-normal">(Optional)</span>
+                      </label>
+                      <span className={`text-[11px] ${categorySeoTitle.length > 65 ? 'text-amber-500 font-medium' : 'text-muted-foreground'}`}>
+                        {categorySeoTitle.length}/60
+                      </span>
+                    </div>
+                    <input
+                      value={categorySeoTitle}
+                      onChange={e => setCategorySeoTitle(e.target.value)}
+                      className="w-full h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
+                      placeholder="e.g. Asian Porn Pics - HD Asian Sex Photos"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
+                        SEO Meta Description
+                        <span className="rounded-md bg-primary/10 px-1.5 py-0.2 text-[10px] font-semibold text-primary">SEO</span>
+                        <span className="text-xs font-normal">(Optional)</span>
+                      </label>
+                      <span className={`text-[11px] ${categorySeoDescription.length > 160 ? 'text-amber-500 font-medium' : 'text-muted-foreground'}`}>
+                        {categorySeoDescription.length}/160
+                      </span>
+                    </div>
+                    <textarea
+                      value={categorySeoDescription}
+                      onChange={e => setCategorySeoDescription(e.target.value)}
+                      rows={3}
+                      className="w-full rounded-xl border border-input bg-background p-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm resize-y min-h-[70px]"
+                      placeholder="e.g. Browse the best Asian porn pics and high-resolution sex photos for free on HotPicsHub..."
+                    />
+                  </div>
+
                   <label className="flex items-center gap-2 text-sm text-muted-foreground">
                     <input
                       type="checkbox"
@@ -420,6 +498,45 @@ export function AdminCategories({
                     />
                   </div>
 
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
+                        SEO Title
+                        <span className="rounded-md bg-primary/10 px-1.5 py-0.2 text-[10px] font-semibold text-primary">SEO</span>
+                        <span className="text-xs font-normal">(Optional)</span>
+                      </label>
+                      <span className={`text-[11px] ${editSeoTitle.length > 65 ? 'text-amber-500 font-medium' : 'text-muted-foreground'}`}>
+                        {editSeoTitle.length}/60
+                      </span>
+                    </div>
+                    <input
+                      value={editSeoTitle}
+                      onChange={e => setEditSeoTitle(e.target.value)}
+                      className="w-full h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
+                      placeholder="e.g. Asian Porn Pics - HD Asian Sex Photos"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
+                        SEO Meta Description
+                        <span className="rounded-md bg-primary/10 px-1.5 py-0.2 text-[10px] font-semibold text-primary">SEO</span>
+                        <span className="text-xs font-normal">(Optional)</span>
+                      </label>
+                      <span className={`text-[11px] ${editSeoDescription.length > 160 ? 'text-amber-500 font-medium' : 'text-muted-foreground'}`}>
+                        {editSeoDescription.length}/160
+                      </span>
+                    </div>
+                    <textarea
+                      value={editSeoDescription}
+                      onChange={e => setEditSeoDescription(e.target.value)}
+                      rows={3}
+                      className="w-full rounded-xl border border-input bg-background p-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm resize-y min-h-[70px]"
+                      placeholder="e.g. Browse the best Asian porn pics and high-resolution sex photos for free on HotPicsHub..."
+                    />
+                  </div>
+
                   <label className="flex items-center gap-2 text-sm text-muted-foreground mt-2">
                     <input
                       type="checkbox"
@@ -475,8 +592,12 @@ export function AdminCategories({
                         <div className="flex items-center gap-2">
                           <h3 className="font-semibold text-sm truncate">{category.name}</h3>
                           {category.is_top_category && <span className="px-1.5 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wide">Top</span>}
+                          {category.seo_title && <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-semibold tracking-wide">SEO</span>}
                         </div>
                         <p className="text-xs text-muted-foreground truncate font-mono mt-0.5">{category.slug}</p>
+                        {category.seo_title && (
+                          <p className="text-[11px] text-muted-foreground/80 truncate mt-1 italic">&ldquo;{category.seo_title}&rdquo;</p>
+                        )}
                       </div>
                       <button
                         onClick={() => handleDeleteCategory(category)}

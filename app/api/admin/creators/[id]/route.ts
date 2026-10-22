@@ -77,6 +77,16 @@ export async function PUT(
       updates.description = description.trim() || null
     }
 
+    const seoTitle = formData.get('seo_title') as string | null
+    if (seoTitle !== null) {
+      updates.seo_title = seoTitle.trim() || null
+    }
+
+    const seoDescription = formData.get('seo_description') as string | null
+    if (seoDescription !== null) {
+      updates.seo_description = seoDescription.trim() || null
+    }
+
     const removeThumbnail = formData.get('removeThumbnail') === 'true'
     const thumbnailFile = formData.get('thumbnail') as File | null
 

@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { cloudinary } from '@/lib/cloudinary'
 import { getAdminUser } from '@/lib/admin-guard'
 import { revalidatePath } from 'next/cache'
+import { invalidateAfterModelChange } from '@/lib/cache/invalidate'
 
 const MODELS_FOLDER = process.env.CLOUDINARY_MODELS_FOLDER || 'Models/Thumbnails'
 
@@ -70,6 +71,16 @@ export async function PUT(
       updates.description = description.trim() || null
     }
 
+    const seoTitle = formData.get('seo_title') as string | null
+    if (seoTitle !== null) {
+      updates.seo_title = seoTitle.trim() || null
+    }
+
+    const seoDescription = formData.get('seo_description') as string | null
+    if (seoDescription !== null) {
+      updates.seo_description = seoDescription.trim() || null
+    }
+
     const removeThumbnail = formData.get('removeThumbnail') === 'true'
     const thumbnailFile = formData.get('thumbnail') as File | null
 
@@ -121,6 +132,8 @@ export async function PUT(
       .single()
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+    await invalidateAfterModelChange([model.slug], { searchChanged: true })
 
     revalidatePath('/models')
     revalidatePath(`/models/${model.slug}`)

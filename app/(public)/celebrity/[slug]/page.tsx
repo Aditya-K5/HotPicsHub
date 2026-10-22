@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     seoDescription = `${celebrity.name} hot celebrity photos & bio (${statsStr}). ${seoDescription}`
   }
 
-  const title = `${celebrity.name} Hot & Sexy Photos, HD Pics & Wallpapers | HotPicsHub`
-  const description = seoDescription.slice(0, 160)
+  const title = celebrity.seo_title || `${celebrity.name} Hot & Sexy Photos, HD Pics & Wallpapers | HotPicsHub`
+  const description = celebrity.seo_description || seoDescription.slice(0, 160)
   const imageUrl = celebrity.thumbnail_url || '/og-image.png'
 
   return {
@@ -196,7 +196,7 @@ export default async function CelebrityProfilePage({ params }: Props) {
       {
         '@type': 'ImageGallery',
         '@id': `https://www.hotpicshub.online/celebrity/${slug}#gallery`,
-        name: `${celebrity.name} Celebrity Photo Gallery`,
+        name: celebrity.seo_title || `${celebrity.name} Celebrity Photo Gallery`,
         url: `https://www.hotpicshub.online/celebrity/${slug}`,
         image: formattedImages.slice(0, 30).map((img) => ({
           '@type': 'ImageObject',

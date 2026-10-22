@@ -13,7 +13,7 @@ export default async function AdminCreatorsPage() {
   // Fetch creators for initial render
   const { data: creators } = await supabase
     .from('creators')
-    .select('id, name, slug, description, thumbnail_url, created_at')
+    .select('id, name, slug, description, seo_title, seo_description, thumbnail_url, created_at')
     .order('created_at', { ascending: false })
 
   const creatorIds = (creators || []).map(c => c.id)

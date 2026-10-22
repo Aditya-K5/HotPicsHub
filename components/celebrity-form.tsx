@@ -19,6 +19,8 @@ export type CelebrityFormData = {
   name: string
   slug: string
   description: string
+  seo_title?: string | null
+  seo_description?: string | null
   thumbnail_url?: string | null
   thumbnail_public_id?: string | null
 }
@@ -34,6 +36,8 @@ export function CelebrityForm({ initial, onClose, onSaved }: CelebrityFormProps)
   const [name, setName] = useState(initial?.name || '')
   const [slug, setSlug] = useState(initial?.slug || '')
   const [description, setDescription] = useState(initial?.description || DEFAULT_ABOUT_TEMPLATE)
+  const [seoTitle, setSeoTitle] = useState(initial?.seo_title || '')
+  const [seoDescription, setSeoDescription] = useState(initial?.seo_description || '')
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
@@ -105,6 +109,8 @@ export function CelebrityForm({ initial, onClose, onSaved }: CelebrityFormProps)
       formData.append('name', trimmedName)
       formData.append('slug', trimmedSlug)
       formData.append('description', description.trim())
+      formData.append('seo_title', seoTitle.trim())
+      formData.append('seo_description', seoDescription.trim())
       if (thumbnailFile) formData.append('thumbnail', thumbnailFile)
       if (removeThumbnail) formData.append('removeThumbnail', 'true')
 
@@ -283,11 +289,58 @@ export function CelebrityForm({ initial, onClose, onSaved }: CelebrityFormProps)
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder={`Height: \nWeight: \nFigure Measurements:     (breast-waist-hips)\n\nBiography, filmography notes, stats, etc.`}
-              rows={6}
-              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[130px] font-mono text-xs sm:text-sm"
+              rows={5}
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[110px] font-mono text-xs sm:text-sm"
             />
             <p className="text-[11px] text-muted-foreground">
               Stats (Height, Weight, Figure Measurements) and biography text will show in the scrollable &ldquo;About&rdquo; card on the celebrity profile page.
+            </p>
+          </label>
+
+          {/* Custom Unique SEO Title */}
+          <label className="flex flex-col gap-2 text-sm">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-1.5 font-medium">
+                Unique SEO Title
+                <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary">SEO</span>
+                <span className="text-muted-foreground font-normal">(Optional)</span>
+              </span>
+              <span className={`text-[11px] ${seoTitle.length > 65 ? 'text-amber-500 font-medium' : 'text-muted-foreground'}`}>
+                {seoTitle.length}/60 chars
+              </span>
+            </div>
+            <input
+              value={seoTitle}
+              onChange={e => setSeoTitle(e.target.value)}
+              placeholder={`e.g. ${name || 'Celebrity'} Hot & Sexy Photos, HD Pics & Wallpapers | HotPicsHub`}
+              className="h-11 rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition"
+            />
+            <p className="text-[11px] text-muted-foreground">
+              Overrides default browser title &amp; Google search headline. Leave empty to use auto-generated template.
+            </p>
+          </label>
+
+          {/* Custom Unique SEO Meta Description */}
+          <label className="flex flex-col gap-2 text-sm">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-1.5 font-medium">
+                Unique Meta Description
+                <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary">SEO</span>
+                <span className="text-muted-foreground font-normal">(Optional)</span>
+              </span>
+              <span className={`text-[11px] ${seoDescription.length > 160 ? 'text-amber-500 font-medium' : 'text-muted-foreground'}`}>
+                {seoDescription.length}/160 chars
+              </span>
+            </div>
+            <textarea
+              value={seoDescription}
+              onChange={e => setSeoDescription(e.target.value)}
+              placeholder={`e.g. Browse high-resolution hot & sexy photos, photoshoot galleries, and verified profile of ${name || 'this celebrity'} on HotPicsHub.`}
+              rows={3}
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[75px]"
+            />
+            <p className="text-[11px] text-muted-foreground">
+              Shown in Google search result snippets &amp; social media share previews.
             </p>
           </label>
 

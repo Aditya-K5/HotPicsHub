@@ -24,6 +24,8 @@ export interface CategoryRef {
   id: string
   name: string
   slug: string
+  seo_title?: string | null
+  seo_description?: string | null
 }
 
 export interface ModelRef {
@@ -161,6 +163,8 @@ export interface ModelDetailItem {
   slug: string
   thumbnail_url: string | null
   description: string | null
+  seo_title?: string | null
+  seo_description?: string | null
   created_at: string | null
   pornhub_rank?: number | null
   pornhub_views?: number | null
@@ -183,6 +187,8 @@ export interface CelebrityDetailItem {
   slug: string
   thumbnail_url: string | null
   description: string | null
+  seo_title?: string | null
+  seo_description?: string | null
   created_at: string | null
 }
 
@@ -201,6 +207,8 @@ export interface CreatorDetailItem {
   slug: string
   thumbnail_url: string | null
   description: string | null
+  seo_title?: string | null
+  seo_description?: string | null
   created_at: string | null
 }
 
@@ -457,7 +465,7 @@ export async function fetchModelBySlug(slug: string): Promise<ModelDetailItem | 
   const supabase = createPublicClient()
   const { data, error } = await supabase
     .from('models')
-    .select('id, name, slug, thumbnail_url, description, created_at, pornhub_rank, pornhub_views, pornhub_slug, rank_updated_at')
+    .select('id, name, slug, thumbnail_url, description, seo_title, seo_description, created_at, pornhub_rank, pornhub_views, pornhub_slug, rank_updated_at')
     .eq('slug', slug)
     .single()
 
@@ -498,7 +506,7 @@ export async function fetchCelebrityBySlug(slug: string): Promise<CelebrityDetai
   const supabase = createPublicClient()
   const { data, error } = await supabase
     .from('celebrities')
-    .select('id, name, slug, thumbnail_url, description, created_at')
+    .select('id, name, slug, thumbnail_url, description, seo_title, seo_description, created_at')
     .eq('slug', slug)
     .single()
 
@@ -538,7 +546,7 @@ export async function fetchCreatorBySlug(slug: string): Promise<CreatorDetailIte
   const supabase = createPublicClient()
   const { data, error } = await supabase
     .from('creators')
-    .select('id, name, slug, thumbnail_url, description, created_at')
+    .select('id, name, slug, thumbnail_url, description, seo_title, seo_description, created_at')
     .eq('slug', slug)
     .single()
 
@@ -584,7 +592,7 @@ export async function fetchCategoryBySlug(slug: string): Promise<CategoryRef | n
   const supabase = createPublicClient()
   const { data, error } = await supabase
     .from('categories')
-    .select('id, name, slug')
+    .select('id, name, slug, seo_title, seo_description')
     .eq('slug', slug)
     .single()
 
@@ -598,12 +606,14 @@ export async function fetchCategoryBySlug(slug: string): Promise<CategoryRef | n
 export async function fetchCategoryForSeo(slug: string): Promise<{
   name: string
   description: string | null
+  seo_title?: string | null
+  seo_description?: string | null
   thumbnail_url: string | null
 } | null> {
   const supabase = createPublicClient()
   const { data, error } = await supabase
     .from('categories')
-    .select('name, thumbnail_url')
+    .select('name, seo_title, seo_description, thumbnail_url')
     .eq('slug', slug)
     .single()
 
@@ -611,7 +621,15 @@ export async function fetchCategoryForSeo(slug: string): Promise<{
     if (error.code === 'PGRST116') return null
     throw new Error(`Failed to load category: ${error.message}`)
   }
-  return data ? { name: data.name, description: null, thumbnail_url: data.thumbnail_url ?? null } : null
+  return data
+    ? {
+        name: data.name,
+        description: (data as any).seo_description ?? null,
+        seo_title: (data as any).seo_title ?? null,
+        seo_description: (data as any).seo_description ?? null,
+        thumbnail_url: data.thumbnail_url ?? null,
+      }
+    : null
 }
 
 // ---------------------------------------------------------------------------

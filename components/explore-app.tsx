@@ -1175,7 +1175,7 @@ export function ExploreApp({
           HEADER
       ================================================================ */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md md:backdrop-blur-xl">
-        <div className="relative mx-auto flex h-14 max-w-[1500px] items-center justify-between px-4 md:justify-start md:gap-6 md:px-6">
+        <div className="relative flex h-14 w-full items-center justify-between px-4 md:justify-start md:gap-6 md:px-6">
           {/* Hamburger for mobile sidebar */}
           <div className={`flex shrink-0 items-center ${mobileSearchOpen ? 'hidden md:hidden' : ''}`}>
             <HamburgerButton
@@ -1436,19 +1436,21 @@ export function ExploreApp({
       {/* ================================================================
           SIDEBAR + CONTENT WRAPPER
       ================================================================ */}
-      <div className="mx-auto flex max-w-[1500px]">
-        {/* Desktop Sidebar (Permanently Collapsed) */}
+      <div className="flex w-full">
+        {/* Desktop Sidebar (Fixed 72px slot to avoid content reflow; expands above image cards on hover) */}
         <div
-          className="hidden md:block transition-all duration-300 ease-in-out border-r border-border/60 bg-background shrink-0 sticky top-14 h-[calc(100vh-56px)] z-30 w-[72px]"
+          className="hidden md:block shrink-0 sticky top-14 h-[calc(100vh-56px)] z-30 w-[72px]"
         >
-          <Sidebar
-            categories={initialCategories}
-            isLoggedIn={isLoggedIn}
-            activePath={pathname}
-            isCollapsed={true}
-            isFavoritesActive={showFavorites}
-            onFavoritesClick={() => setShowFavorites(!showFavorites)}
-          />
+          <div className="relative w-full h-full">
+            <Sidebar
+              categories={initialCategories}
+              isLoggedIn={isLoggedIn}
+              activePath={pathname}
+              isCollapsed={true}
+              isFavoritesActive={showFavorites}
+              onFavoritesClick={() => setShowFavorites(!showFavorites)}
+            />
+          </div>
         </div>
 
         <div className="min-w-0 flex-1">

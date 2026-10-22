@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     seoDescription = `${creator.name} content creator photos & bio (${statsStr}). ${seoDescription}`
   }
 
-  const title = `${creator.name} - Leaked Photos & Sex Galleries`
-  const description = seoDescription.slice(0, 160)
+  const title = creator.seo_title || `${creator.name} - Leaked Photos & Sex Galleries`
+  const description = creator.seo_description || seoDescription.slice(0, 160)
   const imageUrl = creator.thumbnail_url || '/og-image.png'
 
   return {
@@ -181,7 +181,7 @@ export default async function CreatorProfilePage({ params }: Props) {
       {
         '@type': 'ImageGallery',
         '@id': `https://www.hotpicshub.online/creator/${slug}#gallery`,
-        name: `${creator.name} Content Creator Photo Gallery`,
+        name: creator.seo_title || `${creator.name} Content Creator Photo Gallery`,
         url: `https://www.hotpicshub.online/creator/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',

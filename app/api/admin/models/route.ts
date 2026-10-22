@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { cloudinary } from '@/lib/cloudinary'
 import { getAdminUser } from '@/lib/admin-guard'
 import { revalidatePath } from 'next/cache'
+import { invalidateAfterModelChange } from '@/lib/cache/invalidate'
 
 const MODELS_FOLDER = process.env.CLOUDINARY_MODELS_FOLDER || 'Models/Thumbnails'
 
@@ -55,6 +56,8 @@ export async function POST(request: Request) {
     const formData = await request.formData()
     const name = (formData.get('name') as string || '').trim()
     const description = (formData.get('description') as string || '').trim()
+    const seo_title = (formData.get('seo_title') as string || '').trim() || null
+    const seo_description = (formData.get('seo_description') as string || '').trim() || null
     let slug = (formData.get('slug') as string || '').trim()
     const thumbnailFile = formData.get('thumbnail') as File | null
 
@@ -91,7 +94,15 @@ export async function POST(request: Request) {
 
     const { data: model, error } = await supabaseAdmin
       .from('models')
-      .insert({ name, slug, description: description || null, thumbnail_url: thumbnailUrl, thumbnail_public_id: thumbnailPublicId })
+      .insert({
+        name,
+        slug,
+        description: description || null,
+        seo_title,
+        seo_description,
+        thumbnail_url: thumbnailUrl,
+        thumbnail_public_id: thumbnailPublicId,
+      })
       .select()
       .single()
 
@@ -99,6 +110,8 @@ export async function POST(request: Request) {
       if (thumbnailPublicId) await cloudinary.uploader.destroy(thumbnailPublicId).catch(() => {})
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
+
+    await invalidateAfterModelChange([model.slug], { searchChanged: true })
 
     revalidatePath('/models')
     revalidatePath('/admin/models')

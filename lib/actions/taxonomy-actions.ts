@@ -11,7 +11,13 @@ import {
 } from '@/lib/cache/invalidate'
 import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
 
-export async function createCategory(name: string, slug: string, isTopCategory: boolean = false) {
+export async function createCategory(
+  name: string,
+  slug: string,
+  isTopCategory: boolean = false,
+  seoTitle?: string | null,
+  seoDescription?: string | null
+) {
   try {
     await checkAdmin()
     const supabaseAdmin = await createAdminClient()
@@ -32,7 +38,13 @@ export async function createCategory(name: string, slug: string, isTopCategory: 
 
     const { data: category, error } = await supabaseAdmin
       .from('categories')
-      .insert({ name: trimmedName, slug, is_top_category: isTopCategory })
+      .insert({
+        name: trimmedName,
+        slug,
+        is_top_category: isTopCategory,
+        seo_title: seoTitle?.trim() || null,
+        seo_description: seoDescription?.trim() || null,
+      })
       .select()
       .single()
 
@@ -56,7 +68,14 @@ export async function createCategory(name: string, slug: string, isTopCategory: 
   }
 }
 
-export async function updateCategory(id: string, name: string, slug: string, isTopCategory: boolean = false) {
+export async function updateCategory(
+  id: string,
+  name: string,
+  slug: string,
+  isTopCategory: boolean = false,
+  seoTitle?: string | null,
+  seoDescription?: string | null
+) {
   try {
     await checkAdmin()
     const supabaseAdmin = await createAdminClient()
@@ -83,9 +102,21 @@ export async function updateCategory(id: string, name: string, slug: string, isT
       .eq('id', id)
       .maybeSingle()
 
+    const updatePayload: Record<string, any> = {
+      name: trimmedName,
+      slug,
+      is_top_category: isTopCategory,
+    }
+    if (seoTitle !== undefined) {
+      updatePayload.seo_title = seoTitle?.trim() || null
+    }
+    if (seoDescription !== undefined) {
+      updatePayload.seo_description = seoDescription?.trim() || null
+    }
+
     const { data: category, error } = await supabaseAdmin
       .from('categories')
-      .update({ name: trimmedName, slug, is_top_category: isTopCategory })
+      .update(updatePayload)
       .eq('id', id)
       .select()
       .single()

@@ -86,8 +86,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     seoDescription = `${model.name} photos, bio & body measurements (${statsStr}). ${seoDescription}`
   }
 
-  const title = `${model.name} - Naked Photos & Hot XXX Galleries`
-  const description = seoDescription.slice(0, 160)
+  const title = model.seo_title || `${model.name} - Naked Photos & Hot XXX Galleries`
+  const description = model.seo_description || seoDescription.slice(0, 160)
   const imageUrl = model.thumbnail_url || '/og-image.png'
 
   return {
@@ -232,7 +232,7 @@ export default async function ModelPage({ params }: Props) {
       {
         '@type': 'ImageGallery',
         '@id': `https://www.hotpicshub.online/models/${slug}#gallery`,
-        name: `${model.name} Nude Photo Gallery`,
+        name: model.seo_title || `${model.name} Nude Photo Gallery`,
         url: `https://www.hotpicshub.online/models/${slug}`,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',

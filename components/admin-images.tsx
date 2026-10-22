@@ -143,6 +143,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   const [editing, setEditing] = useState<AdminImage | null>(null)
   const [editTitle, setEditTitle] = useState('')
   const [editAltText, setEditAltText] = useState('')
+  const [editDescription, setEditDescription] = useState('')
   const [editCategoryId, setEditCategoryId] = useState('')
   const [editModel, setEditModel] = useState<ModelOption | null>(null)
   const [editCelebrity, setEditCelebrity] = useState<CelebrityOption | null>(null)
@@ -269,6 +270,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
     setEditing(image)
     setEditTitle(image.title || '')
     setEditAltText(image.alt_text || '')
+    setEditDescription(image.description || '')
     setEditCategoryId(image.category_id || '')
     setEditModel(image.model ? {
       id: image.model.id,
@@ -310,6 +312,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
     const res = await updateImageMetadata(editing.id, {
       title: editTitle,
       altText: editAltText,
+      description: editDescription,
       categoryId: editCategoryId || null,
       modelId: editModel?.id || null,
       celebrityId: editCelebrity?.id || null,
@@ -331,6 +334,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
             ...img,
             title: editTitle.trim(),
             alt_text: editAltText.trim() || null,
+            description: editDescription.trim() || null,
             category_id: editCategoryId || null,
             category: newCategory,
             model_id: editModel?.id || null,
@@ -841,6 +845,17 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                 <p className="text-xs text-muted-foreground">
                   Descriptive keywords for Google Image Search ranking and accessibility.
                 </p>
+              </label>
+
+              <label className="flex flex-col gap-2 text-sm">
+                <span>Description <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                <textarea
+                  value={editDescription}
+                  onChange={e => setEditDescription(e.target.value)}
+                  rows={2}
+                  className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 resize-y min-h-[65px]"
+                  placeholder="Detailed photo description or context..."
+                />
               </label>
 
               <label className="flex flex-col gap-2 text-sm">
