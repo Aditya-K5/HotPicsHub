@@ -21,6 +21,7 @@ import {
   MessageSquare,
   Maximize2,
   Minimize2,
+  ArrowLeft,
 } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
 import { DotsRing } from '@/components/dots-ring'
@@ -503,6 +504,76 @@ export function ImageViewerModal({
     }
   }, [currentIndex, visualIndexInOrder, visualOrder, goTo])
 
+  const isClosingViaPopstate = useRef(false)
+  const hasPushedModalState = useRef(false)
+
+  // Unified Esc / Back handler: closes share menu if open, exits full view if active, exits comments back to related, else closes viewer
+  const handleEscOrBack = useCallback(() => {
+    if (shareOpen) {
+      setShareOpen(false)
+      return true
+    }
+    if (isFullView) {
+      setIsFullView(false)
+      return true
+    }
+    if (activePanel === 'comments') {
+      setActivePanel('related')
+      return true
+    }
+    onClose()
+    return false
+  }, [shareOpen, isFullView, activePanel, onClose])
+
+  const handleEscOrBackRef = useRef(handleEscOrBack)
+  useEffect(() => {
+    handleEscOrBackRef.current = handleEscOrBack
+  })
+
+  // Mobile / browser back button: push history entry on mount so pressing Back triggers Esc behavior instead of leaving site
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    const url = new URL(window.location.href)
+    if (image?.id) {
+      url.searchParams.set('img', image.id)
+    }
+    window.history.pushState({ modalOpen: true }, '', url.toString())
+    hasPushedModalState.current = true
+
+    const onPopState = () => {
+      const handled = handleEscOrBackRef.current()
+      if (handled) {
+        // Only closed a sub-state (share menu, full view, or comments) — re-arm so next Back closes modal
+        const currentUrl = new URL(window.location.href)
+        window.history.pushState({ modalOpen: true }, '', currentUrl.toString())
+      } else {
+        isClosingViaPopstate.current = true
+      }
+    }
+
+    window.addEventListener('popstate', onPopState)
+    return () => {
+      window.removeEventListener('popstate', onPopState)
+      if (hasPushedModalState.current && !isClosingViaPopstate.current) {
+        if (window.history.state?.modalOpen) {
+          window.history.back()
+        }
+      }
+    }
+  }, [])
+
+  // Keep ?img= in URL synchronized when image changes inside viewer without adding extra history entries
+  useEffect(() => {
+    if (typeof window === 'undefined' || !image?.id) return
+    const url = new URL(window.location.href)
+    if (url.searchParams.get('img') !== image.id) {
+      url.searchParams.set('img', image.id)
+      const state = typeof window.history.state === 'object' && window.history.state !== null ? window.history.state : {}
+      window.history.replaceState({ ...state, modalOpen: true }, '', url.toString())
+    }
+  }, [image?.id])
+
   // ---------------------------------------------------------------------------
   // Keyboard handler
   // ---------------------------------------------------------------------------
@@ -516,13 +587,8 @@ export function ImageViewerModal({
         return
 
       if (e.key === 'Escape') {
-        if (shareOpen) {
-          setShareOpen(false)
-        } else if (isFullView) {
-          setIsFullView(false)
-        } else {
-          onClose()
-        }
+        e.preventDefault()
+        handleEscOrBack()
       } else if (e.key === 'f' || e.key === 'F') {
         e.preventDefault()
         setIsFullView((prev) => !prev)
@@ -536,7 +602,7 @@ export function ImageViewerModal({
     }
     document.addEventListener('keydown', handleKey)
     return () => document.removeEventListener('keydown', handleKey)
-  }, [onClose, goPrev, goNext, shareOpen, isFullView])
+  }, [handleEscOrBack, goPrev, goNext])
 
   // ---------------------------------------------------------------------------
   // Share / copy link
@@ -785,27 +851,49 @@ export function ImageViewerModal({
       }}
     >
       {/* ── Top bar ─────────────────────────────────────────────────── */}
-      <div className="flex shrink-0 items-center justify-end gap-2 px-4 py-3 md:px-6">
-        {/* Full view toggle */}
+      <div className="flex shrink-0 items-center justify-between px-3 py-2.5 sm:px-4 sm:py-3 md:px-6">
+        {/* Mobile Back button (works like Esc) */}
         <button
-          onClick={() => setIsFullView(!isFullView)}
-          className={`grid size-9 place-items-center rounded-full transition-all duration-200 hover:bg-white/10 hover:text-white ${
-            isFullView ? 'text-white bg-white/15' : 'text-white/80'
-          }`}
-          aria-label={isFullView ? 'Exit full view' : 'Full view'}
-          title={isFullView ? 'Exit full view (F)' : 'Full view (F)'}
+          type="button"
+          onClick={handleEscOrBack}
+          className="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-white/90 backdrop-blur-sm transition hover:bg-white/20 hover:text-white active:scale-95 md:hidden"
+          aria-label={
+            isFullView
+              ? 'Exit full view'
+              : activePanel === 'comments'
+              ? 'Back to photos'
+              : 'Back'
+          }
         >
-          {isFullView ? <Minimize2 className="size-5" /> : <Maximize2 className="size-5" />}
+          <ArrowLeft className="size-4" />
+          <span>{isFullView ? 'Exit' : 'Back'}</span>
         </button>
 
-        {/* Close */}
-        <button
-          onClick={onClose}
-          className="grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
-          aria-label="Close image viewer"
-        >
-          <X className="size-5" />
-        </button>
+        {/* Right controls: Full view toggle + Close */}
+        <div className="flex items-center gap-1.5 sm:gap-2 ml-auto">
+          {/* Full view toggle */}
+          <button
+            type="button"
+            onClick={() => setIsFullView(!isFullView)}
+            className={`grid size-9 place-items-center rounded-full transition-all duration-200 hover:bg-white/10 hover:text-white ${
+              isFullView ? 'text-white bg-white/15' : 'text-white/80'
+            }`}
+            aria-label={isFullView ? 'Exit full view' : 'Full view'}
+            title={isFullView ? 'Exit full view (F)' : 'Full view (F)'}
+          >
+            {isFullView ? <Minimize2 className="size-5" /> : <Maximize2 className="size-5" />}
+          </button>
+
+          {/* Close */}
+          <button
+            type="button"
+            onClick={onClose}
+            className="grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
+            aria-label="Close image viewer"
+          >
+            <X className="size-5" />
+          </button>
+        </div>
       </div>
 
       {/* ── Split layout: current image (left) + related masonry (right) ─

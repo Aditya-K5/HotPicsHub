@@ -711,6 +711,13 @@ export function ExploreApp({
         setViewerImages(snapshot)
         setViewerImageId(initialImgId)
         setViewerIndex(foundIdx)
+
+        // Ensure Entry 0 is clean gallery URL so mobile back closes modal instead of leaving site
+        if (typeof window !== 'undefined') {
+          const baseUrl = new URL(window.location.href)
+          baseUrl.searchParams.delete('img')
+          window.history.replaceState({}, '', baseUrl.toString())
+        }
       }
     }
   }, [displayed])
@@ -925,7 +932,6 @@ export function ExploreApp({
     setViewerImageId(image.id)
     const idx = snapshot.findIndex((img) => img.id === image.id)
     setViewerIndex(idx >= 0 ? idx : 0)
-    pushImageUrl(image.id)
 
     // Compute visual left-to-right, top-to-bottom order from DOM positions
     if (galleryRef.current) {
