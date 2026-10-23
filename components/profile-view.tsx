@@ -22,7 +22,9 @@ import {
   Compass,
   Trophy,
   Sparkles,
+  LogOut,
 } from 'lucide-react'
+import { logout } from '@/lib/actions/auth-actions'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { toggleReaction, toggleFavorite } from '@/lib/actions/image-actions'
@@ -208,18 +210,28 @@ export function ProfileView({
             </div>
           </div>
 
-          {/* Quick Upload CTA (for owner) */}
+          {/* Quick Upload CTA & Log out (for owner) */}
           {isOwner && (
-            <div className="flex items-center gap-3 w-full sm:w-auto">
+            <div className="flex items-center gap-2.5 w-full sm:w-auto">
               <Link
                 href="/upload"
                 className={buttonVariants({
                   variant: 'default',
-                  className: 'h-10 rounded-xl bg-primary text-primary-foreground font-semibold px-5 w-full sm:w-auto shadow-md flex items-center justify-center',
+                  className: 'h-10 rounded-xl bg-primary text-primary-foreground font-semibold px-5 flex-1 sm:flex-initial shadow-md flex items-center justify-center',
                 })}
               >
                 <Upload className="size-4 mr-2" /> Upload Photo
               </Link>
+              <form action={logout}>
+                <button
+                  type="submit"
+                  title="Log out"
+                  className="h-10 rounded-xl border border-border bg-card px-3.5 text-xs font-semibold text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 flex items-center justify-center gap-1.5"
+                >
+                  <LogOut className="size-3.5" />
+                  <span>Log out</span>
+                </button>
+              </form>
             </div>
           )}
 
@@ -647,6 +659,22 @@ export function ProfileView({
               </Button>
             </div>
           </form>
+
+          <div className="mt-8 pt-6 border-t border-border flex flex-col gap-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Account Session
+            </h3>
+            <form action={logout}>
+              <Button
+                type="submit"
+                variant="destructive"
+                className="h-10 rounded-xl flex items-center gap-2 font-semibold"
+              >
+                <LogOut className="size-4" />
+                Log out
+              </Button>
+            </form>
+          </div>
         </div>
       )}
     </div>
