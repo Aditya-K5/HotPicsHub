@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
@@ -21,8 +21,12 @@ import {
   Activity,
   Compass,
   LogOut,
+  Camera,
+  Sparkles,
+  Check,
 } from 'lucide-react'
 import { logout } from '@/lib/actions/auth-actions'
+import { UNIQUE_AVATAR_STYLES } from '@/lib/data/avatar-styles'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { toggleReaction, toggleFavorite } from '@/lib/actions/image-actions'
@@ -66,6 +70,14 @@ export function ProfileView({
   const [name, setName] = useState(profile.name || '')
   const [bio, setBio] = useState(profile.bio || '')
   const [savingSettings, setSavingSettings] = useState(false)
+
+  // Custom Avatar state
+  const [currentAvatarUrl, setCurrentAvatarUrl] = useState<string | null>(profile.avatar_url || null)
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(profile.avatar_url || null)
+  const [selectedAvatarFile, setSelectedAvatarFile] = useState<File | null>(null)
+  const [selectedStyleUrl, setSelectedStyleUrl] = useState<string | null>(null)
+  const [removeAvatar, setRemoveAvatar] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const isOwner = profile.isOwner
 
@@ -131,6 +143,37 @@ export function ProfileView({
     }
   }
 
+  const handleAvatarFileSelect = (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please choose a valid image file (JPG, PNG, WEBP, GIF)')
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('Avatar file is too large (maximum 5MB)')
+      return
+    }
+    setSelectedAvatarFile(file)
+    setSelectedStyleUrl(null)
+    setRemoveAvatar(false)
+    const previewUrl = URL.createObjectURL(file)
+    setAvatarPreview(previewUrl)
+  }
+
+  const handleSelectStyle = (styleUrl: string) => {
+    setSelectedStyleUrl(styleUrl)
+    setSelectedAvatarFile(null)
+    setRemoveAvatar(false)
+    setAvatarPreview(styleUrl)
+  }
+
+  const handleRemoveAvatar = () => {
+    setSelectedAvatarFile(null)
+    setSelectedStyleUrl(null)
+    setRemoveAvatar(true)
+    setAvatarPreview(null)
+    if (fileInputRef.current) fileInputRef.current.value = ''
+  }
+
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault()
     setSavingSettings(true)
@@ -139,6 +182,14 @@ export function ProfileView({
     formData.append('name', name)
     formData.append('bio', bio)
 
+    if (removeAvatar) {
+      formData.append('remove_avatar', 'true')
+    } else if (selectedAvatarFile) {
+      formData.append('avatar_file', selectedAvatarFile)
+    } else if (selectedStyleUrl) {
+      formData.append('avatar_url', selectedStyleUrl)
+    }
+
     const res = await updateUserProfile(formData)
     setSavingSettings(false)
 
@@ -146,6 +197,16 @@ export function ProfileView({
       toast.error(res.error)
     } else {
       toast.success('Profile updated successfully!')
+      if (res.avatar_url !== undefined) {
+        setCurrentAvatarUrl(res.avatar_url)
+        setAvatarPreview(res.avatar_url)
+      } else if (removeAvatar) {
+        setCurrentAvatarUrl(null)
+        setAvatarPreview(null)
+      }
+      setSelectedAvatarFile(null)
+      setSelectedStyleUrl(null)
+      setRemoveAvatar(false)
       router.refresh()
     }
   }
@@ -159,8 +220,16 @@ export function ProfileView({
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
           <div className="flex items-center gap-4 sm:gap-5 min-w-0">
             {/* Avatar */}
-            <div className="size-20 sm:size-22 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl sm:text-4xl grid place-items-center shadow-lg border-2 border-background shrink-0 select-none">
-              {initialLetter}
+            <div className="relative size-20 sm:size-22 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl sm:text-4xl grid place-items-center shadow-lg border-2 border-background shrink-0 select-none overflow-hidden">
+              {avatarPreview || currentAvatarUrl ? (
+                <img
+                  src={avatarPreview || currentAvatarUrl || ''}
+                  alt={profile.name || 'User avatar'}
+                  className="size-full object-cover"
+                />
+              ) : (
+                initialLetter
+              )}
             </div>
 
             {/* User Meta */}
@@ -531,13 +600,129 @@ export function ProfileView({
 
       {/* Tab: Settings */}
       {isOwner && activeTab === 'settings' && (
-        <div className="max-w-xl rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
+        <div className="max-w-2xl rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-6">
             <Edit3 className="size-5 text-primary" />
             <h2 className="text-lg font-bold tracking-tight">Edit Profile</h2>
           </div>
 
-          <form onSubmit={handleSaveProfile} className="flex flex-col gap-4">
+          <form onSubmit={handleSaveProfile} className="flex flex-col gap-6">
+            {/* Custom Avatar Section */}
+            <div className="flex flex-col gap-4 pb-6 border-b border-border/80">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                  Profile Avatar
+                </label>
+                <p className="text-xs text-muted-foreground">
+                  Upload your own custom image or pick one of the unique avatar styles below.
+                </p>
+              </div>
+
+              {/* Avatar Preview & Upload Action */}
+              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-muted/40 border border-border/70">
+                <div className="relative size-20 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl grid place-items-center shadow-md border-2 border-background shrink-0 select-none overflow-hidden">
+                  {avatarPreview ? (
+                    <img
+                      src={avatarPreview}
+                      alt="Avatar preview"
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    initialLetter
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-2 min-w-0 flex-1 text-center sm:text-left">
+                  <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files && e.target.files[0]) {
+                          handleAvatarFileSelect(e.target.files[0])
+                        }
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="h-9 rounded-xl gap-1.5 text-xs font-semibold"
+                    >
+                      <Camera className="size-3.5" />
+                      Upload Custom Avatar
+                    </Button>
+
+                    {(avatarPreview || currentAvatarUrl) && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleRemoveAvatar}
+                        className="h-9 rounded-xl gap-1.5 text-xs text-destructive hover:text-destructive hover:bg-destructive/10"
+                      >
+                        <Trash2 className="size-3.5" />
+                        Remove
+                      </Button>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Supports JPG, PNG, WEBP, or GIF up to 5MB.
+                  </p>
+                </div>
+              </div>
+
+              {/* Unique Avatar Styles */}
+              <div className="flex flex-col gap-2.5 pt-1">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                    <Sparkles className="size-3.5 text-primary" />
+                    Unique Avatar Styles
+                  </label>
+                  <span className="text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full font-medium">
+                    {UNIQUE_AVATAR_STYLES.length} styles
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+                  {UNIQUE_AVATAR_STYLES.map((style) => {
+                    const isSelected = avatarPreview === style.url || (selectedStyleUrl === style.url)
+                    return (
+                      <button
+                        key={style.id}
+                        type="button"
+                        onClick={() => handleSelectStyle(style.url)}
+                        title={style.name}
+                        className={`group relative aspect-square rounded-xl overflow-hidden border-2 transition-all p-0.5 ${
+                          isSelected
+                            ? 'border-primary ring-2 ring-primary/20 scale-105 shadow-md'
+                            : 'border-border hover:border-foreground/40 hover:scale-102'
+                        }`}
+                      >
+                        <img
+                          src={style.url}
+                          alt={style.name}
+                          className="size-full rounded-lg object-cover bg-muted"
+                          loading="lazy"
+                        />
+                        {isSelected && (
+                          <div className="absolute inset-0 bg-primary/25 flex items-center justify-center rounded-lg">
+                            <Check className="size-4 text-white drop-shadow-md stroke-[3]" />
+                          </div>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+                <p className="text-[11px] text-muted-foreground/80">
+                  Select any unique style preset or upload your own photo above.
+                </p>
+              </div>
+            </div>
+
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
                 Display Name
@@ -568,11 +753,11 @@ export function ProfileView({
               <Button
                 type="submit"
                 disabled={savingSettings}
-                className="h-10 rounded-xl bg-primary text-primary-foreground font-semibold px-6 min-w-[120px]"
+                className="h-10 rounded-xl bg-primary text-primary-foreground font-semibold px-6 min-w-[140px]"
               >
                 {savingSettings ? (
                   <>
-                    <Loader2 className="size-4 animate-spin mr-2" /> Saving...
+                    <Loader2 className="size-4 animate-spin mr-2" /> Saving Changes...
                   </>
                 ) : (
                   'Save Profile'

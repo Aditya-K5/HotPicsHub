@@ -393,9 +393,9 @@ export async function getUserSavedImages(
 }
 
 /**
- * Update the current user's profile information (display name, bio).
+ * Update the current user's profile information (display name, bio, custom avatar).
  */
-export async function updateUserProfile(formData: FormData): Promise<{ success?: boolean; error?: string }> {
+export async function updateUserProfile(formData: FormData): Promise<{ success?: boolean; error?: string; avatar_url?: string | null }> {
   try {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
@@ -406,16 +406,50 @@ export async function updateUserProfile(formData: FormData): Promise<{ success?:
 
     const name = (formData.get('name') as string)?.trim() || null
     const bio = (formData.get('bio') as string)?.trim() || null
+    const removeAvatar = formData.get('remove_avatar') === 'true'
+    const customAvatarUrl = (formData.get('avatar_url') as string)?.trim() || null
+    const avatarFile = formData.get('avatar_file') as File | null
+
+    let finalAvatarUrl: string | null | undefined = undefined
+
+    if (removeAvatar) {
+      finalAvatarUrl = null
+    } else if (avatarFile && avatarFile.size > 0 && avatarFile.name) {
+      if (avatarFile.size > 5 * 1024 * 1024) {
+        return { error: 'Avatar image must be under 5MB' }
+      }
+      const arrayBuffer = await avatarFile.arrayBuffer()
+      const buffer = Buffer.from(arrayBuffer)
+      const base64Data = buffer.toString('base64')
+      const mimeType = avatarFile.type || 'image/jpeg'
+      const fileUri = `data:${mimeType};base64,${base64Data}`
+
+      const uploadFolder = process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls'
+      const uploadResult = await cloudinary.uploader.upload(fileUri, {
+        folder: `${uploadFolder}/avatars`,
+        transformation: [
+          { width: 400, height: 400, crop: 'fill' }
+        ]
+      })
+      finalAvatarUrl = uploadResult.secure_url
+    } else if (customAvatarUrl) {
+      finalAvatarUrl = customAvatarUrl
+    }
 
     const supabaseAdmin = await createAdminClient()
+
+    const updatePayload: Record<string, any> = {
+      name: name,
+      bio: bio,
+    }
+    if (finalAvatarUrl !== undefined) {
+      updatePayload.avatar_url = finalAvatarUrl
+    }
 
     // Update in profiles table
     const { error: profileErr } = await supabaseAdmin
       .from('profiles')
-      .update({
-        name: name,
-        bio: bio,
-      })
+      .update(updatePayload)
       .eq('id', user.id)
 
     if (profileErr) {
@@ -423,16 +457,20 @@ export async function updateUserProfile(formData: FormData): Promise<{ success?:
     }
 
     // Keep auth user_metadata synchronized
-    if (name) {
+    const metadataUpdate: Record<string, any> = {}
+    if (name) metadataUpdate.display_name = name
+    if (finalAvatarUrl !== undefined) metadataUpdate.avatar_url = finalAvatarUrl
+
+    if (Object.keys(metadataUpdate).length > 0) {
       await supabase.auth.updateUser({
-        data: { display_name: name },
+        data: metadataUpdate,
       })
     }
 
     revalidatePath('/profile')
     revalidatePath(`/user/${user.id}`)
 
-    return { success: true }
+    return { success: true, avatar_url: finalAvatarUrl }
   } catch (err: any) {
     console.error('[updateUserProfile] Error:', err)
     return { error: err?.message || 'Failed to update profile' }

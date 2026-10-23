@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/client'
 
 export function UserIcon({ isAdmin: _isAdminProp = false }: { isAdmin?: boolean } = {}) {
   const [initial, setInitial] = useState<string | null>(null)
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
 
   useEffect(() => {
     async function fetchUser() {
@@ -23,6 +24,7 @@ export function UserIcon({ isAdmin: _isAdminProp = false }: { isAdmin?: boolean 
       const displayString = name || profile?.email || user.email || '?'
       
       setInitial(displayString.charAt(0).toUpperCase())
+      setAvatarUrl(profile?.avatar_url || user.user_metadata?.avatar_url || null)
     }
     fetchUser()
   }, [])
@@ -32,11 +34,15 @@ export function UserIcon({ isAdmin: _isAdminProp = false }: { isAdmin?: boolean 
   return (
     <Link 
       href="/profile"
-      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground select-none hover:opacity-90 transition shadow-sm" 
+      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground select-none hover:opacity-90 transition shadow-sm overflow-hidden" 
       title="User Profile"
       aria-label="User Profile"
     >
-      {initial}
+      {avatarUrl ? (
+        <img src={avatarUrl} alt="User Avatar" className="size-full object-cover" />
+      ) : (
+        initial
+      )}
     </Link>
   )
 }
