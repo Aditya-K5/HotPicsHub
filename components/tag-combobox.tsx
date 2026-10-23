@@ -63,15 +63,20 @@ export function TagCombobox({
   const canCreate = query.trim().length > 0 && !exactMatch
 
   function selectTag(tag: TagItem) {
-    if (selectedIds.has(tag.id)) return
+    if (selectedIds.has(tag.id)) {
+      setQuery('')
+      setActiveIndex(0)
+      setOpen(false)
+      return
+    }
     onChange([...selected, tag])
     setQuery('')
     setActiveIndex(0)
     setOpen(false)
   }
 
-  async function handleCreate() {
-    const name = query.trim()
+  async function handleCreate(customName?: string) {
+    const name = (customName ?? query).trim().replace(/^#+/, '')
     if (!name || creating) return
 
     // If a case-insensitive match already exists in the pool, select it
@@ -97,6 +102,33 @@ export function TagCombobox({
     inputRef.current?.focus()
   }
 
+  function commitTag(rawName?: string) {
+    const name = (rawName ?? query).trim().replace(/^#+/, '')
+    if (!name) return
+
+    // 1. If an exact case-insensitive match exists in known pool
+    const exact = allTags.find(t => t.name.trim().toLowerCase() === name.toLowerCase())
+    if (exact) {
+      selectTag(exact)
+      return
+    }
+
+    // 2. If dropdown is open and user navigated with arrow keys to a filtered item
+    if (open && filtered[activeIndex]) {
+      selectTag(filtered[activeIndex])
+      return
+    }
+
+    // 3. If filtered results exist, select top match
+    if (filtered.length > 0 && !rawName) {
+      selectTag(filtered[0])
+      return
+    }
+
+    // 4. Otherwise create brand-new tag
+    handleCreate(name)
+  }
+
   function removeTag(tag: TagItem) {
     onChange(selected.filter(t => t.id !== tag.id))
   }
@@ -109,22 +141,29 @@ export function TagCombobox({
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       setActiveIndex(i => Math.max(i - 1, 0))
-    } else if (event.key === 'Enter') {
+    } else if (event.key === 'Enter' || event.keyCode === 13 || event.key === ',') {
       event.preventDefault()
-      if (!open) {
-        setOpen(true)
-        return
-      }
-      if (filtered[activeIndex]) {
-        selectTag(filtered[activeIndex])
-      } else if (canCreate) {
-        handleCreate()
-      }
+      commitTag()
     } else if (event.key === 'Escape') {
       setOpen(false)
     } else if (event.key === 'Backspace' && !query && selected.length > 0) {
       onChange(selected.slice(0, -1))
     }
+  }
+
+  function handleInputChange(val: string) {
+    if (val.includes(',')) {
+      const parts = val.split(',')
+      for (const part of parts) {
+        if (part.trim()) {
+          commitTag(part.trim())
+        }
+      }
+      return
+    }
+    setQuery(val)
+    setOpen(true)
+    setActiveIndex(0)
   }
 
   return (
@@ -134,11 +173,7 @@ export function TagCombobox({
           ref={inputRef}
           id={inputId}
           value={query}
-          onChange={e => {
-            setQuery(e.target.value)
-            setOpen(true)
-            setActiveIndex(0)
-          }}
+          onChange={e => handleInputChange(e.target.value)}
           onFocus={() => setOpen(true)}
           onBlur={() => {
             blurTimer.current = setTimeout(() => setOpen(false), 200)
@@ -146,6 +181,10 @@ export function TagCombobox({
           onKeyDown={handleKeyDown}
           disabled={creating}
           autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="done"
           className="w-full h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 disabled:opacity-60"
           placeholder={placeholder}
           aria-label={placeholder}
@@ -176,7 +215,7 @@ export function TagCombobox({
               {canCreate && (
                 <button
                   type="button"
-                  onClick={handleCreate}
+                  onClick={() => handleCreate()}
                   disabled={creating}
                   className="w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-primary hover:bg-primary/10 flex items-center gap-2 transition disabled:opacity-60"
                 >

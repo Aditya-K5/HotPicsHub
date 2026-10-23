@@ -1,7 +1,7 @@
 'use client'
 
 import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, Grid3x3, Search, ArrowRight } from 'lucide-react'
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { createCategory, deleteCategory, createTag, deleteTag } from '@/lib/actions/taxonomy-actions'
@@ -23,6 +23,7 @@ export function AdminTags({
   const [categoryName, setCategoryName] = useState('')
   const [tagName, setTagName] = useState('')
   const [tagSearch, setTagSearch] = useState('')
+  const tagInputRef = useRef<HTMLInputElement>(null)
 
   const [loading, setLoading] = useState<Record<string, boolean>>({})
 
@@ -56,23 +57,68 @@ export function AdminTags({
     setBusy(id, false)
   }
 
-  async function handleAddTag(e: React.FormEvent) {
-    e.preventDefault()
-    const name = tagName.trim()
-    if (!name) return
-    const id = 'add-tag'
-    setBusy(id, true)
-    const res = await createTag(name)
-    if (res.error || !res.tag) {
-      toast.error(res.error || 'Failed to create tag')
-    } else {
-      if (!tags.some(t => t.id === res.tag.id)) {
-        setTags(current => [...current, res.tag])
+  async function handleAddTag(customName?: string) {
+    const raw = (typeof customName === 'string' ? customName : tagName).trim()
+    if (!raw) return
+
+    // Support comma-separated tags if multiple are pasted or typed
+    const names = raw.split(',').map(s => s.trim().replace(/^#+/, '')).filter(Boolean)
+    if (names.length === 0) return
+
+    setBusy('add-tag', true)
+    let createdCount = 0
+
+    for (const name of names) {
+      // Check if tag already exists in local list
+      const existing = tags.find(t => t.name.toLowerCase() === name.toLowerCase())
+      if (existing) {
+        toast.info(`Tag “${existing.name}” already exists`)
+        continue
       }
-      setTagName('')
-      toast.success(`Tag “${res.tag.name}” created`)
+
+      const res = await createTag(name)
+      if (res.error || !res.tag) {
+        toast.error(res.error || `Failed to create tag “${name}”`)
+      } else {
+        const createdTag = res.tag
+        setTags(current => {
+          if (current.some(t => t.id === createdTag.id)) return current
+          return [...current, createdTag]
+        })
+        createdCount++
+      }
     }
-    setBusy(id, false)
+
+    if (createdCount === 1 && names.length === 1) {
+      toast.success(`Tag “${names[0]}” created`)
+    } else if (createdCount > 1) {
+      toast.success(`Created ${createdCount} tags`)
+    }
+
+    setTagName('')
+    setBusy('add-tag', false)
+    tagInputRef.current?.focus()
+  }
+
+  function handleTagKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter' || e.keyCode === 13 || e.key === ',') {
+      e.preventDefault()
+      handleAddTag()
+    }
+  }
+
+  function handleTagInputChange(val: string) {
+    if (val.includes(',')) {
+      const parts = val.split(',')
+      const completed = parts.slice(0, -1).join(',')
+      const remainder = parts[parts.length - 1]
+      if (completed.trim()) {
+        handleAddTag(completed)
+      }
+      setTagName(remainder)
+      return
+    }
+    setTagName(val)
   }
 
   async function handleDeleteCategory(category: Taxonomy) {
@@ -125,14 +171,31 @@ export function AdminTags({
                 </div>
                 <p className="mb-4 text-sm text-muted-foreground">Internal search metadata — hidden from visitors and used only for search keyword matching.</p>
 
-                <form onSubmit={handleAddTag} className="flex gap-2 mb-4">
+                <form
+                  onSubmit={e => {
+                    e.preventDefault()
+                    handleAddTag()
+                  }}
+                  className="flex gap-2 mb-4"
+                >
                   <input
+                    ref={tagInputRef}
                     value={tagName}
-                    onChange={e => setTagName(e.target.value)}
+                    onChange={e => handleTagInputChange(e.target.value)}
+                    onKeyDown={handleTagKeyDown}
                     className="flex-1 h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
-                    placeholder="New search tag (e.g. cosplay, brunette)"
+                    placeholder="New search tag (press Enter to add, e.g. cosplay, brunette)"
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="done"
                   />
-                  <Button type="submit" disabled={loading['add-tag'] || !tagName.trim()} className="h-11 px-4 rounded-xl shrink-0">
+                  <Button
+                    type="submit"
+                    disabled={loading['add-tag'] || !tagName.trim()}
+                    className="h-11 px-4 rounded-xl shrink-0"
+                  >
                     {loading['add-tag'] ? <Loader2 className="animate-spin size-4" /> : <><Plus className="size-4 mr-2" />Add Tag</>}
                   </Button>
                 </form>
@@ -193,6 +256,14 @@ export function AdminTags({
                   <input
                     value={categoryName}
                     onChange={e => setCategoryName(e.target.value)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' || e.keyCode === 13) {
+                        e.preventDefault()
+                        handleAddCategory(e)
+                      }
+                    }}
+                    autoComplete="off"
+                    enterKeyHint="done"
                     className="flex-1 h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
                     placeholder="Quick add category name"
                   />
