@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
@@ -26,7 +26,7 @@ import {
   Check,
 } from 'lucide-react'
 import { logout } from '@/lib/actions/auth-actions'
-import { UNIQUE_AVATAR_STYLES } from '@/lib/data/avatar-styles'
+import { UNIQUE_AVATAR_STYLES, SUPPORTED_DICEBEAR_STYLES } from '@/lib/data/avatar-styles'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { toggleReaction, toggleFavorite } from '@/lib/actions/image-actions'
@@ -76,8 +76,14 @@ export function ProfileView({
   const [avatarPreview, setAvatarPreview] = useState<string | null>(profile.avatar_url || null)
   const [selectedAvatarFile, setSelectedAvatarFile] = useState<File | null>(null)
   const [selectedStyleUrl, setSelectedStyleUrl] = useState<string | null>(null)
+  const [selectedStyleFilter, setSelectedStyleFilter] = useState<string>('all')
   const [removeAvatar, setRemoveAvatar] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const displayedAvatarStyles = useMemo(() => {
+    if (selectedStyleFilter === 'all') return UNIQUE_AVATAR_STYLES
+    return UNIQUE_AVATAR_STYLES.filter((s) => s.style === selectedStyleFilter)
+  }, [selectedStyleFilter])
 
   const isOwner = profile.isOwner
 
@@ -675,41 +681,71 @@ export function ProfileView({
                 </div>
               </div>
 
-              {/* Unique Avatar Styles */}
-              <div className="flex flex-col gap-2.5 pt-1">
+              {/* Unique Avatar Styles (DiceBear) */}
+              <div className="flex flex-col gap-3 pt-1">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                     <Sparkles className="size-3.5 text-primary" />
                     Unique Avatar Styles
                   </label>
                   <span className="text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full font-medium">
-                    {UNIQUE_AVATAR_STYLES.length} styles
+                    {displayedAvatarStyles.length} of {UNIQUE_AVATAR_STYLES.length} styles
                   </span>
                 </div>
 
-                <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
-                  {UNIQUE_AVATAR_STYLES.map((style) => {
+                {/* Style Filter Tabs */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStyleFilter('all')}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                      selectedStyleFilter === 'all'
+                        ? 'bg-primary text-primary-foreground shadow-sm'
+                        : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                    }`}
+                  >
+                    All Styles ({UNIQUE_AVATAR_STYLES.length})
+                  </button>
+                  {SUPPORTED_DICEBEAR_STYLES.map((st) => (
+                    <button
+                      key={st.slug}
+                      type="button"
+                      onClick={() => setSelectedStyleFilter(st.slug)}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                        selectedStyleFilter === st.slug
+                          ? 'bg-primary text-primary-foreground font-semibold shadow-sm'
+                          : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      {st.name}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Avatars Grid */}
+                <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5">
+                  {displayedAvatarStyles.map((style) => {
                     const isSelected = avatarPreview === style.url || (selectedStyleUrl === style.url)
                     return (
                       <button
                         key={style.id}
                         type="button"
                         onClick={() => handleSelectStyle(style.url)}
-                        title={style.name}
-                        className={`group relative aspect-square rounded-xl overflow-hidden border-2 transition-all p-0.5 ${
+                        title={`${style.name} (${style.styleName})`}
+                        className={`group relative aspect-square rounded-xl overflow-hidden border-2 transition-all p-1 bg-muted/30 ${
                           isSelected
-                            ? 'border-primary ring-2 ring-primary/20 scale-105 shadow-md'
-                            : 'border-border hover:border-foreground/40 hover:scale-102'
+                            ? 'border-primary ring-2 ring-primary/20 scale-105 shadow-md bg-primary/5'
+                            : 'border-border hover:border-foreground/40 hover:scale-102 hover:bg-muted/60'
                         }`}
                       >
                         <img
                           src={style.url}
                           alt={style.name}
-                          className="size-full rounded-lg object-cover bg-muted"
+                          className="size-full rounded-lg object-contain"
                           loading="lazy"
                         />
                         {isSelected && (
-                          <div className="absolute inset-0 bg-primary/25 flex items-center justify-center rounded-lg">
+                          <div className="absolute inset-0 bg-primary/25 flex items-center justify-center rounded-lg backdrop-blur-[1px]">
                             <Check className="size-4 text-white drop-shadow-md stroke-[3]" />
                           </div>
                         )}
@@ -718,7 +754,7 @@ export function ProfileView({
                   })}
                 </div>
                 <p className="text-[11px] text-muted-foreground/80">
-                  Select any unique style preset or upload your own photo above.
+                  Choose from unique styles including Avataaars Neutral, Notionists Neutral, Voxel Bot, Lorelei, Croodles Neutral, and Big Ears.
                 </p>
               </div>
             </div>
