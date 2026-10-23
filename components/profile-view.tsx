@@ -20,8 +20,6 @@ import {
   Bookmark,
   Activity,
   Compass,
-  Trophy,
-  Sparkles,
   LogOut,
 } from 'lucide-react'
 import { logout } from '@/lib/actions/auth-actions'
@@ -155,19 +153,19 @@ export function ProfileView({
   const initialLetter = (profile.name || profile.email || 'U').charAt(0).toUpperCase()
 
   return (
-    <div className="flex flex-col gap-8 w-full">
+    <div className="flex flex-col gap-6 w-full">
       {/* Profile Header Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div className="flex items-center gap-5">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:px-8 sm:py-7 shadow-sm">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
+          <div className="flex items-center gap-4 sm:gap-5 min-w-0">
             {/* Avatar */}
-            <div className="size-20 sm:size-24 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl sm:text-4xl grid place-items-center shadow-lg border-2 border-background shrink-0 select-none">
+            <div className="size-20 sm:size-22 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl sm:text-4xl grid place-items-center shadow-lg border-2 border-background shrink-0 select-none">
               {initialLetter}
             </div>
 
             {/* User Meta */}
             <div className="flex flex-col gap-1 min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-foreground truncate">
                   {profile.name || 'Anonymous User'}
                 </h1>
@@ -192,12 +190,12 @@ export function ProfileView({
               )}
 
               {profile.bio && (
-                <p className="text-xs sm:text-sm text-foreground/80 mt-1 max-w-xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-foreground/80 mt-0.5 max-w-xl leading-relaxed">
                   {profile.bio}
                 </p>
               )}
 
-              <div className="flex items-center gap-4 text-xs text-muted-foreground/80 mt-2">
+              <div className="flex items-center gap-4 text-xs text-muted-foreground/80 mt-1">
                 <span className="flex items-center gap-1.5">
                   <Calendar className="size-3.5" />
                   Joined{' '}
@@ -210,14 +208,14 @@ export function ProfileView({
             </div>
           </div>
 
-          {/* Quick Upload CTA & Log out (for owner) */}
+          {/* Quick Create CTA (for owner) */}
           {isOwner && (
-            <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            <div className="flex items-center gap-2.5 w-full sm:w-auto shrink-0 pt-2 sm:pt-0">
               <Link
                 href="/upload"
                 className={buttonVariants({
                   variant: 'default',
-                  className: 'h-10 rounded-xl bg-primary text-primary-foreground font-semibold px-5 flex-1 sm:flex-initial shadow-md flex items-center justify-center',
+                  className: 'h-10 rounded-xl bg-primary text-primary-foreground font-semibold px-5 flex-1 sm:flex-initial shadow-md flex items-center justify-center transition hover:opacity-90',
                 })}
               >
                 <Upload className="size-4 mr-2" /> Create
@@ -226,48 +224,6 @@ export function ProfileView({
           )}
 
         </div>
-
-        {/* Aggregate Stats Cards */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-8 pt-6 border-t border-border/60 max-w-md">
-          <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl bg-muted/30 border border-border/40 text-center">
-            <span className="text-xl sm:text-2xl font-black text-foreground">
-              {profile.stats.totalUploads.toLocaleString()}
-            </span>
-            <span className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-0.5">
-              Posts
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl bg-primary/10 border border-primary/30 text-center">
-            <span className="text-xl sm:text-2xl font-black text-primary">
-              {(profile.stats.points || 0).toLocaleString()}
-            </span>
-            <span className="text-[11px] sm:text-xs font-semibold text-primary uppercase tracking-wider mt-0.5 flex items-center gap-1">
-              <Trophy className="size-3" /> Rep Points
-            </span>
-          </div>
-        </div>
-
-        {/* Reputation Level Progress Bar */}
-        {profile.rank && profile.rank.nextTierTitle && (
-          <div className="mt-5 p-4 rounded-2xl border border-border/50 bg-background/50 flex flex-col gap-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-foreground flex items-center gap-1.5">
-                <Sparkles className="size-3.5 text-amber-400" />
-                Level Progress: <span className={profile.rank.textColor}>{profile.rank.title}</span>
-              </span>
-              <span className="text-muted-foreground tabular-nums">
-                {profile.rank.pointsToNext} pts to {profile.rank.nextTierTitle}
-              </span>
-            </div>
-            <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-primary to-amber-400 transition-all duration-500 rounded-full"
-                style={{ width: `${profile.rank.progressPercent}%` }}
-              />
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Navigation Tabs (Only for owner) */}
