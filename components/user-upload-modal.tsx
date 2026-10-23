@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Upload, X, CheckCircle2, AlertCircle, Loader2, Image as ImageIcon, Sparkles } from 'lucide-react'
+import { Upload, X, CheckCircle2, AlertCircle, Loader2, Image as ImageIcon, Sparkles, Plus } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
-
+import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
 
 export type UploadCategory = {
@@ -14,8 +14,22 @@ export type UploadCategory = {
   slug?: string
 }
 
+export type UploadTag = {
+  id: string
+  name: string
+  slug: string
+}
+
+export type SelectedTag = {
+  id: string
+  name: string
+  slug: string
+  isNew?: boolean
+}
+
 interface UserUploadModalProps {
   categories: UploadCategory[]
+  initialTags?: UploadTag[]
   open?: boolean
   onClose?: () => void
   isStandalone?: boolean
@@ -27,6 +41,7 @@ const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'i
 
 export function UserUploadForm({
   categories,
+  initialTags = [],
   onClose,
   isStandalone = false,
 }: UserUploadModalProps) {
@@ -35,7 +50,119 @@ export function UserUploadForm({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [title, setTitle] = useState('')
   const [categoryId, setCategoryId] = useState('')
-  const [description, setDescription] = useState('')
+
+  // Tags state (redefined from description)
+  const [tags, setTags] = useState<SelectedTag[]>([])
+  const [tagInput, setTagInput] = useState('')
+  const [existingTags, setExistingTags] = useState<UploadTag[]>(initialTags)
+  const [suggestions, setSuggestions] = useState<UploadTag[]>([])
+  const [showSuggestions, setShowSuggestions] = useState(false)
+  const tagDropdownRef = useRef<HTMLDivElement>(null)
+
+  // Fetch tags if not passed initially
+  useEffect(() => {
+    if (initialTags && initialTags.length > 0) {
+      setExistingTags(initialTags)
+      return
+    }
+    async function loadTags() {
+      try {
+        const supabase = createClient()
+        const { data } = await supabase.from('tags').select('id, name, slug').order('name')
+        if (data) setExistingTags(data)
+      } catch {}
+    }
+    loadTags()
+  }, [initialTags])
+
+  // Click outside to close tag suggestions
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (tagDropdownRef.current && !tagDropdownRef.current.contains(event.target as Node)) {
+        setShowSuggestions(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  // Tag addition logic: handles Enter, comma, or Add button tap on desktop & mobile
+  const addTag = useCallback((tagNameOrSlug?: string) => {
+    const raw = (tagNameOrSlug ?? tagInput).trim()
+    if (!raw) return
+
+    // Normalize: remove leading '#' and collapse whitespace
+    const clean = raw.replace(/^#+/, '').trim().toLowerCase().replace(/\s+/g, ' ')
+    if (!clean) return
+
+    const slug = clean.replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
+    if (!slug) return
+
+    // Prevent duplicates in current selection
+    if (tags.some((t) => t.slug === slug || t.name.toLowerCase() === clean)) {
+      setTagInput('')
+      setShowSuggestions(false)
+      return
+    }
+
+    // Match against known tags
+    const matched = existingTags.find(
+      (t) => t.slug === slug || t.name.toLowerCase() === clean
+    )
+
+    const newTag: SelectedTag = {
+      id: matched ? matched.id : `new-${slug}`,
+      name: matched ? matched.name : clean,
+      slug,
+      isNew: !matched,
+    }
+
+    setTags((prev) => [...prev, newTag])
+    setTagInput('')
+    setSuggestions([])
+    setShowSuggestions(false)
+  }, [tagInput, tags, existingTags])
+
+  const removeTag = useCallback((slugToRemove: string) => {
+    setTags((prev) => prev.filter((t) => t.slug !== slugToRemove))
+  }, [])
+
+  const handleTagInputChange = (val: string) => {
+    // If user enters comma, add as tag immediately
+    if (val.includes(',')) {
+      const parts = val.split(',')
+      for (const part of parts) {
+        if (part.trim()) addTag(part)
+      }
+      return
+    }
+
+    setTagInput(val)
+    const q = val.trim().toLowerCase().replace(/^#+/, '')
+    if (!q) {
+      setSuggestions([])
+      setShowSuggestions(false)
+      return
+    }
+
+    const matches = existingTags
+      .filter((t) => (t.name.toLowerCase().includes(q) || t.slug.includes(q)) && !tags.some((st) => st.slug === t.slug))
+      .slice(0, 6)
+
+    setSuggestions(matches)
+    setShowSuggestions(true)
+  }
+
+  const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' || e.keyCode === 13 || e.key === ',') {
+      e.preventDefault()
+      addTag()
+    } else if (e.key === 'Backspace' && !tagInput && tags.length > 0) {
+      removeTag(tags[tags.length - 1].slug)
+    } else if (e.key === 'Escape') {
+      setShowSuggestions(false)
+    }
+  }
 
   const [isDragging, setIsDragging] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -94,7 +221,10 @@ export function UserUploadForm({
     setPreviewUrl(null)
     setTitle('')
     setCategoryId('')
-    setDescription('')
+    setTags([])
+    setTagInput('')
+    setSuggestions([])
+    setShowSuggestions(false)
     setProgress(0)
     setError(null)
     setUploadedImage(null)
@@ -116,7 +246,11 @@ export function UserUploadForm({
     formData.append('file', file)
     formData.append('title', title.trim())
     if (categoryId) formData.append('categoryId', categoryId)
-    if (description) formData.append('description', description.trim())
+
+    // Append tags (new or existing)
+    tags.forEach((tag) => {
+      formData.append('tags', tag.name)
+    })
 
     try {
       const xhr = new XMLHttpRequest()
@@ -324,17 +458,106 @@ export function UserUploadForm({
               </select>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                Description <span className="font-normal text-muted-foreground/60">(Optional)</span>
-              </label>
-              <textarea
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                rows={2}
-                placeholder="Add any extra details or tags..."
-                className="w-full rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-none"
-              />
+            {/* Tags Input (redefined from Description) */}
+            <div ref={tagDropdownRef}>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Tags <span className="font-normal text-muted-foreground/60">(Optional)</span>
+                </label>
+                <span className="text-[11px] text-muted-foreground/70 hidden sm:inline">
+                  Press <kbd className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-mono border border-border">Enter</kbd> to add tag
+                </span>
+              </div>
+
+              {/* Tag Chips */}
+              {tags.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+                  {tags.map((tag) => (
+                    <span
+                      key={tag.slug}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-muted/60 pl-2.5 pr-1.5 py-1 text-xs font-medium text-foreground transition-all"
+                    >
+                      <span className="text-primary font-bold text-[11px]">#</span>
+                      <span className="truncate max-w-[150px]">{tag.name}</span>
+                      {tag.isNew && (
+                        <span className="rounded px-1 py-0.2 bg-amber-500/15 text-amber-400 text-[9px] font-black uppercase tracking-wider border border-amber-500/30">
+                          new
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => removeTag(tag.slug)}
+                        className="size-4 rounded-full grid place-items-center text-muted-foreground hover:bg-muted hover:text-foreground transition ml-0.5"
+                        title={`Remove tag ${tag.name}`}
+                        aria-label={`Remove tag ${tag.name}`}
+                      >
+                        <X className="size-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Tag Input */}
+              <div className="relative">
+                <div className="relative flex items-center">
+                  <input
+                    type="text"
+                    value={tagInput}
+                    onChange={(e) => handleTagInputChange(e.target.value)}
+                    onKeyDown={handleTagKeyDown}
+                    onFocus={() => {
+                      if (tagInput.trim()) setShowSuggestions(true)
+                    }}
+                    placeholder={
+                      tags.length === 0
+                        ? "Type a tag and press Enter (e.g. blonde, bikini)..."
+                        : "Type another tag and press Enter..."
+                    }
+                    className="h-10 w-full rounded-xl border border-input bg-background pl-3.5 pr-20 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition"
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="done"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => addTag()}
+                    disabled={!tagInput.trim()}
+                    className="absolute right-1.5 h-7 px-2.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1"
+                    title="Add tag"
+                  >
+                    <Plus className="size-3" /> Add
+                  </button>
+                </div>
+
+                {/* Autocomplete Dropdown */}
+                {showSuggestions && suggestions.length > 0 && (
+                  <div className="absolute top-full left-0 right-0 mt-1.5 z-20 max-h-48 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-lg">
+                    {suggestions.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => addTag(item.name)}
+                        className="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition text-left"
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <span className="text-primary font-bold">#</span>
+                          <span>{item.name}</span>
+                        </span>
+                        <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                          Existing
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <p className="text-[11px] text-muted-foreground mt-1.5">
+                Existing tags will be matched automatically; new tags will be created upon upload.
+              </p>
             </div>
           </div>
 
@@ -395,10 +618,12 @@ export function UserUploadForm({
 
 export function UserUploadModal({
   categories,
+  initialTags,
   open,
   onClose,
 }: {
   categories: UploadCategory[]
+  initialTags?: UploadTag[]
   open: boolean
   onClose: () => void
 }) {
@@ -444,7 +669,7 @@ export function UserUploadModal({
           </button>
         </div>
 
-        <UserUploadForm categories={categories} onClose={onClose} />
+        <UserUploadForm categories={categories} initialTags={initialTags} onClose={onClose} />
       </div>
     </div>
   )

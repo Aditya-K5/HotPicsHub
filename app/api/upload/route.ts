@@ -2,7 +2,7 @@ import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { cloudinary } from '@/lib/cloudinary'
 import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
-import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
+import { invalidateAfterImageChange, invalidateAfterTagChange } from '@/lib/cache/invalidate'
 import { unwrapJoin } from '@/lib/supabase/unwrap'
 
 const MAX_FILE_SIZE_MB = 15
@@ -32,9 +32,12 @@ export async function POST(request: Request) {
     const formData = await request.formData()
     const file = formData.get('file') as File | null
     let title = ((formData.get('title') as string | null) ?? '').trim()
-    const description = ((formData.get('description') as string | null) ?? '').trim()
     const categoryId = ((formData.get('categoryId') as string | null) ?? '').trim()
-    const tagIds = Array.from(new Set(formData.getAll('tags').map(String).filter(Boolean)))
+    const rawTags = Array.from(new Set(formData.getAll('tags').map(String).map((t) => t.trim()).filter(Boolean)))
+    let description = ((formData.get('description') as string | null) ?? '').trim()
+    if (!description && rawTags.length > 0) {
+      description = rawTags.join(', ')
+    }
 
     // 3. Validation
     if (!file || typeof file === 'string') {
@@ -110,17 +113,67 @@ export async function POST(request: Request) {
       )
     }
 
-    // 6. Associate tags if provided
-    if (tagIds.length > 0) {
-      const tagRecords = tagIds.map((tId) => ({
-        image_id: image.id,
-        tag_id: tId,
-      }))
-      try {
-        await supabaseAdmin.from('image_tags').insert(tagRecords)
-      } catch (tErr) {
-        console.warn('[API /upload] Tag association warning:', tErr)
+    // 6. Associate tags if provided (either tag IDs or tag names to be found or created)
+    let hadNewTag = false
+    if (rawTags.length > 0) {
+      const resolvedTagIds: string[] = []
+      const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+      for (const rawTag of rawTags) {
+        if (uuidRegex.test(rawTag)) {
+          resolvedTagIds.push(rawTag)
+          continue
+        }
+
+        const normalizedName = rawTag.toLowerCase().replace(/\s+/g, ' ')
+        const slug = normalizedName.replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
+        if (!slug) continue
+
+        // Check if tag already exists
+        const { data: existingTag } = await supabaseAdmin
+          .from('tags')
+          .select('id')
+          .eq('slug', slug)
+          .maybeSingle()
+
+        if (existingTag?.id) {
+          resolvedTagIds.push(existingTag.id)
+        } else {
+          // Create new tag in database
+          const { data: newTag, error: tagInsertErr } = await supabaseAdmin
+            .from('tags')
+            .insert({ name: normalizedName, slug })
+            .select('id')
+            .single()
+
+          if (newTag?.id) {
+            resolvedTagIds.push(newTag.id)
+            hadNewTag = true
+          } else {
+            console.warn('[API /upload] Tag creation error:', tagInsertErr)
+          }
+        }
       }
+
+      const uniqueTagIds = Array.from(new Set(resolvedTagIds))
+      if (uniqueTagIds.length > 0) {
+        const tagRecords = uniqueTagIds.map((tId) => ({
+          image_id: image.id,
+          tag_id: tId,
+        }))
+        try {
+          await supabaseAdmin.from('image_tags').upsert(tagRecords, {
+            onConflict: 'image_id,tag_id',
+            ignoreDuplicates: true,
+          })
+        } catch (tErr) {
+          console.warn('[API /upload] Tag association warning:', tErr)
+        }
+      }
+    }
+
+    if (hadNewTag) {
+      await invalidateAfterTagChange()
     }
 
 

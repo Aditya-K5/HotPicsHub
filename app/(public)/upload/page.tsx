@@ -20,9 +20,10 @@ export const metadata: Metadata = {
 export default async function UploadPage() {
   const supabase = await createClient()
 
-  const [{ data: userResp }, categories] = await Promise.all([
+  const [{ data: userResp }, categories, { data: tags }] = await Promise.all([
     supabase.auth.getUser(),
     getCategoryList(),
+    supabase.from('tags').select('id, name, slug').order('name'),
   ])
 
   const user = userResp?.user
@@ -57,7 +58,7 @@ export default async function UploadPage() {
 
         {user ? (
           <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
-            <UserUploadForm categories={categories} isStandalone />
+            <UserUploadForm categories={categories} initialTags={tags || []} isStandalone />
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-8 sm:p-12 text-center shadow-sm">
