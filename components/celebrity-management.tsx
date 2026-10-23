@@ -14,64 +14,7 @@ type Celebrity = CelebrityFormData & {
   created_at?: string
 }
 
-const adminNav = [
-  { href: '/admin', label: 'Overview' },
-  { href: '/admin/upload', label: 'Upload images', icon: Upload },
-  { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
-  { href: '/admin/images', label: 'Image library', icon: Images },
-  { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
-  { href: '/admin/tags', label: 'Search Tags', icon: Tags },
-  { href: '/admin/models', label: 'Pornstars', icon: User },
-  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
-]
-
-function AdminSidebar() {
-  return (
-    <aside className="hidden min-h-screen w-64 shrink-0 border-r border-border p-6 md:block">
-      <a href="/" className="flex items-center gap-2 font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-        <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />
-        HotPicsHub Studio
-      </a>
-      <nav className="mt-12 flex flex-col gap-2 text-sm">
-        {adminNav.map(link => (
-          <a
-            key={link.href}
-            href={link.href}
-            className={`rounded-xl px-3 py-2.5 transition ${link.href === '/admin/celebrities' ? 'bg-muted' : 'text-muted-foreground hover:bg-muted'
-              }`}
-          >
-            {link.icon && <link.icon className="mr-2 inline size-4" />}{link.label}
-          </a>
-        ))}
-      </nav>
-    </aside>
-  )
-}
-
-function AdminMobileNav() {
-  return (
-    <div className="border-b border-border md:hidden">
-      <div className="flex items-center p-4">
-        <a href="/" className="flex items-center gap-2 text-sm font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-          <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
-          Hot Pics Hub Studio
-        </a>
-      </div>
-      <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
-        {adminNav.map(link => (
-          <a
-            key={link.href}
-            href={link.href}
-            className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${link.href === '/admin/celebrities' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'
-              }`}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
-    </div>
-  )
-}
+import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
 
 export function CelebrityManagement({ initialCelebrities = [] }: { initialCelebrities: Celebrity[] }) {
   const [celebrities, setCelebrities] = useState<Celebrity[]>(initialCelebrities)

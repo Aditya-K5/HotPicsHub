@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { CheckCircle2, ImagePlus, Layers, Loader2, UploadCloud, Upload, Images, Tags, User, Sparkles, Video, Grid3x3 } from 'lucide-react'
+import { CheckCircle2, ImagePlus, Loader2, UploadCloud } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { uploadImage } from '@/lib/actions/image-actions'
@@ -9,63 +9,19 @@ import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
 import { CelebritySelector, type CelebrityOption } from '@/components/celebrity-selector'
 import { CreatorSelector, type CreatorOption } from '@/components/creator-selector'
+import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
 
 type Category = { id: string; name: string }
 type Tag = TagItem
 
 const MAX_FILE_SIZE_MB = 15
 
-const adminNav = [
-  { href: '/admin', label: 'Overview' },
-  { href: '/admin/upload', label: 'Upload images', icon: Upload },
-  { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
-  { href: '/admin/images', label: 'Image library', icon: Images },
-  { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
-  { href: '/admin/tags', label: 'Search Tags', icon: Tags },
-  { href: '/admin/pornstars', label: 'Pornstars', icon: User },
-  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
-  { href: '/admin/creators', label: 'Creators', icon: Video },
-]
-
-function AdminSidebar() {
-  return (
-    <aside className="hidden min-h-screen w-64 shrink-0 border-r border-border p-6 md:block">
-      <a href="/" className="flex items-center gap-2 font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-        <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />HotPicsHub Studio
-      </a>
-      <nav className="mt-12 flex flex-col gap-2 text-sm">
-        {adminNav.map((link) => (
-          <a key={link.href} className={`rounded-xl px-3 py-2.5 transition ${link.href === '/admin/upload' ? 'bg-muted' : 'text-muted-foreground hover:bg-muted'}`} href={link.href}>
-            {link.icon && <link.icon className="mr-2 inline size-4" />}{link.label}
-          </a>
-        ))}
-      </nav>
-    </aside>
-  )
-}
-
-function AdminMobileNav() {
-  return (
-    <div className="border-b border-border md:hidden">
-      <div className="flex items-center p-4">
-        <a href="/" className="flex items-center gap-2 text-sm font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-          <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />HotPicsHub Studio
-        </a>
-      </div>
-      <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
-        {adminNav.map((link) => (
-          <a key={link.href} href={link.href} className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${link.href === '/admin/upload' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}>{link.label}</a>
-        ))}
-      </nav>
-    </div>
-  )
-}
-
 export function CloudinaryUploader({ categories = [], allTags = [] }: { categories?: Category[], allTags?: Tag[] }) {
   const [files, setFiles] = useState<File[]>([])
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [title, setTitle] = useState('')
   const [altText, setAltText] = useState('')
+  const [description, setDescription] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [isPublished, setIsPublished] = useState(true)
   const [status, setStatus] = useState('')
@@ -130,6 +86,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     form.append('file', files[0])
     form.append('title', title.trim())
     form.append('altText', altText.trim())
+    form.append('description', description.trim())
     form.append('categoryId', categoryId)
     form.append('isPublished', isPublished.toString())
     if (selectedModel) form.append('modelId', selectedModel.id)
@@ -154,6 +111,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     setFiles([])
     setTitle('')
     setAltText('')
+    setDescription('')
     setSelectedTags([])
     setSelectedModel(null)
     setSelectedCelebrity(null)
@@ -218,6 +176,17 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
                   <p className="text-xs text-muted-foreground">
                     Descriptive keywords for Google Image Search ranking and accessibility. Defaults to title &amp; model name if left blank.
                   </p>
+                </label>
+
+                <label className="flex flex-col gap-2 text-sm">
+                  <span>Description <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                  <textarea
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    rows={2}
+                    className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 resize-y min-h-[65px]"
+                    placeholder="Detailed photo description, background or context..."
+                  />
                 </label>
 
                 <div className="space-y-5 rounded-2xl border border-border bg-muted/20 p-5">

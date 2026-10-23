@@ -1,57 +1,14 @@
 'use client'
 
-import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, Grid3x3 } from 'lucide-react'
-import { useState } from 'react'
+import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, Grid3x3, Search, ArrowRight } from 'lucide-react'
+import { useState, useMemo } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
 import { createCategory, deleteCategory, createTag, deleteTag } from '@/lib/actions/taxonomy-actions'
+import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
+import Link from 'next/link'
 
 type Taxonomy = { id: string, name: string, slug: string }
-
-const adminNav = [
-  { href: '/admin', label: 'Overview' },
-  { href: '/admin/upload', label: 'Upload images', icon: Upload },
-  { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
-  { href: '/admin/images', label: 'Image library', icon: Images },
-  { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
-  { href: '/admin/tags', label: 'Search Tags', icon: Tags },
-  { href: '/admin/pornstars', label: 'Pornstars', icon: User },
-  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
-]
-
-function AdminSidebar({ active }: { active: string }) {
-  return (
-    <aside className="hidden min-h-screen w-64 shrink-0 border-r border-border p-6 md:block">
-      <a href="/" className="flex items-center gap-2 font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-        <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />HotPicsHub Studio
-      </a>
-      <nav className="mt-12 flex flex-col gap-2 text-sm">
-        {adminNav.map((link) => (
-          <a key={link.href} className={`rounded-xl px-3 py-2.5 transition ${active === link.href ? 'bg-muted' : 'text-muted-foreground hover:bg-muted'}`} href={link.href}>
-            {link.icon && <link.icon className="mr-2 inline size-4" />}{link.label}
-          </a>
-        ))}
-      </nav>
-    </aside>
-  )
-}
-
-function AdminMobileNav({ active }: { active: string }) {
-  return (
-    <div className="border-b border-border md:hidden">
-      <div className="flex items-center p-4">
-        <a href="/" className="flex items-center gap-2 text-sm font-semibold" style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}>
-          <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />HotPicsHub Studio
-        </a>
-      </div>
-      <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
-        {adminNav.map((link) => (
-          <a key={link.href} href={link.href} className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${active === link.href ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}>{link.label}</a>
-        ))}
-      </nav>
-    </div>
-  )
-}
 
 export function AdminTags({
   initialCategories = [],
@@ -65,12 +22,19 @@ export function AdminTags({
 
   const [categoryName, setCategoryName] = useState('')
   const [tagName, setTagName] = useState('')
+  const [tagSearch, setTagSearch] = useState('')
 
   const [loading, setLoading] = useState<Record<string, boolean>>({})
 
   function setBusy(id: string, busy: boolean) {
     setLoading(prev => ({ ...prev, [id]: busy }))
   }
+
+  const filteredTags = useMemo(() => {
+    const q = tagSearch.toLowerCase().trim()
+    if (!q) return tags
+    return tags.filter(t => t.name.toLowerCase().includes(q) || t.slug.toLowerCase().includes(q))
+  }, [tags, tagSearch])
 
   async function handleAddCategory(e: React.FormEvent) {
     e.preventDefault()
@@ -137,98 +101,137 @@ export function AdminTags({
     setBusy(tag.id, false)
   }
 
-  return <div className="min-h-screen bg-background text-foreground">
-    <Toaster theme="dark" />
-    <AdminMobileNav active="/admin/tags" />
-    <div className="mx-auto flex max-w-7xl">
-      <AdminSidebar active="/admin/tags" />
-      <main className="min-w-0 flex-1 p-5 md:p-10">
-        <div className="mb-8">
-          <h1 className="text-3xl font-semibold tracking-tight">Categories & Tags</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Manage the taxonomy used to organize your images.</p>
-        </div>
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Toaster theme="dark" />
+      <AdminMobileNav active="/admin/tags" />
+      <div className="mx-auto flex max-w-7xl">
+        <AdminSidebar active="/admin/tags" />
+        <main className="min-w-0 flex-1 p-5 md:p-10">
+          <div className="mb-8">
+            <h1 className="text-3xl font-semibold tracking-tight">Search Tags & Categories</h1>
+            <p className="mt-2 text-sm text-muted-foreground">Manage internal search tags and quick category taxomony.</p>
+          </div>
 
-        <div className="grid gap-10 md:grid-cols-2">
-          {/* Categories Section */}
-          <section>
-            <div className="rounded-3xl border border-border bg-card p-6">
-              <h2 className="font-semibold text-lg mb-4">Categories</h2>
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+            {/* Tags Section */}
+            <section>
+              <div className="rounded-3xl border border-border bg-card p-6">
+                <div className="flex items-center justify-between mb-1">
+                  <h2 className="font-semibold text-lg">Search tags</h2>
+                  <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded-md">
+                    {filteredTags.length} of {tags.length}
+                  </span>
+                </div>
+                <p className="mb-4 text-sm text-muted-foreground">Internal search metadata — hidden from visitors and used only for search keyword matching.</p>
 
-              <form onSubmit={handleAddCategory} className="flex gap-2 mb-6">
-                <input
-                  value={categoryName}
-                  onChange={e => setCategoryName(e.target.value)}
-                  className="flex-1 h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
-                  placeholder="New category name"
-                />
-                <Button type="submit" disabled={loading['add-category'] || !categoryName.trim()} className="h-11 px-4 rounded-xl shrink-0">
-                  {loading['add-category'] ? <Loader2 className="animate-spin size-4" /> : <><Plus className="size-4 mr-2" />Add</>}
-                </Button>
-              </form>
+                <form onSubmit={handleAddTag} className="flex gap-2 mb-4">
+                  <input
+                    value={tagName}
+                    onChange={e => setTagName(e.target.value)}
+                    className="flex-1 h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
+                    placeholder="New search tag (e.g. cosplay, brunette)"
+                  />
+                  <Button type="submit" disabled={loading['add-tag'] || !tagName.trim()} className="h-11 px-4 rounded-xl shrink-0">
+                    {loading['add-tag'] ? <Loader2 className="animate-spin size-4" /> : <><Plus className="size-4 mr-2" />Add Tag</>}
+                  </Button>
+                </form>
 
-              <ul className="flex flex-col gap-2">
-                {categories.map(category => (
-                  <li key={category.id} className="flex items-center justify-between p-3 rounded-xl bg-muted/50">
-                    <div>
-                      <span className="font-medium text-sm">{category.name}</span>
-                      <span className="text-xs text-muted-foreground ml-3 font-mono">{category.slug}</span>
-                    </div>
-                    <button
-                      onClick={() => handleDeleteCategory(category)}
-                      disabled={loading[category.id]}
-                      aria-label={`Delete category ${category.name}`}
-                      className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition disabled:opacity-50"
-                    >
-                      {loading[category.id] ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
-                    </button>
-                  </li>
-                ))}
-                {categories.length === 0 && <p className="text-sm text-muted-foreground text-center py-4">No categories created yet.</p>}
-              </ul>
-            </div>
-          </section>
+                {/* Filter input */}
+                {tags.length > 5 && (
+                  <div className="relative mb-4">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+                    <input
+                      value={tagSearch}
+                      onChange={e => setTagSearch(e.target.value)}
+                      placeholder="Filter search tags..."
+                      className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-xs outline-none focus:ring-4 focus:ring-ring/10 transition"
+                    />
+                  </div>
+                )}
 
-          {/* Tags Section */}
-          <section>
-            <div className="rounded-3xl border border-border bg-card p-6">
-              <h2 className="font-semibold text-lg mb-1">Search tags</h2>
-              <p className="mb-4 text-sm text-muted-foreground">Internal search metadata — hidden from site visitors and used only by the public search box.</p>
+                <ul className="flex flex-col gap-2 max-h-[520px] overflow-y-auto pr-1">
+                  {filteredTags.map(tag => (
+                    <li key={tag.id} className="flex items-center justify-between p-3 rounded-xl bg-muted/50 hover:bg-muted/70 transition">
+                      <div className="min-w-0 pr-2">
+                        <span className="font-medium text-sm text-foreground">{tag.name}</span>
+                        <span className="text-xs text-muted-foreground ml-3 font-mono">{tag.slug}</span>
+                      </div>
+                      <button
+                        onClick={() => handleDeleteTag(tag)}
+                        disabled={loading[tag.id]}
+                        aria-label={`Delete tag ${tag.name}`}
+                        className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition disabled:opacity-50"
+                      >
+                        {loading[tag.id] ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
+                      </button>
+                    </li>
+                  ))}
+                  {filteredTags.length === 0 && (
+                    <p className="text-sm text-muted-foreground text-center py-6">
+                      {tagSearch ? 'No tags match your search query.' : 'No tags created yet.'}
+                    </p>
+                  )}
+                </ul>
+              </div>
+            </section>
 
-              <form onSubmit={handleAddTag} className="flex gap-2 mb-6">
-                <input
-                  value={tagName}
-                  onChange={e => setTagName(e.target.value)}
-                  className="flex-1 h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
-                  placeholder="New search tag (e.g. anime, naruto)"
-                />
-                <Button type="submit" disabled={loading['add-tag'] || !tagName.trim()} className="h-11 px-4 rounded-xl shrink-0">
-                  {loading['add-tag'] ? <Loader2 className="animate-spin size-4" /> : <><Plus className="size-4 mr-2" />Add</>}
-                </Button>
-              </form>
+            {/* Categories Section */}
+            <section>
+              <div className="rounded-3xl border border-border bg-card p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-semibold text-lg">Categories</h2>
+                  <Link
+                    href="/admin/categories"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                  >
+                    Full Manager <ArrowRight className="size-3" />
+                  </Link>
+                </div>
 
-              <ul className="flex flex-col gap-2">
-                {tags.map(tag => (
-                  <li key={tag.id} className="flex items-center justify-between p-3 rounded-xl bg-muted/50">
-                    <div>
-                      <span className="font-medium text-sm">{tag.name}</span>
-                      <span className="text-xs text-muted-foreground ml-3 font-mono">{tag.slug}</span>
-                    </div>
-                    <button
-                      onClick={() => handleDeleteTag(tag)}
-                      disabled={loading[tag.id]}
-                      aria-label={`Delete tag ${tag.name}`}
-                      className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition disabled:opacity-50"
-                    >
-                      {loading[tag.id] ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
-                    </button>
-                  </li>
-                ))}
-                {tags.length === 0 && <p className="text-sm text-muted-foreground text-center py-4">No tags created yet.</p>}
-              </ul>
-            </div>
-          </section>
-        </div>
-      </main>
+                <form onSubmit={handleAddCategory} className="flex gap-2 mb-4">
+                  <input
+                    value={categoryName}
+                    onChange={e => setCategoryName(e.target.value)}
+                    className="flex-1 h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 text-sm"
+                    placeholder="Quick add category name"
+                  />
+                  <Button type="submit" disabled={loading['add-category'] || !categoryName.trim()} className="h-11 px-4 rounded-xl shrink-0">
+                    {loading['add-category'] ? <Loader2 className="animate-spin size-4" /> : <><Plus className="size-4 mr-2" />Add</>}
+                  </Button>
+                </form>
+
+                <p className="mb-4 text-xs text-muted-foreground">
+                  Need to set category thumbnails, top categories, or unique SEO descriptions? Open the{' '}
+                  <Link href="/admin/categories" className="text-primary hover:underline font-medium">
+                    Categories Manager
+                  </Link>.
+                </p>
+
+                <ul className="flex flex-col gap-2 max-h-[460px] overflow-y-auto pr-1">
+                  {categories.map(category => (
+                    <li key={category.id} className="flex items-center justify-between p-3 rounded-xl bg-muted/50 hover:bg-muted/70 transition">
+                      <div className="min-w-0 pr-2">
+                        <span className="font-medium text-sm text-foreground">{category.name}</span>
+                        <span className="text-xs text-muted-foreground ml-3 font-mono">{category.slug}</span>
+                      </div>
+                      <button
+                        onClick={() => handleDeleteCategory(category)}
+                        disabled={loading[category.id]}
+                        aria-label={`Delete category ${category.name}`}
+                        className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition disabled:opacity-50"
+                      >
+                        {loading[category.id] ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
+                      </button>
+                    </li>
+                  ))}
+                  {categories.length === 0 && <p className="text-sm text-muted-foreground text-center py-4">No categories created yet.</p>}
+                </ul>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
     </div>
-  </div>
+  )
 }

@@ -1813,156 +1813,140 @@ export function ExploreApp({
 }
 
 // ---------------------------------------------------------------------------
-// Admin dashboard (unchanged from original)
+// Admin dashboard
 // ---------------------------------------------------------------------------
-const adminNav = [
-  { href: '/admin', label: 'Overview', active: true },
-  { href: '/admin/upload', label: 'Upload images', icon: Upload },
-  { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
-  { href: '/admin/images', label: 'Image library', icon: Images },
-  { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
-  { href: '/admin/tags', label: 'Search Tags', icon: Tags },
-  { href: '/admin/pornstars', label: 'Pornstars', icon: User },
-  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
-]
+import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
+
+export type AdminDashboardStats = {
+  published: number
+  takenDown?: number
+  categories?: number
+  models?: number
+  celebrities?: number
+  creators?: number
+  tags?: number
+}
 
 const uploadButtonClass =
-  'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition select-none hover:bg-primary/80'
+  'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition select-none hover:bg-primary/80 shadow-sm'
 
 export function AdminDashboard({
   stats = { published: 0 },
   libraryActivity = Array(30).fill(0),
   children,
 }: {
-  stats?: { published: number }
+  stats?: AdminDashboardStats
   libraryActivity?: number[]
   children?: React.ReactNode
 }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Mobile nav */}
-      <div className="border-b border-border md:hidden">
-        <div className="flex items-center p-4">
-          <a
-            href="/"
-            className="flex items-center gap-2 text-sm font-semibold"
-            style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
-          >
-            <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
-            Hot Pics Hub Studio
-          </a>
-        </div>
-        <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
-          {adminNav.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${link.active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'
-                }`}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </div>
+      <AdminMobileNav />
 
       <div className="mx-auto flex max-w-7xl">
-        {/* Sidebar */}
-        <aside className="hidden min-h-screen w-64 shrink-0 flex-col border-r border-border p-6 md:flex">
-          <a
-            href="/"
-            className="flex items-center gap-2 font-semibold"
-            style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
-          >
-            <img src="/gh-logo.svg" alt="GH logo" className="size-8 rounded-lg object-cover" />
-            Hot Pics Hub Studio
-          </a>
-          <nav className="mt-12 flex flex-col gap-2 text-sm">
-            {adminNav.map((link) => (
-              <a
-                key={link.href}
-                className={`rounded-xl px-3 py-2.5 transition ${link.active ? 'bg-muted' : 'text-muted-foreground hover:bg-muted'}`}
-                href={link.href}
-              >
-                {link.icon && <link.icon className="mr-2 inline size-4" />}{link.label}
-              </a>
-            ))}
-          </nav>
-          <div className="mt-auto flex items-center gap-3 pt-8">
-            <UserIcon />
-            <div className="flex flex-col">
-              <span className="text-sm font-medium">Admin User</span>
-              <span className="text-xs text-muted-foreground">Workspace</span>
-            </div>
-          </div>
-        </aside>
+        <AdminSidebar />
 
         {/* Main */}
         <main className="min-w-0 flex-1 p-5 md:p-10">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm text-muted-foreground">Creator workspace</p>
-              <h1 className="mt-1 text-3xl font-semibold tracking-tight">Good morning, creator.</h1>
+              <p className="text-xs uppercase tracking-wider font-semibold text-primary">Creator workspace</p>
+              <h1 className="mt-1 text-2xl md:text-3xl font-semibold tracking-tight">Studio Dashboard</h1>
             </div>
-            <a href="/admin/upload" className={uploadButtonClass}>
-              <Upload className="size-4" />Upload images
-            </a>
-          </div>
-
-          <div className="mt-8 max-w-sm">
-            <div className="rounded-2xl border border-border bg-card p-5">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-muted-foreground">Published images</p>
-                <Images className="size-4 text-muted-foreground" />
-              </div>
-              <p className="mt-3 text-3xl font-semibold">{stats.published.toLocaleString()}</p>
+            <div className="flex items-center gap-2">
+              <a href="/admin/upload" className={uploadButtonClass}>
+                <Upload className="size-4" />Upload image
+              </a>
+              <a href="/admin/bulk-upload" className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-border bg-card px-3.5 text-sm font-medium transition hover:bg-muted">
+                <Layers className="size-4 text-blue-400" />Bulk upload
+              </a>
             </div>
           </div>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="rounded-2xl border border-border p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="font-semibold">Library activity</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">Images published over the last 30 days</p>
-                </div>
-                <BarChart3 className="size-5 text-muted-foreground" />
+          {/* Executive Stats Grid */}
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
+              <div className="flex items-center justify-between text-muted-foreground">
+                <span className="text-xs font-medium">Live Photos</span>
+                <Images className="size-4 text-emerald-400" />
               </div>
-              <div className="mt-8 flex h-48 items-end gap-2">
-                {libraryActivity.map((height, index) => (
-                  <div
-                    key={index}
-                    className="flex-1 rounded-t-md bg-primary/80 transition hover:bg-primary"
-                    style={{ height: `${height}%`, minHeight: '2px' }}
-                  />
-                ))}
-              </div>
+              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{stats.published.toLocaleString()}</p>
+              {stats.takenDown !== undefined && stats.takenDown > 0 ? (
+                <p className="mt-1 text-[11px] text-rose-400 font-medium">+{stats.takenDown} taken down</p>
+              ) : (
+                <p className="mt-1 text-[11px] text-muted-foreground">In public gallery</p>
+              )}
             </div>
 
-            <div className="rounded-2xl border border-border p-6">
-              <h2 className="font-semibold">Quick actions</h2>
-              <div className="mt-5 flex flex-col gap-2">
-                <a href="/admin/upload" className="flex items-center gap-3 rounded-xl bg-muted p-3 text-sm transition hover:bg-accent">
-                  <Upload className="size-4" />Upload new images
-                </a>
-                <a href="/admin/images" className="flex items-center gap-3 rounded-xl bg-muted p-3 text-sm transition hover:bg-accent">
-                  <Images className="size-4" />Manage image library
-                </a>
-                <a href="/admin/categories" className="flex items-center gap-3 rounded-xl bg-muted p-3 text-sm transition hover:bg-accent">
-                  <Grid3x3 className="size-4" />Manage categories
-                </a>
-                <a href="/admin/tags" className="flex items-center gap-3 rounded-xl bg-muted p-3 text-sm transition hover:bg-accent">
-                  <Tags className="size-4" />Edit taxonomy
-                </a>
+            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
+              <div className="flex items-center justify-between text-muted-foreground">
+                <span className="text-xs font-medium">Pornstars</span>
+                <User className="size-4 text-purple-400" />
               </div>
+              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.models ?? 0).toLocaleString()}</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">Indexed models</p>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
+              <div className="flex items-center justify-between text-muted-foreground">
+                <span className="text-xs font-medium">Celebrities</span>
+                <Sparkles className="size-4 text-amber-400" />
+              </div>
+              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.celebrities ?? 0).toLocaleString()}</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">Star profiles</p>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
+              <div className="flex items-center justify-between text-muted-foreground">
+                <span className="text-xs font-medium">Creators</span>
+                <Video className="size-4 text-pink-400" />
+              </div>
+              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.creators ?? 0).toLocaleString()}</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">Content creators</p>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
+              <div className="flex items-center justify-between text-muted-foreground">
+                <span className="text-xs font-medium">Categories</span>
+                <Grid3x3 className="size-4 text-blue-400" />
+              </div>
+              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.categories ?? 0).toLocaleString()}</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">Curated genres</p>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
+              <div className="flex items-center justify-between text-muted-foreground">
+                <span className="text-xs font-medium">Search Tags</span>
+                <Tags className="size-4 text-indigo-400" />
+              </div>
+              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.tags ?? 0).toLocaleString()}</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">Internal keywords</p>
+            </div>
+          </div>
+
+          {/* Activity Chart */}
+          <div className="mt-8 rounded-2xl border border-border bg-card p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="font-semibold">Library activity</h2>
+                <p className="mt-1 text-sm text-muted-foreground">Images published over the last 30 days</p>
+              </div>
+              <BarChart3 className="size-5 text-muted-foreground" />
+            </div>
+            <div className="mt-6 flex h-40 items-end gap-1.5 sm:gap-2">
+              {libraryActivity.map((height, index) => (
+                <div
+                  key={index}
+                  className="flex-1 rounded-t-md bg-primary/70 transition hover:bg-primary"
+                  style={{ height: `${height}%`, minHeight: '3px' }}
+                  title={`Day -${29 - index}: activity weight ${height}%`}
+                />
+              ))}
             </div>
           </div>
 
           {children}
 
-          <a href="/" className="mt-10 inline-block text-sm text-muted-foreground hover:text-foreground">
-            ← Return to explore
-          </a>
         </main>
       </div>
     </div>
