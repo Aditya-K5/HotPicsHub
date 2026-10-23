@@ -22,7 +22,6 @@ import {
   Compass,
   LogOut,
   Camera,
-  Sparkles,
   Check,
 } from 'lucide-react'
 import { logout } from '@/lib/actions/auth-actions'
@@ -615,15 +614,6 @@ export function ProfileView({
           <form onSubmit={handleSaveProfile} className="flex flex-col gap-6">
             {/* Custom Avatar Section */}
             <div className="flex flex-col gap-4 pb-6 border-b border-border/80">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                  Profile Avatar
-                </label>
-                <p className="text-xs text-muted-foreground">
-                  Upload your own custom image or pick one of the unique avatar styles below.
-                </p>
-              </div>
-
               {/* Avatar Preview & Upload Action */}
               <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-muted/40 border border-border/70">
                 <div className="relative size-20 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl grid place-items-center shadow-md border-2 border-background shrink-0 select-none overflow-hidden">
@@ -682,17 +672,7 @@ export function ProfileView({
               </div>
 
               {/* Unique Avatar Styles (DiceBear) */}
-              <div className="flex flex-col gap-3 pt-1">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <Sparkles className="size-3.5 text-primary" />
-                    Unique Avatar Styles
-                  </label>
-                  <span className="text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full font-medium">
-                    {displayedAvatarStyles.length} of {UNIQUE_AVATAR_STYLES.length} styles
-                  </span>
-                </div>
-
+              <div className="flex flex-col gap-3">
                 {/* Style Filter Tabs */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
                   <button
@@ -753,9 +733,6 @@ export function ProfileView({
                     )
                   })}
                 </div>
-                <p className="text-[11px] text-muted-foreground/80">
-                  Choose from unique styles including Avataaars Neutral, Notionists Neutral, Voxel Bot, Lorelei, Croodles Neutral, and Big Ears.
-                </p>
               </div>
             </div>
 
