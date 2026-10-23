@@ -84,15 +84,15 @@
   "queries-keys": [
     "lib/queries/**"
   ],
+  "test-reputation": [
+    "lib/reputation*",
+    "test/**"
+  ],
   "database": [
     ".tokencap/constitution/schema-invariants*",
     "components/**",
     "lib/actions/model-actions*",
     "scripts/test-tools/recommendation-sql-test*"
-  ],
-  "test-reputation": [
-    "lib/reputation*",
-    "test/**"
   ],
   "components-explore-app": [
     "components/explore-app*",

@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/23/2026, 7:56:30 PM
+Generated: 10/23/2026, 8:16:55 PM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,7 +8,7 @@ Generated: 10/23/2026, 7:56:30 PM
 
 ## Changed Files
 
-_No changed files detected, or Git is unavailable._
+- lib/data/avatar-styles.ts
 
 ## File Relationships
 
@@ -316,7 +316,7 @@ test/search-ranking.test.ts
 
 ## All Scanned Files
 
-Total: 244 JS/TS files scanned.
+Total: 245 JS/TS files scanned.
 
 ### 🛣️ Route (40)
 
@@ -483,7 +483,7 @@ Total: 244 JS/TS files scanned.
 - next.config.mjs
 - postcss.config.mjs
 
-### 📄 Unknown (74)
+### 📄 Unknown (75)
 
 - .github/workflows/sync-pornhub-ranks.yml
 - .tokencap/constitution/api-contracts.yaml
@@ -512,6 +512,7 @@ Total: 244 JS/TS files scanned.
 - lib/cache/store.ts
 - lib/cloudinary.ts
 - lib/constants/admin-templates.ts
+- lib/data/avatar-styles.ts *(changed)*
 - lib/data/gallery-queries.ts
 - lib/data/public-gallery.ts
 - lib/event-buffer.ts

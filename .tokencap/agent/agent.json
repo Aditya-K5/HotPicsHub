@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-23T14:26:31.492Z",
+  "generatedAt": "2026-10-23T14:46:56.562Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -40,16 +40,16 @@
         "centralFile": "page.tsx"
       },
       {
+        "name": "Utilities",
+        "size": 26,
+        "risk": "MEDIUM",
+        "centralFile": "image-actions.ts"
+      },
+      {
         "name": "Unclassified",
         "size": 25,
         "risk": "HIGH",
         "centralFile": "sync-pornhub-ranks.yml"
-      },
-      {
-        "name": "Utilities",
-        "size": 25,
-        "risk": "LOW",
-        "centralFile": "image-actions.ts"
       },
       {
         "name": "API",
@@ -233,6 +233,18 @@
         "lib/queries/keys.ts"
       ],
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
+    },
+    {
+      "cluster": "Utilities",
+      "level": "MEDIUM",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/data/avatar-styles.ts"
+      ],
+      "reason": "Utilities contains 26 modules with elevated risk."
     },
     {
       "cluster": "Test (reputation)",

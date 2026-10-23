@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-23T14:26:31.501Z",
+  "generatedAt": "2026-10-23T14:46:56.576Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -15,8 +15,8 @@
     "test-(env)",
     "cache-(logger)",
     "queries-(keys)",
-    "database",
     "test-(reputation)",
+    "database",
     "components-(explore-app)",
     "ui-(cld-image)",
     "actions-(auth-actions)",
@@ -193,15 +193,15 @@
     "queries-keys": [
       "lib/queries/**"
     ],
+    "test-reputation": [
+      "lib/reputation*",
+      "test/**"
+    ],
     "database": [
       ".tokencap/constitution/schema-invariants*",
       "components/**",
       "lib/actions/model-actions*",
       "scripts/test-tools/recommendation-sql-test*"
-    ],
-    "test-reputation": [
-      "lib/reputation*",
-      "test/**"
     ],
     "components-explore-app": [
       "components/explore-app*",
@@ -289,14 +289,6 @@
       "rules.md",
       "risk-map.md",
       "review-rules.md"
-    ],
-    "unclassified:-.tokencap/constitution": [
-      "architecture.md",
-      "rules.md"
-    ],
-    "database": [
-      "architecture.md",
-      "rules.md"
     ],
     "test-(reputation)": [
       "architecture.md",

@@ -1,25 +1,25 @@
 {
   "baseline": {
-    "tokens": 520058,
-    "dollars": 1.300145
+    "tokens": 521581,
+    "dollars": 1.303952
   },
   "actual": {
-    "tokens": 63865,
-    "dollars": 0.159663
+    "tokens": 64947,
+    "dollars": 0.162368
   },
   "savings": {
-    "tokens": 456193,
-    "dollars": 1.140482,
-    "percent": 87.7
+    "tokens": 456634,
+    "dollars": 1.141584,
+    "percent": 87.5
   },
-  "generatedAt": "2026-10-23T14:26:29.624Z",
+  "generatedAt": "2026-10-23T14:46:54.659Z",
   "profile": "balanced",
   "stats": {
     "version": 2,
-    "runCount": 19,
-    "totalTokensSaved": 6734802,
-    "lastBuildSavings": 456193,
-    "lastBuildAt": "2026-10-23T14:26:29.624Z",
+    "runCount": 20,
+    "totalTokensSaved": 7191436,
+    "lastBuildSavings": 456634,
+    "lastBuildAt": "2026-10-23T14:46:54.659Z",
     "notifiedMilestones": [
       50000,
       100000,
@@ -55,13 +55,15 @@
       6000000,
       6200000,
       6400000,
-      6600000
+      6600000,
+      6800000,
+      7000000
     ],
     "newMilestones": [
-      6400000,
-      6600000
+      6800000,
+      7000000
     ],
-    "notice": "TokenCap has saved 6,734,802 context tokens across 19 builds.",
+    "notice": "TokenCap has saved 7,191,436 context tokens across 20 builds.",
     "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
     "tokenizerProfile": "tokencap-estimate-v1",
     "runs": [
@@ -233,6 +235,15 @@
         "baselineTokens": 520058,
         "snapshotTokens": 63865,
         "savedTokens": 456193,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-23T14:46:54.659Z",
+        "profile": "balanced",
+        "baselineTokens": 521581,
+        "snapshotTokens": 64947,
+        "savedTokens": 456634,
         "tokenizerProfile": "tokencap-estimate-v1",
         "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
       }

@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-23T14:26:37.703Z",
+  "generatedAt": "2026-10-23T14:47:02.953Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -281,6 +281,41 @@
       "usedBy": []
     },
     {
+      "name": "Utilities",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/data/avatar-styles.ts",
+        "lib/data/gallery-queries.ts",
+        "lib/data/public-gallery.ts",
+        "lib/event-buffer.ts",
+        "lib/hooks/use-column-count.ts",
+        "lib/hooks/use-dwell-tracker.ts",
+        "lib/hooks/use-favorite-counts.ts",
+        "lib/normalize.ts",
+        "lib/recommendation/diversity.ts",
+        "lib/recommendation/feed-merge.ts",
+        "lib/recommendation/personalized-feed.ts",
+        "lib/recommendation/types.ts",
+        "lib/search-history.ts",
+        "lib/seo/image-seo.ts",
+        "lib/seo/indexnow.ts",
+        "lib/services/search-personalization.ts",
+        "lib/services/search-ranking.ts",
+        "lib/supabase/client.ts",
+        "lib/supabase/public.ts",
+        "lib/supabase/server.ts",
+        "lib/supabase/unwrap.ts",
+        "lib/utils/parse-profile-description.ts"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/actions/image-actions.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
       "name": "Test (reputation)",
       "files": [
         "lib/reputation.ts",
@@ -345,40 +380,6 @@
       ],
       "risk": "LOW",
       "centralFile": "lib/actions/auth-actions.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Utilities",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/gallery-queries.ts",
-        "lib/data/public-gallery.ts",
-        "lib/event-buffer.ts",
-        "lib/hooks/use-column-count.ts",
-        "lib/hooks/use-dwell-tracker.ts",
-        "lib/hooks/use-favorite-counts.ts",
-        "lib/normalize.ts",
-        "lib/recommendation/diversity.ts",
-        "lib/recommendation/feed-merge.ts",
-        "lib/recommendation/personalized-feed.ts",
-        "lib/recommendation/types.ts",
-        "lib/search-history.ts",
-        "lib/seo/image-seo.ts",
-        "lib/seo/indexnow.ts",
-        "lib/services/search-personalization.ts",
-        "lib/services/search-ranking.ts",
-        "lib/supabase/client.ts",
-        "lib/supabase/public.ts",
-        "lib/supabase/server.ts",
-        "lib/supabase/unwrap.ts",
-        "lib/utils/parse-profile-description.ts"
-      ],
-      "risk": "LOW",
-      "centralFile": "lib/actions/image-actions.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -549,6 +550,18 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
+      "cluster": "Utilities",
+      "level": "MEDIUM",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/data/avatar-styles.ts"
+      ],
+      "reason": "Utilities contains 26 modules with elevated risk."
+    },
+    {
       "cluster": "Test (reputation)",
       "level": "MEDIUM",
       "files": [
@@ -677,8 +690,8 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 25,
-    "riskLevel": "CRITICAL",
+    "filesChanged": 24,
+    "riskLevel": "HIGH",
     "featuresAdded": [],
     "featuresModified": [
       "Authentication System",
@@ -687,7 +700,8 @@
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
-      "Authentication System"
+      "Authentication System",
+      "Application Logic: Avatar Styles"
     ]
   },
   "rules": [
