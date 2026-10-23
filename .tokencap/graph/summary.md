@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/23/2026, 7:13:57 PM
+Generated: 10/23/2026, 7:56:30 PM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,11 +8,7 @@ Generated: 10/23/2026, 7:13:57 PM
 
 ## Changed Files
 
-- .tokencap/constitution/api-contracts.yaml
-- .tokencap/constitution/constitution.yaml
-- .tokencap/constitution/schema-invariants.yaml
-- app/(public)/profile/page.tsx
-- components/profile-view.tsx
+_No changed files detected, or Git is unavailable._
 
 ## File Relationships
 
@@ -188,7 +184,7 @@ test/search-ranking.test.ts
 - app/(public)/photo/[id]/page.tsx — route
 - app/(public)/pornstar/page.tsx — route
 - app/(public)/privacy/page.tsx — route
-- app/(public)/profile/page.tsx — route *(changed)*
+- app/(public)/profile/page.tsx — route
 - app/(public)/register/page.tsx — route
 - app/(public)/tags/[slug]/page.tsx — route
 - app/(public)/tags/page.tsx — route
@@ -289,7 +285,7 @@ test/search-ranking.test.ts
 - components/photo-share-button.tsx — component
 - components/pinch-zoom-image.tsx — component
 - components/profile-about-card.tsx — component
-- components/profile-view.tsx — component *(changed)*
+- components/profile-view.tsx — component
 - components/providers/query-provider.tsx — component
 - components/seo/breadcrumbs.tsx — component
 - components/seo/faq-section.tsx — component
@@ -342,7 +338,7 @@ Total: 244 JS/TS files scanned.
 - app/(public)/photo/[id]/page.tsx
 - app/(public)/pornstar/page.tsx
 - app/(public)/privacy/page.tsx
-- app/(public)/profile/page.tsx *(changed)*
+- app/(public)/profile/page.tsx
 - app/(public)/register/page.tsx
 - app/(public)/tags/[slug]/page.tsx
 - app/(public)/tags/page.tsx
@@ -449,7 +445,7 @@ Total: 244 JS/TS files scanned.
 - components/photo-share-button.tsx
 - components/pinch-zoom-image.tsx
 - components/profile-about-card.tsx
-- components/profile-view.tsx *(changed)*
+- components/profile-view.tsx
 - components/providers/query-provider.tsx
 - components/seo/breadcrumbs.tsx
 - components/seo/faq-section.tsx
@@ -490,9 +486,9 @@ Total: 244 JS/TS files scanned.
 ### 📄 Unknown (74)
 
 - .github/workflows/sync-pornhub-ranks.yml
-- .tokencap/constitution/api-contracts.yaml *(changed)*
-- .tokencap/constitution/constitution.yaml *(changed)*
-- .tokencap/constitution/schema-invariants.yaml *(changed)*
+- .tokencap/constitution/api-contracts.yaml
+- .tokencap/constitution/constitution.yaml
+- .tokencap/constitution/schema-invariants.yaml
 - app/manifest.ts
 - app/robots.ts
 - app/sitemap.ts

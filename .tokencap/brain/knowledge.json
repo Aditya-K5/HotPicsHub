@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-23T13:44:02.667Z",
+  "generatedAt": "2026-10-23T14:26:37.703Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -281,6 +281,20 @@
       "usedBy": []
     },
     {
+      "name": "Test (reputation)",
+      "files": [
+        "lib/reputation.ts",
+        "test/leaderboard.test.ts",
+        "test/reputation-ranking.test.ts"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/reputation.ts",
+      "dependsOn": [
+        "Test (env)"
+      ],
+      "usedBy": []
+    },
+    {
       "name": "Database",
       "files": [
         ".tokencap/constitution/schema-invariants.yaml",
@@ -295,23 +309,9 @@
         "lib/actions/model-actions.ts",
         "scripts/test-tools/recommendation-sql-test.mjs"
       ],
-      "risk": "MEDIUM",
+      "risk": "LOW",
       "centralFile": ".tokencap/constitution/schema-invariants.yaml",
       "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Test (reputation)",
-      "files": [
-        "lib/reputation.ts",
-        "test/leaderboard.test.ts",
-        "test/reputation-ranking.test.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/reputation.ts",
-      "dependsOn": [
-        "Test (env)"
-      ],
       "usedBy": []
     },
     {
@@ -549,27 +549,6 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Unclassified: .tokencap/constitution",
-      "level": "MEDIUM",
-      "files": [
-        ".tokencap/constitution/api-contracts.yaml",
-        ".tokencap/constitution/constitution.yaml"
-      ],
-      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
-    },
-    {
-      "cluster": "Database",
-      "level": "MEDIUM",
-      "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx"
-      ],
-      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
-    },
-    {
       "cluster": "Test (reputation)",
       "level": "MEDIUM",
       "files": [
@@ -698,22 +677,17 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 35,
+    "filesChanged": 25,
     "riskLevel": "CRITICAL",
-    "featuresAdded": [
-      "Authentication System: Constitution 2026 10 23"
-    ],
+    "featuresAdded": [],
     "featuresModified": [
       "Authentication System",
-      "Authentication System: Brain",
       "Authentication System",
+      "Authentication System: Constitution 2026 10 23",
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
-      "Authentication System",
-      "Frontend Layer: Page",
-      "Frontend Layer: Profile View",
-      "Configuration: Tsconfig"
+      "Authentication System"
     ]
   },
   "rules": [

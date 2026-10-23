@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-23T13:43:58.008Z",
+  "generatedAt": "2026-10-23T14:26:31.492Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -66,7 +66,7 @@
       {
         "name": "Database",
         "size": 11,
-        "risk": "MEDIUM",
+        "risk": "LOW",
         "centralFile": "schema-invariants.yaml"
       },
       {
@@ -233,27 +233,6 @@
         "lib/queries/keys.ts"
       ],
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
-    },
-    {
-      "cluster": "Unclassified: .tokencap/constitution",
-      "level": "MEDIUM",
-      "files": [
-        ".tokencap/constitution/api-contracts.yaml",
-        ".tokencap/constitution/constitution.yaml"
-      ],
-      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
-    },
-    {
-      "cluster": "Database",
-      "level": "MEDIUM",
-      "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx"
-      ],
-      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
     },
     {
       "cluster": "Test (reputation)",

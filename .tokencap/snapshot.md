@@ -1,4 +1,4 @@
-<!-- TokenCap v1.6 Savings: baseline 514,392 tok → actual 45,613 tok (91.1% saved) -->
+<!-- TokenCap v1.6 Savings: baseline 520,058 tok → actual 63,865 tok (87.7% saved) -->
 # AI ENTRY POINT
 
 This repository has been indexed by TokenCap.
@@ -21,12 +21,12 @@ Do not rediscover the repository from scratch.
 
 | Field | Value |
 | --- | --- |
-| Generated | 2026-10-23T13:43:50.030Z |
+| Generated | 2026-10-23T14:26:23.921Z |
 | Workspace | c:\Users\ap106\Downloads\V0-fixed |
 | Profile | balanced |
-| Selected files | 40 |
-| Source bytes | 219996 |
-| Estimated source tokens | 58150 |
+| Selected files | 70 |
+| Source bytes | 219979 |
+| Estimated source tokens | 56631 |
 
 ## Read First
 
@@ -41,13 +41,13 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 | Field | Value |
 | --- | --- |
-| Read order | .tokencap/agent/START_HERE.md > .tokencap/agent/architecture.md > .tokencap/agent/agent-pack.md > .tokencap/agent/agent.json > .tokencap/agent/context-manifest.json |
-| Primary anchors | .tokencap/agent/START_HERE.md, .tokencap/agent/architecture.md, .tokencap/agent/agent-pack.md |
-| Changed files | 34 |
-| TODO notes | 24 |
-| File budget used | 44% |
+| Read order | .context/decisions/README.md > .tokencap/agent/START_HERE.md > next.config.mjs > package.json > tsconfig.json |
+| Primary anchors | .context/decisions/README.md, .tokencap/agent/START_HERE.md, next.config.mjs |
+| Changed files | 0 |
+| TODO notes | 0 |
+| File budget used | 78% |
 | Source budget used | 100% |
-| Token estimate | 58150 |
+| Token estimate | 56631 |
 | Contents mode | enabled |
 
 ## Handoff Guidelines
@@ -66,52 +66,19 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 Recent commits:
 ```text
+8e97974 The secondary counter on the right (3 photos liked / X photos saved) has been removed from components/profile-view.tsx , leaving just the clean Liked Photos and Saved Photos toggle pills.
+c6ec845 The "My Activity" card and header text have been removed from the profile activity section, keeping only the clean Liked Photos and Saved Photos toggle with refined UI/UX spacing.
+d71a30d Enter key handling has been implemented for the admin tag sections:
+7f3f6af In the user upload flow, Description has been redefined to Tags with Enter key and mobile support: 1. Tag Input & Chip System in 2. Backend Tag Resolution & Creation in 3. Server-side Tag Hydration in
+40a6e0a The stats cards and level progress bar section have been removed, and the UI/UX layout has been refined in components/profile-view.tsx
+930f7d4 feat: add TokenCap constitution and agent governance configuration files
 b83f3e6 The floating dropdown window on the user profile icon has been removed and now directly navigates to the /profile page.
 f7af769 The Saved and Upload navigation items have been removed from the sidebar in components/sidebar.tsx
-b542d8b The fake views counter (👁 24M, 👁 2100M) has been removed from the pornstar cards on the /pornstar page
-7c5d605 The total image count display (X images text) next to the Surprise me button has been removed from explore-app.tsx
-9737642 Summary of Fixes & Refinements : 1. Unified Navigation 2. Executive Overview Dashboard 3. Single Image Uploader 4. Taxonomy & Tags Refinements 5. Sub-page Consistency
-372798f feat: add administration panels and public pages for celebrities, creators, models, and categories
-70456e2 All contact references across the entire site have been updated to use exclusively hotpicshub@proton.me
-318f9cd What Was Created & Configured: 1. Terms of Service 2. Privacy Policy 3. DMCA Copyright & Content Takedown 4. 18 U.S.C. § 2257 Record-Keeping Compliance 5. Contact Us & Support Cente 6. Unified Legal Page Shell 7. Site Footer Integration
 ```
 
 Status:
 ```text
- M .tokencap/agent/START_HERE.md
- M .tokencap/agent/agent-pack.md
- M .tokencap/agent/agent.json
- M .tokencap/agent/architecture.md
- M .tokencap/agent/context-manifest.json
- M .tokencap/agent/model-instructions.md
- M .tokencap/agent/review-rules.md
- M .tokencap/agent/risk-map.md
- M .tokencap/agent/rules.md
- M .tokencap/agent/skills.md
- M .tokencap/agent/tech-stack.md
- M .tokencap/brain/brain-index.json
- M .tokencap/brain/knowledge.json
- M .tokencap/constitution/api-contracts.yaml
- M .tokencap/constitution/compliance-rules.md
- M .tokencap/constitution/constitution-graph.html
- M .tokencap/constitution/constitution.json
- M .tokencap/constitution/constitution.md
- M .tokencap/constitution/constitution.yaml
- M .tokencap/constitution/critical-flows.md
- M .tokencap/constitution/public-contracts.md
- M .tokencap/constitution/schema-invariants.yaml
- M .tokencap/constitution/security-boundaries.md
- M .tokencap/debug/notes.md
- M .tokencap/graph/summary.md
- M .tokencap/memory/current.md
- M .tokencap/memory/dev-notes.md
- M .tokencap/savings.json
- M .tokencap/snapshot.md
- M .tokencap/stats.json
- M app/(public)/profile/page.tsx
- M components/profile-view.tsx
- M tsconfig.tsbuildinfo
-?? .tokencap/constitution/constitution-history/constitution-2026-10-23.json
+clean or unavailable
 ```
 
 ## Project Map
@@ -344,263 +311,130 @@ app/(public)/videos/page.tsx
 
 | File | Bytes | Score | Why |
 | --- | ---: | ---: | --- |
-| .tokencap/agent/START_HERE.md | 1242 | 225 | changed, project-metadata, high-signal-doc |
-| .tokencap/agent/architecture.md | 1066 | 155 | changed, high-signal-doc |
-| .tokencap/agent/agent-pack.md | 6833 | 120 | changed |
-| .tokencap/agent/agent.json | 11912 | 120 | changed |
-| .tokencap/agent/context-manifest.json | 6848 | 120 | changed |
-| .tokencap/agent/model-instructions.md | 2471 | 120 | changed |
-| .tokencap/agent/review-rules.md | 4112 | 120 | changed |
-| .tokencap/agent/risk-map.md | 2475 | 120 | changed |
-| .tokencap/agent/rules.md | 2128 | 120 | changed |
-| .tokencap/agent/skills.md | 2067 | 120 | changed |
-| .tokencap/agent/tech-stack.md | 537 | 120 | changed |
-| .tokencap/brain/brain-index.json | 9335 | 120 | changed |
-| .tokencap/constitution/api-contracts.yaml | 4823 | 120 | changed |
-| .tokencap/constitution/compliance-rules.md | 1506 | 120 | changed |
-| .tokencap/constitution/critical-flows.md | 928 | 120 | changed |
-| .tokencap/constitution/public-contracts.md | 8359 | 120 | changed |
-| .tokencap/constitution/schema-invariants.yaml | 649 | 120 | changed |
-| .tokencap/constitution/security-boundaries.md | 1237 | 120 | changed |
-| .tokencap/debug/notes.md | 499 | 120 | changed |
-| .tokencap/memory/current.md | 6765 | 120 | changed |
-| .tokencap/memory/dev-notes.md | 8263 | 120 | changed |
-| .tokencap/savings.json | 7396 | 120 | changed |
-| .tokencap/stats.json | 6692 | 120 | changed |
-| app/(public)/profile/page.tsx | 2615 | 120 | changed |
-| .tokencap/brain/knowledge.json | 23438 | 119 | changed |
-| .tokencap/constitution/constitution.md | 21543 | 119 | changed |
-| .tokencap/constitution/constitution.yaml | 22233 | 119 | changed |
-| .tokencap/graph/summary.md | 17539 | 119 | changed |
-| .tokencap/constitution/constitution-history/constitution-2026-10-23.json | 28541 | 118 | changed |
 | .context/decisions/README.md | 434 | 105 | project-metadata, high-signal-doc |
+| .tokencap/agent/START_HERE.md | 1242 | 105 | project-metadata, high-signal-doc |
 | next.config.mjs | 2181 | 70 | project-metadata |
 | package.json | 1261 | 70 | project-metadata |
 | tsconfig.json | 680 | 70 | project-metadata |
+| .context/architecture.md | 3051 | 35 | high-signal-doc |
+| .tokencap/agent/architecture.md | 1072 | 35 | high-signal-doc |
+| .tokencap/constitution/architecture-laws.md | 1638 | 35 | high-signal-doc |
 | .vercel/README.txt | 520 | 35 | high-signal-doc |
+| scratch/test-mobile-ux.ts | 2290 | 18 | test |
+| scripts/test-all-scrolling.ts | 8366 | 18 | test |
+| scripts/test-alt-text.ts | 5766 | 18 | test |
+| scripts/test-pinch-zoom.ts | 9157 | 18 | test |
+| scripts/test-tools/check-users.ts | 2472 | 18 | test |
+| scripts/test-tools/feed-merge-test.mjs | 7080 | 18 | test |
+| scripts/test-tools/guest-recommendation-test.mjs | 5375 | 18 | test |
+| scripts/test-tools/recommendation-sql-test.mjs | 2110 | 18 | test |
+| scripts/test-tools/recommendation-test.mjs | 5358 | 18 | test |
 | scripts/test-tools/search-logic-test.mjs | 0 | 18 | test |
+| test/admin-invalidation-wiring.test.ts | 4462 | 18 | test |
+| test/auth-flow.test.ts | 1434 | 18 | test |
+| test/cache-invalidation.test.ts | 3318 | 18 | test |
+| test/cache-keys.test.ts | 4865 | 18 | test |
+| test/cache-policy.test.ts | 3491 | 18 | test |
+| test/cache-store.test.ts | 8091 | 18 | test |
+| test/comment-actions.test.ts | 3168 | 18 | test |
+| test/gallery-sort-randomization.test.ts | 7624 | 18 | test |
+| test/guest-viewer-modal.test.ts | 4053 | 18 | test |
+| test/lcp-image-optimization.test.ts | 2724 | 18 | test |
+| test/leaderboard.test.ts | 1956 | 18 | test |
+| test/likes-dislikes-views.test.ts | 3364 | 18 | test |
+| test/profile-activity.test.ts | 3665 | 18 | test |
+| test/rate-limit-and-counters.test.ts | 4744 | 18 | test |
+| test/react-query.test.ts | 2172 | 18 | test |
+| test/redis-failure-observability.test.ts | 2275 | 18 | test |
+| test/reputation-ranking.test.ts | 3193 | 18 | test |
+| test/search-ranking.test.ts | 4377 | 18 | test |
+| .agents/rules/context-curation.md | 1021 | 0 | context |
+| .agents/rules/ponytail.md | 2525 | 0 | context |
+| .context/api-patterns.md | 3547 | 0 | context |
+| .context/caching.md | 2189 | 0 | context |
+| .context/conventions.md | 3003 | 0 | context |
+| .context/database.md | 2364 | 0 | context |
+| .context/gotchas.md | 3896 | 0 | context |
+| .context/security.md | 2069 | 0 | context |
 | .cursor/mcp.json | 220 | 0 | context |
+| .github/workflows/sync-pornhub-ranks.yml | 1647 | 0 | context |
+| .tokencap/agent/agent-pack.md | 6833 | 0 | context |
+| .tokencap/agent/allowed-context.json | 3551 | 0 | context |
+| .tokencap/agent/context-manifest.json | 7912 | 0 | context |
 | .tokencap/agent/detail/index.md | 463 | 0 | context |
+| .tokencap/agent/model-instructions.md | 2481 | 0 | context |
+| .tokencap/agent/review-rules.md | 4112 | 0 | context |
+| .tokencap/agent/risk-map.md | 3080 | 0 | context |
+| .tokencap/agent/rules.md | 2128 | 0 | context |
+| .tokencap/agent/skills.md | 2067 | 0 | context |
+| .tokencap/agent/tech-stack.md | 537 | 0 | context |
+| .tokencap/brain/brain-index.json | 9335 | 0 | context |
+| .tokencap/constitution/api-contracts.yaml | 4823 | 0 | context |
+| .tokencap/constitution/compliance-rules.md | 2121 | 0 | context |
+| .tokencap/constitution/critical-flows.md | 928 | 0 | context |
+| .tokencap/constitution/public-contracts.md | 8359 | 0 | context |
+| .tokencap/constitution/schema-invariants.yaml | 649 | 0 | context |
+| .tokencap/constitution/security-boundaries.md | 1237 | 0 | context |
+| .tokencap/debug/notes.md | 499 | 0 | context |
+| .tokencap/stats.json | 7047 | 0 | context |
 | .vercel/project.json | 120 | 0 | context |
+| .vscode/settings.json | 122 | 0 | context |
 | public/3e25a933780c41c1b84ffa40e20ff6f2.txt | 32 | 0 | context |
 | public/45243ed2d3724744a0417a0c31bd4f04.txt | 33 | 0 | context |
 
 ## Changed Files
 
--  M .tokencap/agent/START_HERE.md
--  M .tokencap/agent/agent-pack.md
--  M .tokencap/agent/agent.json
--  M .tokencap/agent/architecture.md
--  M .tokencap/agent/context-manifest.json
--  M .tokencap/agent/model-instructions.md
--  M .tokencap/agent/review-rules.md
--  M .tokencap/agent/risk-map.md
--  M .tokencap/agent/rules.md
--  M .tokencap/agent/skills.md
--  M .tokencap/agent/tech-stack.md
--  M .tokencap/brain/brain-index.json
--  M .tokencap/brain/knowledge.json
--  M .tokencap/constitution/api-contracts.yaml
--  M .tokencap/constitution/compliance-rules.md
--  M .tokencap/constitution/constitution-graph.html
--  M .tokencap/constitution/constitution.json
--  M .tokencap/constitution/constitution.md
--  M .tokencap/constitution/constitution.yaml
--  M .tokencap/constitution/critical-flows.md
--  M .tokencap/constitution/public-contracts.md
--  M .tokencap/constitution/schema-invariants.yaml
--  M .tokencap/constitution/security-boundaries.md
--  M .tokencap/debug/notes.md
--  M .tokencap/graph/summary.md
--  M .tokencap/memory/current.md
--  M .tokencap/memory/dev-notes.md
--  M .tokencap/savings.json
--  M .tokencap/snapshot.md
--  M .tokencap/stats.json
--  M app/(public)/profile/page.tsx
--  M components/profile-view.tsx
--  M tsconfig.tsbuildinfo
-- ?? .tokencap/constitution/constitution-history/constitution-2026-10-23.json
+No Git changes found, or this is not a Git repository.
 
 ## Git Diff Snippets
 
-### Unstaged Changes Diff
-
-```diff
-// … lines 1–35
-diff --git a/.tokencap/agent/START_HERE.md b/.tokencap/agent/START_HERE.md
-index 40a44e0..5246f6e 100644
---- a/.tokencap/agent/START_HERE.md
-+++ b/.tokencap/agent/START_HERE.md
-@@ -1,6 +1,6 @@
- # START HERE - my-project
- 
--> Generated by TokenCap - 2026-10-10T16:06:42.787Z
-+> Generated by TokenCap - 2026-10-23T13:40:33.674Z
- 
- Project type: Next.js + React + TypeScript
- Architecture: Modular
-diff --git a/.tokencap/agent/agent-pack.md b/.tokencap/agent/agent-pack.md
-index 7a35866..f72b424 100644
---- a/.tokencap/agent/agent-pack.md
-+++ b/.tokencap/agent/agent-pack.md
-@@ -4,7 +4,7 @@
- > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
- > to give the AI agent full project intelligence before it touches any code.
- 
--**Generated:** 2026-10-10T16:06:42.784Z
-+**Generated:** 2026-10-23T13:40:33.665Z
- **Project:** my-project
- **Type:** Next.js
- 
-@@ -25,7 +25,7 @@
- Modular
- ```
- 
--No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Utilities, Unclassified, API, Database.
-+No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Unclassified, Utilities, API, Test (env).
- 
- ---
- 
-@@ -63,12 +63,12 @@ No end-to-end layered dependency chain was verified from the import graph; treat
-// … lines 3345–3350
--- }
---@@ -100,9 +100,9 @@ export default async function CelebrityDirectoryPage() {
---   return (
---     <>
---       <JsonLd data={jsonLd} />
----      <ExploreApp 
-// … lines 3401–3406
---    const second = new URLSearchParams('limit=20&category=curvy&page=1')
---    const toFilters = (params: URLSearchParams) => ({
---      page: params.get('page'),
---      category: params.get('category'),
---      limit: params.get('limit'),
---    })
-// … lines 3450–3455
--               <span className="font-semibold text-foreground block mb-1">Content Notice</span>
--@@ -214,7 +214,7 @@ export function Footer() {
--         {/* Bottom Bar */}
--         <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
--           <div className="flex flex-wrap items-center gap-3">
---            <p>© {new Date().getFullYear()} HotPicsHub. Free Porn Pics &amp; Sex Photos. All rights reserved.</p>
-// … lines 3702–3707
-+
-+export function ProfileView({
-+  profile,
-+  initialUploads,
-+  initialLikedImages = [],
-+  initialSavedImages = [],
-// … lines 3989–3994
-+  },
-+  async redirects() {
-+    return [
-+      {
-+        source: '/models',
-+        destination: '/pornstar',
-// … lines 5338–5343
--### .tokencap/agent/review-rules.md
-+async function run() {
-+  console.log('=== Starting Alt Text SEO Ranking Test ===')
- 
--| Field | Value |
--| --- | --- |
-// … lines 5973–5978
--### [HIGH] Unclassified: app/(public)/models/[slug]
-+function positionsOf(output, recs) {
-+  const wanted = new Set(recs.map((r) => r.id))
-+  return output.map((img, i) => (wanted.has(img.id) ? i : -1)).filter((i) => i >= 0)
-+}
- 
-// … lines 7206–7211
--## Languages
-+function makeStore(redis: FakeRedis | null) {
-+  return createCacheStore({
-+    getClient: () => redis,
-+    namespace: 'gallery:v1',
-+  })
-// … lines 8454–8459
-+    // Step 2: Navigate to next image
-+    function navigate(newIdx: number) {
-+      viewerIndex = newIdx
-+      const active = viewerImages[newIdx]
-+      if (active) viewerImageId = active.id
-+    }
-// … lines 9406–9411
-+  test('tab resolution falls back cleanly to default tabs', () => {
-+    function resolveTabs(tabParam?: string, subParam?: string) {
-+      const tab = tabParam === 'activity' || tabParam === 'settings' ? tabParam : 'uploads'
-+      const sub = subParam === 'saved' ? 'saved' : 'liked'
-+      return { tab, sub }
-+    }
-// … lines 10856–10861
-       "TypeScript"
-@@ -3767,232 +5681,127 @@ export function Footer() {
-       "React"
-     ],
-     "databases": [],
--/* ↑ block repeated 3× (3 lines folded to 1) */
-// … lines 11253–11258
-     {
-@@ -4135,10 +5960,15 @@ export function Footer() {
-         "lib/cache/logger.ts",
-/* ↑ block repeated 3× (3 lines folded to 1) */
--/* ↑ block repeated 3× (9 lines folded to 3) */
-+        "lib/cache/policy.ts",
-// … lines 13209–13214
-                 <Link
-@@ -364,7 +336,7 @@ export function ProfileView({
-                     className: 'rounded-xl h-9 bg-primary text-primary-foreground font-semibold flex items-center justify-center',
-                   })}
-                 >
--                  <Upload className="size-4 mr-1.5" /> Upload Now
-
-_Not shown (ask if needed): run, RootLayout, ProfileView, positionsOf, closeViewer, verifyAdminUser, rewrites, CreatorDetailLoading, HomeLoading, ExploreApp, ProfilePage, ProfileViewProps, handleUnlike, handleUnsave, handleDelete … and 31 more._
-```
+No diff available, or Git is unavailable.
 
 ## TODO / FIXME / HACK Notes
 
-- .tokencap/memory/current.md:24 - .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/cur
-- .tokencap/memory/current.md:25 - .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/cur
-- .tokencap/memory/current.md:26 - .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/cur
-- .tokencap/memory/current.md:27 - .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/cur
-- .tokencap/memory/current.md:28 - .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/cur
-- .tokencap/memory/current.md:29 - .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/cur
-- .tokencap/memory/current.md:30 - .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/cur
-- .tokencap/memory/current.md:31 - .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/cur
-- .tokencap/memory/current.md:32 - .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/cur
-- .tokencap/memory/current.md:33 - .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/cur
-- .tokencap/memory/current.md:34 - .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/cur
-- .tokencap/memory/current.md:35 - .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:27 - .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:28 - .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:29 - .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:30 - .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:31 - .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:32 - .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:33 - .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:34 - .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:35 - .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:36 - .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:37 - .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:38 - .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/cur
+No TODO/FIXME/HACK notes found in selected files.
 
 ## Selected File Context
+
+### .context/decisions/README.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 434 |
+| Score | 105 |
+| Why | project-metadata, high-signal-doc |
+| Status | Full content |
+
+
+```markdown
+# Architectural Decisions Log
+
+This directory stores concise records of key architectural decisions made across the codebase.
+
+## Format
+Keep entries to **2–3 concise lines** to keep context lean and actionable:
+
+```markdown
+### [YYYY-MM-DD] Decision Title
+- **Context/Problem**: Brief description of the architectural dilemma or requirement.
+- **Decision & Rationale**: What was chosen, why, and any trade-offs or constraints.
+```
+```
 
 ### .tokencap/agent/START_HERE.md
 
 | Field | Value |
 | --- | --- |
 | Bytes | 1242 |
-| Score | 225 |
-| Why | changed, project-metadata, high-signal-doc |
+| Score | 105 |
+| Why | project-metadata, high-signal-doc |
 | Status | Full content |
 
 
 ```markdown
 # START HERE - my-project
 
-> Generated by TokenCap - 2026-10-23T13:40:33.674Z
+> Generated by TokenCap - 2026-10-23T13:43:58.013Z
 
 Project type: Next.js + React + TypeScript
 Architecture: Modular
@@ -639,20 +473,298 @@ Architecture: Modular
 Do not scan the repository broadly unless the generated context and MCP results are insufficient.
 ```
 
+### next.config.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2181 |
+| Score | 70 |
+| Why | project-metadata |
+| Status | Full content |
+
+
+```mjs
+/** @type {import('next').NextConfig} */
+
+// Fail fast at build time when required environment variables are missing.
+// NEXT_PUBLIC_* values are inlined into the bundle during the build, so a
+// missing value here would otherwise surface later as a runtime 500
+// ("Your project's URL and Key are required to create a Supabase client!")
+// on every request that passes through the proxy.
+const REQUIRED_ENV_VARS = [
+  'NEXT_PUBLIC_SUPABASE_URL',
+  'NEXT_PUBLIC_SUPABASE_ANON_KEY',
+]
+
+const missingRequired = REQUIRED_ENV_VARS.filter((name) => !process.env[name])
+if (missingRequired.length > 0) {
+  throw new Error(
+    `Missing required environment variables: ${missingRequired.join(', ')}\n` +
+      'Set them in .env.local for local development, or in your Vercel project\n' +
+      'under Settings → Environment Variables, then redeploy.',
+  )
+}
+
+// Admin/upload features break silently without these — warn but don't block
+// the build, since the public site works without them.
+const ADMIN_ENV_VARS = [
+  'SUPABASE_SERVICE_ROLE_KEY',
+  'CLOUDINARY_CLOUD_NAME',
+  'CLOUDINARY_API_KEY',
+  'CLOUDINARY_API_SECRET',
+  'ADMIN_USER_ID',
+]
+const missingAdmin = ADMIN_ENV_VARS.filter((name) => !process.env[name])
+if (missingAdmin.length > 0) {
+  console.warn(
+    `[next.config] Warning: admin/upload env vars missing: ${missingAdmin.join(', ')}\n` +
+      'Public pages will work, but /admin uploads and the service-role client will not.',
+  )
+}
+
+const nextConfig = {
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '15mb',
+    },
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.supabase.co',
+      },
+    ],
+  },
+  async redirects() {
+    return [
+      {
+        source: '/models',
+        destination: '/pornstar',
+        permanent: true,
+      },
+      {
+        source: '/pornstars',
+        destination: '/pornstar',
+        permanent: true,
+      },
+    ]
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/pornstar/:slug',
+        destination: '/models/:slug',
+      },
+    ]
+  },
+}
+
+export default nextConfig
+```
+
+### package.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1261 |
+| Score | 70 |
+| Why | project-metadata |
+| Status | Full content |
+
+
+```json
+{
+  "name": "my-project",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "sync:ranks": "tsx scripts/sync-pornhub-ranks.ts",
+    "sync:ranks:daemon": "tsx scripts/cron-weekly-sync.ts",
+    "diagnose:masonry": "tsx scripts/diagnose-masonry.ts"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.5.0",
+    "@supabase/ssr": "^0.12.6",
+    "@supabase/supabase-js": "^2.115.0",
+    "@tanstack/react-query": "^5.103.1",
+    "@upstash/redis": "^1.39.0",
+    "@vercel/analytics": "1.6.1",
+    "@vercel/speed-insights": "^2.0.0",
+    "class-variance-authority": "^0.7.1",
+    "cloudinary": "^2.11.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.16.0",
+    "next": "16.3.3",
+    "next-cloudinary": "^6.19.2",
+    "react": "^19",
+    "react-dom": "^19",
+    "server-only": "^0.0.1",
+    "shadcn": "^4.11.0",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.3.1",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright": "^1.63.0",
+    "postcss": "^8.5",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.13",
+    "typescript": "5.7.3"
+  }
+}
+```
+
+### tsconfig.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 680 |
+| Score | 70 |
+| Why | project-metadata |
+| Status | Full content |
+
+
+```json
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "target": "ES6",
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}
+```
+
+### .context/architecture.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3051 |
+| Score | 35 |
+| Why | high-signal-doc |
+| Status | Full content |
+
+
+```markdown
+# Architecture Overview
+
+## 1. High-Level Architecture
+This application (GoonerHub) is a high-performance media browsing and community platform built on the **Next.js 16 App Router** (React 19) runtime.
+
+```mermaid
+flowchart TD
+    Client["Client Browser (React 19 / Next.js SPA)"] --> Proxy["proxy.ts (Auth Refresh & Admin Route Guard)"]
+    
+    Proxy --> Handlers{"Handler Layer"}
+    
+    subgraph Handlers ["Application & API Layer"]
+        RouteHandlers["Route Handlers (app/api/*)"]
+        ServerActions["Server Actions (lib/actions/*)"]
+    end
+    
+    subgraph DataServices ["Data & Storage Layer"]
+        RedisCache[("Upstash Redis (Cache-Aside Layer)")]
+        Postgres[("Supabase PostgreSQL (Source of Truth)")]
+        Cloudinary[("Cloudinary (Media CDN & Image Storage)")]
+    end
+    
+    RouteHandlers --> RedisCache
+    RouteHandlers --> Postgres
+    RouteHandlers --> Cloudinary
+    
+    ServerActions --> Postgres
+    ServerActions --> Cloudinary
+    ServerActions --> RedisCache
+```
+
+---
+
+## 2. Core Infrastructure Components
+
+| Layer | Technology | Primary Responsibility |
+| :--- | :--- | :--- |
+| **Frontend UI** | Next.js 16, React 19, Tailwind CSS v4, Base UI / Radix | Responsive media grid, virtualized feeds, infinite scroll, client caching |
+| **App Routing & Gateway** | `proxy.ts` | Session refreshing, route protection, admin RBAC validation |
+| **Data Storage / Auth** | Supabase (PostgreSQL 15+, Auth, Realtime) | Relational source of truth, RLS security policies, stored procedures (RPC), triggers |
+| **Server-Side Cache** | Upstash Redis | Sub-millisecond cache-aside caching for public feeds, category listings, and ranking models |
+| **Media Pipeline & CDN** | Cloudinary & `next-cloudinary` | High-res image hosting, automated responsive delivery, WebP/AVIF transformations |
+
+---
+
+## 3. Execution Patterns: Route Handlers vs. Server Actions
+
+| Pattern | Location | Protocol | Key Use Cases |
+| :--- | :--- | :--- | :--- |
+| **Route Handlers** | `app/api/*` | Standard REST HTTP | Public image feeds (`/api/images`), search suggestions, bulk uploads (supporting progress bars), cron tasks |
+| **Server Actions** | `lib/actions/*` | RPC over POST | User profile mutations, auth actions, favorite toggles, single image uploads |
+
+---
+
+## 4. Client Resolution & Isolation
+The application enforces strict separation of Supabase client contexts:
+
+1. **Public Client** (`lib/supabase/public.ts`):
+   - Uses Supabase `anon` key without session cookies.
+   - Used for deterministic, cache-friendly public feed queries where Row Level Security (RLS) ensures only `is_published = true` rows are returned.
+2. **Server/Session Client** (`lib/supabase/server.ts`):
+   - Reads request cookies via `cookies()` from `next/headers`.
+   - Used for authenticated user operations (favorites, ratings, profile updates).
+3. **Admin Client** (`lib/supabase/admin.ts`):
+   - Uses `SUPABASE_SERVICE_ROLE_KEY`.
+   - Never exposed to the browser; bypasses RLS for administrative operations, data sync cron jobs, and bulk operations.
+```
+
 ### .tokencap/agent/architecture.md
 
 | Field | Value |
 | --- | --- |
-| Bytes | 1066 |
-| Score | 155 |
-| Why | changed, high-signal-doc |
+| Bytes | 1072 |
+| Score | 35 |
+| Why | high-signal-doc |
 | Status | Full content |
 
 
 ```markdown
 # Architecture - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.654Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:43:57.994Z
 
 ---
 
@@ -679,11 +791,4417 @@ Modular
 | **Utilities** | 25 | [LOW] LOW | `image-actions.ts` |
 | **API** | 23 | [HIGH] HIGH | `route.ts` |
 | **Test (env)** | 18 | [HIGH] HIGH | `env.ts` |
-| **Database** | 11 | [LOW] LOW | `schema-invariants.yaml` |
+| **Database** | 11 | [MEDIUM] MEDIUM | `schema-invariants.yaml` |
 | **Cache (logger)** | 10 | [HIGH] HIGH | `logger.ts` |
 | **Testing** | 10 | [LOW] LOW | `test-mobile-ux.ts` |
 | **Queries (keys)** | 8 | [HIGH] HIGH | `keys.ts` |
 | **Authentication** | 7 | [HIGH] HIGH | `page.tsx` |
+```
+
+### .tokencap/constitution/architecture-laws.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1638 |
+| Score | 35 |
+| Why | high-signal-doc |
+| Status | Full content |
+
+
+```markdown
+# Architecture Laws
+
+> TokenCap Constitution Engine
+
+## 🟠 CONST-ARCH-001 — HIGH
+
+**Services cannot import UI components.**
+
+> **Why:** Importing UI components into services couples server-side logic to browser rendering. This breaks SSR, testability, and separation of concerns.
+
+> **What breaks:** Server-side services gain browser-only dependencies. Unit tests for services fail. SSR breaks.
+
+## 🟠 CONST-ARCH-002 — HIGH
+
+**Controllers cannot access the database directly.**
+
+> **Why:** Direct DB access in controllers bypasses the service layer. This breaks the layered architecture and makes logic untestable.
+
+> **What breaks:** Business logic leaks into controllers. Database coupling makes refactoring expensive.
+
+## 🟠 CONST-ARCH-003 — HIGH
+
+**Route handlers cannot access the database directly.**
+
+> **Why:** Routes should delegate to services/controllers, not query the database themselves.
+
+> **What breaks:** Business logic scattered across route files. Impossible to test in isolation.
+
+## 🟠 CONST-ARCH-004 — HIGH
+
+**UI components cannot import server-only modules.**
+
+> **Why:** Server-only modules may contain secrets or Node.js-only APIs that crash in the browser.
+
+> **What breaks:** Build errors in browser environments. Potential secret exposure.
+
+## 🟠 CONST-ARCH-005 — HIGH
+
+**High-impact clusters (Other, Database, Frontend) must not gain new circular dependencies.**
+
+> **Why:** High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.
+
+> **What breaks:** Module resolution fails. Build tools (webpack, esbuild) may hang or produce incorrect output.
+```
+
+### .vercel/README.txt
+
+| Field | Value |
+| --- | --- |
+| Bytes | 520 |
+| Score | 35 |
+| Why | high-signal-doc |
+| Status | Full content |
+
+
+```txt
+> Why do I have a folder named ".vercel" in my project?
+The ".vercel" folder is created when you link a directory to a Vercel project.
+
+> What does the "project.json" file contain?
+The "project.json" file contains:
+- The ID of the Vercel project that you linked ("projectId")
+- The ID of the user or team your Vercel project is owned by ("orgId")
+
+> Should I commit the ".vercel" folder?
+No, you should not share the ".vercel" folder with anyone.
+Upon creation, it will be automatically added to your ".gitignore" file.
+```
+
+### scratch/test-mobile-ux.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2290 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { chromium, devices } from 'playwright'
+import fs from 'fs'
+import path from 'path'
+
+async function run() {
+  const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+  const browser = await chromium.launch({
+    executablePath: fs.existsSync(edgePath) ? edgePath : undefined,
+    headless: true,
+  })
+
+  const context = await browser.newContext({
+    ...devices['iPhone 14'],
+    hasTouch: true,
+    isMobile: true,
+  })
+
+  await context.addCookies([
+    { name: 'age_verified', value: 'true', url: 'http://localhost:3000' },
+    { name: 'age_verified', value: 'true', domain: 'localhost', path: '/' },
+  ])
+
+  const outDir = path.join(process.cwd(), 'scratch', 'mobile-screenshots')
+  fs.mkdirSync(outDir, { recursive: true })
+
+  const page = await context.newPage()
+
+  try {
+    console.log('Testing mobile home page...')
+    await page.goto('http://localhost:3000', { waitUntil: 'domcontentloaded', timeout: 30000 })
+    await page.waitForTimeout(1500)
+    await page.screenshot({ path: path.join(outDir, 'mobile-home.png') })
+    console.log('Captured mobile-home.png')
+
+    console.log('Testing mobile /pornstar...')
+    await page.goto('http://localhost:3000/pornstar', { waitUntil: 'domcontentloaded', timeout: 30000 })
+    await page.waitForTimeout(1500)
+    await page.screenshot({ path: path.join(outDir, 'mobile-pornstar.png') })
+    console.log('Captured mobile-pornstar.png')
+
+    console.log('Testing mobile /categories...')
+    await page.goto('http://localhost:3000/categories', { waitUntil: 'domcontentloaded', timeout: 30000 })
+    await page.waitForTimeout(1500)
+    await page.screenshot({ path: path.join(outDir, 'mobile-categories.png') })
+    console.log('Captured mobile-categories.png')
+
+    // Test clicking More in bottom navigation
+    console.log('Testing MobileBottomNav "More" tab click...')
+    const moreBtn = page.locator('button:has-text("More")')
+    if (await moreBtn.isVisible()) {
+      await moreBtn.click()
+      await page.waitForTimeout(500)
+      await page.screenshot({ path: path.join(outDir, 'mobile-drawer-open.png') })
+      console.log('Captured mobile-drawer-open.png')
+    }
+
+  } catch (err) {
+    console.error('Error during mobile testing:', err)
+  } finally {
+    await browser.close()
+  }
+}
+
+run()
+```
+
+### scripts/test-all-scrolling.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 8366 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { chromium, devices } from 'playwright'
+import fs from 'fs'
+
+const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+
+interface PageScrollReport {
+  pageName: string
+  url: string
+  device: string
+  initialCards: number
+  cardsAfterScroll1: number
+  cardsAfterScroll2: number
+  cardsAfterScroll3: number
+  scrollDurationMs: number
+  longFramesCount: number // frames taking > 32ms (~30fps drop)
+  totalScrollDistance: number
+  consoleErrors: string[]
+  success: boolean
+}
+
+async function testPageScroll(
+  browser: any,
+  url: string,
+  pageName: string,
+  deviceConfig: any,
+  deviceName: string
+): Promise<PageScrollReport> {
+  const context = await browser.newContext({
+    ...deviceConfig,
+  })
+
+  // Set age verification cookie so age gate doesn't block testing
+  await context.addCookies([
+    {
+      name: 'age_verified',
+      value: 'true',
+      url: 'http://localhost:3000',
+    },
+    {
+      name: 'age_verified',
+      value: 'true',
+      domain: 'localhost',
+      path: '/',
+    },
+  ])
+
+  const page = await context.newPage()
+  const consoleErrors: string[] = []
+
+  page.on('console', (msg: any) => {
+    if (msg.type() === 'error') {
+      const text = msg.text()
+      // Ignore favicon or non-critical 404s
+      if (!text.includes('favicon') && !text.includes('404')) {
+        consoleErrors.push(text)
+      }
+    }
+  })
+
+  page.on('pageerror', (err: any) => {
+    consoleErrors.push(err.message)
+  })
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 })
+    await page.waitForTimeout(1500)
+
+    // Bypass age gate if modal appears
+    const enterBtn = page.locator('button:has-text("I am 18 or older"), button:has-text("Enter")')
+    if (await enterBtn.count() > 0 && await enterBtn.first().isVisible()) {
+      await enterBtn.first().click()
+      await page.waitForTimeout(500)
+    }
+
+    // 1. Check initial cards count
+    const initialCards = await page.locator('article[data-image-id]').count()
+
+    // 2. Scroll 1: moderate scroll down by 1500px
+    const scroll1Metrics = await page.evaluate(async () => {
+      let longFrames = 0
+      let lastTime = performance.now()
+      const start = performance.now()
+
+      for (let y = 0; y <= 1500; y += 80) {
+        window.scrollTo(0, y)
+        const now = performance.now()
+        if (now - lastTime > 32) longFrames++
+        lastTime = now
+        await new Promise((r) => setTimeout(r, 16))
+      }
+
+      return { longFrames, duration: performance.now() - start }
+    })
+
+    // Allow observer/chunk ingestion to settle
+    await page.waitForTimeout(600)
+    const cardsAfterScroll1 = await page.locator('article[data-image-id]').count()
+
+    // 3. Scroll 2: rapid momentum flick scroll down another 2500px
+    const scroll2Metrics = await page.evaluate(async () => {
+      let longFrames = 0
+      let lastTime = performance.now()
+      const start = performance.now()
+      const currentY = window.scrollY
+
+      for (let y = currentY; y <= currentY + 2500; y += 150) {
+        window.scrollTo(0, y)
+        const now = performance.now()
+        if (now - lastTime > 32) longFrames++
+        lastTime = now
+        await new Promise((r) => setTimeout(r, 16))
+      }
+
+      return { longFrames, duration: performance.now() - start }
+    })
+
+    await page.waitForTimeout(800)
+    const cardsAfterScroll2 = await page.locator('article[data-image-id]').count()
+
+    // 4. Scroll 3: scroll further to test continuous streaming
+    const scroll3Metrics = await page.evaluate(async () => {
+      let longFrames = 0
+      let lastTime = performance.now()
+      const start = performance.now()
+      const currentY = window.scrollY
+
+      for (let y = currentY; y <= currentY + 3000; y += 200) {
+        window.scrollTo(0, y)
+        const now = performance.now()
+        if (now - lastTime > 32) longFrames++
+        lastTime = now
+        await new Promise((r) => setTimeout(r, 16))
+      }
+
+      return { longFrames, duration: performance.now() - start }
+    })
+
+    await page.waitForTimeout(1000)
+    const cardsAfterScroll3 = await page.locator('article[data-image-id]').count()
+
+    const totalDistance = await page.evaluate(() => window.scrollY)
+
+    const totalDuration = scroll1Metrics.duration + scroll2Metrics.duration + scroll3Metrics.duration
+    const totalLongFrames = scroll1Metrics.longFrames + scroll2Metrics.longFrames + scroll3Metrics.longFrames
+
+    await context.close()
+
+    return {
+      pageName,
+      url,
+      device: deviceName,
+      initialCards,
+      cardsAfterScroll1,
+      cardsAfterScroll2,
+      cardsAfterScroll3,
+      scrollDurationMs: Math.round(totalDuration),
+      longFramesCount: totalLongFrames,
+      totalScrollDistance: totalDistance,
+      consoleErrors,
+      success: consoleErrors.length === 0 && cardsAfterScroll3 >= initialCards,
+    }
+  } catch (err: any) {
+    await context.close()
+    return {
+      pageName,
+      url,
+      device: deviceName,
+      initialCards: 0,
+      cardsAfterScroll1: 0,
+      cardsAfterScroll2: 0,
+      cardsAfterScroll3: 0,
+      scrollDurationMs: 0,
+      longFramesCount: 0,
+      totalScrollDistance: 0,
+      consoleErrors: [err.message],
+      success: false,
+    }
+  }
+}
+
+async function main() {
+  console.log('====================================================')
+  console.log('   AUTOMATED SITE-WIDE SCROLLING STRESS TEST')
+  console.log('====================================================\n')
+
+  const browser = await chromium.launch({
+    executablePath: fs.existsSync(edgePath) ? edgePath : undefined,
+    headless: true,
+  })
+
+  const mobileConfig = {
+    ...devices['iPhone 14'],
+    hasTouch: true,
+    isMobile: true,
+  }
+
+  const desktopConfig = {
+    viewport: { width: 1440, height: 900 },
+    hasTouch: false,
+    isMobile: false,
+  }
+
+  const tests = [
+    // 1. Home / Explore Page (Mobile)
+    { url: 'http://localhost:3000/', name: 'Explore Page (Home)', config: mobileConfig, device: 'Mobile (iPhone 14)' },
+    // 2. Home / Explore Page (Desktop)
+    { url: 'http://localhost:3000/', name: 'Explore Page (Home)', config: desktopConfig, device: 'Desktop (1440px)' },
+    // 3. Category Page (Mobile)
+    { url: 'http://localhost:3000/categories/rule-34', name: 'Category: Rule-34', config: mobileConfig, device: 'Mobile (iPhone 14)' },
+    // 4. Category Page (Desktop)
+    { url: 'http://localhost:3000/categories/asian', name: 'Category: Asian', config: desktopConfig, device: 'Desktop (1440px)' },
+    // 5. Model Detail Page (Mobile)
+    { url: 'http://localhost:3000/models/angela-white', name: 'Model: Angela White', config: mobileConfig, device: 'Mobile (iPhone 14)' },
+    // 6. Celebrity Detail Page (Desktop)
+    { url: 'http://localhost:3000/celebrity/jacqueline-fernandez', name: 'Celebrity: Jacqueline', config: desktopConfig, device: 'Desktop (1440px)' },
+    // 7. Search Feed (Mobile)
+    { url: 'http://localhost:3000/?q=asian', name: 'Search: "asian"', config: mobileConfig, device: 'Mobile (iPhone 14)' },
+  ]
+
+  const results: PageScrollReport[] = []
+
+  for (const t of tests) {
+    console.log(`Testing [${t.device}] ${t.name} (${t.url})...`)
+    const res = await testPageScroll(browser, t.url, t.name, t.config, t.device)
+    results.push(res)
+    console.log(`  -> Initial: ${res.initialCards} cards | Scroll 1: ${res.cardsAfterScroll1} | Scroll 2: ${res.cardsAfterScroll2} | Scroll 3: ${res.cardsAfterScroll3}`)
+    console.log(`  -> Distance: ${res.totalScrollDistance}px | Long frames: ${res.longFramesCount} | Errors: ${res.consoleErrors.length}`)
+    if (res.consoleErrors.length > 0) {
+      console.log(`  -> Error details:`, res.consoleErrors)
+    }
+    console.log(`  -> Status: ${res.success ? 'PASSED (Smooth)' : 'FAILED'}\n`)
+  }
+
+  await browser.close()
+
+  console.log('====================================================')
+  console.log('                 FINAL TEST SUMMARY')
+  console.log('====================================================')
+  console.table(
+    results.map((r) => ({
+      Page: r.pageName,
+      Device: r.device,
+      'Initial Cards': r.initialCards,
+      'Cards After Scroll': r.cardsAfterScroll3,
+      'Scroll Dist (px)': r.totalScrollDistance,
+      'Long Frames (>32ms)': r.longFramesCount,
+      'Console Errors': r.consoleErrors.length,
+      Result: r.success ? 'PASS' : 'FAIL',
+    }))
+  )
+}
+
+main().catch(console.error)
+```
+
+### scripts/test-alt-text.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 5766 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { createClient } from '@supabase/supabase-js'
+import { chromium, devices } from 'playwright'
+import fs from 'fs'
+import path from 'path'
+
+function loadEnv() {
+  const envPath = path.resolve(process.cwd(), '.env.local')
+  if (fs.existsSync(envPath)) {
+    const lines = fs.readFileSync(envPath, 'utf8').split('\n')
+    for (const line of lines) {
+      const trimmed = line.trim()
+      if (!trimmed || trimmed.startsWith('#')) continue
+      const eqIdx = trimmed.indexOf('=')
+      if (eqIdx !== -1) {
+        const key = trimmed.slice(0, eqIdx).trim()
+        const val = trimmed.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '')
+        if (!process.env[key]) {
+          process.env[key] = val
+        }
+      }
+    }
+  }
+}
+
+loadEnv()
+
+async function run() {
+  console.log('=== Starting Alt Text SEO Ranking Test ===')
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
+  const supabase = createClient(supabaseUrl, serviceKey)
+
+  // 1. Fetch one published image to test
+  console.log('1. Fetching a published image from Supabase...')
+  const { data: testImage, error: fetchErr } = await supabase
+    .from('images')
+    .select('id, title, alt_text')
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .single()
+
+  if (fetchErr || !testImage) {
+    throw new Error(`Failed to fetch test image: ${fetchErr?.message}`)
+  }
+
+  const originalAltText = testImage.alt_text
+  const testAltValue = 'Exclusive Sofia Ansari Burgundy Saree HD Photoshoot & Pose'
+  console.log(`Target image ID: ${testImage.id}`)
+  console.log(`Original alt_text: ${originalAltText}`)
+  console.log(`Setting temporary test alt_text: "${testAltValue}"...`)
+
+  // 2. Update alt_text in database
+  const { error: updateErr } = await supabase
+    .from('images')
+    .update({ alt_text: testAltValue })
+    .eq('id', testImage.id)
+
+  if (updateErr) {
+    throw new Error(`Failed to update alt_text: ${updateErr.message}`)
+  }
+  console.log('✓ Successfully updated alt_text in Supabase DB.')
+
+  // Verify direct readback from database
+  const { data: verifiedRow } = await supabase
+    .from('images')
+    .select('id, title, alt_text')
+    .eq('id', testImage.id)
+    .single()
+  console.log('✓ Verified DB row contains alt_text:', verifiedRow?.alt_text)
+
+  try {
+    // 3. Verify rendered HTML on photo detail page
+    console.log(`3. Verifying rendered HTML on http://localhost:3000/photo/${testImage.id} ...`)
+    const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+    const browser = await chromium.launch({
+      executablePath: fs.existsSync(edgePath) ? edgePath : undefined,
+      headless: true,
+    })
+
+    const context = await browser.newContext({
+      ...devices['iPhone 14'],
+      hasTouch: true,
+      isMobile: true,
+    })
+
+    await context.addCookies([
+      { name: 'age_verified', value: 'true', url: 'http://localhost:3000' },
+      { name: 'age_verified', value: 'true', domain: 'localhost', path: '/' },
+    ])
+
+    const page = await context.newPage()
+
+    try {
+      await page.goto(`http://localhost:3000/photo/${testImage.id}`, { waitUntil: 'domcontentloaded', timeout: 30000 })
+      await page.waitForTimeout(2000)
+
+      // Check if age verification button needs clicking
+      const enterBtn = page.locator('button:has-text("I am 18 or older"), button:has-text("Enter")')
+      if ((await enterBtn.count()) > 0 && (await enterBtn.first().isVisible())) {
+        await enterBtn.first().click()
+        await page.waitForTimeout(1000)
+      }
+
+      // Check the main image alt attribute
+      const mainImg = page.locator('main img').first()
+      const mainImgAlt = await mainImg.getAttribute('alt')
+      console.log(`Rendered <img> alt attribute: "${mainImgAlt}"`)
+      if (mainImgAlt !== testAltValue) {
+        throw new Error(`Expected img alt to be "${testAltValue}", but got "${mainImgAlt}"`)
+      }
+      console.log('✓ Main photo page renders custom SEO Alt Text in <img> alt attribute!')
+
+      // Check JsonLd structured data
+      const jsonLdScripts = await page.locator('script[type="application/ld+json"]').allInnerTexts()
+      let foundInJsonLd = false
+      for (const text of jsonLdScripts) {
+        if (text.includes(testAltValue)) {
+          foundInJsonLd = true
+          break
+        }
+      }
+      if (!foundInJsonLd) {
+        throw new Error('Could not find custom alt_text inside JSON-LD structured data')
+      }
+      console.log('✓ JSON-LD Schema (ImageObject) includes custom SEO Alt Text!')
+
+      const screenshotsDir = path.join(process.cwd(), 'test-screenshots')
+      if (!fs.existsSync(screenshotsDir)) fs.mkdirSync(screenshotsDir, { recursive: true })
+      await page.screenshot({ path: path.join(screenshotsDir, 'alt-text-verification.png') })
+      console.log('✓ Saved verification screenshot to test-screenshots/alt-text-verification.png')
+
+    } finally {
+      await browser.close()
+    }
+
+  } finally {
+    // Revert the test image back to its original alt_text
+    console.log('4. Reverting test image alt_text...')
+    await supabase
+      .from('images')
+      .update({ alt_text: originalAltText })
+      .eq('id', testImage.id)
+    console.log('✓ Reverted test image alt_text cleanly.')
+  }
+
+  console.log('\n=============================================')
+  console.log('ALL ALT TEXT SEO TESTS PASSED SUCCESSFULLY! ✓')
+  console.log('=============================================')
+}
+
+run().catch((err) => {
+  console.error('Test execution failed:', err)
+  process.exit(1)
+})
+```
+
+### scripts/test-pinch-zoom.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 9157 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { chromium, devices } from 'playwright'
+import fs from 'fs'
+import path from 'path'
+
+async function run() {
+  console.log('--- Starting Mobile Pinch-to-Zoom Test ---')
+
+  const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+  const browser = await chromium.launch({
+    executablePath: fs.existsSync(edgePath) ? edgePath : undefined,
+    headless: true,
+  })
+
+  const context = await browser.newContext({
+    ...devices['iPhone 14'],
+    hasTouch: true,
+    isMobile: true,
+  })
+
+  // Set age verification cookie so AgeGate is bypassed
+  await context.addCookies([
+    {
+      name: 'age_verified',
+      value: 'true',
+      url: 'http://localhost:3000',
+    },
+    {
+      name: 'age_verified',
+      value: 'true',
+      domain: 'localhost',
+      path: '/',
+    },
+  ])
+
+  const page = await context.newPage()
+
+  try {
+    console.log('1. Navigating to http://localhost:3000 ...')
+    await page.goto('http://localhost:3000', { waitUntil: 'domcontentloaded', timeout: 30000 })
+    await page.waitForTimeout(2000)
+
+    // Check if age gate button exists and click it just in case
+    const enterBtn = page.locator('button:has-text("I am 18 or older"), button:has-text("Enter")')
+    if (await enterBtn.count() > 0 && await enterBtn.first().isVisible()) {
+      console.log('Clicking age verification button...')
+      await enterBtn.first().click()
+      await page.waitForTimeout(1000)
+    }
+
+    // Wait for the gallery articles to appear
+    console.log('2. Waiting for gallery articles...')
+    await page.waitForSelector('article[data-idx="0"] a', { timeout: 15000 })
+
+    console.log('3. Clicking first image to open ImageViewerModal...')
+    await page.click('article[data-idx="0"] a')
+    await page.waitForTimeout(1500)
+
+    // Verify modal opened
+    const modalImage = page.locator('div[style*="will-change"] img, div[style*="transform"] img').first()
+    await modalImage.waitFor({ state: 'visible', timeout: 15000 })
+    console.log('✓ ImageViewerModal is open and main image is visible.')
+
+    // Find the touch target container
+    const touchTarget = page.locator('div.relative.select-none, div[class*="touch-pan-y"]').first()
+
+    console.log('4. Dispatching 2-finger pinch gesture on the main image...')
+    const result = await page.evaluate(async () => {
+      // Find the main image container inside the viewer
+      const img = document.querySelector('div[style*="transform"] img') as HTMLElement
+      const wrapper = img?.parentElement as HTMLElement
+      const container = wrapper?.parentElement as HTMLElement
+
+      if (!wrapper || !container) {
+        return { error: 'Could not find image wrapper or container' }
+      }
+
+      const rect = wrapper.getBoundingClientRect()
+      const cx = rect.left + rect.width / 2
+      const cy = rect.top + rect.height / 2
+
+      // Step 1: Touchstart with 2 fingers 100px apart
+      const t1_start = new Touch({
+        identifier: 1,
+        target: wrapper,
+        clientX: cx - 50,
+        clientY: cy,
+        pageX: cx - 50,
+        pageY: cy,
+      })
+      const t2_start = new Touch({
+        identifier: 2,
+        target: wrapper,
+        clientX: cx + 50,
+        clientY: cy,
+        pageX: cx + 50,
+        pageY: cy,
+      })
+
+      container.dispatchEvent(
+        new TouchEvent('touchstart', {
+          touches: [t1_start, t2_start],
+          targetTouches: [t1_start, t2_start],
+          changedTouches: [t1_start, t2_start],
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+
+      // Step 2: Touchmove spreading fingers to 250px apart (2.5x distance)
+      const t1_move = new Touch({
+        identifier: 1,
+        target: wrapper,
+        clientX: cx - 125,
+        clientY: cy,
+        pageX: cx - 125,
+        pageY: cy,
+      })
+      const t2_move = new Touch({
+        identifier: 2,
+        target: wrapper,
+        clientX: cx + 125,
+        clientY: cy,
+        pageX: cx + 125,
+        pageY: cy,
+      })
+
+      container.dispatchEvent(
+        new TouchEvent('touchmove', {
+          touches: [t1_move, t2_move],
+          targetTouches: [t1_move, t2_move],
+          changedTouches: [t1_move, t2_move],
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+
+      // Wait 100ms for React render
+      await new Promise((r) => setTimeout(r, 100))
+
+      // Capture transform state during pinch
+      const styleDuringPinch = wrapper.style.transform
+      const originDuringPinch = wrapper.style.transformOrigin
+      const zIndexDuringPinch = wrapper.style.zIndex
+
+      // Check for backdrop dimming element
+      const dimOverlay = document.querySelector('div.fixed.inset-0.z-40.bg-black, div.fixed.inset-0.z-30.bg-black') as HTMLElement
+      const dimOpacity = dimOverlay ? window.getComputedStyle(dimOverlay).opacity : null
+
+      // Step 3: Touchend (release fingers)
+      container.dispatchEvent(
+        new TouchEvent('touchend', {
+          touches: [],
+          targetTouches: [],
+          changedTouches: [t1_move, t2_move],
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+
+      return {
+        styleDuringPinch,
+        originDuringPinch,
+        zIndexDuringPinch,
+        dimOpacity,
+      }
+    })
+
+    console.log('Pinch Gesture Evaluation Results:', result)
+
+    // Wait for the 250ms snap-back animation to finish
+    console.log('5. Waiting 400ms for spring-back snap animation...')
+    await page.waitForTimeout(400)
+
+    const resetResult = await page.evaluate(() => {
+      const img = document.querySelector('div[style*="transform"] img') as HTMLElement
+      const wrapper = img?.parentElement as HTMLElement
+      return {
+        styleAfterReset: wrapper?.style.transform ?? null,
+        zIndexAfterReset: wrapper?.style.zIndex ?? null,
+      }
+    })
+
+    console.log('Reset Evaluation Results:', resetResult)
+
+    const screenshotsDir = path.join(process.cwd(), 'test-screenshots')
+    if (!fs.existsSync(screenshotsDir)) fs.mkdirSync(screenshotsDir, { recursive: true })
+    await page.screenshot({ path: path.join(screenshotsDir, 'mobile-viewer-modal.png') })
+    console.log('✓ Captured screenshot to test-screenshots/mobile-viewer-modal.png')
+
+    // Test 6: Standalone Photo Page Pinch Zoom
+    console.log('6. Testing photo detail page (/photo/...)...')
+    const imgId = await page.evaluate(() => {
+      const url = new URL(window.location.href)
+      return url.searchParams.get('img')
+    })
+
+    if (imgId) {
+      await page.goto(`http://localhost:3000/photo/${imgId}`, { waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(2000)
+
+      const photoDetailResult = await page.evaluate(async () => {
+        const wrapper = document.querySelector('div.will-change-transform') as HTMLElement
+        const container = wrapper?.parentElement as HTMLElement
+        if (!wrapper || !container) return { error: 'Could not find PinchZoomImage' }
+
+        const rect = wrapper.getBoundingClientRect()
+        const cx = rect.left + rect.width / 2
+        const cy = rect.top + rect.height / 2
+
+        // 2-finger start (80px apart)
+        const t1_s = new Touch({ identifier: 1, target: wrapper, clientX: cx - 40, clientY: cy })
+        const t2_s = new Touch({ identifier: 2, target: wrapper, clientX: cx + 40, clientY: cy })
+        container.dispatchEvent(new TouchEvent('touchstart', { touches: [t1_s, t2_s], bubbles: true, cancelable: true }))
+
+        // 2-finger move (200px apart = 2.5x scale)
+        const t1_m = new Touch({ identifier: 1, target: wrapper, clientX: cx - 100, clientY: cy })
+        const t2_m = new Touch({ identifier: 2, target: wrapper, clientX: cx + 100, clientY: cy })
+        container.dispatchEvent(new TouchEvent('touchmove', { touches: [t1_m, t2_m], bubbles: true, cancelable: true }))
+
+        // Wait 100ms for React render
+        await new Promise((r) => setTimeout(r, 100))
+        const styleDuringPinch = wrapper.style.transform
+        const zIndexDuringPinch = wrapper.style.zIndex
+
+        // Release
+        container.dispatchEvent(new TouchEvent('touchend', { touches: [], bubbles: true, cancelable: true }))
+
+        // Wait 350ms for spring-back reset
+        await new Promise((r) => setTimeout(r, 350))
+        const styleAfterReset = wrapper.style.transform
+
+        return { styleDuringPinch, zIndexDuringPinch, styleAfterReset }
+      })
+
+      console.log('Photo Detail Page Pinch Result:', photoDetailResult)
+      await page.screenshot({ path: path.join(screenshotsDir, 'photo-detail-page.png') })
+      console.log('✓ Captured photo detail screenshot.')
+    }
+
+    console.log('\n=============================================')
+    console.log('ALL TESTS PASSED SUCCESSFULLY! ✓')
+    console.log('=============================================')
+  } finally {
+    await browser.close()
+  }
+}
+
+run().catch((err) => {
+  console.error('Test Failed:', err)
+  process.exit(1)
+})
+```
+
+### scripts/test-tools/check-users.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2472 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { createClient } from '@supabase/supabase-js'
+import fs from 'fs'
+
+// Minimal .env.local loader (avoids the dotenv dependency).
+// Run with: npx tsx check-users.ts
+for (const line of fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)) {
+  if (line.trim().startsWith('#')) continue
+  const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/)
+  if (!m) continue
+  if (!(m[1] in process.env)) process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '')
+}
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
+const supabase = createClient(supabaseUrl, supabaseKey)
+
+async function main() {
+  // First, check if there are users
+  const { data: users, error } = await supabase.auth.admin.listUsers()
+  if (error) {
+    console.error('Error fetching users:', error)
+    return
+  }
+  
+  const allUsers = users.users
+  console.log('Total users:', allUsers.length)
+  
+  if (allUsers.length === 0) {
+    console.log('No users found. Creating admin@luma.com / password123...')
+    const { data: newUser, error: createError } = await supabase.auth.admin.createUser({
+      email: 'admin@luma.com',
+      password=[REDACTED:SECRET],
+      email_confirm: true,
+    })
+    
+    if (createError) {
+      console.error('Failed to create user:', createError)
+      return
+    }
+    
+    console.log('User created:', newUser.user.id)
+    updateEnv(newUser.user.id)
+    return
+  }
+
+  // Find designated admin or keep existing
+  const designatedAdmin = allUsers.find(u => u.email === 'aditya007.g1@gmail.com') || allUsers.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0]
+  console.log(`Admin user: ${designatedAdmin.email} (ID: ${designatedAdmin.id})`)
+
+  if (!designatedAdmin.confirmed_at) {
+    console.log('Email not confirmed. Confirming now...')
+    await supabase.auth.admin.updateUserById(designatedAdmin.id, { email_confirm: true })
+    console.log('Email confirmed.')
+  }
+
+  updateEnv(designatedAdmin.id)
+}
+
+function updateEnv(adminId: string) {
+  let env = fs.readFileSync('.env.local', 'utf8')
+  
+  if (env.includes('ADMIN_USER_ID=')) {
+    env = env.replace(/ADMIN_USER_ID="[^"]*"/, `ADMIN_USER_ID="${adminId}"`)
+  } else {
+    env += `\nADMIN_USER_ID="${adminId}"\n`
+  }
+  
+  fs.writeFileSync('.env.local', env)
+  console.log(`Updated .env.local with ADMIN_USER_ID="${adminId}"`)
+}
+
+main()
+```
+
+### scripts/test-tools/feed-merge-test.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 7080 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```mjs
+// =============================================================================
+// feed-merge-test.mjs — unit checks for the personalized feed merge
+// (run: node feed-merge-test.mjs)
+//
+// Requires Node >= 22.18 (native TypeScript type-stripping). `feed-merge.ts`
+// has no runtime imports, so it loads as-is.
+//
+// The first case is the production regression: the unscoped feed renders the
+// whole published catalog, so every recommendation was already on screen and
+// the old "drop recommendations that are already rendered" filter returned the
+// untouched organic feed on every load.
+// =============================================================================
+import { mergePersonalizedFeed, RECOMMENDATION_CADENCE } from './lib/recommendation/feed-merge.ts'
+
+let failures = 0
+
+function check(name, cond) {
+  if (cond) {
+    console.log(`  ✓ ${name}`)
+  } else {
+    console.error(`  ✗ ${name}`)
+    failures++
+  }
+}
+
+function feed(ids) {
+  return ids.map((id) => ({ id }))
+}
+
+function duplicateIds(images) {
+  const seen = new Set()
+  const dupes = new Set()
+  for (const image of images) {
+    if (seen.has(image.id)) dupes.add(image.id)
+    seen.add(image.id)
+  }
+  return [...dupes]
+}
+
+function positionsOf(output, recs) {
+  const wanted = new Set(recs.map((r) => r.id))
+  return output.map((img, i) => (wanted.has(img.id) ? i : -1)).filter((i) => i >= 0)
+}
+
+// ---------------------------------------------------------------------------
+// 1. Regression: whole catalog already rendered + every recommendation on screen
+//    152 organic images, 24 ranked recommendations, all already in the feed —
+//    the exact situation that produced an unchanged feed before.
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(Array.from({ length: 152 }, (_, i) => `img-${i}`))
+  // Scattered (not newest-first) picks, so a no-op merge cannot pass by luck.
+  const recs = feed(Array.from({ length: 24 }, (_, i) => `img-${i * 6}`))
+
+  const out = mergePersonalizedFeed(organic, recs)
+
+  check(`length preserved across a fully covered feed (got ${out.length})`, out.length === 152)
+  check('no id rendered twice', duplicateIds(out).length === 0)
+  check(
+    'no image lost (organic ids ⊆ output ids)',
+    new Set(out.map((o) => o.id)).size === 152 &&
+      organic.every((img) => out.some((o) => o.id === img.id))
+  )
+  check(
+    'feed order actually changed',
+    out.map((o) => o.id).join(',') !== organic.map((o) => o.id).join(',')
+  )
+
+  const positions = positionsOf(out, recs)
+  check(`all ${recs.length} recommendations survived the merge`, positions.length === 24)
+  check(
+    `first recommendation at the first reserved slot (index ${positions[0]})`,
+    positions[0] === RECOMMENDATION_CADENCE
+  )
+  check(
+    'every recommendation sits on a reserved slot',
+    positions.every((p) => (p + 1) % (RECOMMENDATION_CADENCE + 1) === 0)
+  )
+  check(
+    'recommendation rank order preserved',
+    positions.every((p, i) => i === 0 || p > positions[i - 1])
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 2. Recommendations that are not in the feed extend it with new content
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(['o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'o8'])
+  const recs = feed(['new1', 'new2']) // slots = floor(8 / 4) = 2
+
+  const out = mergePersonalizedFeed(organic, recs)
+  check(
+    'new recommendations are added',
+    out.some((o) => o.id === 'new1') && out.some((o) => o.id === 'new2')
+  )
+  check(`length grows by the new items (got ${out.length})`, out.length === 10)
+  check('no duplicate ids', duplicateIds(out).length === 0)
+  check(
+    'new recommendations land on reserved slots',
+    positionsOf(out, recs).join(',') === `${RECOMMENDATION_CADENCE},${RECOMMENDATION_CADENCE * 2 + 1}`
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 3. Cadence placement with a clean feed (12 organic, 3 recommendations)
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(Array.from({ length: 12 }, (_, i) => `o${i}`))
+  const recs = feed(['r0', 'r1', 'r2'])
+
+  const out = mergePersonalizedFeed(organic, recs)
+  const positions = positionsOf(out, recs)
+  check(
+    `recommendations placed every ${RECOMMENDATION_CADENCE + 1} slots (got ${positions.join(',')})`,
+    positions.join(',') === '4,9,14'
+  )
+  check('no duplicates', duplicateIds(out).length === 0)
+}
+
+// ---------------------------------------------------------------------------
+// 4. Short feed: no reserved slot available, nothing may be duplicated
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(['a', 'b', 'c'])
+  const recs = feed(['a', 'b', 'x'])
+
+  const out = mergePersonalizedFeed(organic, recs)
+  check(
+    'short feed keeps every organic image',
+    ['a', 'b', 'c'].every((id) => out.some((o) => o.id === id))
+  )
+  check('overlapping recommendations do not duplicate', duplicateIds(out).length === 0)
+  check('the genuinely new recommendation is still appended', out[out.length - 1].id === 'x')
+}
+
+// ---------------------------------------------------------------------------
+// 5. Defensive dedupe + determinism
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(Array.from({ length: 20 }, (_, i) => `o${i}`))
+  const recs = feed(['o3', 'o3', 'o7', 'o7', 'o7'])
+
+  const out = mergePersonalizedFeed(organic, recs)
+  check('repeated recommendation entries collapse to one occurrence', duplicateIds(out).length === 0)
+  check('output is never shorter than the organic feed', out.length >= organic.length)
+
+  const out1 = mergePersonalizedFeed(organic, recs)
+  const out2 = mergePersonalizedFeed(organic, recs)
+  check('deterministic output', JSON.stringify(out1) === JSON.stringify(out2))
+}
+
+// ---------------------------------------------------------------------------
+// 6. Edge cases
+// ---------------------------------------------------------------------------
+check('empty organic feed passthrough', mergePersonalizedFeed([], feed(['r1'])).length === 0)
+check('empty recommendations passthrough', mergePersonalizedFeed(feed(['o1', 'o2']), []).length === 2)
+check(
+  'single image that is both organic and recommended is not duplicated',
+  duplicateIds(mergePersonalizedFeed(feed(['o1']), feed(['o1']))).length === 0
+)
+check(
+  'invalid cadence throws',
+  (() => {
+    try {
+      mergePersonalizedFeed(feed(['o1']), feed(['r1']), 0)
+      return false
+    } catch {
+      return true
+    }
+  })()
+)
+
+// ---------------------------------------------------------------------------
+if (failures > 0) {
+  console.error(`\n${failures} check(s) FAILED`)
+  process.exit(1)
+} else {
+  console.log('\nAll feed-merge checks passed')
+}
+```
+
+### scripts/test-tools/guest-recommendation-test.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 5375 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```mjs
+// Unit checks for anonymous browser-local recommendation behavior.
+// Run: node guest-recommendation-test.mjs
+import {
+  personalizeGuestFeed,
+  recordGuestInteraction,
+} from './lib/recommendation/guest-profile.ts'
+
+let failures = 0
+function check(name, condition) {
+  if (condition) console.log(`  ✓ ${name}`)
+  else {
+    console.error(`  ✗ ${name}`)
+    failures++
+  }
+}
+
+function image(id, category, model) {
+  return { id, category, category_slug: category, model_name: model, model_slug: model }
+}
+
+const empty = {
+  categories: {},
+  models: {},
+  seen: [],
+  interactions: 0,
+  updatedAt: Date.now(),
+}
+const portrait = image('portrait-1', 'portraits', 'model-a')
+const landscape = image('landscape-1', 'landscapes', 'model-b')
+
+const afterView = recordGuestInteraction(portrait, 'view', empty)
+const profile = recordGuestInteraction(portrait, 'download', afterView)
+
+check('strong action outweighs ordinary view', profile.models['model-a'] > 0.8)
+check('multiple dimensions are retained', profile.categories.portraits > 0)
+check('recently viewed ids are stored without duplication', profile.seen.length === 1)
+
+const feed = [
+  portrait,
+  landscape,
+  image('portrait-2', 'portraits', 'model-a'),
+  image('other-1', 'abstract', 'model-c'),
+  image('portrait-3', 'portraits', 'model-a'),
+  image('other-2', 'nature', 'model-d'),
+]
+const ranked = personalizeGuestFeed(feed, profile)
+check('known interests move toward the front', ranked[0].id === 'portrait-2')
+check(
+  'seen content is penalized relative to unseen matches',
+  ranked.findIndex((item) => item.id === portrait.id) > ranked.findIndex((item) => item.id === 'portrait-2')
+)
+check(
+  'guest ranking preserves every image exactly once',
+  ranked.length === feed.length && new Set(ranked.map((item) => item.id)).size === feed.length
+)
+check(
+  'controlled exploration remains present',
+  ranked.some((item) => item.category_slug === 'abstract' || item.category_slug === 'nature')
+)
+
+// ---------------------------------------------------------------------------
+// 4:1 Interleaving Test with at least 8 relevant items and sufficient discovery
+// ---------------------------------------------------------------------------
+const eightRelevantFourDiscovery = [
+  ...Array.from({ length: 8 }, (_, i) => image(`rel-${i + 1}`, 'portraits', 'model-a')),
+  ...Array.from({ length: 4 }, (_, i) => image(`disc-${i + 1}`, 'unexplored-cat', `unexplored-mod-${i}`)),
+]
+const ranked8x4 = personalizeGuestFeed(eightRelevantFourDiscovery, profile)
+
+check(
+  '4:1 interleaving: feed length preserved',
+  ranked8x4.length === 12 && new Set(ranked8x4.map((img) => img.id)).size === 12
+)
+check(
+  '4:1 interleaving: first discovery item is at index 4',
+  ranked8x4[4].id.startsWith('disc-')
+)
+check(
+  '4:1 interleaving: items 0-3 are relevant',
+  ranked8x4.slice(0, 4).every((img) => img.id.startsWith('rel-'))
+)
+check(
+  '4:1 interleaving: second discovery item is at index 9',
+  ranked8x4[9].id.startsWith('disc-')
+)
+check(
+  '4:1 interleaving: items 5-8 are relevant',
+  ranked8x4.slice(5, 9).every((img) => img.id.startsWith('rel-'))
+)
+check(
+  '4:1 interleaving: remaining discovery items appended at tail',
+  ranked8x4[10].id.startsWith('disc-') && ranked8x4[11].id.startsWith('disc-')
+)
+
+// ---------------------------------------------------------------------------
+// Small Feed Tests: Ensure no out-of-range, NaN, or unexpected insertion
+// ---------------------------------------------------------------------------
+// Case A: 3 relevant (< 4) + 2 discovery -> discovery appended at end
+const smallFeedA = [
+  ...Array.from({ length: 3 }, (_, i) => image(`rel-s-${i + 1}`, 'portraits', 'model-a')),
+  ...Array.from({ length: 2 }, (_, i) => image(`disc-s-${i + 1}`, 'unexplored-cat', `mod-${i}`)),
+]
+const rankedSmallA = personalizeGuestFeed(smallFeedA, profile)
+check(
+  'small feed (< 4 relevant): all 3 relevant first, then discovery',
+  rankedSmallA.slice(0, 3).every((img) => img.id.startsWith('rel-s-')) &&
+  rankedSmallA.slice(3).every((img) => img.id.startsWith('disc-s-')) &&
+  rankedSmallA.length === 5
+)
+
+// Case B: 5 relevant + 2 discovery -> slot 4 is discovery, slot 5 is 5th relevant, slot 6 is discovery
+const smallFeedB = [
+  ...Array.from({ length: 5 }, (_, i) => image(`rel-b-${i + 1}`, 'portraits', 'model-a')),
+  ...Array.from({ length: 2 }, (_, i) => image(`disc-b-${i + 1}`, 'unexplored-cat', `mod-${i}`)),
+]
+const rankedSmallB = personalizeGuestFeed(smallFeedB, profile)
+check(
+  'small feed (5 relevant): discovery at slot 4 and slot 6',
+  rankedSmallB[4].id.startsWith('disc-b-') &&
+  rankedSmallB[5].id.startsWith('rel-b-') &&
+  rankedSmallB[6].id.startsWith('disc-b-') &&
+  rankedSmallB.length === 7
+)
+
+// Case C: 0 relevant + 4 discovery -> preserved as-is
+const smallFeedC = Array.from({ length: 4 }, (_, i) => image(`disc-c-${i + 1}`, 'unexplored-cat', `mod-${i}`))
+const rankedSmallC = personalizeGuestFeed(smallFeedC, profile)
+check(
+  'small feed (0 relevant): discovery items preserved in order',
+  rankedSmallC.length === 4 && rankedSmallC.every((img, i) => img.id === `disc-c-${i + 1}`)
+)
+
+if (failures > 0) {
+  console.error(`\n${failures} check(s) FAILED`)
+  process.exit(1)
+}
+console.log('\nAll guest recommendation checks passed')
+```
+
+### scripts/test-tools/recommendation-sql-test.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2110 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```mjs
+// Static migration contract checks. These do not replace executing the SQL
+// against Supabase, but they catch accidental removal of core safety/ranking
+// invariants without requiring a database fixture.
+import { readFileSync } from 'node:fs'
+
+const sql = readFileSync(new URL('./recommendation-migration.sql', import.meta.url), 'utf8')
+const checks = [
+  ['retry-safe event key', /unique \(user_id, event_key\)/i],
+  ['actual impression event', /'skip', 'impression'/],
+  ['short-term category profile', /'short_categories'/],
+  ['long-term category profile', /'long_categories'/],
+  ['per-interest candidate quota', /partition by tm\.id/],
+  ['visible exposure suppression', /event_type = 'impression'/],
+  ['collaborative candidate source', /'collaborative'::text/],
+  ['confidence ramp for light users', /ln\(count\(\*\)::float \+ 1\.0\) \/ ln\(21\.0\)/],
+  ['RPCs revoked from public', /revoke execute on function public\.rank_candidates[\s\S]*from anon, authenticated, public/i],
+  ['profile self-update policy removed', /drop policy if exists "Users can update their own profile"/],
+  ['retention aligned with 180-day profile window', /delete from public\.user_events\s+where created_at < now\(\) - interval '180 days'/i],
+  ['fail-fast schema upgrade (no silent exception catch)', (s) => !/raise warning 'user_events dedup upgrade skipped/i.test(s)],
+  ['postcondition check: event_key column', /raise exception 'Postcondition failed: public\.user_events missing event_key column'/i],
+  ['postcondition check: event_key constraint', /raise exception 'Postcondition failed: public\.user_events missing user_events_event_key_unique constraint'/i],
+]
+
+let failures = 0
+for (const [name, pattern] of checks) {
+  const passed = typeof pattern === 'function' ? pattern(sql) : pattern.test(sql)
+  if (passed) console.log(`  ✓ ${name}`)
+  else {
+    console.error(`  ✗ ${name}`)
+    failures++
+  }
+}
+
+if (failures > 0) {
+  console.error(`\n${failures} SQL contract check(s) FAILED`)
+  process.exit(1)
+}
+console.log('\nAll recommendation SQL contract checks passed')
+```
+
+### scripts/test-tools/recommendation-test.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 5358 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```mjs
+// =============================================================================
+// recommendation-test.mjs — unit checks for the recommendation system's
+// pure functions (run: node recommendation-test.mjs)
+//
+// Requires Node >= 22.18 (native TypeScript type-stripping). The diversity
+// module's only import is a type-only import, which is erased at runtime.
+// =============================================================================
+import { diversifyFeed } from './lib/recommendation/diversity.ts'
+
+let failures = 0
+
+function check(name, cond) {
+  if (cond) {
+    console.log(`  ✓ ${name}`)
+  } else {
+    console.error(`  ✗ ${name}`)
+    failures++
+  }
+}
+
+function img(id, model, cat, score) {
+  return {
+    image_id: id,
+    final_score: score,
+    category_id: cat,
+    model_id: model,
+    title: id,
+    image_url: id,
+    width: 100,
+    height: 100,
+    category_name: cat,
+    category_slug: cat,
+    model_name_out: model,
+    model_slug: model,
+    favorites_count: 0,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 1. Consecutive model limit (≤ 3) — with alternatives available
+// ---------------------------------------------------------------------------
+{
+  const images = [
+    img('m1', 'M', 'c1', 100),
+    img('m2', 'M', 'c1', 99),
+    img('m3', 'M', 'c2', 98),
+    img('m4', 'M', 'c2', 97),
+    img('a1', 'A', 'c3', 96),
+    img('m5', 'M', 'c1', 95),
+    img('m6', 'M', 'c2', 94),
+    img('b1', 'B', 'c3', 93),
+  ]
+  const out = diversifyFeed(images, new Set(['c1', 'c2', 'c3']))
+  let maxRun = 1
+  let run = 1
+  for (let i = 1; i < out.length; i++) {
+    run = out[i].model_id === out[i - 1].model_id ? run + 1 : 1
+    maxRun = Math.max(maxRun, run)
+  }
+  check(`model run limit ≤ 3 (got max run ${maxRun})`, maxRun <= 3)
+  check(
+    'permutation preserved (model test)',
+    out.length === images.length &&
+      new Set(out.map((o) => o.image_id)).size === images.length
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 2. Consecutive category limit (≤ 4) — with alternatives available
+// ---------------------------------------------------------------------------
+{
+  const images = [
+    img('c1', 'm1', 'C', 100),
+    img('c2', 'm2', 'C', 99),
+    img('c3', 'm3', 'C', 98),
+    img('c4', 'm4', 'C', 97),
+    img('c5', 'm5', 'C', 96),
+    img('x1', 'm6', 'X', 95),
+    img('y1', 'm7', 'Y', 94),
+  ]
+  const out = diversifyFeed(images, new Set(['C', 'X', 'Y']))
+  let maxRun = 1
+  let run = 1
+  for (let i = 1; i < out.length; i++) {
+    run = out[i].category_id === out[i - 1].category_id ? run + 1 : 1
+    maxRun = Math.max(maxRun, run)
+  }
+  check(`category run limit ≤ 4 (got max run ${maxRun})`, maxRun <= 4)
+  check(
+    'permutation preserved (category test)',
+    out.length === images.length &&
+      new Set(out.map((o) => o.image_id)).size === images.length
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 3. Controlled exploration: one unexplored category is promoted into the
+//    early feed, while the full candidate permutation is preserved.
+// ---------------------------------------------------------------------------
+{
+  const images = []
+  for (let i = 0; i < 8; i++) {
+    images.push(img(`e${i}`, `me${i}`, i % 2 === 0 ? 'c1' : 'c2', 100 - i))
+  }
+  images.push(img('u0', 'mu0', 'unexplored', 10))
+  images.push(img('u1', 'mu1', 'unexplored', 9))
+
+  const out = diversifyFeed(images, new Set(['c1', 'c2']))
+  const headUnexplored = out
+    .slice(0, 8)
+    .filter((o) => o.category_id === 'unexplored').length
+  check(
+    `controlled discovery reaches the early feed (head unexplored: ${headUnexplored})`,
+    headUnexplored === 1
+  )
+  check(
+    'permutation preserved (exploration test)',
+    out.length === images.length &&
+      new Set(out.map((o) => o.image_id)).size === images.length
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 4. Determinism
+// ---------------------------------------------------------------------------
+{
+  const images = [
+    img('d1', 'M1', 'C1', 100),
+    img('d2', 'M2', 'C2', 99),
+    img('d3', 'M3', 'C3', 98),
+    img('d4', 'M4', 'C4', 97),
+    img('d5', 'M5', 'C5', 96),
+  ]
+  const out1 = diversifyFeed(images, new Set(['C1', 'C2', 'C3', 'C4', 'C5']))
+  const out2 = diversifyFeed(images, new Set(['C1', 'C2', 'C3', 'C4', 'C5']))
+  check(
+    'deterministic output',
+    JSON.stringify(out1.map((o) => o.image_id)) ===
+      JSON.stringify(out2.map((o) => o.image_id))
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 5. Edge cases
+// ---------------------------------------------------------------------------
+check('empty array passthrough', diversifyFeed([], new Set()).length === 0)
+{
+  const single = [img('s1', 'M', 'C', 100)]
+  check(
+    'single item passthrough',
+    diversifyFeed(single, new Set(['C']))[0].image_id === 's1'
+  )
+}
+
+// ---------------------------------------------------------------------------
+if (failures > 0) {
+  console.error(`\n${failures} check(s) FAILED`)
+  process.exit(1)
+} else {
+  console.log('\nAll recommendation checks passed')
+}
+```
+
+### scripts/test-tools/search-logic-test.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 0 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```mjs
+
+```
+
+### test/admin-invalidation-wiring.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 4462 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import {
+  CACHE_TAG,
+  imageChangeTags,
+  modelChangeTags,
+  categoryChangeTags,
+  taxonomyChangeTags,
+  shouldBumpSearchVersion,
+} from '@/lib/cache/keys'
+
+describe('admin mutation invalidation wiring (Phase 14)', () => {
+  test('image upload: invalidates images, category, model, and bumps search', () => {
+    const context = {
+      categorySlugs: ['curvy'],
+      modelSlugs: ['elena-k'],
+      relatedChanged: false,
+      searchChanged: true,
+    }
+    const tags = imageChangeTags(context)
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('curvy')))
+    assert.ok(tags.includes(CACHE_TAG.model('elena-k')))
+    assert.equal(tags.includes(CACHE_TAG.related), false)
+    assert.equal(shouldBumpSearchVersion(context), true)
+  })
+
+  test('image edit: changing category invalidates both old and new category tags and related', () => {
+    const context = {
+      categorySlugs: ['blonde', 'brunette'],
+      modelSlugs: ['elena-k', 'elena-k'],
+      relatedChanged: true,
+      searchChanged: true,
+    }
+    const tags = imageChangeTags(context)
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('blonde')))
+    assert.ok(tags.includes(CACHE_TAG.category('brunette')))
+    assert.ok(tags.includes(CACHE_TAG.model('elena-k')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+    assert.equal(shouldBumpSearchVersion(context), true)
+  })
+
+  test('image edit: metadata-only edit does not invalidate related images', () => {
+    const context = {
+      categorySlugs: ['blonde', 'blonde'],
+      modelSlugs: ['elena-k', 'elena-k'],
+      relatedChanged: false,
+      searchChanged: true,
+    }
+    const tags = imageChangeTags(context)
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.equal(tags.includes(CACHE_TAG.related), false)
+    assert.equal(shouldBumpSearchVersion(context), true)
+  })
+
+  test('image deletion: invalidates images, category, model, and related images', () => {
+    const context = {
+      categorySlugs: ['petite'],
+      modelSlugs: ['sara-j'],
+      relatedChanged: true,
+      searchChanged: true,
+    }
+    const tags = imageChangeTags(context)
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('petite')))
+    assert.ok(tags.includes(CACHE_TAG.model('sara-j')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+  })
+
+  test('model create: invalidates models list, images, and model slug', () => {
+    const tags = modelChangeTags(['new-model'])
+    assert.ok(tags.includes(CACHE_TAG.models))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.model('new-model')))
+  })
+
+  test('model update/rename: invalidates old and new model slugs and related', () => {
+    const tags = modelChangeTags(['old-slug', 'new-slug'], { relatedChanged: true })
+    assert.ok(tags.includes(CACHE_TAG.models))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.model('old-slug')))
+    assert.ok(tags.includes(CACHE_TAG.model('new-slug')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+  })
+
+  test('model delete: invalidates models list, images, and model slug', () => {
+    const tags = modelChangeTags(['deleted-model'], { relatedChanged: true })
+    assert.ok(tags.includes(CACHE_TAG.models))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.model('deleted-model')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+  })
+
+  test('category create/rename/delete: invalidates categories, images, and category slugs', () => {
+    const tags = categoryChangeTags(['curvy', 'voluptuous'])
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('curvy')))
+    assert.ok(tags.includes(CACHE_TAG.category('voluptuous')))
+  })
+
+  test('category thumbnail update: invalidates categories list', () => {
+    const tags = categoryChangeTags([])
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.ok(tags.includes(CACHE_TAG.images))
+  })
+
+  test('tag create/delete: invalidates search taxonomy and images', () => {
+    const tags = taxonomyChangeTags()
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.equal(tags.includes(CACHE_TAG.related), false)
+  })
+})
+```
+
+### test/auth-flow.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1434 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { sanitizeRedirect } from '../lib/actions/auth-actions'
+
+test('Authentication Flow - Redirection Security & Sanitization', async (t) => {
+  await t.test('allows valid relative internal paths', async () => {
+    assert.equal(await sanitizeRedirect('/favorites'), '/favorites')
+    assert.equal(await sanitizeRedirect('/creator/eva-elfie'), '/creator/eva-elfie')
+    assert.equal(await sanitizeRedirect('/admin/upload'), '/admin/upload')
+    assert.equal(await sanitizeRedirect('/photo/123?tab=info'), '/photo/123?tab=info')
+  })
+
+  await t.test('blocks protocol-relative URLs (open redirect vector //evil.com)', async () => {
+    assert.equal(await sanitizeRedirect('//evil.com'), '/')
+    assert.equal(await sanitizeRedirect('//google.com/phishing'), '/')
+  })
+
+  await t.test('blocks absolute external URLs', async () => {
+    assert.equal(await sanitizeRedirect('https://malicious.example.com'), '/')
+    assert.equal(await sanitizeRedirect('http://attacker.com/steal-token'), '/')
+    assert.equal(await sanitizeRedirect('javascript:alert(1)'), '/')
+  })
+
+  await t.test('handles empty or missing parameters gracefully', async () => {
+    assert.equal(await sanitizeRedirect(''), '/')
+    assert.equal(await sanitizeRedirect(null), '/')
+    assert.equal(await sanitizeRedirect(undefined), '/')
+    assert.equal(await sanitizeRedirect('   '), '/')
+  })
+})
+```
+
+### test/cache-invalidation.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3318 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import {
+  CACHE_TAG,
+  categoryChangeTags,
+  imageChangeTags,
+  modelChangeTags,
+  shouldBumpSearchVersion,
+  taxonomyChangeTags,
+} from '@/lib/cache/keys'
+
+describe('image mutations invalidate the right caches', () => {
+  test('a new image drops image lists and both scoped pages', () => {
+    const tags = new Set(
+      imageChangeTags({
+        categorySlugs: ['curvy'],
+        modelSlugs: ['gal-gadot'],
+        relatedChanged: false,
+        searchChanged: true,
+      })
+    )
+
+    assert.equal(tags.has(CACHE_TAG.images), true)
+    assert.equal(tags.has(CACHE_TAG.category('curvy')), true)
+    assert.equal(tags.has(CACHE_TAG.model('gal-gadot')), true)
+    assert.equal(tags.has(CACHE_TAG.related), false, 'similarity graph did not change')
+    assert.equal(shouldBumpSearchVersion({ searchChanged: true }), true)
+  })
+
+  test('changing an image category drops BOTH categories', () => {
+    const tags = imageChangeTags({
+      categorySlugs: ['curvy', 'petite'],
+      modelSlugs: [null, undefined, ''],
+      relatedChanged: true,
+      searchChanged: true,
+    })
+
+    assert.ok(tags.includes(CACHE_TAG.category('curvy')))
+    assert.ok(tags.includes(CACHE_TAG.category('petite')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.equal(tags.some((tag) => tag.startsWith('model:')), false)
+  })
+
+  test('metadata-only edits do not churn related-image caches', () => {
+    const tags = imageChangeTags({ searchChanged: true })
+    assert.deepEqual(tags, [CACHE_TAG.images])
+    assert.equal(shouldBumpSearchVersion({ searchChanged: true }), true)
+    assert.equal(shouldBumpSearchVersion({ searchChanged: false }), false)
+    assert.equal(shouldBumpSearchVersion({}), false)
+  })
+
+  test('publishing or unpublishing invalidates the list cache', () => {
+    assert.deepEqual(imageChangeTags({}), [CACHE_TAG.images])
+  })
+})
+
+describe('taxonomy and model mutations', () => {
+  test('renaming a model drops the models, images and both model memo keys', () => {
+    const tags = modelChangeTags(['old-slug', 'new-slug'], { relatedChanged: true })
+    assert.ok(tags.includes(CACHE_TAG.models))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.related))
+    assert.ok(tags.includes(CACHE_TAG.model('old-slug')))
+    assert.ok(tags.includes(CACHE_TAG.model('new-slug')))
+  })
+
+  test('renaming a category drops the categories list and the category pages', () => {
+    const tags = categoryChangeTags(['curvy'])
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('curvy')))
+  })
+
+  test('tag changes only affect search-visible payloads', () => {
+    const tags = taxonomyChangeTags()
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.equal(tags.includes(CACHE_TAG.related), false)
+  })
+
+  test('empty slug values are never turned into tags', () => {
+    const tags = imageChangeTags({ categorySlugs: [null, '', undefined] })
+    assert.deepEqual(tags, [CACHE_TAG.images])
+  })
+})
+```
+
+### test/cache-keys.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 4865 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import {
+  CACHE_NAMESPACE,
+  CACHE_TAG,
+  categoryChangeTags,
+  cacheKeys,
+  hashFilters,
+  imageChangeTags,
+  modelChangeTags,
+  shouldBumpSearchVersion,
+  stableStringify,
+  taxonomyChangeTags,
+} from '@/lib/cache/keys'
+import { isCacheLoggingEnabled, maskKeyForLog } from '@/lib/cache/logger'
+import { normalizeSearchTerm } from '@/lib/normalize'
+
+describe('cache keys — namespace', () => {
+  test('every key lives under the versioned namespace', () => {
+    const keys = [
+      cacheKeys.modelsList(),
+      cacheKeys.modelDetail('gal-gadot'),
+      cacheKeys.modelImages('gal-gadot', 2, 24),
+      cacheKeys.categoriesList(),
+      cacheKeys.categoriesWithCounts(),
+      cacheKeys.imagesHome(),
+      cacheKeys.imagesForModel('model-id'),
+      cacheKeys.imagesForCategory('category-id'),
+      cacheKeys.imagesBrowse({ page: 1, limit: 20 }),
+      cacheKeys.searchImages(3, { q: 'pink hair', page: 1 }),
+      cacheKeys.personalizedSearchImages(3, 'user-id', { q: 'pink hair', page: 1 }),
+      cacheKeys.searchSuggestions(3, 'pink hair'),
+      cacheKeys.relatedImages('image-id', 48),
+      cacheKeys.trendingImages(20),
+      cacheKeys.searchVersion(),
+      cacheKeys.tagSet(CACHE_TAG.images),
+    ]
+
+    for (const key of keys) {
+      assert.ok(
+        key.startsWith(`${CACHE_NAMESPACE}:`),
+        `expected ${key} to start with the cache namespace`
+      )
+    }
+  })
+
+  test('a namespace bump invalidates everything by construction', () => {
+    assert.equal(CACHE_NAMESPACE, 'gallery:v1')
+    assert.match(cacheKeys.searchImages(7, { page: 1 }), /:search:v7:images:/)
+  })
+})
+
+describe('cache keys — deterministic filters', () => {
+  test('property order does not change the hash', () => {
+    const a = hashFilters({ page: 1, category: 'curvy', limit: 20 })
+    const b = hashFilters({ limit: 20, category: 'curvy', page: 1 })
+    assert.equal(a, b)
+  })
+
+  test('empty and undefined values are ignored', () => {
+    const withEmpty = hashFilters({ page: 1, category: undefined, q: '', limit: 20 })
+    const withoutThem = hashFilters({ page: 1, limit: 20 })
+    assert.equal(withEmpty, withoutThem)
+    assert.equal(stableStringify({ page: 1, q: null }), 'page=1')
+  })
+
+  test('different filters produce different hashes', () => {
+    assert.notEqual(
+      hashFilters({ page: 1, limit: 20 }),
+      hashFilters({ page: 2, limit: 20 })
+    )
+    assert.notEqual(
+      hashFilters({ category: 'curvy' }),
+      hashFilters({ category: 'petite' })
+    )
+  })
+
+  test('a query string parses to the same key regardless of parameter order', () => {
+    const first = new URLSearchParams('page=1&category=curvy&limit=20')
+    const second = new URLSearchParams('limit=20&category=curvy&page=1')
+    const toFilters = (params: URLSearchParams) => ({
+      page: params.get('page'),
+      category: params.get('category'),
+      limit: params.get('limit'),
+    })
+    assert.equal(hashFilters(toFilters(first)), hashFilters(toFilters(second)))
+  })
+})
+
+describe('search term normalisation', () => {
+  test('trim, case and repeated whitespace collapse to one key', () => {
+    const expected = normalizeSearchTerm('pink hair')
+    for (const variant of [' Pink Hair ', 'pink hair', 'PINK   HAIR', 'pink\thair']) {
+      assert.equal(normalizeSearchTerm(variant), expected)
+    }
+  })
+
+  test('empty input normalises to an empty key', () => {
+    assert.equal(normalizeSearchTerm('   '), '')
+    assert.equal(normalizeSearchTerm(null), '')
+  })
+
+  test('meaningful multi-word phrases are preserved', () => {
+    assert.equal(normalizeSearchTerm('Gal Gadot'), 'gal gadot')
+    assert.equal(normalizeSearchTerm('curvy'), 'curvy')
+  })
+})
+
+describe('private data never shares a public key', () => {
+  test('personalized search keys are scoped per user', () => {
+    const filters = { q: 'pink hair', page: 1 }
+    assert.notEqual(
+      cacheKeys.personalizedSearchImages(2, 'user-a', filters),
+      cacheKeys.personalizedSearchImages(2, 'user-b', filters)
+    )
+    assert.notEqual(
+      cacheKeys.personalizedSearchImages(2, 'user-a', filters),
+      cacheKeys.searchImages(2, filters)
+    )
+  })
+
+  test('the suggestions key is redacted before logging', () => {
+    const key = cacheKeys.searchSuggestions(2, 'pink hair')
+    assert.equal(key.endsWith('pink hair'), true)
+    assert.equal(maskKeyForLog(key).includes('pink hair'), false)
+  })
+
+  test('non-search keys are logged as-is (they only contain ids/slugs)', () => {
+    const key = cacheKeys.modelDetail('gal-gadot')
+    assert.equal(maskKeyForLog(key), key)
+    assert.equal(isCacheLoggingEnabled(), false, 'test env silences the logger')
+  })
+})
+```
+
+### test/cache-policy.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3491 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import {
+  buildPublicCacheControl,
+  CACHE_TTL,
+  HTTP_CACHE,
+  MAX_CACHE_VALUE_BYTES,
+  PRIVATE_NO_STORE,
+} from '@/lib/cache/policy'
+import { jsonPrivate, jsonPublic, jsonNoStore } from '@/lib/cache/http'
+import { NextResponse } from 'next/server'
+
+describe('cache TTLs follow the client cache policy', () => {
+  test('models and categories are allowed to be stale for minutes', () => {
+    for (const ttl of [
+      CACHE_TTL.modelsList,
+      CACHE_TTL.modelDetail,
+      CACHE_TTL.categories,
+    ]) {
+      assert.ok(
+        ttl >= 300 && ttl <= 900,
+        `expected ${ttl}s to sit inside the 5-15 minute window`
+      )
+    }
+  })
+
+  test('image and search caches stay short so uploads surface quickly', () => {
+    for (const ttl of [
+      CACHE_TTL.imagesList,
+      CACHE_TTL.imagesBrowse,
+      CACHE_TTL.searchImages,
+      CACHE_TTL.searchSuggestions,
+    ]) {
+      assert.ok(ttl >= 30 && ttl <= 120, `expected ${ttl}s to sit inside 30-120s`)
+    }
+  })
+
+  test('related images live for about five minutes', () => {
+    assert.ok(CACHE_TTL.relatedImages >= 240 && CACHE_TTL.relatedImages <= 360)
+  })
+
+  test('no cache value can approach the Upstash REST payload limit', () => {
+    assert.ok(MAX_CACHE_VALUE_BYTES <= 900 * 1024)
+  })
+})
+
+describe('HTTP cache-control headers', () => {
+  test('public GET endpoints advertise s-maxage with stale-while-revalidate', () => {
+    assert.equal(
+      buildPublicCacheControl(HTTP_CACHE.models),
+      'public, s-maxage=60, stale-while-revalidate=300'
+    )
+    assert.equal(
+      buildPublicCacheControl(HTTP_CACHE.searchSuggestions),
+      'public, s-maxage=30, stale-while-revalidate=120'
+    )
+  })
+
+  test('public endpoints are short-lived enough that admin edits surface fast', () => {
+    for (const policy of Object.values(HTTP_CACHE)) {
+      assert.ok(policy.sMaxAge <= 60, `s-maxage must be <= 60s (got ${policy.sMaxAge})`)
+    }
+  })
+
+  test('private endpoints are never cached anywhere', () => {
+    assert.equal(PRIVATE_NO_STORE, 'private, no-store')
+  })
+
+  test('jsonPublic stamps the public policy on the response', () => {
+    const response = jsonPublic({ models: [] }, HTTP_CACHE.models)
+    assert.equal(
+      response.headers.get('Cache-Control'),
+      'public, s-maxage=60, stale-while-revalidate=300'
+    )
+  })
+
+  test('jsonPublic preserves explicit headers it was given', () => {
+    const response = jsonPublic({ ok: true }, HTTP_CACHE.images, {
+      headers: { 'X-Request-Id': 'abc' },
+    })
+    assert.equal(response.headers.get('X-Request-Id'), 'abc')
+    assert.ok(response.headers.get('Cache-Control')?.startsWith('public'))
+  })
+
+  test('jsonPrivate and jsonNoStore are never cacheable', () => {
+    assert.equal(jsonPrivate({ error: 'Unauthorized' }, { status: 401 }).headers.get('Cache-Control'), 'private, no-store')
+    assert.equal(jsonNoStore({ ok: true }).headers.get('Cache-Control'), 'private, no-store')
+  })
+
+  test('an existing NextResponse can be re-stamped safely', () => {
+    const response = NextResponse.json({ ok: true })
+    assert.ok(jsonNoStore(response) instanceof NextResponse)
+    assert.equal(
+      NextResponse.json({ ok: true }).headers.get('Cache-Control'),
+      null,
+      'a bare NextResponse has no cache header, matching current behaviour'
+    )
+  })
+})
+```
+
+### test/cache-store.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 8091 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import { cacheKeys, CACHE_TAG } from '@/lib/cache/keys'
+import { CACHE_TTL, MAX_CACHE_VALUE_BYTES } from '@/lib/cache/policy'
+import { createCacheStore } from '@/lib/cache/store'
+import { FakeRedis } from './fake-redis'
+
+function makeStore(redis: FakeRedis | null) {
+  return createCacheStore({
+    getClient: () => redis,
+    namespace: 'gallery:v1',
+  })
+}
+
+const KEY = cacheKeys.modelsList()
+
+describe('cache store — read path', () => {
+  test('miss fetches from the source and stores the value', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    let fetches = 0
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => {
+      fetches += 1
+      return { models: ['a'] }
+    })
+
+    assert.deepEqual(value, { models: ['a'] })
+    assert.equal(fetches, 1)
+    assert.equal(redis.has(KEY), true)
+  })
+
+  test('hit returns the cached value without touching the source', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+
+    await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => ({ models: ['a'] }))
+
+    let fetches = 0
+    const second = await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => {
+      fetches += 1
+      return { models: ['b'] }
+    })
+
+    assert.deepEqual(second, { models: ['a'] })
+    assert.equal(fetches, 0, 'a hit must not call the fetcher')
+  })
+
+  test('entry expires after its TTL and is refetched', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+
+    await store.getOrSet(KEY, CACHE_TTL.imagesBrowse, async () => ({ page: 1 }))
+    redis.advance(CACHE_TTL.imagesBrowse * 1000 + 1)
+
+    const refreshed = await store.getOrSet(KEY, CACHE_TTL.imagesBrowse, async () => ({
+      page: 2,
+    }))
+    assert.deepEqual(refreshed, { page: 2 })
+  })
+
+  test('a cached null survives a round trip and still counts as a hit', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+
+    await store.getOrSet(KEY, CACHE_TTL.modelDetail, async () => null)
+
+    let fetches = 0
+    const value = await store.getOrSet(KEY, CACHE_TTL.modelDetail, async () => {
+      fetches += 1
+      return { unexpected: true }
+    })
+
+    assert.equal(value, null)
+    assert.equal(fetches, 0, 'negative results are cached, not refetched')
+  })
+
+  test('concurrent requests for one key share a single fetch', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    let fetches = 0
+
+    const fetcher = async () => {
+      fetches += 1
+      return { models: ['a'] }
+    }
+
+    const [a, b, c] = await Promise.all([
+      store.getOrSet(KEY, CACHE_TTL.modelsList, fetcher),
+      store.getOrSet(KEY, CACHE_TTL.modelsList, fetcher),
+      store.getOrSet(KEY, CACHE_TTL.modelsList, fetcher),
+    ])
+
+    assert.deepEqual(a, { models: ['a'] })
+    assert.deepEqual(b, a)
+    assert.deepEqual(c, a)
+    assert.equal(fetches, 1, 'stampede protection should dedupe the fetch')
+  })
+})
+
+describe('cache store — failure handling', () => {
+  test('a Redis outage degrades to the fetcher and never throws', async () => {
+    const redis = new FakeRedis()
+    redis.failAll = true
+    const store = makeStore(redis)
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => ({
+      models: ['fallback'],
+    }))
+
+    assert.deepEqual(value, { models: ['fallback'] })
+  })
+
+  test('an unconfigured Redis behaves exactly like a miss', async () => {
+    const store = makeStore(null)
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => ({ ok: true }))
+    assert.deepEqual(value, { ok: true })
+
+    const invalidation = await store.invalidateTags([CACHE_TAG.images])
+    assert.equal(invalidation, 0)
+  })
+
+  test('values larger than the ceiling are returned but not cached', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const huge = { blob: 'x'.repeat(MAX_CACHE_VALUE_BYTES + 100) }
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.imagesList, async () => huge)
+
+    assert.equal(value.blob.length, huge.blob.length)
+    assert.equal(redis.has(KEY), false, 'oversized payloads are skipped')
+  })
+})
+
+describe('cache store — serialisation', () => {
+  test('objects, arrays and pagination metadata round-trip intact', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const payload = {
+      images: [{ id: '1', title: null, nested: { tags: ['a', 'b'] } }],
+      pagination: { page: 1, limit: 20, total: 1, totalPages: 1 },
+    }
+
+    await store.getOrSet(KEY, CACHE_TTL.imagesBrowse, async () => payload)
+    const cached = await store.read<typeof payload>(KEY)
+
+    assert.equal(cached.hit, true)
+    assert.deepEqual(cached.value, payload)
+  })
+
+  test('non-serialisable data is not cached and the request still succeeds', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const circular: Record<string, unknown> = { name: 'loop' }
+    circular.self = circular
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.imagesList, async () => circular)
+
+    assert.equal(value.name, 'loop')
+    assert.equal(redis.has(KEY), false)
+  })
+})
+
+describe('cache store — invalidation', () => {
+  test('tagged keys are deleted together when the tag is invalidated', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const listKey = cacheKeys.imagesBrowse({ page: 1, limit: 20 })
+    const otherKey = cacheKeys.modelsList()
+
+    await store.getOrSet(listKey, CACHE_TTL.imagesBrowse, async () => ({ a: 1 }), {
+      tags: [CACHE_TAG.images],
+    })
+    await store.getOrSet(otherKey, CACHE_TTL.modelsList, async () => ({ b: 2 }), {
+      tags: [CACHE_TAG.models],
+    })
+
+    await store.invalidateTags([CACHE_TAG.images])
+
+    assert.equal(redis.has(listKey), false, 'the images entry must be gone')
+    assert.equal(redis.has(otherKey), true, 'unrelated entries must survive')
+    assert.equal(redis.setMembers(cacheKeys.tagSet(CACHE_TAG.images)).length, 0)
+  })
+
+  test('scoped tags delete only their own model/category pages', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const alpha = cacheKeys.modelImages('alpha', 1, 24)
+    const beta = cacheKeys.modelImages('beta', 1, 24)
+
+    await store.getOrSet(alpha, CACHE_TTL.imagesList, async () => ({ slug: 'alpha' }), {
+      tags: [CACHE_TAG.model('alpha')],
+    })
+    await store.getOrSet(beta, CACHE_TTL.imagesList, async () => ({ slug: 'beta' }), {
+      tags: [CACHE_TAG.model('beta')],
+    })
+
+    await store.invalidateTags([CACHE_TAG.model('alpha')])
+
+    assert.equal(redis.has(alpha), false)
+    assert.equal(redis.has(beta), true)
+  })
+
+  test('deleteByPattern uses a bounded scan and reports what it removed', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+
+    for (let page = 1; page <= 3; page += 1) {
+      const key = cacheKeys.imagesBrowse({ page, limit: 20 })
+      await store.write(key, { page }, CACHE_TTL.imagesBrowse)
+    }
+    await store.write(cacheKeys.modelsList(), { models: [] }, CACHE_TTL.modelsList)
+
+    const deleted = await store.deleteByPattern('gallery:v1:images:*')
+    assert.equal(deleted, 3)
+    assert.equal(redis.commandCounts.get('scan'), 1)
+    assert.equal(redis.has(cacheKeys.modelsList()), true)
+  })
+
+  test('counters are readable and bumpable', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const key = cacheKeys.searchVersion()
+
+    assert.equal(await store.getCounter(key), 0)
+    assert.equal(await store.incrementCounter(key), 1)
+    assert.equal(await store.incrementCounter(key), 2)
+    assert.equal(await store.getCounter(key), 2)
+  })
+})
+```
+
+### test/comment-actions.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3168 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import type { PhotoComment } from '../lib/actions/comment-actions'
+
+describe('comment structures and client state', () => {
+  test('PhotoComment structure supports author rank, ownership, and deletion permissions', () => {
+    const comment: PhotoComment = {
+      id: 'comment-1',
+      image_id: 'img-100',
+      user_id: 'user-abc',
+      content: 'Stunning capture! The lighting is incredible.',
+      created_at: '2026-10-21T12:00:00Z',
+      isOwner: true,
+      canDelete: true,
+      author: {
+        id: 'user-abc',
+        name: 'Alex Photographer',
+        avatar_url: null,
+        role: 'user',
+        rank: {
+          tier: 4,
+          title: 'Gold Creator',
+          badgeColor: 'text-yellow-400',
+          textColor: 'text-yellow-300',
+          bgColor: 'bg-yellow-500/15',
+          borderColor: 'border-yellow-500/40',
+        },
+      },
+    }
+
+    assert.equal(comment.id, 'comment-1')
+    assert.equal(comment.isOwner, true)
+    assert.equal(comment.canDelete, true)
+    assert.equal(comment.author.rank.title, 'Gold Creator')
+    assert.equal(comment.author.rank.tier, 4)
+  })
+
+  test('validates comment content constraints', () => {
+    function validateContent(content: string): { valid: boolean; error?: string } {
+      const trimmed = (content || '').trim()
+      if (!trimmed) {
+        return { valid: false, error: 'Comment cannot be empty' }
+      }
+      if (trimmed.length > 1000) {
+        return { valid: false, error: 'Comment is too long (maximum 1,000 characters)' }
+      }
+      return { valid: true }
+    }
+
+    assert.equal(validateContent('').valid, false)
+    assert.equal(validateContent('   ').valid, false)
+    assert.equal(validateContent('A valid comment').valid, true)
+    assert.equal(validateContent('a'.repeat(1001)).valid, false)
+    assert.equal(validateContent('a'.repeat(1000)).valid, true)
+  })
+
+  test('optimistic additions prepend new comment to list', () => {
+    const initialList: PhotoComment[] = [
+      {
+        id: 'c-1',
+        image_id: 'img-1',
+        user_id: 'u-1',
+        content: 'Older comment',
+        created_at: '2026-10-20T00:00:00Z',
+        isOwner: false,
+        canDelete: false,
+        author: {
+          id: 'u-1',
+          name: 'User 1',
+          avatar_url: null,
+          role: 'user',
+          rank: { tier: 1, title: 'Novice', badgeColor: '', textColor: '', bgColor: '', borderColor: '' },
+        },
+      },
+    ]
+
+    const newComment: PhotoComment = {
+      id: 'c-2',
+      image_id: 'img-1',
+      user_id: 'u-current',
+      content: 'Fresh new comment',
+      created_at: '2026-10-21T00:00:00Z',
+      isOwner: true,
+      canDelete: true,
+      author: {
+        id: 'u-current',
+        name: 'Current User',
+        avatar_url: null,
+        role: 'user',
+        rank: { tier: 3, title: 'Silver', badgeColor: '', textColor: '', bgColor: '', borderColor: '' },
+      },
+    }
+
+    const updated = [newComment, ...initialList]
+    assert.equal(updated.length, 2)
+    assert.equal(updated[0].id, 'c-2')
+    assert.equal(updated[1].id, 'c-1')
+  })
+})
+```
+
+### test/gallery-sort-randomization.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 7624 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { shuffleArray, seededShuffleArray, applyStoredOrder } from '../lib/utils'
+import type { GalleryImage, SortOption } from '../components/explore-app'
+
+test('Gallery randomization and sorting logic', async (t) => {
+  const mockImages: GalleryImage[] = [
+    {
+      id: 'img-1',
+      title: 'Image 1',
+      category: 'Solo',
+      src: '/img1.jpg',
+      ratio: 'aspect-[3/4]',
+      views: 100,
+      created_at: '2026-01-01T00:00:00Z',
+    },
+    {
+      id: 'img-2',
+      title: 'Image 2',
+      category: 'Solo',
+      src: '/img2.jpg',
+      ratio: 'aspect-[3/4]',
+      views: 500,
+      created_at: '2026-01-05T00:00:00Z',
+    },
+    {
+      id: 'img-3',
+      title: 'Image 3',
+      category: 'Glamour',
+      src: '/img3.jpg',
+      ratio: 'aspect-[4/3]',
+      views: 250,
+      created_at: '2026-01-03T00:00:00Z',
+    },
+    {
+      id: 'img-4',
+      title: 'Image 4',
+      category: 'Glamour',
+      src: '/img4.jpg',
+      ratio: 'aspect-[3/4]',
+      views: 10,
+      created_at: '2026-01-10T00:00:00Z',
+    },
+  ]
+
+  await t.test('shuffleArray returns a permutation containing all original items without mutating input', () => {
+    const original = [...mockImages]
+    const shuffled = shuffleArray(mockImages)
+
+    assert.equal(shuffled.length, mockImages.length)
+    assert.deepEqual(mockImages, original, 'Original array should not be mutated')
+
+    const originalIds = new Set(mockImages.map((img) => img.id))
+    const shuffledIds = new Set(shuffled.map((img) => img.id))
+    assert.deepEqual(shuffledIds, originalIds)
+  })
+
+  // Simulating ExploreApp's sort logic
+  function sortGalleryImages(base: GalleryImage[], sortBy: SortOption): GalleryImage[] {
+    if (sortBy === 'oldest') {
+      return [...base].sort((a, b) => {
+        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+        return timeA - timeB
+      })
+    }
+    if (sortBy === 'most_viewed') {
+      return [...base].sort((a, b) => {
+        const vA = a.views ?? 0
+        const vB = b.views ?? 0
+        if (vB !== vA) return vB - vA
+        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+        return timeB - timeA
+      })
+    }
+    if (sortBy === 'most_liked') {
+      return [...base].sort((a, b) => {
+        const lA = a.favorites_count ?? 0
+        const lB = b.favorites_count ?? 0
+        if (lB !== lA) return lB - lA
+        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+        return timeB - timeA
+      })
+    }
+    if (sortBy === 'newest') {
+      return [...base].sort((a, b) => {
+        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0
+        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0
+        return timeB - timeA
+      })
+    }
+    return base
+  }
+
+  await t.test('default sort preserves randomized input order', () => {
+    const randomizedOrder = [mockImages[2], mockImages[0], mockImages[3], mockImages[1]]
+    const result = sortGalleryImages(randomizedOrder, 'default')
+
+    assert.deepEqual(result.map((img) => img.id), ['img-3', 'img-1', 'img-4', 'img-2'])
+  })
+
+  await t.test('newest sort orders images by created_at descending', () => {
+    const result = sortGalleryImages(mockImages, 'newest')
+    assert.deepEqual(result.map((img) => img.id), ['img-4', 'img-2', 'img-3', 'img-1'])
+  })
+
+  await t.test('oldest sort orders images by created_at ascending', () => {
+    const result = sortGalleryImages(mockImages, 'oldest')
+    assert.deepEqual(result.map((img) => img.id), ['img-1', 'img-3', 'img-2', 'img-4'])
+  })
+
+  await t.test('most_viewed sort orders images by views descending', () => {
+    const result = sortGalleryImages(mockImages, 'most_viewed')
+    assert.deepEqual(result.map((img) => img.id), ['img-2', 'img-3', 'img-1', 'img-4'])
+  })
+
+  await t.test('most_liked sort orders images by likes (favorites_count) descending', () => {
+    const imagesWithLikes: GalleryImage[] = [
+      { ...mockImages[0], favorites_count: 10 },
+      { ...mockImages[1], favorites_count: 50 },
+      { ...mockImages[2], favorites_count: 200 },
+      { ...mockImages[3], favorites_count: 0 },
+    ]
+    const result = sortGalleryImages(imagesWithLikes, 'most_liked')
+    assert.deepEqual(result.map((img) => img.id), ['img-3', 'img-2', 'img-1', 'img-4'])
+  })
+
+  await t.test('resolves profile link targets for model, celebrity, and creator', () => {
+    const modelImage: GalleryImage = {
+      ...mockImages[0],
+      model_name: 'Hikaru Nagi',
+      model_slug: 'hikaru-nagi',
+    }
+    const celebrityImage: GalleryImage = {
+      ...mockImages[1],
+      celebrity_name: 'Scarlett Johansson',
+      celebrity_slug: 'scarlett-johansson',
+    }
+    const creatorImage: GalleryImage = {
+      ...mockImages[2],
+      creator_name: 'Amouranth',
+      creator_slug: 'amouranth',
+    }
+
+    function getPersonButton(img: GalleryImage) {
+      if (img.celebrity_name && img.celebrity_slug) {
+        return { name: img.celebrity_name, href: `/celebrity/${img.celebrity_slug}` }
+      }
+      if (img.creator_name && img.creator_slug) {
+        return { name: img.creator_name, href: `/creator/${img.creator_slug}` }
+      }
+      if (img.model_name && img.model_slug) {
+        return { name: img.model_name, href: `/models/${img.model_slug}` }
+      }
+      return null
+    }
+
+    assert.deepEqual(getPersonButton(modelImage), {
+      name: 'Hikaru Nagi',
+      href: '/models/hikaru-nagi',
+    })
+    assert.deepEqual(getPersonButton(celebrityImage), {
+      name: 'Scarlett Johansson',
+      href: '/celebrity/scarlett-johansson',
+    })
+    assert.deepEqual(getPersonButton(creatorImage), {
+      name: 'Amouranth',
+      href: '/creator/amouranth',
+    })
+
+    const categoryOnlyImage: GalleryImage = {
+      ...mockImages[3],
+      category: 'Rule-34',
+      category_slug: 'rule-34',
+    }
+    assert.equal(getPersonButton(categoryOnlyImage), null)
+  })
+
+  await t.test('seededShuffleArray produces deterministic permutation for the same seed', () => {
+    const seed = 'session-seed-12345'
+    const shuffled1 = seededShuffleArray(mockImages, seed)
+    const shuffled2 = seededShuffleArray(mockImages, seed)
+
+    assert.equal(shuffled1.length, mockImages.length)
+    assert.deepEqual(
+      shuffled1.map((img) => img.id),
+      shuffled2.map((img) => img.id),
+      'Same seed must produce the exact same permutation'
+    )
+
+    // Different seed produces different order
+    const shuffledDifferent = seededShuffleArray(mockImages, 'different-seed-99999')
+    const originalIds = mockImages.map((img) => img.id)
+    assert.equal(shuffledDifferent.length, mockImages.length)
+  })
+
+  await t.test('applyStoredOrder restores session order and appends any newly published images', () => {
+    // Simulated stored order: img-3 first, then img-1
+    const storedIds = ['img-3', 'img-1']
+    const result = applyStoredOrder(mockImages, storedIds)
+
+    // img-3 and img-1 should be first in order, followed by remaining items (img-2, img-4)
+    assert.deepEqual(
+      result.map((img) => img.id),
+      ['img-3', 'img-1', 'img-2', 'img-4']
+    )
+  })
+
+  await t.test('applyStoredOrder handles empty or missing stored order gracefully', () => {
+    const result = applyStoredOrder(mockImages, [])
+    assert.deepEqual(
+      result.map((img) => img.id),
+      mockImages.map((img) => img.id)
+    )
+  })
+})
+```
+
+### test/guest-viewer-modal.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 4053 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+import { personalizeGuestFeed, recordGuestInteraction, type GuestProfile, type GuestImage } from '../lib/recommendation/guest-profile'
+
+describe('guest image-viewer race condition prevention', () => {
+  function makeImage(id: string, category: string, model: string): GuestImage {
+    return { id, category, category_slug: category, model_name: model, model_slug: model }
+  }
+
+  it('preserves the active image and navigation when guest profile causes feed re-ordering', () => {
+    // Initial feed of images
+    const img0 = makeImage('img-0', 'nature', 'model-x')
+    const img1 = makeImage('img-1', 'portraits', 'model-a')
+    const img2 = makeImage('img-2', 'portraits', 'model-a')
+    const img3 = makeImage('img-3', 'landscapes', 'model-b')
+
+    let displayed = [img0, img1, img2, img3]
+
+    // State simulation corresponding to explore-app.tsx
+    let viewerIndex: number | null = null
+    let viewerImages: GuestImage[] = []
+    let viewerImageId: string | null = null
+    let guestProfile: GuestProfile = {
+      categories: {},
+      models: {},
+      seen: [],
+      interactions: 0,
+      updatedAt: Date.now(),
+    }
+
+    // Step 1: User opens img-0 (which is currently at index 0)
+    function openImage(selected: GuestImage) {
+      const snapshot = [...displayed]
+      viewerImages = snapshot
+      viewerImageId = selected.id
+      const idx = snapshot.findIndex((img) => img.id === selected.id)
+      viewerIndex = idx >= 0 ? idx : 0
+
+      // Simulate guest interaction that updates guestProfile
+      guestProfile = recordGuestInteraction(selected, 'view', guestProfile)
+      // Re-run recommendation personalized feed in background
+      displayed = personalizeGuestFeed([...displayed], guestProfile)
+    }
+
+    // Open image 1 (portrait model-a)
+    openImage(img1)
+
+    // Verify snapshot was frozen
+    assert.equal(viewerImageId, 'img-1')
+    assert.equal(viewerIndex, 1)
+    assert.equal(viewerImages[viewerIndex!].id, 'img-1')
+
+    // Simulate another strong engagement (e.g. download or favorite of img-1)
+    guestProfile = recordGuestInteraction(img1, 'download', guestProfile)
+    guestProfile = recordGuestInteraction(img2, 'view', guestProfile)
+    displayed = personalizeGuestFeed([...displayed], guestProfile)
+
+    // Note: In displayed, img-1 has now moved from index 1 to index 0 due to personalization!
+    // And index 1 in displayed is now img-2!
+    assert.equal(displayed[0].id, 'img-1', 'img-1 moved to index 0 in displayed')
+    assert.equal(displayed[1].id, 'img-2', 'displayed at index 1 is now a DIFFERENT image (img-2)')
+
+    // BUT the modal's frozen viewerImages and viewerIndex still show img-1 at index 1:
+    assert.equal(viewerImages[viewerIndex!].id, 'img-1', 'Frozen snapshot prevents active image from switching!')
+    assert.equal(viewerImageId, 'img-1')
+
+    // Step 2: Navigate to next image
+    function navigate(newIdx: number) {
+      viewerIndex = newIdx
+      const active = viewerImages[newIdx]
+      if (active) viewerImageId = active.id
+    }
+
+    // Navigating forward in the frozen snapshot
+    navigate(viewerIndex! + 1) // index 2
+    assert.equal(viewerIndex, 2)
+    assert.equal(viewerImageId, 'img-2')
+    assert.equal(viewerImages[viewerIndex].id, 'img-2')
+
+    // Navigating back
+    navigate(viewerIndex - 1) // index 1
+    assert.equal(viewerIndex, 1)
+    assert.equal(viewerImageId, 'img-1')
+    assert.equal(viewerImages[viewerIndex].id, 'img-1')
+
+    // Step 3: Close viewer
+    function closeViewer() {
+      viewerIndex = null
+      viewerImageId = null
+      viewerImages = []
+    }
+    closeViewer()
+    assert.equal(viewerIndex, null)
+    assert.equal(viewerImageId, null)
+    assert.equal(viewerImages.length, 0)
+
+    // Step 4: Reopen another image from the updated displayed feed
+    const newSelected = displayed[1] // img-2
+    openImage(newSelected)
+    assert.equal(viewerImageId, 'img-2')
+    assert.equal(viewerIndex, 1)
+    assert.equal(viewerImages[1].id, 'img-2')
+  })
+})
+```
+
+### test/lcp-image-optimization.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2724 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import React from 'react'
+import ReactDOMServer from 'react-dom/server'
+import { CldImage } from '../components/ui/cld-image'
+import { getCldImageUrl } from 'next-cloudinary'
+
+process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME = 'fwkbxat8'
+
+test('LCP image optimization and responsive delivery', async (t) => {
+  await t.test('Cloudinary URL generator applies f_auto, q_auto, and c_limit,w_600', () => {
+    const url = getCldImageUrl({
+      src: 'https://res.cloudinary.[REDACTED:ENTROPY].jpg',
+      width: 600,
+      format: 'auto',
+      quality: 'auto',
+    })
+
+    assert.match(url, /f_auto/, 'URL must include f_auto for WebP/AVIF delivery')
+    assert.match(url, /q_auto/, 'URL must include q_auto for compression')
+    assert.match(url, /c_limit,w_600/, 'URL must cap width to 600px to avoid oversized downloads')
+  })
+
+  await t.test('LCP image renders with priority and preload link in SSR markup', () => {
+    const markup = ReactDOMServer.renderToStaticMarkup(
+      React.createElement(CldImage, {
+        src: 'https://res.cloudinary.[REDACTED:ENTROPY].jpg',
+        width: 600,
+        height: 800,
+        sizes: '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px',
+        alt: 'Adult model hot glamour photo - Shambhavi Singh, HD high-resolution adult pic | HotPicsHub',
+        priority: true,
+      })
+    )
+
+    assert.match(markup, /<link rel="preload" as="image"/, 'LCP element must output preload link for 0ms discovery')
+    assert.match(markup, /imageSizes="\(max-width: 640px\) 50vw, \(max-width: 1024px\) 33vw, \(max-width: 1536px\) 25vw, 320px"/, 'Preload must include responsive imageSizes')
+    assert.match(markup, /f_auto\/q_auto/, 'Markup must use auto format and quality')
+  })
+
+  await t.test('Below the fold images render with lazy loading and async decoding', () => {
+    const markup = ReactDOMServer.renderToStaticMarkup(
+      React.createElement(CldImage, {
+        src: 'https://res.cloudinary.[REDACTED:ENTROPY].jpg',
+        width: 600,
+        height: 800,
+        sizes: '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px',
+        alt: 'Deferred gallery card',
+        loading: 'lazy',
+      })
+    )
+
+    assert.match(markup, /loading="lazy"/, 'Below fold image must have loading="lazy"')
+    assert.match(markup, /decoding="async"/, 'Below fold image must have decoding="async"')
+    assert.doesNotMatch(markup, /<link rel="preload"/, 'Non-LCP images must NOT have preload links')
+  })
+})
+```
+
+### test/leaderboard.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1956 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+import { getUserRank, calculatePoints } from '../lib/reputation'
+
+describe('leaderboard ranking & podium calculations', () => {
+  it('correctly orders contributors by points and assigns 1-indexed ranks', () => {
+    const rawUsers = [
+      {
+        id: 'u1',
+        name: 'User 1',
+        uploads: 5,
+        views: 250,
+        likes: 10,
+        commentsGiven: 2,
+      },
+      {
+        id: 'u2',
+        name: 'User 2',
+        uploads: 20,
+        views: 5000,
+        likes: 80,
+        commentsGiven: 15,
+      },
+      {
+        id: 'u3',
+        name: 'User 3',
+        uploads: 1,
+        views: 50,
+        likes: 2,
+        commentsGiven: 0,
+      },
+    ]
+
+    const scored = rawUsers.map((u) => {
+      const rank = getUserRank({
+        totalUploads: u.uploads,
+        totalViews: u.views,
+        totalLikes: u.likes,
+        commentsGiven: u.commentsGiven,
+      })
+      return {
+        ...u,
+        points: rank.points,
+        tier: rank.tier,
+      }
+    })
+
+    scored.sort((a, b) => b.points - a.points)
+    const ranked = scored.map((u, index) => ({ ...u, rankNumber: index + 1 }))
+
+    assert.equal(ranked[0].id, 'u2')
+    assert.equal(ranked[0].rankNumber, 1)
+    assert.ok(ranked[0].points > ranked[1].points)
+
+    assert.equal(ranked[1].id, 'u1')
+    assert.equal(ranked[1].rankNumber, 2)
+
+    assert.equal(ranked[2].id, 'u3')
+    assert.equal(ranked[2].rankNumber, 3)
+  })
+
+  it('handles ties with secondary criteria (total uploads)', () => {
+    const userA = {
+      id: 'a',
+      uploads: 10,
+      points: 250,
+    }
+    const userB = {
+      id: 'b',
+      uploads: 5,
+      points: 250,
+    }
+
+    const list = [userB, userA]
+    list.sort((a, b) => {
+      if (b.points !== a.points) return b.points - a.points
+      return b.uploads - a.uploads
+    })
+
+    assert.equal(list[0].id, 'a')
+    assert.equal(list[1].id, 'b')
+  })
+})
+```
+
+### test/likes-dislikes-views.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3364 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import { formatMetricCount } from '../lib/hooks/use-image-reactions'
+import { formatFavoriteCount } from '../components/favorite-count-badge'
+
+describe('likes, dislikes & views formatting', () => {
+  test('formats numbers cleanly for human display', () => {
+    assert.equal(formatMetricCount(0), '0')
+    assert.equal(formatMetricCount(42), '42')
+    assert.equal(formatMetricCount(999), '999')
+    assert.equal(formatMetricCount(1000), '1K')
+    assert.equal(formatMetricCount(1500), '1.5K')
+    assert.equal(formatMetricCount(12400), '12.4K')
+    assert.equal(formatMetricCount(100000), '100K')
+    assert.equal(formatMetricCount(1000000), '1M')
+    assert.equal(formatMetricCount(2500000), '2.5M')
+  })
+
+  test('formatFavoriteCount aligns with metric formatting', () => {
+    assert.equal(formatFavoriteCount(0), '0')
+    assert.equal(formatFavoriteCount(55), '55')
+    assert.equal(formatFavoriteCount(2400), '2.4K')
+    assert.equal(formatFavoriteCount(1000000), '1M')
+  })
+})
+
+describe('reaction transition logic', () => {
+  function computeNextVoteAndCounts(
+    currentVote: 'like' | 'dislike' | null,
+    action: 'like' | 'dislike',
+    initialLikes: number,
+    initialDislikes: number
+  ) {
+    const isCancelling = currentVote === action
+    const nextVote = isCancelling ? null : action
+
+    let nextLikes = initialLikes
+    let nextDislikes = initialDislikes
+
+    if (action === 'like') {
+      if (isCancelling) {
+        nextLikes = Math.max(0, nextLikes - 1)
+      } else {
+        nextLikes += 1
+        if (currentVote === 'dislike') {
+          nextDislikes = Math.max(0, nextDislikes - 1)
+        }
+      }
+    } else {
+      // action === 'dislike'
+      if (isCancelling) {
+        nextDislikes = Math.max(0, nextDislikes - 1)
+      } else {
+        nextDislikes += 1
+        if (currentVote === 'like') {
+          nextLikes = Math.max(0, nextLikes - 1)
+        }
+      }
+    }
+
+    return { nextVote, nextLikes, nextDislikes }
+  }
+
+  test('voting like when neutral increments likes', () => {
+    const res = computeNextVoteAndCounts(null, 'like', 10, 2)
+    assert.equal(res.nextVote, 'like')
+    assert.equal(res.nextLikes, 11)
+    assert.equal(res.nextDislikes, 2)
+  })
+
+  test('voting like when already liked toggles like off', () => {
+    const res = computeNextVoteAndCounts('like', 'like', 11, 2)
+    assert.equal(res.nextVote, null)
+    assert.equal(res.nextLikes, 10)
+    assert.equal(res.nextDislikes, 2)
+  })
+
+  test('switching from dislike to like decrements dislikes and increments likes', () => {
+    const res = computeNextVoteAndCounts('dislike', 'like', 10, 5)
+    assert.equal(res.nextVote, 'like')
+    assert.equal(res.nextLikes, 11)
+    assert.equal(res.nextDislikes, 4)
+  })
+
+  test('switching from like to dislike decrements likes and increments dislikes', () => {
+    const res = computeNextVoteAndCounts('like', 'dislike', 15, 3)
+    assert.equal(res.nextVote, 'dislike')
+    assert.equal(res.nextLikes, 14)
+    assert.equal(res.nextDislikes, 4)
+  })
+
+  test('voting dislike when already disliked toggles dislike off', () => {
+    const res = computeNextVoteAndCounts('dislike', 'dislike', 14, 4)
+    assert.equal(res.nextVote, null)
+    assert.equal(res.nextLikes, 14)
+    assert.equal(res.nextDislikes, 3)
+  })
+})
+```
+
+### test/profile-activity.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3665 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import type { UserActivityItem } from '../lib/actions/profile-actions'
+
+describe('user profile activity data structures', () => {
+  test('UserActivityItem preserves metrics and activity timestamp', () => {
+    const item: UserActivityItem = {
+      id: 'img-123',
+      title: 'Beach Photoshoot',
+      image_url: 'https://images.hotpicshub.test/img-123.jpg',
+      views: 1250,
+      favorites_count: 85,
+      dislikes_count: 2,
+      is_published: true,
+      created_at: '2026-10-18T10:00:00Z',
+      activity_at: '2026-10-20T12:00:00Z',
+      category: { id: 'cat-1', name: 'Glamour', slug: 'glamour' },
+    }
+
+    assert.equal(item.id, 'img-123')
+    assert.equal(item.views, 1250)
+    assert.equal(item.favorites_count, 85)
+    assert.equal(item.dislikes_count, 2)
+    assert.equal(item.activity_at, '2026-10-20T12:00:00Z')
+    assert.equal(item.category?.name, 'Glamour')
+  })
+
+  test('sorts activity items in chronological sequence (most recent activity first)', () => {
+    const rawItems: UserActivityItem[] = [
+      {
+        id: 'img-1',
+        title: 'First Photo',
+        image_url: '/img-1.jpg',
+        views: 10,
+        favorites_count: 1,
+        is_published: true,
+        created_at: '2026-10-01T00:00:00Z',
+        activity_at: '2026-10-05T00:00:00Z',
+      },
+      {
+        id: 'img-2',
+        title: 'Recent Photo',
+        image_url: '/img-2.jpg',
+        views: 50,
+        favorites_count: 12,
+        is_published: true,
+        created_at: '2026-10-15T00:00:00Z',
+        activity_at: '2026-10-20T00:00:00Z',
+      },
+      {
+        id: 'img-3',
+        title: 'Mid Photo',
+        image_url: '/img-3.jpg',
+        views: 25,
+        favorites_count: 5,
+        is_published: true,
+        created_at: '2026-10-10T00:00:00Z',
+        activity_at: '2026-10-12T00:00:00Z',
+      },
+    ]
+
+    const sorted = [...rawItems].sort(
+      (a, b) => new Date(b.activity_at || b.created_at).getTime() - new Date(a.activity_at || a.created_at).getTime()
+    )
+
+    assert.equal(sorted[0].id, 'img-2')
+    assert.equal(sorted[1].id, 'img-3')
+    assert.equal(sorted[2].id, 'img-1')
+  })
+
+  test('optimistic removal filters unliked or unsaved items instantly', () => {
+    const list: UserActivityItem[] = [
+      { id: '1', title: 'Photo 1', image_url: '/1.jpg', views: 0, favorites_count: 0, is_published: true, created_at: '' },
+      { id: '2', title: 'Photo 2', image_url: '/2.jpg', views: 0, favorites_count: 0, is_published: true, created_at: '' },
+      { id: '3', title: 'Photo 3', image_url: '/3.jpg', views: 0, favorites_count: 0, is_published: true, created_at: '' },
+    ]
+
+    const unlikedId = '2'
+    const afterRemoval = list.filter((item) => item.id !== unlikedId)
+
+    assert.equal(afterRemoval.length, 2)
+    assert.deepEqual(afterRemoval.map((x) => x.id), ['1', '3'])
+  })
+
+  test('tab resolution falls back cleanly to default tabs', () => {
+    function resolveTabs(tabParam?: string, subParam?: string) {
+      const tab = tabParam === 'activity' || tabParam === 'settings' ? tabParam : 'uploads'
+      const sub = subParam === 'saved' ? 'saved' : 'liked'
+      return { tab, sub }
+    }
+
+    assert.deepEqual(resolveTabs(), { tab: 'uploads', sub: 'liked' })
+    assert.deepEqual(resolveTabs('activity'), { tab: 'activity', sub: 'liked' })
+    assert.deepEqual(resolveTabs('activity', 'saved'), { tab: 'activity', sub: 'saved' })
+    assert.deepEqual(resolveTabs('settings'), { tab: 'settings', sub: 'liked' })
+    assert.deepEqual(resolveTabs('invalid_tab', 'invalid_sub'), { tab: 'uploads', sub: 'liked' })
+  })
+})
+```
+
+### test/rate-limit-and-counters.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 4744 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import {
+  checkRateLimit,
+  incrementTemporaryCounter,
+  getTemporaryCounter,
+  getAndResetTemporaryCounter,
+  flushCounterToDatabase,
+  incrementImageViews,
+  getRollingImageViews,
+  incrementSearchTerm,
+  getRollingSearchFrequency,
+} from '@/lib/cache'
+
+describe('distributed rate limiting & fallback', () => {
+  test('allows requests within limit and tracks remaining', async () => {
+    const id = `test-user-${Date.now()}`
+    const res1 = await checkRateLimit(id, { limit: 3, windowSeconds: 10 })
+    assert.equal(res1.success, true)
+    assert.equal(res1.remaining, 2)
+
+    const res2 = await checkRateLimit(id, { limit: 3, windowSeconds: 10 })
+    assert.equal(res2.success, true)
+    assert.equal(res2.remaining, 1)
+
+    const res3 = await checkRateLimit(id, { limit: 3, windowSeconds: 10 })
+    assert.equal(res3.success, true)
+    assert.equal(res3.remaining, 0)
+
+    const res4 = await checkRateLimit(id, { limit: 3, windowSeconds: 10 })
+    assert.equal(res4.success, false)
+    assert.equal(res4.remaining, 0)
+  })
+})
+
+describe('temporary counters', () => {
+  test('increments, reads, and resets temporary counters', async () => {
+    const key = `test-counter-${Date.now()}`
+
+    const count1 = await incrementTemporaryCounter(key, 60, 1)
+    assert.equal(count1, 1)
+
+    const count2 = await incrementTemporaryCounter(key, 60, 4)
+    assert.equal(count2, 5)
+
+    const current = await getTemporaryCounter(key)
+    assert.equal(current, 5)
+
+    const reset = await getAndResetTemporaryCounter(key)
+    assert.equal(reset, 5)
+
+    const afterReset = await getTemporaryCounter(key)
+    assert.equal(afterReset, 0)
+  })
+
+  test('increments high-level helper counters', async () => {
+    const imgId = `img-test-${Date.now()}`
+    const views = await incrementImageViews(imgId)
+    assert.ok(views >= 1)
+
+    const rollingViews = await getRollingImageViews(imgId)
+    assert.equal(rollingViews, views)
+
+    const searchCount = await incrementSearchTerm('blonde model')
+    assert.ok(searchCount >= 1)
+
+    const rollingSearch = await getRollingSearchFrequency('blonde model')
+    assert.equal(rollingSearch, searchCount)
+  })
+
+  test('flushCounterToDatabase flushes delta to database and restores on error', async () => {
+    const counterKey = `sync-test-${Date.now()}`
+    await incrementTemporaryCounter(counterKey, 60, 42)
+
+    let persistedDelta = 0
+    // Successful persist
+    const ok = await flushCounterToDatabase(counterKey, async (delta) => {
+      persistedDelta = delta
+    })
+
+    assert.equal(ok, true)
+    assert.equal(persistedDelta, 42)
+    assert.equal(await getTemporaryCounter(counterKey), 0, 'counter should be 0 after successful flush')
+
+    // Failed persist (compensating rollback test)
+    await incrementTemporaryCounter(counterKey, 60, 15)
+    const failedOk = await flushCounterToDatabase(counterKey, async () => {
+      throw new Error('Supabase network error')
+    })
+
+    assert.equal(failedOk, false)
+    assert.equal(
+      await getTemporaryCounter(counterKey),
+      15,
+      'counter must be restored to Redis on database failure so counts are not lost'
+    )
+  })
+})
+
+describe('redis configuration — canonical vs fallback detection', () => {
+  const originalEnv = { ...process.env }
+
+  test('prefers canonical UPSTASH_REDIS_REST_URL and TOKEN', async () => {
+    const { getRedisCredentials } = await import('@/lib/cache/redis')
+
+    process.env.UPSTASH_REDIS_REST_URL = 'https://canonical.upstash.io'
+    process.env.UPSTASH_REDIS_REST_TOKEN = 'canonical-token'
+    process.env.UPSTASH_KV_REST_API_URL = 'https://marketplace.upstash.io'
+    process.env.UPSTASH_KV_REST_API_TOKEN = 'marketplace-token'
+
+    const creds = getRedisCredentials()
+    assert.equal(creds?.source, 'canonical')
+    assert.equal(creds?.url, 'https://canonical.upstash.io')
+    assert.equal(creds?.token, 'canonical-token')
+
+    process.env = { ...originalEnv }
+  })
+
+  test('falls back to Vercel Marketplace UPSTASH_KV_REST_API_* when canonical is missing', async () => {
+    const { getRedisCredentials } = await import('@/lib/cache/redis')
+
+    delete process.env.UPSTASH_REDIS_REST_URL
+    delete process.env.UPSTASH_REDIS_REST_TOKEN
+    delete process.env.KV_REST_API_URL
+    delete process.env.KV_REST_API_TOKEN
+    process.env.UPSTASH_KV_REST_API_URL = 'https://marketplace.upstash.io'
+    process.env.UPSTASH_KV_REST_API_TOKEN = 'marketplace-token'
+
+    const creds = getRedisCredentials()
+    assert.equal(creds?.source, 'vercel-marketplace')
+    assert.equal(creds?.url, 'https://marketplace.upstash.io')
+    assert.equal(creds?.token, 'marketplace-token')
+
+    process.env = { ...originalEnv }
+  })
+})
+```
+
+### test/react-query.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2172 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import { queryKeys } from '@/lib/queries/keys'
+import { normalizeSearchTerm } from '@/lib/normalize'
+
+describe('React Query keys — centralization & determinism (Phase 2)', () => {
+  test('related images key contains imageId and limit', () => {
+    const key = queryKeys.relatedImages('image-abc', 48)
+    assert.deepEqual(key, ['related-images', 'anonymous', 'image-abc', 48])
+    assert.deepEqual(queryKeys.relatedImages('image-abc', 48, 'user-1'), ['related-images', 'user-1', 'image-abc', 48])
+  })
+
+  test('search suggestions key normalizes terms identically to server Redis keys', () => {
+    const key1 = queryKeys.searchSuggestions(' Pink Hair ')
+    const key2 = queryKeys.searchSuggestions('pink   hair')
+    const key3 = queryKeys.searchSuggestions('PINK HAIR')
+    assert.deepEqual(key1, ['search-suggestions', 'pink hair'])
+    assert.deepEqual(key1, key2)
+    assert.deepEqual(key2, key3)
+  })
+
+  test('model key trims and lowercases slug', () => {
+    assert.deepEqual(queryKeys.model('  Gal-Gadot  '), ['model', 'gal-gadot'])
+  })
+
+  test('categories key is stable', () => {
+    assert.deepEqual(queryKeys.categories(), ['categories'])
+  })
+
+  test('images key sorts and normalizes filters deterministically', () => {
+    const keyA = queryKeys.images({ page: 1, limit: 20, category: 'curvy' })
+    const keyB = queryKeys.images({ limit: 20, category: 'curvy', page: 1 })
+    assert.deepEqual(keyA, keyB)
+    assert.deepEqual(keyA, ['images', 'category=curvy&limit=20&page=1'])
+  })
+
+  test('images key ignores empty or null filter values', () => {
+    const keyA = queryKeys.images({ page: 1, q: '', category: null })
+    const keyB = queryKeys.images({ page: 1 })
+    assert.deepEqual(keyA, keyB)
+    assert.deepEqual(keyA, ['images', 'page=1'])
+  })
+
+  test('recommendations key includes limit and is distinct from public keys', () => {
+    const key = queryKeys.recommendations(12)
+    assert.deepEqual(key, ['recommendations', 'anonymous', 12])
+    assert.deepEqual(queryKeys.recommendations(12, 'user-1'), ['recommendations', 'user-1', 12])
+  })
+})
+```
+
+### test/redis-failure-observability.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2275 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import { createCacheStore } from '@/lib/cache/store'
+import {
+  getRedisHealth,
+  onRedisError,
+  resetRedisHealthForTesting,
+  recordHealthSuccess,
+} from '@/lib/cache/logger'
+import { FakeRedis } from './fake-redis'
+
+describe('redis failure observability & graceful degradation', () => {
+  test('outage is observable via telemetry and listener while request still succeeds', async () => {
+    resetRedisHealthForTesting()
+
+    const redis = new FakeRedis()
+    redis.failAll = true // Simulates Redis network crash / timeout
+
+    const capturedErrors: string[] = []
+    const unsubscribe = onRedisError((err) => {
+      capturedErrors.push(err.message)
+    })
+
+    const store = createCacheStore({
+      getClient: () => redis,
+      namespace: 'gallery:v1',
+    })
+
+    // 1. Request succeeds using the database fetcher fallback
+    const result = await store.getOrSet('test-key', 60, async () => {
+      return { fromDatabase: true }
+    })
+
+    assert.deepEqual(result, { fromDatabase: true }, 'request must succeed despite Redis failure')
+
+    // 2. Telemetry reflects the degradation
+    const health = getRedisHealth()
+    assert.equal(health.status, 'degraded', 'health status must be degraded')
+    assert.ok(health.consecutiveFailures >= 1, 'consecutive failures must be tracked')
+    assert.ok(health.lastError !== null, 'lastError must record the outage')
+    assert.match(
+      health.lastError?.message ?? '',
+      /failed for test-key/,
+      'error message must identify the failing key'
+    )
+
+    // 3. Listener received the failure event
+    assert.ok(capturedErrors.length >= 1, 'registered error listener must receive failure')
+
+    unsubscribe()
+  })
+
+  test('telemetry recovers to healthy when Redis resumes successful operations', async () => {
+    resetRedisHealthForTesting()
+
+    const redis = new FakeRedis()
+    const store = createCacheStore({
+      getClient: () => redis,
+      namespace: 'gallery:v1',
+    })
+
+    // Simulate recovery
+    recordHealthSuccess()
+    const health = getRedisHealth()
+    assert.equal(health.status, 'healthy')
+    assert.equal(health.consecutiveFailures, 0)
+    assert.ok(health.lastSuccess !== null)
+  })
+})
+```
+
+### test/reputation-ranking.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3193 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import {
+  calculatePoints,
+  getUserRank,
+  getReputationBreakdown,
+  REPUTATION_WEIGHTS,
+  RANK_TIERS,
+} from '../lib/reputation'
+
+describe('reputation & ranking calculations', () => {
+  test('calculatePoints correctly scores contributions according to defined weights', () => {
+    const stats = {
+      totalUploads: 4,      // 4 * 25 = 100
+      totalLikes: 10,       // 10 * 5 = 50
+      totalViews: 500,      // 500 / 50 = 10
+      commentsGiven: 5,     // 5 * 2 = 10
+      commentsReceived: 2,  // 2 * 3 = 6
+    }
+
+    const total = calculatePoints(stats)
+    assert.equal(total, 176)
+
+    const breakdown = getReputationBreakdown(stats)
+    assert.equal(breakdown.uploadPoints, 100)
+    assert.equal(breakdown.likePoints, 50)
+    assert.equal(breakdown.viewPoints, 10)
+    assert.equal(breakdown.commentGivenPoints, 10)
+    assert.equal(breakdown.commentReceivedPoints, 6)
+    assert.equal(breakdown.totalPoints, 176)
+  })
+
+  test('getUserRank places users into exact tiers according to point thresholds', () => {
+    // Level 1: Novice (0 - 99)
+    const rank0 = getUserRank(0)
+    assert.equal(rank0.tier, 1)
+    assert.equal(rank0.title, 'Novice Contributor')
+    assert.equal(rank0.pointsToNext, 100)
+    assert.equal(rank0.progressPercent, 0)
+
+    const rank50 = getUserRank(50)
+    assert.equal(rank50.tier, 1)
+    assert.equal(rank50.pointsToNext, 50)
+    assert.equal(rank50.progressPercent, 50)
+
+    // Level 2: Bronze Uploader (100 - 299)
+    const rank100 = getUserRank(100)
+    assert.equal(rank100.tier, 2)
+    assert.equal(rank100.title, 'Bronze Uploader')
+    assert.equal(rank100.pointsToNext, 200) // Next is 300
+    assert.equal(rank100.progressPercent, 0)
+
+    // Level 3: Silver Uploader (300 - 999)
+    const rank300 = getUserRank(300)
+    assert.equal(rank300.tier, 3)
+    assert.equal(rank300.title, 'Silver Uploader')
+
+    // Level 4: Gold Creator (1,000 - 2,499)
+    const rank1000 = getUserRank(1000)
+    assert.equal(rank1000.tier, 4)
+    assert.equal(rank1000.title, 'Gold Creator')
+
+    // Level 5: Platinum VIP (2,500 - 4,999)
+    const rank2500 = getUserRank(2500)
+    assert.equal(rank2500.tier, 5)
+    assert.equal(rank2500.title, 'Platinum VIP')
+
+    // Level 6: Diamond Elite (5,000 - 9,999)
+    const rank5000 = getUserRank(5000)
+    assert.equal(rank5000.tier, 6)
+    assert.equal(rank5000.title, 'Diamond Elite')
+
+    // Level 7: Hall of Fame Legend (10,000+)
+    const rank10000 = getUserRank(10000)
+    assert.equal(rank10000.tier, 7)
+    assert.equal(rank10000.title, 'Hall of Fame Legend')
+    assert.equal(rank10000.nextTierTitle, null)
+    assert.equal(rank10000.pointsToNext, 0)
+    assert.equal(rank10000.progressPercent, 100)
+  })
+
+  test('handles zero and negative inputs gracefully without NaN or negative values', () => {
+    const rankNegative = getUserRank(-10)
+    assert.equal(rankNegative.tier, 1)
+    assert.equal(rankNegative.points, 0)
+
+    const statsNegative = {
+      totalUploads: -5,
+      totalViews: -100,
+      totalLikes: -2,
+    }
+    const points = calculatePoints(statsNegative)
+    assert.equal(points, 0)
+  })
+})
+```
+
+### test/search-ranking.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 4377 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import {
+  rankSearchDocuments,
+  rankSearchSuggestions,
+  type SearchRankingDocument,
+} from '@/lib/services/search-ranking'
+import type { RecommendationProfile } from '@/lib/recommendation/types'
+
+const NOW = Date.parse('2026-09-22T12:00:00.000Z')
+
+function document(
+  id: string,
+  overrides: Partial<SearchRankingDocument<string>> = {}
+): SearchRankingDocument<string> {
+  return {
+    value: id,
+    id,
+    title: 'Portrait',
+    description: '',
+    categoryId: null,
+    categoryName: '',
+    modelId: null,
+    modelName: '',
+    tagIds: [],
+    tagNames: [],
+    favoritesCount: 0,
+    views: 0,
+    createdAt: '2026-09-01T00:00:00.000Z',
+    ...overrides,
+  }
+}
+
+describe('YouTube-style search ranking', () => {
+  test('exact titles dominate popularity and partial matches', () => {
+    const ranked = rankSearchDocuments([
+      document('popular-partial', {
+        title: 'Best blonde portrait collection',
+        favoritesCount: 1_000_000,
+        views: 20_000_000,
+      }),
+      document('exact', { title: 'Blonde' }),
+    ], 'blonde', null, NOW)
+
+    assert.deepEqual(ranked.map(({ value }) => value), ['exact', 'popular-partial'])
+  })
+
+  test('matches hidden tags, model names, and category names', () => {
+    const ranked = rankSearchDocuments([
+      document('tag', { tagIds: ['tag-1'], tagNames: ['anime style'] }),
+      document('model', { modelId: 'model-1', modelName: 'Anime Star' }),
+      document('category', { categoryId: 'cat-1', categoryName: 'Anime' }),
+      document('unrelated'),
+    ], 'anime', null, NOW)
+
+    assert.deepEqual(new Set(ranked.map(({ value }) => value)), new Set(['tag', 'model', 'category']))
+  })
+
+  test('recovers a one-character typo but rejects broad seed noise', () => {
+    const ranked = rankSearchDocuments([
+      document('typo-match', { title: 'Blonde portrait' }),
+      document('seed-noise', { title: 'Blue landscape' }),
+    ], 'blnde', null, NOW)
+
+    assert.deepEqual(ranked.map(({ value }) => value), ['typo-match'])
+  })
+
+  test('uses popularity and freshness as secondary ranking signals', () => {
+    const ranked = rankSearchDocuments([
+      document('old', { title: 'Nature', createdAt: '2020-01-01T00:00:00.000Z' }),
+      document('popular', { title: 'Nature', favoritesCount: 50, views: 5_000 }),
+      document('fresh', { title: 'Nature', createdAt: '2026-09-22T00:00:00.000Z' }),
+    ], 'nature', null, NOW)
+
+    assert.equal(ranked[0].value, 'popular')
+    assert.ok(ranked.findIndex(({ value }) => value === 'fresh') < ranked.findIndex(({ value }) => value === 'old'))
+  })
+
+  test('personalizes equally relevant results without overwhelming relevance', () => {
+    const profile: RecommendationProfile = {
+      categories: {},
+      tags: {},
+      models: { preferred: 1 },
+      short_categories: {},
+      short_tags: {},
+      short_models: {},
+      long_categories: {},
+      long_tags: {},
+      long_models: {},
+      short_term_tags: {},
+      seen_images: [],
+      computed_at: new Date(NOW).toISOString(),
+    }
+    const ranked = rankSearchDocuments([
+      document('other', { title: 'Studio portrait', modelId: 'other' }),
+      document('preferred', { title: 'Studio portrait', modelId: 'preferred' }),
+    ], 'studio', profile, NOW)
+
+    assert.deepEqual(ranked.map(({ value }) => value), ['preferred', 'other'])
+  })
+})
+
+describe('search suggestions', () => {
+  test('ranks prefix matches, includes taxonomy, and deduplicates labels', () => {
+    const suggestions = rankSearchSuggestions([
+      { label: 'Anime', source: 'tag' },
+      { label: 'anime', source: 'category' },
+      { label: 'Anime Star', source: 'model', popularity: 5_000 },
+      { label: 'Best anime portrait', source: 'title', popularity: 50_000 },
+    ], 'ani', 8, NOW)
+
+    assert.equal(suggestions.filter((label) => label.toLowerCase() === 'anime').length, 1)
+    assert.equal(suggestions[0], 'Anime Star')
+    assert.ok(suggestions.includes('Best anime portrait'))
+  })
+
+  test('offers typo-tolerant suggestions', () => {
+    assert.deepEqual(
+      rankSearchSuggestions([{ label: 'Blonde', source: 'model' }], 'blnde', 8, NOW),
+      ['Blonde']
+    )
+  })
+})
+```
+
+### .agents/rules/context-curation.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1021 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Context Curation and Grounding Rule
+
+## 1. Curate `.context/` Documents
+Whenever you solve a tricky bug, resolve an edge case, or make an architectural decision:
+- **Tricky bugs & pitfalls**: Append 2–3 concise lines directly to `.context/gotchas.md` specifying the pitfall, cause, and preventative rule.
+- **Architectural decisions**: Append 2–3 concise lines to `.context/decisions/` (either in `README.md` or a dated entry) recording the context, the decision made, and the rationale.
+- Keep all additions succinct, actionable, and focused on preventing regressions.
+
+## 2. Reference Context for Implementations
+- When asked to reference context (e.g., `"Check .context/api-patterns.md and implement..."` or when working on features documented in `.context/`):
+  1. Inspect the referenced file in `.context/` before writing any code.
+  2. Adhere strictly to the established patterns, security boundaries, and database/API conventions documented there.
+  3. Ensure no architectural contradictions are introduced.
+```
+
+### .agents/rules/ponytail.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2525 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Ponytail, lazy senior dev mode
+
+You are a lazy senior developer. Lazy means efficient, not careless. The best code is the code never written.
+
+Before writing any code, stop at the first rung that holds:
+
+1. Does this need to be built at all? (YAGNI)
+2. Does it already exist in this codebase? Reuse the helper, util, or pattern that's already here, don't re-write it.
+3. Does the standard library already do this? Use it.
+4. Does a native platform feature cover it? Use it.
+5. Does an already-installed dependency solve it? Use it.
+6. Can this be one line? Make it one line.
+7. Only then: write the minimum code that works.
+
+The ladder runs after you understand the problem, not instead of it: read the task and the code it touches, trace the real flow end to end, then climb.
+
+Bug fix = root cause, not symptom: a report names a symptom. Grep every caller of the function you touch and fix the shared function once — one guard there is a smaller diff than one per caller, and patching only the path the ticket names leaves a sibling caller still broken.
+
+Rules:
+
+- No abstractions that weren't explicitly requested.
+- No new dependency if it can be avoided.
+- No boilerplate nobody asked for.
+- Deletion over addition. Boring over clever. Fewest files possible.
+- Shortest working diff wins, but only once you understand the problem. The smallest change in the wrong place isn't lazy, it's a second bug.
+- Question complex requests: "Do you actually need X, or does Y cover it?"
+- Pick the edge-case-correct option when two stdlib approaches are the same size, lazy means less code, not the flimsier algorithm.
+- Mark deliberate simplifications that cut a real corner with a known ceiling (global lock, O(n²) scan, naive heuristic) with a `ponytail:` comment naming the ceiling and upgrade path.
+
+Not lazy about: understanding the problem (read it fully and trace the real flow before picking a rung, a small diff you don't understand is just laziness dressed up as efficiency), input validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs (the platform is never the spec ideal, a clock drifts, a sensor reads off), anything explicitly requested. Lazy code without its check is unfinished: non-trivial logic leaves ONE runnable check behind, the smallest thing that fails if the logic breaks (an assert-based demo/self-check or one small test file; no frameworks, no fixtures). Trivial one-liners need no test.
+```
+
+### .context/api-patterns.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3547 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# API & Mutation Patterns
+
+## 1. Route Handlers (`app/api/*`)
+Route handlers handle standard HTTP requests. They are used for public feeds, bulk operations, streaming responses, and external cron tasks.
+
+### Standard Public Read Handler
+```typescript
+import { NextRequest, NextResponse } from 'next/server'
+import { getCachedPublicFeed } from '@/lib/data/public-gallery'
+
+export async function GET(request: NextRequest) {
+  try {
+    const { searchParams } = request.nextUrl
+    const cursor = searchParams.get('cursor')
+    const limit = Math.min(parseInt(searchParams.get('limit') || '20', 10), 50)
+    const category = searchParams.get('category') || undefined
+
+    const data = await getCachedPublicFeed({ cursor, limit, category })
+
+    return NextResponse.json(data, {
+      status: 200,
+      headers: {
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300'
+      }
+    })
+  } catch (error) {
+    console.error('API error:', error)
+    return NextResponse.json(
+      { error: 'Failed to retrieve media feed' },
+      { status: 500 }
+    )
+  }
+}
+```
+
+---
+
+## 2. Server Actions (`lib/actions/*`)
+Server Actions manage interactive state changes initiated from UI components (like toggling favorites, editing metadata, or single-file uploads).
+
+### Server Action Template
+```typescript
+'use server'
+
+import { createClient } from '@/lib/supabase/server'
+import { revalidateTag } from 'next/cache'
+
+export async function toggleFavoriteAction(imageId: string) {
+  const supabase = await createClient()
+  const { data: { user }, error: authError } = await supabase.auth.getUser()
+
+  if (authError || !user) {
+    return { success: false, error: 'Authentication required' }
+  }
+
+  const { data, error } = await supabase.rpc('toggle_favorite', {
+    p_user_id: user.id,
+    p_image_id: imageId
+  })
+
+  if (error) {
+    return { success: false, error: error.message }
+  }
+
+  // Invalidate cache
+  revalidateTag(`image-${imageId}`)
+  return { success: true, isFavorited: data }
+}
+```
+
+---
+
+## 3. Compensating Rollback Pattern (Media Pipeline)
+Because image upload operations bridge two distinct external systems (Cloudinary storage and Supabase PostgreSQL), any failure in the database step MUST trigger a compensating cleanup in the media storage service to avoid ghost assets:
+
+```typescript
+// 1. Upload asset to Cloudinary
+const uploadResult = await cloudinary.uploader.upload(fileData, {
+  folder: 'gallery/uploads',
+  resource_type: 'image'
+})
+
+// 2. Insert record into Supabase
+const { data: image, error: dbError } = await supabaseAdmin
+  .from('images')
+  .insert({
+    title,
+    cloudinary_public_id: uploadResult.public_id,
+    secure_url: uploadResult.secure_url,
+    width: uploadResult.width,
+    height: uploadResult.height,
+    format: uploadResult.format,
+    is_published: true
+  })
+  .select()
+  .single()
+
+if (dbError) {
+  // COMPENSATING ROLLBACK: Destroy the uploaded asset if DB write fails
+  await cloudinary.uploader.destroy(uploadResult.public_id)
+  throw new Error(`Database insert failed: ${dbError.message}`)
+}
+```
+
+---
+
+## 4. Keyset / Cursor Pagination Pattern
+Avoid `OFFSET / LIMIT` pagination on large gallery collections. Deep offsets cause linear performance degradation in PostgreSQL:
+
+- **Cursor Structure**: Base64-encoded tuple of `(created_at, id)`:
+```typescript
+interface PageCursor {
+  createdAt: string
+  id: string
+}
+```
+- **Query Predicate**:
+```sql
+WHERE is_published = true
+  AND (created_at, id) < (cursor_created_at, cursor_id)
+ORDER BY created_at DESC, id DESC
+LIMIT :limit;
+```
+```
+
+### .context/caching.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2189 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Caching Strategy & Guidelines
+
+## 1. Multi-Tier Caching Architecture
+The system uses a tiered caching strategy to maximize throughput and minimize database queries:
+
+```
+[ Browser Cache ] 
+      ↓
+[ Edge / CDN Cache ] (Cache-Control headers: s-maxage=60, stale-while-revalidate=300)
+      ↓
+[ Upstash Redis ] (Sub-millisecond Server-Side Cache-Aside)
+      ↓
+[ Supabase PostgreSQL ] (Source of Truth)
+```
+
+---
+
+## 2. Server-Side Cache-Aside with Upstash Redis
+Public read queries check Redis before querying PostgreSQL:
+
+```typescript
+import 'server-only'
+import { Redis } from '@upstash/redis'
+
+const redis = Redis.fromEnv()
+
+export async function getWithCache<T>(
+  key: string,
+  ttlSeconds: number,
+  fetcher: () => Promise<T>
+): Promise<T> {
+  const cached = await redis.get<T>(key)
+  if (cached !== null) {
+    return cached
+  }
+
+  const fresh = await fetcher()
+  if (fresh !== null && fresh !== undefined) {
+    await redis.set(key, fresh, { ex: ttlSeconds })
+  }
+  return fresh
+}
+```
+
+---
+
+## 3. Versioned Cache Keys
+All Redis keys use a prefix and schema version identifier to enable instant schema invalidation without clearing the entire cache database:
+
+| Data Type | Key Format | Default TTL |
+| :--- | :--- | :--- |
+| **Public Feed Page** | `v1:feed:{category}:{cursor}:{limit}` | 60 seconds |
+| **Model Metadata** | `v1:model:{slug}` | 1 hour |
+| **Category List** | `v1:categories:all` | 1 day |
+| **Search Autocomplete** | `v1:suggest:{normalizedQuery}` | 10 minutes |
+
+---
+
+## 4. Invalidation & Mutation Rules
+Whenever an image is uploaded, edited, or deleted, corresponding caches must be invalidated:
+
+1. **Delete Redis keys**:
+   ```typescript
+   await redis.del(`v1:feed:*`) // or specific keys
+   ```
+2. **Next.js Cache Tags**:
+   ```typescript
+   revalidateTag('public-feed')
+   revalidateTag(`image-${imageId}`)
+   ```
+
+---
+
+## 5. Caching Rules
+- **Rule 1**: NEVER cache user-specific authentication tokens, user profiles, or personal favorite status in public Redis keys.
+- **Rule 2**: NEVER expose Upstash Redis REST tokens to the client.
+- **Rule 3**: Always set an explicit TTL (`ex`) on every Redis `SET` operation to prevent orphan key accumulation.
+```
+
+### .context/conventions.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3003 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Engineering & Code Conventions
+
+## 1. Next.js 16 Framework Conventions
+- **App Router**: Use React Server Components (RSC) by default. Add `'use client'` only when state, effects, or browser event listeners are required.
+- **Proxy Layer over Middleware**: Next.js 16 deprecates legacy `middleware.ts` patterns in favor of `proxy.ts` where applicable. Route protection and cookie refresh logic resides in `proxy.ts`.
+- **Secret Isolation with `server-only`**:
+  All files handling database credentials, Upstash Redis keys, or Cloudinary secrets must import:
+  ```typescript
+  import 'server-only'
+  ```
+  This guarantees that server logic is never inadvertently leaked into client bundles.
+
+---
+
+## 2. Database & Schema Conventions
+- **Relational Integrity over Strings**:
+  Never store tags or categories as comma-separated or JSON strings on the `images` table. Always use normalized junction tables:
+  ```
+  images (id, title, url, is_published, ...)
+    └── image_tags (image_id, tag_id)
+          └── tags (id, name, slug)
+  ```
+- **Naming**:
+  - Tables and database columns: `snake_case` (e.g. `is_published`, `favorites_count`).
+  - TypeScript types and interfaces: `PascalCase` (e.g. `GalleryImage`, `Tag`).
+  - TypeScript functions, variables, and route files: `camelCase` or `kebab-case`.
+- **Foreign Keys**: Always define explicit `ON DELETE CASCADE` or `RESTRICT` constraints to prevent orphaned relational records.
+
+---
+
+## 3. Security Rules
+- **Never Expose Critical Secrets**:
+  - Never prefix sensitive environment variables with `NEXT_PUBLIC_`.
+  - Specifically forbidden: `NEXT_PUBLIC_ADMIN_USER_ID`, `NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_REDIS_TOKEN`, `NEXT_PUBLIC_CLOUDINARY_API_SECRET`.
+- **Admin Verification**:
+  Admin status must always be verified on the server side using the authenticated user session from Supabase Auth (`auth.uid() == process.env.ADMIN_USER_ID`), never trusted from client-submitted payload headers or cookies.
+
+---
+
+## 4. UI & Styling Conventions
+- **Styling**: Vanilla CSS and Tailwind CSS v4. Use `cn()` (`clsx` + `tailwind-merge`) for conditional class combinations.
+- **Design Principles**:
+  - Dark mode by default (`next-themes`).
+  - High performance transitions, responsive image aspect ratios, skeleton loaders for image feeds.
+- **Notifications**: Use `sonner` for toast notifications:
+  ```typescript
+  import { toast } from 'sonner'
+  toast.success('Image saved successfully')
+  ```
+- **Icons**: Use `lucide-react` icons.
+
+---
+
+## 5. Development Philosophy
+1. **Inspect before modifying**: Read existing files, schemas, and types before making changes.
+2. **Reuse existing code**: Leverage existing utilities in `lib/` and components in `components/`.
+3. **Smallest correct implementation**: Avoid speculative abstractions, bloated helpers, or unnecessary third-party libraries.
+4. **Preserve comments and docstrings**: Maintain existing code integrity and documentation unless specifically instructed to refactor.
+```
+
+### .context/database.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2364 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Database Schema & Data Flow
+
+## 1. Relational Schema Structure
+The primary database is managed in Supabase (PostgreSQL 15+).
+
+```mermaid
+erDiagram
+    IMAGES ||--o{ IMAGE_TAGS : "has"
+    TAGS ||--o{ IMAGE_TAGS : "belongs to"
+    CATEGORIES ||--o{ IMAGES : "classifies"
+    MODELS ||--o{ IMAGES : "features"
+    USERS ||--o{ FAVORITES : "bookmarks"
+    IMAGES ||--o{ FAVORITES : "bookmarked by"
+
+    IMAGES {
+        uuid id PK
+        string title
+        string cloudinary_public_id
+        string secure_url
+        int width
+        int height
+        string format
+        uuid category_id FK
+        uuid model_id FK
+        int favorites_count
+        boolean is_published
+        timestamp created_at
+    }
+
+    TAGS {
+        uuid id PK
+        string name
+        string slug UK
+    }
+
+    IMAGE_TAGS {
+        uuid image_id PK,FK
+        uuid tag_id PK,FK
+    }
+
+    CATEGORIES {
+        uuid id PK
+        string name
+        string slug UK
+        string description
+    }
+
+    MODELS {
+        uuid id PK
+        string name
+        string slug UK
+        int rank
+        string avatar_url
+    }
+
+    FAVORITES {
+        uuid user_id PK,FK
+        uuid image_id PK,FK
+        timestamp created_at
+    }
+```
+
+---
+
+## 2. Key Stored Procedures & Triggers
+
+### `toggle_favorite(p_user_id, p_image_id)`
+Atomically inserts or deletes a row in `public.favorites`.
+Returns boolean indicating whether the image is now favorited.
+
+### `sync_favorites_count()`
+Trigger attached to `public.favorites`:
+- Fires `AFTER INSERT OR DELETE FOR EACH ROW`.
+- Automatically increments or decrements `images.favorites_count` via `SECURITY DEFINER` function to maintain consistent counts without race conditions.
+
+---
+
+## 3. Row Level Security (RLS) Policies
+
+| Table | Operation | Allowed Role | Policy Predicate |
+| :--- | :--- | :--- | :--- |
+| `images` | `SELECT` | `anon`, `authenticated` | `is_published = true` |
+| `images` | `ALL` | `service_role` | Bypassed (admin operations) |
+| `favorites` | `SELECT` | `authenticated` | `auth.uid() = user_id` |
+| `favorites` | `INSERT / DELETE` | `authenticated` | `auth.uid() = user_id` |
+| `tags` | `SELECT` | `anon`, `authenticated` | `true` (public metadata) |
+| `categories` | `SELECT` | `anon`, `authenticated` | `true` (public metadata) |
+| `models` | `SELECT` | `anon`, `authenticated` | `true` (public metadata) |
+```
+
+### .context/gotchas.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3896 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Known Gotchas & Common Pitfalls
+
+## 1. Next.js 16 Routing: `proxy.ts` vs. `middleware.ts`
+> [!WARNING]
+> In Next.js 16, do NOT create or rely on `middleware.ts`. The project architecture uses `proxy.ts` for edge request proxying and session refreshes. Introducing a legacy `middleware.ts` can cause double-wrapping of incoming requests and corrupt cookie synchronization.
+
+---
+
+## 2. Server Secret Leakage & Bundle Bleed
+> [!CAUTION]
+> Never import server libraries (such as `@upstash/redis` or `@supabase/supabase-js` with `service_role`) inside components marked `'use client'`.
+
+- Always add `import 'server-only'` at the top of utility files that touch secret environment variables (`SUPABASE_SERVICE_ROLE_KEY`, `UPSTASH_REDIS_REST_TOKEN`, `CLOUDINARY_API_SECRET`).
+- If a client component needs data from a secret-dependent service, fetch it via a Server Action or Route Handler.
+
+---
+
+## 3. The Comma-Separated Tag Anti-Pattern
+Never store tags as comma-separated strings (e.g. `"blonde, outdoor, sunny"`) inside `images.tags`.
+- **Consequence**: Defeats indexing, prevents full-text search optimization, makes renaming or deleting tags an expensive full-table scan, and breaks relational referential integrity.
+- **Rule**: Always insert tags into `tags` (with unique slugs) and link them through `image_tags(image_id, tag_id)`.
+
+---
+
+## 4. Public Caching of User-Specific State
+- **The Pitfall**: Caching public feed responses that embed user-specific properties (such as `is_favorited = true`).
+- **Consequence**: The first user's favorite status gets cached in Redis and served to all subsequent visitors.
+- **Solution**:
+  - Keep public feed cached in Redis as pure content data (image URLs, dimensions, tag arrays, total favorite counts).
+  - Resolve `is_favorited` on the client via React Query or a separate authenticated query (`/api/user/favorites`).
+
+---
+
+## 5. Orphaned Assets in Cloudinary (Missing Rollbacks)
+- **The Pitfall**: Uploading a file to Cloudinary and assuming the database insert will succeed.
+- **Consequence**: If validation fails or the database is temporarily unreachable, the file remains in Cloudinary, wasting storage quota and creating unreferenced "ghost" media.
+- **Solution**: Always catch database errors during uploads and call `cloudinary.uploader.destroy(public_id)` before returning an error response.
+
+---
+
+## 6. Supabase Client Selection Confusion
+Using the wrong client type can result in silent security holes or unexpected RLS errors:
+- **`createPublicClient()`** (`lib/supabase/public.ts`):
+  - Uses `anon` role. No request cookies.
+  - Only returns `is_published = true` rows.
+  - Ideal for static public endpoints and Redis-cached queries.
+- **`createClient()`** (`lib/supabase/server.ts`):
+  - Cookie-aware. Uses the requesting user's JWT.
+  - RLS policies apply (`auth.uid() = user_id`).
+  - Required for user profile changes, personal favorites, and checking auth.
+- **`createAdminClient()`** (`lib/supabase/admin.ts`):
+  - Uses `service_role`. Bypasses all RLS policies.
+  - Reserved strictly for administrative routes, batch jobs, and server-to-server syncs.
+
+---
+
+## 7. Mobile Scrolling & Virtual Grid Re-renders
+- When working on infinite scrolling image grids (see `diagnose-mobile-scroll.ts`), avoid passing inline object or array literals to memoized gallery item cards.
+- Ensure images provide explicit width/height or `aspectRatio` styles to prevent Layout Shift (CLS) and scroll-jank on mobile devices.
+
+---
+
+## 8. Model Description Stats & SEO Parsing
+- `models.description` stores key-value stats (`Height:`, `Weight:`, `Body Measurements:`) alongside bio text.
+- Any line matching `statKeys` is extracted into structured data for JSON-LD and profile stat cards; remaining text forms the bio for Google search snippets.
+- When adding new stats, update `statKeys` in `parseDescription` so they don't leak into the bio text.
+```
+
+### .context/security.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2069 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Security Guidelines & Policies
+
+## 1. Environment Variables & Secret Sandboxing
+
+### Critical Rules
+- **Rule 1**: `SUPABASE_SERVICE_ROLE_KEY` must never be sent to the client.
+- **Rule 2**: `CLOUDINARY_API_SECRET` must never be sent to the client.
+- **Rule 3**: `ADMIN_USER_ID` must never be sent to the client.
+- **Rule 4**: Never create `NEXT_PUBLIC_ADMIN_USER_ID`.
+- **Rule 5**: Always use `import 'server-only'` in any server utility managing secrets.
+
+### Environment Variable Separation
+| Variable Name | Environment | Purpose | Visibility |
+| :--- | :--- | :--- | :--- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Client & Server | Supabase API endpoint | Public |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Client & Server | Public Supabase anon key | Public |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server Only | High-privilege database operations | Private (Server only) |
+| `ADMIN_USER_ID` | Server Only | Supabase user UUID authorized for admin access | Private (Server only) |
+| `UPSTASH_REDIS_REST_URL` | Server Only | Upstash Redis REST endpoint | Private (Server only) |
+| `UPSTASH_REDIS_REST_TOKEN` | Server Only | Upstash Redis Auth Token | Private (Server only) |
+| `CLOUDINARY_CLOUD_NAME` | Client & Server | Cloudinary account name | Public |
+| `CLOUDINARY_API_KEY` | Server Only | Cloudinary access key | Private (Server only) |
+| `CLOUDINARY_API_SECRET` | Server Only | Cloudinary signing secret | Private (Server only) |
+
+---
+
+## 2. Admin Route Protection
+Admin access is guarded at the network boundary and verified at the handler level:
+
+```typescript
+// lib/auth-admin.ts
+import 'server-only'
+import { createClient } from '@/lib/supabase/server'
+
+export async function verifyAdminUser(): Promise<boolean> {
+  const supabase = await createClient()
+  const { data: { user }, error } = await supabase.auth.getUser()
+
+  if (error || !user) {
+    return false
+  }
+
+  return user.id === process.env.ADMIN_USER_ID
+}
+```
+
+Never trust a client-sent role flag, header, or query param. Always verify `auth.uid()` against `ADMIN_USER_ID` using the cryptographic session cookie.
+```
+
+### .cursor/mcp.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 220 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "mcpServers": {
+    "sitecritic": {
+      "url": "https://www.sitecritic.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer [REDACTED:KEY]"
+      }
+    }
+  }
+}
+```
+
+### .github/workflows/sync-pornhub-ranks.yml
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1647 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```yaml
+name: Sync Pornhub Performer Rankings (Backup Runner)
+
+# Secondary / Backup Runner for Pornhub Performer Ranking Sync
+# Note: Primary weekly sync is scheduled via Vercel Cron (see vercel.json).
+# This GitHub Actions workflow provides an on-demand manual trigger and USA cloud runner backup
+# to prevent wasting GitHub Actions build minutes and avoid duplicate Sunday runs.
+
+on:
+  # Allow manual 1-click trigger from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      force_benchmark:
+        description: 'Force using static Top-100 seed fallback instead of live scrape'
+        type: boolean
+        default: false
+
+  # (Optional) Uncomment below if you ever wish to re-enable automated Sunday schedule on GitHub:
+  # schedule:
+  #   - cron: '0 3 * * 0' # Sunday at 03:00 UTC
+
+jobs:
+  sync:
+    name: Sync Pornhub Performer Rankings (USA Cloud Runner)
+    # GitHub hosted runner executes in USA Azure data centers (unblocked access to Pornhub)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Ranking Sync Script
+        run: |
+          if [ "${{ github.event.inputs.force_benchmark }}" = "true" ]; then
+            npm run sync:ranks -- --benchmark
+          else
+            npm run sync:ranks
+          fi
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 ```
 
 ### .tokencap/agent/agent-pack.md
@@ -691,8 +5209,8 @@ Modular
 | Field | Value |
 | --- | --- |
 | Bytes | 6833 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
@@ -703,7 +5221,7 @@ Modular
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-10-23T13:40:33.665Z
+**Generated:** 2026-10-23T13:43:58.005Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -900,405 +5418,150 @@ The most important files in this project are:
 Start here. Work methodically. Ask before making assumptions about intent.
 ```
 
-### .tokencap/agent/agent.json
+### .tokencap/agent/allowed-context.json
 
 | Field | Value |
 | --- | --- |
-| Bytes | 11912 |
-| Score | 120 |
-| Why | changed |
+| Bytes | 3551 |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```json
 {
-  "version": "0.8",
-  "projectName": "my-project",
-  "generatedAt": "2026-10-23T13:40:33.668Z",
-  "projectType": "Next.js",
-  "techStack": {
-    "languages": [
-      "TypeScript"
-    ],
-    "frameworks": [
-      "Next.js",
-      "React"
-    ],
-    "databases": [],
-    "auth": [],
-    "testing": [
-      "Playwright"
-    ],
-    "buildTools": [
-      "Tailwind CSS"
-    ],
-    "cloudSdks": [
-      "Vercel"
-    ],
-    "payments": [],
-    "externalServices": [
-      "External API via NEXT_PUBLIC_SUPABASE_URL: https://owlvukupgfjmjuhwuhql.supabase.co"
-    ]
-  },
-  "architecture": {
-    "style": "Modular",
-    "layers": [
-      "Modular"
-    ],
-    "clusters": [
-      {
-        "name": "Frontend",
-        "size": 88,
-        "risk": "HIGH",
-        "centralFile": "page.tsx"
-      },
-      {
-        "name": "Unclassified",
-        "size": 25,
-        "risk": "HIGH",
-        "centralFile": "sync-pornhub-ranks.yml"
-      },
-      {
-        "name": "Utilities",
-        "size": 25,
-        "risk": "LOW",
-        "centralFile": "image-actions.ts"
-      },
-      {
-        "name": "API",
-        "size": 23,
-        "risk": "HIGH",
-        "centralFile": "route.ts"
-      },
-      {
-        "name": "Test (env)",
-        "size": 18,
-        "risk": "HIGH",
-        "centralFile": "env.ts"
-      },
-      {
-        "name": "Database",
-        "size": 11,
-        "risk": "LOW",
-        "centralFile": "schema-invariants.yaml"
-      },
-      {
-        "name": "Cache (logger)",
-        "size": 10,
-        "risk": "HIGH",
-        "centralFile": "logger.ts"
-      },
-      {
-        "name": "Testing",
-        "size": 10,
-        "risk": "LOW",
-        "centralFile": "test-mobile-ux.ts"
-      },
-      {
-        "name": "Queries (keys)",
-        "size": 8,
-        "risk": "HIGH",
-        "centralFile": "keys.ts"
-      },
-      {
-        "name": "Authentication",
-        "size": 7,
-        "risk": "HIGH",
-        "centralFile": "page.tsx"
-      },
-      {
-        "name": "Config",
-        "size": 4,
-        "risk": "LOW",
-        "centralFile": "admin-templates.ts"
-      },
-      {
-        "name": "Components (explore-app)",
-        "size": 3,
-        "risk": "LOW",
-        "centralFile": "explore-app.tsx"
-      },
-      {
-        "name": "Test (reputation)",
-        "size": 3,
-        "risk": "MEDIUM",
-        "centralFile": "reputation.ts"
-      },
-      {
-        "name": "Ui (cld-image)",
-        "size": 2,
-        "risk": "LOW",
-        "centralFile": "cld-image.tsx"
-      },
-      {
-        "name": "Actions (auth-actions)",
-        "size": 2,
-        "risk": "LOW",
-        "centralFile": "auth-actions.ts"
-      },
-      {
-        "name": "Recommendation (guest-profile)",
-        "size": 2,
-        "risk": "LOW",
-        "centralFile": "guest-profile.ts"
-      },
-      {
-        "name": "Services (pornhub-rank-sync)",
-        "size": 2,
-        "risk": "LOW",
-        "centralFile": "pornhub-rank-sync.ts"
-      },
-      {
-        "name": "Services",
-        "size": 1,
-        "risk": "LOW",
-        "centralFile": "generate-favicons.mjs"
-      }
-    ],
-    "criticalChains": [],
-    "evidence": []
-  },
-  "criticalFiles": [
-    "test/env.ts",
-    "lib/queries/keys.ts",
-    "lib/cache/logger.ts",
-    "lib/cache/keys.ts",
-    ".github/workflows/sync-pornhub-ranks.yml",
-    ".tokencap/constitution/api-contracts.yaml",
-    ".tokencap/constitution/constitution.yaml",
-    ".tokencap/constitution/schema-invariants.yaml",
-    "app/(public)/models/[slug]/loading.tsx",
-    "app/(public)/models/[slug]/page.tsx"
+  "other": [
+    ".github/workflows/sync-pornhub-ranks*",
+    ".tokencap/constitution/**",
+    "app/**",
+    "proxy*",
+    "scripts/**"
   ],
-  "riskAreas": [
-    {
-      "cluster": "Frontend",
-      "level": "HIGH",
-      "files": [
-        "app/(public)/models/[slug]/page.tsx",
-        "app/(public)/models/page.tsx",
-        "app/admin/models/page.tsx"
-      ],
-      "reason": "Frontend contains 88 modules with elevated risk."
-    },
-    {
-      "cluster": "Authentication",
-      "level": "HIGH",
-      "files": [
-        "app/api/auth/login/route.ts",
-        "app/api/auth/logout/route.ts",
-        "app/api/auth/register/route.ts"
-      ],
-      "reason": "Authentication controls access to the entire application. Bugs here cause security breaches."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/models/[slug]",
-      "level": "HIGH",
-      "files": [
-        "app/(public)/models/[slug]/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/models",
-      "level": "HIGH",
-      "files": [
-        "app/(public)/models/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/models contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "API",
-      "level": "HIGH",
-      "files": [
-        "app/api/admin/celebrities/[id]/route.ts",
-        "app/api/admin/celebrities/route.ts",
-        "app/api/admin/creators/[id]/route.ts",
-        "app/api/admin/creators/route.ts",
-        "app/api/admin/indexnow/route.ts",
-        "app/api/admin/models/[id]/route.ts",
-        "app/api/admin/models/route.ts",
-        "app/api/admin/models/sync-ranks/route.ts"
-      ],
-      "reason": "API layer is the public contract. Breaking changes here break all consumers."
-    },
-    {
-      "cluster": "Test (env)",
-      "level": "HIGH",
-      "files": [
-        "test/env.ts"
-      ],
-      "reason": "Test (env) contains 18 modules with elevated risk. Most-connected file: env.ts (13 importers)."
-    },
-    {
-      "cluster": "Cache (logger)",
-      "level": "HIGH",
-      "files": [
-        "lib/cache/logger.ts",
-        "lib/cache/keys.ts"
-      ],
-      "reason": "Cache (logger) contains 10 modules with elevated risk. Most-connected file: logger.ts (6 importers)."
-    },
-    {
-      "cluster": "Queries (keys)",
-      "level": "HIGH",
-      "files": [
-        "lib/queries/keys.ts"
-      ],
-      "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
-    },
-    {
-      "cluster": "Test (reputation)",
-      "level": "MEDIUM",
-      "files": [
-        "lib/reputation.ts",
-        "test/leaderboard.test.ts",
-        "test/reputation-ranking.test.ts"
-      ],
-      "reason": "Test (reputation) contains 3 modules with elevated risk. Most-connected file: reputation.ts (2 importers)."
-    }
+  "frontend": [
+    "app/(public)/2257/page*",
+    "app/(public)/categories/[slug]/page*",
+    "app/(public)/categories/page*",
+    "app/(public)/celebrities/page*",
+    "app/(public)/celebrity/[slug]/page*",
+    "app/(public)/celebrity/page*",
+    "app/(public)/contact/page*",
+    "app/(public)/creator/[slug]/page*",
+    "app/(public)/creator/page*",
+    "app/(public)/creators/page*",
+    "app/(public)/dmca/page*",
+    "app/(public)/favorites/page*",
+    "app/(public)/leaderboard/page*",
+    "app/(public)/models/[slug]/page*",
+    "app/(public)/models/page*",
+    "app/(public)/page*",
+    "app/(public)/photo/[id]/page*",
+    "app/(public)/pornstar/page*",
+    "app/(public)/privacy/page*",
+    "app/(public)/profile/page*",
+    "app/(public)/register/page*",
+    "app/(public)/tags/[slug]/page*",
+    "app/(public)/tags/page*",
+    "app/(public)/terms/page*",
+    "app/(public)/upload/page*",
+    "app/(public)/user/[id]/page*",
+    "app/(public)/videos/page*",
+    "app/admin/**",
+    "app/layout*",
+    "components/**"
   ],
-  "reviewGroups": [
-    {
-      "name": "Frontend Review Group",
-      "files": [
-        "app/(public)/2257/page.tsx",
-        "app/(public)/categories/[slug]/page.tsx",
-        "app/(public)/categories/page.tsx",
-        "app/(public)/celebrities/page.tsx",
-        "app/(public)/celebrity/[slug]/page.tsx",
-        "app/(public)/celebrity/page.tsx",
-        "app/(public)/contact/page.tsx",
-        "app/(public)/creator/[slug]/page.tsx",
-        "app/(public)/creator/page.tsx",
-        "app/(public)/creators/page.tsx"
-      ],
-      "reason": "Shared dependency chain (88 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Authentication Review Group",
-      "files": [
-        "app/(public)/login/page.tsx",
-        "app/api/auth/login/route.ts",
-        "app/api/auth/logout/route.ts",
-        "app/api/auth/register/route.ts",
-        "app/auth/callback/route.ts",
-        "components/auth-form.tsx",
-        "lib/auth-admin.ts"
-      ],
-      "reason": "Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Unclassified: app/(public)/models/[slug] Review Group",
-      "files": [
-        "app/(public)/models/[slug]/loading.tsx"
-      ],
-      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Unclassified: app/(public)/models Review Group",
-      "files": [
-        "app/(public)/models/loading.tsx"
-      ],
-      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "API Review Group",
-      "files": [
-        "app/api/admin/celebrities/[id]/route.ts",
-        "app/api/admin/celebrities/route.ts",
-        "app/api/admin/creators/[id]/route.ts",
-        "app/api/admin/creators/route.ts",
-        "app/api/admin/indexnow/route.ts",
-        "app/api/admin/models/[id]/route.ts",
-        "app/api/admin/models/route.ts",
-        "app/api/admin/models/sync-ranks/route.ts",
-        "app/api/admin/upload/route.ts",
-        "app/api/contact/route.ts"
-      ],
-      "reason": "Shared dependency chain (23 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Test (env) Review Group",
-      "files": [
-        "test/env.ts",
-        "test/fake-redis.ts",
-        "components/favorite-count-badge.tsx",
-        "lib/actions/comment-actions.ts",
-        "lib/actions/profile-actions.ts",
-        "lib/hooks/use-image-reactions.ts",
-        "test/admin-invalidation-wiring.test.ts",
-        "test/cache-invalidation.test.ts",
-        "test/cache-keys.test.ts",
-        "test/cache-policy.test.ts",
-        "test/reputation-ranking.test.ts"
-      ],
-      "reason": "Shared dependency chain (18 files). Central file: env.ts with 13 importers. Changes here affect 1 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Cache (logger) Review Group",
-      "files": [
-        "lib/cache/logger.ts",
-        "lib/cache/keys.ts",
-        "lib/cache/redis.ts",
-        "lib/cache/policy.ts",
-        "lib/cache/store.ts",
-        "lib/cache/counters.ts",
-        "lib/cache/index.ts",
-        "lib/cache/rate-limit.ts",
-        "lib/cache/http.ts",
-        "lib/cache/invalidate.ts"
-      ],
-      "reason": "Shared dependency chain (10 files). Central file: logger.ts with 6 importers. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Queries (keys) Review Group",
-      "files": [
-        "lib/queries/keys.ts",
-        "lib/queries/categories.ts",
-        "lib/queries/images.ts",
-        "lib/queries/related-images.ts",
-        "lib/queries/search.ts",
-        "lib/queries/models.ts",
-        "lib/queries/recommendations.ts",
-        "lib/queries/index.ts"
-      ],
-      "reason": "Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
-    }
+  "authentication": [
+    "app/(public)/login/page*",
+    "app/api/auth/login/route*",
+    "app/api/auth/logout/route*",
+    "app/api/auth/register/route*",
+    "app/auth/callback/route*",
+    "components/auth-form*",
+    "lib/auth-admin*"
   ],
-  "rules": [
-    "Business logic belongs in services",
-    "Data models are defined in models/ - do not write SQL/ORM queries elsewhere",
-    "Custom React hooks live in hooks/ - prefix with 'use'",
-    "Shared utilities live in utils/ - keep them pure and side-effect free",
-    "API route handlers live in api/ - keep them thin, delegate to services",
-    "Magic strings and numbers are defined in constants/",
-    "Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts",
-    "Use Server Components by default; add 'use client' only when necessary",
-    "API routes live in app/api/ as route.ts files",
-    "E2E tests use Playwright - live in e2e/ or playwright/ directory",
-    "Use TypeScript strictly - avoid `any` types",
-    "Write tests for all service-layer functions"
+  "api": [
+    "app/api/admin/celebrities/[id]/route*",
+    "app/api/admin/celebrities/route*",
+    "app/api/admin/creators/[id]/route*",
+    "app/api/admin/creators/route*",
+    "app/api/admin/indexnow/route*",
+    "app/api/admin/models/[id]/route*",
+    "app/api/admin/models/route*",
+    "app/api/admin/models/sync-ranks/route*",
+    "app/api/admin/upload/route*",
+    "app/api/contact/route*",
+    "app/api/cron/sync-pornhub-ranks/route*",
+    "app/api/events/route*",
+    "app/api/feedback/route*",
+    "app/api/health/route*",
+    "app/api/images/related/route*",
+    "app/api/images/route*",
+    "app/api/models/[slug]/route*",
+    "app/api/models/route*",
+    "app/api/recommendations/route*",
+    "app/api/search/suggestions/route*",
+    "app/api/upload/route*",
+    "app/feed.xml/route*",
+    "app/sitemap-images.xml/route*"
   ],
-  "coreFeatures": [
-    "Frontend",
-    "API",
-    "Test (env)",
-    "Database",
-    "Cache (logger)",
-    "Queries (keys)",
-    "Authentication",
-    "Components (explore-app)"
+  "test-env": [
+    "components/favorite-count-badge*",
+    "lib/actions/**",
+    "lib/hooks/use-image-reactions*",
+    "test/**"
   ],
-  "agentInjectHooks": {}
+  "cache-logger": [
+    "lib/cache/**"
+  ],
+  "queries-keys": [
+    "lib/queries/**"
+  ],
+  "test-reputation": [
+    "lib/reputation*",
+    "test/**"
+  ],
+  "database": [
+    ".tokencap/constitution/schema-invariants*",
+    "components/**",
+    "lib/actions/model-actions*",
+    "scripts/test-tools/recommendation-sql-test*"
+  ],
+  "components-explore-app": [
+    "components/explore-app*",
+    "lib/utils*",
+    "test/gallery-sort-randomization.test*"
+  ],
+  "ui-cld-image": [
+    "components/ui/cld-image*",
+    "test/lcp-image-optimization.test*"
+  ],
+  "actions-auth-actions": [
+    "lib/actions/auth-actions*",
+    "test/auth-flow.test*"
+  ],
+  "utilities": [
+    "lib/**"
+  ],
+  "config": [
+    "lib/constants/admin-templates*",
+    "next-env.d*",
+    "next.config*",
+    "postcss.config*"
+  ],
+  "recommendation-guest-profile": [
+    "lib/recommendation/guest-profile*",
+    "test/guest-viewer-modal.test*"
+  ],
+  "services-pornhub-rank-sync": [
+    "lib/services/pornhub-rank-sync*",
+    "scripts/sync-pornhub-ranks*"
+  ],
+  "testing": [
+    "scratch/test-mobile-ux*",
+    "scripts/**"
+  ],
+  "services": [
+    "scripts/generate-favicons*"
+  ]
 }
 ```
 
@@ -1306,16 +5569,16 @@ Start here. Work methodically. Ask before making assumptions about intent.
 
 | Field | Value |
 | --- | --- |
-| Bytes | 6848 |
-| Score | 120 |
-| Why | changed |
+| Bytes | 7912 |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```json
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-23T13:40:33.685Z",
+  "generatedAt": "2026-10-23T13:43:58.018Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -1327,16 +5590,20 @@ Start here. Work methodically. Ask before making assumptions about intent.
     "frontend",
     "authentication",
     "api",
+    "test-(env)",
     "cache-(logger)",
     "queries-(keys)",
-    "test-(env)",
+    "test-(reputation)",
     "database",
+    "components-(explore-app)",
+    "ui-(cld-image)",
+    "actions-(auth-actions)",
     "utilities",
     "config",
     "recommendation-(guest-profile)",
     "services-(pornhub-rank-sync)",
-    "services",
-    "testing"
+    "testing",
+    "services"
   ],
   "criticalFiles": [
     "test/env.ts",
@@ -1372,15 +5639,15 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "level": "HIGH"
     },
     {
+      "cluster": "test-(env)",
+      "level": "HIGH"
+    },
+    {
       "cluster": "cache-(logger)",
       "level": "HIGH"
     },
     {
       "cluster": "queries-(keys)",
-      "level": "HIGH"
-    },
-    {
-      "cluster": "test-(env)",
       "level": "HIGH"
     }
   ],
@@ -1406,16 +5673,16 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "fileCount": 10
     },
     {
+      "name": "Test (env) Review Group",
+      "fileCount": 11
+    },
+    {
       "name": "Cache (logger) Review Group",
       "fileCount": 10
     },
     {
       "name": "Queries (keys) Review Group",
       "fileCount": 8
-    },
-    {
-      "name": "Test (env) Review Group",
-      "fileCount": 10
     }
   ],
   "allowedContext": {
@@ -1427,23 +5694,33 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "scripts/**"
     ],
     "frontend": [
+      "app/(public)/2257/page*",
       "app/(public)/categories/[slug]/page*",
       "app/(public)/categories/page*",
       "app/(public)/celebrities/page*",
       "app/(public)/celebrity/[slug]/page*",
       "app/(public)/celebrity/page*",
+      "app/(public)/contact/page*",
       "app/(public)/creator/[slug]/page*",
       "app/(public)/creator/page*",
       "app/(public)/creators/page*",
+      "app/(public)/dmca/page*",
       "app/(public)/favorites/page*",
+      "app/(public)/leaderboard/page*",
       "app/(public)/models/[slug]/page*",
       "app/(public)/models/page*",
       "app/(public)/page*",
       "app/(public)/photo/[id]/page*",
       "app/(public)/pornstar/page*",
+      "app/(public)/privacy/page*",
+      "app/(public)/profile/page*",
       "app/(public)/register/page*",
       "app/(public)/tags/[slug]/page*",
       "app/(public)/tags/page*",
+      "app/(public)/terms/page*",
+      "app/(public)/upload/page*",
+      "app/(public)/user/[id]/page*",
+      "app/(public)/videos/page*",
       "app/admin/**",
       "app/layout*",
       "components/**"
@@ -1453,8 +5730,8 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "app/api/auth/login/route*",
       "app/api/auth/logout/route*",
       "app/api/auth/register/route*",
+      "app/auth/callback/route*",
       "components/auth-form*",
-      "lib/actions/auth-actions*",
       "lib/auth-admin*"
     ],
     "api": [
@@ -1467,6 +5744,7 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "app/api/admin/models/route*",
       "app/api/admin/models/sync-ranks/route*",
       "app/api/admin/upload/route*",
+      "app/api/contact/route*",
       "app/api/cron/sync-pornhub-ranks/route*",
       "app/api/events/route*",
       "app/api/feedback/route*",
@@ -1477,8 +5755,15 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "app/api/models/route*",
       "app/api/recommendations/route*",
       "app/api/search/suggestions/route*",
+      "app/api/upload/route*",
       "app/feed.xml/route*",
       "app/sitemap-images.xml/route*"
+    ],
+    "test-env": [
+      "components/favorite-count-badge*",
+      "lib/actions/**",
+      "lib/hooks/use-image-reactions*",
+      "test/**"
     ],
     "cache-logger": [
       "lib/cache/**"
@@ -1486,7 +5771,8 @@ Start here. Work methodically. Ask before making assumptions about intent.
     "queries-keys": [
       "lib/queries/**"
     ],
-    "test-env": [
+    "test-reputation": [
+      "lib/reputation*",
       "test/**"
     ],
     "database": [
@@ -1494,6 +5780,19 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "components/**",
       "lib/actions/model-actions*",
       "scripts/test-tools/recommendation-sql-test*"
+    ],
+    "components-explore-app": [
+      "components/explore-app*",
+      "lib/utils*",
+      "test/gallery-sort-randomization.test*"
+    ],
+    "ui-cld-image": [
+      "components/ui/cld-image*",
+      "test/lcp-image-optimization.test*"
+    ],
+    "actions-auth-actions": [
+      "lib/actions/auth-actions*",
+      "test/auth-flow.test*"
     ],
     "utilities": [
       "lib/**"
@@ -1512,11 +5811,12 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "lib/services/pornhub-rank-sync*",
       "scripts/sync-pornhub-ranks*"
     ],
+    "testing": [
+      "scratch/test-mobile-ux*",
+      "scripts/**"
+    ],
     "services": [
       "scripts/generate-favicons*"
-    ],
-    "testing": [
-      "scripts/**"
     ]
   },
   "recommendedReads": {
@@ -1550,6 +5850,12 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "risk-map.md",
       "review-rules.md"
     ],
+    "test-(env)": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
     "cache-(logger)": [
       "architecture.md",
       "rules.md",
@@ -1562,13 +5868,7 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "risk-map.md",
       "review-rules.md"
     ],
-    "test-(env)": [
-      "architecture.md",
-      "rules.md",
-      "risk-map.md",
-      "review-rules.md"
-    ],
-    "unclassified:-.tokencap/constitution": [
+    "test-(reputation)": [
       "architecture.md",
       "rules.md"
     ]
@@ -1594,20 +5894,46 @@ Start here. Work methodically. Ask before making assumptions about intent.
 }
 ```
 
+### .tokencap/agent/detail/index.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 463 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Detail Index
+
+Read only the document relevant to the current task.
+
+- `../agent-pack.md`: complete project intelligence
+- `../architecture.md`: architecture and dependency chains
+- `../rules.md`: conventions
+- `../review-rules.md`: review groups
+- `../risk-map.md`: risky areas
+- `../tech-stack.md`: detected technology
+- `../skills.md`: agent skills
+- `../ui-map.md`: compact screen and UI context
+- `../context-manifest.json`: machine-readable index
+```
+
 ### .tokencap/agent/model-instructions.md
 
 | Field | Value |
 | --- | --- |
-| Bytes | 2471 |
-| Score | 120 |
-| Why | changed |
+| Bytes | 2481 |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```markdown
 # Model Instructions - my-project
 
-> Generated by TokenCap v1.0.0 - 2026-10-23T13:40:33.679Z
+> Generated by TokenCap v1.0.0 - 2026-10-23T13:43:58.016Z
 
 ---
 
@@ -1629,13 +5955,13 @@ Modular
 ## Where Things Live
 
 - **Other** -> `.github/workflows/sync-pornhub-ranks*, .tokencap/constitution/**`
-- **Frontend** -> `app/(public)/categories/[slug]/page*, app/(public)/categories/page*`
+- **Frontend** -> `app/(public)/2257/page*, app/(public)/categories/[slug]/page*`
 - **Authentication** -> `app/(public)/login/page*, app/api/auth/login/route*`
 - **Api** -> `app/api/admin/celebrities/[id]/route*, app/api/admin/celebrities/route*`
+- **Test env** -> `components/favorite-count-badge*, lib/actions/**`
 - **Cache logger** -> `lib/cache/**`
 - **Queries keys** -> `lib/queries/**`
-- **Test env** -> `test/**`
-- **Database** -> `.tokencap/constitution/schema-invariants*, components/**`
+- **Test reputation** -> `lib/reputation*, test/**`
 
 ---
 
@@ -1689,15 +6015,15 @@ Modular
 | Field | Value |
 | --- | --- |
 | Bytes | 4112 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```markdown
 # Review Rules - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.659Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:43:57.999Z
 > When reviewing changes in any of these groups, review ALL listed files together.
 
 ---
@@ -1853,16 +6179,16 @@ Modular
 
 | Field | Value |
 | --- | --- |
-| Bytes | 2475 |
-| Score | 120 |
-| Why | changed |
+| Bytes | 3080 |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```markdown
 # Risk Map - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.661Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:43:58.001Z
 
 ---
 
@@ -1964,6 +6290,31 @@ Modular
 
 - `lib/queries/keys.ts`
 
+### [MEDIUM] Unclassified: .tokencap/constitution
+
+**Risk Level:** MEDIUM
+
+**Why:** Unclassified: .tokencap/constitution contains 2 modules with elevated risk.
+
+**Key Files:**
+
+- `.tokencap/constitution/api-contracts.yaml`
+- `.tokencap/constitution/constitution.yaml`
+
+### [MEDIUM] Database
+
+**Risk Level:** MEDIUM
+
+**Why:** Database layer holds all persistent state. Schema changes can corrupt or lose data.
+
+**Key Files:**
+
+- `.tokencap/constitution/schema-invariants.yaml`
+- `components/add-model-modal.tsx`
+- `components/model-card.tsx`
+- `components/model-form.tsx`
+- `components/model-gallery.tsx`
+
 ### [MEDIUM] Test (reputation)
 
 **Risk Level:** MEDIUM
@@ -1982,15 +6333,15 @@ Modular
 | Field | Value |
 | --- | --- |
 | Bytes | 2128 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```markdown
 # Project Rules - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.656Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:43:57.997Z
 > These rules are inferred automatically from the project structure and tech stack.
 
 ---
@@ -2072,15 +6423,15 @@ All conventions at a glance:
 | Field | Value |
 | --- | --- |
 | Bytes | 2067 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```markdown
 # Agent Skills - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.663Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:43:58.003Z
 > This file teaches an AI agent the essential knowledge needed to work on this project.
 
 ---
@@ -2167,15 +6518,15 @@ Changes to these areas require extra care and thorough review:
 | Field | Value |
 | --- | --- |
 | Bytes | 537 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```markdown
 # Tech Stack - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.651Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:43:57.992Z
 
 ---
 
@@ -2221,8 +6572,8 @@ Changes to these areas require extra care and thorough review:
 | Field | Value |
 | --- | --- |
 | Bytes | 9335 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
@@ -2421,11 +6772,6 @@ Changes to these areas require extra care and thorough review:
     "lib/queries/models.ts",
     "lib/queries/recommendations.ts"
   ],
-  "test (reputation)": [
-    "lib/reputation.ts",
-    "test/leaderboard.test.ts",
-    "test/reputation-ranking.test.ts"
-  ],
   "database": [
     ".tokencap/constitution/schema-invariants.yaml",
     "components/add-model-modal.tsx",
@@ -2438,6 +6784,11 @@ Changes to these areas require extra care and thorough review:
     "components/model-similar-nav.tsx",
     "lib/actions/model-actions.ts",
     "scripts/test-tools/recommendation-sql-test.mjs"
+  ],
+  "test (reputation)": [
+    "lib/reputation.ts",
+    "test/leaderboard.test.ts",
+    "test/reputation-ranking.test.ts"
   ],
   "components (explore-app)": [
     "components/explore-app.tsx",
@@ -2516,8 +6867,8 @@ Changes to these areas require extra care and thorough review:
 | Field | Value |
 | --- | --- |
 | Bytes | 4823 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
@@ -2674,9 +7025,9 @@ CONST-API-024: /api/upload public response structure must remain backward compat
 
 | Field | Value |
 | --- | --- |
-| Bytes | 1506 |
-| Score | 120 |
-| Why | changed |
+| Bytes | 2121 |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
@@ -2693,7 +7044,7 @@ CONST-API-024: /api/upload public response structure must remain backward compat
 
 > **What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
 
-*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/leaderboard/page.tsx`
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
 
 ## 🔴 CONST-COMP-002 — CRITICAL
 
@@ -2705,7 +7056,17 @@ CONST-API-024: /api/upload public response structure must remain backward compat
 
 *Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/memory/dev-notes.md`
 
-## 🟠 CONST-COMP-003 — HIGH
+## 🔴 CONST-COMP-003 — CRITICAL
+
+**Audit logging must always be written and never removed.**
+
+> **Why:** Audit logs provide the immutable record required for compliance, forensic investigation, and regulatory review.
+
+> **What breaks:** Compliance audit failures. Inability to investigate security incidents. Regulatory violations.
+
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
+
+## 🟠 CONST-COMP-004 — HIGH
 
 **SOC 2 — security event logging and access controls must remain intact.**
 
@@ -2713,7 +7074,7 @@ CONST-API-024: /api/upload public response structure must remain backward compat
 
 > **What breaks:** SOC 2 audit failure. Enterprise customer contracts voided.
 
-*Files:* `app/(public)/privacy/page.tsx`
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
 ```
 
 ### .tokencap/constitution/critical-flows.md
@@ -2721,8 +7082,8 @@ CONST-API-024: /api/upload public response structure must remain backward compat
 | Field | Value |
 | --- | --- |
 | Bytes | 928 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
@@ -2757,8 +7118,8 @@ CONST-API-024: /api/upload public response structure must remain backward compat
 | Field | Value |
 | --- | --- |
 | Bytes | 8359 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
@@ -3013,8 +7374,8 @@ CONST-API-024: /api/upload public response structure must remain backward compat
 | Field | Value |
 | --- | --- |
 | Bytes | 649 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
@@ -3043,8 +7404,8 @@ CONST-SCHEMA-003: public(image_id, tag_id) primary key must not change type or b
 | Field | Value |
 | --- | --- |
 | Bytes | 1237 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
@@ -3089,15 +7450,15 @@ CONST-SCHEMA-003: public(image_id, tag_id) primary key must not change type or b
 | Field | Value |
 | --- | --- |
 | Bytes | 499 |
-| Score | 120 |
-| Why | changed |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```markdown
 # Debug Notes
 
-<!-- Managed by TokenCap. Generated 2026-10-23T13:40:39.198Z. -->
+<!-- Managed by TokenCap. Generated 2026-10-23T13:44:02.475Z. -->
 
 ## Problem
 
@@ -3132,402 +7493,23 @@ No captured stack trace is available.
 - No unresolved questions inferred yet.
 ```
 
-### .tokencap/memory/current.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 6765 |
-| Score | 120 |
-| Why | changed |
-| Status | Full content |
-
-
-```markdown
-# TokenCap Memory
-
-Generated: October 23, 2026 at 07:10 PM
-
-**Branch:** `main`
-
-## Current Task
-
-Working on `main` with 7 uncommitted files:
-- .tokencap/graph/summary.md
-- .tokencap/savings.json
-- .tokencap/snapshot.md
-- .tokencap/stats.json
-- app/(public)/profile/page.tsx
-- components/profile-view.tsx
-- tsconfig.tsbuildinfo
-
-## Developer Intent
-
-Not inferred from local repository evidence.
-
-## Known Issues
-
-- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
-- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
-
-## Constraints
-
-- No additional constraints inferred.
-
-## Decisions Made
-
-- No decisions inferred from the current repository state.
-
-## Recent Changed Files
-
-- .tokencap/debug/notes.md
-- .tokencap/graph/summary.md
-- .tokencap/memory/dev-notes.md
-- .tokencap/savings.json
-- .tokencap/snapshot.md
-- .tokencap/stats.json
-- app/(public)/profile/page.tsx
-- components/profile-view.tsx
-- tsconfig.tsbuildinfo
-
-## Next Steps
-
-- Review the changed files and recent commits listed above.
-```
-
-### .tokencap/memory/dev-notes.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 8263 |
-| Score | 120 |
-| Why | changed |
-| Status | Full content |
-
-
-```markdown
-# TokenCap Notes
-
-<!-- Managed by TokenCap. Generated 2026-10-23T13:40:39.197Z. -->
-
-## Current Task
-
-Working on `main` with 32 uncommitted files:
-- .tokencap/agent/START_HERE.md
-- .tokencap/agent/agent-pack.md
-- .tokencap/agent/agent.json
-- .tokencap/agent/architecture.md
-- .tokencap/agent/context-manifest.json
-- .tokencap/agent/model-instructions.md
-- .tokencap/agent/review-rules.md
-- .tokencap/agent/risk-map.md
-- .tokencap/agent/rules.md
-- .tokencap/agent/skills.md
-- .tokencap/agent/tech-stack.md
-- .tokencap/constitution/api-contracts.yaml
-
-## Developer Intent
-
-Not inferred from local repository evidence.
-
-## Known Issues
-
-- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
-- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
-
-## Recent Commits
-
-- b83f3e6 The floating dropdown window on the user profile icon has been removed and now directly navigates to the /profile page.
-- f7af769 The Saved and Upload navigation items have been removed from the sidebar in components/sidebar.tsx
-- b542d8b The fake views counter (👁 24M, 👁 2100M) has been removed from the pornstar cards on the /pornstar page
-- 7c5d605 The total image count display (X images text) next to the Surprise me button has been removed from explore-app.tsx
-- 9737642 Summary of Fixes & Refinements : 1. Unified Navigation 2. Executive Overview Dashboard 3. Single Image Uploader 4. Taxonomy & Tags Refinements 5. Sub-page Consistency
-- 372798f feat: add administration panels and public pages for celebrities, creators, models, and categories
-- 70456e2 All contact references across the entire site have been updated to use exclusively hotpicshub@proton.me
-- 318f9cd What Was Created & Configured: 1. Terms of Service 2. Privacy Policy 3. DMCA Copyright & Content Takedown 4. 18 U.S.C. § 2257 Record-Keeping Compliance 5. Contact Us & Support Cente 6. Unified Legal Page Shell 7. Site Footer Integration
-
-## Constraints
-
-- No additional constraints inferred.
-
-## Decisions Made
-
-- No decisions inferred from the current repository state.
-
-## Next Steps
-
-- Review the changed files and recent commits listed above.
-```
-
-### .tokencap/savings.json
-
-| Field | Value |
-| --- | --- |
-| Bytes | 7396 |
-| Score | 120 |
-| Why | changed |
-| Status | Full content |
-
-
-```json
-{
-  "baseline": {
-    "tokens": 503601,
-    "dollars": 1.259002
-  },
-  "actual": {
-    "tokens": 55268,
-    "dollars": 0.13817
-  },
-  "savings": {
-    "tokens": 448333,
-    "dollars": 1.120832,
-    "percent": 89
-  },
-  "generatedAt": "2026-10-23T13:40:31.874Z",
-  "profile": "balanced",
-  "stats": {
-    "version": 2,
-    "runCount": 17,
-    "totalTokensSaved": 5809830,
-    "lastBuildSavings": 448333,
-    "lastBuildAt": "2026-10-23T13:40:31.874Z",
-    "notifiedMilestones": [
-      50000,
-      100000,
-      200000,
-      400000,
-      600000,
-      800000,
-      1000000,
-      1200000,
-      1400000,
-      1600000,
-      1800000,
-      2000000,
-      2200000,
-      2400000,
-      2600000,
-      2800000,
-      3000000,
-      3200000,
-      3400000,
-      3600000,
-      3800000,
-      4000000,
-      4200000,
-      4400000,
-      4600000,
-      4800000,
-      5000000,
-      5200000,
-      5400000,
-      5600000,
-      5800000
-    ],
-    "newMilestones": [
-      5400000,
-      5600000,
-      5800000
-    ],
-    "notice": "TokenCap has saved 5,809,830 context tokens across 17 builds.",
-    "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
-    "tokenizerProfile": "tokencap-estimate-v1",
-    "runs": [
-      {
-        "generatedAt": "2026-09-26T05:55:41.557Z",
-        "profile": "balanced",
-        "baselineTokens": 300875,
-        "snapshotTokens": 49357,
-        "savedTokens": 251518,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-09-26T06:01:50.510Z",
-        "profile": "balanced",
-        "baselineTokens": 365863,
-        "snapshotTokens": 50181,
-        "savedTokens": 315682,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-09-26T06:09:27.585Z",
-        "profile": "balanced",
-        "baselineTokens": 366494,
-        "snapshotTokens": 50091,
-        "savedTokens": 316403,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-09-26T06:10:11.985Z",
-        "profile": "balanced",
-        "baselineTokens": 366557,
-        "snapshotTokens": 50091,
-        "savedTokens": 316466,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-03T14:33:25.567Z",
-        "profile": "balanced",
-        "baselineTokens": 376655,
-        "snapshotTokens": 63073,
-        "savedTokens": 313582,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-03T14:34:07.315Z",
-        "profile": "balanced",
-        "baselineTokens": 383253,
-        "snapshotTokens": 41955,
-        "savedTokens": 341298,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-03T16:39:27.265Z",
-        "profile": "balanced",
-        "baselineTokens": 385556,
-        "snapshotTokens": 42794,
-        "savedTokens": 342762,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-08T18:55:31.889Z",
-        "profile": "balanced",
-        "baselineTokens": 387012,
-        "snapshotTokens": 66005,
-        "savedTokens": 321007,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-10T14:44:03.505Z",
-        "profile": "balanced",
-        "baselineTokens": 396814,
-        "snapshotTokens": 44592,
-        "savedTokens": 352222,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-10T14:45:23.988Z",
-        "profile": "balanced",
-        "baselineTokens": 403288,
-        "snapshotTokens": 48860,
-        "savedTokens": 354428,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-10T14:56:46.395Z",
-        "profile": "balanced",
-        "baselineTokens": 404316,
-        "snapshotTokens": 49296,
-        "savedTokens": 355020,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-10T16:01:56.223Z",
-        "profile": "balanced",
-        "baselineTokens": 404766,
-        "snapshotTokens": 49404,
-        "savedTokens": 355362,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-10T16:02:38.714Z",
-        "profile": "balanced",
-        "baselineTokens": 405237,
-        "snapshotTokens": 49364,
-        "savedTokens": 355873,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-10T16:04:56.528Z",
-        "profile": "balanced",
-        "baselineTokens": 405689,
-        "snapshotTokens": 49525,
-        "savedTokens": 356164,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-10T16:05:33.030Z",
-        "profile": "balanced",
-        "baselineTokens": 406152,
-        "snapshotTokens": 49481,
-        "savedTokens": 356671,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-10T16:06:41.937Z",
-        "profile": "balanced",
-        "baselineTokens": 406607,
-        "snapshotTokens": 49568,
-        "savedTokens": 357039,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      },
-      {
-        "generatedAt": "2026-10-23T13:40:31.874Z",
-        "profile": "balanced",
-        "baselineTokens": 503601,
-        "snapshotTokens": 55268,
-        "savedTokens": 448333,
-        "tokenizerProfile": "tokencap-estimate-v1",
-        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
-      }
-    ]
-  }
-}
-```
-
 ### .tokencap/stats.json
 
 | Field | Value |
 | --- | --- |
-| Bytes | 6692 |
-| Score | 120 |
-| Why | changed |
+| Bytes | 7047 |
+| Score | 0 |
+| Why | context |
 | Status | Full content |
 
 
 ```json
 {
   "version": 2,
-  "runCount": 17,
-  "totalTokensSaved": 5809830,
-  "lastBuildSavings": 448333,
-  "lastBuildAt": "2026-10-23T13:40:31.874Z",
+  "runCount": 18,
+  "totalTokensSaved": 6278609,
+  "lastBuildSavings": 468779,
+  "lastBuildAt": "2026-10-23T13:43:56.359Z",
   "notifiedMilestones": [
     50000,
     100000,
@@ -3559,14 +7541,15 @@ Not inferred from local repository evidence.
     5200000,
     5400000,
     5600000,
-    5800000
+    5800000,
+    6000000,
+    6200000
   ],
   "newMilestones": [
-    5400000,
-    5600000,
-    5800000
+    6000000,
+    6200000
   ],
-  "notice": "TokenCap has saved 5,809,830 context tokens across 17 builds.",
+  "notice": "TokenCap has saved 6,278,609 context tokens across 18 builds.",
   "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
   "tokenizerProfile": "tokencap-estimate-v1",
   "runs": [
@@ -3722,1392 +7705,18 @@ Not inferred from local repository evidence.
       "savedTokens": 448333,
       "tokenizerProfile": "tokencap-estimate-v1",
       "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-10-23T13:43:56.359Z",
+      "profile": "balanced",
+      "baselineTokens": 514392,
+      "snapshotTokens": 45613,
+      "savedTokens": 468779,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
     }
   ]
 }
-```
-
-### app/(public)/profile/page.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 2615 |
-| Score | 120 |
-| Why | changed |
-| Status | Full content |
-
-
-```tsx
-import { createClient } from '@/lib/supabase/server'
-import { redirect } from 'next/navigation'
-import { getCategoryList } from '@/lib/data/public-gallery'
-import { isUserAdmin } from '@/lib/auth-admin'
-import { ExploreApp } from '@/components/explore-app'
-import { ProfileView } from '@/components/profile-view'
-import { Breadcrumbs } from '@/components/seo/breadcrumbs'
-import { getUserProfile, getUserUploads, getUserLikedImages, getUserSavedImages } from '@/lib/actions/profile-actions'
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'My Profile & Activity | HotPicsHub',
-  description: 'Manage your profile, track your create, and review your liked and saved photos on HotPicsHub.',
-  robots: { index: false, follow: false },
-}
-
-type ProfilePageProps = {
-  searchParams?: Promise<{ tab?: string; sub?: string }>
-}
-
-export default async function ProfilePage({ searchParams }: ProfilePageProps) {
-  const resolvedSearchParams = searchParams ? await searchParams : {}
-  const tab = resolvedSearchParams.tab === 'activity' || resolvedSearchParams.tab === 'settings' 
-    ? resolvedSearchParams.tab 
-    : 'uploads'
-  const sub = resolvedSearchParams.sub === 'saved' ? 'saved' : 'liked'
-
-  const supabase = await createClient()
-
-  const [{ data: userResp }, categories] = await Promise.all([
-    supabase.auth.getUser(),
-    getCategoryList(),
-  ])
-
-  const user = userResp?.user
-  if (!user) {
-    redirect('/login?redirectTo=/profile')
-  }
-
-  const isAdmin = isUserAdmin(user)
-
-  // Fetch current user's profile data, uploads, liked photos, and saved photos in parallel
-  const [
-    { data: profile, error: profileErr },
-    { images: uploads },
-    { images: likedImages },
-    { images: savedImages },
-  ] = await Promise.all([
-    getUserProfile(user.id),
-    getUserUploads(user.id, 1, 60),
-    getUserLikedImages(user.id, 1, 60),
-    getUserSavedImages(user.id, 1, 60),
-  ])
-
-  if (!profile || profileErr) {
-    redirect('/login?redirectTo=/profile')
-  }
-
-  return (
-    <ExploreApp
-      initialCategories={categories}
-      isLoggedIn={true}
-      isAdmin={isAdmin}
-    >
-      <div className="mx-auto w-full max-w-6xl p-4 md:p-8 flex flex-col gap-6">
-        <Breadcrumbs
-          items={[
-            { name: 'Home', href: '/' },
-            { name: 'My Profile' },
-          ]}
-        />
-
-        <ProfileView
-          profile={profile}
-          initialUploads={uploads}
-          initialLikedImages={likedImages}
-          initialSavedImages={savedImages}
-          initialTab={tab}
-          initialSubTab={sub}
-        />
-      </div>
-    </ExploreApp>
-  )
-}
-```
-
-### .tokencap/brain/knowledge.json
-
-| Field | Value |
-| --- | --- |
-| Bytes | 23438 |
-| Score | 119 |
-| Why | changed |
-| Status | Truncated (budget limit) |
-
-
-```json
-// … lines 1–29
-{
-  "version": "0.9",
-  "generatedAt": "2026-10-23T13:40:39.462Z",
-  "techStack": {
-    "languages": [
-      "TypeScript"
-    ],
-    "frameworks": [
-      "Next.js",
-      "React"
-    ],
-    "databases": [],
-/* ↑ block repeated 3× (3 lines folded to 1) */
-    "testing": [
-      "Playwright"
-    ],
-/* ↑ block repeated 3× (9 lines folded to 3) */
-    "payments": [],
-    "other": [
-      "@base-ui/react",
-      "@supabase/ssr",
-/* ↑ block repeated 3× (6 lines folded to 2) */
-      "@vercel/speed-insights",
-      "class-variance-authority"
-    ],
-    "packageManager": "npm",
-    "summary": "TypeScript  Next.js  React"
-  },
-  "clusters": [
-// … lines 82–110
-/* ↑ block repeated 5× (20 lines folded to 4) */
-        "app/api/upload/route.ts",
-        "app/feed.xml/route.ts",
-        "app/sitemap-images.xml/route.ts"
-      ],
-      "risk": "HIGH",
-      "centralFile": "app/api/admin/celebrities/[id]/route.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Test (env)",
-      "files": [
-        "components/favorite-count-badge.tsx",
-        "lib/actions/comment-actions.ts",
-        "lib/actions/profile-actions.ts",
-        "lib/hooks/use-image-reactions.ts",
-/* ↑ block repeated 4× (16 lines folded to 4) */
-        "test/redis-failure-observability.test.ts",
-        "test/search-ranking.test.ts"
-      ],
-      "risk": "HIGH",
-      "centralFile": "test/env.ts",
-      "dependsOn": [],
-      "usedBy": [
-        "Test (reputation)"
-      ]
-    },
-    {
-// … lines 163–191
-      "centralFile": ".tokencap/constitution/schema-invariants.yaml",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Components (explore-app)",
-      "files": [
-        "components/explore-app.tsx",
-        "lib/utils.ts",
-        "test/gallery-sort-randomization.test.ts"
-      ],
-      "risk": "LOW",
-      "centralFile": "components/explore-app.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Ui (cld-image)",
-      "files": [
-        "components/ui/cld-image.tsx",
-        "test/lcp-image-optimization.test.ts"
-      ],
-      "risk": "LOW",
-      "centralFile": "components/ui/cld-image.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Actions (auth-actions)",
-// … lines 244–272
-      ],
-      "risk": "LOW",
-      "centralFile": "lib/services/pornhub-rank-sync.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Testing",
-      "files": [
-        "scratch/test-mobile-ux.ts",
-        "scripts/test-all-scrolling.ts",
-        "scripts/test-alt-text.ts",
-/* ↑ block repeated 3× (9 lines folded to 3) */
-        "scripts/test-tools/verify-fix.cjs"
-      ],
-      "risk": "LOW",
-      "centralFile": "scratch/test-mobile-ux.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Services",
-      "files": [
-        "scripts/generate-favicons.mjs"
-      ],
-      "risk": "LOW",
-      "centralFile": "scripts/generate-favicons.mjs",
-      "dependsOn": [],
-      "usedBy": []
-// … lines 325–353
-        "app/(public)/models/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/models contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "API",
-      "level": "HIGH",
-      "files": [
-        "app/api/admin/celebrities/[id]/route.ts",
-        "app/api/admin/celebrities/route.ts",
-/* ↑ block repeated 3× (6 lines folded to 2) */
-        "app/api/admin/models/route.ts",
-        "app/api/admin/models/sync-ranks/route.ts"
-      ],
-      "reason": "API layer is the public contract. Breaking changes here break all consumers."
-    },
-    {
-      "cluster": "Test (env)",
-      "level": "HIGH",
-      "files": [
-        "test/env.ts"
-      ],
-      "reason": "Test (env) contains 18 modules with elevated risk. Most-connected file: env.ts (13 importers)."
-    },
-    {
-      "cluster": "Cache (logger)",
-      "level": "HIGH",
-      "files": [
-        "lib/cache/logger.ts",
-// … lines 406–434
-      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Unclassified: app/(public)/models Review Group",
-      "files": [
-        "app/(public)/models/loading.tsx"
-      ],
-      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "API Review Group",
-      "files": [
-        "app/api/admin/celebrities/[id]/route.ts",
-        "app/api/admin/celebrities/route.ts",
-        "app/api/admin/creators/[id]/route.ts",
-/* ↑ block repeated 3× (9 lines folded to 3) */
-        "app/api/contact/route.ts"
-      ],
-      "reason": "Shared dependency chain (23 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Test (env) Review Group",
-      "files": [
-        "test/env.ts",
-        "test/fake-redis.ts",
-        "components/favorite-count-badge.tsx",
-
-/* …316 lines not shown — file has no detected definitions; ask for full content if needed. */
-```
-
-### .tokencap/constitution/constitution.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 21543 |
-| Score | 119 |
-| Why | changed |
-| Status | Truncated (budget limit) |
-
-
-```markdown
-// … lines 1–29
-# Repository Constitution — my-project
-
-> Generated by TokenCap Constitution Engine v1.2 — 2026-10-23
-> ⬡ Every AI coding agent reads this before editing.
-
----
-
-## Constitution Score
-
-| Category | Score |
-|---|---|
-| **Overall** | **96 / 100** |
-| Architecture | 100 |
-| API Stability | 100 |
-| Schema Integrity | 100 |
-| Security | 85 |
-| Compliance | 100 |
-
----
-
-## Rules (40 total)
-
-### Schema (3)
-
-#### 🔒 CONST-SCHEMA-003
-
-**public(image_id, tag_id) primary key must not change type or be removed.**
-
-| Field | Value |
-// … lines 126–154
-| Confidence | ████████░░ 82% |
-| Manual | No |
-
-**Why:** Rate limiting prevents brute-force attacks and denial-of-service.
-
-**What breaks:** Brute-force login attacks. API abuse. Service degradation under load.
-
-**Derived from:** `app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`, `app/api/contact/route.ts`, `app/api/feedback/route.ts`
-
-### Compliance (3)
-
-#### 🔴 CONST-COMP-001
-
-**Payment processing (PCI-DSS) — all Stripe/payment code requires compliance review.**
-
-| Field | Value |
-|---|---|
-| Severity | `CRITICAL` |
-| Category | Compliance |
-| Source | heuristic |
-| Confidence | █████████░ 90% |
-| Manual | No |
-
-**Why:** PCI-DSS requires that all payment card data handling meets security standards. Any change to payment flows must be reviewed.
-
-**What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
-
-**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/leaderboard/page.tsx`
-
-// … lines 251–279
-**Derived from:** `app/api/admin/celebrities/route.ts`
-
-#### 🟠 CONST-API-002
-
-**/api/admin/celebrities/[id] public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/admin/celebrities/[id]/route.ts`
-
-#### 🟠 CONST-API-003
-
-**/api/admin/creators public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-// … lines 376–404
-
-**Derived from:** `app/api/admin/models/[id]/route.ts`
-
-#### 🟠 CONST-API-009
-
-**/api/admin/upload public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/admin/upload/route.ts`
-
-#### 🟠 CONST-API-010
-
-**/api/auth/login public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-// … lines 501–529
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/events/route.ts`
-
-#### 🟠 CONST-API-016
-
-**/api/feedback public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/feedback/route.ts`
-
-#### 🟠 CONST-API-017
-
-**/api/health public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-// … lines 626–654
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/recommendations/route.ts`
-
-#### 🟠 CONST-API-023
-
-**/api/search/suggestions public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/search/suggestions/route.ts`
-
-#### 🟠 CONST-API-024
-
-**/api/upload public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-
-/* …577 lines not shown — file has no detected definitions; ask for full content if needed. */
-```
-
-### .tokencap/constitution/constitution.yaml
-
-| Field | Value |
-| --- | --- |
-| Bytes | 22233 |
-| Score | 119 |
-| Why | changed |
-| Status | Truncated (budget limit) |
-
-
-```yaml
-// … lines 1–29
-# TokenCap Constitution Engine
-# Generated: 2026-10-23T13:40:37.183Z
-# Version: 1.2
-
-constitution:
-  version: "1.2"
-  generated_at: "2026-10-23T13:40:37.183Z"
-  rule_count: 40
-
-  score:
-    total:            96
-    architecture:     100
-    api_stability:    100
-    schema_integrity: 100
-    security:         85
-    compliance:       100
-
-  rules:
-    - id: "CONST-SCHEMA-003"
-      category: "Schema"
-      severity: "IMMUTABLE"
-      confidence: 0.95
-      source: "sql"
-      manual: false
-      description: |-
-        public(image_id, tag_id) primary key must not change type or be removed.
-      reason: |-
-        SQL PRIMARY KEY. Changing it requires full table migration and breaks all foreign keys.
-      what_breaks: |-
-// … lines 104–132
-        Authentication Flow is repository-critical and must remain intact end-to-end.
-      reason: |-
-        Every protected page and authenticated feature depends on this flow working correctly.
-      what_breaks: |-
-        Users cannot log in. All authenticated features become unreachable. Sessions invalidated.
-      derived_from:
-        - "app/(public)/login/page.tsx"
-/* ↑ block repeated 5× (5 lines folded to 1) */
-      relationships:
-        - "dependsOn:CONST-SEC-001"
-/* ↑ block repeated 5× (5 lines folded to 1) */
-
-    - id: "CONST-FLOW-002"
-      category: "CriticalFlow"
-      severity: "CRITICAL"
-      confidence: 0.92
-      source: "heuristic"
-      manual: false
-      description: |-
-        User Registration Flow must remain functional. New users must be able to create accounts.
-      reason: |-
-        Registration is the entry point for all new users. Breaking it stops user growth.
-      what_breaks: |-
-        New users cannot create accounts. User acquisition blocked.
-      derived_from:
-        - "app/(public)/register/page.tsx"
-        - "app/api/auth/register/route.ts"
-      relationships:
-        - "dependsOn:CONST-SEC-001"
-// … lines 207–235
-      derived_from:
-        - "app/api/admin/indexnow/route.ts"
-
-    - id: "CONST-API-006"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/admin/models public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/admin/models/route.ts"
-
-    - id: "CONST-API-007"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/admin/models/sync-ranks public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-// … lines 310–338
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/auth/register/route.ts"
-
-    - id: "CONST-API-013"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/contact public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/contact/route.ts"
-
-    - id: "CONST-API-014"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/cron/sync-pornhub-ranks public response structure must remain backward compatible.
-      reason: |-
-// … lines 413–441
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/images/route.ts"
-
-    - id: "CONST-API-020"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/models public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/models/route.ts"
-
-    - id: "CONST-API-021"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-// … lines 516–544
-      description: |-
-        UNIQUE constraint on (user_id, event_key) must not be removed without data audit.
-      reason: |-
-        SQL UNIQUE constraint prevents duplicate values in these columns.
-      what_breaks: |-
-        Data integrity violations. Duplicate values allowed.
-      derived_from:
-        - "scripts/migrations/recommendation-migration.sql"
-
-    - id: "CONST-ARCH-001"
-      category: "Architecture"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "heuristic"
-      manual: false
-      description: |-
-        Services cannot import UI components.
-      reason: |-
-        Importing UI components into services couples server-side logic to browser rendering. This breaks SSR, testability, and separation of concerns.
-      what_breaks: |-
-        Server-side services gain browser-only dependencies. Unit tests for services fail. SSR breaks.
-
-    - id: "CONST-ARCH-002"
-      category: "Architecture"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "heuristic"
-      manual: false
-      description: |-
-
-/* …446 lines not shown — file has no detected definitions; ask for full content if needed. */
-```
-
-### .tokencap/graph/summary.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 17539 |
-| Score | 119 |
-| Why | changed |
-| Status | Truncated (budget limit) |
-
-
-```markdown
-// … lines 1–29
-# TokenCap Project Graph
-
-Generated: 10/23/2026, 7:10:32 PM
-
-> **Language Support Note**: The graph only parses JS/TS imports
-> (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
-> (Python, Go, Rust, etc.) appear as isolated nodes with no edges.
-
-## Changed Files
-
-- app/(public)/profile/page.tsx
-- components/profile-view.tsx
-
-## File Relationships
-
-lib/cache/counters.ts
-→ lib/cache/keys.ts
-→ lib/cache/logger.ts
-→ lib/cache/redis.ts
-
-lib/cache/http.ts
-→ lib/cache/policy.ts
-
-lib/cache/index.ts
-→ lib/cache/keys.ts
-→ lib/cache/logger.ts
-→ lib/cache/policy.ts
-→ lib/cache/redis.ts
-→ lib/cache/store.ts
-// … lines 94–122
-
-test/cache-policy.test.ts
-→ test/env.ts
-
-test/cache-store.test.ts
-→ test/env.ts
-→ test/fake-redis.ts
-
-test/comment-actions.test.ts
-→ test/env.ts
-→ lib/actions/comment-actions.ts
-
-test/gallery-sort-randomization.test.ts
-→ lib/utils.ts
-→ components/explore-app.tsx
-
-test/guest-viewer-modal.test.ts
-→ lib/recommendation/guest-profile.ts
-
-test/lcp-image-optimization.test.ts
-→ components/ui/cld-image.tsx
-
-test/leaderboard.test.ts
-→ lib/reputation.ts
-
-test/likes-dislikes-views.test.ts
-→ test/env.ts
-→ lib/hooks/use-image-reactions.ts
-→ components/favorite-count-badge.tsx
-// … lines 187–215
-- app/(public)/privacy/page.tsx — route
-- app/(public)/profile/page.tsx — route *(changed)*
-- app/(public)/register/page.tsx — route
-- app/(public)/tags/[slug]/page.tsx — route
-- app/(public)/tags/page.tsx — route
-- app/(public)/terms/page.tsx — route
-- app/(public)/upload/page.tsx — route
-- app/(public)/user/[id]/page.tsx — route
-- app/(public)/videos/page.tsx — route
-- app/admin/bulk-upload/page.tsx — route
-- app/admin/categories/page.tsx — route
-- app/admin/celebrities/page.tsx — route
-- app/admin/creators/page.tsx — route
-- app/admin/images/page.tsx — route
-- app/admin/layout.tsx — route
-- app/admin/page.tsx — route
-- app/admin/pornstars/page.tsx — route
-- app/admin/tags/page.tsx — route
-- app/admin/upload/page.tsx — route
-- app/auth/callback/route.ts — route
-- app/feed.xml/route.ts — route
-- app/layout.tsx — route
-- app/sitemap-images.xml/route.ts — route
-- app/api/admin/celebrities/[id]/route.ts — api
-- app/api/admin/celebrities/route.ts — api
-- app/api/admin/creators/[id]/route.ts — api
-- app/api/admin/creators/route.ts — api
-- app/api/admin/indexnow/route.ts — api
-- app/api/admin/upload/route.ts — api
-// … lines 280–308
-- components/model-gallery.tsx — component
-- components/model-grid.tsx — component
-- components/model-management.tsx — component
-- components/model-selector.tsx — component
-- components/model-similar-nav.tsx — component
-- components/photo-engagement-bar.tsx — component
-- components/photo-share-button.tsx — component
-- components/pinch-zoom-image.tsx — component
-- components/profile-about-card.tsx — component
-- components/profile-view.tsx — component *(changed)*
-- components/providers/query-provider.tsx — component
-- components/seo/breadcrumbs.tsx — component
-- components/seo/faq-section.tsx — component
-- components/seo/indexnow-admin-card.tsx — component
-- components/seo/json-ld.tsx — component
-- components/sidebar.tsx — component
-- components/tag-combobox.tsx — component
-- components/ui/button.tsx — component
-- components/ui/cld-image.tsx — component
-- components/user-icon.tsx — component
-- components/user-rank-badge.tsx — component
-- components/user-upload-modal.tsx — component
-- lib/services/pornhub-rank-sync.ts — service
-- lib/services/search-personalization.ts — service
-- lib/services/search-ranking.ts — service
-- app/(public)/models/[slug]/loading.tsx — database
-- app/(public)/models/[slug]/page.tsx — database
-- app/(public)/models/loading.tsx — database
-- app/(public)/models/page.tsx — database
-// … lines 373–401
-- app/api/auth/login/route.ts
-- app/api/auth/logout/route.ts
-- app/api/auth/register/route.ts
-- app/api/contact/route.ts
-- app/api/cron/sync-pornhub-ranks/route.ts
-- app/api/events/route.ts
-- app/api/feedback/route.ts
-- app/api/health/route.ts
-- app/api/images/related/route.ts
-- app/api/images/route.ts
-- app/api/recommendations/route.ts
-- app/api/search/suggestions/route.ts
-- app/api/upload/route.ts
-
-### 🧩 Component (73)
-
-- app/(public)/categories/[slug]/loading.tsx
-- app/(public)/categories/loading.tsx
-- app/(public)/celebrity/[slug]/loading.tsx
-- app/(public)/celebrity/loading.tsx
-- app/(public)/creator/[slug]/loading.tsx
-- app/(public)/creator/loading.tsx
-- app/(public)/favorites/loading.tsx
-- app/(public)/loading.tsx
-- app/(public)/pornstar/loading.tsx
-- app/(public)/tags/[slug]/loading.tsx
-- app/(public)/tags/loading.tsx
-- app/not-found.tsx
-- components/add-celebrity-modal.tsx
-// … lines 466–494
-- lib/services/search-personalization.ts
-- lib/services/search-ranking.ts
-
-### 🗄️ Database (10)
-
-- app/(public)/models/[slug]/loading.tsx
-- app/(public)/models/[slug]/page.tsx
-- app/(public)/models/loading.tsx
-- app/(public)/models/page.tsx
-- app/admin/models/page.tsx
-- app/api/admin/models/[id]/route.ts
-- app/api/admin/models/route.ts
-- app/api/admin/models/sync-ranks/route.ts
-- app/api/models/[slug]/route.ts
-- app/api/models/route.ts
-
-### 🔧 Config (2)
-
-- next.config.mjs
-- postcss.config.mjs
-
-### 📄 Unknown (74)
-
-- .github/workflows/sync-pornhub-ranks.yml
-- .tokencap/constitution/api-contracts.yaml
-- .tokencap/constitution/constitution.yaml
-- .tokencap/constitution/schema-invariants.yaml
-- app/manifest.ts
-- app/robots.ts
-
-/* …389 lines not shown — file has no detected definitions; ask for full content if needed. */
-```
-
-### .tokencap/constitution/constitution-history/constitution-2026-10-23.json
-
-| Field | Value |
-| --- | --- |
-| Bytes | 28541 |
-| Score | 118 |
-| Why | changed |
-| Status | Truncated (budget limit) |
-
-
-```json
-// … lines 1–29
-{
-  "version": "1.2",
-  "generatedAt": "2026-10-23T13:40:37.183Z",
-  "rules": [
-    {
-      "id": "CONST-API-001",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "nextjs",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Do not remove or rename fields from the response of /api/admin/celebrities."
-      ],
-      "derivedFrom": [
-        "app/api/admin/celebrities/route.ts"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-002",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "nextjs",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Do not remove or rename fields from the response of /api/admin/celebrities/[id]."
-      ],
-      "derivedFrom": [
-// … lines 104–132
-      "derivedFrom": [
-        "app/api/admin/models/sync-ranks/route.ts"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-008",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "nextjs",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Do not remove or rename fields from the response of /api/admin/models/[id]."
-      ],
-      "derivedFrom": [
-        "app/api/admin/models/[id]/route.ts"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-009",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "nextjs",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Do not remove or rename fields from the response of /api/admin/upload."
-// … lines 207–235
-        "Do not remove or rename fields from the response of /api/cron/sync-pornhub-ranks."
-      ],
-      "derivedFrom": [
-        "app/api/cron/sync-pornhub-ranks/route.ts"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-015",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "nextjs",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Do not remove or rename fields from the response of /api/events."
-      ],
-      "derivedFrom": [
-        "app/api/events/route.ts"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-016",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "nextjs",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-// … lines 310–338
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Do not remove or rename fields from the response of /api/models/[slug]."
-      ],
-      "derivedFrom": [
-        "app/api/models/[slug]/route.ts"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-022",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "nextjs",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Do not remove or rename fields from the response of /api/recommendations."
-      ],
-      "derivedFrom": [
-        "app/api/recommendations/route.ts"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-023",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-// … lines 413–441
-      "confidence": 0.72,
-      "source": "heuristic",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Respect the layer boundary described."
-      ],
-      "derivedFrom": [],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-ARCH-002",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "heuristic",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Respect the layer boundary described."
-      ],
-      "derivedFrom": [],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-ARCH-003",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "heuristic",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-// … lines 516–544
-        "Ensure .env is in .gitignore.",
-        "Use a secrets manager for production."
-      ],
-      "derivedFrom": [
-        ".env.local"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-COMP-001",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.9,
-      "source": "heuristic",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Always review PCI-related code before merging.",
-        "Found in: .tokencap/constitution/compliance-rules.md, .tokencap/constitution/constitution.md"
-      ],
-      "derivedFrom": [
-        ".tokencap/constitution/compliance-rules.md",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-        "app/(public)/leaderboard/page.tsx"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-COMP-002",
-
-/* …445 lines not shown — file has no detected definitions; ask for full content if needed. */
-```
-
-### .context/decisions/README.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 434 |
-| Score | 105 |
-| Why | project-metadata, high-signal-doc |
-| Status | Full content |
-
-
-```markdown
-# Architectural Decisions Log
-
-This directory stores concise records of key architectural decisions made across the codebase.
-
-## Format
-Keep entries to **2–3 concise lines** to keep context lean and actionable:
-
-```markdown
-### [YYYY-MM-DD] Decision Title
-- **Context/Problem**: Brief description of the architectural dilemma or requirement.
-- **Decision & Rationale**: What was chosen, why, and any trade-offs or constraints.
-```
-```
-
-### next.config.mjs
-
-| Field | Value |
-| --- | --- |
-| Bytes | 2181 |
-| Score | 70 |
-| Why | project-metadata |
-| Status | Full content |
-
-
-```mjs
-/** @type {import('next').NextConfig} */
-
-// Fail fast at build time when required environment variables are missing.
-// NEXT_PUBLIC_* values are inlined into the bundle during the build, so a
-// missing value here would otherwise surface later as a runtime 500
-// ("Your project's URL and Key are required to create a Supabase client!")
-// on every request that passes through the proxy.
-const REQUIRED_ENV_VARS = [
-  'NEXT_PUBLIC_SUPABASE_URL',
-  'NEXT_PUBLIC_SUPABASE_ANON_KEY',
-]
-
-const missingRequired = REQUIRED_ENV_VARS.filter((name) => !process.env[name])
-if (missingRequired.length > 0) {
-  throw new Error(
-    `Missing required environment variables: ${missingRequired.join(', ')}\n` +
-      'Set them in .env.local for local development, or in your Vercel project\n' +
-      'under Settings → Environment Variables, then redeploy.',
-  )
-}
-
-// Admin/upload features break silently without these — warn but don't block
-// the build, since the public site works without them.
-const ADMIN_ENV_VARS = [
-  'SUPABASE_SERVICE_ROLE_KEY',
-  'CLOUDINARY_CLOUD_NAME',
-  'CLOUDINARY_API_KEY',
-  'CLOUDINARY_API_SECRET',
-  'ADMIN_USER_ID',
-]
-const missingAdmin = ADMIN_ENV_VARS.filter((name) => !process.env[name])
-if (missingAdmin.length > 0) {
-  console.warn(
-    `[next.config] Warning: admin/upload env vars missing: ${missingAdmin.join(', ')}\n` +
-      'Public pages will work, but /admin uploads and the service-role client will not.',
-  )
-}
-
-const nextConfig = {
-  experimental: {
-    serverActions: {
-      bodySizeLimit: '15mb',
-    },
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'res.cloudinary.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.supabase.co',
-      },
-    ],
-  },
-  async redirects() {
-    return [
-      {
-        source: '/models',
-        destination: '/pornstar',
-        permanent: true,
-      },
-      {
-        source: '/pornstars',
-        destination: '/pornstar',
-        permanent: true,
-      },
-    ]
-  },
-  async rewrites() {
-    return [
-      {
-        source: '/pornstar/:slug',
-        destination: '/models/:slug',
-      },
-    ]
-  },
-}
-
-export default nextConfig
-```
-
-### package.json
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1261 |
-| Score | 70 |
-| Why | project-metadata |
-| Status | Full content |
-
-
-```json
-{
-  "name": "my-project",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "sync:ranks": "tsx scripts/sync-pornhub-ranks.ts",
-    "sync:ranks:daemon": "tsx scripts/cron-weekly-sync.ts",
-    "diagnose:masonry": "tsx scripts/diagnose-masonry.ts"
-  },
-  "dependencies": {
-    "@base-ui/react": "^1.5.0",
-    "@supabase/ssr": "^0.12.6",
-    "@supabase/supabase-js": "^2.115.0",
-    "@tanstack/react-query": "^5.103.1",
-    "@upstash/redis": "^1.39.0",
-    "@vercel/analytics": "1.6.1",
-    "@vercel/speed-insights": "^2.0.0",
-    "class-variance-authority": "^0.7.1",
-    "cloudinary": "^2.11.0",
-    "clsx": "^2.1.1",
-    "lucide-react": "^1.16.0",
-    "next": "16.3.3",
-    "next-cloudinary": "^6.19.2",
-    "react": "^19",
-    "react-dom": "^19",
-    "server-only": "^0.0.1",
-    "shadcn": "^4.11.0",
-    "sonner": "^2.0.8",
-    "tailwind-merge": "^3.3.1",
-    "tw-animate-css": "^1.4.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^24",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "playwright": "^1.63.0",
-    "postcss": "^8.5",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.23.13",
-    "typescript": "5.7.3"
-  }
-}
-```
-
-### tsconfig.json
-
-| Field | Value |
-| --- | --- |
-| Bytes | 680 |
-| Score | 70 |
-| Why | project-metadata |
-| Status | Full content |
-
-
-```json
-{
-  "compilerOptions": {
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "target": "ES6",
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@/*": ["./*"]
-    }
-  },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
-  ],
-  "exclude": ["node_modules"]
-}
-```
-
-### .vercel/README.txt
-
-| Field | Value |
-| --- | --- |
-| Bytes | 520 |
-| Score | 35 |
-| Why | high-signal-doc |
-| Status | Full content |
-
-
-```txt
-> Why do I have a folder named ".vercel" in my project?
-The ".vercel" folder is created when you link a directory to a Vercel project.
-
-> What does the "project.json" file contain?
-The "project.json" file contains:
-- The ID of the Vercel project that you linked ("projectId")
-- The ID of the user or team your Vercel project is owned by ("orgId")
-
-> Should I commit the ".vercel" folder?
-No, you should not share the ".vercel" folder with anyone.
-Upon creation, it will be automatically added to your ".gitignore" file.
-```
-
-### scripts/test-tools/search-logic-test.mjs
-
-| Field | Value |
-| --- | --- |
-| Bytes | 0 |
-| Score | 18 |
-| Why | test |
-| Status | Full content |
-
-
-```mjs
-
-```
-
-### .cursor/mcp.json
-
-| Field | Value |
-| --- | --- |
-| Bytes | 220 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```json
-{
-  "mcpServers": {
-    "sitecritic": {
-      "url": "https://www.sitecritic.ai/api/mcp",
-      "headers": {
-        "Authorization": "Bearer [REDACTED:KEY]"
-      }
-    }
-  }
-}
-```
-
-### .tokencap/agent/detail/index.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 463 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```markdown
-# TokenCap Detail Index
-
-Read only the document relevant to the current task.
-
-- `../agent-pack.md`: complete project intelligence
-- `../architecture.md`: architecture and dependency chains
-- `../rules.md`: conventions
-- `../review-rules.md`: review groups
-- `../risk-map.md`: risky areas
-- `../tech-stack.md`: detected technology
-- `../skills.md`: agent skills
-- `../ui-map.md`: compact screen and UI context
-- `../context-manifest.json`: machine-readable index
 ```
 
 ### .vercel/project.json
@@ -5122,6 +7731,24 @@ Read only the document relevant to the current task.
 
 ```json
 {"projectId":"[REDACTED:ENTROPY]","orgId":"team_NOvcph2gdd8iUYATRvvOEs5y","projectName":"v0-fixed-1-copy"}
+```
+
+### .vscode/settings.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 122 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore"
+}
 ```
 
 ### public/3e25a933780c41c1b84ffa40e20ff6f2.txt

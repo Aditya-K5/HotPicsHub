@@ -1,10 +1,10 @@
 # TokenCap Constitution Engine
-# Generated: 2026-10-23T13:44:00.994Z
+# Generated: 2026-10-23T14:26:35.897Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-10-23T13:44:00.994Z"
+  generated_at: "2026-10-23T14:26:35.897Z"
   rule_count: 41
 
   score:
@@ -98,7 +98,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - ".tokencap/memory/dev-notes.md"
+        - ".tokencap/snapshot.md"
 
     - id: "CONST-COMP-003"
       category: "Compliance"

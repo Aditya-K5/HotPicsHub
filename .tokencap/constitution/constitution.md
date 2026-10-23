@@ -168,7 +168,7 @@
 
 **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
 
-**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/memory/dev-notes.md`
+**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
 
 #### 🔴 CONST-COMP-003
 
