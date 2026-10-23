@@ -10,7 +10,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'My Profile & Activity | HotPicsHub',
-  description: 'Manage your profile, track your uploaded photos, and review your liked and saved photos on HotPicsHub.',
+  description: 'Manage your profile, track your create, and review your liked and saved photos on HotPicsHub.',
   robots: { index: false, follow: false },
 }
 

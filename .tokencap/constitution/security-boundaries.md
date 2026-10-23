@@ -20,7 +20,7 @@
 
 > **What breaks:** Brute-force login attacks. API abuse. Service degradation under load.
 
-*Files:* `app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`, `app/api/feedback/route.ts`, `lib/cache/index.ts`
+*Files:* `app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`, `app/api/contact/route.ts`, `app/api/feedback/route.ts`
 
 ## 🔴 CONST-SEC-003 — CRITICAL
 

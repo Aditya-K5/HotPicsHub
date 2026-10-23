@@ -20,4 +20,24 @@
 
 > **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
 
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/memory/dev-notes.md`
+
+## 🔴 CONST-COMP-003 — CRITICAL
+
+**Audit logging must always be written and never removed.**
+
+> **Why:** Audit logs provide the immutable record required for compliance, forensic investigation, and regulatory review.
+
+> **What breaks:** Compliance audit failures. Inability to investigate security incidents. Regulatory violations.
+
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
+
+## 🟠 CONST-COMP-004 — HIGH
+
+**SOC 2 — security event logging and access controls must remain intact.**
+
+> **Why:** SOC 2 certification requires demonstrable evidence of security controls. Removing them revokes certification.
+
+> **What breaks:** SOC 2 audit failure. Enterprise customer contracts voided.
+
 *Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`

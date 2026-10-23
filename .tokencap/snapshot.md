@@ -1,4 +1,4 @@
-<!-- TokenCap v1.6 Savings: baseline 406,607 tok → actual 49,568 tok (87.8% saved) -->
+<!-- TokenCap v1.6 Savings: baseline 514,392 tok → actual 45,613 tok (91.1% saved) -->
 # AI ENTRY POINT
 
 This repository has been indexed by TokenCap.
@@ -21,12 +21,12 @@ Do not rediscover the repository from scratch.
 
 | Field | Value |
 | --- | --- |
-| Generated | 2026-10-10T16:06:40.304Z |
+| Generated | 2026-10-23T13:43:50.030Z |
 | Workspace | c:\Users\ap106\Downloads\V0-fixed |
 | Profile | balanced |
-| Selected files | 38 |
-| Source bytes | 219967 |
-| Estimated source tokens | 57838 |
+| Selected files | 40 |
+| Source bytes | 219996 |
+| Estimated source tokens | 58150 |
 
 ## Read First
 
@@ -41,13 +41,13 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 | Field | Value |
 | --- | --- |
-| Read order | .tokencap/agent/START_HERE.md > .tokencap/agent/architecture.md > .tokencap/agent/agent-pack.md > .tokencap/agent/agent.json > .tokencap/agent/allowed-context.json |
+| Read order | .tokencap/agent/START_HERE.md > .tokencap/agent/architecture.md > .tokencap/agent/agent-pack.md > .tokencap/agent/agent.json > .tokencap/agent/context-manifest.json |
 | Primary anchors | .tokencap/agent/START_HERE.md, .tokencap/agent/architecture.md, .tokencap/agent/agent-pack.md |
-| Changed files | 31 |
+| Changed files | 34 |
 | TODO notes | 24 |
-| File budget used | 42% |
+| File budget used | 44% |
 | Source budget used | 100% |
-| Token estimate | 57838 |
+| Token estimate | 58150 |
 | Contents mode | enabled |
 
 ## Handoff Guidelines
@@ -66,14 +66,14 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 Recent commits:
 ```text
-702d325 feat: add public celebrity profile and gallery page components
-f8d237f feat: add layout, ExploreApp component, and public page for image gallery platform
-2d4d1e0 feat: add tag pages, dynamic sitemaps, and photo view route
-1255056 feat: add root layout component with metadata, providers, and analytics
-405fb40 feat: add age verification gate, SEO utilities, and celebrity gallery pages
-fe77fbf feat: add image sitemap route and photo detail page
-e333832 feat: add public routes for celebrities, pornstars, photos, and core application layout components
-035b147 feat: add public pages, celebrity/creator components, and image sitemap route
+b83f3e6 The floating dropdown window on the user profile icon has been removed and now directly navigates to the /profile page.
+f7af769 The Saved and Upload navigation items have been removed from the sidebar in components/sidebar.tsx
+b542d8b The fake views counter (👁 24M, 👁 2100M) has been removed from the pornstar cards on the /pornstar page
+7c5d605 The total image count display (X images text) next to the Surprise me button has been removed from explore-app.tsx
+9737642 Summary of Fixes & Refinements : 1. Unified Navigation 2. Executive Overview Dashboard 3. Single Image Uploader 4. Taxonomy & Tags Refinements 5. Sub-page Consistency
+372798f feat: add administration panels and public pages for celebrities, creators, models, and categories
+70456e2 All contact references across the entire site have been updated to use exclusively hotpicshub@proton.me
+318f9cd What Was Created & Configured: 1. Terms of Service 2. Privacy Policy 3. DMCA Copyright & Content Takedown 4. 18 U.S.C. § 2257 Record-Keeping Compliance 5. Contact Us & Support Cente 6. Unified Legal Page Shell 7. Site Footer Integration
 ```
 
 Status:
@@ -81,7 +81,6 @@ Status:
  M .tokencap/agent/START_HERE.md
  M .tokencap/agent/agent-pack.md
  M .tokencap/agent/agent.json
- M .tokencap/agent/allowed-context.json
  M .tokencap/agent/architecture.md
  M .tokencap/agent/context-manifest.json
  M .tokencap/agent/model-instructions.md
@@ -92,10 +91,16 @@ Status:
  M .tokencap/agent/tech-stack.md
  M .tokencap/brain/brain-index.json
  M .tokencap/brain/knowledge.json
+ M .tokencap/constitution/api-contracts.yaml
+ M .tokencap/constitution/compliance-rules.md
  M .tokencap/constitution/constitution-graph.html
  M .tokencap/constitution/constitution.json
  M .tokencap/constitution/constitution.md
  M .tokencap/constitution/constitution.yaml
+ M .tokencap/constitution/critical-flows.md
+ M .tokencap/constitution/public-contracts.md
+ M .tokencap/constitution/schema-invariants.yaml
+ M .tokencap/constitution/security-boundaries.md
  M .tokencap/debug/notes.md
  M .tokencap/graph/summary.md
  M .tokencap/memory/current.md
@@ -103,12 +108,10 @@ Status:
  M .tokencap/savings.json
  M .tokencap/snapshot.md
  M .tokencap/stats.json
- M app/(public)/page.tsx
- M app/layout.tsx
- M components/explore-app.tsx
- M components/footer.tsx
-?? .cursor/
-?? .tokencap/constitution/constitution-history/constitution-2026-10-10.json
+ M app/(public)/profile/page.tsx
+ M components/profile-view.tsx
+ M tsconfig.tsbuildinfo
+?? .tokencap/constitution/constitution-history/constitution-2026-10-23.json
 ```
 
 ## Project Map
@@ -136,24 +139,35 @@ ai_context/
 ai_context/decisions/
 app/
 app/(public)/
+app/(public)/2257/
 app/(public)/categories/
 app/(public)/categories/[slug]/
 app/(public)/celebrities/
 app/(public)/celebrity/
 app/(public)/celebrity/[slug]/
+app/(public)/contact/
 app/(public)/creator/
 app/(public)/creator/[slug]/
 app/(public)/creators/
+app/(public)/dmca/
 app/(public)/favorites/
+app/(public)/leaderboard/
 app/(public)/login/
 app/(public)/models/
 app/(public)/models/[slug]/
 app/(public)/photo/
 app/(public)/photo/[id]/
 app/(public)/pornstar/
+app/(public)/privacy/
+app/(public)/profile/
 app/(public)/register/
 app/(public)/tags/
 app/(public)/tags/[slug]/
+app/(public)/terms/
+app/(public)/upload/
+app/(public)/user/
+app/(public)/user/[id]/
+app/(public)/videos/
 app/admin/
 app/admin/bulk-upload/
 app/admin/categories/
@@ -179,6 +193,7 @@ app/api/auth/
 app/api/auth/login/
 app/api/auth/logout/
 app/api/auth/register/
+app/api/contact/
 app/api/cron/
 app/api/cron/sync-pornhub-ranks/
 app/api/events/
@@ -191,9 +206,13 @@ app/api/models/[slug]/
 app/api/recommendations/
 app/api/search/
 app/api/search/suggestions/
+app/api/upload/
+app/auth/
+app/auth/callback/
 app/feed.xml/
 app/sitemap-images.xml/
 components/
+components/legal/
 components/providers/
 components/seo/
 components/ui/
@@ -252,6 +271,7 @@ test-results/
 .tokencap/constitution/constitution-history/constitution-2026-10-03.json
 .tokencap/constitution/constitution-history/constitution-2026-10-08.json
 .tokencap/constitution/constitution-history/constitution-2026-10-10.json
+.tokencap/constitution/constitution-history/constitution-2026-10-23.json
 .tokencap/constitution/constitution.json
 .tokencap/constitution/constitution.md
 .tokencap/constitution/constitution.yaml
@@ -276,6 +296,7 @@ ai_context/constraints.md
 ai_context/decisions/0001-admin-pornhub-ranking-synchronization.md
 ai_context/memory.md
 ai_context/project.md
+app/(public)/2257/page.tsx
 app/(public)/categories/[slug]/loading.tsx
 app/(public)/categories/[slug]/page.tsx
 app/(public)/categories/loading.tsx
@@ -285,13 +306,16 @@ app/(public)/celebrity/[slug]/loading.tsx
 app/(public)/celebrity/[slug]/page.tsx
 app/(public)/celebrity/loading.tsx
 app/(public)/celebrity/page.tsx
+app/(public)/contact/page.tsx
 app/(public)/creator/[slug]/loading.tsx
 app/(public)/creator/[slug]/page.tsx
 app/(public)/creator/loading.tsx
 app/(public)/creator/page.tsx
 app/(public)/creators/page.tsx
+app/(public)/dmca/page.tsx
 app/(public)/favorites/loading.tsx
 app/(public)/favorites/page.tsx
+app/(public)/leaderboard/page.tsx
 app/(public)/loading.tsx
 app/(public)/login/page.tsx
 app/(public)/models/[slug]/loading.tsx
@@ -302,39 +326,18 @@ app/(public)/page.tsx
 app/(public)/photo/[id]/page.tsx
 app/(public)/pornstar/loading.tsx
 app/(public)/pornstar/page.tsx
+app/(public)/privacy/page.tsx
+app/(public)/profile/page.tsx
 app/(public)/register/page.tsx
 app/(public)/tags/[slug]/loading.tsx
 app/(public)/tags/[slug]/page.tsx
 app/(public)/tags/loading.tsx
 app/(public)/tags/page.tsx
-app/admin/bulk-upload/page.tsx
-app/admin/categories/page.tsx
-app/admin/celebrities/page.tsx
-app/admin/creators/page.tsx
-app/admin/images/page.tsx
-app/admin/layout.tsx
-app/admin/models/page.tsx
-app/admin/page.tsx
-app/admin/pornstars/page.tsx
-app/admin/tags/page.tsx
-app/admin/upload/page.tsx
-app/api/admin/celebrities/[id]/route.ts
-app/api/admin/celebrities/route.ts
-app/api/admin/creators/[id]/route.ts
-app/api/admin/creators/route.ts
-app/api/admin/indexnow/route.ts
-app/api/admin/models/[id]/route.ts
-app/api/admin/models/route.ts
-app/api/admin/models/sync-ranks/route.ts
-app/api/admin/upload/route.ts
-app/api/auth/login/route.ts
-app/api/auth/logout/route.ts
-app/api/auth/register/route.ts
-app/api/cron/sync-pornhub-ranks/route.ts
-app/api/events/route.ts
-app/api/feedback/route.ts
-app/api/health/route.ts
-... 166 more entries omitted
+app/(public)/terms/page.tsx
+app/(public)/upload/page.tsx
+app/(public)/user/[id]/page.tsx
+app/(public)/videos/page.tsx
+... 225 more entries omitted
 ```
 
 ## File Manifest
@@ -342,40 +345,42 @@ app/api/health/route.ts
 | File | Bytes | Score | Why |
 | --- | ---: | ---: | --- |
 | .tokencap/agent/START_HERE.md | 1242 | 225 | changed, project-metadata, high-signal-doc |
-| .tokencap/agent/architecture.md | 1062 | 155 | changed, high-signal-doc |
-| .tokencap/agent/agent-pack.md | 6766 | 120 | changed |
-| .tokencap/agent/agent.json | 11259 | 120 | changed |
-| .tokencap/agent/allowed-context.json | 2643 | 120 | changed |
+| .tokencap/agent/architecture.md | 1066 | 155 | changed, high-signal-doc |
+| .tokencap/agent/agent-pack.md | 6833 | 120 | changed |
+| .tokencap/agent/agent.json | 11912 | 120 | changed |
 | .tokencap/agent/context-manifest.json | 6848 | 120 | changed |
 | .tokencap/agent/model-instructions.md | 2471 | 120 | changed |
-| .tokencap/agent/review-rules.md | 4034 | 120 | changed |
-| .tokencap/agent/risk-map.md | 2466 | 120 | changed |
+| .tokencap/agent/review-rules.md | 4112 | 120 | changed |
+| .tokencap/agent/risk-map.md | 2475 | 120 | changed |
 | .tokencap/agent/rules.md | 2128 | 120 | changed |
-| .tokencap/agent/skills.md | 2073 | 120 | changed |
+| .tokencap/agent/skills.md | 2067 | 120 | changed |
 | .tokencap/agent/tech-stack.md | 537 | 120 | changed |
-| .tokencap/brain/brain-index.json | 7816 | 120 | changed |
+| .tokencap/brain/brain-index.json | 9335 | 120 | changed |
+| .tokencap/constitution/api-contracts.yaml | 4823 | 120 | changed |
+| .tokencap/constitution/compliance-rules.md | 1506 | 120 | changed |
+| .tokencap/constitution/critical-flows.md | 928 | 120 | changed |
+| .tokencap/constitution/public-contracts.md | 8359 | 120 | changed |
+| .tokencap/constitution/schema-invariants.yaml | 649 | 120 | changed |
+| .tokencap/constitution/security-boundaries.md | 1237 | 120 | changed |
 | .tokencap/debug/notes.md | 499 | 120 | changed |
-| .tokencap/memory/current.md | 6951 | 120 | changed |
-| .tokencap/memory/dev-notes.md | 6998 | 120 | changed |
-| .tokencap/savings.json | 6613 | 120 | changed |
-| .tokencap/stats.json | 5943 | 120 | changed |
-| app/(public)/page.tsx | 7006 | 120 | changed |
-| app/layout.tsx | 5795 | 120 | changed |
-| components/footer.tsx | 10386 | 120 | changed |
-| .tokencap/brain/knowledge.json | 21058 | 119 | changed |
-| .tokencap/constitution/constitution.md | 20002 | 119 | changed |
-| .tokencap/constitution/constitution.yaml | 20638 | 119 | changed |
-| .tokencap/graph/summary.md | 14727 | 119 | changed |
-| .tokencap/constitution/constitution-history/constitution-2026-10-10.json | 26459 | 118 | changed |
+| .tokencap/memory/current.md | 6765 | 120 | changed |
+| .tokencap/memory/dev-notes.md | 8263 | 120 | changed |
+| .tokencap/savings.json | 7396 | 120 | changed |
+| .tokencap/stats.json | 6692 | 120 | changed |
+| app/(public)/profile/page.tsx | 2615 | 120 | changed |
+| .tokencap/brain/knowledge.json | 23438 | 119 | changed |
+| .tokencap/constitution/constitution.md | 21543 | 119 | changed |
+| .tokencap/constitution/constitution.yaml | 22233 | 119 | changed |
+| .tokencap/graph/summary.md | 17539 | 119 | changed |
+| .tokencap/constitution/constitution-history/constitution-2026-10-23.json | 28541 | 118 | changed |
 | .context/decisions/README.md | 434 | 105 | project-metadata, high-signal-doc |
-| next.config.mjs | 2012 | 70 | project-metadata |
+| next.config.mjs | 2181 | 70 | project-metadata |
 | package.json | 1261 | 70 | project-metadata |
 | tsconfig.json | 680 | 70 | project-metadata |
-| .context/architecture.md | 3051 | 35 | high-signal-doc |
-| .tokencap/constitution/architecture-laws.md | 1638 | 35 | high-signal-doc |
 | .vercel/README.txt | 520 | 35 | high-signal-doc |
-| scripts/test-alt-text.ts | 5766 | 18 | test |
 | scripts/test-tools/search-logic-test.mjs | 0 | 18 | test |
+| .cursor/mcp.json | 220 | 0 | context |
+| .tokencap/agent/detail/index.md | 463 | 0 | context |
 | .vercel/project.json | 120 | 0 | context |
 | public/3e25a933780c41c1b84ffa40e20ff6f2.txt | 32 | 0 | context |
 | public/45243ed2d3724744a0417a0c31bd4f04.txt | 33 | 0 | context |
@@ -385,7 +390,6 @@ app/api/health/route.ts
 -  M .tokencap/agent/START_HERE.md
 -  M .tokencap/agent/agent-pack.md
 -  M .tokencap/agent/agent.json
--  M .tokencap/agent/allowed-context.json
 -  M .tokencap/agent/architecture.md
 -  M .tokencap/agent/context-manifest.json
 -  M .tokencap/agent/model-instructions.md
@@ -396,10 +400,16 @@ app/api/health/route.ts
 -  M .tokencap/agent/tech-stack.md
 -  M .tokencap/brain/brain-index.json
 -  M .tokencap/brain/knowledge.json
+-  M .tokencap/constitution/api-contracts.yaml
+-  M .tokencap/constitution/compliance-rules.md
 -  M .tokencap/constitution/constitution-graph.html
 -  M .tokencap/constitution/constitution.json
 -  M .tokencap/constitution/constitution.md
 -  M .tokencap/constitution/constitution.yaml
+-  M .tokencap/constitution/critical-flows.md
+-  M .tokencap/constitution/public-contracts.md
+-  M .tokencap/constitution/schema-invariants.yaml
+-  M .tokencap/constitution/security-boundaries.md
 -  M .tokencap/debug/notes.md
 -  M .tokencap/graph/summary.md
 -  M .tokencap/memory/current.md
@@ -407,146 +417,173 @@ app/api/health/route.ts
 -  M .tokencap/savings.json
 -  M .tokencap/snapshot.md
 -  M .tokencap/stats.json
--  M app/(public)/page.tsx
--  M app/layout.tsx
--  M components/explore-app.tsx
--  M components/footer.tsx
-- ?? .cursor/
-- ?? .tokencap/constitution/constitution-history/constitution-2026-10-10.json
+-  M app/(public)/profile/page.tsx
+-  M components/profile-view.tsx
+-  M tsconfig.tsbuildinfo
+- ?? .tokencap/constitution/constitution-history/constitution-2026-10-23.json
 
 ## Git Diff Snippets
 
 ### Unstaged Changes Diff
 
 ```diff
-// … lines 1173–1178
-- }
--@@ -100,9 +100,9 @@ export default async function CelebrityDirectoryPage() {
--   return (
--     <>
--       <JsonLd data={jsonLd} />
---      <ExploreApp 
-// … lines 1215–1220
-+ 
-+-async function run() {
-+-  console.log('--- Starting Mobile Pinch-to-Zoom Test ---')
-++> Generated by TokenCap v0.8 - 2026-10-10T16:02:39.609Z
-++> When reviewing changes in any of these groups, review ALL listed files together.
-+ 
-// … lines 1257–1262
-+-### app/(public)/celebrity/loading.tsx
-++async function run() {
-++  console.log('=== Starting Alt Text SEO Ranking Test ===')
-+ 
-+-| Field | Value |
-+-| --- | --- |
-// … lines 1816–1821
--
--export default async function RootLayout({
--  children,
--}: Readonly<{
--  children: React.ReactNode
--}>) {
-// … lines 3263–3268
+// … lines 1–35
+diff --git a/.tokencap/agent/START_HERE.md b/.tokencap/agent/START_HERE.md
+index 40a44e0..5246f6e 100644
+--- a/.tokencap/agent/START_HERE.md
++++ b/.tokencap/agent/START_HERE.md
+@@ -1,6 +1,6 @@
+ # START HERE - my-project
  
--async function run() {
--  console.log('--- Starting Mobile Pinch-to-Zoom Test ---')
-+> Generated by TokenCap v0.8 - 2026-10-10T16:04:57.307Z
-+> When reviewing changes in any of these groups, review ALL listed files together.
+-> Generated by TokenCap - 2026-10-10T16:06:42.787Z
++> Generated by TokenCap - 2026-10-23T13:40:33.674Z
  
-// … lines 3717–3722
+ Project type: Next.js + React + TypeScript
+ Architecture: Modular
+diff --git a/.tokencap/agent/agent-pack.md b/.tokencap/agent/agent-pack.md
+index 7a35866..f72b424 100644
+--- a/.tokencap/agent/agent-pack.md
++++ b/.tokencap/agent/agent-pack.md
+@@ -4,7 +4,7 @@
+ > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
+ > to give the AI agent full project intelligence before it touches any code.
  
--function positionsOf(output, recs) {
--  const wanted = new Set(recs.map((r) => r.id))
--  return output.map((img, i) => (wanted.has(img.id) ? i : -1)).filter((i) => i >= 0)
--}
-+---
-// … lines 4649–4654
--    const second = new URLSearchParams('limit=20&category=curvy&page=1')
--    const toFilters = (params: URLSearchParams) => ({
--      page: params.get('page'),
--      category: params.get('category'),
--      limit: params.get('limit'),
--    })
-// … lines 5294–5299
--    // Step 3: Close viewer
--    function closeViewer() {
--      viewerIndex = null
--      viewerImageId = null
--      viewerImages = []
--    }
-// … lines 6749–6754
--
--export async function verifyAdminUser(): Promise<boolean> {
--  const supabase = await createClient()
--  const { data: { user }, error } = await supabase.auth.getUser()
--
--  if (error || !user) {
-// … lines 10795–10800
+-**Generated:** 2026-10-10T16:06:42.784Z
++**Generated:** 2026-10-23T13:40:33.665Z
+ **Project:** my-project
+ **Type:** Next.js
+ 
+@@ -25,7 +25,7 @@
+ Modular
+ ```
+ 
+-No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Utilities, Unclassified, API, Database.
++No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Unclassified, Utilities, API, Test (env).
+ 
+ ---
+ 
+@@ -63,12 +63,12 @@ No end-to-end layered dependency chain was verified from the import graph; treat
+// … lines 3345–3350
+-- }
+--@@ -100,9 +100,9 @@ export default async function CelebrityDirectoryPage() {
+--   return (
+--     <>
+--       <JsonLd data={jsonLd} />
+---      <ExploreApp 
+// … lines 3401–3406
+--    const second = new URLSearchParams('limit=20&category=curvy&page=1')
+--    const toFilters = (params: URLSearchParams) => ({
+--      page: params.get('page'),
+--      category: params.get('category'),
+--      limit: params.get('limit'),
+--    })
+// … lines 3450–3455
+-               <span className="font-semibold text-foreground block mb-1">Content Notice</span>
+-@@ -214,7 +214,7 @@ export function Footer() {
+-         {/* Bottom Bar */}
+-         <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+-           <div className="flex flex-wrap items-center gap-3">
+--            <p>© {new Date().getFullYear()} HotPicsHub. Free Porn Pics &amp; Sex Photos. All rights reserved.</p>
+// … lines 3702–3707
++
++export function ProfileView({
++  profile,
++  initialUploads,
++  initialLikedImages = [],
++  initialSavedImages = [],
+// … lines 3989–3994
 +  },
-+  async rewrites() {
++  async redirects() {
 +    return [
-       {
--        "generatedAt": "2026-10-03T14:34:07.315Z",
--        "profile": "balanced",
-// … lines 11424–11429
++      {
++        source: '/models',
++        destination: '/pornstar',
+// … lines 5338–5343
+-### .tokencap/agent/review-rules.md
++async function run() {
++  console.log('=== Starting Alt Text SEO Ranking Test ===')
  
--export default function CreatorDetailLoading() {
--  return (
--    <AppShellSkeleton>
--      <ModelHeaderSkeleton />
--      <main className="mx-auto max-w-[1500px] px-4 pb-16 pt-8 md:px-8">
-// … lines 11630–11635
+-| Field | Value |
+-| --- | --- |
+// … lines 5973–5978
+-### [HIGH] Unclassified: app/(public)/models/[slug]
++function positionsOf(output, recs) {
++  const wanted = new Set(recs.map((r) => r.id))
++  return output.map((img, i) => (wanted.has(img.id) ? i : -1)).filter((i) => i >= 0)
++}
  
--export default function HomeLoading() {
--  return (
--    <AppShellSkeleton>
--      <main className="px-4 pb-16 pt-4 md:px-6 md:pt-6">
--        <ImageGridSkeleton count={16} />
-// … lines 11994–11999
-+++ b/components/explore-app.tsx
-@@ -1141,12 +1141,9 @@ export function ExploreApp({
-                     </div>
-                   ) : !headerContent ? (
-                     <div>
--                      <h1 className="text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl">
-// … lines 12022–12027
-               <span className="font-semibold text-foreground block mb-1">Content Notice</span>
-@@ -214,7 +214,7 @@ export function Footer() {
-         {/* Bottom Bar */}
-         <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-           <div className="flex flex-wrap items-center gap-3">
--            <p>© {new Date().getFullYear()} HotPicsHub. Free Porn Pics &amp; Sex Photos. All rights reserved.</p>
+// … lines 7206–7211
+-## Languages
++function makeStore(redis: FakeRedis | null) {
++  return createCacheStore({
++    getClient: () => redis,
++    namespace: 'gallery:v1',
++  })
+// … lines 8454–8459
++    // Step 2: Navigate to next image
++    function navigate(newIdx: number) {
++      viewerIndex = newIdx
++      const active = viewerImages[newIdx]
++      if (active) viewerImageId = active.id
++    }
+// … lines 9406–9411
++  test('tab resolution falls back cleanly to default tabs', () => {
++    function resolveTabs(tabParam?: string, subParam?: string) {
++      const tab = tabParam === 'activity' || tabParam === 'settings' ? tabParam : 'uploads'
++      const sub = subParam === 'saved' ? 'saved' : 'liked'
++      return { tab, sub }
++    }
+// … lines 10856–10861
+       "TypeScript"
+@@ -3767,232 +5681,127 @@ export function Footer() {
+       "React"
+     ],
+     "databases": [],
+-/* ↑ block repeated 3× (3 lines folded to 1) */
+// … lines 11253–11258
+     {
+@@ -4135,10 +5960,15 @@ export function Footer() {
+         "lib/cache/logger.ts",
+/* ↑ block repeated 3× (3 lines folded to 1) */
+-/* ↑ block repeated 3× (9 lines folded to 3) */
++        "lib/cache/policy.ts",
+// … lines 13209–13214
+                 <Link
+@@ -364,7 +336,7 @@ export function ProfileView({
+                     className: 'rounded-xl h-9 bg-primary text-primary-foreground font-semibold flex items-center justify-center',
+                   })}
+                 >
+-                  <Upload className="size-4 mr-1.5" /> Upload Now
 
-_Not shown (ask if needed): CelebrityDirectoryPage, run, CelebrityLoading, RootLayout, positionsOf, toFilters, closeViewer, verifyAdminUser, rewrites, main, ModelsPage, Footer, Page, setTimeout, redirects … and 28 more._
+_Not shown (ask if needed): run, RootLayout, ProfileView, positionsOf, closeViewer, verifyAdminUser, rewrites, CreatorDetailLoading, HomeLoading, ExploreApp, ProfilePage, ProfileViewProps, handleUnlike, handleUnsave, handleDelete … and 31 more._
 ```
 
 ## TODO / FIXME / HACK Notes
 
-- .tokencap/memory/current.md:29 - .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/cur
-- .tokencap/memory/current.md:30 - .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/cur
-- .tokencap/memory/current.md:31 - .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/cur
-- .tokencap/memory/current.md:32 - .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/cur
-- .tokencap/memory/current.md:33 - .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/cur
-- .tokencap/memory/current.md:34 - .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/cur
-- .tokencap/memory/current.md:35 - .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/cur
-- .tokencap/memory/current.md:36 - .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/cur
-- .tokencap/memory/current.md:37 - .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/cur
-- .tokencap/memory/current.md:38 - .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/cur
-- .tokencap/memory/current.md:39 - .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/cur
-- .tokencap/memory/current.md:40 - .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:37:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:27 - .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:28 - .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:29 - .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:30 - .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:31 - .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:32 - .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:33 - .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:34 - .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:35 - .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:36 - .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:37 - .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/cur
-- .tokencap/memory/dev-notes.md:38 - .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/cur
+- .tokencap/memory/current.md:24 - .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/cur
+- .tokencap/memory/current.md:25 - .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/cur
+- .tokencap/memory/current.md:26 - .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/cur
+- .tokencap/memory/current.md:27 - .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/cur
+- .tokencap/memory/current.md:28 - .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/cur
+- .tokencap/memory/current.md:29 - .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/cur
+- .tokencap/memory/current.md:30 - .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/cur
+- .tokencap/memory/current.md:31 - .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/cur
+- .tokencap/memory/current.md:32 - .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/cur
+- .tokencap/memory/current.md:33 - .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/cur
+- .tokencap/memory/current.md:34 - .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/cur
+- .tokencap/memory/current.md:35 - .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:27 - .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:28 - .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:29 - .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:30 - .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:31 - .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:32 - .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:33 - .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:34 - .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:35 - .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:36 - .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:37 - .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/cur
+- .tokencap/memory/dev-notes.md:38 - .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/cur
 
 ## Selected File Context
 
@@ -563,7 +600,7 @@ _Not shown (ask if needed): CelebrityDirectoryPage, run, CelebrityLoading, RootL
 ```markdown
 # START HERE - my-project
 
-> Generated by TokenCap - 2026-10-10T16:05:33.936Z
+> Generated by TokenCap - 2026-10-23T13:40:33.674Z
 
 Project type: Next.js + React + TypeScript
 Architecture: Modular
@@ -606,7 +643,7 @@ Do not scan the repository broadly unless the generated context and MCP results 
 
 | Field | Value |
 | --- | --- |
-| Bytes | 1062 |
+| Bytes | 1066 |
 | Score | 155 |
 | Why | changed, high-signal-doc |
 | Status | Full content |
@@ -615,13 +652,13 @@ Do not scan the repository broadly unless the generated context and MCP results 
 ```markdown
 # Architecture - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-10T16:05:33.929Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.654Z
 
 ---
 
 ## Overview
 
-No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Utilities, Unclassified, API, Database.
+No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Unclassified, Utilities, API, Test (env).
 
 ---
 
@@ -637,15 +674,15 @@ Modular
 
 | Cluster | Files | Risk | Central File |
 | --- | --- | --- | --- |
-| **Frontend** | 70 | [HIGH] HIGH | `page.tsx` |
-| **Utilities** | 26 | [LOW] LOW | `image-actions.ts` |
+| **Frontend** | 88 | [HIGH] HIGH | `page.tsx` |
 | **Unclassified** | 25 | [HIGH] HIGH | `sync-pornhub-ranks.yml` |
-| **API** | 21 | [HIGH] HIGH | `route.ts` |
+| **Utilities** | 25 | [LOW] LOW | `image-actions.ts` |
+| **API** | 23 | [HIGH] HIGH | `route.ts` |
+| **Test (env)** | 18 | [HIGH] HIGH | `env.ts` |
 | **Database** | 11 | [LOW] LOW | `schema-invariants.yaml` |
-| **Test (env)** | 11 | [HIGH] HIGH | `env.ts` |
 | **Cache (logger)** | 10 | [HIGH] HIGH | `logger.ts` |
+| **Testing** | 10 | [LOW] LOW | `test-mobile-ux.ts` |
 | **Queries (keys)** | 8 | [HIGH] HIGH | `keys.ts` |
-| **Testing** | 8 | [LOW] LOW | `test-alt-text.ts` |
 | **Authentication** | 7 | [HIGH] HIGH | `page.tsx` |
 ```
 
@@ -653,7 +690,7 @@ Modular
 
 | Field | Value |
 | --- | --- |
-| Bytes | 6766 |
+| Bytes | 6833 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -666,7 +703,7 @@ Modular
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-10-10T16:05:33.934Z
+**Generated:** 2026-10-23T13:40:33.665Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -687,7 +724,7 @@ Modular
 Modular
 ```
 
-No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Utilities, Unclassified, API, Database.
+No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Unclassified, Utilities, API, Test (env).
 
 ---
 
@@ -725,12 +762,12 @@ No end-to-end layered dependency chain was verified from the import graph; treat
 
 ## 5. High-Risk Areas
 
-- [HIGH] **Frontend** - HIGH: Frontend contains 70 modules with elevated risk.
+- [HIGH] **Frontend** - HIGH: Frontend contains 88 modules with elevated risk.
 - [HIGH] **Authentication** - HIGH: Authentication controls access to the entire application. Bugs here cause security breaches.
 - [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH: Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk.
 - [HIGH] **Unclassified: app/(public)/models** - HIGH: Unclassified: app/(public)/models contains 1 modules with elevated risk.
 - [HIGH] **API** - HIGH: API layer is the public contract. Breaking changes here break all consumers.
-- [HIGH] **Cache (logger)** - HIGH: Cache (logger) contains 10 modules with elevated risk. Most-connected file: logger.ts (6 importers).
+- [HIGH] **Test (env)** - HIGH: Test (env) contains 18 modules with elevated risk. Most-connected file: env.ts (13 importers).
 
 ---
 
@@ -740,16 +777,16 @@ When any of these files change, review ALL files in the group together:
 
 ### [HIGH] Frontend Review Group
 
-Shared dependency chain (70 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (88 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
+- `app/(public)/2257/page.tsx`
 - `app/(public)/categories/[slug]/page.tsx`
 - `app/(public)/categories/page.tsx`
 - `app/(public)/celebrities/page.tsx`
 - `app/(public)/celebrity/[slug]/page.tsx`
 - `app/(public)/celebrity/page.tsx`
+- `app/(public)/contact/page.tsx`
 - `app/(public)/creator/[slug]/page.tsx`
-- `app/(public)/creator/page.tsx`
-- `app/(public)/creators/page.tsx`
 
 ### [HIGH] Authentication Review Group
 
@@ -759,8 +796,8 @@ Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Chan
 - `app/api/auth/login/route.ts`
 - `app/api/auth/logout/route.ts`
 - `app/api/auth/register/route.ts`
+- `app/auth/callback/route.ts`
 - `components/auth-form.tsx`
-- `lib/actions/auth-actions.ts`
 - `lib/auth-admin.ts`
 
 ### [HIGH] Unclassified: app/(public)/models/[slug] Review Group
@@ -777,7 +814,7 @@ Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. C
 
 ### [HIGH] API Review Group
 
-Shared dependency chain (21 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (23 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/api/admin/celebrities/[id]/route.ts`
 - `app/api/admin/celebrities/route.ts`
@@ -787,6 +824,19 @@ Shared dependency chain (21 files). Central file: route.ts with 0 importers. Cha
 - `app/api/admin/models/[id]/route.ts`
 - `app/api/admin/models/route.ts`
 - `app/api/admin/models/sync-ranks/route.ts`
+
+### [HIGH] Test (env) Review Group
+
+Shared dependency chain (18 files). Central file: env.ts with 13 importers. Changes here affect 1 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+
+- `test/env.ts`
+- `test/fake-redis.ts`
+- `components/favorite-count-badge.tsx`
+- `lib/actions/comment-actions.ts`
+- `lib/actions/profile-actions.ts`
+- `lib/hooks/use-image-reactions.ts`
+- `test/admin-invalidation-wiring.test.ts`
+- `test/cache-invalidation.test.ts`
 
 ### [HIGH] Cache (logger) Review Group
 
@@ -814,31 +864,18 @@ Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Chang
 - `lib/queries/recommendations.ts`
 - `lib/queries/index.ts`
 
-### [HIGH] Test (env) Review Group
-
-Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk - review all listed files together.
-
-- `test/env.ts`
-- `test/fake-redis.ts`
-- `test/admin-invalidation-wiring.test.ts`
-- `test/cache-invalidation.test.ts`
-- `test/cache-keys.test.ts`
-- `test/cache-policy.test.ts`
-- `test/cache-store.test.ts`
-- `test/rate-limit-and-counters.test.ts`
-
 ---
 
 ## 7. Core Features
 
 - Frontend
 - API
-- Database
 - Test (env)
+- Database
 - Cache (logger)
 - Queries (keys)
 - Authentication
-- Recommendation (guest-profile)
+- Components (explore-app)
 
 ---
 
@@ -867,7 +904,7 @@ Start here. Work methodically. Ask before making assumptions about intent.
 
 | Field | Value |
 | --- | --- |
-| Bytes | 11259 |
+| Bytes | 11912 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -877,7 +914,7 @@ Start here. Work methodically. Ask before making assumptions about intent.
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-10T16:05:33.934Z",
+  "generatedAt": "2026-10-23T13:40:33.668Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -911,15 +948,9 @@ Start here. Work methodically. Ask before making assumptions about intent.
     "clusters": [
       {
         "name": "Frontend",
-        "size": 70,
+        "size": 88,
         "risk": "HIGH",
         "centralFile": "page.tsx"
-      },
-      {
-        "name": "Utilities",
-        "size": 26,
-        "risk": "LOW",
-        "centralFile": "image-actions.ts"
       },
       {
         "name": "Unclassified",
@@ -928,10 +959,22 @@ Start here. Work methodically. Ask before making assumptions about intent.
         "centralFile": "sync-pornhub-ranks.yml"
       },
       {
+        "name": "Utilities",
+        "size": 25,
+        "risk": "LOW",
+        "centralFile": "image-actions.ts"
+      },
+      {
         "name": "API",
-        "size": 21,
+        "size": 23,
         "risk": "HIGH",
         "centralFile": "route.ts"
+      },
+      {
+        "name": "Test (env)",
+        "size": 18,
+        "risk": "HIGH",
+        "centralFile": "env.ts"
       },
       {
         "name": "Database",
@@ -940,28 +983,22 @@ Start here. Work methodically. Ask before making assumptions about intent.
         "centralFile": "schema-invariants.yaml"
       },
       {
-        "name": "Test (env)",
-        "size": 11,
-        "risk": "HIGH",
-        "centralFile": "env.ts"
-      },
-      {
         "name": "Cache (logger)",
         "size": 10,
         "risk": "HIGH",
         "centralFile": "logger.ts"
       },
       {
+        "name": "Testing",
+        "size": 10,
+        "risk": "LOW",
+        "centralFile": "test-mobile-ux.ts"
+      },
+      {
         "name": "Queries (keys)",
         "size": 8,
         "risk": "HIGH",
         "centralFile": "keys.ts"
-      },
-      {
-        "name": "Testing",
-        "size": 8,
-        "risk": "LOW",
-        "centralFile": "test-alt-text.ts"
       },
       {
         "name": "Authentication",
@@ -974,6 +1011,30 @@ Start here. Work methodically. Ask before making assumptions about intent.
         "size": 4,
         "risk": "LOW",
         "centralFile": "admin-templates.ts"
+      },
+      {
+        "name": "Components (explore-app)",
+        "size": 3,
+        "risk": "LOW",
+        "centralFile": "explore-app.tsx"
+      },
+      {
+        "name": "Test (reputation)",
+        "size": 3,
+        "risk": "MEDIUM",
+        "centralFile": "reputation.ts"
+      },
+      {
+        "name": "Ui (cld-image)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "cld-image.tsx"
+      },
+      {
+        "name": "Actions (auth-actions)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "auth-actions.ts"
       },
       {
         "name": "Recommendation (guest-profile)",
@@ -1018,7 +1079,7 @@ Start here. Work methodically. Ask before making assumptions about intent.
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 70 modules with elevated risk."
+      "reason": "Frontend contains 88 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -1062,6 +1123,14 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
     {
+      "cluster": "Test (env)",
+      "level": "HIGH",
+      "files": [
+        "test/env.ts"
+      ],
+      "reason": "Test (env) contains 18 modules with elevated risk. Most-connected file: env.ts (13 importers)."
+    },
+    {
       "cluster": "Cache (logger)",
       "level": "HIGH",
       "files": [
@@ -1079,39 +1148,32 @@ Start here. Work methodically. Ask before making assumptions about intent.
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Test (env)",
-      "level": "HIGH",
-      "files": [
-        "test/env.ts"
-      ],
-      "reason": "Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers)."
-    },
-    {
-      "cluster": "Unclassified: .tokencap/constitution",
+      "cluster": "Test (reputation)",
       "level": "MEDIUM",
       "files": [
-        ".tokencap/constitution/api-contracts.yaml",
-        ".tokencap/constitution/constitution.yaml"
+        "lib/reputation.ts",
+        "test/leaderboard.test.ts",
+        "test/reputation-ranking.test.ts"
       ],
-      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
+      "reason": "Test (reputation) contains 3 modules with elevated risk. Most-connected file: reputation.ts (2 importers)."
     }
   ],
   "reviewGroups": [
     {
       "name": "Frontend Review Group",
       "files": [
+        "app/(public)/2257/page.tsx",
         "app/(public)/categories/[slug]/page.tsx",
         "app/(public)/categories/page.tsx",
         "app/(public)/celebrities/page.tsx",
         "app/(public)/celebrity/[slug]/page.tsx",
         "app/(public)/celebrity/page.tsx",
+        "app/(public)/contact/page.tsx",
         "app/(public)/creator/[slug]/page.tsx",
         "app/(public)/creator/page.tsx",
-        "app/(public)/creators/page.tsx",
-        "app/(public)/favorites/page.tsx",
-        "app/(public)/models/[slug]/page.tsx"
+        "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (70 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (88 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -1121,8 +1183,8 @@ Start here. Work methodically. Ask before making assumptions about intent.
         "app/api/auth/login/route.ts",
         "app/api/auth/logout/route.ts",
         "app/api/auth/register/route.ts",
+        "app/auth/callback/route.ts",
         "components/auth-form.tsx",
-        "lib/actions/auth-actions.ts",
         "lib/auth-admin.ts"
       ],
       "reason": "Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
@@ -1156,9 +1218,27 @@ Start here. Work methodically. Ask before making assumptions about intent.
         "app/api/admin/models/route.ts",
         "app/api/admin/models/sync-ranks/route.ts",
         "app/api/admin/upload/route.ts",
-        "app/api/cron/sync-pornhub-ranks/route.ts"
+        "app/api/contact/route.ts"
       ],
-      "reason": "Shared dependency chain (21 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (23 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Test (env) Review Group",
+      "files": [
+        "test/env.ts",
+        "test/fake-redis.ts",
+        "components/favorite-count-badge.tsx",
+        "lib/actions/comment-actions.ts",
+        "lib/actions/profile-actions.ts",
+        "lib/hooks/use-image-reactions.ts",
+        "test/admin-invalidation-wiring.test.ts",
+        "test/cache-invalidation.test.ts",
+        "test/cache-keys.test.ts",
+        "test/cache-policy.test.ts",
+        "test/reputation-ranking.test.ts"
+      ],
+      "reason": "Shared dependency chain (18 files). Central file: env.ts with 13 importers. Changes here affect 1 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -1192,23 +1272,6 @@ Start here. Work methodically. Ask before making assumptions about intent.
       ],
       "reason": "Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
-    },
-    {
-      "name": "Test (env) Review Group",
-      "files": [
-        "test/env.ts",
-        "test/fake-redis.ts",
-        "test/admin-invalidation-wiring.test.ts",
-        "test/cache-invalidation.test.ts",
-        "test/cache-keys.test.ts",
-        "test/cache-policy.test.ts",
-        "test/cache-store.test.ts",
-        "test/rate-limit-and-counters.test.ts",
-        "test/react-query.test.ts",
-        "test/redis-failure-observability.test.ts"
-      ],
-      "reason": "Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
     }
   ],
   "rules": [
@@ -1228,128 +1291,14 @@ Start here. Work methodically. Ask before making assumptions about intent.
   "coreFeatures": [
     "Frontend",
     "API",
-    "Database",
     "Test (env)",
+    "Database",
     "Cache (logger)",
     "Queries (keys)",
     "Authentication",
-    "Recommendation (guest-profile)"
+    "Components (explore-app)"
   ],
   "agentInjectHooks": {}
-}
-```
-
-### .tokencap/agent/allowed-context.json
-
-| Field | Value |
-| --- | --- |
-| Bytes | 2643 |
-| Score | 120 |
-| Why | changed |
-| Status | Full content |
-
-
-```json
-{
-  "other": [
-    ".github/workflows/sync-pornhub-ranks*",
-    ".tokencap/constitution/**",
-    "app/**",
-    "proxy*",
-    "scripts/**"
-  ],
-  "frontend": [
-    "app/(public)/categories/[slug]/page*",
-    "app/(public)/categories/page*",
-    "app/(public)/celebrities/page*",
-    "app/(public)/celebrity/[slug]/page*",
-    "app/(public)/celebrity/page*",
-    "app/(public)/creator/[slug]/page*",
-    "app/(public)/creator/page*",
-    "app/(public)/creators/page*",
-    "app/(public)/favorites/page*",
-    "app/(public)/models/[slug]/page*",
-    "app/(public)/models/page*",
-    "app/(public)/page*",
-    "app/(public)/photo/[id]/page*",
-    "app/(public)/pornstar/page*",
-    "app/(public)/register/page*",
-    "app/(public)/tags/[slug]/page*",
-    "app/(public)/tags/page*",
-    "app/admin/**",
-    "app/layout*",
-    "components/**"
-  ],
-  "authentication": [
-    "app/(public)/login/page*",
-    "app/api/auth/login/route*",
-    "app/api/auth/logout/route*",
-    "app/api/auth/register/route*",
-    "components/auth-form*",
-    "lib/actions/auth-actions*",
-    "lib/auth-admin*"
-  ],
-  "api": [
-    "app/api/admin/celebrities/[id]/route*",
-    "app/api/admin/celebrities/route*",
-    "app/api/admin/creators/[id]/route*",
-    "app/api/admin/creators/route*",
-    "app/api/admin/indexnow/route*",
-    "app/api/admin/models/[id]/route*",
-    "app/api/admin/models/route*",
-    "app/api/admin/models/sync-ranks/route*",
-    "app/api/admin/upload/route*",
-    "app/api/cron/sync-pornhub-ranks/route*",
-    "app/api/events/route*",
-    "app/api/feedback/route*",
-    "app/api/health/route*",
-    "app/api/images/related/route*",
-    "app/api/images/route*",
-    "app/api/models/[slug]/route*",
-    "app/api/models/route*",
-    "app/api/recommendations/route*",
-    "app/api/search/suggestions/route*",
-    "app/feed.xml/route*",
-    "app/sitemap-images.xml/route*"
-  ],
-  "cache-logger": [
-    "lib/cache/**"
-  ],
-  "queries-keys": [
-    "lib/queries/**"
-  ],
-  "test-env": [
-    "test/**"
-  ],
-  "database": [
-    ".tokencap/constitution/schema-invariants*",
-    "components/**",
-    "lib/actions/model-actions*",
-    "scripts/test-tools/recommendation-sql-test*"
-  ],
-  "utilities": [
-    "lib/**"
-  ],
-  "config": [
-    "lib/constants/admin-templates*",
-    "next-env.d*",
-    "next.config*",
-    "postcss.config*"
-  ],
-  "recommendation-guest-profile": [
-    "lib/recommendation/guest-profile*",
-    "test/guest-viewer-modal.test*"
-  ],
-  "services-pornhub-rank-sync": [
-    "lib/services/pornhub-rank-sync*",
-    "scripts/sync-pornhub-ranks*"
-  ],
-  "services": [
-    "scripts/generate-favicons*"
-  ],
-  "testing": [
-    "scripts/**"
-  ]
 }
 ```
 
@@ -1366,7 +1315,7 @@ Start here. Work methodically. Ask before making assumptions about intent.
 ```json
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-10T16:05:33.937Z",
+  "generatedAt": "2026-10-23T13:40:33.685Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -1658,7 +1607,7 @@ Start here. Work methodically. Ask before making assumptions about intent.
 ```markdown
 # Model Instructions - my-project
 
-> Generated by TokenCap v1.0.0 - 2026-10-10T16:05:33.936Z
+> Generated by TokenCap v1.0.0 - 2026-10-23T13:40:33.679Z
 
 ---
 
@@ -1739,7 +1688,7 @@ Modular
 
 | Field | Value |
 | --- | --- |
-| Bytes | 4034 |
+| Bytes | 4112 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -1748,7 +1697,7 @@ Modular
 ```markdown
 # Review Rules - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-10T16:05:33.931Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.659Z
 > When reviewing changes in any of these groups, review ALL listed files together.
 
 ---
@@ -1757,20 +1706,20 @@ Modular
 
 **Risk:** [HIGH] HIGH
 
-**Reason:** Shared dependency chain (70 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+**Reason:** Shared dependency chain (88 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 **Review Together:**
 
+- `app/(public)/2257/page.tsx`
 - `app/(public)/categories/[slug]/page.tsx`
 - `app/(public)/categories/page.tsx`
 - `app/(public)/celebrities/page.tsx`
 - `app/(public)/celebrity/[slug]/page.tsx`
 - `app/(public)/celebrity/page.tsx`
+- `app/(public)/contact/page.tsx`
 - `app/(public)/creator/[slug]/page.tsx`
 - `app/(public)/creator/page.tsx`
 - `app/(public)/creators/page.tsx`
-- `app/(public)/favorites/page.tsx`
-- `app/(public)/models/[slug]/page.tsx`
 
 ---
 
@@ -1786,8 +1735,8 @@ Modular
 - `app/api/auth/login/route.ts`
 - `app/api/auth/logout/route.ts`
 - `app/api/auth/register/route.ts`
+- `app/auth/callback/route.ts`
 - `components/auth-form.tsx`
-- `lib/actions/auth-actions.ts`
 - `lib/auth-admin.ts`
 
 ---
@@ -1820,7 +1769,7 @@ Modular
 
 **Risk:** [HIGH] HIGH
 
-**Reason:** Shared dependency chain (21 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+**Reason:** Shared dependency chain (23 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 **Review Together:**
 
@@ -1833,7 +1782,29 @@ Modular
 - `app/api/admin/models/route.ts`
 - `app/api/admin/models/sync-ranks/route.ts`
 - `app/api/admin/upload/route.ts`
-- `app/api/cron/sync-pornhub-ranks/route.ts`
+- `app/api/contact/route.ts`
+
+---
+
+## Test (env) Review Group
+
+**Risk:** [HIGH] HIGH
+
+**Reason:** Shared dependency chain (18 files). Central file: env.ts with 13 importers. Changes here affect 1 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+
+**Review Together:**
+
+- `test/env.ts`
+- `test/fake-redis.ts`
+- `components/favorite-count-badge.tsx`
+- `lib/actions/comment-actions.ts`
+- `lib/actions/profile-actions.ts`
+- `lib/hooks/use-image-reactions.ts`
+- `test/admin-invalidation-wiring.test.ts`
+- `test/cache-invalidation.test.ts`
+- `test/cache-keys.test.ts`
+- `test/cache-policy.test.ts`
+- `test/reputation-ranking.test.ts`
 
 ---
 
@@ -1876,34 +1847,13 @@ Modular
 - `lib/queries/index.ts`
 
 ---
-
-## Test (env) Review Group
-
-**Risk:** [HIGH] HIGH
-
-**Reason:** Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk - review all listed files together.
-
-**Review Together:**
-
-- `test/env.ts`
-- `test/fake-redis.ts`
-- `test/admin-invalidation-wiring.test.ts`
-- `test/cache-invalidation.test.ts`
-- `test/cache-keys.test.ts`
-- `test/cache-policy.test.ts`
-- `test/cache-store.test.ts`
-- `test/rate-limit-and-counters.test.ts`
-- `test/react-query.test.ts`
-- `test/redis-failure-observability.test.ts`
-
----
 ```
 
 ### .tokencap/agent/risk-map.md
 
 | Field | Value |
 | --- | --- |
-| Bytes | 2466 |
+| Bytes | 2475 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -1912,13 +1862,13 @@ Modular
 ```markdown
 # Risk Map - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-10T16:05:33.931Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.661Z
 
 ---
 
 ## Summary
 
-[HIGH] **HIGH clusters:** Frontend, Authentication, Unclassified: app/(public)/models/[slug], Unclassified: app/(public)/models, API, Cache (logger), Queries (keys), Test (env)
+[HIGH] **HIGH clusters:** Frontend, Authentication, Unclassified: app/(public)/models/[slug], Unclassified: app/(public)/models, API, Test (env), Cache (logger), Queries (keys)
 
 ---
 
@@ -1928,7 +1878,7 @@ Modular
 
 **Risk Level:** HIGH
 
-**Why:** Frontend contains 70 modules with elevated risk.
+**Why:** Frontend contains 88 modules with elevated risk.
 
 **Key Files:**
 
@@ -1983,6 +1933,16 @@ Modular
 - `app/api/admin/indexnow/route.ts`
 - `app/api/admin/models/[id]/route.ts`
 
+### [HIGH] Test (env)
+
+**Risk Level:** HIGH
+
+**Why:** Test (env) contains 18 modules with elevated risk. Most-connected file: env.ts (13 importers).
+
+**Key Files:**
+
+- `test/env.ts`
+
 ### [HIGH] Cache (logger)
 
 **Risk Level:** HIGH
@@ -2004,26 +1964,17 @@ Modular
 
 - `lib/queries/keys.ts`
 
-### [HIGH] Test (env)
-
-**Risk Level:** HIGH
-
-**Why:** Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers).
-
-**Key Files:**
-
-- `test/env.ts`
-
-### [MEDIUM] Unclassified: .tokencap/constitution
+### [MEDIUM] Test (reputation)
 
 **Risk Level:** MEDIUM
 
-**Why:** Unclassified: .tokencap/constitution contains 2 modules with elevated risk.
+**Why:** Test (reputation) contains 3 modules with elevated risk. Most-connected file: reputation.ts (2 importers).
 
 **Key Files:**
 
-- `.tokencap/constitution/api-contracts.yaml`
-- `.tokencap/constitution/constitution.yaml`
+- `lib/reputation.ts`
+- `test/leaderboard.test.ts`
+- `test/reputation-ranking.test.ts`
 ```
 
 ### .tokencap/agent/rules.md
@@ -2039,7 +1990,7 @@ Modular
 ```markdown
 # Project Rules - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-10T16:05:33.930Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.656Z
 > These rules are inferred automatically from the project structure and tech stack.
 
 ---
@@ -2120,7 +2071,7 @@ All conventions at a glance:
 
 | Field | Value |
 | --- | --- |
-| Bytes | 2073 |
+| Bytes | 2067 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -2129,7 +2080,7 @@ All conventions at a glance:
 ```markdown
 # Agent Skills - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-10T16:05:33.933Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.663Z
 > This file teaches an AI agent the essential knowledge needed to work on this project.
 
 ---
@@ -2144,12 +2095,12 @@ You are working on a **Next.js** project.
 
 - Frontend
 - API
-- Database
 - Test (env)
+- Database
 - Cache (logger)
 - Queries (keys)
 - Authentication
-- Recommendation (guest-profile)
+- Components (explore-app)
 
 ---
 
@@ -2206,9 +2157,9 @@ Changes to these areas require extra care and thorough review:
 - [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH
 - [HIGH] **Unclassified: app/(public)/models** - HIGH
 - [HIGH] **API** - HIGH
+- [HIGH] **Test (env)** - HIGH
 - [HIGH] **Cache (logger)** - HIGH
 - [HIGH] **Queries (keys)** - HIGH
-- [HIGH] **Test (env)** - HIGH
 ```
 
 ### .tokencap/agent/tech-stack.md
@@ -2224,7 +2175,7 @@ Changes to these areas require extra care and thorough review:
 ```markdown
 # Tech Stack - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-10T16:05:33.928Z
+> Generated by TokenCap v0.8 - 2026-10-23T13:40:33.651Z
 
 ---
 
@@ -2269,7 +2220,7 @@ Changes to these areas require extra care and thorough review:
 
 | Field | Value |
 | --- | --- |
-| Bytes | 7816 |
+| Bytes | 9335 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -2305,23 +2256,33 @@ Changes to these areas require extra care and thorough review:
     "scripts/indexnow-submit.mjs"
   ],
   "frontend": [
+    "app/(public)/2257/page.tsx",
     "app/(public)/categories/[slug]/page.tsx",
     "app/(public)/categories/page.tsx",
     "app/(public)/celebrities/page.tsx",
     "app/(public)/celebrity/[slug]/page.tsx",
     "app/(public)/celebrity/page.tsx",
+    "app/(public)/contact/page.tsx",
     "app/(public)/creator/[slug]/page.tsx",
     "app/(public)/creator/page.tsx",
     "app/(public)/creators/page.tsx",
+    "app/(public)/dmca/page.tsx",
     "app/(public)/favorites/page.tsx",
+    "app/(public)/leaderboard/page.tsx",
     "app/(public)/models/[slug]/page.tsx",
     "app/(public)/models/page.tsx",
     "app/(public)/page.tsx",
     "app/(public)/photo/[id]/page.tsx",
     "app/(public)/pornstar/page.tsx",
+    "app/(public)/privacy/page.tsx",
+    "app/(public)/profile/page.tsx",
     "app/(public)/register/page.tsx",
     "app/(public)/tags/[slug]/page.tsx",
     "app/(public)/tags/page.tsx",
+    "app/(public)/terms/page.tsx",
+    "app/(public)/upload/page.tsx",
+    "app/(public)/user/[id]/page.tsx",
+    "app/(public)/videos/page.tsx",
     "app/admin/bulk-upload/page.tsx",
     "app/admin/categories/page.tsx",
     "app/admin/celebrities/page.tsx",
@@ -2338,9 +2299,11 @@ Changes to these areas require extra care and thorough review:
     "components/add-creator-modal.tsx",
     "components/admin-categories.tsx",
     "components/admin-images.tsx",
+    "components/admin-nav.tsx",
     "components/admin-pornstar-rank-sync-card.tsx",
     "components/admin-tags.tsx",
     "components/age-gate.tsx",
+    "components/back-to-top.tsx",
     "components/bulk-uploader.tsx",
     "components/celebrity-card.tsx",
     "components/celebrity-form.tsx",
@@ -2349,6 +2312,8 @@ Changes to these areas require extra care and thorough review:
     "components/celebrity-selector.tsx",
     "components/celebrity-similar-nav.tsx",
     "components/cloudinary-uploader.tsx",
+    "components/comments-panel.tsx",
+    "components/contact-form.tsx",
     "components/creator-card.tsx",
     "components/creator-form.tsx",
     "components/creator-grid.tsx",
@@ -2356,15 +2321,18 @@ Changes to these areas require extra care and thorough review:
     "components/creator-selector.tsx",
     "components/creator-similar-nav.tsx",
     "components/dots-ring.tsx",
-    "components/explore-app.tsx",
-    "components/favorite-count-badge.tsx",
     "components/feedback-panel.tsx",
     "components/footer.tsx",
+    "components/gallery-card.tsx",
     "components/image-skeleton.tsx",
     "components/image-viewer-modal.tsx",
+    "components/legal/legal-page-shell.tsx",
+    "components/matrix-coming-soon.tsx",
+    "components/photo-engagement-bar.tsx",
     "components/photo-share-button.tsx",
     "components/pinch-zoom-image.tsx",
     "components/profile-about-card.tsx",
+    "components/profile-view.tsx",
     "components/providers/query-provider.tsx",
     "components/seo/breadcrumbs.tsx",
     "components/seo/faq-section.tsx",
@@ -2373,16 +2341,17 @@ Changes to these areas require extra care and thorough review:
     "components/sidebar.tsx",
     "components/tag-combobox.tsx",
     "components/ui/button.tsx",
-    "components/ui/cld-image.tsx",
-    "components/user-icon.tsx"
+    "components/user-icon.tsx",
+    "components/user-rank-badge.tsx",
+    "components/user-upload-modal.tsx"
   ],
   "authentication": [
     "app/(public)/login/page.tsx",
     "app/api/auth/login/route.ts",
     "app/api/auth/logout/route.ts",
     "app/api/auth/register/route.ts",
+    "app/auth/callback/route.ts",
     "components/auth-form.tsx",
-    "lib/actions/auth-actions.ts",
     "lib/auth-admin.ts"
   ],
   "api": [
@@ -2395,6 +2364,7 @@ Changes to these areas require extra care and thorough review:
     "app/api/admin/models/route.ts",
     "app/api/admin/models/sync-ranks/route.ts",
     "app/api/admin/upload/route.ts",
+    "app/api/contact/route.ts",
     "app/api/cron/sync-pornhub-ranks/route.ts",
     "app/api/events/route.ts",
     "app/api/feedback/route.ts",
@@ -2405,8 +2375,29 @@ Changes to these areas require extra care and thorough review:
     "app/api/models/route.ts",
     "app/api/recommendations/route.ts",
     "app/api/search/suggestions/route.ts",
+    "app/api/upload/route.ts",
     "app/feed.xml/route.ts",
     "app/sitemap-images.xml/route.ts"
+  ],
+  "test (env)": [
+    "components/favorite-count-badge.tsx",
+    "lib/actions/comment-actions.ts",
+    "lib/actions/profile-actions.ts",
+    "lib/hooks/use-image-reactions.ts",
+    "test/admin-invalidation-wiring.test.ts",
+    "test/env.ts",
+    "test/cache-invalidation.test.ts",
+    "test/cache-keys.test.ts",
+    "test/cache-policy.test.ts",
+    "test/cache-store.test.ts",
+    "test/fake-redis.ts",
+    "test/comment-actions.test.ts",
+    "test/likes-dislikes-views.test.ts",
+    "test/profile-activity.test.ts",
+    "test/rate-limit-and-counters.test.ts",
+    "test/react-query.test.ts",
+    "test/redis-failure-observability.test.ts",
+    "test/search-ranking.test.ts"
   ],
   "cache (logger)": [
     "lib/cache/counters.ts",
@@ -2430,18 +2421,10 @@ Changes to these areas require extra care and thorough review:
     "lib/queries/models.ts",
     "lib/queries/recommendations.ts"
   ],
-  "test (env)": [
-    "test/admin-invalidation-wiring.test.ts",
-    "test/env.ts",
-    "test/cache-invalidation.test.ts",
-    "test/cache-keys.test.ts",
-    "test/cache-policy.test.ts",
-    "test/cache-store.test.ts",
-    "test/fake-redis.ts",
-    "test/rate-limit-and-counters.test.ts",
-    "test/react-query.test.ts",
-    "test/redis-failure-observability.test.ts",
-    "test/search-ranking.test.ts"
+  "test (reputation)": [
+    "lib/reputation.ts",
+    "test/leaderboard.test.ts",
+    "test/reputation-ranking.test.ts"
   ],
   "database": [
     ".tokencap/constitution/schema-invariants.yaml",
@@ -2455,6 +2438,19 @@ Changes to these areas require extra care and thorough review:
     "components/model-similar-nav.tsx",
     "lib/actions/model-actions.ts",
     "scripts/test-tools/recommendation-sql-test.mjs"
+  ],
+  "components (explore-app)": [
+    "components/explore-app.tsx",
+    "lib/utils.ts",
+    "test/gallery-sort-randomization.test.ts"
+  ],
+  "ui (cld-image)": [
+    "components/ui/cld-image.tsx",
+    "test/lcp-image-optimization.test.ts"
+  ],
+  "actions (auth-actions)": [
+    "lib/actions/auth-actions.ts",
+    "test/auth-flow.test.ts"
   ],
   "utilities": [
     "lib/actions/image-actions.ts",
@@ -2481,7 +2477,6 @@ Changes to these areas require extra care and thorough review:
     "lib/supabase/public.ts",
     "lib/supabase/server.ts",
     "lib/supabase/unwrap.ts",
-    "lib/utils.ts",
     "lib/utils/parse-profile-description.ts"
   ],
   "config": [
@@ -2498,10 +2493,9 @@ Changes to these areas require extra care and thorough review:
     "lib/services/pornhub-rank-sync.ts",
     "scripts/sync-pornhub-ranks.ts"
   ],
-  "services": [
-    "scripts/generate-favicons.mjs"
-  ],
   "testing": [
+    "scratch/test-mobile-ux.ts",
+    "scripts/test-all-scrolling.ts",
     "scripts/test-alt-text.ts",
     "scripts/test-pinch-zoom.ts",
     "scripts/test-tools/check-users.ts",
@@ -2510,8 +2504,584 @@ Changes to these areas require extra care and thorough review:
     "scripts/test-tools/recommendation-test.mjs",
     "scripts/test-tools/search-logic-test.mjs",
     "scripts/test-tools/verify-fix.cjs"
+  ],
+  "services": [
+    "scripts/generate-favicons.mjs"
   ]
 }
+```
+
+### .tokencap/constitution/api-contracts.yaml
+
+| Field | Value |
+| --- | --- |
+| Bytes | 4823 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
+
+
+```yaml
+# API Contracts
+# TokenCap Constitution Engine
+
+CONST-API-001: /api/admin/celebrities public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/celebrities/route.ts
+
+CONST-API-002: /api/admin/celebrities/[id] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/celebrities/[id]/route.ts
+
+CONST-API-003: /api/admin/creators public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/creators/route.ts
+
+CONST-API-004: /api/admin/creators/[id] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/creators/[id]/route.ts
+
+CONST-API-005: /api/admin/indexnow public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/indexnow/route.ts
+
+CONST-API-006: /api/admin/models public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/route.ts
+
+CONST-API-007: /api/admin/models/sync-ranks public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/sync-ranks/route.ts
+
+CONST-API-008: /api/admin/models/[id] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/[id]/route.ts
+
+CONST-API-009: /api/admin/upload public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/upload/route.ts
+
+CONST-API-010: /api/auth/login public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/auth/login/route.ts
+
+CONST-API-011: /api/auth/logout public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/auth/logout/route.ts
+
+CONST-API-012: /api/auth/register public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/auth/register/route.ts
+
+CONST-API-013: /api/contact public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/contact/route.ts
+
+CONST-API-014: /api/cron/sync-pornhub-ranks public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/cron/sync-pornhub-ranks/route.ts
+
+CONST-API-015: /api/events public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/events/route.ts
+
+CONST-API-016: /api/feedback public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/feedback/route.ts
+
+CONST-API-017: /api/health public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/health/route.ts
+
+CONST-API-018: /api/images/related public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/images/related/route.ts
+
+CONST-API-019: /api/images public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/images/route.ts
+
+CONST-API-020: /api/models public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/models/route.ts
+
+CONST-API-021: /api/models/[slug] public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/models/[slug]/route.ts
+
+CONST-API-022: /api/recommendations public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/recommendations/route.ts
+
+CONST-API-023: /api/search/suggestions public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/search/suggestions/route.ts
+
+CONST-API-024: /api/upload public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/upload/route.ts
+```
+
+### .tokencap/constitution/compliance-rules.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1506 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
+
+
+```markdown
+# Compliance Rules
+
+> TokenCap Constitution Engine
+
+## 🔴 CONST-COMP-001 — CRITICAL
+
+**Payment processing (PCI-DSS) — all Stripe/payment code requires compliance review.**
+
+> **Why:** PCI-DSS requires that all payment card data handling meets security standards. Any change to payment flows must be reviewed.
+
+> **What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
+
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/leaderboard/page.tsx`
+
+## 🔴 CONST-COMP-002 — CRITICAL
+
+**GDPR compliance — personal data handling must preserve user rights (consent, erasure, portability).**
+
+> **Why:** GDPR requires explicit consent for data collection, the right to erasure, and data portability. Removing these breaks legal compliance.
+
+> **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
+
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/memory/dev-notes.md`
+
+## 🟠 CONST-COMP-003 — HIGH
+
+**SOC 2 — security event logging and access controls must remain intact.**
+
+> **Why:** SOC 2 certification requires demonstrable evidence of security controls. Removing them revokes certification.
+
+> **What breaks:** SOC 2 audit failure. Enterprise customer contracts voided.
+
+*Files:* `app/(public)/privacy/page.tsx`
+```
+
+### .tokencap/constitution/critical-flows.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 928 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
+
+
+```markdown
+# Critical Flows
+
+> TokenCap Constitution Engine
+
+## 🔴 CONST-FLOW-001 — CRITICAL
+
+**Authentication Flow is repository-critical and must remain intact end-to-end.**
+
+> **Why:** Every protected page and authenticated feature depends on this flow working correctly.
+
+> **What breaks:** Users cannot log in. All authenticated features become unreachable. Sessions invalidated.
+
+*Files:* `app/(public)/login/page.tsx`, `app/api/auth/login/route.ts`, `app/api/auth/logout/route.ts`, `app/api/auth/register/route.ts`, `app/auth/callback/route.ts`
+
+## 🔴 CONST-FLOW-002 — CRITICAL
+
+**User Registration Flow must remain functional. New users must be able to create accounts.**
+
+> **Why:** Registration is the entry point for all new users. Breaking it stops user growth.
+
+> **What breaks:** New users cannot create accounts. User acquisition blocked.
+
+*Files:* `app/(public)/register/page.tsx`, `app/api/auth/register/route.ts`
+```
+
+### .tokencap/constitution/public-contracts.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 8359 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
+
+
+```markdown
+# Public API Contracts
+
+> TokenCap Constitution Engine
+
+## 🟠 CONST-API-001 — HIGH
+
+**/api/admin/celebrities public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/celebrities/route.ts`
+
+## 🟠 CONST-API-002 — HIGH
+
+**/api/admin/celebrities/[id] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/celebrities/[id]/route.ts`
+
+## 🟠 CONST-API-003 — HIGH
+
+**/api/admin/creators public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/creators/route.ts`
+
+## 🟠 CONST-API-004 — HIGH
+
+**/api/admin/creators/[id] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/creators/[id]/route.ts`
+
+## 🟠 CONST-API-005 — HIGH
+
+**/api/admin/indexnow public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/indexnow/route.ts`
+
+## 🟠 CONST-API-006 — HIGH
+
+**/api/admin/models public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/route.ts`
+
+## 🟠 CONST-API-007 — HIGH
+
+**/api/admin/models/sync-ranks public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/sync-ranks/route.ts`
+
+## 🟠 CONST-API-008 — HIGH
+
+**/api/admin/models/[id] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/[id]/route.ts`
+
+## 🟠 CONST-API-009 — HIGH
+
+**/api/admin/upload public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/upload/route.ts`
+
+## 🟠 CONST-API-010 — HIGH
+
+**/api/auth/login public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/auth/login/route.ts`
+
+## 🟠 CONST-API-011 — HIGH
+
+**/api/auth/logout public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/auth/logout/route.ts`
+
+## 🟠 CONST-API-012 — HIGH
+
+**/api/auth/register public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/auth/register/route.ts`
+
+## 🟠 CONST-API-013 — HIGH
+
+**/api/contact public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/contact/route.ts`
+
+## 🟠 CONST-API-014 — HIGH
+
+**/api/cron/sync-pornhub-ranks public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/cron/sync-pornhub-ranks/route.ts`
+
+## 🟠 CONST-API-015 — HIGH
+
+**/api/events public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/events/route.ts`
+
+## 🟠 CONST-API-016 — HIGH
+
+**/api/feedback public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/feedback/route.ts`
+
+## 🟠 CONST-API-017 — HIGH
+
+**/api/health public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/health/route.ts`
+
+## 🟠 CONST-API-018 — HIGH
+
+**/api/images/related public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/images/related/route.ts`
+
+## 🟠 CONST-API-019 — HIGH
+
+**/api/images public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/images/route.ts`
+
+## 🟠 CONST-API-020 — HIGH
+
+**/api/models public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/models/route.ts`
+
+## 🟠 CONST-API-021 — HIGH
+
+**/api/models/[slug] public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/models/[slug]/route.ts`
+
+## 🟠 CONST-API-022 — HIGH
+
+**/api/recommendations public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/recommendations/route.ts`
+
+## 🟠 CONST-API-023 — HIGH
+
+**/api/search/suggestions public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/search/suggestions/route.ts`
+
+## 🟠 CONST-API-024 — HIGH
+
+**/api/upload public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/upload/route.ts`
+```
+
+### .tokencap/constitution/schema-invariants.yaml
+
+| Field | Value |
+| --- | --- |
+| Bytes | 649 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
+
+
+```yaml
+# Schema Invariants
+# TokenCap Constitution Engine
+
+CONST-SCHEMA-001: UNIQUE constraint on (user_id, image_id) must not be removed without data audit.
+  severity:   HIGH
+  confidence: 0.85
+  derivedFrom: scripts/migrations/likes-dislikes-views-migration.sql
+
+CONST-SCHEMA-002: UNIQUE constraint on (user_id, event_key) must not be removed without data audit.
+  severity:   HIGH
+  confidence: 0.85
+  derivedFrom: scripts/migrations/recommendation-migration.sql
+
+CONST-SCHEMA-003: public(image_id, tag_id) primary key must not change type or be removed.
+  severity:   IMMUTABLE
+  confidence: 0.95
+  derivedFrom: scripts/migrations/supabase-schema.sql
+```
+
+### .tokencap/constitution/security-boundaries.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1237 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
+
+
+```markdown
+# Security Boundaries
+
+> TokenCap Constitution Engine
+
+## 🔴 CONST-SEC-001 — CRITICAL
+
+**Environment secrets must never be hardcoded in source files.**
+
+> **Why:** Secrets committed to source are exposed via version control history and repository access.
+
+> **What breaks:** Security breach. API keys, database credentials, and tokens compromised.
+
+*Files:* `app/api/admin/celebrities/route.ts`, `app/api/admin/celebrities/[id]/route.ts`, `app/api/admin/creators/route.ts`, `app/api/admin/creators/[id]/route.ts`
+
+## 🟠 CONST-SEC-002 — HIGH
+
+**Rate limiting must not be removed from public endpoints.**
+
+> **Why:** Rate limiting prevents brute-force attacks and denial-of-service.
+
+> **What breaks:** Brute-force login attacks. API abuse. Service degradation under load.
+
+*Files:* `app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`, `app/api/contact/route.ts`, `app/api/feedback/route.ts`
+
+## 🔴 CONST-SEC-003 — CRITICAL
+
+**Environment variable files (.env) must never be committed to version control.**
+
+> **Why:** .env files contain secrets. Committing them exposes credentials to all repository users.
+
+> **What breaks:** All secrets in .env become public. Immediate security incident.
+
+*Files:* `.env.local`
 ```
 
 ### .tokencap/debug/notes.md
@@ -2527,7 +3097,7 @@ Changes to these areas require extra care and thorough review:
 ```markdown
 # Debug Notes
 
-<!-- Managed by TokenCap. Generated 2026-10-10T16:05:36.473Z. -->
+<!-- Managed by TokenCap. Generated 2026-10-23T13:40:39.198Z. -->
 
 ## Problem
 
@@ -2566,7 +3136,7 @@ No captured stack trace is available.
 
 | Field | Value |
 | --- | --- |
-| Bytes | 6951 |
+| Bytes | 6765 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -2575,25 +3145,20 @@ No captured stack trace is available.
 ```markdown
 # TokenCap Memory
 
-Generated: October 10, 2026 at 09:35 PM
+Generated: October 23, 2026 at 07:10 PM
 
 **Branch:** `main`
 
 ## Current Task
 
-Working on `main` with 31 uncommitted files:
-- .tokencap/agent/START_HERE.md
-- .tokencap/agent/agent-pack.md
-- .tokencap/agent/agent.json
-- .tokencap/agent/allowed-context.json
-- .tokencap/agent/architecture.md
-- .tokencap/agent/context-manifest.json
-- .tokencap/agent/model-instructions.md
-- .tokencap/agent/review-rules.md
-- .tokencap/agent/risk-map.md
-- .tokencap/agent/rules.md
-- .tokencap/agent/skills.md
-- .tokencap/agent/tech-stack.md
+Working on `main` with 7 uncommitted files:
+- .tokencap/graph/summary.md
+- .tokencap/savings.json
+- .tokencap/snapshot.md
+- .tokencap/stats.json
+- app/(public)/profile/page.tsx
+- components/profile-view.tsx
+- tsconfig.tsbuildinfo
 
 ## Developer Intent
 
@@ -2601,18 +3166,18 @@ Not inferred from local repository evidence.
 
 ## Known Issues
 
-- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
-- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
 
 ## Constraints
 
@@ -2624,37 +3189,15 @@ Not inferred from local repository evidence.
 
 ## Recent Changed Files
 
-- .tokencap/agent/START_HERE.md
-- .tokencap/agent/agent-pack.md
-- .tokencap/agent/agent.json
-- .tokencap/agent/allowed-context.json
-- .tokencap/agent/architecture.md
-- .tokencap/agent/context-manifest.json
-- .tokencap/agent/model-instructions.md
-- .tokencap/agent/review-rules.md
-- .tokencap/agent/risk-map.md
-- .tokencap/agent/rules.md
-- .tokencap/agent/skills.md
-- .tokencap/agent/tech-stack.md
-- .tokencap/brain/brain-index.json
-- .tokencap/brain/knowledge.json
-- .tokencap/constitution/constitution-graph.html
-- .tokencap/constitution/constitution.json
-- .tokencap/constitution/constitution.md
-- .tokencap/constitution/constitution.yaml
 - .tokencap/debug/notes.md
 - .tokencap/graph/summary.md
-- .tokencap/memory/current.md
 - .tokencap/memory/dev-notes.md
 - .tokencap/savings.json
 - .tokencap/snapshot.md
 - .tokencap/stats.json
-- app/(public)/page.tsx
-- app/layout.tsx
-- components/explore-app.tsx
-- components/footer.tsx
-- .cursor/
-- .tokencap/constitution/constitution-history/constitution-2026-10-10.json
+- app/(public)/profile/page.tsx
+- components/profile-view.tsx
+- tsconfig.tsbuildinfo
 
 ## Next Steps
 
@@ -2665,7 +3208,7 @@ Not inferred from local repository evidence.
 
 | Field | Value |
 | --- | --- |
-| Bytes | 6998 |
+| Bytes | 8263 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -2674,15 +3217,14 @@ Not inferred from local repository evidence.
 ```markdown
 # TokenCap Notes
 
-<!-- Managed by TokenCap. Generated 2026-10-10T16:05:36.473Z. -->
+<!-- Managed by TokenCap. Generated 2026-10-23T13:40:39.197Z. -->
 
 ## Current Task
 
-Working on `main` with 31 uncommitted files:
+Working on `main` with 32 uncommitted files:
 - .tokencap/agent/START_HERE.md
 - .tokencap/agent/agent-pack.md
 - .tokencap/agent/agent.json
-- .tokencap/agent/allowed-context.json
 - .tokencap/agent/architecture.md
 - .tokencap/agent/context-manifest.json
 - .tokencap/agent/model-instructions.md
@@ -2691,6 +3233,7 @@ Working on `main` with 31 uncommitted files:
 - .tokencap/agent/rules.md
 - .tokencap/agent/skills.md
 - .tokencap/agent/tech-stack.md
+- .tokencap/constitution/api-contracts.yaml
 
 ## Developer Intent
 
@@ -2698,29 +3241,29 @@ Not inferred from local repository evidence.
 
 ## Known Issues
 
-- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
-- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
+- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
+- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
 
 ## Recent Commits
 
-- 702d325 feat: add public celebrity profile and gallery page components
-- f8d237f feat: add layout, ExploreApp component, and public page for image gallery platform
-- 2d4d1e0 feat: add tag pages, dynamic sitemaps, and photo view route
-- 1255056 feat: add root layout component with metadata, providers, and analytics
-- 405fb40 feat: add age verification gate, SEO utilities, and celebrity gallery pages
-- fe77fbf feat: add image sitemap route and photo detail page
-- e333832 feat: add public routes for celebrities, pornstars, photos, and core application layout components
-- 035b147 feat: add public pages, celebrity/creator components, and image sitemap route
+- b83f3e6 The floating dropdown window on the user profile icon has been removed and now directly navigates to the /profile page.
+- f7af769 The Saved and Upload navigation items have been removed from the sidebar in components/sidebar.tsx
+- b542d8b The fake views counter (👁 24M, 👁 2100M) has been removed from the pornstar cards on the /pornstar page
+- 7c5d605 The total image count display (X images text) next to the Surprise me button has been removed from explore-app.tsx
+- 9737642 Summary of Fixes & Refinements : 1. Unified Navigation 2. Executive Overview Dashboard 3. Single Image Uploader 4. Taxonomy & Tags Refinements 5. Sub-page Consistency
+- 372798f feat: add administration panels and public pages for celebrities, creators, models, and categories
+- 70456e2 All contact references across the entire site have been updated to use exclusively hotpicshub@proton.me
+- 318f9cd What Was Created & Configured: 1. Terms of Service 2. Privacy Policy 3. DMCA Copyright & Content Takedown 4. 18 U.S.C. § 2257 Record-Keeping Compliance 5. Contact Us & Support Cente 6. Unified Legal Page Shell 7. Site Footer Integration
 
 ## Constraints
 
@@ -2739,7 +3282,7 @@ Not inferred from local repository evidence.
 
 | Field | Value |
 | --- | --- |
-| Bytes | 6613 |
+| Bytes | 7396 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -2748,26 +3291,26 @@ Not inferred from local repository evidence.
 ```json
 {
   "baseline": {
-    "tokens": 406152,
-    "dollars": 1.01538
+    "tokens": 503601,
+    "dollars": 1.259002
   },
   "actual": {
-    "tokens": 49481,
-    "dollars": 0.123703
+    "tokens": 55268,
+    "dollars": 0.13817
   },
   "savings": {
-    "tokens": 356671,
-    "dollars": 0.8916769999999999,
-    "percent": 87.8
+    "tokens": 448333,
+    "dollars": 1.120832,
+    "percent": 89
   },
-  "generatedAt": "2026-10-10T16:05:33.030Z",
+  "generatedAt": "2026-10-23T13:40:31.874Z",
   "profile": "balanced",
   "stats": {
     "version": 2,
-    "runCount": 15,
-    "totalTokensSaved": 5004458,
-    "lastBuildSavings": 356671,
-    "lastBuildAt": "2026-10-10T16:05:33.030Z",
+    "runCount": 17,
+    "totalTokensSaved": 5809830,
+    "lastBuildSavings": 448333,
+    "lastBuildAt": "2026-10-23T13:40:31.874Z",
     "notifiedMilestones": [
       50000,
       100000,
@@ -2795,13 +3338,18 @@ Not inferred from local repository evidence.
       4400000,
       4600000,
       4800000,
-      5000000
+      5000000,
+      5200000,
+      5400000,
+      5600000,
+      5800000
     ],
     "newMilestones": [
-      4800000,
-      5000000
+      5400000,
+      5600000,
+      5800000
     ],
-    "notice": "TokenCap has saved 5,004,458 context tokens across 15 builds.",
+    "notice": "TokenCap has saved 5,809,830 context tokens across 17 builds.",
     "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
     "tokenizerProfile": "tokencap-estimate-v1",
     "runs": [
@@ -2939,6 +3487,24 @@ Not inferred from local repository evidence.
         "savedTokens": 356671,
         "tokenizerProfile": "tokencap-estimate-v1",
         "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-10T16:06:41.937Z",
+        "profile": "balanced",
+        "baselineTokens": 406607,
+        "snapshotTokens": 49568,
+        "savedTokens": 357039,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-23T13:40:31.874Z",
+        "profile": "balanced",
+        "baselineTokens": 503601,
+        "snapshotTokens": 55268,
+        "savedTokens": 448333,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
       }
     ]
   }
@@ -2949,7 +3515,7 @@ Not inferred from local repository evidence.
 
 | Field | Value |
 | --- | --- |
-| Bytes | 5943 |
+| Bytes | 6692 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
@@ -2958,10 +3524,10 @@ Not inferred from local repository evidence.
 ```json
 {
   "version": 2,
-  "runCount": 15,
-  "totalTokensSaved": 5004458,
-  "lastBuildSavings": 356671,
-  "lastBuildAt": "2026-10-10T16:05:33.030Z",
+  "runCount": 17,
+  "totalTokensSaved": 5809830,
+  "lastBuildSavings": 448333,
+  "lastBuildAt": "2026-10-23T13:40:31.874Z",
   "notifiedMilestones": [
     50000,
     100000,
@@ -2989,13 +3555,18 @@ Not inferred from local repository evidence.
     4400000,
     4600000,
     4800000,
-    5000000
+    5000000,
+    5200000,
+    5400000,
+    5600000,
+    5800000
   ],
   "newMilestones": [
-    4800000,
-    5000000
+    5400000,
+    5600000,
+    5800000
   ],
-  "notice": "TokenCap has saved 5,004,458 context tokens across 15 builds.",
+  "notice": "TokenCap has saved 5,809,830 context tokens across 17 builds.",
   "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
   "tokenizerProfile": "tokencap-estimate-v1",
   "runs": [
@@ -3133,613 +3704,122 @@ Not inferred from local repository evidence.
       "savedTokens": 356671,
       "tokenizerProfile": "tokencap-estimate-v1",
       "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-10-10T16:06:41.937Z",
+      "profile": "balanced",
+      "baselineTokens": 406607,
+      "snapshotTokens": 49568,
+      "savedTokens": 357039,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-10-23T13:40:31.874Z",
+      "profile": "balanced",
+      "baselineTokens": 503601,
+      "snapshotTokens": 55268,
+      "savedTokens": 448333,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
     }
   ]
 }
 ```
 
-### app/(public)/page.tsx
+### app/(public)/profile/page.tsx
 
 | Field | Value |
 | --- | --- |
-| Bytes | 7006 |
+| Bytes | 2615 |
 | Score | 120 |
 | Why | changed |
 | Status | Full content |
 
 
 ```tsx
-import { ExploreApp, type GalleryImage } from '@/components/explore-app'
 import { createClient } from '@/lib/supabase/server'
+import { redirect } from 'next/navigation'
+import { getCategoryList } from '@/lib/data/public-gallery'
 import { isUserAdmin } from '@/lib/auth-admin'
-import { getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
+import { ExploreApp } from '@/components/explore-app'
+import { ProfileView } from '@/components/profile-view'
+import { Breadcrumbs } from '@/components/seo/breadcrumbs'
+import { getUserProfile, getUserUploads, getUserLikedImages, getUserSavedImages } from '@/lib/actions/profile-actions'
 import type { Metadata } from 'next'
 
-export const dynamic = 'force-dynamic'
-
 export const metadata: Metadata = {
-  title: {
-    absolute: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
-  },
-  description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD sexy photos, celebrity pics, and nude model galleries. Explore 1,000 of high-resolution photos of your favorite models, actresses, pornstars, and celebrities updated daily.',
-  alternates: {
-    canonical: 'https://www.hotpicshub.online/',
-  },
-  keywords: [
-    'HotPicsHub',
-    'Hot Pics Hub',
-    'hot pics hub',
-    'hotpicshub',
-    'free hd adult photos',
-    'celebrity pics',
-    'porn pics',
-    'free porn pictures',
-    'nude models',
-    'celebrity hot photo',
-    'hot pics hd',
-  ],
-  openGraph: {
-    title: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
-    description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD adult photos, celebrity pics, and nude model galleries. Explore exclusive high-resolution photos of your favorite models, pornstars, and celebrities updated daily.',
-    url: 'https://www.hotpicshub.online/',
-    siteName: 'HotPicsHub',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@Aditya475737905',
-    creator: '@Aditya475737905',
-    title: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
-    description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD adult photos, celebrity pics, and nude model galleries. Explore 1000 of high-resolution photos of your favorite models, pornstars, and celebrities updated daily.',
-    images: ['/og-image.png'],
-  },
+  title: 'My Profile & Activity | HotPicsHub',
+  description: 'Manage your profile, track your create, and review your liked and saved photos on HotPicsHub.',
+  robots: { index: false, follow: false },
 }
 
-import { JsonLd } from '@/components/seo/json-ld'
+type ProfilePageProps = {
+  searchParams?: Promise<{ tab?: string; sub?: string }>
+}
 
-export default async function Page() {
+export default async function ProfilePage({ searchParams }: ProfilePageProps) {
+  const resolvedSearchParams = searchParams ? await searchParams : {}
+  const tab = resolvedSearchParams.tab === 'activity' || resolvedSearchParams.tab === 'settings' 
+    ? resolvedSearchParams.tab 
+    : 'uploads'
+  const sub = resolvedSearchParams.sub === 'saved' ? 'saved' : 'liked'
+
   const supabase = await createClient()
 
-  const [{ data: userResp }, images, categories] = await Promise.all([
+  const [{ data: userResp }, categories] = await Promise.all([
     supabase.auth.getUser(),
-    getGalleryImages(),
     getCategoryList(),
   ])
 
-  let favorites: string[] = []
-  if (userResp?.user) {
-    const { data } = await supabase
-      .from('favorites')
-      .select('image_id')
-      .eq('user_id', userResp.user.id)
-    if (data) favorites = data.map((f) => f.image_id)
+  const user = userResp?.user
+  if (!user) {
+    redirect('/login?redirectTo=/profile')
   }
 
-  // Format images for the frontend
-  const formattedImages: GalleryImage[] = images.map((img) => {
-    const cat = Array.isArray(img.category) ? img.category[0] : img.category
-    const mdl = Array.isArray(img.model) ? img.model[0] : img.model
-    return {
-      id: img.id,
-      title: img.title,
-      alt_text: (img as any).alt_text || undefined,
-      description: img.description || '',
-      category: cat?.name || 'Uncategorized',
-      category_slug: cat?.slug || undefined,
-      model_name: mdl?.name || undefined,
-      model_slug: mdl?.slug || undefined,
-      src: img.image_url,
-      ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
-      favorites_count: img.favorites_count ?? 0,
-      views: (img as any).views ?? 0,
-      created_at: img.created_at,
-      width: img.width ?? undefined,
-      height: img.height ?? undefined,
-    }
-  })
-
-  const user = userResp?.user
   const isAdmin = isUserAdmin(user)
 
-  const websiteJsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': 'https://www.hotpicshub.online/#website',
-        url: 'https://www.hotpicshub.online/',
-        name: 'HotPicsHub',
-        alternateName: ['hotpicshub', 'Hot Pics Hub', 'hotpicshub.online', 'HotPicsHub Online'],
-        description: 'HotPicsHub is the premier free adult photo platform featuring high-resolution nude galleries of models, pornstars, and celebrities.',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: {
-            '@type': 'EntryPoint',
-            urlTemplate: 'https://www.hotpicshub.online/?q={search_term_string}',
-          },
-          'query-input': 'required name=search_term_string',
-        },
-      },
-      {
-        '@type': 'Organization',
-        '@id': 'https://www.hotpicshub.online/#organization',
-        name: 'HotPicsHub',
-        legalName: 'HotPicsHub (Hot Pics Hub)',
-        alternateName: ['Hot Pics Hub', 'hotpicshub', 'hotpicshub.online', 'HotPicsHub Online'],
-        url: 'https://www.hotpicshub.online/',
-        logo: 'https://www.hotpicshub.online/icon.png',
-        sameAs: [
-          'https://x.com/Aditya475737905',
-        ],
-      },
-      {
-        '@type': 'ImageGallery',
-        '@id': 'https://www.hotpicshub.online/#gallery',
-        name: 'HotPicsHub Free HD Adult Photo Gallery',
-        url: 'https://www.hotpicshub.online/',
-        description: 'Curated high definition gallery of models and themes on HotPicsHub',
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': 'https://www.hotpicshub.online/',
-        },
-        image: formattedImages.slice(0, 30).map((img) => ({
-          '@type': 'ImageObject',
-          name: img.title || `${img.model_name ? img.model_name + ' ' : ''}${img.category} hot photo`,
-          contentUrl: img.src,
-          caption: `${img.title || (img.model_name ? img.model_name + ' Hot Photo' : 'HD Photo')} on HotPicsHub`,
-        })),
-      },
-    ],
+  // Fetch current user's profile data, uploads, liked photos, and saved photos in parallel
+  const [
+    { data: profile, error: profileErr },
+    { images: uploads },
+    { images: likedImages },
+    { images: savedImages },
+  ] = await Promise.all([
+    getUserProfile(user.id),
+    getUserUploads(user.id, 1, 60),
+    getUserLikedImages(user.id, 1, 60),
+    getUserSavedImages(user.id, 1, 60),
+  ])
+
+  if (!profile || profileErr) {
+    redirect('/login?redirectTo=/profile')
   }
 
   return (
-    <>
-      <JsonLd data={websiteJsonLd} />
-      <ExploreApp 
-        initialImages={formattedImages} 
-        initialFavorites={favorites}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
-        initialCategories={categories || []}
-        footerContent={
-          <section className="mt-14 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-8 text-foreground" aria-label="About HotPicsHub">
-            <h2 className="text-sm font-semibold tracking-tight text-foreground sm:text-base">
-              About HotPicsHub (Hot Pics Hub): Free HD Adult Photos &amp; Celebrity Pics
-            </h2>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
-              Welcome to <strong>HotPicsHub</strong> (also known as <strong>Hot Pics Hub</strong>) &mdash; your premier destination for the finest collection of free HD adult photos, celebrity pics, and nude model galleries updated daily. Explore exclusive high-resolution photos of your favorite models, pornstars, and celebrities across 1000s of handpicked photo sets. Whether you are looking for stunning celebrity glamour photoshoots or categorized adult galleries, HotPicsHub provides fast, high-quality, and completely free access across mobile and desktop.
-            </p>
-          </section>
-        }
-      />
-    </>
-  )
-}
-```
-
-### app/layout.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 5795 |
-| Score | 120 |
-| Why | changed |
-| Status | Full content |
-
-
-```tsx
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
-import type { Metadata, Viewport } from 'next'
-import { Michroma } from 'next/font/google'
-import { FeedbackPanel } from '@/components/feedback-panel'
-
-const bankGothicFallback = Michroma({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-bankgothic',
-  display: 'swap',
-})
-import { QueryProvider } from '@/components/providers/query-provider'
-import './globals.css'
-
-
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hotpicshub.online'),
-  alternates: {
-    canonical: '/',
-  },
-  title: {
-    default: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
-    template: '%s | HotPicsHub',
-  },
-  description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD adult photos, celebrity pics, and nude model galleries. Explore exclusive high-resolution photos of your favorite models, pornstars, and celebrities updated daily.',
-  keywords: ['HotPicsHub', 'Hot Pics Hub', 'hot pics hub', 'hotpicshub', 'free hd adult photos', 'celebrity pics', 'porn pics', 'sex photos', 'free porn pictures', 'nude models', 'pornstars', 'celebrity hot photo', 'hot pics hd'],
-  generator: 'v0.app',
-  other: {
-    bingbot: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://www.hotpicshub.online',
-    siteName: 'HotPicsHub',
-    title: 'Free Hot and Sexy Pics of Pornstar & Celebrity Photo Galleries | HotPicsHub',
-    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'HotPicsHub — Free Porn Pics & High Resolution Sex Photos',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@Aditya475737905',
-    creator: '@Aditya475737905',
-    title: 'Free Hot and Sexy Pics of Pornstar & Celebrity Photo Galleries | HotPicsHub',
-    description: 'Free HD Hot Pics & nude model galleries at HotPicsHub. Explore thousands of naked adult models, pornstars, Popular Actress & erotic photos updated daily.',
-    images: ['/og-image.png'],
-  },
-  icons: {
-    icon: [
-      {
-        url: '/favicon.ico',
-        sizes: '48x48',
-        type: 'image/x-icon',
-      },
-      {
-        url: '/favicon.ico',
-        sizes: 'any',
-      },
-      {
-        url: '/icon-48x48.png',
-        sizes: '48x48',
-        type: 'image/png',
-      },
-      {
-        url: '/icon-32x32.png',
-        sizes: '32x32',
-        type: 'image/png',
-      },
-      {
-        url: '/icon.png',
-        sizes: '512x512',
-        type: 'image/png',
-      },
-    ],
-    apple: [
-      {
-        url: '/apple-icon.png',
-        sizes: '180x180',
-        type: 'image/png',
-      },
-    ],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-video-preview': -1,
-      'max-snippet': -1,
-    },
-  },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '[REDACTED:ENTROPY]',
-    other: {
-      'msvalidate.01': process.env.BING_SITE_VERIFICATION || 'F719BE1D05D771F68F14F6C13305795B',
-    },
-  },
-}
-
-export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#000000',
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="en" suppressHydrationWarning className="dark">
-      <head>
-        <meta name="darkreader-lock" />
-        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        <link rel="alternate" type="application/rss+xml" title="HotPicsHub RSS Feed" href="/feed.xml" />
-        <script
-          id="strip-extension-attributes"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var strip = function() {
-                    var els = document.querySelectorAll('[bis_skin_checked], [bis_register], [cz-shortcut-listen]');
-                    for (var i = 0; i < els.length; i++) {
-                      els[i].removeAttribute('bis_skin_checked');
-                      els[i].removeAttribute('bis_register');
-                      els[i].removeAttribute('cz-shortcut-listen');
-                    }
-                  };
-                  strip();
-                  if (typeof MutationObserver !== 'undefined') {
-                    var observer = new MutationObserver(strip);
-                    observer.observe(document.documentElement, {
-                      attributes: true,
-                      subtree: true,
-                      attributeFilter: ['bis_skin_checked', 'bis_register', 'cz-shortcut-listen']
-                    });
-                    setTimeout(function() { observer.disconnect(); }, 5000);
-                  }
-                } catch (e) {}
-              })();
-            `,
-          }}
+    <ExploreApp
+      initialCategories={categories}
+      isLoggedIn={true}
+      isAdmin={isAdmin}
+    >
+      <div className="mx-auto w-full max-w-6xl p-4 md:p-8 flex flex-col gap-6">
+        <Breadcrumbs
+          items={[
+            { name: 'Home', href: '/' },
+            { name: 'My Profile' },
+          ]}
         />
-      </head>
-      <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
-        <QueryProvider>
-          {children}
-          <FeedbackPanel />
-          {process.env.NODE_ENV === 'production' && <Analytics />}
-          <SpeedInsights />
-        </QueryProvider>
-      </body>
-    </html>
-  )
-}
-```
 
-### components/footer.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 10386 |
-| Score | 120 |
-| Why | changed |
-| Status | Full content |
-
-
-```tsx
-import Link from 'next/link'
-
-export function Footer() {
-  const categories = [
-    { name: 'Asian Porn Pics', slug: 'asian' },
-    { name: 'JAV Sex Photos', slug: 'jav' },
-    { name: 'Top Pornstars', slug: 'pornstars' },
-    { name: 'Anime & Hentai', slug: 'anime' },
-    { name: 'E-Girl Nude Galleries', slug: 'e-girl' },
-    { name: 'Desi Sex Photos', slug: 'desi-' },
-    { name: 'Hollywood Babes', slug: 'hollywood' },
-    { name: 'Hot Bollywood Pics', slug: 'bollywood' },
-  ]
-
-  const models = [
-    { name: 'Eva Elfie Photos', slug: 'eva-elfie' },
-    { name: 'Lana Rhoades Photos', slug: 'lana-rhoades' },
-    { name: 'Alyx Star Sex Photos', slug: 'alyx-star' },
-    { name: 'Blake Blossom XXX', slug: 'blake-blossom' },
-    { name: 'Sweetie Fox Nudes', slug: 'sweetie-fox' },
-    { name: 'Mia Melano Galleries', slug: 'mia-melano' },
-    { name: 'Leah Gotti Hot Pics', slug: 'leah-gotti' },
-    { name: 'Rae Lil Black Naked', slug: 'rae-lil-black' },
-    { name: 'Savannah Bond Photos', slug: 'savannah-bond' },
-    { name: 'Scarlett Jones Nudes', slug: 'scarlett-jones' },
-
-    { name: 'Jewelz Blu XXX', slug: 'jewelz-blu' },
-    { name: 'Leana Lovings Pics', slug: 'leana-lovings' },
-    { name: 'Gigi Allens Galleries', slug: 'gigi-allens' },
-    { name: 'Comatozze Hot Photos', slug: 'comatozze' },
-  ]
-
-  const popularTags = [
-    { name: 'Sexy', slug: 'sexy' },
-    { name: 'Big Boobs', slug: 'big-boobs' },
-    { name: 'Anime', slug: 'anime' },
-    { name: 'Brunette', slug: 'brunette' },
-    { name: 'Blonde', slug: 'blonde' },
-    { name: 'Hot', slug: 'hot' },
-    { name: 'Busty', slug: 'busty' },
-    { name: 'Asian', slug: 'asian' },
-    { name: 'Porn Star', slug: 'porn-star' },
-    { name: 'Cosplay', slug: 'cosplay' },
-    { name: 'Lingerie', slug: 'lingerie' },
-    { name: 'Petite', slug: 'petite' },
-  ]
-
-  return (
-    <footer className="mt-16 border-t border-border/60 bg-muted/20 text-foreground" aria-label="Site footer">
-      <div className="mx-auto max-w-[1500px] px-4 py-12 md:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Col 1: About & Compliance */}
-          <div className="flex flex-col gap-3">
-            <div
-              className="text-lg font-bold tracking-tight uppercase"
-              style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
-            >
-              Hot Pics Hub
-            </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Hot Pics Hub (HotPicsHub) is your premiere destination for free Hot & sexy HD photos, celebrity pics, and nude model galleries. Explore 10,000 of high-resolution photos of your favorite models, pornstars, celebrities, and actresses updated daily.
-            </p>
-            <div className="mt-2 rounded-lg border border-border/60 bg-background/60 p-3 text-[11px] text-muted-foreground leading-normal">
-              <span className="font-semibold text-foreground block mb-1">Content Notice</span>
-              This website contains mature glamour and photoshoot material intended for consenting adults (or legal age in your jurisdiction).
-            </div>
-          </div>
-
-          {/* Col 2: Categories */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-              Popular Categories
-            </h3>
-            <ul className="flex flex-col gap-2 text-xs">
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={`/categories/${c.slug}`}
-                    className="text-muted-foreground hover:text-foreground transition-colors hover:underline"
-                  >
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-1">
-                <Link
-                  href="/categories"
-                  className="font-semibold text-foreground/90 hover:text-foreground transition-colors"
-                >
-                  View All Categories →
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Models */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-              Top Pornstars
-            </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 text-xs">
-              {models.map((m) => (
-                <li key={m.slug}>
-                  <Link
-                    href={`/models/${m.slug}`}
-                    className="text-muted-foreground hover:text-foreground transition-colors hover:underline truncate block"
-                  >
-                    {m.name}
-                  </Link>
-                </li>
-              ))}
-              <li className="col-span-full pt-1">
-                <Link
-                  href="/pornstar"
-                  className="font-semibold text-foreground/90 hover:text-foreground transition-colors"
-                >
-                  View All Pornstars Directory →
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Quick Links & Legal */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-              Directory & Legal
-            </h3>
-            <ul className="flex flex-col gap-2 text-xs">
-              <li>
-                <Link href="/" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Home Feed
-                </Link>
-              </li>
-              <li>
-                <a
-                  href={process.env.NEXT_PUBLIC_VIDEO_SITE_URL || 'https://videos.hotpicshub.online'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-red-400 hover:text-red-300 transition-colors"
-                >
-                  <span>HotPicsHub HD Videos</span>
-                  <span className="rounded bg-red-600/30 border border-red-500/40 px-1 py-[1px] text-[9px] font-bold text-red-300">
-                    NEW
-                  </span>
-                </a>
-              </li>
-              <li>
-                <Link href="/categories" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Categories Directory
-                </Link>
-              </li>
-              <li>
-                <Link href="/pornstar" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Pornstars Directory
-                </Link>
-              </li>
-              <li>
-                <Link href="/tags" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Tags & Themes Directory
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="/sitemap.xml"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Image Sitemap (XML)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://x.com/Aditya475737905"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <svg className="size-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                  </svg>
-                  <span>Follow on X (@Aditya475737905)</span>
-                </a>
-              </li>
-            </ul>
-            <div className="mt-5 text-[11px] text-muted-foreground/80 leading-relaxed border-t border-border/40 pt-3">
-              <p>All records required by 18 U.S.C. 2257 are maintained by respective content keepers. All models were at least 18 years old at the time of creation.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Popular Tags Row */}
-        <div className="mt-8 border-t border-border/40 pt-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-muted-foreground mr-1">Trending Tags:</span>
-            {popularTags.map((tag) => (
-              <Link
-                key={tag.slug}
-                href={`/tags/${tag.slug}`}
-                className="rounded-full border border-border/50 bg-background/50 px-2.5 py-0.5 text-xs text-muted-foreground transition hover:border-foreground/30 hover:text-foreground hover:bg-muted/40"
-              >
-                #{tag.name}
-              </Link>
-            ))}
-            <Link
-              href="/tags"
-              className="text-xs font-semibold text-foreground/80 hover:text-foreground transition-colors ml-1"
-            >
-              All Tags →
-            </Link>
-          </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <div className="flex flex-wrap items-center gap-3">
-            <p>© {new Date().getFullYear()} HotPicsHub. Free HD Adult Photos &amp; Actresses Pics. All rights reserved.</p>
-            <a
-              href="https://x.com/Aditya475737905"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
-              title="Official X Profile"
-            >
-              <svg className="size-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-              <span>@Aditya475737905</span>
-            </a>
-          </div>
-        </div>
+        <ProfileView
+          profile={profile}
+          initialUploads={uploads}
+          initialLikedImages={likedImages}
+          initialSavedImages={savedImages}
+          initialTab={tab}
+          initialSubTab={sub}
+        />
       </div>
-    </footer>
+    </ExploreApp>
   )
 }
 ```
@@ -3748,16 +3828,17 @@ export function Footer() {
 
 | Field | Value |
 | --- | --- |
-| Bytes | 21058 |
+| Bytes | 23438 |
 | Score | 119 |
 | Why | changed |
 | Status | Truncated (budget limit) |
 
 
 ```json
+// … lines 1–29
 {
   "version": "0.9",
-  "generatedAt": "2026-10-10T16:05:36.667Z",
+  "generatedAt": "2026-10-23T13:40:39.462Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -3784,58 +3865,10 @@ export function Footer() {
     "summary": "TypeScript  Next.js  React"
   },
   "clusters": [
-    {
-      "name": "Other",
-      "files": [
-        ".github/workflows/sync-pornhub-ranks.yml",
-        ".tokencap/constitution/api-contracts.yaml",
-        ".tokencap/constitution/constitution.yaml",
-        "app/(public)/categories/[slug]/loading.tsx",
-/* ↑ block repeated 6× (24 lines folded to 4) */
-        "scripts/indexnow-submit.mjs"
-      ],
-      "risk": "HIGH",
-      "centralFile": ".github/workflows/sync-pornhub-ranks.yml",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Frontend",
-      "files": [
-        "app/(public)/categories/[slug]/page.tsx",
-        "app/(public)/categories/page.tsx",
-        "app/(public)/celebrities/page.tsx",
-        "app/(public)/celebrity/[slug]/page.tsx",
-/* ↑ block repeated 17× (68 lines folded to 4) */
-        "components/ui/cld-image.tsx",
-        "components/user-icon.tsx"
-      ],
-      "risk": "HIGH",
-      "centralFile": "app/(public)/categories/[slug]/page.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Authentication",
-      "files": [
-        "app/(public)/login/page.tsx",
-        "app/api/auth/login/route.ts",
-/* ↑ block repeated 3× (6 lines folded to 2) */
-        "lib/auth-admin.ts"
-      ],
-      "risk": "HIGH",
-      "centralFile": "app/(public)/login/page.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "API",
-      "files": [
-        "app/api/admin/celebrities/[id]/route.ts",
-        "app/api/admin/celebrities/route.ts",
-        "app/api/admin/creators/[id]/route.ts",
-        "app/api/admin/creators/route.ts",
+// … lines 82–110
 /* ↑ block repeated 5× (20 lines folded to 4) */
+        "app/api/upload/route.ts",
+        "app/feed.xml/route.ts",
         "app/sitemap-images.xml/route.ts"
       ],
       "risk": "HIGH",
@@ -3844,110 +3877,72 @@ export function Footer() {
       "usedBy": []
     },
     {
-      "name": "Cache (logger)",
-      "files": [
-        "lib/cache/counters.ts",
-        "lib/cache/keys.ts",
-        "lib/cache/logger.ts",
-/* ↑ block repeated 3× (9 lines folded to 3) */
-        "lib/cache/invalidate.ts"
-      ],
-      "risk": "HIGH",
-      "centralFile": "lib/cache/logger.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Queries (keys)",
-      "files": [
-        "lib/queries/categories.ts",
-        "lib/queries/keys.ts",
-/* ↑ block repeated 3× (6 lines folded to 2) */
-        "lib/queries/models.ts",
-        "lib/queries/recommendations.ts"
-      ],
-      "risk": "HIGH",
-      "centralFile": "lib/queries/keys.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
       "name": "Test (env)",
       "files": [
-        "test/admin-invalidation-wiring.test.ts",
-        "test/env.ts",
-        "test/cache-invalidation.test.ts",
-/* ↑ block repeated 3× (9 lines folded to 3) */
+        "components/favorite-count-badge.tsx",
+        "lib/actions/comment-actions.ts",
+        "lib/actions/profile-actions.ts",
+        "lib/hooks/use-image-reactions.ts",
+/* ↑ block repeated 4× (16 lines folded to 4) */
         "test/redis-failure-observability.test.ts",
         "test/search-ranking.test.ts"
       ],
       "risk": "HIGH",
       "centralFile": "test/env.ts",
       "dependsOn": [],
-      "usedBy": []
+      "usedBy": [
+        "Test (reputation)"
+      ]
     },
     {
-      "name": "Database",
-      "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-/* ↑ block repeated 3× (9 lines folded to 3) */
-        "lib/actions/model-actions.ts",
-        "scripts/test-tools/recommendation-sql-test.mjs"
-      ],
-      "risk": "LOW",
+// … lines 163–191
       "centralFile": ".tokencap/constitution/schema-invariants.yaml",
       "dependsOn": [],
       "usedBy": []
     },
     {
-      "name": "Utilities",
+      "name": "Components (explore-app)",
       "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-/* ↑ block repeated 6× (24 lines folded to 4) */
+        "components/explore-app.tsx",
         "lib/utils.ts",
-        "lib/utils/parse-profile-description.ts"
+        "test/gallery-sort-randomization.test.ts"
       ],
       "risk": "LOW",
-      "centralFile": "lib/actions/image-actions.ts",
+      "centralFile": "components/explore-app.tsx",
       "dependsOn": [],
       "usedBy": []
     },
     {
-      "name": "Config",
+      "name": "Ui (cld-image)",
       "files": [
-        "lib/constants/admin-templates.ts",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-        "postcss.config.mjs"
+        "components/ui/cld-image.tsx",
+        "test/lcp-image-optimization.test.ts"
       ],
       "risk": "LOW",
-      "centralFile": "lib/constants/admin-templates.ts",
+      "centralFile": "components/ui/cld-image.tsx",
       "dependsOn": [],
       "usedBy": []
     },
     {
-      "name": "Recommendation (guest-profile)",
-      "files": [
-        "lib/recommendation/guest-profile.ts",
-        "test/guest-viewer-modal.test.ts"
-      ],
-      "risk": "LOW",
-      "centralFile": "lib/recommendation/guest-profile.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Services (pornhub-rank-sync)",
-      "files": [
-        "lib/services/pornhub-rank-sync.ts",
-        "scripts/sync-pornhub-ranks.ts"
+      "name": "Actions (auth-actions)",
+// … lines 244–272
       ],
       "risk": "LOW",
       "centralFile": "lib/services/pornhub-rank-sync.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Testing",
+      "files": [
+        "scratch/test-mobile-ux.ts",
+        "scripts/test-all-scrolling.ts",
+        "scripts/test-alt-text.ts",
+/* ↑ block repeated 3× (9 lines folded to 3) */
+        "scripts/test-tools/verify-fix.cjs"
+      ],
+      "risk": "LOW",
+      "centralFile": "scratch/test-mobile-ux.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -3960,72 +3955,7 @@ export function Footer() {
       "centralFile": "scripts/generate-favicons.mjs",
       "dependsOn": [],
       "usedBy": []
-    },
-    {
-      "name": "Testing",
-      "files": [
-        "scripts/test-alt-text.ts",
-        "scripts/test-pinch-zoom.ts",
-/* ↑ block repeated 3× (6 lines folded to 2) */
-        "scripts/test-tools/search-logic-test.mjs",
-        "scripts/test-tools/verify-fix.cjs"
-      ],
-      "risk": "LOW",
-      "centralFile": "scripts/test-alt-text.ts",
-      "dependsOn": [],
-      "usedBy": []
-    }
-  ],
-  "criticalFiles": [
-    "test/env.ts",
-    "lib/queries/keys.ts",
-    "lib/cache/logger.ts",
-    "lib/cache/keys.ts",
-/* ↑ block repeated 3× (12 lines folded to 4) */
-    "app/admin/models/page.tsx",
-    "app/api/admin/celebrities/[id]/route.ts",
-    "app/api/admin/celebrities/route.ts"
-  ],
-  "architecture": {
-    "style": "Modular",
-    "layers": [
-      "Modular"
-    ],
-    "criticalChains": []
-  },
-  "riskAreas": [
-    {
-      "cluster": "Frontend",
-      "level": "HIGH",
-      "files": [
-        "app/(public)/models/[slug]/page.tsx",
-        "app/(public)/models/page.tsx",
-        "app/admin/models/page.tsx"
-      ],
-      "reason": "Frontend contains 70 modules with elevated risk."
-    },
-    {
-      "cluster": "Authentication",
-      "level": "HIGH",
-      "files": [
-        "app/api/auth/login/route.ts",
-        "app/api/auth/logout/route.ts",
-        "app/api/auth/register/route.ts"
-      ],
-      "reason": "Authentication controls access to the entire application. Bugs here cause security breaches."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/models/[slug]",
-      "level": "HIGH",
-      "files": [
-        "app/(public)/models/[slug]/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/models",
-      "level": "HIGH",
-      "files": [
+// … lines 325–353
         "app/(public)/models/loading.tsx"
       ],
       "reason": "Unclassified: app/(public)/models contains 1 modules with elevated risk."
@@ -4043,69 +3973,19 @@ export function Footer() {
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
     {
-      "cluster": "Cache (logger)",
-      "level": "HIGH",
-      "files": [
-        "lib/cache/logger.ts",
-        "lib/cache/keys.ts"
-      ],
-      "reason": "Cache (logger) contains 10 modules with elevated risk. Most-connected file: logger.ts (6 importers)."
-    },
-    {
-      "cluster": "Queries (keys)",
-      "level": "HIGH",
-      "files": [
-        "lib/queries/keys.ts"
-      ],
-      "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
-    },
-    {
       "cluster": "Test (env)",
       "level": "HIGH",
       "files": [
         "test/env.ts"
       ],
-      "reason": "Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers)."
+      "reason": "Test (env) contains 18 modules with elevated risk. Most-connected file: env.ts (13 importers)."
     },
     {
-      "cluster": "Unclassified: .tokencap/constitution",
-      "level": "MEDIUM",
+      "cluster": "Cache (logger)",
+      "level": "HIGH",
       "files": [
-        ".tokencap/constitution/api-contracts.yaml",
-        ".tokencap/constitution/constitution.yaml"
-      ],
-      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
-    }
-  ],
-  "reviewGroups": [
-    {
-      "name": "Frontend Review Group",
-      "files": [
-        "app/(public)/categories/[slug]/page.tsx",
-        "app/(public)/categories/page.tsx",
-        "app/(public)/celebrities/page.tsx",
-/* ↑ block repeated 3× (9 lines folded to 3) */
-        "app/(public)/models/[slug]/page.tsx"
-      ],
-      "reason": "Shared dependency chain (70 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Authentication Review Group",
-      "files": [
-        "app/(public)/login/page.tsx",
-        "app/api/auth/login/route.ts",
-/* ↑ block repeated 3× (6 lines folded to 2) */
-        "lib/auth-admin.ts"
-      ],
-      "reason": "Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Unclassified: app/(public)/models/[slug] Review Group",
-      "files": [
-        "app/(public)/models/[slug]/loading.tsx"
-      ],
+        "lib/cache/logger.ts",
+// … lines 406–434
       "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
@@ -4124,33 +4004,9 @@ export function Footer() {
         "app/api/admin/celebrities/route.ts",
         "app/api/admin/creators/[id]/route.ts",
 /* ↑ block repeated 3× (9 lines folded to 3) */
-        "app/api/cron/sync-pornhub-ranks/route.ts"
+        "app/api/contact/route.ts"
       ],
-      "reason": "Shared dependency chain (21 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Cache (logger) Review Group",
-      "files": [
-        "lib/cache/logger.ts",
-        "lib/cache/keys.ts",
-        "lib/cache/redis.ts",
-/* ↑ block repeated 3× (9 lines folded to 3) */
-        "lib/cache/invalidate.ts"
-      ],
-      "reason": "Shared dependency chain (10 files). Central file: logger.ts with 6 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Queries (keys) Review Group",
-      "files": [
-        "lib/queries/keys.ts",
-        "lib/queries/categories.ts",
-/* ↑ block repeated 3× (6 lines folded to 2) */
-        "lib/queries/recommendations.ts",
-        "lib/queries/index.ts"
-      ],
-      "reason": "Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (23 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -4158,47 +4014,16 @@ export function Footer() {
       "files": [
         "test/env.ts",
         "test/fake-redis.ts",
-        "test/admin-invalidation-wiring.test.ts",
-/* ↑ block repeated 3× (9 lines folded to 3) */
-        "test/redis-failure-observability.test.ts"
-      ],
-      "reason": "Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    }
-  ],
-  "recentChanges": {
-    "branch": "main",
-    "filesChanged": 31,
-    "riskLevel": "CRITICAL",
-    "featuresAdded": [
-      "Authentication System: Constitution 2026 10 10",
-      "Application Logic: .Cursor"
-    ],
-    "featuresModified": [
-      "Authentication System",
-      "Authentication System: Brain",
-      "Authentication System",
-/* ↑ block repeated 3× (9 lines folded to 3) */
-      "Frontend Layer: Components"
-    ]
-  },
-  "rules": [
-    "Business logic belongs in services",
-    "Data models are defined in models/ — do not write SQL/ORM queries elsewhere",
-    "Custom React hooks live in hooks/ — prefix with 'use'",
-/* ↑ block repeated 3× (9 lines folded to 3) */
-    "E2E tests use Playwright — live in e2e/ or playwright/ directory",
-    "Use TypeScript strictly — avoid `any` types",
-    "Write tests for all service-layer functions"
-  ]
-}
+        "components/favorite-count-badge.tsx",
+
+/* …316 lines not shown — file has no detected definitions; ask for full content if needed. */
 ```
 
 ### .tokencap/constitution/constitution.md
 
 | Field | Value |
 | --- | --- |
-| Bytes | 20002 |
+| Bytes | 21543 |
 | Score | 119 |
 | Why | changed |
 | Status | Truncated (budget limit) |
@@ -4208,7 +4033,7 @@ export function Footer() {
 // … lines 1–29
 # Repository Constitution — my-project
 
-> Generated by TokenCap Constitution Engine v1.2 — 2026-10-10
+> Generated by TokenCap Constitution Engine v1.2 — 2026-10-23
 > ⬡ Every AI coding agent reads this before editing.
 
 ---
@@ -4226,25 +4051,16 @@ export function Footer() {
 
 ---
 
-## Rules (37 total)
+## Rules (40 total)
 
 ### Schema (3)
 
-#### 🔒 CONST-SCHEMA-002
+#### 🔒 CONST-SCHEMA-003
 
 **public(image_id, tag_id) primary key must not change type or be removed.**
 
 | Field | Value |
-// … lines 117–145
-#### 🟠 CONST-SEC-002
-
-**Rate limiting must not be removed from public endpoints.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | Security |
-| Source | heuristic |
+// … lines 126–154
 | Confidence | ████████░░ 82% |
 | Manual | No |
 
@@ -4252,9 +4068,9 @@ export function Footer() {
 
 **What breaks:** Brute-force login attacks. API abuse. Service degradation under load.
 
-**Derived from:** `app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`, `app/api/feedback/route.ts`, `lib/cache/index.ts`
+**Derived from:** `app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`, `app/api/contact/route.ts`, `app/api/feedback/route.ts`
 
-### Compliance (2)
+### Compliance (3)
 
 #### 🔴 CONST-COMP-001
 
@@ -4265,7 +4081,16 @@ export function Footer() {
 | Severity | `CRITICAL` |
 | Category | Compliance |
 | Source | heuristic |
-// … lines 233–261
+| Confidence | █████████░ 90% |
+| Manual | No |
+
+**Why:** PCI-DSS requires that all payment card data handling meets security standards. Any change to payment flows must be reviewed.
+
+**What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
+
+**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/leaderboard/page.tsx`
+
+// … lines 251–279
 **Derived from:** `app/api/admin/celebrities/route.ts`
 
 #### 🟠 CONST-API-002
@@ -4295,16 +4120,7 @@ export function Footer() {
 | Severity | `HIGH` |
 | Category | API |
 | Source | nextjs |
-// … lines 349–377
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+// … lines 376–404
 
 **Derived from:** `app/api/admin/models/[id]/route.ts`
 
@@ -4325,12 +4141,21 @@ export function Footer() {
 **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
 **Derived from:** `app/api/admin/upload/route.ts`
-// … lines 465–493
+
+#### 🟠 CONST-API-010
+
+**/api/auth/login public response structure must remain backward compatible.**
+
+| Field | Value |
+|---|---|
+| Severity | `HIGH` |
+| Category | API |
+// … lines 501–529
 **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
 **Derived from:** `app/api/events/route.ts`
 
-#### 🟠 CONST-API-015
+#### 🟠 CONST-API-016
 
 **/api/feedback public response structure must remain backward compatible.**
 
@@ -4348,29 +4173,20 @@ export function Footer() {
 
 **Derived from:** `app/api/feedback/route.ts`
 
-#### 🟠 CONST-API-016
+#### 🟠 CONST-API-017
 
 **/api/health public response structure must remain backward compatible.**
 
 | Field | Value |
 |---|---|
 | Severity | `HIGH` |
-// … lines 581–609
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
+// … lines 626–654
 
 **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
 **Derived from:** `app/api/recommendations/route.ts`
 
-#### 🟠 CONST-API-022
+#### 🟠 CONST-API-023
 
 **/api/search/suggestions public response structure must remain backward compatible.**
 
@@ -4386,14 +4202,23 @@ export function Footer() {
 
 **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
-/* …523 lines not shown — file has no detected definitions; ask for full content if needed. */
+**Derived from:** `app/api/search/suggestions/route.ts`
+
+#### 🟠 CONST-API-024
+
+**/api/upload public response structure must remain backward compatible.**
+
+| Field | Value |
+|---|---|
+
+/* …577 lines not shown — file has no detected definitions; ask for full content if needed. */
 ```
 
 ### .tokencap/constitution/constitution.yaml
 
 | Field | Value |
 | --- | --- |
-| Bytes | 20638 |
+| Bytes | 22233 |
 | Score | 119 |
 | Why | changed |
 | Status | Truncated (budget limit) |
@@ -4402,13 +4227,13 @@ export function Footer() {
 ```yaml
 // … lines 1–29
 # TokenCap Constitution Engine
-# Generated: 2026-10-10T16:05:34.943Z
+# Generated: 2026-10-23T13:40:37.183Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-10-10T16:05:34.943Z"
-  rule_count: 37
+  generated_at: "2026-10-23T13:40:37.183Z"
+  rule_count: 40
 
   score:
     total:            96
@@ -4419,7 +4244,7 @@ constitution:
     compliance:       100
 
   rules:
-    - id: "CONST-SCHEMA-002"
+    - id: "CONST-SCHEMA-003"
       category: "Schema"
       severity: "IMMUTABLE"
       confidence: 0.95
@@ -4430,15 +4255,7 @@ constitution:
       reason: |-
         SQL PRIMARY KEY. Changing it requires full table migration and breaks all foreign keys.
       what_breaks: |-
-// … lines 96–124
-
-    - id: "CONST-FLOW-001"
-      category: "CriticalFlow"
-      severity: "CRITICAL"
-      confidence: 0.95
-      source: "heuristic"
-      manual: false
-      description: |-
+// … lines 104–132
         Authentication Flow is repository-critical and must remain intact end-to-end.
       reason: |-
         Every protected page and authenticated feature depends on this flow working correctly.
@@ -4460,23 +4277,15 @@ constitution:
       description: |-
         User Registration Flow must remain functional. New users must be able to create accounts.
       reason: |-
-// … lines 191–219
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/admin/creators/[id]/route.ts"
-
-    - id: "CONST-API-005"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/admin/indexnow public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
+        Registration is the entry point for all new users. Breaking it stops user growth.
       what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
+        New users cannot create accounts. User acquisition blocked.
+      derived_from:
+        - "app/(public)/register/page.tsx"
+        - "app/api/auth/register/route.ts"
+      relationships:
+        - "dependsOn:CONST-SEC-001"
+// … lines 207–235
       derived_from:
         - "app/api/admin/indexnow/route.ts"
 
@@ -4490,54 +4299,53 @@ constitution:
         /api/admin/models public response structure must remain backward compatible.
       reason: |-
         Public API endpoints form the contract between this service and its consumers.
-// … lines 286–314
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/auth/logout public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
       what_breaks: |-
         External integrations, mobile apps, or SDKs break if response shape changes.
       derived_from:
-        - "app/api/auth/logout/route.ts"
+        - "app/api/admin/models/route.ts"
 
-    - id: "CONST-API-012"
+    - id: "CONST-API-007"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
       source: "nextjs"
       manual: false
       description: |-
-        /api/auth/register public response structure must remain backward compatible.
+        /api/admin/models/sync-ranks public response structure must remain backward compatible.
       reason: |-
         Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+// … lines 310–338
       what_breaks: |-
         External integrations, mobile apps, or SDKs break if response shape changes.
       derived_from:
         - "app/api/auth/register/route.ts"
 
-// … lines 381–409
-      description: |-
-        /api/images/related public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/images/related/route.ts"
-
-    - id: "CONST-API-018"
+    - id: "CONST-API-013"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
       source: "nextjs"
       manual: false
       description: |-
-        /api/images public response structure must remain backward compatible.
+        /api/contact public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/contact/route.ts"
+
+    - id: "CONST-API-014"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/cron/sync-pornhub-ranks public response structure must remain backward compatible.
+      reason: |-
+// … lines 413–441
       reason: |-
         Public API endpoints form the contract between this service and its consumers.
       what_breaks: |-
@@ -4545,30 +4353,37 @@ constitution:
       derived_from:
         - "app/api/images/route.ts"
 
-    - id: "CONST-API-019"
+    - id: "CONST-API-020"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
       source: "nextjs"
-// … lines 476–504
-        Data integrity violations. Duplicate values allowed.
-      derived_from:
-        - "scripts/migrations/recommendation-migration.sql"
-
-    - id: "CONST-SCHEMA-003"
-      category: "Schema"
-      severity: "HIGH"
-      confidence: 0.85
-      source: "sql"
       manual: false
       description: |-
-        UNIQUE constraint on (user_id, image_id) must not be removed without data audit.
+        /api/models public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/models/route.ts"
+
+    - id: "CONST-API-021"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+// … lines 516–544
+      description: |-
+        UNIQUE constraint on (user_id, event_key) must not be removed without data audit.
       reason: |-
         SQL UNIQUE constraint prevents duplicate values in these columns.
       what_breaks: |-
         Data integrity violations. Duplicate values allowed.
       derived_from:
-        - "scripts/migrations/supabase-schema.sql"
+        - "scripts/migrations/recommendation-migration.sql"
 
     - id: "CONST-ARCH-001"
       category: "Architecture"
@@ -4580,15 +4395,25 @@ constitution:
         Services cannot import UI components.
       reason: |-
         Importing UI components into services couples server-side logic to browser rendering. This breaks SSR, testability, and separation of concerns.
+      what_breaks: |-
+        Server-side services gain browser-only dependencies. Unit tests for services fail. SSR breaks.
 
-/* …401 lines not shown — file has no detected definitions; ask for full content if needed. */
+    - id: "CONST-ARCH-002"
+      category: "Architecture"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "heuristic"
+      manual: false
+      description: |-
+
+/* …446 lines not shown — file has no detected definitions; ask for full content if needed. */
 ```
 
 ### .tokencap/graph/summary.md
 
 | Field | Value |
 | --- | --- |
-| Bytes | 14727 |
+| Bytes | 17539 |
 | Score | 119 |
 | Why | changed |
 | Status | Truncated (budget limit) |
@@ -4598,7 +4423,7 @@ constitution:
 // … lines 1–29
 # TokenCap Project Graph
 
-Generated: 10/10/2026, 9:35:33 PM
+Generated: 10/23/2026, 7:10:32 PM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -4606,11 +4431,8 @@ Generated: 10/10/2026, 9:35:33 PM
 
 ## Changed Files
 
-- .tokencap/constitution/constitution.yaml
-- app/(public)/page.tsx
-- app/layout.tsx
-- components/explore-app.tsx
-- components/footer.tsx
+- app/(public)/profile/page.tsx
+- components/profile-view.tsx
 
 ## File Relationships
 
@@ -4625,21 +4447,10 @@ lib/cache/http.ts
 lib/cache/index.ts
 → lib/cache/keys.ts
 → lib/cache/logger.ts
-// … lines 80–108
-lib/queries/search.ts
-→ lib/queries/keys.ts
-
-scripts/sync-pornhub-ranks.ts
-→ lib/services/pornhub-rank-sync.ts
-
-test/admin-invalidation-wiring.test.ts
-→ test/env.ts
-
-test/cache-invalidation.test.ts
-→ test/env.ts
-
-test/cache-keys.test.ts
-→ test/env.ts
+→ lib/cache/policy.ts
+→ lib/cache/redis.ts
+→ lib/cache/store.ts
+// … lines 94–122
 
 test/cache-policy.test.ts
 → test/env.ts
@@ -4648,17 +4459,50 @@ test/cache-store.test.ts
 → test/env.ts
 → test/fake-redis.ts
 
+test/comment-actions.test.ts
+→ test/env.ts
+→ lib/actions/comment-actions.ts
+
+test/gallery-sort-randomization.test.ts
+→ lib/utils.ts
+→ components/explore-app.tsx
+
 test/guest-viewer-modal.test.ts
 → lib/recommendation/guest-profile.ts
 
-test/rate-limit-and-counters.test.ts
-→ test/env.ts
+test/lcp-image-optimization.test.ts
+→ components/ui/cld-image.tsx
 
-test/react-query.test.ts
-// … lines 159–187
+test/leaderboard.test.ts
+→ lib/reputation.ts
+
+test/likes-dislikes-views.test.ts
+→ test/env.ts
+→ lib/hooks/use-image-reactions.ts
+→ components/favorite-count-badge.tsx
+// … lines 187–215
+- app/(public)/privacy/page.tsx — route
+- app/(public)/profile/page.tsx — route *(changed)*
+- app/(public)/register/page.tsx — route
+- app/(public)/tags/[slug]/page.tsx — route
+- app/(public)/tags/page.tsx — route
+- app/(public)/terms/page.tsx — route
+- app/(public)/upload/page.tsx — route
+- app/(public)/user/[id]/page.tsx — route
+- app/(public)/videos/page.tsx — route
+- app/admin/bulk-upload/page.tsx — route
+- app/admin/categories/page.tsx — route
+- app/admin/celebrities/page.tsx — route
+- app/admin/creators/page.tsx — route
+- app/admin/images/page.tsx — route
+- app/admin/layout.tsx — route
+- app/admin/page.tsx — route
+- app/admin/pornstars/page.tsx — route
+- app/admin/tags/page.tsx — route
 - app/admin/upload/page.tsx — route
+- app/auth/callback/route.ts — route
 - app/feed.xml/route.ts — route
-- app/layout.tsx — route *(changed)*
+- app/layout.tsx — route
 - app/sitemap-images.xml/route.ts — route
 - app/api/admin/celebrities/[id]/route.ts — api
 - app/api/admin/celebrities/route.ts — api
@@ -4666,30 +4510,29 @@ test/react-query.test.ts
 - app/api/admin/creators/route.ts — api
 - app/api/admin/indexnow/route.ts — api
 - app/api/admin/upload/route.ts — api
-- app/api/auth/login/route.ts — api
-- app/api/auth/logout/route.ts — api
-- app/api/auth/register/route.ts — api
-- app/api/cron/sync-pornhub-ranks/route.ts — api
-- app/api/events/route.ts — api
-- app/api/feedback/route.ts — api
-- app/api/health/route.ts — api
-- app/api/images/related/route.ts — api
-- app/api/images/route.ts — api
-- app/api/recommendations/route.ts — api
-- app/api/search/suggestions/route.ts — api
-- app/(public)/categories/[slug]/loading.tsx — component
-- app/(public)/categories/loading.tsx — component
-- app/(public)/celebrity/[slug]/loading.tsx — component
-- app/(public)/celebrity/loading.tsx — component
-- app/(public)/creator/[slug]/loading.tsx — component
-- app/(public)/creator/loading.tsx — component
-- app/(public)/favorites/loading.tsx — component
-- app/(public)/loading.tsx — component
-// … lines 238–266
+// … lines 280–308
+- components/model-gallery.tsx — component
+- components/model-grid.tsx — component
+- components/model-management.tsx — component
+- components/model-selector.tsx — component
+- components/model-similar-nav.tsx — component
+- components/photo-engagement-bar.tsx — component
+- components/photo-share-button.tsx — component
+- components/pinch-zoom-image.tsx — component
+- components/profile-about-card.tsx — component
+- components/profile-view.tsx — component *(changed)*
+- components/providers/query-provider.tsx — component
+- components/seo/breadcrumbs.tsx — component
+- components/seo/faq-section.tsx — component
+- components/seo/indexnow-admin-card.tsx — component
+- components/seo/json-ld.tsx — component
+- components/sidebar.tsx — component
 - components/tag-combobox.tsx — component
 - components/ui/button.tsx — component
 - components/ui/cld-image.tsx — component
 - components/user-icon.tsx — component
+- components/user-rank-badge.tsx — component
+- components/user-upload-modal.tsx — component
 - lib/services/pornhub-rank-sync.ts — service
 - lib/services/search-personalization.ts — service
 - lib/services/search-ranking.ts — service
@@ -4697,25 +4540,24 @@ test/react-query.test.ts
 - app/(public)/models/[slug]/page.tsx — database
 - app/(public)/models/loading.tsx — database
 - app/(public)/models/page.tsx — database
-- app/admin/models/page.tsx — database
-- app/api/admin/models/[id]/route.ts — database
-- app/api/admin/models/route.ts — database
-- app/api/admin/models/sync-ranks/route.ts — database
-- app/api/models/[slug]/route.ts — database
-- app/api/models/route.ts — database
-- next.config.mjs — config
-- postcss.config.mjs — config
+// … lines 373–401
+- app/api/auth/login/route.ts
+- app/api/auth/logout/route.ts
+- app/api/auth/register/route.ts
+- app/api/contact/route.ts
+- app/api/cron/sync-pornhub-ranks/route.ts
+- app/api/events/route.ts
+- app/api/feedback/route.ts
+- app/api/health/route.ts
+- app/api/images/related/route.ts
+- app/api/images/route.ts
+- app/api/recommendations/route.ts
+- app/api/search/suggestions/route.ts
+- app/api/upload/route.ts
 
-## All Scanned Files
+### 🧩 Component (73)
 
-Total: 206 JS/TS files scanned.
-
-### 🛣️ Route (29)
-
-- app/(public)/categories/[slug]/page.tsx
-- app/(public)/categories/page.tsx
-- app/(public)/celebrities/page.tsx
-// … lines 317–345
+- app/(public)/categories/[slug]/loading.tsx
 - app/(public)/categories/loading.tsx
 - app/(public)/celebrity/[slug]/loading.tsx
 - app/(public)/celebrity/loading.tsx
@@ -4728,24 +4570,21 @@ Total: 206 JS/TS files scanned.
 - app/(public)/tags/loading.tsx
 - app/not-found.tsx
 - components/add-celebrity-modal.tsx
-- components/add-creator-modal.tsx
-- components/add-model-modal.tsx
-- components/admin-categories.tsx
-- components/admin-images.tsx
-- components/admin-pornstar-rank-sync-card.tsx
-- components/admin-tags.tsx
-- components/age-gate.tsx
-- components/auth-form.tsx
-- components/bulk-uploader.tsx
-- components/celebrity-card.tsx
-- components/celebrity-form.tsx
-- components/celebrity-grid.tsx
-- components/celebrity-management.tsx
-- components/celebrity-selector.tsx
-- components/celebrity-similar-nav.tsx
-- components/cloudinary-uploader.tsx
-- components/creator-card.tsx
-// … lines 396–424
+// … lines 466–494
+- lib/services/search-personalization.ts
+- lib/services/search-ranking.ts
+
+### 🗄️ Database (10)
+
+- app/(public)/models/[slug]/loading.tsx
+- app/(public)/models/[slug]/page.tsx
+- app/(public)/models/loading.tsx
+- app/(public)/models/page.tsx
+- app/admin/models/page.tsx
+- app/api/admin/models/[id]/route.ts
+- app/api/admin/models/route.ts
+- app/api/admin/models/sync-ranks/route.ts
+- app/api/models/[slug]/route.ts
 - app/api/models/route.ts
 
 ### 🔧 Config (2)
@@ -4753,37 +4592,23 @@ Total: 206 JS/TS files scanned.
 - next.config.mjs
 - postcss.config.mjs
 
-### 📄 Unknown (69)
+### 📄 Unknown (74)
 
 - .github/workflows/sync-pornhub-ranks.yml
 - .tokencap/constitution/api-contracts.yaml
-- .tokencap/constitution/constitution.yaml *(changed)*
+- .tokencap/constitution/constitution.yaml
 - .tokencap/constitution/schema-invariants.yaml
 - app/manifest.ts
 - app/robots.ts
-- app/sitemap.ts
-- lib/actions/auth-actions.ts
-- lib/actions/image-actions.ts
-- lib/actions/model-actions.ts
-- lib/actions/taxonomy-actions.ts
-- lib/admin-guard.ts
-- lib/auth-admin.ts
-- lib/cache/counters.ts
-- lib/cache/http.ts
-- lib/cache/index.ts
-- lib/cache/invalidate.ts
-- lib/cache/keys.ts
-- lib/cache/logger.ts
-- lib/cache/policy.ts
 
-/* …300 lines not shown — file has no detected definitions; ask for full content if needed. */
+/* …389 lines not shown — file has no detected definitions; ask for full content if needed. */
 ```
 
-### .tokencap/constitution/constitution-history/constitution-2026-10-10.json
+### .tokencap/constitution/constitution-history/constitution-2026-10-23.json
 
 | Field | Value |
 | --- | --- |
-| Bytes | 26459 |
+| Bytes | 28541 |
 | Score | 118 |
 | Why | changed |
 | Status | Truncated (budget limit) |
@@ -4793,7 +4618,7 @@ Total: 206 JS/TS files scanned.
 // … lines 1–29
 {
   "version": "1.2",
-  "generatedAt": "2026-10-10T16:05:34.943Z",
+  "generatedAt": "2026-10-23T13:40:37.183Z",
   "rules": [
     {
       "id": "CONST-API-001",
@@ -4820,15 +4645,7 @@ Total: 206 JS/TS files scanned.
         "Do not remove or rename fields from the response of /api/admin/celebrities/[id]."
       ],
       "derivedFrom": [
-// … lines 96–124
-      "id": "CONST-API-007",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "nextjs",
-/* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
-        "Do not remove or rename fields from the response of /api/admin/models/sync-ranks."
-      ],
+// … lines 104–132
       "derivedFrom": [
         "app/api/admin/models/sync-ranks/route.ts"
       ],
@@ -4850,8 +4667,15 @@ Total: 206 JS/TS files scanned.
       "relationships": [],
       "manual": false
     },
-// … lines 191–219
+    {
+      "id": "CONST-API-009",
+/* ↑ block repeated 3× (3 lines folded to 1) */
+      "confidence": 0.72,
+      "source": "nextjs",
+/* ↑ block repeated 4× (4 lines folded to 1) */
       "examples": [
+        "Do not remove or rename fields from the response of /api/admin/upload."
+// … lines 207–235
         "Do not remove or rename fields from the response of /api/cron/sync-pornhub-ranks."
       ],
       "derivedFrom": [
@@ -4861,7 +4685,7 @@ Total: 206 JS/TS files scanned.
       "manual": false
     },
     {
-      "id": "CONST-API-014",
+      "id": "CONST-API-015",
 /* ↑ block repeated 3× (3 lines folded to 1) */
       "confidence": 0.72,
       "source": "nextjs",
@@ -4876,20 +4700,12 @@ Total: 206 JS/TS files scanned.
       "manual": false
     },
     {
-      "id": "CONST-API-015",
+      "id": "CONST-API-016",
 /* ↑ block repeated 3× (3 lines folded to 1) */
       "confidence": 0.72,
       "source": "nextjs",
-// … lines 286–314
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-020",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.72,
-      "source": "nextjs",
+/* ↑ block repeated 4× (4 lines folded to 1) */
+// … lines 310–338
 /* ↑ block repeated 4× (4 lines folded to 1) */
       "examples": [
         "Do not remove or rename fields from the response of /api/models/[slug]."
@@ -4901,7 +4717,7 @@ Total: 206 JS/TS files scanned.
       "manual": false
     },
     {
-      "id": "CONST-API-021",
+      "id": "CONST-API-022",
 /* ↑ block repeated 3× (3 lines folded to 1) */
       "confidence": 0.72,
       "source": "nextjs",
@@ -4910,9 +4726,16 @@ Total: 206 JS/TS files scanned.
         "Do not remove or rename fields from the response of /api/recommendations."
       ],
       "derivedFrom": [
-// … lines 381–409
-      "id": "CONST-ARCH-001",
+        "app/api/recommendations/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-023",
 /* ↑ block repeated 3× (3 lines folded to 1) */
+      "confidence": 0.72,
+// … lines 413–441
       "confidence": 0.72,
       "source": "heuristic",
 /* ↑ block repeated 4× (4 lines folded to 1) */
@@ -4940,17 +4763,9 @@ Total: 206 JS/TS files scanned.
       "id": "CONST-ARCH-003",
 /* ↑ block repeated 3× (3 lines folded to 1) */
       "confidence": 0.72,
-// … lines 476–504
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-SEC-003",
-/* ↑ block repeated 3× (3 lines folded to 1) */
-      "confidence": 0.99,
       "source": "heuristic",
 /* ↑ block repeated 4× (4 lines folded to 1) */
-      "examples": [
+// … lines 516–544
         "Ensure .env is in .gitignore.",
         "Use a secrets manager for production."
       ],
@@ -4970,8 +4785,18 @@ Total: 206 JS/TS files scanned.
         "Always review PCI-related code before merging.",
         "Found in: .tokencap/constitution/compliance-rules.md, .tokencap/constitution/constitution.md"
       ],
+      "derivedFrom": [
+        ".tokencap/constitution/compliance-rules.md",
+/* ↑ block repeated 3× (3 lines folded to 1) */
+        "app/(public)/leaderboard/page.tsx"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-COMP-002",
 
-/* …399 lines not shown — file has no detected definitions; ask for full content if needed. */
+/* …445 lines not shown — file has no detected definitions; ask for full content if needed. */
 ```
 
 ### .context/decisions/README.md
@@ -5003,7 +4828,7 @@ Keep entries to **2–3 concise lines** to keep context lean and actionable:
 
 | Field | Value |
 | --- | --- |
-| Bytes | 2012 |
+| Bytes | 2181 |
 | Score | 70 |
 | Why | project-metadata |
 | Status | Full content |
@@ -5055,7 +4880,16 @@ const nextConfig = {
     },
   },
   images: {
-    unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.supabase.co',
+      },
+    ],
   },
   async redirects() {
     return [
@@ -5189,141 +5023,6 @@ export default nextConfig
 }
 ```
 
-### .context/architecture.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 3051 |
-| Score | 35 |
-| Why | high-signal-doc |
-| Status | Full content |
-
-
-```markdown
-# Architecture Overview
-
-## 1. High-Level Architecture
-This application (GoonerHub) is a high-performance media browsing and community platform built on the **Next.js 16 App Router** (React 19) runtime.
-
-```mermaid
-flowchart TD
-    Client["Client Browser (React 19 / Next.js SPA)"] --> Proxy["proxy.ts (Auth Refresh & Admin Route Guard)"]
-    
-    Proxy --> Handlers{"Handler Layer"}
-    
-    subgraph Handlers ["Application & API Layer"]
-        RouteHandlers["Route Handlers (app/api/*)"]
-        ServerActions["Server Actions (lib/actions/*)"]
-    end
-    
-    subgraph DataServices ["Data & Storage Layer"]
-        RedisCache[("Upstash Redis (Cache-Aside Layer)")]
-        Postgres[("Supabase PostgreSQL (Source of Truth)")]
-        Cloudinary[("Cloudinary (Media CDN & Image Storage)")]
-    end
-    
-    RouteHandlers --> RedisCache
-    RouteHandlers --> Postgres
-    RouteHandlers --> Cloudinary
-    
-    ServerActions --> Postgres
-    ServerActions --> Cloudinary
-    ServerActions --> RedisCache
-```
-
----
-
-## 2. Core Infrastructure Components
-
-| Layer | Technology | Primary Responsibility |
-| :--- | :--- | :--- |
-| **Frontend UI** | Next.js 16, React 19, Tailwind CSS v4, Base UI / Radix | Responsive media grid, virtualized feeds, infinite scroll, client caching |
-| **App Routing & Gateway** | `proxy.ts` | Session refreshing, route protection, admin RBAC validation |
-| **Data Storage / Auth** | Supabase (PostgreSQL 15+, Auth, Realtime) | Relational source of truth, RLS security policies, stored procedures (RPC), triggers |
-| **Server-Side Cache** | Upstash Redis | Sub-millisecond cache-aside caching for public feeds, category listings, and ranking models |
-| **Media Pipeline & CDN** | Cloudinary & `next-cloudinary` | High-res image hosting, automated responsive delivery, WebP/AVIF transformations |
-
----
-
-## 3. Execution Patterns: Route Handlers vs. Server Actions
-
-| Pattern | Location | Protocol | Key Use Cases |
-| :--- | :--- | :--- | :--- |
-| **Route Handlers** | `app/api/*` | Standard REST HTTP | Public image feeds (`/api/images`), search suggestions, bulk uploads (supporting progress bars), cron tasks |
-| **Server Actions** | `lib/actions/*` | RPC over POST | User profile mutations, auth actions, favorite toggles, single image uploads |
-
----
-
-## 4. Client Resolution & Isolation
-The application enforces strict separation of Supabase client contexts:
-
-1. **Public Client** (`lib/supabase/public.ts`):
-   - Uses Supabase `anon` key without session cookies.
-   - Used for deterministic, cache-friendly public feed queries where Row Level Security (RLS) ensures only `is_published = true` rows are returned.
-2. **Server/Session Client** (`lib/supabase/server.ts`):
-   - Reads request cookies via `cookies()` from `next/headers`.
-   - Used for authenticated user operations (favorites, ratings, profile updates).
-3. **Admin Client** (`lib/supabase/admin.ts`):
-   - Uses `SUPABASE_SERVICE_ROLE_KEY`.
-   - Never exposed to the browser; bypasses RLS for administrative operations, data sync cron jobs, and bulk operations.
-```
-
-### .tokencap/constitution/architecture-laws.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1638 |
-| Score | 35 |
-| Why | high-signal-doc |
-| Status | Full content |
-
-
-```markdown
-# Architecture Laws
-
-> TokenCap Constitution Engine
-
-## 🟠 CONST-ARCH-001 — HIGH
-
-**Services cannot import UI components.**
-
-> **Why:** Importing UI components into services couples server-side logic to browser rendering. This breaks SSR, testability, and separation of concerns.
-
-> **What breaks:** Server-side services gain browser-only dependencies. Unit tests for services fail. SSR breaks.
-
-## 🟠 CONST-ARCH-002 — HIGH
-
-**Controllers cannot access the database directly.**
-
-> **Why:** Direct DB access in controllers bypasses the service layer. This breaks the layered architecture and makes logic untestable.
-
-> **What breaks:** Business logic leaks into controllers. Database coupling makes refactoring expensive.
-
-## 🟠 CONST-ARCH-003 — HIGH
-
-**Route handlers cannot access the database directly.**
-
-> **Why:** Routes should delegate to services/controllers, not query the database themselves.
-
-> **What breaks:** Business logic scattered across route files. Impossible to test in isolation.
-
-## 🟠 CONST-ARCH-004 — HIGH
-
-**UI components cannot import server-only modules.**
-
-> **Why:** Server-only modules may contain secrets or Node.js-only APIs that crash in the browser.
-
-> **What breaks:** Build errors in browser environments. Potential secret exposure.
-
-## 🟠 CONST-ARCH-005 — HIGH
-
-**High-impact clusters (Other, Database, Frontend) must not gain new circular dependencies.**
-
-> **Why:** High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.
-
-> **What breaks:** Module resolution fails. Build tools (webpack, esbuild) may hang or produce incorrect output.
-```
-
 ### .vercel/README.txt
 
 | Field | Value |
@@ -5348,175 +5047,6 @@ No, you should not share the ".vercel" folder with anyone.
 Upon creation, it will be automatically added to your ".gitignore" file.
 ```
 
-### scripts/test-alt-text.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 5766 |
-| Score | 18 |
-| Why | test |
-| Status | Full content |
-
-
-```ts
-import { createClient } from '@supabase/supabase-js'
-import { chromium, devices } from 'playwright'
-import fs from 'fs'
-import path from 'path'
-
-function loadEnv() {
-  const envPath = path.resolve(process.cwd(), '.env.local')
-  if (fs.existsSync(envPath)) {
-    const lines = fs.readFileSync(envPath, 'utf8').split('\n')
-    for (const line of lines) {
-      const trimmed = line.trim()
-      if (!trimmed || trimmed.startsWith('#')) continue
-      const eqIdx = trimmed.indexOf('=')
-      if (eqIdx !== -1) {
-        const key = trimmed.slice(0, eqIdx).trim()
-        const val = trimmed.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '')
-        if (!process.env[key]) {
-          process.env[key] = val
-        }
-      }
-    }
-  }
-}
-
-loadEnv()
-
-async function run() {
-  console.log('=== Starting Alt Text SEO Ranking Test ===')
-
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
-  const supabase = createClient(supabaseUrl, serviceKey)
-
-  // 1. Fetch one published image to test
-  console.log('1. Fetching a published image from Supabase...')
-  const { data: testImage, error: fetchErr } = await supabase
-    .from('images')
-    .select('id, title, alt_text')
-    .eq('is_published', true)
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .single()
-
-  if (fetchErr || !testImage) {
-    throw new Error(`Failed to fetch test image: ${fetchErr?.message}`)
-  }
-
-  const originalAltText = testImage.alt_text
-  const testAltValue = 'Exclusive Sofia Ansari Burgundy Saree HD Photoshoot & Pose'
-  console.log(`Target image ID: ${testImage.id}`)
-  console.log(`Original alt_text: ${originalAltText}`)
-  console.log(`Setting temporary test alt_text: "${testAltValue}"...`)
-
-  // 2. Update alt_text in database
-  const { error: updateErr } = await supabase
-    .from('images')
-    .update({ alt_text: testAltValue })
-    .eq('id', testImage.id)
-
-  if (updateErr) {
-    throw new Error(`Failed to update alt_text: ${updateErr.message}`)
-  }
-  console.log('✓ Successfully updated alt_text in Supabase DB.')
-
-  // Verify direct readback from database
-  const { data: verifiedRow } = await supabase
-    .from('images')
-    .select('id, title, alt_text')
-    .eq('id', testImage.id)
-    .single()
-  console.log('✓ Verified DB row contains alt_text:', verifiedRow?.alt_text)
-
-  try {
-    // 3. Verify rendered HTML on photo detail page
-    console.log(`3. Verifying rendered HTML on http://localhost:3000/photo/${testImage.id} ...`)
-    const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-    const browser = await chromium.launch({
-      executablePath: fs.existsSync(edgePath) ? edgePath : undefined,
-      headless: true,
-    })
-
-    const context = await browser.newContext({
-      ...devices['iPhone 14'],
-      hasTouch: true,
-      isMobile: true,
-    })
-
-    await context.addCookies([
-      { name: 'age_verified', value: 'true', url: 'http://localhost:3000' },
-      { name: 'age_verified', value: 'true', domain: 'localhost', path: '/' },
-    ])
-
-    const page = await context.newPage()
-
-    try {
-      await page.goto(`http://localhost:3000/photo/${testImage.id}`, { waitUntil: 'domcontentloaded', timeout: 30000 })
-      await page.waitForTimeout(2000)
-
-      // Check if age verification button needs clicking
-      const enterBtn = page.locator('button:has-text("I am 18 or older"), button:has-text("Enter")')
-      if ((await enterBtn.count()) > 0 && (await enterBtn.first().isVisible())) {
-        await enterBtn.first().click()
-        await page.waitForTimeout(1000)
-      }
-
-      // Check the main image alt attribute
-      const mainImg = page.locator('main img').first()
-      const mainImgAlt = await mainImg.getAttribute('alt')
-      console.log(`Rendered <img> alt attribute: "${mainImgAlt}"`)
-      if (mainImgAlt !== testAltValue) {
-        throw new Error(`Expected img alt to be "${testAltValue}", but got "${mainImgAlt}"`)
-      }
-      console.log('✓ Main photo page renders custom SEO Alt Text in <img> alt attribute!')
-
-      // Check JsonLd structured data
-      const jsonLdScripts = await page.locator('script[type="application/ld+json"]').allInnerTexts()
-      let foundInJsonLd = false
-      for (const text of jsonLdScripts) {
-        if (text.includes(testAltValue)) {
-          foundInJsonLd = true
-          break
-        }
-      }
-      if (!foundInJsonLd) {
-        throw new Error('Could not find custom alt_text inside JSON-LD structured data')
-      }
-      console.log('✓ JSON-LD Schema (ImageObject) includes custom SEO Alt Text!')
-
-      const screenshotsDir = path.join(process.cwd(), 'test-screenshots')
-      if (!fs.existsSync(screenshotsDir)) fs.mkdirSync(screenshotsDir, { recursive: true })
-      await page.screenshot({ path: path.join(screenshotsDir, 'alt-text-verification.png') })
-      console.log('✓ Saved verification screenshot to test-screenshots/alt-text-verification.png')
-
-    } finally {
-      await browser.close()
-    }
-
-  } finally {
-    // Revert the test image back to its original alt_text
-    console.log('4. Reverting test image alt_text...')
-    await supabase
-      .from('images')
-      .update({ alt_text: originalAltText })
-      .eq('id', testImage.id)
-    console.log('✓ Reverted test image alt_text cleanly.')
-  }
-
-  console.log('\n=============================================')
-  console.log('ALL ALT TEXT SEO TESTS PASSED SUCCESSFULLY! ✓')
-  console.log('=============================================')
-}
-
-run().catch((err) => {
-  console.error('Test execution failed:', err)
-  process.exit(1)
-})
-```
-
 ### scripts/test-tools/search-logic-test.mjs
 
 | Field | Value |
@@ -5529,6 +5059,55 @@ run().catch((err) => {
 
 ```mjs
 
+```
+
+### .cursor/mcp.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 220 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{
+  "mcpServers": {
+    "sitecritic": {
+      "url": "https://www.sitecritic.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer [REDACTED:KEY]"
+      }
+    }
+  }
+}
+```
+
+### .tokencap/agent/detail/index.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 463 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# TokenCap Detail Index
+
+Read only the document relevant to the current task.
+
+- `../agent-pack.md`: complete project intelligence
+- `../architecture.md`: architecture and dependency chains
+- `../rules.md`: conventions
+- `../review-rules.md`: review groups
+- `../risk-map.md`: risky areas
+- `../tech-stack.md`: detected technology
+- `../skills.md`: agent skills
+- `../ui-map.md`: compact screen and UI context
+- `../context-manifest.json`: machine-readable index
 ```
 
 ### .vercel/project.json

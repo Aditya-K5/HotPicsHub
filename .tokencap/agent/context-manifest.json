@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-10T16:06:42.788Z",
+  "generatedAt": "2026-10-23T13:43:58.018Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -12,16 +12,20 @@
     "frontend",
     "authentication",
     "api",
+    "test-(env)",
     "cache-(logger)",
     "queries-(keys)",
-    "test-(env)",
+    "test-(reputation)",
     "database",
+    "components-(explore-app)",
+    "ui-(cld-image)",
+    "actions-(auth-actions)",
     "utilities",
     "config",
     "recommendation-(guest-profile)",
     "services-(pornhub-rank-sync)",
-    "services",
-    "testing"
+    "testing",
+    "services"
   ],
   "criticalFiles": [
     "test/env.ts",
@@ -57,15 +61,15 @@
       "level": "HIGH"
     },
     {
+      "cluster": "test-(env)",
+      "level": "HIGH"
+    },
+    {
       "cluster": "cache-(logger)",
       "level": "HIGH"
     },
     {
       "cluster": "queries-(keys)",
-      "level": "HIGH"
-    },
-    {
-      "cluster": "test-(env)",
       "level": "HIGH"
     }
   ],
@@ -91,16 +95,16 @@
       "fileCount": 10
     },
     {
+      "name": "Test (env) Review Group",
+      "fileCount": 11
+    },
+    {
       "name": "Cache (logger) Review Group",
       "fileCount": 10
     },
     {
       "name": "Queries (keys) Review Group",
       "fileCount": 8
-    },
-    {
-      "name": "Test (env) Review Group",
-      "fileCount": 10
     }
   ],
   "allowedContext": {
@@ -112,23 +116,33 @@
       "scripts/**"
     ],
     "frontend": [
+      "app/(public)/2257/page*",
       "app/(public)/categories/[slug]/page*",
       "app/(public)/categories/page*",
       "app/(public)/celebrities/page*",
       "app/(public)/celebrity/[slug]/page*",
       "app/(public)/celebrity/page*",
+      "app/(public)/contact/page*",
       "app/(public)/creator/[slug]/page*",
       "app/(public)/creator/page*",
       "app/(public)/creators/page*",
+      "app/(public)/dmca/page*",
       "app/(public)/favorites/page*",
+      "app/(public)/leaderboard/page*",
       "app/(public)/models/[slug]/page*",
       "app/(public)/models/page*",
       "app/(public)/page*",
       "app/(public)/photo/[id]/page*",
       "app/(public)/pornstar/page*",
+      "app/(public)/privacy/page*",
+      "app/(public)/profile/page*",
       "app/(public)/register/page*",
       "app/(public)/tags/[slug]/page*",
       "app/(public)/tags/page*",
+      "app/(public)/terms/page*",
+      "app/(public)/upload/page*",
+      "app/(public)/user/[id]/page*",
+      "app/(public)/videos/page*",
       "app/admin/**",
       "app/layout*",
       "components/**"
@@ -138,8 +152,8 @@
       "app/api/auth/login/route*",
       "app/api/auth/logout/route*",
       "app/api/auth/register/route*",
+      "app/auth/callback/route*",
       "components/auth-form*",
-      "lib/actions/auth-actions*",
       "lib/auth-admin*"
     ],
     "api": [
@@ -152,6 +166,7 @@
       "app/api/admin/models/route*",
       "app/api/admin/models/sync-ranks/route*",
       "app/api/admin/upload/route*",
+      "app/api/contact/route*",
       "app/api/cron/sync-pornhub-ranks/route*",
       "app/api/events/route*",
       "app/api/feedback/route*",
@@ -162,8 +177,15 @@
       "app/api/models/route*",
       "app/api/recommendations/route*",
       "app/api/search/suggestions/route*",
+      "app/api/upload/route*",
       "app/feed.xml/route*",
       "app/sitemap-images.xml/route*"
+    ],
+    "test-env": [
+      "components/favorite-count-badge*",
+      "lib/actions/**",
+      "lib/hooks/use-image-reactions*",
+      "test/**"
     ],
     "cache-logger": [
       "lib/cache/**"
@@ -171,7 +193,8 @@
     "queries-keys": [
       "lib/queries/**"
     ],
-    "test-env": [
+    "test-reputation": [
+      "lib/reputation*",
       "test/**"
     ],
     "database": [
@@ -179,6 +202,19 @@
       "components/**",
       "lib/actions/model-actions*",
       "scripts/test-tools/recommendation-sql-test*"
+    ],
+    "components-explore-app": [
+      "components/explore-app*",
+      "lib/utils*",
+      "test/gallery-sort-randomization.test*"
+    ],
+    "ui-cld-image": [
+      "components/ui/cld-image*",
+      "test/lcp-image-optimization.test*"
+    ],
+    "actions-auth-actions": [
+      "lib/actions/auth-actions*",
+      "test/auth-flow.test*"
     ],
     "utilities": [
       "lib/**"
@@ -197,11 +233,12 @@
       "lib/services/pornhub-rank-sync*",
       "scripts/sync-pornhub-ranks*"
     ],
+    "testing": [
+      "scratch/test-mobile-ux*",
+      "scripts/**"
+    ],
     "services": [
       "scripts/generate-favicons*"
-    ],
-    "testing": [
-      "scripts/**"
     ]
   },
   "recommendedReads": {
@@ -235,6 +272,12 @@
       "risk-map.md",
       "review-rules.md"
     ],
+    "test-(env)": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
     "cache-(logger)": [
       "architecture.md",
       "rules.md",
@@ -247,13 +290,7 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "test-(env)": [
-      "architecture.md",
-      "rules.md",
-      "risk-map.md",
-      "review-rules.md"
-    ],
-    "unclassified:-.tokencap/constitution": [
+    "test-(reputation)": [
       "architecture.md",
       "rules.md"
     ]

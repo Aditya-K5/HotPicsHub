@@ -10,7 +10,7 @@
 
 > **What breaks:** Users cannot log in. All authenticated features become unreachable. Sessions invalidated.
 
-*Files:* `app/(public)/login/page.tsx`, `app/api/auth/login/route.ts`, `app/api/auth/logout/route.ts`, `app/api/auth/register/route.ts`, `components/auth-form.tsx`
+*Files:* `app/(public)/login/page.tsx`, `app/api/auth/login/route.ts`, `app/api/auth/logout/route.ts`, `app/api/auth/register/route.ts`, `app/auth/callback/route.ts`
 
 ## 🔴 CONST-FLOW-002 — CRITICAL
 

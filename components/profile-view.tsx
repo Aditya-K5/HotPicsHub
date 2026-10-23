@@ -220,49 +220,21 @@ export function ProfileView({
                   className: 'h-10 rounded-xl bg-primary text-primary-foreground font-semibold px-5 flex-1 sm:flex-initial shadow-md flex items-center justify-center',
                 })}
               >
-                <Upload className="size-4 mr-2" /> Upload Photo
+                <Upload className="size-4 mr-2" /> Create
               </Link>
-              <form action={logout}>
-                <button
-                  type="submit"
-                  title="Log out"
-                  className="h-10 rounded-xl border border-border bg-card px-3.5 text-xs font-semibold text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 flex items-center justify-center gap-1.5"
-                >
-                  <LogOut className="size-3.5" />
-                  <span>Log out</span>
-                </button>
-              </form>
             </div>
           )}
 
         </div>
 
         {/* Aggregate Stats Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-border/60">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-8 pt-6 border-t border-border/60 max-w-md">
           <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl bg-muted/30 border border-border/40 text-center">
             <span className="text-xl sm:text-2xl font-black text-foreground">
               {profile.stats.totalUploads.toLocaleString()}
             </span>
             <span className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-0.5">
-              Uploads
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl bg-muted/30 border border-border/40 text-center">
-            <span className="text-xl sm:text-2xl font-black text-foreground">
-              {profile.stats.totalViews.toLocaleString()}
-            </span>
-            <span className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-0.5">
-              Views
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl bg-muted/30 border border-border/40 text-center">
-            <span className="text-xl sm:text-2xl font-black text-foreground">
-              {profile.stats.totalFavorites.toLocaleString()}
-            </span>
-            <span className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-0.5">
-              Likes
+              Posts
             </span>
           </div>
 
@@ -311,7 +283,7 @@ export function ProfileView({
             }`}
           >
             <Upload className="size-4" />
-            <span>My Uploads ({uploads.length})</span>
+            <span>My Posts ({uploads.length})</span>
           </button>
           <button
             type="button"
@@ -349,12 +321,12 @@ export function ProfileView({
                 <ImageIcon className="size-6" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground mb-1">
-                {isOwner ? 'You haven’t uploaded any photos yet' : 'No photos uploaded yet'}
+                {isOwner ? 'You haven’t posted any photos yet' : 'No posts yet'}
               </h3>
               <p className="text-xs text-muted-foreground max-w-sm mb-5">
                 {isOwner
-                  ? 'Share your adult photo collection with the HotPicsHub community in seconds.'
-                  : 'This user has not contributed any photos yet.'}
+                  ? 'Share your photo collection with the HotPicsHub community in seconds.'
+                  : 'This user has not contributed any posts yet.'}
               </p>
               {isOwner && (
                 <Link
@@ -364,7 +336,7 @@ export function ProfileView({
                     className: 'rounded-xl h-9 bg-primary text-primary-foreground font-semibold flex items-center justify-center',
                   })}
                 >
-                  <Upload className="size-4 mr-1.5" /> Upload Now
+                  <Upload className="size-4 mr-1.5" /> Post Now
                 </Link>
               )}
 

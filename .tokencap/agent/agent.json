@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-10T16:06:42.785Z",
+  "generatedAt": "2026-10-23T13:43:58.008Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -35,15 +35,9 @@
     "clusters": [
       {
         "name": "Frontend",
-        "size": 70,
+        "size": 88,
         "risk": "HIGH",
         "centralFile": "page.tsx"
-      },
-      {
-        "name": "Utilities",
-        "size": 26,
-        "risk": "LOW",
-        "centralFile": "image-actions.ts"
       },
       {
         "name": "Unclassified",
@@ -52,22 +46,28 @@
         "centralFile": "sync-pornhub-ranks.yml"
       },
       {
+        "name": "Utilities",
+        "size": 25,
+        "risk": "LOW",
+        "centralFile": "image-actions.ts"
+      },
+      {
         "name": "API",
-        "size": 21,
+        "size": 23,
         "risk": "HIGH",
         "centralFile": "route.ts"
       },
       {
-        "name": "Database",
-        "size": 11,
-        "risk": "LOW",
-        "centralFile": "schema-invariants.yaml"
-      },
-      {
         "name": "Test (env)",
-        "size": 11,
+        "size": 18,
         "risk": "HIGH",
         "centralFile": "env.ts"
+      },
+      {
+        "name": "Database",
+        "size": 11,
+        "risk": "MEDIUM",
+        "centralFile": "schema-invariants.yaml"
       },
       {
         "name": "Cache (logger)",
@@ -76,16 +76,16 @@
         "centralFile": "logger.ts"
       },
       {
+        "name": "Testing",
+        "size": 10,
+        "risk": "LOW",
+        "centralFile": "test-mobile-ux.ts"
+      },
+      {
         "name": "Queries (keys)",
         "size": 8,
         "risk": "HIGH",
         "centralFile": "keys.ts"
-      },
-      {
-        "name": "Testing",
-        "size": 8,
-        "risk": "LOW",
-        "centralFile": "test-alt-text.ts"
       },
       {
         "name": "Authentication",
@@ -98,6 +98,30 @@
         "size": 4,
         "risk": "LOW",
         "centralFile": "admin-templates.ts"
+      },
+      {
+        "name": "Components (explore-app)",
+        "size": 3,
+        "risk": "LOW",
+        "centralFile": "explore-app.tsx"
+      },
+      {
+        "name": "Test (reputation)",
+        "size": 3,
+        "risk": "MEDIUM",
+        "centralFile": "reputation.ts"
+      },
+      {
+        "name": "Ui (cld-image)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "cld-image.tsx"
+      },
+      {
+        "name": "Actions (auth-actions)",
+        "size": 2,
+        "risk": "LOW",
+        "centralFile": "auth-actions.ts"
       },
       {
         "name": "Recommendation (guest-profile)",
@@ -142,7 +166,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 70 modules with elevated risk."
+      "reason": "Frontend contains 88 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -186,6 +210,14 @@
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
     {
+      "cluster": "Test (env)",
+      "level": "HIGH",
+      "files": [
+        "test/env.ts"
+      ],
+      "reason": "Test (env) contains 18 modules with elevated risk. Most-connected file: env.ts (13 importers)."
+    },
+    {
       "cluster": "Cache (logger)",
       "level": "HIGH",
       "files": [
@@ -203,14 +235,6 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Test (env)",
-      "level": "HIGH",
-      "files": [
-        "test/env.ts"
-      ],
-      "reason": "Test (env) contains 11 modules with elevated risk. Most-connected file: env.ts (9 importers)."
-    },
-    {
       "cluster": "Unclassified: .tokencap/constitution",
       "level": "MEDIUM",
       "files": [
@@ -218,24 +242,46 @@
         ".tokencap/constitution/constitution.yaml"
       ],
       "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
+    },
+    {
+      "cluster": "Database",
+      "level": "MEDIUM",
+      "files": [
+        ".tokencap/constitution/schema-invariants.yaml",
+        "components/add-model-modal.tsx",
+        "components/model-card.tsx",
+        "components/model-form.tsx",
+        "components/model-gallery.tsx"
+      ],
+      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
+    },
+    {
+      "cluster": "Test (reputation)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/reputation.ts",
+        "test/leaderboard.test.ts",
+        "test/reputation-ranking.test.ts"
+      ],
+      "reason": "Test (reputation) contains 3 modules with elevated risk. Most-connected file: reputation.ts (2 importers)."
     }
   ],
   "reviewGroups": [
     {
       "name": "Frontend Review Group",
       "files": [
+        "app/(public)/2257/page.tsx",
         "app/(public)/categories/[slug]/page.tsx",
         "app/(public)/categories/page.tsx",
         "app/(public)/celebrities/page.tsx",
         "app/(public)/celebrity/[slug]/page.tsx",
         "app/(public)/celebrity/page.tsx",
+        "app/(public)/contact/page.tsx",
         "app/(public)/creator/[slug]/page.tsx",
         "app/(public)/creator/page.tsx",
-        "app/(public)/creators/page.tsx",
-        "app/(public)/favorites/page.tsx",
-        "app/(public)/models/[slug]/page.tsx"
+        "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (70 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (88 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -245,8 +291,8 @@
         "app/api/auth/login/route.ts",
         "app/api/auth/logout/route.ts",
         "app/api/auth/register/route.ts",
+        "app/auth/callback/route.ts",
         "components/auth-form.tsx",
-        "lib/actions/auth-actions.ts",
         "lib/auth-admin.ts"
       ],
       "reason": "Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
@@ -280,9 +326,27 @@
         "app/api/admin/models/route.ts",
         "app/api/admin/models/sync-ranks/route.ts",
         "app/api/admin/upload/route.ts",
-        "app/api/cron/sync-pornhub-ranks/route.ts"
+        "app/api/contact/route.ts"
       ],
-      "reason": "Shared dependency chain (21 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (23 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Test (env) Review Group",
+      "files": [
+        "test/env.ts",
+        "test/fake-redis.ts",
+        "components/favorite-count-badge.tsx",
+        "lib/actions/comment-actions.ts",
+        "lib/actions/profile-actions.ts",
+        "lib/hooks/use-image-reactions.ts",
+        "test/admin-invalidation-wiring.test.ts",
+        "test/cache-invalidation.test.ts",
+        "test/cache-keys.test.ts",
+        "test/cache-policy.test.ts",
+        "test/reputation-ranking.test.ts"
+      ],
+      "reason": "Shared dependency chain (18 files). Central file: env.ts with 13 importers. Changes here affect 1 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -316,23 +380,6 @@
       ],
       "reason": "Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
-    },
-    {
-      "name": "Test (env) Review Group",
-      "files": [
-        "test/env.ts",
-        "test/fake-redis.ts",
-        "test/admin-invalidation-wiring.test.ts",
-        "test/cache-invalidation.test.ts",
-        "test/cache-keys.test.ts",
-        "test/cache-policy.test.ts",
-        "test/cache-store.test.ts",
-        "test/rate-limit-and-counters.test.ts",
-        "test/react-query.test.ts",
-        "test/redis-failure-observability.test.ts"
-      ],
-      "reason": "Shared dependency chain (11 files). Central file: env.ts with 9 importers. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
     }
   ],
   "rules": [
@@ -352,12 +399,12 @@
   "coreFeatures": [
     "Frontend",
     "API",
-    "Database",
     "Test (env)",
+    "Database",
     "Cache (logger)",
     "Queries (keys)",
     "Authentication",
-    "Recommendation (guest-profile)"
+    "Components (explore-app)"
   ],
   "agentInjectHooks": {}
 }

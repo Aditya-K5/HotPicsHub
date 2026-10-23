@@ -27,23 +27,33 @@
     "scripts/indexnow-submit.mjs"
   ],
   "frontend": [
+    "app/(public)/2257/page.tsx",
     "app/(public)/categories/[slug]/page.tsx",
     "app/(public)/categories/page.tsx",
     "app/(public)/celebrities/page.tsx",
     "app/(public)/celebrity/[slug]/page.tsx",
     "app/(public)/celebrity/page.tsx",
+    "app/(public)/contact/page.tsx",
     "app/(public)/creator/[slug]/page.tsx",
     "app/(public)/creator/page.tsx",
     "app/(public)/creators/page.tsx",
+    "app/(public)/dmca/page.tsx",
     "app/(public)/favorites/page.tsx",
+    "app/(public)/leaderboard/page.tsx",
     "app/(public)/models/[slug]/page.tsx",
     "app/(public)/models/page.tsx",
     "app/(public)/page.tsx",
     "app/(public)/photo/[id]/page.tsx",
     "app/(public)/pornstar/page.tsx",
+    "app/(public)/privacy/page.tsx",
+    "app/(public)/profile/page.tsx",
     "app/(public)/register/page.tsx",
     "app/(public)/tags/[slug]/page.tsx",
     "app/(public)/tags/page.tsx",
+    "app/(public)/terms/page.tsx",
+    "app/(public)/upload/page.tsx",
+    "app/(public)/user/[id]/page.tsx",
+    "app/(public)/videos/page.tsx",
     "app/admin/bulk-upload/page.tsx",
     "app/admin/categories/page.tsx",
     "app/admin/celebrities/page.tsx",
@@ -60,9 +70,11 @@
     "components/add-creator-modal.tsx",
     "components/admin-categories.tsx",
     "components/admin-images.tsx",
+    "components/admin-nav.tsx",
     "components/admin-pornstar-rank-sync-card.tsx",
     "components/admin-tags.tsx",
     "components/age-gate.tsx",
+    "components/back-to-top.tsx",
     "components/bulk-uploader.tsx",
     "components/celebrity-card.tsx",
     "components/celebrity-form.tsx",
@@ -71,6 +83,8 @@
     "components/celebrity-selector.tsx",
     "components/celebrity-similar-nav.tsx",
     "components/cloudinary-uploader.tsx",
+    "components/comments-panel.tsx",
+    "components/contact-form.tsx",
     "components/creator-card.tsx",
     "components/creator-form.tsx",
     "components/creator-grid.tsx",
@@ -78,15 +92,18 @@
     "components/creator-selector.tsx",
     "components/creator-similar-nav.tsx",
     "components/dots-ring.tsx",
-    "components/explore-app.tsx",
-    "components/favorite-count-badge.tsx",
     "components/feedback-panel.tsx",
     "components/footer.tsx",
+    "components/gallery-card.tsx",
     "components/image-skeleton.tsx",
     "components/image-viewer-modal.tsx",
+    "components/legal/legal-page-shell.tsx",
+    "components/matrix-coming-soon.tsx",
+    "components/photo-engagement-bar.tsx",
     "components/photo-share-button.tsx",
     "components/pinch-zoom-image.tsx",
     "components/profile-about-card.tsx",
+    "components/profile-view.tsx",
     "components/providers/query-provider.tsx",
     "components/seo/breadcrumbs.tsx",
     "components/seo/faq-section.tsx",
@@ -95,16 +112,17 @@
     "components/sidebar.tsx",
     "components/tag-combobox.tsx",
     "components/ui/button.tsx",
-    "components/ui/cld-image.tsx",
-    "components/user-icon.tsx"
+    "components/user-icon.tsx",
+    "components/user-rank-badge.tsx",
+    "components/user-upload-modal.tsx"
   ],
   "authentication": [
     "app/(public)/login/page.tsx",
     "app/api/auth/login/route.ts",
     "app/api/auth/logout/route.ts",
     "app/api/auth/register/route.ts",
+    "app/auth/callback/route.ts",
     "components/auth-form.tsx",
-    "lib/actions/auth-actions.ts",
     "lib/auth-admin.ts"
   ],
   "api": [
@@ -117,6 +135,7 @@
     "app/api/admin/models/route.ts",
     "app/api/admin/models/sync-ranks/route.ts",
     "app/api/admin/upload/route.ts",
+    "app/api/contact/route.ts",
     "app/api/cron/sync-pornhub-ranks/route.ts",
     "app/api/events/route.ts",
     "app/api/feedback/route.ts",
@@ -127,8 +146,29 @@
     "app/api/models/route.ts",
     "app/api/recommendations/route.ts",
     "app/api/search/suggestions/route.ts",
+    "app/api/upload/route.ts",
     "app/feed.xml/route.ts",
     "app/sitemap-images.xml/route.ts"
+  ],
+  "test (env)": [
+    "components/favorite-count-badge.tsx",
+    "lib/actions/comment-actions.ts",
+    "lib/actions/profile-actions.ts",
+    "lib/hooks/use-image-reactions.ts",
+    "test/admin-invalidation-wiring.test.ts",
+    "test/env.ts",
+    "test/cache-invalidation.test.ts",
+    "test/cache-keys.test.ts",
+    "test/cache-policy.test.ts",
+    "test/cache-store.test.ts",
+    "test/fake-redis.ts",
+    "test/comment-actions.test.ts",
+    "test/likes-dislikes-views.test.ts",
+    "test/profile-activity.test.ts",
+    "test/rate-limit-and-counters.test.ts",
+    "test/react-query.test.ts",
+    "test/redis-failure-observability.test.ts",
+    "test/search-ranking.test.ts"
   ],
   "cache (logger)": [
     "lib/cache/counters.ts",
@@ -152,19 +192,6 @@
     "lib/queries/models.ts",
     "lib/queries/recommendations.ts"
   ],
-  "test (env)": [
-    "test/admin-invalidation-wiring.test.ts",
-    "test/env.ts",
-    "test/cache-invalidation.test.ts",
-    "test/cache-keys.test.ts",
-    "test/cache-policy.test.ts",
-    "test/cache-store.test.ts",
-    "test/fake-redis.ts",
-    "test/rate-limit-and-counters.test.ts",
-    "test/react-query.test.ts",
-    "test/redis-failure-observability.test.ts",
-    "test/search-ranking.test.ts"
-  ],
   "database": [
     ".tokencap/constitution/schema-invariants.yaml",
     "components/add-model-modal.tsx",
@@ -177,6 +204,24 @@
     "components/model-similar-nav.tsx",
     "lib/actions/model-actions.ts",
     "scripts/test-tools/recommendation-sql-test.mjs"
+  ],
+  "test (reputation)": [
+    "lib/reputation.ts",
+    "test/leaderboard.test.ts",
+    "test/reputation-ranking.test.ts"
+  ],
+  "components (explore-app)": [
+    "components/explore-app.tsx",
+    "lib/utils.ts",
+    "test/gallery-sort-randomization.test.ts"
+  ],
+  "ui (cld-image)": [
+    "components/ui/cld-image.tsx",
+    "test/lcp-image-optimization.test.ts"
+  ],
+  "actions (auth-actions)": [
+    "lib/actions/auth-actions.ts",
+    "test/auth-flow.test.ts"
   ],
   "utilities": [
     "lib/actions/image-actions.ts",
@@ -203,7 +248,6 @@
     "lib/supabase/public.ts",
     "lib/supabase/server.ts",
     "lib/supabase/unwrap.ts",
-    "lib/utils.ts",
     "lib/utils/parse-profile-description.ts"
   ],
   "config": [
@@ -220,10 +264,9 @@
     "lib/services/pornhub-rank-sync.ts",
     "scripts/sync-pornhub-ranks.ts"
   ],
-  "services": [
-    "scripts/generate-favicons.mjs"
-  ],
   "testing": [
+    "scratch/test-mobile-ux.ts",
+    "scripts/test-all-scrolling.ts",
     "scripts/test-alt-text.ts",
     "scripts/test-pinch-zoom.ts",
     "scripts/test-tools/check-users.ts",
@@ -232,5 +275,8 @@
     "scripts/test-tools/recommendation-test.mjs",
     "scripts/test-tools/search-logic-test.mjs",
     "scripts/test-tools/verify-fix.cjs"
+  ],
+  "services": [
+    "scripts/generate-favicons.mjs"
   ]
 }
