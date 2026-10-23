@@ -405,21 +405,10 @@ export function ProfileView({
 
       {/* Tab: My Activity (Liked & Saved Photos) */}
       {isOwner && activeTab === 'activity' && (
-        <div className="flex flex-col gap-6 w-full">
-          {/* Sub-header & Sub-tabs */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-card border border-border shadow-sm">
-            <div className="flex flex-col gap-1">
-              <h2 className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
-                <Activity className="size-5 text-primary" />
-                My Activity
-              </h2>
-              <p className="text-xs text-muted-foreground">
-                Review and manage all the photos you&apos;ve liked and saved across HotPicsHub.
-              </p>
-            </div>
-
-            {/* Sub-tab pills */}
-            <div className="inline-flex items-center p-1 rounded-xl bg-muted/70 border border-border/50 shrink-0 self-start sm:self-auto shadow-inner">
+        <div className="flex flex-col gap-4 sm:gap-5 w-full">
+          {/* Sub-tab toggle pills */}
+          <div className="flex items-center">
+            <div className="inline-flex items-center p-1 rounded-xl bg-muted/60 border border-border/60 shadow-inner">
               <button
                 type="button"
                 onClick={() => setActivitySubTab('liked')}
@@ -431,7 +420,9 @@ export function ProfileView({
               >
                 <ThumbsUp className={`size-3.5 ${activitySubTab === 'liked' ? 'fill-foreground text-foreground' : ''}`} />
                 <span>Liked Photos</span>
-                <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] bg-muted/80 font-bold">
+                <span className={`ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                  activitySubTab === 'liked' ? 'bg-muted text-foreground' : 'bg-muted/70 text-muted-foreground'
+                }`}>
                   {likedImages.length}
                 </span>
               </button>
@@ -447,7 +438,9 @@ export function ProfileView({
               >
                 <Bookmark className={`size-3.5 ${activitySubTab === 'saved' ? 'fill-amber-500 text-amber-500' : ''}`} />
                 <span>Saved Photos</span>
-                <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] bg-muted/80 font-bold">
+                <span className={`ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                  activitySubTab === 'saved' ? 'bg-muted text-foreground' : 'bg-muted/70 text-muted-foreground'
+                }`}>
                   {savedImages.length}
                 </span>
               </button>
