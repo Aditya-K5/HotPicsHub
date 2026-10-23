@@ -404,8 +404,10 @@ export async function updateUserProfile(formData: FormData): Promise<{ success?:
       return { error: 'You must be logged in to update your profile.' }
     }
 
-    const name = (formData.get('name') as string)?.trim() || null
-    const bio = (formData.get('bio') as string)?.trim() || null
+    const hasName = formData.has('name')
+    const hasBio = formData.has('bio')
+    const name = hasName ? ((formData.get('name') as string)?.trim() || null) : undefined
+    const bio = hasBio ? ((formData.get('bio') as string)?.trim() || null) : undefined
     const removeAvatar = formData.get('remove_avatar') === 'true'
     const customAvatarUrl = (formData.get('avatar_url') as string)?.trim() || null
     const avatarFile = formData.get('avatar_file') as File | null
@@ -438,27 +440,32 @@ export async function updateUserProfile(formData: FormData): Promise<{ success?:
 
     const supabaseAdmin = await createAdminClient()
 
-    const updatePayload: Record<string, any> = {
-      name: name,
-      bio: bio,
+    const updatePayload: Record<string, any> = {}
+    if (hasName) {
+      updatePayload.name = name
+    }
+    if (hasBio) {
+      updatePayload.bio = bio
     }
     if (finalAvatarUrl !== undefined) {
       updatePayload.avatar_url = finalAvatarUrl
     }
 
     // Update in profiles table
-    const { error: profileErr } = await supabaseAdmin
-      .from('profiles')
-      .update(updatePayload)
-      .eq('id', user.id)
+    if (Object.keys(updatePayload).length > 0) {
+      const { error: profileErr } = await supabaseAdmin
+        .from('profiles')
+        .update(updatePayload)
+        .eq('id', user.id)
 
-    if (profileErr) {
-      return { error: profileErr.message }
+      if (profileErr) {
+        return { error: profileErr.message }
+      }
     }
 
     // Keep auth user_metadata synchronized
     const metadataUpdate: Record<string, any> = {}
-    if (name) metadataUpdate.display_name = name
+    if (hasName && name) metadataUpdate.display_name = name
     if (finalAvatarUrl !== undefined) metadataUpdate.avatar_url = finalAvatarUrl
 
     if (Object.keys(metadataUpdate).length > 0) {

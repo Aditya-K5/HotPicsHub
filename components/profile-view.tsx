@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useMemo } from 'react'
+import { useState, useRef, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
@@ -23,6 +23,7 @@ import {
   LogOut,
   Camera,
   Check,
+  X,
 } from 'lucide-react'
 import { logout } from '@/lib/actions/auth-actions'
 import { UNIQUE_AVATAR_STYLES, SUPPORTED_DICEBEAR_STYLES } from '@/lib/data/avatar-styles'
@@ -70,14 +71,16 @@ export function ProfileView({
   const [bio, setBio] = useState(profile.bio || '')
   const [savingSettings, setSavingSettings] = useState(false)
 
-  // Custom Avatar state
+  // Profile Avatar state
   const [currentAvatarUrl, setCurrentAvatarUrl] = useState<string | null>(profile.avatar_url || null)
-  const [avatarPreview, setAvatarPreview] = useState<string | null>(profile.avatar_url || null)
-  const [selectedAvatarFile, setSelectedAvatarFile] = useState<File | null>(null)
-  const [selectedStyleUrl, setSelectedStyleUrl] = useState<string | null>(null)
+  const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false)
+  const [stagedAvatarPreview, setStagedAvatarPreview] = useState<string | null>(profile.avatar_url || null)
+  const [stagedAvatarFile, setStagedAvatarFile] = useState<File | null>(null)
+  const [stagedStyleUrl, setStagedStyleUrl] = useState<string | null>(null)
+  const [stagedRemoveAvatar, setStagedRemoveAvatar] = useState(false)
   const [selectedStyleFilter, setSelectedStyleFilter] = useState<string>('all')
-  const [removeAvatar, setRemoveAvatar] = useState(false)
-  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [savingAvatar, setSavingAvatar] = useState(false)
+  const modalFileInputRef = useRef<HTMLInputElement>(null)
 
   const displayedAvatarStyles = useMemo(() => {
     if (selectedStyleFilter === 'all') return UNIQUE_AVATAR_STYLES
@@ -85,6 +88,110 @@ export function ProfileView({
   }, [selectedStyleFilter])
 
   const isOwner = profile.isOwner
+
+  const openAvatarModal = () => {
+    if (!profile.isOwner) return
+    setStagedAvatarPreview(currentAvatarUrl)
+    setStagedAvatarFile(null)
+    setStagedStyleUrl(null)
+    setStagedRemoveAvatar(false)
+    setIsAvatarModalOpen(true)
+  }
+
+  const closeAvatarModal = () => {
+    if (savingAvatar) return
+    setIsAvatarModalOpen(false)
+    setStagedAvatarFile(null)
+    setStagedStyleUrl(null)
+    setStagedRemoveAvatar(false)
+    setStagedAvatarPreview(currentAvatarUrl)
+    if (modalFileInputRef.current) modalFileInputRef.current.value = ''
+  }
+
+  // Handle ESC key to close modal & lock background scroll
+  useEffect(() => {
+    if (!isAvatarModalOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeAvatarModal()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [isAvatarModalOpen, savingAvatar, currentAvatarUrl])
+
+  const handleModalFileSelect = (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please choose a valid image file (JPG, PNG, WEBP, GIF)')
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('Avatar file is too large (maximum 5MB)')
+      return
+    }
+    setStagedAvatarFile(file)
+    setStagedStyleUrl(null)
+    setStagedRemoveAvatar(false)
+    const previewUrl = URL.createObjectURL(file)
+    setStagedAvatarPreview(previewUrl)
+  }
+
+  const handleModalSelectStyle = (styleUrl: string) => {
+    setStagedStyleUrl(styleUrl)
+    setStagedAvatarFile(null)
+    setStagedRemoveAvatar(false)
+    setStagedAvatarPreview(styleUrl)
+  }
+
+  const handleModalRemoveAvatar = () => {
+    setStagedAvatarFile(null)
+    setStagedStyleUrl(null)
+    setStagedRemoveAvatar(true)
+    setStagedAvatarPreview(null)
+    if (modalFileInputRef.current) modalFileInputRef.current.value = ''
+  }
+
+  const hasAvatarChanges =
+    stagedAvatarFile !== null ||
+    stagedStyleUrl !== null ||
+    (stagedRemoveAvatar && currentAvatarUrl !== null)
+
+  const handleSaveAvatar = async () => {
+    if (!hasAvatarChanges) {
+      closeAvatarModal()
+      return
+    }
+
+    setSavingAvatar(true)
+    const formData = new FormData()
+
+    if (stagedRemoveAvatar) {
+      formData.append('remove_avatar', 'true')
+    } else if (stagedAvatarFile) {
+      formData.append('avatar_file', stagedAvatarFile)
+    } else if (stagedStyleUrl) {
+      formData.append('avatar_url', stagedStyleUrl)
+    }
+
+    const res = await updateUserProfile(formData)
+    setSavingAvatar(false)
+
+    if (res.error) {
+      toast.error(res.error)
+    } else {
+      toast.success('Avatar updated successfully!')
+      if (res.avatar_url !== undefined) {
+        setCurrentAvatarUrl(res.avatar_url)
+      } else if (stagedRemoveAvatar) {
+        setCurrentAvatarUrl(null)
+      }
+      setIsAvatarModalOpen(false)
+      router.refresh()
+    }
+  }
 
   const handleUnlike = async (image: UserActivityItem) => {
     setActionInProgressId(image.id)
@@ -148,37 +255,6 @@ export function ProfileView({
     }
   }
 
-  const handleAvatarFileSelect = (file: File) => {
-    if (!file.type.startsWith('image/')) {
-      toast.error('Please choose a valid image file (JPG, PNG, WEBP, GIF)')
-      return
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error('Avatar file is too large (maximum 5MB)')
-      return
-    }
-    setSelectedAvatarFile(file)
-    setSelectedStyleUrl(null)
-    setRemoveAvatar(false)
-    const previewUrl = URL.createObjectURL(file)
-    setAvatarPreview(previewUrl)
-  }
-
-  const handleSelectStyle = (styleUrl: string) => {
-    setSelectedStyleUrl(styleUrl)
-    setSelectedAvatarFile(null)
-    setRemoveAvatar(false)
-    setAvatarPreview(styleUrl)
-  }
-
-  const handleRemoveAvatar = () => {
-    setSelectedAvatarFile(null)
-    setSelectedStyleUrl(null)
-    setRemoveAvatar(true)
-    setAvatarPreview(null)
-    if (fileInputRef.current) fileInputRef.current.value = ''
-  }
-
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault()
     setSavingSettings(true)
@@ -187,14 +263,6 @@ export function ProfileView({
     formData.append('name', name)
     formData.append('bio', bio)
 
-    if (removeAvatar) {
-      formData.append('remove_avatar', 'true')
-    } else if (selectedAvatarFile) {
-      formData.append('avatar_file', selectedAvatarFile)
-    } else if (selectedStyleUrl) {
-      formData.append('avatar_url', selectedStyleUrl)
-    }
-
     const res = await updateUserProfile(formData)
     setSavingSettings(false)
 
@@ -202,16 +270,6 @@ export function ProfileView({
       toast.error(res.error)
     } else {
       toast.success('Profile updated successfully!')
-      if (res.avatar_url !== undefined) {
-        setCurrentAvatarUrl(res.avatar_url)
-        setAvatarPreview(res.avatar_url)
-      } else if (removeAvatar) {
-        setCurrentAvatarUrl(null)
-        setAvatarPreview(null)
-      }
-      setSelectedAvatarFile(null)
-      setSelectedStyleUrl(null)
-      setRemoveAvatar(false)
       router.refresh()
     }
   }
@@ -224,16 +282,58 @@ export function ProfileView({
       <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:px-8 sm:py-7 shadow-sm">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
           <div className="flex items-center gap-4 sm:gap-5 min-w-0">
-            {/* Avatar */}
-            <div className="relative size-20 sm:size-22 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl sm:text-4xl grid place-items-center shadow-lg border-2 border-background shrink-0 select-none overflow-hidden">
-              {avatarPreview || currentAvatarUrl ? (
-                <img
-                  src={avatarPreview || currentAvatarUrl || ''}
-                  alt={profile.name || 'User avatar'}
-                  className="size-full object-cover"
-                />
-              ) : (
-                initialLetter
+            {/* Avatar Container */}
+            <div className="relative shrink-0 select-none">
+              <div
+                {...(isOwner
+                  ? {
+                      role: 'button',
+                      tabIndex: 0,
+                      onClick: openAvatarModal,
+                      onKeyDown: (e: React.KeyboardEvent) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          openAvatarModal()
+                        }
+                      },
+                      'aria-label': 'Click to change profile avatar',
+                      title: 'Click to change avatar',
+                    }
+                  : {})}
+                className={`relative size-20 sm:size-22 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl sm:text-4xl grid place-items-center shadow-lg border-2 border-background overflow-hidden ${
+                  isOwner ? 'cursor-pointer group hover:ring-4 hover:ring-primary/25 transition-all' : ''
+                }`}
+              >
+                {currentAvatarUrl ? (
+                  <img
+                    src={currentAvatarUrl}
+                    alt={profile.name || 'User avatar'}
+                    className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  initialLetter
+                )}
+
+                {/* Hover Overlay for Profile Owner */}
+                {isOwner && (
+                  <div className="absolute inset-0 bg-black/55 text-white flex flex-col items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[1px]">
+                    <Camera className="size-5" />
+                    <span className="text-[10px] font-bold tracking-wide uppercase">Change</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile/Quick Camera Badge for Profile Owner */}
+              {isOwner && (
+                <button
+                  type="button"
+                  onClick={openAvatarModal}
+                  aria-label="Change profile avatar"
+                  title="Change avatar"
+                  className="absolute -bottom-1 -right-1 size-7 rounded-full bg-primary text-primary-foreground shadow-md border-2 border-background flex items-center justify-center hover:scale-110 active:scale-95 transition-transform cursor-pointer"
+                >
+                  <Camera className="size-3.5" />
+                </button>
               )}
             </div>
 
@@ -612,129 +712,6 @@ export function ProfileView({
           </div>
 
           <form onSubmit={handleSaveProfile} className="flex flex-col gap-6">
-            {/* Custom Avatar Section */}
-            <div className="flex flex-col gap-4 pb-6 border-b border-border/80">
-              {/* Avatar Preview & Upload Action */}
-              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-muted/40 border border-border/70">
-                <div className="relative size-20 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl grid place-items-center shadow-md border-2 border-background shrink-0 select-none overflow-hidden">
-                  {avatarPreview ? (
-                    <img
-                      src={avatarPreview}
-                      alt="Avatar preview"
-                      className="size-full object-cover"
-                    />
-                  ) : (
-                    initialLetter
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-2 min-w-0 flex-1 text-center sm:text-left">
-                  <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
-                      className="hidden"
-                      onChange={(e) => {
-                        if (e.target.files && e.target.files[0]) {
-                          handleAvatarFileSelect(e.target.files[0])
-                        }
-                      }}
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="h-9 rounded-xl gap-1.5 text-xs font-semibold"
-                    >
-                      <Camera className="size-3.5" />
-                      Upload Custom Avatar
-                    </Button>
-
-                    {(avatarPreview || currentAvatarUrl) && (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={handleRemoveAvatar}
-                        className="h-9 rounded-xl gap-1.5 text-xs text-destructive hover:text-destructive hover:bg-destructive/10"
-                      >
-                        <Trash2 className="size-3.5" />
-                        Remove
-                      </Button>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">
-                    Supports JPG, PNG, WEBP, or GIF up to 5MB.
-                  </p>
-                </div>
-              </div>
-
-              {/* Unique Avatar Styles (DiceBear) */}
-              <div className="flex flex-col gap-3">
-                {/* Style Filter Tabs */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedStyleFilter('all')}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-                      selectedStyleFilter === 'all'
-                        ? 'bg-primary text-primary-foreground shadow-sm'
-                        : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted'
-                    }`}
-                  >
-                    All Styles ({UNIQUE_AVATAR_STYLES.length})
-                  </button>
-                  {SUPPORTED_DICEBEAR_STYLES.map((st) => (
-                    <button
-                      key={st.slug}
-                      type="button"
-                      onClick={() => setSelectedStyleFilter(st.slug)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
-                        selectedStyleFilter === st.slug
-                          ? 'bg-primary text-primary-foreground font-semibold shadow-sm'
-                          : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted'
-                      }`}
-                    >
-                      {st.name}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Avatars Grid */}
-                <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5">
-                  {displayedAvatarStyles.map((style) => {
-                    const isSelected = avatarPreview === style.url || (selectedStyleUrl === style.url)
-                    return (
-                      <button
-                        key={style.id}
-                        type="button"
-                        onClick={() => handleSelectStyle(style.url)}
-                        title={`${style.name} (${style.styleName})`}
-                        className={`group relative aspect-square rounded-xl overflow-hidden border-2 transition-all p-1 bg-muted/30 ${
-                          isSelected
-                            ? 'border-primary ring-2 ring-primary/20 scale-105 shadow-md bg-primary/5'
-                            : 'border-border hover:border-foreground/40 hover:scale-102 hover:bg-muted/60'
-                        }`}
-                      >
-                        <img
-                          src={style.url}
-                          alt={style.name}
-                          className="size-full rounded-lg object-contain"
-                          loading="lazy"
-                        />
-                        {isSelected && (
-                          <div className="absolute inset-0 bg-primary/25 flex items-center justify-center rounded-lg backdrop-blur-[1px]">
-                            <Check className="size-4 text-white drop-shadow-md stroke-[3]" />
-                          </div>
-                        )}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            </div>
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
@@ -793,6 +770,211 @@ export function ProfileView({
                 Log out
               </Button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Avatar Modal */}
+      {isAvatarModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={closeAvatarModal}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="avatar-modal-title"
+        >
+          <div
+            className="relative w-full max-w-xl max-h-[90vh] flex flex-col rounded-3xl border border-border bg-card text-card-foreground shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+              <div className="flex items-center gap-2.5">
+                <div className="size-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                  <Camera className="size-4" />
+                </div>
+                <div>
+                  <h3 id="avatar-modal-title" className="text-base font-bold tracking-tight text-foreground">
+                    Change Profile Avatar
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Upload your own photo or choose a unique avatar
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={closeAvatarModal}
+                disabled={savingAvatar}
+                className="size-8 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors disabled:opacity-50"
+                aria-label="Close modal"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+              {/* Staged Avatar Preview & Custom Upload Bar */}
+              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-muted/40 border border-border/70">
+                <div className="relative size-20 rounded-2xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground font-black text-3xl grid place-items-center shadow-md border-2 border-background shrink-0 select-none overflow-hidden">
+                  {stagedAvatarPreview ? (
+                    <img
+                      src={stagedAvatarPreview}
+                      alt="Avatar preview"
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    initialLetter
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-2 min-w-0 flex-1 text-center sm:text-left">
+                  <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+                    <input
+                      ref={modalFileInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files && e.target.files[0]) {
+                          handleModalFileSelect(e.target.files[0])
+                        }
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => modalFileInputRef.current?.click()}
+                      className="h-9 rounded-xl gap-1.5 text-xs font-semibold"
+                    >
+                      <Upload className="size-3.5" />
+                      Upload Custom Avatar
+                    </Button>
+
+                    {(stagedAvatarPreview || currentAvatarUrl) && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleModalRemoveAvatar}
+                        className="h-9 rounded-xl gap-1.5 text-xs text-destructive hover:text-destructive hover:bg-destructive/10"
+                      >
+                        <Trash2 className="size-3.5" />
+                        Remove
+                      </Button>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Supports JPG, PNG, WEBP, or GIF up to 5MB.
+                  </p>
+                </div>
+              </div>
+
+              {/* Unique Avatar Styles (DiceBear) */}
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Choose from Unique Avatars
+                  </span>
+                  <span className="text-[11px] text-muted-foreground">
+                    {displayedAvatarStyles.length} styles
+                  </span>
+                </div>
+
+                {/* Style Filter Tabs */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStyleFilter('all')}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                      selectedStyleFilter === 'all'
+                        ? 'bg-primary text-primary-foreground shadow-sm'
+                        : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                    }`}
+                  >
+                    All Styles ({UNIQUE_AVATAR_STYLES.length})
+                  </button>
+                  {SUPPORTED_DICEBEAR_STYLES.map((st) => (
+                    <button
+                      key={st.slug}
+                      type="button"
+                      onClick={() => setSelectedStyleFilter(st.slug)}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                        selectedStyleFilter === st.slug
+                          ? 'bg-primary text-primary-foreground font-semibold shadow-sm'
+                          : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      {st.name}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Avatars Grid */}
+                <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5 max-h-[280px] overflow-y-auto p-1 rounded-xl">
+                  {displayedAvatarStyles.map((style) => {
+                    const isSelected = stagedAvatarPreview === style.url
+                    return (
+                      <button
+                        key={style.id}
+                        type="button"
+                        onClick={() => handleModalSelectStyle(style.url)}
+                        title={`${style.name} (${style.styleName})`}
+                        className={`group relative aspect-square rounded-xl overflow-hidden border-2 transition-all p-1 bg-muted/30 ${
+                          isSelected
+                            ? 'border-primary ring-2 ring-primary/20 scale-105 shadow-md bg-primary/5'
+                            : 'border-border hover:border-foreground/40 hover:scale-102 hover:bg-muted/60'
+                        }`}
+                      >
+                        <img
+                          src={style.url}
+                          alt={style.name}
+                          className="size-full rounded-lg object-contain"
+                          loading="lazy"
+                        />
+                        {isSelected && (
+                          <div className="absolute inset-0 bg-primary/25 flex items-center justify-center rounded-lg backdrop-blur-[1px]">
+                            <Check className="size-4 text-white drop-shadow-md stroke-[3]" />
+                          </div>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-6 py-4 border-t border-border bg-muted/30 flex items-center justify-end gap-2.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={closeAvatarModal}
+                disabled={savingAvatar}
+                className="h-9 rounded-xl font-medium"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                disabled={savingAvatar || !hasAvatarChanges}
+                onClick={handleSaveAvatar}
+                className="h-9 rounded-xl bg-primary text-primary-foreground font-semibold px-4 min-w-[110px]"
+              >
+                {savingAvatar ? (
+                  <>
+                    <Loader2 className="size-3.5 animate-spin mr-1.5" />
+                    Saving...
+                  </>
+                ) : (
+                  'Save Avatar'
+                )}
+              </Button>
+            </div>
           </div>
         </div>
       )}
