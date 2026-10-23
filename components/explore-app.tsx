@@ -1617,19 +1617,13 @@ export function ExploreApp({
                       <Shuffle className="size-3.5" />
                       Surprise me
                     </button>
-
-                    <p className="text-sm text-muted-foreground">
-                      {searching ? (
+                    {searching && (
+                      <p className="text-sm text-muted-foreground">
                         <span className="flex items-center gap-1.5">
                           <Loader2 className="size-3.5 animate-spin" /> Searching…
                         </span>
-                      ) : (
-                        (() => {
-                          const count = !hasActiveFilters && totalCount ? totalCount : displayed.length
-                          return `${count} ${count === 1 ? 'image' : 'images'}`
-                        })()
-                      )}
-                    </p>
+                      </p>
+                    )}
                   </div>
 
                   {/* Active filter chips */}
