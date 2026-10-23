@@ -61,6 +61,7 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
       initialCategories={categories}
       isLoggedIn={true}
       isAdmin={isAdmin}
+      showFooter={false}
     >
       <div className="mx-auto w-full max-w-6xl p-4 md:p-8 flex flex-col gap-6">
         <Breadcrumbs

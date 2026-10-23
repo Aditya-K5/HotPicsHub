@@ -164,6 +164,7 @@ export function ExploreApp({
   personalizedFeed = false,
   recommendationUserId,
   children,
+  showFooter = true,
 }: {
   initialImages?: GalleryImage[];
   totalCount?: number;
@@ -185,6 +186,8 @@ export function ExploreApp({
    *  Defaults to false so existing pages keep their current layout. */
   compactHeader?: boolean;
   children?: React.ReactNode;
+  /** Controls whether to render the bottom site-wide Footer */
+  showFooter?: boolean;
 }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -1770,7 +1773,7 @@ export function ExploreApp({
       </div>{/* end sidebar wrapper */}
 
       {/* Site-wide crawlable SEO Footer */}
-      <Footer />
+      {showFooter && pathname !== '/profile' && <Footer />}
 
       {/* ================================================================
           IMAGE VIEWER MODAL
