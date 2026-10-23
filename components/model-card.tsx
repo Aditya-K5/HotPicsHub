@@ -1,9 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { User, Eye } from 'lucide-react'
+import { User } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
-import { formatMetricCount } from '@/lib/hooks/use-image-reactions'
 
 export type ModelCardData = {
   id: string
@@ -135,7 +134,7 @@ export function ModelCard({
           </p>
           <VerifiedBadge className="size-3.5 sm:size-4" />
         </div>
-        <div className="text-white/75 text-[11px] sm:text-xs font-medium mt-0.5 sm:mt-1 flex items-center gap-2">
+        <div className="text-white/75 text-[11px] sm:text-xs font-medium mt-0.5 sm:mt-1">
           <span>
             {model.image_count === 0
               ? 'No photos'
@@ -143,15 +142,6 @@ export function ModelCard({
               ? '1 Photo'
               : `${model.image_count.toLocaleString()} Photos`}
           </span>
-          {typeof model.pornhub_views === 'number' && model.pornhub_views > 0 && (
-            <>
-              <span className="text-white/40">•</span>
-              <span className="flex items-center gap-1 text-white/85" title={`${model.pornhub_views.toLocaleString()} Views`}>
-                <Eye className="size-3 text-white/60" />
-                <span>{formatMetricCount(model.pornhub_views)}</span>
-              </span>
-            </>
-          )}
         </div>
       </div>
     </Link>
