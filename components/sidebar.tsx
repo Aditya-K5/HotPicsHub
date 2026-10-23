@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Home, Grid3x3, User, Sparkles, Video, Bookmark, X, Menu, Shield, LogIn, UserPlus, Film, Upload, Trophy, MessageSquare } from 'lucide-react'
+import { Home, Grid3x3, User, Sparkles, Video, X, Menu, Shield, LogIn, UserPlus, Film, Trophy, MessageSquare } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -242,25 +242,7 @@ export function Sidebar({
           onClick={(e) => handleItemClick(e)}
         />
 
-        {isLoggedIn && (
-          <NavItem
-            href="/favorites"
-            icon={Bookmark}
-            label="Saved"
-            active={isFavoritesActive || activePath === '/favorites'}
-            isCollapsed={effectiveCollapsed}
-            onClick={(e) => handleItemClick(e, onFavoritesClick)}
-          />
-        )}
 
-        <NavItem
-          href="/upload"
-          icon={Upload}
-          label="Upload"
-          active={activePath === '/upload'}
-          isCollapsed={effectiveCollapsed}
-          onClick={(e) => handleItemClick(e)}
-        />
       </div>
     </aside>
   )
@@ -413,31 +395,14 @@ export function MobileSidebarDrawer({
           />
 
           {isLoggedIn && (
-            <>
-              <NavItem
-                href="/favorites"
-                icon={Bookmark}
-                label="Saved"
-                active={isFavoritesActive || activePath === '/favorites'}
-                onClick={onClose}
-              />
-              <NavItem
-                href="/profile"
-                icon={User}
-                label="My Profile"
-                active={activePath === '/profile'}
-                onClick={onClose}
-              />
-            </>
+            <NavItem
+              href="/profile"
+              icon={User}
+              label="My Profile"
+              active={activePath === '/profile'}
+              onClick={onClose}
+            />
           )}
-
-          <NavItem
-            href="/upload"
-            icon={Upload}
-            label="Upload Image"
-            active={activePath === '/upload'}
-            onClick={onClose}
-          />
 
           {/* Category links for crawler and mobile discovery */}
           {categories.length > 0 && (
