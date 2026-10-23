@@ -201,9 +201,12 @@ export async function POST(request: Request) {
       image: {
         id: image.id,
         title: image.title,
+        description: image.description || '',
         image_url: image.image_url,
         category_id: image.category_id,
+        category: unwrapJoin(image.category) as any,
         created_at: image.created_at,
+        tags: rawTags,
       },
     })
   } catch (err: any) {

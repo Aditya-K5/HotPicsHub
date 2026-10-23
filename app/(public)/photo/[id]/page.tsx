@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getImageDetail, getGalleryImages } from '@/lib/data/public-gallery'
+import { getImageDetail, getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
+import { isUserAdmin } from '@/lib/auth-admin'
+import { PhotoOwnerEditButton } from '@/components/photo-owner-edit-button'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Footer } from '@/components/footer'
@@ -148,11 +150,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PhotoDetailPage({ params }: Props) {
   const { id } = await params
   const supabase = await createClient()
-  const [{ data: userResp }, image] = await Promise.all([
+  const [{ data: userResp }, image, categories] = await Promise.all([
     supabase.auth.getUser(),
     getImageDetail(id),
+    getCategoryList(),
   ])
   const currentUser = userResp?.user
+  const isAdmin = isUserAdmin(currentUser)
+  const isOwner = Boolean(currentUser && (currentUser.id === image?.creator_id || isAdmin))
 
   if (!image) notFound()
 
@@ -372,7 +377,21 @@ export default async function PhotoDetailPage({ params }: Props) {
                 <span className="text-xs text-muted-foreground">
                   Photo ID: <span className="font-mono text-foreground/80">{image.id.slice(0, 8)}</span>
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  {isOwner && (
+                    <PhotoOwnerEditButton
+                      image={{
+                        id: image.id,
+                        title: image.title || '',
+                        description: image.description,
+                        image_url: image.image_url,
+                        category_id: image.category_id,
+                        category: image.category,
+                        tags: image.tags,
+                      }}
+                      categories={categories}
+                    />
+                  )}
                   <PhotoShareButton
                     photoId={image.id}
                     imageUrl={image.image_url}

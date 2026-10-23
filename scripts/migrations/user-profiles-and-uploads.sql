@@ -28,6 +28,13 @@ CREATE POLICY "Authenticated users can insert images"
     ON public.images FOR INSERT
     WITH CHECK (auth.uid() = creator_id);
 
+-- Authenticated users can update their own images (title, description, category, etc.)
+DROP POLICY IF EXISTS "Users can update their own images" ON public.images;
+CREATE POLICY "Users can update their own images"
+    ON public.images FOR UPDATE
+    USING (auth.uid() = creator_id)
+    WITH CHECK (auth.uid() = creator_id);
+
 -- Authenticated users can delete their own uploaded images
 DROP POLICY IF EXISTS "Users can delete their own images" ON public.images;
 CREATE POLICY "Users can delete their own images"

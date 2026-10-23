@@ -746,6 +746,8 @@ export interface ImageDetailData {
   dislikes_count?: number
   views?: number
   category: { id: string; name: string; slug: string } | null
+  category_id?: string | null
+  creator_id?: string | null
   model: { id: string; name: string; slug: string } | null
   celebrity?: { id: string; name: string; slug: string } | null
   creator?: { id: string; name: string; slug: string } | null
@@ -885,6 +887,8 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
     dislikes_count: (data as any).dislikes_count ?? 0,
     views: (data as any).views ?? 0,
     category,
+    category_id: (data as any).category_id ?? category?.id ?? null,
+    creator_id: (data as any).creator_id ?? null,
     model,
     celebrity,
     creator,

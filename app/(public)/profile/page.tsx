@@ -78,6 +78,7 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
           initialSavedImages={savedImages}
           initialTab={tab}
           initialSubTab={sub}
+          categories={categories || []}
         />
       </div>
     </ExploreApp>

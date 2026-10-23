@@ -24,6 +24,7 @@ import {
   Camera,
   Check,
   X,
+  Pencil,
 } from 'lucide-react'
 import { logout } from '@/lib/actions/auth-actions'
 import { UNIQUE_AVATAR_STYLES, SUPPORTED_DICEBEAR_STYLES } from '@/lib/data/avatar-styles'
@@ -31,6 +32,7 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { toggleReaction, toggleFavorite } from '@/lib/actions/image-actions'
 import { UserRankBadge } from '@/components/user-rank-badge'
+import { UserEditImageModal } from '@/components/user-edit-image-modal'
 
 import {
   deleteUserImage,
@@ -47,6 +49,7 @@ interface ProfileViewProps {
   initialSavedImages?: UserActivityItem[]
   initialTab?: 'uploads' | 'activity' | 'settings'
   initialSubTab?: 'liked' | 'saved'
+  categories?: Array<{ id: string; name: string; slug?: string }>
 }
 
 export function ProfileView({
@@ -56,6 +59,7 @@ export function ProfileView({
   initialSavedImages = [],
   initialTab = 'uploads',
   initialSubTab = 'liked',
+  categories = [],
 }: ProfileViewProps) {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState<'uploads' | 'activity' | 'settings'>(initialTab)
@@ -65,6 +69,7 @@ export function ProfileView({
   const [savedImages, setSavedImages] = useState<UserActivityItem[]>(initialSavedImages)
   const [actionInProgressId, setActionInProgressId] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [editingImage, setEditingImage] = useState<UserUploadItem | null>(null)
 
   // Settings form state
   const [name, setName] = useState(profile.name || '')
@@ -552,20 +557,31 @@ export function ProfileView({
                         )}
 
                         {isOwner && (
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(img)}
-                            disabled={deletingId === img.id}
-                            className="grid size-7 place-items-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition"
-                            title="Delete this image"
-                            aria-label={`Delete ${img.title}`}
-                          >
-                            {deletingId === img.id ? (
-                              <Loader2 className="size-3.5 animate-spin" />
-                            ) : (
-                              <Trash2 className="size-3.5" />
-                            )}
-                          </button>
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setEditingImage(img)}
+                              className="grid size-7 place-items-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary transition"
+                              title="Edit photo details"
+                              aria-label={`Edit ${img.title}`}
+                            >
+                              <Pencil className="size-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(img)}
+                              disabled={deletingId === img.id}
+                              className="grid size-7 place-items-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition"
+                              title="Delete this image"
+                              aria-label={`Delete ${img.title}`}
+                            >
+                              {deletingId === img.id ? (
+                                <Loader2 className="size-3.5 animate-spin" />
+                              ) : (
+                                <Trash2 className="size-3.5" />
+                              )}
+                            </button>
+                          </div>
                         )}
                       </div>
                     </div>
@@ -977,6 +993,34 @@ export function ProfileView({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Edit Photo Details Modal */}
+      {editingImage && (
+        <UserEditImageModal
+          open={!!editingImage}
+          image={editingImage}
+          categories={categories}
+          onClose={() => setEditingImage(null)}
+          onSuccess={(updated) => {
+            setUploads((prev) =>
+              prev.map((item) =>
+                item.id === updated.id
+                  ? {
+                      ...item,
+                      title: updated.title,
+                      description: updated.description,
+                      category_id: updated.category_id,
+                      category: updated.category
+                        ? { id: updated.category.id, name: updated.category.name, slug: updated.category.slug || '' }
+                        : null,
+                      tags: updated.tags,
+                    }
+                  : item
+              )
+            )
+          }}
+        />
       )}
     </div>
   )

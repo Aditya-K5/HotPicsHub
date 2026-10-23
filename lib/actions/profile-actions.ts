@@ -3,8 +3,9 @@
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { cloudinary } from '@/lib/cloudinary'
 import { revalidatePath } from 'next/cache'
-import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
+import { invalidateAfterImageChange, invalidateAfterTagChange } from '@/lib/cache/invalidate'
 import { unwrapJoin } from '@/lib/supabase/unwrap'
+import { isUserAdmin } from '@/lib/auth-admin'
 
 import { getUserRank, calculatePoints, type UserRankInfo } from '@/lib/reputation'
 
@@ -32,6 +33,7 @@ export type UserProfileData = {
 export type UserUploadItem = {
   id: string
   title: string
+  description?: string | null
   image_url: string
   cloudinary_public_id: string
   width?: number | null
@@ -41,7 +43,9 @@ export type UserUploadItem = {
   dislikes_count?: number
   is_published: boolean
   created_at: string
+  category_id?: string | null
   category?: { id: string; name: string; slug: string } | null
+  tags?: Array<{ id: string; name: string; slug: string }>
 }
 
 export type UserActivityItem = {
@@ -179,7 +183,7 @@ export async function getUserUploads(
 
     let query = supabaseAdmin
       .from('images')
-      .select('id, title, image_url, cloudinary_public_id, width, height, views, favorites_count, is_published, created_at, category:categories(id, name, slug)', { count: 'exact' })
+      .select('id, title, description, image_url, cloudinary_public_id, width, height, views, favorites_count, dislikes_count, is_published, created_at, category_id, category:categories(id, name, slug), image_tags(tag:tags(id, name, slug))', { count: 'exact' })
       .eq('creator_id', resolvedUserId)
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1)
@@ -195,20 +199,29 @@ export async function getUserUploads(
       return { images: [], total: 0, error: error.message }
     }
 
-    const formattedImages: UserUploadItem[] = (data || []).map((row) => ({
-      id: row.id,
-      title: row.title || 'Untitled',
-      image_url: row.image_url,
-      cloudinary_public_id: row.cloudinary_public_id,
-      width: row.width,
-      height: row.height,
-      views: row.views || 0,
-      favorites_count: row.favorites_count || 0,
-      dislikes_count: (row as any).dislikes_count || 0,
-      is_published: row.is_published,
-      created_at: row.created_at,
-      category: unwrapJoin(row.category) as any,
-    }))
+    const formattedImages: UserUploadItem[] = (data || []).map((row: any) => {
+      const tagsList = ((row.image_tags as any[]) || [])
+        .map((it: any) => unwrapJoin(it.tag))
+        .filter((t: any) => Boolean(t && t.id && t.name))
+
+      return {
+        id: row.id,
+        title: row.title || 'Untitled',
+        description: row.description || null,
+        image_url: row.image_url,
+        cloudinary_public_id: row.cloudinary_public_id,
+        width: row.width,
+        height: row.height,
+        views: row.views || 0,
+        favorites_count: row.favorites_count || 0,
+        dislikes_count: (row as any).dislikes_count || 0,
+        is_published: row.is_published,
+        created_at: row.created_at,
+        category_id: row.category_id || null,
+        category: unwrapJoin(row.category) as any,
+        tags: tagsList,
+      }
+    })
 
     return {
       images: formattedImages,
@@ -556,6 +569,213 @@ export async function deleteUserImage(imageId: string): Promise<{ success?: bool
   } catch (err: any) {
     console.error('[deleteUserImage] Error:', err)
     return { error: err?.message || 'Failed to delete image' }
+  }
+}
+
+export type UpdateUserImageInput = {
+  title?: string
+  description?: string | null
+  categoryId?: string | null
+  tags?: string[]
+}
+
+/**
+ * Update details for an image uploaded by the authenticated user (or admin).
+ */
+export async function updateUserImage(
+  imageId: string,
+  data: UpdateUserImageInput
+): Promise<{ success?: boolean; image?: Partial<UserUploadItem>; error?: string }> {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) {
+      return { error: 'You must be logged in to edit this image.' }
+    }
+
+    if (!imageId) {
+      return { error: 'Image ID is required.' }
+    }
+
+    const supabaseAdmin = await createAdminClient()
+
+    // 1. Verify ownership or admin
+    const { data: image, error: fetchErr } = await supabaseAdmin
+      .from('images')
+      .select('id, title, description, category_id, creator_id, category:categories(id, name, slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
+      .eq('id', imageId)
+      .maybeSingle()
+
+    if (fetchErr || !image) {
+      return { error: 'Image not found.' }
+    }
+
+    const isAdmin = isUserAdmin(user)
+    if (image.creator_id !== user.id && !isAdmin) {
+      return { error: 'You do not have permission to edit this image.' }
+    }
+
+    const oldCatSlug = (unwrapJoin(image.category) as any)?.slug
+
+    // 2. Prepare field updates
+    const updates: Record<string, unknown> = {}
+    if (data.title !== undefined) {
+      const cleanTitle = data.title.trim()
+      updates.title = cleanTitle || 'Untitled'
+      updates.alt_text = cleanTitle || null
+    }
+    if (data.description !== undefined) {
+      updates.description = data.description ? data.description.trim() : null
+    }
+    if (data.categoryId !== undefined) {
+      updates.category_id = data.categoryId ? data.categoryId.trim() : null
+    }
+
+    if (Object.keys(updates).length > 0) {
+      const { error: updateErr } = await supabaseAdmin
+        .from('images')
+        .update(updates)
+        .eq('id', imageId)
+
+      if (updateErr) {
+        return { error: updateErr.message }
+      }
+    }
+
+    // 3. Sync tags if provided
+    let hadNewTag = false
+    let resolvedTags: Array<{ id: string; name: string; slug: string }> = []
+    if (data.tags !== undefined) {
+      const rawTags = Array.from(new Set(data.tags.map(String).map((t) => t.trim()).filter(Boolean)))
+      const resolvedTagIds: string[] = []
+      const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+      for (const rawTag of rawTags) {
+        if (uuidRegex.test(rawTag)) {
+          resolvedTagIds.push(rawTag)
+          continue
+        }
+
+        const normalizedName = rawTag.toLowerCase().replace(/\s+/g, ' ')
+        const slug = normalizedName.replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
+        if (!slug) continue
+
+        const { data: existingTag } = await supabaseAdmin
+          .from('tags')
+          .select('id, name, slug')
+          .eq('slug', slug)
+          .maybeSingle()
+
+        if (existingTag?.id) {
+          resolvedTagIds.push(existingTag.id)
+        } else {
+          const { data: newTag, error: tagInsertErr } = await supabaseAdmin
+            .from('tags')
+            .insert({ name: normalizedName, slug })
+            .select('id, name, slug')
+            .single()
+
+          if (newTag?.id) {
+            resolvedTagIds.push(newTag.id)
+            hadNewTag = true
+          } else {
+            console.warn('[updateUserImage] Tag creation warning:', tagInsertErr)
+          }
+        }
+      }
+
+      // Diff-based image_tags update
+      const uniqueTagIds = Array.from(new Set(resolvedTagIds))
+      const { data: existingRows } = await supabaseAdmin
+        .from('image_tags')
+        .select('tag_id')
+        .eq('image_id', imageId)
+
+      const existingIds = new Set((existingRows || []).map((r) => r.tag_id))
+      const toAdd = uniqueTagIds.filter((id) => !existingIds.has(id))
+      const toRemove = Array.from(existingIds).filter((id) => !uniqueTagIds.includes(id))
+
+      if (toRemove.length > 0) {
+        await supabaseAdmin
+          .from('image_tags')
+          .delete()
+          .eq('image_id', imageId)
+          .in('tag_id', toRemove)
+      }
+
+      if (toAdd.length > 0) {
+        await supabaseAdmin
+          .from('image_tags')
+          .insert(toAdd.map((tag_id) => ({ image_id: imageId, tag_id })))
+      }
+
+      if (uniqueTagIds.length > 0) {
+        const { data: tagRows } = await supabaseAdmin
+          .from('tags')
+          .select('id, name, slug')
+          .in('id', uniqueTagIds)
+        resolvedTags = tagRows || []
+      }
+    }
+
+    if (hadNewTag) {
+      await invalidateAfterTagChange()
+    }
+
+    // 4. Invalidate caches and revalidate paths
+    let newCatSlug = oldCatSlug
+    let newCatObj: { id: string; name: string; slug: string } | null = unwrapJoin(image.category) as any
+    if (data.categoryId !== undefined) {
+      if (data.categoryId) {
+        const { data: cat } = await supabaseAdmin
+          .from('categories')
+          .select('id, name, slug')
+          .eq('id', data.categoryId)
+          .maybeSingle()
+        newCatSlug = cat?.slug
+        newCatObj = cat || null
+      } else {
+        newCatSlug = undefined
+        newCatObj = null
+      }
+    }
+
+    const modelSlug = (unwrapJoin(image.model) as any)?.slug
+    const celebSlug = (unwrapJoin(image.celebrity) as any)?.slug
+    const creatorSlug = (unwrapJoin(image.creator) as any)?.slug
+
+    revalidatePath('/')
+    revalidatePath('/profile')
+    revalidatePath(`/photo/${imageId}`)
+    revalidatePath(`/user/${user.id}`)
+    revalidatePath('/admin/images')
+    if (oldCatSlug) revalidatePath(`/categories/${oldCatSlug}`)
+    if (newCatSlug && newCatSlug !== oldCatSlug) revalidatePath(`/categories/${newCatSlug}`)
+
+    await invalidateAfterImageChange({
+      categorySlugs: Array.from(new Set([oldCatSlug, newCatSlug].filter(Boolean) as string[])),
+      modelSlugs: modelSlug ? [modelSlug] : [],
+      celebritySlugs: celebSlug ? [celebSlug] : [],
+      creatorSlugs: creatorSlug ? [creatorSlug] : [],
+      relatedChanged: true,
+      searchChanged: true,
+    })
+
+    return {
+      success: true,
+      image: {
+        id: imageId,
+        title: (updates.title as string) ?? image.title,
+        description: (updates.description as string | null) ?? image.description,
+        category_id: (updates.category_id as string | null) ?? image.category_id,
+        category: newCatObj,
+        tags: resolvedTags,
+      },
+    }
+  } catch (err: any) {
+    console.error('[updateUserImage] Error:', err)
+    return { error: err?.message || 'Failed to update image details' }
   }
 }
 

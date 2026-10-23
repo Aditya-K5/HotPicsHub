@@ -3,10 +3,11 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Upload, X, CheckCircle2, AlertCircle, Loader2, Image as ImageIcon, Sparkles, Plus } from 'lucide-react'
+import { Upload, X, CheckCircle2, AlertCircle, Loader2, Image as ImageIcon, Sparkles, Plus, Pencil } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
+import { UserEditImageModal, type EditableImage } from '@/components/user-edit-image-modal'
 
 export type UploadCategory = {
   id: string
@@ -168,7 +169,8 @@ export function UserUploadForm({
   const [uploading, setUploading] = useState(false)
   const [progress, setProgress] = useState(0)
   const [error, setError] = useState<string | null>(null)
-  const [uploadedImage, setUploadedImage] = useState<{ id: string; image_url: string; title: string } | null>(null)
+  const [uploadedImage, setUploadedImage] = useState<EditableImage | null>(null)
+  const [isEditingUploaded, setIsEditingUploaded] = useState(false)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -228,6 +230,7 @@ export function UserUploadForm({
     setProgress(0)
     setError(null)
     setUploadedImage(null)
+    setIsEditingUploaded(false)
     setUploading(false)
   }
 
@@ -269,7 +272,17 @@ export function UserUploadForm({
             const data = JSON.parse(xhr.responseText)
             if (data.success && data.image) {
               setProgress(100)
-              setUploadedImage(data.image)
+              const selectedCat = categories.find((c) => c.id === (data.image.category_id || categoryId)) || null
+              const uploadedItem: EditableImage = {
+                id: data.image.id,
+                title: data.image.title || title || 'Untitled',
+                description: data.image.description ?? (tags.length > 0 ? tags.map((t) => t.name).join(', ') : null),
+                image_url: data.image.image_url,
+                category_id: data.image.category_id || categoryId || null,
+                category: selectedCat ? { id: selectedCat.id, name: selectedCat.name, slug: selectedCat.slug } : null,
+                tags: tags.map((t) => ({ id: t.id, name: t.name, slug: t.slug })),
+              }
+              setUploadedImage(uploadedItem)
               toast.success('Image uploaded successfully!')
               router.refresh()
             } else {
@@ -325,16 +338,24 @@ export function UserUploadForm({
           <div className="flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
             <Button
               variant="outline"
-              className="flex-1 min-w-[140px] h-10 rounded-xl"
+              className="flex-1 min-w-[130px] h-10 rounded-xl"
               onClick={resetForm}
             >
               Upload Another
+            </Button>
+            <Button
+              variant="secondary"
+              className="flex-1 min-w-[130px] h-10 rounded-xl font-semibold flex items-center justify-center gap-1.5 shadow-sm border border-border"
+              onClick={() => setIsEditingUploaded(true)}
+            >
+              <Pencil className="size-3.5 text-primary" />
+              <span>Edit Photo</span>
             </Button>
             <Link
               href={`/photo/${uploadedImage.id}`}
               className={buttonVariants({
                 variant: 'default',
-                className: 'flex-1 min-w-[140px] h-10 rounded-xl bg-primary text-primary-foreground font-semibold flex items-center justify-center',
+                className: 'flex-1 min-w-[130px] h-10 rounded-xl bg-primary text-primary-foreground font-semibold flex items-center justify-center',
               })}
             >
               View Photo
@@ -342,14 +363,25 @@ export function UserUploadForm({
             <Link
               href="/profile"
               className={buttonVariants({
-                variant: 'secondary',
-                className: 'w-full h-10 rounded-xl font-semibold flex items-center justify-center',
+                variant: 'ghost',
+                className: 'w-full h-9 rounded-xl text-xs font-semibold flex items-center justify-center text-muted-foreground hover:text-foreground',
               })}
             >
-              Go to My Profile
+              Go to My Profile →
             </Link>
           </div>
 
+          {/* Edit Modal after Upload */}
+          <UserEditImageModal
+            open={isEditingUploaded}
+            image={uploadedImage}
+            categories={categories}
+            initialTags={existingTags}
+            onClose={() => setIsEditingUploaded(false)}
+            onSuccess={(updated) => {
+              setUploadedImage(updated)
+            }}
+          />
         </div>
       ) : (
         /* Form View */
