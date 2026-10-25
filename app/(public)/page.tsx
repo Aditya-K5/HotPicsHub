@@ -1,7 +1,7 @@
 import { ExploreApp, type GalleryImage } from '@/components/explore-app'
 import { createClient } from '@/lib/supabase/server'
 import { isUserAdmin } from '@/lib/auth-admin'
-import { getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
+import { getGalleryImages, getCategoryList, mapToGalleryImage } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 
 export const revalidate = 3600
@@ -66,34 +66,8 @@ export default async function Page() {
     if (data) favorites = data.map((f) => f.image_id)
   }
 
-  // Format images for the frontend (randomized using session seed so back/forward or browsing pages doesn't re-shuffle)
-  const baseImages: GalleryImage[] = images.map((img) => {
-    const cat = Array.isArray(img.category) ? img.category[0] : img.category
-    const mdl = Array.isArray(img.model) ? img.model[0] : img.model
-    const cel = Array.isArray(img.celebrity) ? img.celebrity[0] : img.celebrity
-    const cre = Array.isArray(img.creator) ? img.creator[0] : img.creator
-    return {
-      id: img.id,
-      title: img.title,
-      alt_text: (img as any).alt_text || undefined,
-      description: img.description || '',
-      category: cat?.name || 'Uncategorized',
-      category_slug: cat?.slug || undefined,
-      model_name: mdl?.name || undefined,
-      model_slug: mdl?.slug || undefined,
-      celebrity_name: cel?.name || undefined,
-      celebrity_slug: cel?.slug || undefined,
-      creator_name: cre?.name || undefined,
-      creator_slug: cre?.slug || undefined,
-      src: img.image_url,
-      ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
-      favorites_count: img.favorites_count ?? 0,
-      views: (img as any).views ?? 0,
-      created_at: img.created_at,
-      width: img.width ?? undefined,
-      height: img.height ?? undefined,
-    }
-  })
+  // Format images for the frontend (with complete uploader attribution and community comments)
+  const baseImages: GalleryImage[] = images.map(mapToGalleryImage)
 
   const formattedImages: GalleryImage[] = seededShuffleArray(baseImages, gallerySeed)
 

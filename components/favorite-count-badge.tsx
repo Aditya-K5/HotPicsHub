@@ -1,6 +1,6 @@
 'use client'
 
-import { ThumbsUp, Eye, ThumbsDown } from 'lucide-react'
+import { ThumbsUp, Eye, ThumbsDown, MessageSquare } from 'lucide-react'
 
 /**
  * Format a counter into human-friendly representation:
@@ -20,24 +20,27 @@ export function formatFavoriteCount(count: number): string {
 }
 
 /**
- * Stats counter badge for gallery cards: displays Views, Likes (thumbs up), and Dislikes (thumbs down).
+ * Stats counter badge for gallery cards: displays Views, Likes (thumbs up), Dislikes, and Community Comments.
  */
 export function FavoriteCountBadge({
   count,
   views,
   dislikes,
+  comments,
   className = '',
 }: {
   count: number
   views?: number
   dislikes?: number
+  comments?: number
   className?: string
 }) {
   const hasViews = typeof views === 'number' && views > 0
   const hasLikes = count > 0
   const hasDislikes = typeof dislikes === 'number' && dislikes > 0
+  const hasComments = typeof comments === 'number' && comments > 0
 
-  if (!hasLikes && !hasViews && !hasDislikes) return null
+  if (!hasLikes && !hasViews && !hasDislikes && !hasComments) return null
 
   return (
     <div
@@ -56,6 +59,14 @@ export function FavoriteCountBadge({
         <ThumbsUp className="size-2.5 fill-white text-white" aria-hidden="true" />
         <span className="tabular-nums font-semibold">{formatFavoriteCount(count)}</span>
       </span>
+
+      {/* Comments */}
+      {hasComments && (
+        <span className="flex items-center gap-1 text-white/90" title={`${comments.toLocaleString()} comments`}>
+          <MessageSquare className="size-2.5 text-white/70" aria-hidden="true" />
+          <span className="tabular-nums font-semibold">{formatFavoriteCount(comments)}</span>
+        </span>
+      )}
 
       {/* Dislikes */}
       {hasDislikes && (

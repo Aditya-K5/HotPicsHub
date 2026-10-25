@@ -574,7 +574,6 @@ export async function deleteUserImage(imageId: string): Promise<{ success?: bool
 
 export type UpdateUserImageInput = {
   title?: string
-  description?: string | null
   categoryId?: string | null
   tags?: string[]
 }
@@ -624,9 +623,6 @@ export async function updateUserImage(
       const cleanTitle = data.title.trim()
       updates.title = cleanTitle || 'Untitled'
       updates.alt_text = cleanTitle || null
-    }
-    if (data.description !== undefined) {
-      updates.description = data.description ? data.description.trim() : null
     }
     if (data.categoryId !== undefined) {
       updates.category_id = data.categoryId ? data.categoryId.trim() : null

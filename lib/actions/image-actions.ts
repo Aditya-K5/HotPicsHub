@@ -18,7 +18,6 @@ export async function uploadImage(formData: FormData) {
     const file = formData.get('file') as File
     const title = (formData.get('title') as string | null) ?? ''
     const altText = (formData.get('altText') as string | null) ?? ''
-    const description = (formData.get('description') as string | null) ?? ''
     const categoryId = formData.get('categoryId') as string
     const modelId = (formData.get('modelId') as string | null) || null
     const celebrityId = (formData.get('celebrityId') as string | null) || null
@@ -50,7 +49,7 @@ export async function uploadImage(formData: FormData) {
       .insert({
         title: title.trim(),
         alt_text: altText.trim() || null,
-        description: description.trim() || null,
+        description: null,
         image_url: uploadResult.secure_url,
         cloudinary_public_id: uploadResult.public_id,
         width: uploadResult.width,
@@ -158,7 +157,6 @@ export async function uploadImage(formData: FormData) {
 export interface UpdateImageMetadataInput {
   title?: string
   altText?: string | null
-  description?: string
   categoryId?: string | null
   modelId?: string | null
   celebrityId?: string | null
@@ -167,7 +165,7 @@ export interface UpdateImageMetadataInput {
 }
 
 /**
- * Update an image's editable metadata (title, description, category) and
+ * Update an image's editable metadata (title, category) and
  * atomically synchronize its tag relationships.
  *
  * - Only fields explicitly provided are changed.
@@ -200,7 +198,6 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     const updates: Record<string, unknown> = {}
     if (data.title !== undefined) updates.title = data.title.trim()
     if (data.altText !== undefined) updates.alt_text = data.altText?.trim() || null
-    if (data.description !== undefined) updates.description = data.description.trim() || null
     if (data.categoryId !== undefined) updates.category_id = data.categoryId || null
     if (data.modelId !== undefined) updates.model_id = data.modelId || null
     if (data.celebrityId !== undefined) updates.celebrity_id = data.celebrityId || null
@@ -309,7 +306,7 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
     const celebChanged = oldCelebritySlug !== newCelebritySlug
     const creatorChanged = oldCreatorSlug !== newCreatorSlug
     const tagsChanged = data.tagIds !== undefined
-    const textChanged = data.title !== undefined || data.description !== undefined
+    const textChanged = data.title !== undefined
 
     await invalidateAfterImageChange({
       categorySlugs: [oldCatSlug, newCatSlug],

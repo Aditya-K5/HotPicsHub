@@ -34,10 +34,6 @@ export async function POST(request: Request) {
     let title = ((formData.get('title') as string | null) ?? '').trim()
     const categoryId = ((formData.get('categoryId') as string | null) ?? '').trim()
     const rawTags = Array.from(new Set(formData.getAll('tags').map(String).map((t) => t.trim()).filter(Boolean)))
-    let description = ((formData.get('description') as string | null) ?? '').trim()
-    if (!description && rawTags.length > 0) {
-      description = rawTags.join(', ')
-    }
 
     // 3. Validation
     if (!file || typeof file === 'string') {
@@ -91,7 +87,7 @@ export async function POST(request: Request) {
       .insert({
         title: title || 'Untitled',
         alt_text: title || null,
-        description: description || null,
+        description: null,
         image_url: uploadResult.secure_url,
         cloudinary_public_id: uploadResult.public_id,
         width: uploadResult.width,

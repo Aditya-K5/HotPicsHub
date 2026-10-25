@@ -21,7 +21,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [title, setTitle] = useState('')
   const [altText, setAltText] = useState('')
-  const [description, setDescription] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [isPublished, setIsPublished] = useState(true)
   const [status, setStatus] = useState('')
@@ -86,7 +85,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     form.append('file', files[0])
     form.append('title', title.trim())
     form.append('altText', altText.trim())
-    form.append('description', description.trim())
     form.append('categoryId', categoryId)
     form.append('isPublished', isPublished.toString())
     if (selectedModel) form.append('modelId', selectedModel.id)
@@ -111,7 +109,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     setFiles([])
     setTitle('')
     setAltText('')
-    setDescription('')
     setSelectedTags([])
     setSelectedModel(null)
     setSelectedCelebrity(null)
@@ -178,16 +175,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
                   </p>
                 </label>
 
-                <label className="flex flex-col gap-2 text-sm">
-                  <span>Description <span className="text-muted-foreground font-normal">(Optional)</span></span>
-                  <textarea
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    rows={2}
-                    className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 resize-y min-h-[65px]"
-                    placeholder="Detailed photo description, background or context..."
-                  />
-                </label>
 
                 <div className="space-y-5 rounded-2xl border border-border bg-muted/20 p-5">
                   <h2 className="font-semibold text-base">Add Metadata</h2>

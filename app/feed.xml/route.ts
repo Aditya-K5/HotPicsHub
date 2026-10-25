@@ -33,9 +33,6 @@ export async function GET() {
       const title = img.title ? escapeXml(img.title) : escapeXml(`${modelName}${categoryName} High-Resolution Photo`)
       const link = `${baseUrl}/photo/${img.id}`
       const pubDate = img.created_at ? new Date(img.created_at).toUTCString() : buildDate
-      const description = img.description
-        ? escapeXml(img.description)
-        : escapeXml(`View and download ${modelName}${categoryName} full-size HD nude picture on HotPicsHub.`)
       const imageUrl = img.image_url ? escapeXml(img.image_url) : ''
       const richAltText = formatImageAltText({
         altText: img.alt_text,
@@ -46,6 +43,7 @@ export async function GET() {
         creatorName: (img as any).creator_name,
         id: img.id,
       })
+      const description = escapeXml(richAltText || `View and download ${modelName}${categoryName} full-size HD nude picture on HotPicsHub.`)
       const escapedAlt = escapeXml(richAltText)
 
       return `    <item>

@@ -276,7 +276,6 @@ export function UserUploadForm({
               const uploadedItem: EditableImage = {
                 id: data.image.id,
                 title: data.image.title || title || 'Untitled',
-                description: data.image.description ?? (tags.length > 0 ? tags.map((t) => t.name).join(', ') : null),
                 image_url: data.image.image_url,
                 category_id: data.image.category_id || categoryId || null,
                 category: selectedCat ? { id: selectedCat.id, name: selectedCat.name, slug: selectedCat.slug } : null,
@@ -319,12 +318,15 @@ export function UserUploadForm({
       {/* Success View */}
       {uploadedImage ? (
         <div className="flex flex-col items-center justify-center p-8 text-center bg-card rounded-2xl border border-border">
-          <div className="size-16 rounded-full bg-emerald-500/10 text-emerald-400 grid place-items-center mb-4 border border-emerald-500/20">
-            <CheckCircle2 className="size-8" />
+          <div className="size-16 rounded-full bg-gradient-to-tr from-rose-500/20 to-amber-500/20 text-rose-500 grid place-items-center mb-4 border border-rose-500/30 shadow-lg shadow-rose-500/10">
+            <Sparkles className="size-8 text-rose-500 animate-pulse" />
           </div>
-          <h2 className="text-xl font-bold tracking-tight mb-2">Upload Complete!</h2>
+          <h2 className="text-xl font-bold tracking-tight mb-2">Shared with the Community!</h2>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-xs font-semibold mb-3">
+            <span>🎉 +25 Reputation Points earned towards your Contributor Rank</span>
+          </div>
           <p className="text-xs text-muted-foreground max-w-sm mb-6">
-            Your image is now live in the gallery and added to your profile.
+            Your photo is now live in the community gallery, attributed to your profile, and open for members to like and comment!
           </p>
 
           <div className="relative size-44 rounded-xl overflow-hidden border border-border mb-6 shadow-md bg-black">

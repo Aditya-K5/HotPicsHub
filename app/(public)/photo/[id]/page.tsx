@@ -83,21 +83,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
     fullTitle = `${base} | HotPicsHub`
     description =
-      image.description ||
-      (isCelebrity
+      isCelebrity
         ? `View full-size HD hot & sexy photo of ${personName || rawTitle} in ${catName}. ${descriptiveAlt} Free high-resolution wallpaper & photo on HotPicsHub.`
-        : `View full-size HD photo of ${personName || rawTitle} in ${catName}. ${descriptiveAlt} Free download and gallery on HotPicsHub.`)
+        : `View full-size HD photo of ${personName || rawTitle} in ${catName}. ${descriptiveAlt} Free download and gallery on HotPicsHub.`
   } else if (isCelebrity) {
     const titleBase = `${personName || 'Celebrity'} Hot & Sexy ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo`
     fullTitle = `${titleBase} | HotPicsHub`
     description =
-      image.description ||
       `View full-size HD hot & sexy photo of ${personName || 'celebrity'} in ${catName}. ${descriptiveAlt} Free high-resolution wallpaper & photo on HotPicsHub.`
   } else {
     const titleBase = `${personName ? `${personName} ` : ''}Hot ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo`
     fullTitle = `${titleBase} | HotPicsHub`
     description =
-      image.description ||
       `View full-size HD photo of ${personName || 'model'} in ${catName}. ${descriptiveAlt} Free download and gallery on HotPicsHub.`
   }
 
@@ -240,7 +237,7 @@ export default async function PhotoDetailPage({ params }: Props) {
         contentUrl: image.image_url,
         name: rawTitle || photoName,
         caption: rawTitle || descriptiveAlt,
-        description: image.description || descriptiveAlt,
+        description: descriptiveAlt,
         width: image.width ? `${image.width} px` : undefined,
         height: image.height ? `${image.height} px` : undefined,
         datePublished: image.created_at,
@@ -383,7 +380,6 @@ export default async function PhotoDetailPage({ params }: Props) {
                       image={{
                         id: image.id,
                         title: image.title || '',
-                        description: image.description,
                         image_url: image.image_url,
                         category_id: image.category_id,
                         category: image.category,
@@ -437,11 +433,6 @@ export default async function PhotoDetailPage({ params }: Props) {
                 <h1 className="text-xl font-bold tracking-tight md:text-2xl text-foreground">
                   {photoName}
                 </h1>
-                {image.description && (
-                  <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                    {image.description}
-                  </p>
-                )}
 
                 <div className="mt-6 divide-y divide-border/40 text-xs">
                   {/* Uploader Attribution ("Uploaded by Whom") */}
@@ -452,9 +443,16 @@ export default async function PhotoDetailPage({ params }: Props) {
                       </span>
                       <Link
                         href={`/user/${image.uploader.id}`}
-                        className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:underline"
+                        className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:underline group/uploader"
                       >
-                        <span>{image.uploader.name}</span>
+                        {image.uploader.avatar_url ? (
+                          <img
+                            src={image.uploader.avatar_url}
+                            alt={image.uploader.name}
+                            className="size-4 rounded-full object-cover shrink-0 ring-1 ring-border"
+                          />
+                        ) : null}
+                        <span className="group-hover/uploader:text-primary transition-colors">{image.uploader.name}</span>
                         {image.uploader.rank_tier && (
                           <UserRankBadge tier={image.uploader.rank_tier} title={image.uploader.rank_title} size="xs" />
                         )}

@@ -32,7 +32,35 @@ import { shuffleArray, distributeIntoColumns, distributeIntoColumnsIncremental, 
 import { useColumnCount } from '@/lib/hooks/use-column-count'
 import { useSearchSuggestions } from '@/lib/queries'
 
-export type GalleryImage = { id: string; title: string; category: string; src: string; ratio: string; alt_text?: string; description?: string; width?: number; height?: number; favorites_count?: number; dislikes_count?: number; views?: number; created_at?: string; category_slug?: string; model_name?: string; model_slug?: string; celebrity_name?: string; celebrity_slug?: string; creator_name?: string; creator_slug?: string; uploader_id?: string | null; uploader_name?: string | null; is_recommended?: boolean }
+export type GalleryImage = {
+  id: string
+  title: string
+  category: string
+  src: string
+  ratio: string
+  alt_text?: string
+  description?: string
+  width?: number
+  height?: number
+  favorites_count?: number
+  dislikes_count?: number
+  views?: number
+  created_at?: string
+  category_slug?: string
+  model_name?: string
+  model_slug?: string
+  celebrity_name?: string
+  celebrity_slug?: string
+  creator_name?: string
+  creator_slug?: string
+  uploader_id?: string | null
+  uploader_name?: string | null
+  uploader_avatar?: string | null
+  uploader_rank_tier?: number | null
+  uploader_rank_title?: string | null
+  comments_count?: number
+  is_recommended?: boolean
+}
 
 export type SortOption = 'default' | 'newest' | 'oldest' | 'most_viewed' | 'most_liked'
 
@@ -1717,18 +1745,22 @@ export function ExploreApp({
 
                 {/* Non-JS crawler fallback: crawlable links to remaining photos in gallery */}
                 {allCurrentImages.length > INITIAL_BATCH_SIZE && (
-                  <noscript>
-                    <div className="my-6 rounded-lg border border-border/40 p-4 text-xs text-muted-foreground">
-                      <p className="mb-2 font-medium text-foreground">More photos in this gallery:</p>
-                      <div className="flex flex-wrap gap-2">
-                        {allCurrentImages.slice(INITIAL_BATCH_SIZE).map((img) => (
-                          <a key={img.id} href={`/photo/${img.id}`} className="underline hover:text-foreground">
-                            {img.title || `${img.category} photo #${img.id.slice(0, 8)}`}
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  </noscript>
+                  <noscript
+                    dangerouslySetInnerHTML={{
+                      __html: `<div class="my-6 rounded-lg border border-border/40 p-4 text-xs text-muted-foreground"><p class="mb-2 font-medium text-foreground">More photos in this gallery:</p><div class="flex flex-wrap gap-2">${allCurrentImages
+                        .slice(INITIAL_BATCH_SIZE)
+                        .map(
+                          (img) =>
+                            `<a href="/photo/${img.id}" class="underline hover:text-foreground">${
+                              (img.title || `${img.category} photo #${img.id.slice(0, 8)}`)
+                                .replace(/&/g, '&amp;')
+                                .replace(/</g, '&lt;')
+                                .replace(/>/g, '&gt;')
+                            }</a>`
+                        )
+                        .join(' ')}</div></div>`,
+                    }}
+                  />
                 )}
 
                 {/* ── Empty state ─────────────────────────────────────────── */}

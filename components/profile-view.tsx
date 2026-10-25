@@ -1009,7 +1009,6 @@ export function ProfileView({
                   ? {
                       ...item,
                       title: updated.title,
-                      description: updated.description,
                       category_id: updated.category_id,
                       category: updated.category
                         ? { id: updated.category.id, name: updated.category.name, slug: updated.category.slug || '' }

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Bookmark } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
+import { UserRankBadge } from '@/components/user-rank-badge'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import type { GalleryImage } from '@/components/explore-app'
 
@@ -95,6 +96,39 @@ export const GalleryCard = React.memo(function GalleryCard({
           quality="auto"
         />
       </Link>
+      {/* Community Uploader attribution pill */}
+      {image.uploader_id && image.uploader_name && (
+        <Link
+          href={`/user/${image.uploader_id}`}
+          onClick={(e) => e.stopPropagation()}
+          className="absolute left-2.5 top-2.5 sm:left-3 sm:top-3 z-10 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-2 py-1 text-xs font-medium text-white shadow-sm transition hover:bg-black/85 hover:border-white/40 max-w-[140px] sm:max-w-[175px] group/uploader"
+          title={`Uploaded by ${image.uploader_name}`}
+        >
+          {image.uploader_avatar ? (
+            <img
+              src={image.uploader_avatar}
+              alt={image.uploader_name}
+              className="size-4 rounded-full object-cover shrink-0 ring-1 ring-white/30"
+            />
+          ) : (
+            <span className="size-4 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 text-[9px] text-white flex items-center justify-center font-bold shrink-0">
+              {image.uploader_name[0].toUpperCase()}
+            </span>
+          )}
+          <span className="truncate text-[10px] sm:text-[11px] font-medium text-white/95 group-hover/uploader:text-rose-300 transition-colors">
+            {image.uploader_name}
+          </span>
+          {image.uploader_rank_tier ? (
+            <UserRankBadge
+              tier={image.uploader_rank_tier}
+              title={image.uploader_rank_title ?? undefined}
+              size="xs"
+              className="hidden sm:inline-flex shrink-0 !py-0 !px-1 text-[8px]"
+            />
+          ) : null}
+        </Link>
+      )}
+
       <button
         onClick={(event) => {
           event.stopPropagation()
@@ -117,6 +151,7 @@ export const GalleryCard = React.memo(function GalleryCard({
           count={favoriteCount}
           views={image.views ?? 0}
           dislikes={image.dislikes_count ?? 0}
+          comments={image.comments_count ?? 0}
           className="pointer-events-auto"
         />
         {(image.model_name || image.celebrity_name || image.creator_name) && (
@@ -163,6 +198,8 @@ export const GalleryCard = React.memo(function GalleryCard({
     prev.favoriteCount === next.favoriteCount &&
     prev.image.views === next.image.views &&
     prev.image.dislikes_count === next.image.dislikes_count &&
+    prev.image.comments_count === next.image.comments_count &&
+    prev.image.uploader_id === next.image.uploader_id &&
     prev.idx === next.idx &&
     prev.isAboveTheFold === next.isAboveTheFold &&
     prev.isLcp === next.isLcp &&

@@ -41,7 +41,6 @@ export type ViewerImage = {
   src: string
   ratio: string
   alt_text?: string | null
-  description?: string
   width?: number
   height?: number
   favorites_count?: number
@@ -62,8 +61,9 @@ export type ViewerImage = {
   uploader_id?: string | null
   uploader_name?: string | null
   uploader_avatar?: string | null
-  uploader_rank_tier?: number
-  uploader_rank_title?: string
+  uploader_rank_tier?: number | null
+  uploader_rank_title?: string | null
+  comments_count?: number
 }
 
 interface ImageViewerModalProps {
@@ -265,7 +265,11 @@ export function ImageViewerModal({
   const [copied, setCopied] = useState(false)
   const [isFullView, setIsFullView] = useState(false)
   const [activePanel, setActivePanel] = useState<'related' | 'comments'>('related')
-  const [commentsCount, setCommentsCount] = useState<number>(0)
+  const [commentsCount, setCommentsCount] = useState<number>(image?.comments_count ?? 0)
+
+  useEffect(() => {
+    setCommentsCount(image?.comments_count ?? 0)
+  }, [image?.id, image?.comments_count])
 
   const imageWrapperRef = useRef<HTMLDivElement>(null)
   // Scroll-to-top whenever the viewed image changes (see effect below)
@@ -1032,22 +1036,33 @@ export function ImageViewerModal({
 
                 {/* Uploader attribution ("Uploaded by Whom") */}
                 <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
-                  {image.uploader_id ? (
+                  {image.uploader_id && image.uploader_name ? (
                     <Link
                       href={`/user/${image.uploader_id}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-2.5 py-0.5 text-[11px] font-medium text-white transition border border-white/15 backdrop-blur-sm"
-                      title={`Uploaded by ${image.uploader_name || 'Contributor'}`}
+                      className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 px-2.5 py-1 text-[11px] font-medium text-white transition border border-white/15 backdrop-blur-sm group/uploader"
+                      title={`Uploaded by ${image.uploader_name}`}
                     >
-                      <span className="size-3.5 rounded-full bg-primary/60 border border-white/30 text-[8px] font-black grid place-items-center uppercase select-none">
-                        {(image.uploader_name || 'U').charAt(0)}
-                      </span>
-                      <span className="text-white/80">
-                        Uploaded by <span className="text-white font-semibold underline decoration-white/30">{image.uploader_name || 'Contributor'}</span>
-                      </span>
-                      {image.uploader_rank_tier && (
-                        <UserRankBadge tier={image.uploader_rank_tier} title={image.uploader_rank_title} size="xs" />
+                      {image.uploader_avatar ? (
+                        <img
+                          src={image.uploader_avatar}
+                          alt={image.uploader_name}
+                          className="size-4 rounded-full object-cover shrink-0 ring-1 ring-white/30"
+                        />
+                      ) : (
+                        <span className="size-4 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 border border-white/30 text-[9px] font-black grid place-items-center uppercase select-none text-white shrink-0">
+                          {image.uploader_name.charAt(0).toUpperCase()}
+                        </span>
                       )}
+                      <span className="text-white/80">
+                        Uploaded by{' '}
+                        <span className="text-white font-semibold underline decoration-white/30 group-hover/uploader:text-rose-300 transition-colors">
+                          {image.uploader_name}
+                        </span>
+                      </span>
+                      {image.uploader_rank_tier ? (
+                        <UserRankBadge tier={image.uploader_rank_tier} title={image.uploader_rank_title ?? undefined} size="xs" />
+                      ) : null}
                     </Link>
                   ) : (
                     <span className="inline-flex items-center gap-1 text-[10px] text-white/50">

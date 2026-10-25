@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
-import { getCreatorDetail, getGalleryImages, getCategoryList, getCreatorsWithCounts } from '@/lib/data/public-gallery'
+import { getCreatorDetail, getGalleryImages, getCategoryList, getCreatorsWithCounts, mapToGalleryImage } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -109,25 +109,7 @@ export default async function CreatorProfilePage({ params }: Props) {
     }
   }
 
-  const formattedImages = images.map((img) => {
-    const cat = Array.isArray(img.category) ? img.category[0] : img.category
-    return {
-      id: img.id,
-      title: img.title ?? '',
-      category: cat?.name ?? 'Creator',
-      category_slug: cat?.slug ?? undefined,
-      creator_name: creator.name,
-      creator_slug: creator.slug,
-      src: img.image_url,
-      ratio: (img.width ?? 1) >= (img.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
-      description: img.description ?? '',
-      width: img.width ?? undefined,
-      height: img.height ?? undefined,
-      favorites_count: img.favorites_count ?? 0,
-      views: (img as any).views ?? 0,
-      created_at: (img as any).created_at,
-    }
-  })
+  const formattedImages = images.map(mapToGalleryImage)
 
   const jsonLd = {
     '@context': 'https://schema.org',

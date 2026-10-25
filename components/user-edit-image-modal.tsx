@@ -11,7 +11,6 @@ import { toast } from 'sonner'
 export type EditableImage = {
   id: string
   title: string
-  description?: string | null
   image_url: string
   category_id?: string | null
   category?: { id: string; name: string; slug?: string } | null
@@ -58,7 +57,6 @@ export function UserEditImageModal({
 
   const [title, setTitle] = useState('')
   const [categoryId, setCategoryId] = useState('')
-  const [description, setDescription] = useState('')
   const [tags, setTags] = useState<TagChip[]>([])
   const [tagInput, setTagInput] = useState('')
   const [existingTags, setExistingTags] = useState<TagOption[]>(initialTags)
@@ -75,7 +73,6 @@ export function UserEditImageModal({
 
     setTitle(image.title === 'Untitled' ? '' : image.title || '')
     setCategoryId(image.category_id || image.category?.id || '')
-    setDescription(image.description || '')
 
     const initialTagChips: TagChip[] = (image.tags || []).map((t) => ({
       id: t.id,
@@ -211,7 +208,6 @@ export function UserEditImageModal({
     try {
       const res = await updateUserImage(image.id, {
         title: title.trim() || 'Untitled',
-        description: description.trim() || null,
         categoryId: categoryId || null,
         tags: tags.map((t) => t.name),
       })
@@ -230,7 +226,6 @@ export function UserEditImageModal({
       const updatedImage: EditableImage = {
         ...image,
         title: title.trim() || 'Untitled',
-        description: description.trim() || null,
         category_id: categoryId || null,
         category: updatedCategory ? { id: updatedCategory.id, name: updatedCategory.name, slug: updatedCategory.slug } : null,
         tags: tags.map((t) => ({ id: t.id, name: t.name, slug: t.slug })),
@@ -273,7 +268,7 @@ export function UserEditImageModal({
                 Edit Photo Details
               </h2>
               <p className="text-[11px] text-muted-foreground">
-                Update the title, category, tags, or description
+                Update the title, category, or tags
               </p>
             </div>
           </div>
@@ -444,21 +439,6 @@ export function UserEditImageModal({
                 </div>
               )}
             </div>
-          </div>
-
-          {/* Description Textarea */}
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-              Description <span className="font-normal text-muted-foreground/60">(Optional)</span>
-            </label>
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              rows={3}
-              placeholder="Add details, caption, or context about this photo..."
-              className="w-full rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-none"
-              maxLength={500}
-            />
           </div>
 
           {/* Modal Footer Actions */}

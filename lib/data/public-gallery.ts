@@ -7,6 +7,7 @@ import { CACHE_TTL } from '@/lib/cache/policy'
 import { normalizeSearchTerm } from '@/lib/normalize'
 import type { FormattedRecommendation } from '@/lib/recommendation/types'
 import type { RecommendationProfile } from '@/lib/recommendation/types'
+import type { GalleryImage } from '@/components/explore-app'
 import * as queries from '@/lib/data/gallery-queries'
 
 // ---------------------------------------------------------------------------
@@ -364,4 +365,44 @@ export function getRelatedImages(
     fetcher,
     { tags: [CACHE_TAG.related] }
   )
+}
+
+/**
+ * Standard mapper to convert PublicImageRow (from Supabase queries) into client-ready GalleryImage
+ * with complete community uploader and comment counts.
+ */
+export function mapToGalleryImage(img: queries.PublicImageRow): GalleryImage {
+  const cat = Array.isArray(img.category) ? img.category[0] : img.category
+  const mdl = Array.isArray(img.model) ? img.model[0] : img.model
+  const cel = Array.isArray(img.celebrity) ? img.celebrity[0] : img.celebrity
+  const cre = Array.isArray(img.creator) ? img.creator[0] : img.creator
+
+  return {
+    id: img.id,
+    title: img.title,
+    alt_text: (img as any).alt_text || undefined,
+    description: img.description || '',
+    category: cat?.name || 'Uncategorized',
+    category_slug: cat?.slug || undefined,
+    model_name: mdl?.name || undefined,
+    model_slug: mdl?.slug || undefined,
+    celebrity_name: cel?.name || undefined,
+    celebrity_slug: cel?.slug || undefined,
+    creator_name: cre?.name || undefined,
+    creator_slug: cre?.slug || undefined,
+    uploader_id: img.uploader?.id ?? null,
+    uploader_name: img.uploader?.name ?? null,
+    uploader_avatar: img.uploader?.avatar_url ?? null,
+    uploader_rank_tier: img.uploader?.rank_tier ?? null,
+    uploader_rank_title: img.uploader?.rank_title ?? null,
+    comments_count: img.comments_count ?? 0,
+    src: img.image_url,
+    ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
+    favorites_count: img.favorites_count ?? 0,
+    dislikes_count: (img as any).dislikes_count ?? 0,
+    views: (img as any).views ?? 0,
+    created_at: img.created_at,
+    width: img.width ?? undefined,
+    height: img.height ?? undefined,
+  }
 }

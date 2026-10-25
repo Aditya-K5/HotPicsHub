@@ -6,7 +6,7 @@ import { RANK_TIERS, getUserRank, formatPoints } from '@/lib/reputation'
 
 interface UserRankBadgeProps {
   tier?: number
-  title?: string
+  title?: string | null
   points?: number
   size?: 'xs' | 'sm' | 'md' | 'lg'
   showPoints?: boolean

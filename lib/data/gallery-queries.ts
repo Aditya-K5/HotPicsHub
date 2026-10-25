@@ -6,6 +6,24 @@ import {
 } from '@/lib/services/search-ranking'
 import type { RecommendationProfile } from '@/lib/recommendation/types'
 import { createPublicClient } from '@/lib/supabase/public'
+import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js'
+
+let adminClientInstance: SupabaseClient | null = null
+
+function getAdminClient(): SupabaseClient | null {
+  if (adminClientInstance) return adminClientInstance
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url || !serviceKey) return null
+  try {
+    adminClientInstance = createSupabaseClient(url, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    })
+    return adminClientInstance
+  } catch {
+    return null
+  }
+}
 
 // ---------------------------------------------------------------------------
 // Raw Supabase reads for the public gallery (phase 20).
@@ -80,6 +98,14 @@ export interface PublicImageRow {
   celebrity?: CelebrityRef | CelebrityRef[] | null
   creator?: CreatorRef | CreatorRef[] | null
   image_tags?: ImageTagJunction[] | null
+  uploader?: {
+    id: string
+    name: string
+    avatar_url: string | null
+    rank_tier?: number | null
+    rank_title?: string | null
+  } | null
+  comments_count?: number
 }
 
 export interface FormattedPublicImage {
@@ -103,6 +129,11 @@ export interface FormattedPublicImage {
   creator_name?: string | null
   creator_slug?: string | null
   uploader_id?: string | null
+  uploader_name?: string | null
+  uploader_avatar?: string | null
+  uploader_rank_tier?: number | null
+  uploader_rank_title?: string | null
+  comments_count?: number
   ratio: string
   favorites_count: number
   dislikes_count?: number | null
@@ -336,7 +367,12 @@ export function formatPublicImage(row: PublicImageRow): FormattedPublicImage {
     creator_id: row.content_creator_id ?? row.creator_id ?? null,
     creator_name: creator?.name ?? null,
     creator_slug: creator?.slug ?? null,
-    uploader_id: row.creator_id ?? null,
+    uploader_id: row.uploader?.id ?? null,
+    uploader_name: row.uploader?.name ?? null,
+    uploader_avatar: row.uploader?.avatar_url ?? null,
+    uploader_rank_tier: row.uploader?.rank_tier ?? null,
+    uploader_rank_title: row.uploader?.rank_title ?? null,
+    comments_count: row.comments_count ?? 0,
     ratio: (row.width ?? 1) >= (row.height ?? 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
     favorites_count: row.favorites_count ?? 0,
     dislikes_count: row.dislikes_count ?? 0,
@@ -380,6 +416,93 @@ export interface FetchPublishedImagesOptions {
   creatorId?: string
 }
 
+export interface CommunityUploaderMeta {
+  id: string
+  name: string
+  avatar_url: string | null
+  rank_tier: number
+  rank_title: string
+}
+
+/**
+ * Batch-enriches a collection of public images with their uploader profiles
+ * (name, avatar, rank tier) and comment counts with minimal database round-trips.
+ */
+export async function enrichImagesWithCommunityData(
+  images: PublicImageRow[]
+): Promise<void> {
+  if (!images || images.length === 0) return
+
+  const creatorIds = Array.from(
+    new Set(images.map((img) => img.creator_id).filter(Boolean) as string[])
+  )
+  const imageIds = images.map((img) => img.id).filter(Boolean)
+
+  const supabase = createPublicClient()
+  const adminClient = getAdminClient()
+  const dbClient = adminClient || supabase
+
+  // 1. Fetch uploader profiles if any exist
+  const uploaderMap = new Map<string, CommunityUploaderMeta>()
+  if (creatorIds.length > 0) {
+    try {
+      const { data: profiles } = await dbClient
+        .from('profiles')
+        .select('id, name, email, avatar_url, role')
+        .in('id', creatorIds)
+
+      if (profiles) {
+        for (const p of profiles) {
+          const isAdmin = p.role === 'admin'
+          const rawName = p.name?.trim()
+          const emailPrefix = p.email ? p.email.split('@')[0] : null
+          const displayName = rawName || emailPrefix || 'Contributor'
+          const avatarUrl =
+            p.avatar_url ||
+            `https://api.dicebear.com/7.x/notionists-neutral/svg?seed=${encodeURIComponent(displayName)}`
+
+          uploaderMap.set(p.id, {
+            id: p.id,
+            name: displayName,
+            avatar_url: avatarUrl,
+            rank_tier: isAdmin ? 6 : 1,
+            rank_title: isAdmin ? 'Staff Admin' : 'Novice Contributor',
+          })
+        }
+      }
+    } catch (e) {
+      console.warn('[enrichImagesWithCommunityData] Failed to load uploader profiles:', e)
+    }
+  }
+
+  // 2. Fetch comment counts
+  const commentCountMap = new Map<string, number>()
+  if (imageIds.length > 0) {
+    try {
+      const { data: comments } = await supabase
+        .from('comments')
+        .select('image_id')
+        .in('image_id', imageIds)
+
+      if (comments) {
+        for (const c of comments) {
+          commentCountMap.set(c.image_id, (commentCountMap.get(c.image_id) || 0) + 1)
+        }
+      }
+    } catch {
+      // Ignore if comments table empty or inaccessible
+    }
+  }
+
+  // 3. Attach community metadata to each image row
+  for (const img of images) {
+    if (img.creator_id && uploaderMap.has(img.creator_id)) {
+      img.uploader = uploaderMap.get(img.creator_id) || null
+    }
+    img.comments_count = commentCountMap.get(img.id) || 0
+  }
+}
+
 /** All published images, newest first — the unscoped gallery feed. */
 export async function fetchPublishedImages(
   options: FetchPublishedImagesOptions = {}
@@ -415,7 +538,9 @@ export async function fetchPublishedImages(
     error = fallbackRes.error
   }
   if (error) throw new Error(`Failed to load published images: ${error.message}`)
-  return (data ?? []) as PublicImageRow[]
+  const rows = (data ?? []) as PublicImageRow[]
+  await enrichImagesWithCommunityData(rows)
+  return rows
 }
 
 /**
@@ -858,17 +983,29 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
   let uploader: ImageUploaderInfo | null = null
   const uploaderId = (data as any).creator_id
   if (uploaderId) {
-    const { data: uploaderProfile } = await supabase
+    const adminClient = getAdminClient()
+    const dbClient = adminClient || supabase
+    const { data: uploaderProfile } = await dbClient
       .from('profiles')
-      .select('id, name, avatar_url')
+      .select('id, name, email, avatar_url, role')
       .eq('id', uploaderId)
       .maybeSingle()
 
     if (uploaderProfile) {
+      const isAdmin = uploaderProfile.role === 'admin'
+      const rawName = uploaderProfile.name?.trim()
+      const emailPrefix = uploaderProfile.email ? uploaderProfile.email.split('@')[0] : null
+      const displayName = rawName || emailPrefix || 'Contributor'
+      const avatarUrl =
+        uploaderProfile.avatar_url ||
+        `https://api.dicebear.com/7.x/notionists-neutral/svg?seed=${encodeURIComponent(displayName)}`
+
       uploader = {
         id: uploaderProfile.id,
-        name: uploaderProfile.name || 'Contributor',
-        avatar_url: uploaderProfile.avatar_url || null,
+        name: displayName,
+        avatar_url: avatarUrl,
+        rank_tier: isAdmin ? 6 : 1,
+        rank_title: isAdmin ? 'Staff Admin' : 'Novice Contributor',
       }
     }
   }
@@ -940,8 +1077,10 @@ export async function fetchBrowseImages(options: BrowseImagesOptions): Promise<P
   }
 
   const total = count ?? 0
+  const rows = (data ?? []) as PublicImageRow[]
+  await enrichImagesWithCommunityData(rows)
   return {
-    images: ((data ?? []) as PublicImageRow[]).map(formatPublicImage),
+    images: rows.map(formatPublicImage),
     pagination: {
       page,
       limit,

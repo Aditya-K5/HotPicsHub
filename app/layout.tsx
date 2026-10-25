@@ -135,16 +135,33 @@ export default function RootLayout({
             __html: `
               (function() {
                 if (typeof window === 'undefined') return;
-                window.addEventListener('load', function() {
-                  try {
-                    var els = document.querySelectorAll('[bis_skin_checked], [bis_register], [cz-shortcut-listen]');
-                    for (var i = 0; i < els.length; i++) {
-                      els[i].removeAttribute('bis_skin_checked');
-                      els[i].removeAttribute('bis_register');
-                      els[i].removeAttribute('cz-shortcut-listen');
+                try {
+                  var origSetAttr = Element.prototype.setAttribute;
+                  Element.prototype.setAttribute = function(name, value) {
+                    if (name === 'bis_skin_checked' || name === 'bis_register' || name === 'cz-shortcut-listen') {
+                      return;
                     }
-                  } catch (e) {}
-                });
+                    return origSetAttr.apply(this, arguments);
+                  };
+                } catch (e) {}
+
+                try {
+                  var observer = new MutationObserver(function(mutations) {
+                    for (var i = 0; i < mutations.length; i++) {
+                      var m = mutations[i];
+                      if (m.type === 'attributes' && m.attributeName) {
+                        if (m.attributeName === 'bis_skin_checked' || m.attributeName === 'bis_register' || m.attributeName === 'cz-shortcut-listen') {
+                          m.target.removeAttribute(m.attributeName);
+                        }
+                      }
+                    }
+                  });
+                  observer.observe(document.documentElement, {
+                    subtree: true,
+                    attributes: true,
+                    attributeFilter: ['bis_skin_checked', 'bis_register', 'cz-shortcut-listen']
+                  });
+                } catch (e) {}
               })();
             `,
           }}
