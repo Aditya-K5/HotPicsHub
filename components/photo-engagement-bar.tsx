@@ -172,7 +172,7 @@ export function PhotoEngagementBar({
   // ── Vertical Rail Variant (for Desktop Lightbox modal) ───────────────
   if (variant === 'rail') {
     return (
-      <div className={`flex flex-col items-center gap-2.5 rounded-full bg-black/60 p-2 border border-white/10 backdrop-blur-md shadow-2xl ${className}`}>
+      <div className={`flex flex-col items-center gap-2.5 rounded-full bg-black/85 md:bg-black/60 p-2 border border-white/10 md:backdrop-blur-md shadow-2xl ${className}`}>
         {/* Like */}
         <div className="flex flex-col items-center">
           <button
@@ -244,7 +244,7 @@ export function PhotoEngagementBar({
   // ── Compact Variant (for Mobile Bars & Card Overlays) ─────────────────
   if (variant === 'compact') {
     return (
-      <div className={`inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-md px-2 py-1 border border-white/15 text-white shadow-md ${className}`}>
+      <div className={`inline-flex items-center gap-1.5 rounded-full bg-black/90 md:bg-black/70 md:backdrop-blur-md px-2 py-1 border border-white/15 text-white shadow-md ${className}`}>
         <button
           type="button"
           onClick={(e) => {
@@ -306,7 +306,7 @@ export function PhotoEngagementBar({
   // ── Default Showcase Variant (Photo detail page & Main Viewers) ─────
   return (
     <div
-      className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card/60 p-3 sm:px-4 sm:py-3 backdrop-blur-md shadow-sm ${className}`}
+      className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card md:bg-card/60 p-3 sm:px-4 sm:py-3 md:backdrop-blur-md shadow-sm ${className}`}
     >
       {/* Left: Like & Dislike Segmented Controller */}
       <div className="flex items-center gap-1 rounded-xl bg-muted/50 p-1 border border-border/40">

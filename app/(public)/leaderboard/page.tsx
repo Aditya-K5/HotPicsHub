@@ -128,7 +128,7 @@ export default async function LeaderboardPage() {
           />
 
           {/* Hero Header */}
-          <div className="relative mb-10 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-card/80 via-card/40 to-background/90 p-6 md:p-10 backdrop-blur-xl shadow-2xl">
+          <div className="relative mb-10 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-card via-card/80 to-background/90 md:from-card/80 md:via-card/40 md:to-background/90 p-6 md:p-10 md:backdrop-blur-xl shadow-2xl">
             {/* Background Glow */}
             <div className="absolute -top-24 left-1/2 -translate-x-1/2 size-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 right-10 size-80 rounded-full bg-red-500/10 blur-3xl pointer-events-none" />
@@ -262,9 +262,10 @@ export default async function LeaderboardPage() {
                       return (
                         <div
                           key={user.id}
-                          className={`relative rounded-3xl border ${borderColor} ${bgGradient} p-6 shadow-xl backdrop-blur-xl transition-all duration-300 hover:scale-[1.01] flex flex-col items-center text-center ${
+                          className={`relative rounded-3xl border ${borderColor} ${bgGradient} p-6 shadow-xl md:backdrop-blur-xl [@media(hover:hover)]:transition-all [@media(hover:hover)]:duration-300 [@media(hover:hover)]:hover:scale-[1.01] flex flex-col items-center text-center ${
                             isFirst ? 'md:-translate-y-4 md:py-8' : ''
                           }`}
+                          style={{ contain: 'paint layout' }}
                         >
                           {/* Place Badge */}
                           <div
@@ -377,7 +378,10 @@ export default async function LeaderboardPage() {
               )}
 
               {/* Full Leaderboard Table */}
-              <div className="rounded-3xl border border-white/10 bg-card/60 backdrop-blur-xl overflow-hidden shadow-2xl">
+              <div
+                className="rounded-3xl border border-white/10 bg-card md:bg-card/60 md:backdrop-blur-xl overflow-hidden shadow-2xl"
+                style={{ contain: 'paint layout' }}
+              >
                 <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
                   <div className="flex items-center gap-2.5">
                     <Trophy className="size-4 text-amber-400" />

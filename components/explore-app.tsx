@@ -1205,7 +1205,7 @@ export function ExploreApp({
       {/* ================================================================
           HEADER
       ================================================================ */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md md:backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-border bg-background md:bg-background/95 md:backdrop-blur-xl">
         <div className="relative flex h-14 w-full items-center justify-between px-4 md:justify-start md:gap-6 md:px-6">
           {/* Hamburger for mobile sidebar */}
           <div className={`flex shrink-0 items-center ${mobileSearchOpen ? 'hidden md:hidden' : ''}`}>
@@ -1543,7 +1543,7 @@ export function ExploreApp({
 
                         {sortOpen && (
                           <div
-                            className="absolute right-0 top-full mt-1.5 z-40 w-36 overflow-hidden rounded-xl border border-border/80 bg-popover/95 p-1 shadow-xl backdrop-blur-md animate-in fade-in-0 zoom-in-95"
+                            className="absolute right-0 top-full mt-1.5 z-40 w-36 overflow-hidden rounded-xl border border-border/80 bg-popover md:bg-popover/95 p-1 shadow-xl md:backdrop-blur-md animate-in fade-in-0 zoom-in-95"
                             role="listbox"
                           >
                             <button
@@ -1722,7 +1722,7 @@ export function ExploreApp({
                     aria-live="polite"
                   >
                     {loadingMore && (
-                      <div className="flex items-center gap-2.5 rounded-full border border-border/60 bg-muted/70 px-4 py-2 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-md animate-in fade-in duration-200">
+                      <div className="flex items-center gap-2.5 rounded-full border border-border/60 bg-muted/90 md:bg-muted/70 md:backdrop-blur-md px-4 py-2 text-xs font-medium text-muted-foreground shadow-sm animate-in fade-in duration-200">
                         <div className="size-3.5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
                         <span>Loading more photos...</span>
                       </div>

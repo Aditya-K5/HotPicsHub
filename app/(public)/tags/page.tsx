@@ -149,7 +149,8 @@ export default async function TagsPage() {
                 <Link
                   key={tag.id}
                   href={`/tags/${tag.slug}`}
-                  className="flex items-center justify-between rounded-xl border border-border/50 bg-background/60 p-2.5 text-xs transition hover:border-foreground/30 hover:bg-muted/50"
+                  className="flex items-center justify-between rounded-xl border border-border/50 bg-background/60 p-2.5 text-xs [@media(hover:hover)]:transition [@media(hover:hover)]:hover:border-foreground/30 [@media(hover:hover)]:hover:bg-muted/50"
+                  style={{ contain: 'paint layout' }}
                 >
                   <span className="truncate font-medium text-foreground">{tag.name}</span>
                   <span className="ml-1 text-[11px] text-muted-foreground tabular-nums">

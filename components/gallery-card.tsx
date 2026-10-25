@@ -101,7 +101,7 @@ export const GalleryCard = React.memo(function GalleryCard({
         <Link
           href={`/user/${image.uploader_id}`}
           onClick={(e) => e.stopPropagation()}
-          className="absolute left-2.5 top-2.5 sm:left-3 sm:top-3 z-10 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-2 py-1 text-xs font-medium text-white shadow-sm transition hover:bg-black/85 hover:border-white/40 max-w-[140px] sm:max-w-[175px] group/uploader"
+          className="absolute left-2.5 top-2.5 sm:left-3 sm:top-3 z-10 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/90 md:bg-black/65 md:backdrop-blur-md px-2 py-1 text-xs font-medium text-white shadow-sm transition hover:bg-black/85 hover:border-white/40 max-w-[140px] sm:max-w-[175px] group/uploader"
           title={`Uploaded by ${image.uploader_name}`}
         >
           {image.uploader_avatar ? (

@@ -96,7 +96,7 @@ export function CreatorGrid({
   return (
     <div className="space-y-6">
       {/* ── Toolbar: Sort Tabs + In-page Search ────────────────── */}
-      <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-muted/25 p-3.5 sm:p-4 backdrop-blur-sm">
+      <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-muted/40 md:bg-muted/25 p-3.5 sm:p-4 md:backdrop-blur-sm">
         {/* Row 1: Sort Tabs & Search Box */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {/* Sorting Tabs */}
@@ -230,18 +230,14 @@ export function CreatorGrid({
 
           {/* Non-JS crawler fallback: crawlable links to all creators */}
           {filteredCreators.length > INITIAL_BATCH_SIZE && (
-            <noscript>
-              <div className="my-6 rounded-lg border border-border/40 p-4 text-xs text-muted-foreground">
-                <p className="mb-2 font-medium text-foreground">More creators in this directory:</p>
-                <div className="flex flex-wrap gap-2">
-                  {filteredCreators.slice(INITIAL_BATCH_SIZE).map((c) => (
-                    <a key={c.id} href={`/creator/${c.slug}`} className="underline hover:text-foreground">
-                      {c.name}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </noscript>
+            <noscript
+              dangerouslySetInnerHTML={{
+                __html: `<div class="my-6 rounded-lg border border-border/40 p-4 text-xs text-muted-foreground"><p class="mb-2 font-medium text-foreground">More creators in this directory:</p><div class="flex flex-wrap gap-2">${filteredCreators
+                  .slice(INITIAL_BATCH_SIZE)
+                  .map((c) => `<a href="/creator/${c.slug}" class="underline hover:text-foreground">${c.name}</a>`)
+                  .join(' ')}</div></div>`,
+              }}
+            />
           )}
         </>
       ) : (

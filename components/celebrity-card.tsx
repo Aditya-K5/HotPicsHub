@@ -26,13 +26,18 @@ export function CelebrityCard({
   return (
     <Link
       href={`/celebrity/${celebrity.slug}`}
-      className="group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[3/4] border border-border/40 transition-all duration-300 hover:border-foreground/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className={`group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[3/4] border border-border/40 [@media(hover:hover)]:transition-all [@media(hover:hover)]:duration-300 [@media(hover:hover)]:hover:border-foreground/20 [@media(hover:hover)]:hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        !isAboveTheFold ? 'celebrity-card-deferred' : ''
+      }`}
+      style={{
+        contain: 'paint layout',
+      }}
       aria-label={`${celebrity.name} — ${celebrity.image_count} photos`}
     >
       {/* Celebrity Badge */}
       <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
         <div
-          className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] tracking-tight backdrop-blur-md bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold shadow-md"
+          className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] tracking-tight bg-black/90 md:bg-amber-500/20 md:backdrop-blur-md text-amber-300 border border-amber-500/40 font-semibold shadow-md"
           title="Celebrity Profile"
         >
           <Sparkles className="size-3 text-amber-400" />
@@ -49,7 +54,7 @@ export function CelebrityCard({
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
           priority={isPriority}
           loading={isAboveTheFold ? 'eager' : 'lazy'}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="absolute inset-0 w-full h-full object-cover [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-500 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-105"
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground/50 bg-card border border-border/50">

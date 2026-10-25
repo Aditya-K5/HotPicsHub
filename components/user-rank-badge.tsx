@@ -64,7 +64,7 @@ export function UserRankBadge({
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border backdrop-blur-md transition-all select-none shadow-xs ${config.bgColor} ${config.borderColor} ${config.textColor} ${sizeClasses} ${className}`}
+      className={`inline-flex items-center rounded-full border md:backdrop-blur-md transition-all select-none shadow-xs ${config.bgColor} ${config.borderColor} ${config.textColor} ${sizeClasses} ${className}`}
       title={`${displayTitle}${typeof points === 'number' ? ` (${formatPoints(points)})` : ''}`}
     >
       <span className={`${config.badgeColor} shrink-0`}>

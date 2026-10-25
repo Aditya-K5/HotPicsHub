@@ -193,7 +193,7 @@ export function BackToTop({
   }
 
   const baseStyles =
-    'group fixed bottom-6 right-6 z-40 flex size-11 items-center justify-center overflow-hidden rounded-full border border-border/80 bg-background/85 text-foreground/90 shadow-xl backdrop-blur-md transition-all duration-300 ease-in-out hover:border-foreground/30 hover:bg-card hover:text-foreground hover:scale-105 hover:shadow-2xl active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:bottom-8 sm:right-8'
+    'group fixed bottom-6 right-6 z-40 flex size-11 items-center justify-center overflow-hidden rounded-full border border-border/80 bg-background md:bg-background/85 text-foreground/90 shadow-xl md:backdrop-blur-md transition-all duration-300 ease-in-out hover:border-foreground/30 hover:bg-card hover:text-foreground hover:scale-105 hover:shadow-2xl active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:bottom-8 sm:right-8'
 
   const launchStyles = isLaunching
     ? 'scale-110 shadow-[0_0_25px_rgba(255,255,255,0.35)] ring-4 ring-white/30 dark:ring-white/20'

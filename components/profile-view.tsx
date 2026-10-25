@@ -484,7 +484,8 @@ export function ProfileView({
                 return (
                   <div
                     key={img.id}
-                    className="group relative flex flex-col rounded-2xl overflow-hidden bg-card border border-border shadow-sm transition-all duration-200 hover:shadow-md hover:border-foreground/20"
+                    className="group relative flex flex-col rounded-2xl overflow-hidden bg-card border border-border shadow-sm [@media(hover:hover)]:transition-all [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:shadow-md [@media(hover:hover)]:hover:border-foreground/20"
+                    style={{ contain: 'paint layout' }}
                   >
                     {/* Thumbnail */}
                     <div className="relative aspect-[3/4] w-full bg-black overflow-hidden">
@@ -498,12 +499,12 @@ export function ProfileView({
                       {/* Status Badge */}
                       <div className="absolute top-2 left-2 z-10">
                         {isLive ? (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-black/80 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-emerald-400 border border-emerald-500/30 shadow-sm">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-black/90 md:bg-black/80 md:backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-emerald-400 border border-emerald-500/30 shadow-sm">
                             <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
                             Live
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-destructive/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white border border-destructive/40 shadow-sm">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-destructive md:bg-destructive/90 md:backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white border border-destructive/40 shadow-sm">
                             <ShieldAlert className="size-3" />
                             Taken Down
                           </span>
@@ -512,15 +513,15 @@ export function ProfileView({
 
                       {/* View, Like & Dislike stats */}
                       <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-semibold text-white/90 drop-shadow-md pointer-events-none">
-                        <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm" title={`${img.views} views`}>
+                        <span className="flex items-center gap-1 bg-black/85 md:bg-black/70 px-1.5 py-0.5 rounded-md md:backdrop-blur-sm" title={`${img.views} views`}>
                           <Eye className="size-3" /> {img.views.toLocaleString()}
                         </span>
                         <div className="flex items-center gap-1">
-                          <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white" title={`${img.favorites_count} likes`}>
+                          <span className="flex items-center gap-1 bg-black/85 md:bg-black/70 px-1.5 py-0.5 rounded-md md:backdrop-blur-sm text-white" title={`${img.favorites_count} likes`}>
                             <ThumbsUp className="size-3 fill-white text-white" /> {img.favorites_count.toLocaleString()}
                           </span>
                           {(img.dislikes_count ?? 0) > 0 && (
-                            <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white/70" title={`${img.dislikes_count} dislikes`}>
+                            <span className="flex items-center gap-1 bg-black/85 md:bg-black/70 px-1.5 py-0.5 rounded-md md:backdrop-blur-sm text-white/70" title={`${img.dislikes_count} dislikes`}>
                               <ThumbsDown className="size-2.5 text-white/60" /> {(img.dislikes_count ?? 0).toLocaleString()}
                             </span>
                           )}
@@ -793,7 +794,7 @@ export function ProfileView({
       {/* Floating Avatar Modal */}
       {isAvatarModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 md:bg-black/60 md:backdrop-blur-sm animate-in fade-in duration-200"
           onClick={closeAvatarModal}
           role="dialog"
           aria-modal="true"
@@ -1047,12 +1048,12 @@ function ActivityCard({ image, type, isLoading, onRemove }: ActivityCardProps) {
         {/* Activity Tag Badge (Top Left) */}
         <div className="absolute top-2 left-2 z-10 pointer-events-none">
           {type === 'liked' ? (
-            <span className="inline-flex items-center gap-1 rounded-md bg-zinc-800/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white border border-white/20 shadow-sm">
+            <span className="inline-flex items-center gap-1 rounded-md bg-zinc-900 md:bg-zinc-800/90 md:backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white border border-white/20 shadow-sm">
               <ThumbsUp className="size-2.5 fill-white text-white" />
               Liked
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-md bg-amber-950/80 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-500/40 shadow-sm">
+            <span className="inline-flex items-center gap-1 rounded-md bg-amber-950 md:bg-amber-950/80 md:backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-500/40 shadow-sm">
               <Bookmark className="size-2.5 fill-amber-400 text-amber-400" />
               Saved
             </span>
@@ -1061,15 +1062,15 @@ function ActivityCard({ image, type, isLoading, onRemove }: ActivityCardProps) {
 
         {/* View, Like & Dislike stats overlay */}
         <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-semibold text-white/90 drop-shadow-md pointer-events-none">
-          <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm" title={`${image.views} views`}>
+          <span className="flex items-center gap-1 bg-black/85 md:bg-black/70 px-1.5 py-0.5 rounded-md md:backdrop-blur-sm" title={`${image.views} views`}>
             <Eye className="size-3" /> {image.views.toLocaleString()}
           </span>
           <div className="flex items-center gap-1">
-            <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white" title={`${image.favorites_count} likes`}>
+            <span className="flex items-center gap-1 bg-black/85 md:bg-black/70 px-1.5 py-0.5 rounded-md md:backdrop-blur-sm text-white" title={`${image.favorites_count} likes`}>
               <ThumbsUp className="size-3 fill-white text-white" /> {image.favorites_count.toLocaleString()}
             </span>
             {(image.dislikes_count ?? 0) > 0 && (
-              <span className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded-md backdrop-blur-sm text-white/70" title={`${image.dislikes_count} dislikes`}>
+              <span className="flex items-center gap-1 bg-black/85 md:bg-black/70 px-1.5 py-0.5 rounded-md md:backdrop-blur-sm text-white/70" title={`${image.dislikes_count} dislikes`}>
                 <ThumbsDown className="size-2.5 text-white/60" /> {(image.dislikes_count ?? 0).toLocaleString()}
               </span>
             )}

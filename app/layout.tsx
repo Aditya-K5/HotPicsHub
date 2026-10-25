@@ -123,7 +123,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark" data-scroll-behavior="smooth">
+    <html lang="en" suppressHydrationWarning className="dark">
       <head>
         <meta name="darkreader-lock" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />

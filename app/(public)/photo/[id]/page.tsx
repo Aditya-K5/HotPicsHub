@@ -289,7 +289,7 @@ export default async function PhotoDetailPage({ params }: Props) {
     <>
       <JsonLd data={jsonLd} />
       <div className="min-h-screen bg-background text-foreground flex flex-col justify-between">
-        <header className="border-b border-border/60 bg-background/80 backdrop-blur sticky top-0 z-30">
+        <header className="border-b border-border/60 bg-background md:bg-background/80 md:backdrop-blur sticky top-0 z-30">
           <div className="mx-auto max-w-[1500px] px-4 py-3 md:px-8 flex items-center justify-between">
             <Link
               href="/"
@@ -352,7 +352,7 @@ export default async function PhotoDetailPage({ params }: Props) {
                 {image.prevImageId && (
                   <Link
                     href={`/photo/${image.prevImageId}`}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-black/60 backdrop-blur border border-white/20 text-white transition hover:bg-black/90 hover:scale-105"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-black/85 md:bg-black/60 md:backdrop-blur border border-white/20 text-white transition hover:bg-black/90 hover:scale-105"
                     aria-label="Previous photo"
                   >
                     <ChevronLeft className="size-6" />
@@ -361,7 +361,7 @@ export default async function PhotoDetailPage({ params }: Props) {
                 {image.nextImageId && (
                   <Link
                     href={`/photo/${image.nextImageId}`}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-black/60 backdrop-blur border border-white/20 text-white transition hover:bg-black/90 hover:scale-105"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-black/85 md:bg-black/60 md:backdrop-blur border border-white/20 text-white transition hover:bg-black/90 hover:scale-105"
                     aria-label="Next photo"
                   >
                     <ChevronRight className="size-6" />
@@ -619,7 +619,7 @@ export default async function PhotoDetailPage({ params }: Props) {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-                {otherImages.map((rel) => {
+                {otherImages.map((rel, relIdx) => {
                   const relCat = Array.isArray(rel.category) ? rel.category[0] : rel.category
                   const relMdl = Array.isArray(rel.model) ? rel.model[0] : rel.model
                   const relModelName = relMdl?.name || (rel.model_id === image.model?.id ? modelName : '')
@@ -635,7 +635,12 @@ export default async function PhotoDetailPage({ params }: Props) {
                       href={`/photo/${rel.id}`}
                       aria-label={`View ${relAnchorText}`}
                       title={relAnchorText}
-                      className="group relative overflow-hidden rounded-xl border border-border/60 bg-muted/40 aspect-[3/4] block transition hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring"
+                      className={`group relative overflow-hidden rounded-xl border border-border/60 bg-muted/40 aspect-[3/4] block [@media(hover:hover)]:transition [@media(hover:hover)]:hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring ${
+                        relIdx >= 6 ? 'photo-card-deferred' : ''
+                      }`}
+                      style={{
+                        contain: 'paint layout',
+                      }}
                     >
                       <CldImage
                         src={rel.image_url}
@@ -643,7 +648,7 @@ export default async function PhotoDetailPage({ params }: Props) {
                         width={Math.min(rel.width || 400, 400)}
                         height={rel.width && rel.height ? Math.round(Math.min(rel.width || 400, 400) * (rel.height / rel.width)) : 600}
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                        className="h-full w-full object-cover transition duration-200 group-hover:scale-105"
+                        className="h-full w-full object-cover [@media(hover:hover)]:transition [@media(hover:hover)]:duration-200 [@media(hover:hover)]:group-hover:scale-105"
                         loading="lazy"
                       />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2 transition duration-200">

@@ -164,12 +164,15 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-background text-foreground;
     touch-action: pan-y;
-    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -190,12 +193,25 @@ button:hover,
   contain-intrinsic-size: auto 340px;
 }
 
-/* Defer rendering calculations for off-screen model/pornstar cards */
-.model-card-deferred {
+/* Defer rendering calculations for off-screen performer cards */
+.model-card-deferred,
+.celebrity-card-deferred,
+.creator-card-deferred {
   content-visibility: auto;
   contain-intrinsic-size: auto 260px;
 }
 
+/* Defer rendering calculations for off-screen category cards */
+.category-card-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+
+/* Defer rendering calculations for off-screen photo detail related cards */
+.photo-card-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
 
 @keyframes shimmer {
   100% {

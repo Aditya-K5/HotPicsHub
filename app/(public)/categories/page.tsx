@@ -170,7 +170,12 @@ function CategoryCard({
   return (
     <Link 
       href={`/categories/${category.slug}`}
-      className="group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[16/10] transition-transform hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className={`group relative flex flex-col rounded-xl overflow-hidden bg-muted aspect-[16/10] [@media(hover:hover)]:transition-transform [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:shadow-xl [@media(hover:hover)]:hover:shadow-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        !isAboveTheFold ? 'category-card-deferred' : ''
+      }`}
+      style={{
+        contain: 'paint layout',
+      }}
     >
       {category.thumbnail_url ? (
         <CldImage 
@@ -180,7 +185,7 @@ function CategoryCard({
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           priority={priority}
           loading={isAboveTheFold ? 'eager' : 'lazy'}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="absolute inset-0 w-full h-full object-cover [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-500 [@media(hover:hover)]:group-hover:scale-105"
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground/50 bg-card border border-border/50">
@@ -189,7 +194,7 @@ function CategoryCard({
       )}
       
       {/* Gradient overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:group-hover:opacity-100" />
       
       {/* Content at the bottom left */}
       <div className="absolute bottom-0 left-0 p-4 w-full">

@@ -300,7 +300,7 @@ export function MobileSidebarDrawer({
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/75 md:bg-black/50 md:backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />

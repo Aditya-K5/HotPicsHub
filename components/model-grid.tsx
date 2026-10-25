@@ -376,18 +376,14 @@ export function ModelGrid({
 
           {/* Non-JS crawler fallback: crawlable links to all pornstars */}
           {filteredModels.length > INITIAL_BATCH_SIZE && (
-            <noscript>
-              <div className="my-6 rounded-lg border border-border/40 p-4 text-xs text-muted-foreground">
-                <p className="mb-2 font-medium text-foreground">More pornstars in this directory:</p>
-                <div className="flex flex-wrap gap-2">
-                  {filteredModels.slice(INITIAL_BATCH_SIZE).map((m) => (
-                    <a key={m.id} href={`/models/${m.slug}`} className="underline hover:text-foreground">
-                      {m.name}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </noscript>
+            <noscript
+              dangerouslySetInnerHTML={{
+                __html: `<div class="my-6 rounded-lg border border-border/40 p-4 text-xs text-muted-foreground"><p class="mb-2 font-medium text-foreground">More pornstars in this directory:</p><div class="flex flex-wrap gap-2">${filteredModels
+                  .slice(INITIAL_BATCH_SIZE)
+                  .map((m) => `<a href="/models/${m.slug}" class="underline hover:text-foreground">${m.name}</a>`)
+                  .join(' ')}</div></div>`,
+              }}
+            />
           )}
         </>
       )}
