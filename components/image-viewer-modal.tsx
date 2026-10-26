@@ -525,6 +525,10 @@ export function ImageViewerModal({
       setActivePanel('related')
       return true
     }
+    if (hasPushedModalState.current && !isClosingViaPopstate.current && typeof window !== 'undefined' && window.history.state?.modalOpen) {
+      isClosingViaPopstate.current = true
+      window.history.back()
+    }
     onClose()
     return false
   }, [shareOpen, isFullView, activePanel, onClose])
@@ -538,12 +542,14 @@ export function ImageViewerModal({
   useEffect(() => {
     if (typeof window === 'undefined') return
 
-    const url = new URL(window.location.href)
-    if (image?.id) {
-      url.searchParams.set('img', image.id)
+    if (!window.history.state?.modalOpen) {
+      const url = new URL(window.location.href)
+      if (image?.id) {
+        url.searchParams.set('img', image.id)
+      }
+      window.history.pushState({ modalOpen: true }, '', url.toString())
+      hasPushedModalState.current = true
     }
-    window.history.pushState({ modalOpen: true }, '', url.toString())
-    hasPushedModalState.current = true
 
     const onPopState = () => {
       const handled = handleEscOrBackRef.current()
@@ -559,11 +565,6 @@ export function ImageViewerModal({
     window.addEventListener('popstate', onPopState)
     return () => {
       window.removeEventListener('popstate', onPopState)
-      if (hasPushedModalState.current && !isClosingViaPopstate.current) {
-        if (window.history.state?.modalOpen) {
-          window.history.back()
-        }
-      }
     }
   }, [])
 
@@ -851,7 +852,7 @@ export function ImageViewerModal({
       className={`fixed inset-0 z-50 flex flex-col bg-black/95 md:bg-black/92 md:backdrop-blur-sm ${overlayClass}`}
       // Click on the bare backdrop closes the viewer
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
+        if (e.target === e.currentTarget) handleEscOrBack()
       }}
     >
       {/* ── Top bar ─────────────────────────────────────────────────── */}
@@ -878,7 +879,7 @@ export function ImageViewerModal({
           {/* Close */}
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleEscOrBack}
             className="grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
             aria-label="Close image viewer"
           >

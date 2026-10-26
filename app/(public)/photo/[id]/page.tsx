@@ -29,6 +29,7 @@ import { PhotoShareButton } from '@/components/photo-share-button'
 import { PhotoEngagementBar } from '@/components/photo-engagement-bar'
 import { CommentsPanel } from '@/components/comments-panel'
 import { UserRankBadge } from '@/components/user-rank-badge'
+import { SponsorCta } from '@/components/sponsor-cta'
 
 export const revalidate = 3600 // ISR: re-render at most every hour for optimal crawl speed
 
@@ -205,6 +206,14 @@ export default async function PhotoDetailPage({ params }: Props) {
     (isCelebrity
       ? `${personName || 'Celebrity'} Hot & Sexy ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo`
       : `${personName ? `${personName} ` : ''}Hot ${catName !== 'Uncategorized' && catName.toLowerCase() !== 'photos' ? catName + ' ' : ''}Photo`)
+
+  const lowerCat = (catSlug || '').toLowerCase()
+  const sponsorTarget: 'mature4k' | 'black4k' | 'vip4k' =
+    lowerCat.includes('mature') || lowerCat.includes('milf')
+      ? 'mature4k'
+      : lowerCat.includes('ebony') || lowerCat.includes('black')
+      ? 'black4k'
+      : 'vip4k'
 
   const descriptiveAlt = formatImageAltText({
     altText: image.alt_text,
@@ -419,6 +428,17 @@ export default async function PhotoDetailPage({ params }: Props) {
                 className="w-full mt-3.5"
               />
 
+              {/* 4K Sponsor CTA Banner */}
+              <div className="w-full mt-4">
+                <SponsorCta
+                  label={personName ? `Watch ${personName} in Full 4K Ultra-HD` : 'Watch Full 4K Ultra-HD Video & Gallery'}
+                  sublabel="Direct 4K Video Stream • Exclusive Uncensored Sets • Instant Access"
+                  source={`photo_main_${image.id}`}
+                  targetSite={sponsorTarget}
+                  variant="banner"
+                />
+              </div>
+
               {/* Photo Comments Section */}
               <CommentsPanel
                 imageId={image.id}
@@ -586,6 +606,15 @@ export default async function PhotoDetailPage({ params }: Props) {
                   </div>
                 )}
               </div>
+
+              {/* Sidebar Sponsor Card */}
+              <SponsorCta
+                label={personName ? `${personName} — Official 4K Paysite` : 'VIP 4K Ultra-HD Access'}
+                sublabel="Access 10,000+ uncut 4K movies, VR scenes, and private sets on VIP 4K."
+                source={`photo_side_${image.id}`}
+                targetSite={sponsorTarget}
+                variant="sidebar"
+              />
             </div>
           </div>
 

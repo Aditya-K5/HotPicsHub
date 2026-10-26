@@ -13,6 +13,7 @@ import { VerifiedBadge } from '@/components/model-card'
 import { ModelSimilarNav } from '@/components/model-similar-nav'
 import { parseDescription } from '@/lib/utils/parse-profile-description'
 import { ProfileAboutCard } from '@/components/profile-about-card'
+import { SponsorCta } from '@/components/sponsor-cta'
 
 export const revalidate = 3600
 
@@ -272,6 +273,14 @@ export default async function ModelPage({ params }: Props) {
                 {formattedImages.length}{' '}
                 {formattedImages.length === 1 ? 'image' : 'images'}
               </p>
+              <div className="mt-2.5">
+                <SponsorCta
+                  label={`Watch ${model.name} in 4K`}
+                  source={`model_hdr_${slug}`}
+                  targetSite="vip4k"
+                  variant="compact"
+                />
+              </div>
             </div>
           </div>
 
@@ -342,6 +351,15 @@ export default async function ModelPage({ params }: Props) {
 
   const modelFooter = (
     <div className="mt-8 space-y-6">
+      {/* 4K Model Sponsor Banner */}
+      <SponsorCta
+        label={`Unlock Full 4K Sets & Videos of ${model.name}`}
+        sublabel={`Watch uninterrupted 4K scenes and full uncensored galleries featuring ${model.name}.`}
+        source={`model_ftr_${slug}`}
+        targetSite="vip4k"
+        variant="banner"
+      />
+
       {/* 150-300 word Long-Tail Model SEO Section */}
       <section className="rounded-2xl border border-border/60 bg-muted/20 p-6 md:p-8">
         <h2 className="text-lg font-bold tracking-tight text-foreground md:text-xl mb-4">

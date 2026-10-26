@@ -393,7 +393,7 @@ export function ExploreApp({
           setViewerIndex(foundIdx)
         }
       } else {
-        setViewerIndex(null)
+        closeViewer()
       }
     }
 
