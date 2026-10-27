@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Bookmark, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye, Film, ThumbsUp } from 'lucide-react'
+import { Search, Bookmark, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye, Film, ThumbsUp, Users } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -1854,6 +1854,7 @@ export type AdminDashboardStats = {
   celebrities?: number
   creators?: number
   tags?: number
+  users?: number
 }
 
 const uploadButtonClass =
@@ -1893,7 +1894,7 @@ export function AdminDashboard({
           </div>
 
           {/* Executive Stats Grid */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
             <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="text-xs font-medium">Live Photos</span>
@@ -1905,6 +1906,15 @@ export function AdminDashboard({
               ) : (
                 <p className="mt-1 text-[11px] text-muted-foreground">In public gallery</p>
               )}
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
+              <div className="flex items-center justify-between text-muted-foreground">
+                <span className="text-xs font-medium">Accounts</span>
+                <Users className="size-4 text-violet-400" />
+              </div>
+              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.users ?? 0).toLocaleString()}</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">Registered users</p>
             </div>
 
             <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">

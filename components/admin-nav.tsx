@@ -12,6 +12,7 @@ import {
   User,
   Sparkles,
   Video,
+  Users,
   ExternalLink,
 } from 'lucide-react'
 
@@ -26,6 +27,7 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { href: '/admin/upload', label: 'Upload images', icon: Upload },
   { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/images', label: 'Image library', icon: Images },
+  { href: '/admin/users', label: 'User accounts', icon: Users },
   { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
   { href: '/admin/tags', label: 'Search Tags', icon: Tags },
   { href: '/admin/pornstars', label: 'Pornstars', icon: User },
@@ -39,6 +41,9 @@ export function isNavActive(href: string, pathname: string): boolean {
   }
   if (href === '/admin/pornstars' || href === '/admin/models') {
     return pathname.startsWith('/admin/pornstars') || pathname.startsWith('/admin/models')
+  }
+  if (href === '/admin/users') {
+    return pathname.startsWith('/admin/users') || pathname.startsWith('/admin/accounts')
   }
   return pathname.startsWith(href)
 }

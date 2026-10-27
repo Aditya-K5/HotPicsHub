@@ -9,6 +9,7 @@ import {
   User,
   Sparkles,
   Video,
+  Users,
 } from 'lucide-react'
 import Link from 'next/link'
 import { IndexNowAdminCard } from '@/components/seo/indexnow-admin-card'
@@ -31,6 +32,7 @@ export default async function AdminPage() {
     { count: celebritiesCount },
     { count: creatorsCount },
     { count: tagsCount },
+    { count: usersCount },
     { data: recentImages },
   ] = await Promise.all([
     supabase.from('images').select('*', { count: 'exact', head: true }).eq('is_published', true),
@@ -40,6 +42,7 @@ export default async function AdminPage() {
     supabase.from('celebrities').select('*', { count: 'exact', head: true }),
     supabase.from('creators').select('*', { count: 'exact', head: true }),
     supabase.from('tags').select('*', { count: 'exact', head: true }),
+    supabase.from('profiles').select('*', { count: 'exact', head: true }),
     supabase.from('images').select('created_at').eq('is_published', true).gte('created_at', thirtyDaysAgo.toISOString()),
   ])
 
@@ -69,6 +72,7 @@ export default async function AdminPage() {
     celebrities: celebritiesCount || 0,
     creators: creatorsCount || 0,
     tags: tagsCount || 0,
+    users: usersCount || 0,
   }
 
   return (
@@ -118,6 +122,19 @@ export default async function AdminPage() {
               <div className="min-w-0">
                 <p className="font-medium text-sm text-foreground">Image Library</p>
                 <p className="text-xs text-muted-foreground truncate">Moderate & edit</p>
+              </div>
+            </Link>
+
+            <Link
+              href="/admin/users"
+              className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20 hover:bg-muted/50 hover:shadow-sm"
+            >
+              <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-500 transition group-hover:scale-105">
+                <Users className="size-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-medium text-sm text-foreground">User Accounts</p>
+                <p className="text-xs text-muted-foreground truncate">View created members</p>
               </div>
             </Link>
 
