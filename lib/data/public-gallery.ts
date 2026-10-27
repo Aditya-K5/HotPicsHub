@@ -135,6 +135,7 @@ export function getCategoryForSeo(slug: string): Promise<{
   seo_title?: string | null
   seo_description?: string | null
   thumbnail_url: string | null
+  last_uploaded_at?: string | null
 } | null> {
   return getOrSetCache(
     cacheKeys.categorySeo(slug),

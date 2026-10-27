@@ -113,9 +113,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           'hotpicshub',
         ]
       : [`hot ${catName.toLowerCase()} photo`, 'hotpicshub'],
-    other: {
-      'thumbnail': image.image_url,
-    },
     alternates: {
       canonical: `https://www.hotpicshub.online/photo/${id}`,
     },
@@ -125,6 +122,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       url: `https://www.hotpicshub.online/photo/${id}`,
       siteName: 'HotPicsHub',
+      publishedTime: image.created_at,
+      modifiedTime: image.created_at,
       images: [
         {
           url: image.image_url,
@@ -133,6 +132,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           alt: descriptiveAlt,
         },
       ],
+    },
+    other: {
+      'thumbnail': image.image_url,
+      'article:published_time': image.created_at,
+      'article:modified_time': image.created_at,
+      'og:updated_time': image.created_at,
     },
     twitter: {
       card: 'summary_large_image',
@@ -250,6 +255,8 @@ export default async function PhotoDetailPage({ params }: Props) {
         width: image.width ? `${image.width} px` : undefined,
         height: image.height ? `${image.height} px` : undefined,
         datePublished: image.created_at,
+        dateModified: image.created_at,
+        uploadDate: image.created_at,
         ...(isCelebrity && personName
           ? {
               keywords: `${personName} hot photo, ${personName} hot pic, ${personName} hot pics, ${personName} sexy photo, ${personName} hd wallpaper`,

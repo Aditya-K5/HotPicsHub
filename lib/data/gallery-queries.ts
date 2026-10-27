@@ -44,6 +44,7 @@ export interface CategoryRef {
   slug: string
   seo_title?: string | null
   seo_description?: string | null
+  last_uploaded_at?: string | null
 }
 
 export interface ModelRef {
@@ -182,6 +183,7 @@ export interface ModelListItem {
   thumbnail_url: string | null
   description: string | null
   image_count: number
+  last_uploaded_at?: string | null
   pornhub_rank?: number | null
   pornhub_views?: number | null
   pornhub_slug?: string | null
@@ -197,6 +199,7 @@ export interface ModelDetailItem {
   seo_title?: string | null
   seo_description?: string | null
   created_at: string | null
+  last_uploaded_at?: string | null
   pornhub_rank?: number | null
   pornhub_views?: number | null
   pornhub_slug?: string | null
@@ -210,6 +213,7 @@ export interface CelebrityListItem {
   thumbnail_url: string | null
   description: string | null
   image_count: number
+  last_uploaded_at?: string | null
 }
 
 export interface CelebrityDetailItem {
@@ -221,6 +225,7 @@ export interface CelebrityDetailItem {
   seo_title?: string | null
   seo_description?: string | null
   created_at: string | null
+  last_uploaded_at?: string | null
 }
 
 export interface CreatorListItem {
@@ -230,6 +235,7 @@ export interface CreatorListItem {
   thumbnail_url: string | null
   description: string | null
   image_count: number
+  last_uploaded_at?: string | null
 }
 
 export interface CreatorDetailItem {
@@ -241,6 +247,7 @@ export interface CreatorDetailItem {
   seo_title?: string | null
   seo_description?: string | null
   created_at: string | null
+  last_uploaded_at?: string | null
 }
 
 export interface CategoryListItem extends CategoryRef {
@@ -250,6 +257,7 @@ export interface CategoryListItem extends CategoryRef {
 
 export interface CategoryWithCounts extends CategoryListItem {
   images?: Array<{ count: number }> | null
+  last_uploaded_at?: string | null
 }
 
 /**
@@ -573,17 +581,29 @@ export async function fetchModelsWithCounts(): Promise<ModelListItem[]> {
 
   const modelIds = models.map((model) => model.id)
   const countMap: Record<string, number> = {}
-  const { data: imageCounts } = await supabase
+  const lastUploadedMap: Record<string, string> = {}
+
+  const { data: imageRows } = await supabase
     .from('images')
-    .select('model_id')
+    .select('model_id, created_at')
     .in('model_id', modelIds)
     .eq('is_published', true)
+    .order('created_at', { ascending: false })
 
-  for (const row of imageCounts ?? []) {
-    if (row.model_id) countMap[row.model_id] = (countMap[row.model_id] ?? 0) + 1
+  for (const row of imageRows ?? []) {
+    if (row.model_id) {
+      countMap[row.model_id] = (countMap[row.model_id] ?? 0) + 1
+      if (!lastUploadedMap[row.model_id] && row.created_at) {
+        lastUploadedMap[row.model_id] = row.created_at
+      }
+    }
   }
 
-  return models.map((model) => ({ ...model, image_count: countMap[model.id] ?? 0 }))
+  return models.map((model) => ({
+    ...model,
+    image_count: countMap[model.id] ?? 0,
+    last_uploaded_at: lastUploadedMap[model.id] ?? null,
+  }))
 }
 
 export async function fetchModelBySlug(slug: string): Promise<ModelDetailItem | null> {
@@ -599,7 +619,22 @@ export async function fetchModelBySlug(slug: string): Promise<ModelDetailItem | 
     if (error.code === 'PGRST116') return null
     throw new Error(`Failed to load model: ${error.message}`)
   }
-  return (data ?? null) as ModelDetailItem | null
+  if (!data) return null
+
+  // Fetch the latest published image date for SEO freshness
+  const { data: latestImg } = await supabase
+    .from('images')
+    .select('created_at')
+    .eq('model_id', data.id)
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  return {
+    ...data,
+    last_uploaded_at: latestImg?.created_at ?? null,
+  } as ModelDetailItem
 }
 
 export async function fetchCelebritiesWithCounts(): Promise<CelebrityListItem[]> {
@@ -614,17 +649,29 @@ export async function fetchCelebritiesWithCounts(): Promise<CelebrityListItem[]>
 
   const celebrityIds = celebrities.map((c) => c.id)
   const countMap: Record<string, number> = {}
-  const { data: imageCounts } = await supabase
+  const lastUploadedMap: Record<string, string> = {}
+
+  const { data: imageRows } = await supabase
     .from('images')
-    .select('celebrity_id')
+    .select('celebrity_id, created_at')
     .in('celebrity_id', celebrityIds)
     .eq('is_published', true)
+    .order('created_at', { ascending: false })
 
-  for (const row of imageCounts ?? []) {
-    if (row.celebrity_id) countMap[row.celebrity_id] = (countMap[row.celebrity_id] ?? 0) + 1
+  for (const row of imageRows ?? []) {
+    if (row.celebrity_id) {
+      countMap[row.celebrity_id] = (countMap[row.celebrity_id] ?? 0) + 1
+      if (!lastUploadedMap[row.celebrity_id] && row.created_at) {
+        lastUploadedMap[row.celebrity_id] = row.created_at
+      }
+    }
   }
 
-  return celebrities.map((c) => ({ ...c, image_count: countMap[c.id] ?? 0 }))
+  return celebrities.map((c) => ({
+    ...c,
+    image_count: countMap[c.id] ?? 0,
+    last_uploaded_at: lastUploadedMap[c.id] ?? null,
+  }))
 }
 
 export async function fetchCelebrityBySlug(slug: string): Promise<CelebrityDetailItem | null> {
@@ -639,7 +686,21 @@ export async function fetchCelebrityBySlug(slug: string): Promise<CelebrityDetai
     if (error.code === 'PGRST116') return null
     throw new Error(`Failed to load celebrity: ${error.message}`)
   }
-  return (data ?? null) as CelebrityDetailItem | null
+  if (!data) return null
+
+  const { data: latestImg } = await supabase
+    .from('images')
+    .select('created_at')
+    .eq('celebrity_id', data.id)
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  return {
+    ...data,
+    last_uploaded_at: latestImg?.created_at ?? null,
+  } as CelebrityDetailItem
 }
 
 export async function fetchCreatorsWithCounts(): Promise<CreatorListItem[]> {
@@ -654,17 +715,29 @@ export async function fetchCreatorsWithCounts(): Promise<CreatorListItem[]> {
 
   const creatorIds = creators.map((c) => c.id)
   const countMap: Record<string, number> = {}
-  const { data: imageCounts } = await supabase
+  const lastUploadedMap: Record<string, string> = {}
+
+  const { data: imageRows } = await supabase
     .from('images')
-    .select('content_creator_id')
+    .select('content_creator_id, created_at')
     .in('content_creator_id', creatorIds)
     .eq('is_published', true)
+    .order('created_at', { ascending: false })
 
-  for (const row of imageCounts ?? []) {
-    if (row.content_creator_id) countMap[row.content_creator_id] = (countMap[row.content_creator_id] ?? 0) + 1
+  for (const row of imageRows ?? []) {
+    if (row.content_creator_id) {
+      countMap[row.content_creator_id] = (countMap[row.content_creator_id] ?? 0) + 1
+      if (!lastUploadedMap[row.content_creator_id] && row.created_at) {
+        lastUploadedMap[row.content_creator_id] = row.created_at
+      }
+    }
   }
 
-  return creators.map((c) => ({ ...c, image_count: countMap[c.id] ?? 0 }))
+  return creators.map((c) => ({
+    ...c,
+    image_count: countMap[c.id] ?? 0,
+    last_uploaded_at: lastUploadedMap[c.id] ?? null,
+  }))
 }
 
 export async function fetchCreatorBySlug(slug: string): Promise<CreatorDetailItem | null> {
@@ -679,7 +752,21 @@ export async function fetchCreatorBySlug(slug: string): Promise<CreatorDetailIte
     if (error.code === 'PGRST116') return null
     throw new Error(`Failed to load creator: ${error.message}`)
   }
-  return (data ?? null) as CreatorDetailItem | null
+  if (!data) return null
+
+  const { data: latestImg } = await supabase
+    .from('images')
+    .select('created_at')
+    .eq('content_creator_id', data.id)
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  return {
+    ...data,
+    last_uploaded_at: latestImg?.created_at ?? null,
+  } as CreatorDetailItem
 }
 
 // ---------------------------------------------------------------------------
@@ -710,7 +797,27 @@ export async function fetchCategoriesWithCounts(): Promise<CategoryWithCounts[]>
     .select(`${CATEGORY_LIST_SELECT}, images(count)`)
     .order('name')
   if (error) throw new Error(`Failed to load categories: ${error.message}`)
-  return (data ?? []) as CategoryWithCounts[]
+  if (!data || data.length === 0) return []
+
+  const categoryIds = data.map((c) => c.id)
+  const lastUploadedMap: Record<string, string> = {}
+  const { data: imageRows } = await supabase
+    .from('images')
+    .select('category_id, created_at')
+    .in('category_id', categoryIds)
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+
+  for (const row of imageRows ?? []) {
+    if (row.category_id && !lastUploadedMap[row.category_id] && row.created_at) {
+      lastUploadedMap[row.category_id] = row.created_at
+    }
+  }
+
+  return (data as any[]).map((cat) => ({
+    ...cat,
+    last_uploaded_at: lastUploadedMap[cat.id] ?? null,
+  }))
 }
 
 export async function fetchCategoryBySlug(slug: string): Promise<CategoryRef | null> {
@@ -725,7 +832,21 @@ export async function fetchCategoryBySlug(slug: string): Promise<CategoryRef | n
     if (error.code === 'PGRST116') return null
     throw new Error(`Failed to load category: ${error.message}`)
   }
-  return (data ?? null) as CategoryRef | null
+  if (!data) return null
+
+  const { data: latestImg } = await supabase
+    .from('images')
+    .select('created_at')
+    .eq('category_id', data.id)
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  return {
+    ...data,
+    last_uploaded_at: latestImg?.created_at ?? null,
+  }
 }
 
 export async function fetchCategoryForSeo(slug: string): Promise<{
@@ -734,11 +855,12 @@ export async function fetchCategoryForSeo(slug: string): Promise<{
   seo_title?: string | null
   seo_description?: string | null
   thumbnail_url: string | null
+  last_uploaded_at?: string | null
 } | null> {
   const supabase = createPublicClient()
   const { data, error } = await supabase
     .from('categories')
-    .select('name, seo_title, seo_description, thumbnail_url')
+    .select('id, name, seo_title, seo_description, thumbnail_url')
     .eq('slug', slug)
     .single()
 
@@ -746,15 +868,25 @@ export async function fetchCategoryForSeo(slug: string): Promise<{
     if (error.code === 'PGRST116') return null
     throw new Error(`Failed to load category: ${error.message}`)
   }
-  return data
-    ? {
-        name: data.name,
-        description: (data as any).seo_description ?? null,
-        seo_title: (data as any).seo_title ?? null,
-        seo_description: (data as any).seo_description ?? null,
-        thumbnail_url: data.thumbnail_url ?? null,
-      }
-    : null
+  if (!data) return null
+
+  const { data: latestImg } = await supabase
+    .from('images')
+    .select('created_at')
+    .eq('category_id', data.id)
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  return {
+    name: data.name,
+    description: (data as any).seo_description ?? null,
+    seo_title: (data as any).seo_title ?? null,
+    seo_description: (data as any).seo_description ?? null,
+    thumbnail_url: data.thumbnail_url ?? null,
+    last_uploaded_at: latestImg?.created_at ?? null,
+  }
 }
 
 // ---------------------------------------------------------------------------

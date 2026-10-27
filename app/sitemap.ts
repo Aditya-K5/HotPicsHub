@@ -37,15 +37,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   ])
 
-  // Map images by category ID, model ID, celebrity ID, and creator ID for instant O(1) lookup
   const imagesByCategoryId = new Map<string, string[]>()
   const imagesByModelId = new Map<string, string[]>()
   const imagesByCelebrityId = new Map<string, string[]>()
   const imagesByCreatorId = new Map<string, string[]>()
   const homeImageUrls: string[] = []
+  let latestGlobalUploadDate: Date | null = null
 
   for (const img of allImages || []) {
     if (!img.image_url) continue
+    if (img.created_at) {
+      const d = new Date(img.created_at)
+      if (!latestGlobalUploadDate || d > latestGlobalUploadDate) {
+        latestGlobalUploadDate = d
+      }
+    }
     if (homeImageUrls.length < 50) {
       homeImageUrls.push(img.image_url)
     }
@@ -82,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
-      lastModified: currentDate,
+      lastModified: latestGlobalUploadDate || currentDate,
       changeFrequency: 'daily',
       priority: 1.0,
       images: homeImageUrls.length > 0 ? homeImageUrls : undefined,
@@ -142,9 +148,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...catImages,
     ].slice(0, 50)
 
+    const lastMod = cat.last_uploaded_at ? new Date(cat.last_uploaded_at) : currentDate
+
     return {
       url: `${baseUrl}/categories/${cat.slug}`,
-      lastModified: currentDate,
+      lastModified: lastMod,
       changeFrequency: 'weekly',
       priority: 0.7,
       images: combinedImages.length > 0 ? combinedImages : undefined,
@@ -158,9 +166,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...modelImages,
     ].slice(0, 50)
 
+    const lastMod = model.last_uploaded_at ? new Date(model.last_uploaded_at) : currentDate
+
     return {
       url: `${baseUrl}/models/${model.slug}`,
-      lastModified: currentDate,
+      lastModified: lastMod,
       changeFrequency: 'weekly',
       priority: 0.7,
       images: combinedImages.length > 0 ? combinedImages : undefined,
@@ -174,9 +184,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...celebrityImages,
     ].slice(0, 50)
 
+    const lastMod = celebrity.last_uploaded_at ? new Date(celebrity.last_uploaded_at) : currentDate
+
     return {
       url: `${baseUrl}/celebrity/${celebrity.slug}`,
-      lastModified: currentDate,
+      lastModified: lastMod,
       changeFrequency: 'weekly',
       priority: 0.9,
       images: combinedImages.length > 0 ? combinedImages : undefined,
@@ -190,9 +202,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...creatorImages,
     ].slice(0, 50)
 
+    const lastMod = creator.last_uploaded_at ? new Date(creator.last_uploaded_at) : currentDate
+
     return {
       url: `${baseUrl}/creator/${creator.slug}`,
-      lastModified: currentDate,
+      lastModified: lastMod,
       changeFrequency: 'weekly',
       priority: 0.7,
       images: combinedImages.length > 0 ? combinedImages : undefined,

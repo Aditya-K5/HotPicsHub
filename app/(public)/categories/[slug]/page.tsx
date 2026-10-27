@@ -34,6 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = cat.seo_description || cat.description || `Browse the best ${cat.name} porn pics and high-resolution sex photos for free on HotPicsHub. Updated daily with top models and galleries.`
   const imageUrl = cat.thumbnail_url || '/og-image.png'
 
+  const lastUploaded = cat.last_uploaded_at || undefined
+
   return {
     title,
     description,
@@ -45,12 +47,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: 'website',
       url: `https://www.hotpicshub.online/categories/${slug}`,
+      ...(lastUploaded ? { modifiedTime: lastUploaded } : {}),
       images: [
         {
           url: imageUrl,
           alt: `${cat.name} Porn Pics - Free High Res Sex Photos`,
         },
       ],
+    },
+    other: {
+      ...(lastUploaded ? { 'article:modified_time': lastUploaded, 'og:updated_time': lastUploaded } : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -109,6 +115,7 @@ export default async function CategoryPage({ params }: Props) {
         url: `https://www.hotpicshub.online/categories/${slug}`,
         name: category.seo_title || `${category.name} Porn Pics - Free ${category.name} Sex Photos & Nude Images | HotPicsHub`,
         description: category.seo_description || `Browse the best ${category.name} porn pics and high-resolution sex photos for free on HotPicsHub.`,
+        dateModified: category.last_uploaded_at || undefined,
         breadcrumb: {
           '@id': `https://www.hotpicshub.online/categories/${slug}#breadcrumb`,
         },
@@ -142,11 +149,14 @@ export default async function CategoryPage({ params }: Props) {
         '@id': `https://www.hotpicshub.online/categories/${slug}#gallery`,
         name: `${category.name} Gallery`,
         url: `https://www.hotpicshub.online/categories/${slug}`,
+        dateModified: category.last_uploaded_at || undefined,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${category.name} porn photo`,
           contentUrl: img.src,
           caption: img.title || `${category.name} porn photo`,
+          uploadDate: (img as any).created_at || undefined,
+          datePublished: (img as any).created_at || undefined,
         })),
       },
     ],
@@ -198,6 +208,27 @@ export default async function CategoryPage({ params }: Props) {
         <h1 className="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
           {category.seo_title || `${category.name} Porn Pics`}
         </h1>
+        <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+          <span>
+            {formattedImages.length}{' '}
+            {formattedImages.length === 1 ? 'image' : 'images'}
+          </span>
+          {category.last_uploaded_at && (
+            <>
+              <span className="text-border">•</span>
+              <span className="inline-flex items-center gap-1 text-muted-foreground/90">
+                <span>Updated</span>
+                <time dateTime={category.last_uploaded_at}>
+                  {new Intl.DateTimeFormat('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  }).format(new Date(category.last_uploaded_at))}
+                </time>
+              </span>
+            </>
+          )}
+        </div>
         <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed max-w-3xl">
           {category.seo_description || categoryIntroText}
         </p>

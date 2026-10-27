@@ -42,6 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = celebrity.seo_description || seoDescription.slice(0, 160)
   const imageUrl = celebrity.thumbnail_url || '/og-image.png'
 
+  const lastUploaded = celebrity.last_uploaded_at || celebrity.created_at || undefined
+
   return {
     title: {
       absolute: title,
@@ -66,12 +68,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'profile',
       url: `https://www.hotpicshub.online/celebrity/${slug}`,
       siteName: 'HotPicsHub',
+      ...(lastUploaded ? { modifiedTime: lastUploaded } : {}),
       images: [
         {
           url: imageUrl,
           alt: `${celebrity.name} Hot & Sexy Photos | HotPicsHub`,
         },
       ],
+    },
+    other: {
+      ...(lastUploaded ? { 'article:modified_time': lastUploaded, 'og:updated_time': lastUploaded } : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -135,6 +141,8 @@ export default async function CelebrityProfilePage({ params }: Props) {
         url: `https://www.hotpicshub.online/celebrity/${slug}`,
         name: `${celebrity.name} Hot & Sexy Photos | HotPicsHub`,
         description: text || `Browse high-resolution hot & sexy photos and photoshoot galleries of ${celebrity.name} on HotPicsHub.`,
+        dateModified: celebrity.last_uploaded_at || celebrity.created_at || undefined,
+        datePublished: celebrity.created_at || undefined,
         mainEntity: {
           '@type': 'Person',
           name: celebrity.name,
@@ -180,12 +188,16 @@ export default async function CelebrityProfilePage({ params }: Props) {
         '@id': `https://www.hotpicshub.online/celebrity/${slug}#gallery`,
         name: celebrity.seo_title || `${celebrity.name} Celebrity Photo Gallery`,
         url: `https://www.hotpicshub.online/celebrity/${slug}`,
+        dateModified: celebrity.last_uploaded_at || celebrity.created_at || undefined,
+        datePublished: celebrity.created_at || undefined,
         image: formattedImages.slice(0, 30).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${celebrity.name} hot sexy photo`,
           contentUrl: img.src,
           caption: img.title || `${celebrity.name} hot pic on HotPicsHub`,
           keywords: `${celebrity.name} hot photo, ${celebrity.name} hot pic, ${celebrity.name} hot pics, sexy ${celebrity.name}`,
+          uploadDate: (img as any).created_at || undefined,
+          datePublished: (img as any).created_at || undefined,
           author: {
             '@type': 'Person',
             name: celebrity.name,
@@ -242,10 +254,27 @@ export default async function CelebrityProfilePage({ params }: Props) {
                   Celebrity
                 </span>
               </div>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {formattedImages.length}{' '}
-                {formattedImages.length === 1 ? 'image' : 'images'}
-              </p>
+              <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
+                <span>
+                  {formattedImages.length}{' '}
+                  {formattedImages.length === 1 ? 'image' : 'images'}
+                </span>
+                {celebrity.last_uploaded_at && (
+                  <>
+                    <span className="text-border">•</span>
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground/90">
+                      <span>Updated</span>
+                      <time dateTime={celebrity.last_uploaded_at}>
+                        {new Intl.DateTimeFormat('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                        }).format(new Date(celebrity.last_uploaded_at))}
+                      </time>
+                    </span>
+                  </>
+                )}
+              </div>
             </div>
           </div>
 

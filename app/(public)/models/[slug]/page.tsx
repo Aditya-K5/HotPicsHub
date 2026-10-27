@@ -91,6 +91,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = model.seo_description || seoDescription.slice(0, 160)
   const imageUrl = model.thumbnail_url || '/og-image.png'
 
+  const lastUploaded = model.last_uploaded_at || model.created_at || undefined
+
   return {
     title,
     description,
@@ -102,12 +104,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: 'profile',
       url: `https://www.hotpicshub.online/models/${slug}`,
+      ...(lastUploaded ? { modifiedTime: lastUploaded } : {}),
       images: [
         {
           url: imageUrl,
           alt: `${model.name} Naked Photos | HotPicsHub`,
         },
       ],
+    },
+    other: {
+      ...(lastUploaded ? { 'article:modified_time': lastUploaded, 'og:updated_time': lastUploaded } : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -169,6 +175,8 @@ export default async function ModelPage({ params }: Props) {
         url: `https://www.hotpicshub.online/models/${slug}`,
         name: `${model.name} Naked Photos | HotPicsHub`,
         description: text || `View all high-resolution nude photos and porn pics of ${model.name} on HotPicsHub.`,
+        dateModified: model.last_uploaded_at || model.created_at || undefined,
+        datePublished: model.created_at || undefined,
         mainEntity: {
           '@type': 'Person',
           name: model.name,
@@ -216,11 +224,15 @@ export default async function ModelPage({ params }: Props) {
         '@id': `https://www.hotpicshub.online/models/${slug}#gallery`,
         name: model.seo_title || `${model.name} Nude Photo Gallery`,
         url: `https://www.hotpicshub.online/models/${slug}`,
+        dateModified: model.last_uploaded_at || model.created_at || undefined,
+        datePublished: model.created_at || undefined,
         image: formattedImages.slice(0, 20).map((img) => ({
           '@type': 'ImageObject',
           name: img.title || `${model.name} nude photo`,
           contentUrl: img.src,
           caption: img.title || `${model.name} nude photo`,
+          uploadDate: (img as any).created_at || undefined,
+          datePublished: (img as any).created_at || undefined,
         })),
       },
     ],
@@ -269,10 +281,27 @@ export default async function ModelPage({ params }: Props) {
                 </h1>
                 <VerifiedBadge className="size-5 sm:size-6" />
               </div>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {formattedImages.length}{' '}
-                {formattedImages.length === 1 ? 'image' : 'images'}
-              </p>
+              <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
+                <span>
+                  {formattedImages.length}{' '}
+                  {formattedImages.length === 1 ? 'image' : 'images'}
+                </span>
+                {model.last_uploaded_at && (
+                  <>
+                    <span className="text-border">•</span>
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground/90">
+                      <span>Updated</span>
+                      <time dateTime={model.last_uploaded_at}>
+                        {new Intl.DateTimeFormat('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                        }).format(new Date(model.last_uploaded_at))}
+                      </time>
+                    </span>
+                  </>
+                )}
+              </div>
               <div className="mt-2.5">
                 <SponsorCta
                   label={`Watch ${model.name} in 4K`}
