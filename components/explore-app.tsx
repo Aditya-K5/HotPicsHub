@@ -29,7 +29,8 @@ import { formatImageAltText } from '@/lib/seo/image-seo'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { GalleryCard } from '@/components/gallery-card'
 import { shuffleArray, distributeIntoColumns, distributeIntoColumnsIncremental, type MasonryState, heightRatio, applyStoredOrder } from '@/lib/utils'
-import { useColumnCount } from '@/lib/hooks/use-column-count'
+import { useColumnCount, useGalleryGridSize } from '@/lib/hooks/use-column-count'
+import { GridSizeSelector } from '@/components/grid-size-selector'
 import { useSearchSuggestions } from '@/lib/queries'
 
 export type GalleryImage = {
@@ -801,7 +802,8 @@ export function ExploreApp({
 
   // Incremental masonry packing: preserves existing column assignments and element references
   // when cards are appended, completely bypassing virtual DOM diffing on already rendered cards.
-  const columnCount = useColumnCount()
+  const [gridSize, setGridSize] = useGalleryGridSize()
+  const columnCount = useColumnCount(gridSize)
   const masonryStateRef = useRef<MasonryState<GalleryImage> | null>(null)
   const prevItemsRef = useRef<GalleryImage[]>([])
 
@@ -1639,6 +1641,12 @@ export function ExploreApp({
                       </div>
                     )}
 
+                    {/* Grid Size button */}
+                    <GridSizeSelector
+                      value={gridSize}
+                      onChange={setGridSize}
+                    />
+
                     {/* Surprise Me button */}
                     <button
                       onClick={handleSurpriseMe}
@@ -1691,7 +1699,7 @@ export function ExploreApp({
                 {/* ── Masonry gallery (personalized recommendations are
             interleaved seamlessly — no separate section) ─────────── */}
                 {searching ? (
-                  <ImageGridSkeleton count={12} />
+                  <ImageGridSkeleton count={12} gridSize={gridSize} />
                 ) : (
                   <div ref={galleryRef} className="flex gap-3 touch-pan-y md:gap-4">
                     {imageColumns.map((column, columnIdx) => (

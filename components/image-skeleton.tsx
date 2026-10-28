@@ -37,18 +37,29 @@ export function ImageSkeleton({ index = 0 }: { index?: number }) {
   )
 }
 
+import type { GalleryGridSize } from '@/lib/hooks/use-column-count'
+
 // ---------------------------------------------------------------------------
 // Masonry grid of image skeletons — matches real gallery columns exactly
 // ---------------------------------------------------------------------------
 export function ImageGridSkeleton({
   count = 12,
   className = '',
+  gridSize = 'normal',
 }: {
   count?: number
   className?: string
+  gridSize?: GalleryGridSize
 }) {
+  const columnClass =
+    gridSize === 'large'
+      ? 'columns-1 gap-3 md:columns-2 md:gap-4 lg:columns-3 xl:columns-3'
+      : gridSize === 'compact'
+      ? 'columns-3 gap-3 md:columns-4 md:gap-4 lg:columns-5 xl:columns-6'
+      : 'columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4 xl:columns-4'
+
   return (
-    <div className={`columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4 xl:columns-4 ${className}`}>
+    <div className={`${columnClass} ${className}`}>
       {Array.from({ length: count }).map((_, i) => (
         <ImageSkeleton key={i} index={i} />
       ))}

@@ -3,7 +3,8 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { Bookmark, ImageOff, Loader2, Shuffle } from 'lucide-react'
 import { shuffleArray, distributeIntoColumns, heightRatio } from '@/lib/utils'
-import { useColumnCount } from '@/lib/hooks/use-column-count'
+import { useColumnCount, useGalleryGridSize } from '@/lib/hooks/use-column-count'
+import { GridSizeSelector } from '@/components/grid-size-selector'
 import { toast } from 'sonner'
 import { toggleFavorite, incrementViewCount } from '@/lib/actions/image-actions'
 import { CldImage } from '@/components/ui/cld-image'
@@ -67,7 +68,8 @@ export function ModelGallery({
   // Masonry packing — same approach as ExploreApp: each card joins the
   // currently shortest column, so there are no batch seams and appending a page
   // of results never moves a card that is already on screen.
-  const columnCount = useColumnCount()
+  const [gridSize, setGridSize] = useGalleryGridSize()
+  const columnCount = useColumnCount(gridSize)
   const imageColumns = useMemo(
     () => distributeIntoColumns(renderedImages, columnCount, heightRatio),
     [renderedImages, columnCount]
@@ -287,16 +289,22 @@ export function ModelGallery({
   return (
     <>
 
-      {/* Count + Surprise Me */}
-      <div className="mb-5 flex items-center gap-3">
-        <button
-          onClick={handleSurpriseMe}
-          className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
-          title="Shuffle the gallery order"
-        >
-          <Shuffle className="size-3.5" />
-          Surprise me
-        </button>
+      {/* Count + Grid Size + Surprise Me */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <GridSizeSelector
+            value={gridSize}
+            onChange={setGridSize}
+          />
+          <button
+            onClick={handleSurpriseMe}
+            className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
+            title="Shuffle the gallery order"
+          >
+            <Shuffle className="size-3.5" />
+            Surprise me
+          </button>
+        </div>
         <p className="text-sm text-muted-foreground">
           {totalImages} {totalImages === 1 ? 'image' : 'images'}
         </p>
@@ -394,7 +402,7 @@ export function ModelGallery({
       <div ref={sentinelRef} className="h-4" />
       {loadingMore && (
         <div className="pt-4">
-          <ImageGridSkeleton count={8} />
+          <ImageGridSkeleton count={8} gridSize={gridSize} />
         </div>
       )}
 
