@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "runCount": 21,
-  "totalTokensSaved": 7687603,
-  "lastBuildSavings": 496167,
-  "lastBuildAt": "2026-10-28T05:35:43.781Z",
+  "runCount": 22,
+  "totalTokensSaved": 8243016,
+  "lastBuildSavings": 555413,
+  "lastBuildAt": "2026-10-28T06:16:52.310Z",
   "notifiedMilestones": [
     50000,
     100000,
@@ -44,14 +44,17 @@
     7000000,
     7200000,
     7400000,
-    7600000
+    7600000,
+    7800000,
+    8000000,
+    8200000
   ],
   "newMilestones": [
-    7200000,
-    7400000,
-    7600000
+    7800000,
+    8000000,
+    8200000
   ],
-  "notice": "TokenCap has saved 7,687,603 context tokens across 21 builds.",
+  "notice": "TokenCap has saved 8,243,016 context tokens across 22 builds.",
   "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
   "tokenizerProfile": "tokencap-estimate-v1",
   "runs": [
@@ -241,6 +244,15 @@
       "baselineTokens": 555854,
       "snapshotTokens": 59687,
       "savedTokens": 496167,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-10-28T06:16:52.310Z",
+      "profile": "balanced",
+      "baselineTokens": 583453,
+      "snapshotTokens": 28040,
+      "savedTokens": 555413,
       "tokenizerProfile": "tokencap-estimate-v1",
       "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
     }

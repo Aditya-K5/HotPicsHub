@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useOffline } from '@/components/providers/offline-provider'
+import { WifiOff } from 'lucide-react'
 import { CheckCircle2, ImagePlus, Loader2, UploadCloud } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
@@ -17,6 +19,7 @@ type Tag = TagItem
 const MAX_FILE_SIZE_MB = 15
 
 export function CloudinaryUploader({ categories = [], allTags = [] }: { categories?: Category[], allTags?: Tag[] }) {
+  const { isOnline } = useOffline()
   const [files, setFiles] = useState<File[]>([])
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [title, setTitle] = useState('')

@@ -4,7 +4,15 @@ import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, Im
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
-import { createCategory, updateCategory, uploadCategoryThumbnail, removeCategoryThumbnail, deleteCategory } from '@/lib/actions/taxonomy-actions'
+import {
+  offlineCreateCategory,
+  offlineUpdateCategory,
+  offlineUploadCategoryThumbnail,
+  offlineRemoveCategoryThumbnail,
+  offlineDeleteCategory,
+} from '@/lib/offline/actions'
+import { cacheCategories, getCachedCategories } from '@/lib/offline/cache-store'
+import { EntitySyncBadge } from '@/components/offline-sync-indicator'
 import { CldImage } from '@/components/ui/cld-image'
 
 type Category = {
@@ -44,6 +52,18 @@ export function AdminCategories({
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
 
   const [loading, setLoading] = useState<Record<string, boolean>>({})
+
+  useEffect(() => {
+    if (initialCategories && initialCategories.length > 0) {
+      cacheCategories(initialCategories)
+    } else {
+      getCachedCategories().then((cached) => {
+        if (cached && cached.length > 0) {
+          setCategories(cached)
+        }
+      })
+    }
+  }, [initialCategories])
 
   useEffect(() => {
     if (file) {
@@ -127,7 +147,7 @@ export function AdminCategories({
     try {
       // Auto-generate slug
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
-      const res = await createCategory(name, slug, isTopCategory, categorySeoTitle, categorySeoDescription)
+      const res = await offlineCreateCategory(name, slug, isTopCategory, categorySeoTitle, categorySeoDescription)
 
       if (res.error) {
         toast.error(res.error)
@@ -147,15 +167,23 @@ export function AdminCategories({
         if (file) {
           const form = new FormData()
           form.append('file', file)
-          const uploadRes = await uploadCategoryThumbnail(res.category.id, form)
+          const uploadRes = await offlineUploadCategoryThumbnail(res.category.id, form)
           if (uploadRes.error) {
             toast.error(`Category created, but thumbnail upload failed: ${uploadRes.error}`)
           } else if (uploadRes.category) {
             newCat = { ...newCat, ...uploadRes.category }
-            toast.success(`Category “${res.category.name}” created with thumbnail`)
+            if (res.offline || uploadRes?.offline) {
+              toast.info(`Category “${res.category.name}” created offline — will sync when online`)
+            } else {
+              toast.success(`Category “${res.category.name}” created with thumbnail`)
+            }
           }
         } else {
-          toast.success(`Category “${res.category.name}” created`)
+          if (res.offline) {
+            toast.info(`Category “${res.category.name}” created offline — will sync when online`)
+          } else {
+            toast.success(`Category “${res.category.name}” created`)
+          }
         }
 
         setCategories(current => [...current, newCat])
@@ -201,7 +229,7 @@ export function AdminCategories({
         titleChanged ||
         descChanged
       ) {
-        const res = await updateCategory(
+        const res = await offlineUpdateCategory(
           editingCategory.id,
           name,
           slug,
@@ -221,7 +249,7 @@ export function AdminCategories({
 
       // 2. Remove thumbnail if requested
       if (removeThumbnail && !file && editingCategory.thumbnail_url) {
-        const removeRes = await removeCategoryThumbnail(editingCategory.id)
+        const removeRes = await offlineRemoveCategoryThumbnail(editingCategory.id)
         if (removeRes.error) {
           toast.error(`Failed to remove thumbnail: ${removeRes.error}`)
           setBusy(id, false)
@@ -236,7 +264,7 @@ export function AdminCategories({
       if (file) {
         const form = new FormData()
         form.append('file', file)
-        const uploadRes = await uploadCategoryThumbnail(editingCategory.id, form)
+        const uploadRes = await offlineUploadCategoryThumbnail(editingCategory.id, form)
 
         if (uploadRes.error) {
           toast.error(`Thumbnail upload failed: ${uploadRes.error}`)
@@ -262,12 +290,16 @@ export function AdminCategories({
   async function handleDeleteCategory(category: Category) {
     if (!confirm('Delete this category? This will not delete the images inside it, but will remove them from this category.')) return
     setBusy(category.id, true)
-    const res = await deleteCategory(category.id)
+    const res = await offlineDeleteCategory(category.id)
     if (res.error) {
       toast.error(res.error)
     } else {
       setCategories(current => current.filter(c => c.id !== category.id))
-      toast.success(`Category “${category.name}” deleted`)
+      if (res.offline) {
+        toast.info(`Category “${category.name}” deleted locally — will sync when online`)
+      } else {
+        toast.success(`Category “${category.name}” deleted`)
+      }
       if (editingCategory?.id === category.id) {
         cancelEdit()
       }
@@ -550,6 +582,7 @@ export function AdminCategories({
                           <h3 className="font-semibold text-sm truncate">{category.name}</h3>
                           {category.is_top_category && <span className="px-1.5 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wide">Top</span>}
                           {category.seo_title && <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-semibold tracking-wide">SEO</span>}
+                          <EntitySyncBadge entityId={category.id} />
                         </div>
                         <p className="text-xs text-muted-foreground truncate font-mono mt-0.5">{category.slug}</p>
                         {category.seo_title && (

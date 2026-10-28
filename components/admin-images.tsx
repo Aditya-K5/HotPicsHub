@@ -3,7 +3,15 @@
 import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Sparkles, Video, Grid3x3, Search, ArrowUpDown, Filter, ExternalLink, ShieldCheck, ShieldAlert } from 'lucide-react'
 import { useState, useEffect, useMemo } from 'react'
 import { Toaster, toast } from 'sonner'
-import { deleteImage, togglePublishImage, updateImageMetadata, takeDownImage, restoreImage } from '@/lib/actions/image-actions'
+import {
+  offlineDeleteImage,
+  offlineTogglePublishImage,
+  offlineUpdateImageMetadata,
+  offlineTakeDownImage,
+  offlineRestoreImage,
+} from '@/lib/offline/actions'
+import { cacheImages, getCachedImages, cacheCategories } from '@/lib/offline/cache-store'
+import { EntitySyncBadge } from '@/components/offline-sync-indicator'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { Button } from '@/components/ui/button'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
@@ -84,6 +92,21 @@ import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
 export function AdminImagesLibrary({ initialImages = [], categories = [] }: { initialImages: AdminImage[], categories?: Category[] }) {
   const [images, setImages] = useState<AdminImage[]>(initialImages)
   const [loading, setLoading] = useState<Record<string, boolean>>({})
+
+  useEffect(() => {
+    if (initialImages && initialImages.length > 0) {
+      cacheImages(initialImages)
+    } else {
+      getCachedImages().then((cached) => {
+        if (cached && cached.length > 0) {
+          setImages(cached)
+        }
+      })
+    }
+    if (categories && categories.length > 0) {
+      cacheCategories(categories)
+    }
+  }, [initialImages, categories])
 
   // Library toolbar: search, sorting, source, status, and person filters
   const [searchQuery, setSearchQuery] = useState('')
@@ -263,7 +286,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   async function handleSaveEdit() {
     if (!editing || saving) return
     setSaving(true)
-    const res = await updateImageMetadata(editing.id, {
+    const res = await offlineUpdateImageMetadata(editing.id, {
       title: editTitle,
       altText: editAltText,
       categoryId: editCategoryId || null,
@@ -306,7 +329,11 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
       for (const t of serverTags) pool.set(t.id, t)
       return Array.from(pool.values())
     })
-    toast.success(`“${displayTitle({ title: editTitle })}” updated`)
+    if (res.offline) {
+      toast.info(`“${displayTitle({ title: editTitle })}” saved offline — will sync when online`)
+    } else {
+      toast.success(`“${displayTitle({ title: editTitle })}” updated`)
+    }
     setEditing(null)
   }
 
@@ -318,48 +345,64 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
     if (!confirm(`Are you sure you want to delete “${displayTitle(image)}”?`)) return
 
     setBusy(image.id, true)
-    const res = await deleteImage(image.id, image.cloudinary_public_id)
+    const res = await offlineDeleteImage(image.id, image.cloudinary_public_id)
     if (res.error) {
       toast.error(res.error)
       setBusy(image.id, false)
     } else {
       setImages(current => current.filter(img => img.id !== image.id))
-      toast.success(`“${displayTitle(image)}” deleted`)
+      if (res.offline) {
+        toast.info(`“${displayTitle(image)}” deleted locally — will sync when online`)
+      } else {
+        toast.success(`“${displayTitle(image)}” deleted`)
+      }
     }
   }
 
   async function handleTogglePublish(image: AdminImage) {
     setBusy(image.id, true)
-    const res = await togglePublishImage(image.id, image.is_published)
+    const res = await offlineTogglePublishImage(image.id, image.is_published)
     if (res.error) {
       toast.error(res.error)
     } else {
       setImages(current => current.map(img => img.id === image.id ? { ...img, is_published: !image.is_published } : img))
-      toast.success(image.is_published ? `“${displayTitle(image)}” unpublished` : `“${displayTitle(image)}” published`)
+      if (res.offline) {
+        toast.info(image.is_published ? `“${displayTitle(image)}” unpublished locally` : `“${displayTitle(image)}” published locally`)
+      } else {
+        toast.success(image.is_published ? `“${displayTitle(image)}” unpublished` : `“${displayTitle(image)}” published`)
+      }
     }
     setBusy(image.id, false)
   }
 
   async function handleTakeDown(image: AdminImage) {
     setBusy(image.id, true)
-    const res = await takeDownImage(image.id)
+    const res = await offlineTakeDownImage(image.id)
     if (res.error) {
       toast.error(res.error)
     } else {
       setImages(current => current.map(img => img.id === image.id ? { ...img, is_published: false } : img))
-      toast.success(`“${displayTitle(image)}” taken down (unpublished)`)
+      if (res.offline) {
+        toast.info(`“${displayTitle(image)}” taken down locally`)
+      } else {
+        toast.success(`“${displayTitle(image)}” taken down (unpublished)`)
+      }
     }
     setBusy(image.id, false)
   }
 
   async function handleRestore(image: AdminImage) {
     setBusy(image.id, true)
-    const res = await restoreImage(image.id)
+    const res = await offlineRestoreImage(image.id)
     if (res.error) {
       toast.error(res.error)
     } else {
       setImages(current => current.map(img => img.id === image.id ? { ...img, is_published: true } : img))
-      toast.success(`“${displayTitle(image)}” restored to live public view`)
+      if (res.offline) {
+        toast.info(`“${displayTitle(image)}” restored locally`)
+      } else {
+        toast.success(`“${displayTitle(image)}” restored to live public view`)
+      }
     }
     setBusy(image.id, false)
   }
@@ -583,7 +626,8 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                   
                   {/* Top badges */}
                   <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between pointer-events-none">
-                    <div>
+                    <div className="flex items-center gap-1.5">
+                      <EntitySyncBadge entityId={image.id} />
                       {image.alt_text && (
                         <span className="rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-white tracking-wider uppercase border border-white/20">
                           ALT

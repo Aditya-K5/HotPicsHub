@@ -116,7 +116,6 @@
     "components/sidebar.tsx",
     "components/sponsor-cta.tsx",
     "components/tag-combobox.tsx",
-    "components/ui/button.tsx",
     "components/user-edit-image-modal.tsx",
     "components/user-icon.tsx",
     "components/user-management.tsx",
@@ -199,14 +198,6 @@
     "lib/queries/models.ts",
     "lib/queries/recommendations.ts"
   ],
-  "dashboard": [
-    "components/admin-upload-chart.tsx"
-  ],
-  "test (reputation)": [
-    "lib/reputation.ts",
-    "test/leaderboard.test.ts",
-    "test/reputation-ranking.test.ts"
-  ],
   "database": [
     ".tokencap/constitution/schema-invariants.yaml",
     "components/add-model-modal.tsx",
@@ -219,6 +210,33 @@
     "components/model-similar-nav.tsx",
     "lib/actions/model-actions.ts",
     "scripts/test-tools/recommendation-sql-test.mjs"
+  ],
+  "components (offline-provider)": [
+    "components/offline-banner.tsx",
+    "components/providers/offline-provider.tsx",
+    "components/offline-sync-indicator.tsx",
+    "components/ui/button.tsx"
+  ],
+  "config": [
+    "lib/constants/admin-templates.ts",
+    "next-env.d.ts",
+    "next.config.mjs",
+    "postcss.config.mjs"
+  ],
+  "offline (db)": [
+    "lib/offline/actions.ts",
+    "lib/offline/db.ts",
+    "lib/offline/types.ts",
+    "lib/offline/cache-store.ts",
+    "lib/offline/sync-engine.ts"
+  ],
+  "test (reputation)": [
+    "lib/reputation.ts",
+    "test/leaderboard.test.ts",
+    "test/reputation-ranking.test.ts"
+  ],
+  "dashboard": [
+    "components/admin-upload-chart.tsx"
   ],
   "components (explore-app)": [
     "components/explore-app.tsx",
@@ -247,6 +265,7 @@
     "lib/hooks/use-dwell-tracker.ts",
     "lib/hooks/use-favorite-counts.ts",
     "lib/normalize.ts",
+    "lib/offline/network-status.ts",
     "lib/recommendation/diversity.ts",
     "lib/recommendation/feed-merge.ts",
     "lib/recommendation/personalized-feed.ts",
@@ -261,12 +280,6 @@
     "lib/supabase/server.ts",
     "lib/supabase/unwrap.ts",
     "lib/utils/parse-profile-description.ts"
-  ],
-  "config": [
-    "lib/constants/admin-templates.ts",
-    "next-env.d.ts",
-    "next.config.mjs",
-    "postcss.config.mjs"
   ],
   "recommendation (guest-profile)": [
     "lib/recommendation/guest-profile.ts",

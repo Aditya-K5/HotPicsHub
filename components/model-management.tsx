@@ -1,6 +1,9 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
+import { offlineDeleteModel } from '@/lib/offline/actions'
+import { cacheModels, getCachedModels } from '@/lib/offline/cache-store'
+import { EntitySyncBadge } from '@/components/offline-sync-indicator'
 import { Plus, Pencil, Trash2, User, Loader2, Search, Sparkles, RefreshCw, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { Upload, Images, Tags, Layers } from 'lucide-react'
@@ -30,6 +33,18 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string; imageCount: number } | null>(null)
   const [isSyncing, setIsSyncing] = useState(false)
+
+  useEffect(() => {
+    if (initialModels && initialModels.length > 0) {
+      cacheModels(initialModels)
+    } else {
+      getCachedModels().then((cached) => {
+        if (cached && cached.length > 0) {
+          setModels(cached)
+        }
+      })
+    }
+  }, [initialModels])
 
   const filtered = useMemo(() => {
     const q = searchQuery.toLowerCase().trim()
@@ -163,15 +178,15 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
   async function handleDeleteClick(model: Model) {
     setDeletingId(model.id)
     try {
-      const res = await fetch(`/api/admin/models/${model.id}`, { method: 'DELETE' })
-      const data = await res.json()
+      const res = await offlineDeleteModel(model.id)
+      const data = res
 
-      if (res.status === 409 && data.requiresConfirm) {
-        setDeleteConfirm({ id: model.id, name: model.name, imageCount: data.imageCount })
+      if (data.requiresConfirm) {
+        setDeleteConfirm({ id: model.id, name: model.name, imageCount: data.imageCount || 0 })
         return
       }
 
-      if (!res.ok) {
+      if (res.error) {
         toast.error(data.error || 'Failed to delete model')
         return
       }
@@ -189,9 +204,8 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
     setDeleteConfirm(null)
     setDeletingId(id)
     try {
-      const res = await fetch(`/api/admin/models/${id}?force=true`, { method: 'DELETE' })
-      const data = await res.json()
-      if (!res.ok) { toast.error(data.error || 'Failed to delete model'); return }
+      const res = await offlineDeleteModel(id, true)
+      if (res.error) { toast.error(res.error || 'Failed to delete model'); return }
       setModels(prev => prev.filter(m => m.id !== id))
       toast.success(`"${name}" deleted`)
     } finally {
@@ -359,6 +373,7 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <p className="font-medium truncate">{model.name}</p>
+                              <EntitySyncBadge entityId={model.id} />
                               {typeof model.pornhub_rank === 'number' && (
                                 <span className="sm:hidden rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-500">
                                   #{model.pornhub_rank}

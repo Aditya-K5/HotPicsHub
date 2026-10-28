@@ -84,8 +84,8 @@
   "queries-keys": [
     "lib/queries/**"
   ],
-  "utilities": [
-    "lib/**"
+  "dashboard": [
+    "components/admin-upload-chart*"
   ],
   "test-reputation": [
     "lib/reputation*",
@@ -109,6 +109,9 @@
   "actions-auth-actions": [
     "lib/actions/auth-actions*",
     "test/auth-flow.test*"
+  ],
+  "utilities": [
+    "lib/**"
   ],
   "config": [
     "lib/constants/admin-templates*",

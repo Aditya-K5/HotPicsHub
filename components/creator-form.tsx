@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { X, UploadCloud, Loader2, Video, Trash2 } from 'lucide-react'
 import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
+import { offlineSaveCreator } from '@/lib/offline/actions'
+import { toast } from 'sonner'
 
 function generateSlug(name: string): string {
   return name
@@ -114,29 +116,30 @@ export function CreatorForm({ initial, onClose, onSaved }: CreatorFormProps) {
       if (thumbnailFile) formData.append('thumbnail', thumbnailFile)
       if (removeThumbnail) formData.append('removeThumbnail', 'true')
 
-      let res: Response
-      if (isEdit) {
-        res = await fetch(`/api/admin/creators/${initial!.id}`, {
-          method: 'PUT',
-          body: formData,
-        })
-      } else {
-        res = await fetch('/api/admin/creators', {
-          method: 'POST',
-          body: formData,
-        })
-      }
+      const res = await offlineSaveCreator({
+        id: isEdit ? initial!.id : undefined,
+        name: trimmedName,
+        slug: trimmedSlug,
+        description: description.trim(),
+        seo_title: seoTitle.trim(),
+        seo_description: seoDescription.trim(),
+        thumbnailFile,
+        removeThumbnail,
+      })
 
-      const data = await res.json()
-      if (!res.ok) {
-        setError(data.error || 'Failed to save creator.')
+      if (res.error) {
+        setError(res.error)
         setSaving(false)
         return
       }
 
+      if (res.offline) {
+        toast.info('Creator saved offline — will sync when online')
+      }
+
       onSaved({
-        ...data.creator,
-        thumbnail_url: data.creator.thumbnail_url || null,
+        ...res.creator,
+        thumbnail_url: res.creator.thumbnail_url || null,
       })
     } catch {
       setError('Network error. Please try again.')

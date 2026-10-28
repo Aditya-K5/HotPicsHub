@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { X, UploadCloud, Loader2, Sparkles, Trash2 } from 'lucide-react'
 import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
+import { offlineSaveCelebrity } from '@/lib/offline/actions'
+import { toast } from 'sonner'
 
 function generateSlug(name: string): string {
   return name
@@ -114,29 +116,30 @@ export function CelebrityForm({ initial, onClose, onSaved }: CelebrityFormProps)
       if (thumbnailFile) formData.append('thumbnail', thumbnailFile)
       if (removeThumbnail) formData.append('removeThumbnail', 'true')
 
-      let res: Response
-      if (isEdit) {
-        res = await fetch(`/api/admin/celebrities/${initial!.id}`, {
-          method: 'PUT',
-          body: formData,
-        })
-      } else {
-        res = await fetch('/api/admin/celebrities', {
-          method: 'POST',
-          body: formData,
-        })
-      }
+      const res = await offlineSaveCelebrity({
+        id: isEdit ? initial!.id : undefined,
+        name: trimmedName,
+        slug: trimmedSlug,
+        description: description.trim(),
+        seo_title: seoTitle.trim(),
+        seo_description: seoDescription.trim(),
+        thumbnailFile,
+        removeThumbnail,
+      })
 
-      const data = await res.json()
-      if (!res.ok) {
-        setError(data.error || 'Failed to save celebrity.')
+      if (res.error) {
+        setError(res.error)
         setSaving(false)
         return
       }
 
+      if (res.offline) {
+        toast.info('Celebrity saved offline — will sync when online')
+      }
+
       onSaved({
-        ...data.celebrity,
-        thumbnail_url: data.celebrity.thumbnail_url || null,
+        ...res.celebrity,
+        thumbnail_url: res.celebrity.thumbnail_url || null,
       })
     } catch {
       setError('Network error. Please try again.')

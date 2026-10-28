@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { X, UploadCloud, Loader2, User, Trash2 } from 'lucide-react'
 import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
+import { offlineSaveModel } from '@/lib/offline/actions'
+import { toast } from 'sonner'
 // Slug generator
 function generateSlug(name: string): string {
   return name
@@ -114,29 +116,30 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
       if (thumbnailFile) formData.append('thumbnail', thumbnailFile)
       if (removeThumbnail) formData.append('removeThumbnail', 'true')
 
-      let res: Response
-      if (isEdit) {
-        res = await fetch(`/api/admin/models/${initial!.id}`, {
-          method: 'PUT',
-          body: formData,
-        })
-      } else {
-        res = await fetch('/api/admin/models', {
-          method: 'POST',
-          body: formData,
-        })
-      }
+      const res = await offlineSaveModel({
+        id: isEdit ? initial!.id : undefined,
+        name: trimmedName,
+        slug: trimmedSlug,
+        description: description.trim(),
+        seo_title: seoTitle.trim(),
+        seo_description: seoDescription.trim(),
+        thumbnailFile,
+        removeThumbnail,
+      })
 
-      const data = await res.json()
-      if (!res.ok) {
-        setError(data.error || 'Failed to save pornstar.')
+      if (res.error) {
+        setError(res.error)
         setSaving(false)
         return
       }
 
+      if (res.offline) {
+        toast.info('Pornstar saved offline — will sync when online')
+      }
+
       onSaved({
-        ...data.model,
-        thumbnail_url: data.model.thumbnail_url || null,
+        ...res.model,
+        thumbnail_url: res.model.thumbnail_url || null,
       })
     } catch {
       setError('Network error. Please try again.')

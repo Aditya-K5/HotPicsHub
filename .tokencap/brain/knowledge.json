@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-28T05:35:55.124Z",
+  "generatedAt": "2026-10-28T06:16:59.446Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -162,7 +162,6 @@
         "components/sidebar.tsx",
         "components/sponsor-cta.tsx",
         "components/tag-combobox.tsx",
-        "components/ui/button.tsx",
         "components/user-edit-image-modal.tsx",
         "components/user-icon.tsx",
         "components/user-management.tsx",
@@ -288,12 +287,62 @@
       "usedBy": []
     },
     {
-      "name": "Dashboard",
+      "name": "Database",
       "files": [
-        "components/admin-upload-chart.tsx"
+        ".tokencap/constitution/schema-invariants.yaml",
+        "components/add-model-modal.tsx",
+        "components/model-card.tsx",
+        "components/model-form.tsx",
+        "components/model-gallery.tsx",
+        "components/model-grid.tsx",
+        "components/model-management.tsx",
+        "components/model-selector.tsx",
+        "components/model-similar-nav.tsx",
+        "lib/actions/model-actions.ts",
+        "scripts/test-tools/recommendation-sql-test.mjs"
       ],
       "risk": "MEDIUM",
-      "centralFile": "components/admin-upload-chart.tsx",
+      "centralFile": ".tokencap/constitution/schema-invariants.yaml",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Components (offline-provider)",
+      "files": [
+        "components/offline-banner.tsx",
+        "components/providers/offline-provider.tsx",
+        "components/offline-sync-indicator.tsx",
+        "components/ui/button.tsx"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "components/providers/offline-provider.tsx",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Config",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/constants/admin-templates.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Offline (db)",
+      "files": [
+        "lib/offline/actions.ts",
+        "lib/offline/db.ts",
+        "lib/offline/types.ts",
+        "lib/offline/cache-store.ts",
+        "lib/offline/sync-engine.ts"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/offline/db.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -312,22 +361,12 @@
       "usedBy": []
     },
     {
-      "name": "Database",
+      "name": "Dashboard",
       "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx",
-        "components/model-grid.tsx",
-        "components/model-management.tsx",
-        "components/model-selector.tsx",
-        "components/model-similar-nav.tsx",
-        "lib/actions/model-actions.ts",
-        "scripts/test-tools/recommendation-sql-test.mjs"
+        "components/admin-upload-chart.tsx"
       ],
       "risk": "LOW",
-      "centralFile": ".tokencap/constitution/schema-invariants.yaml",
+      "centralFile": "components/admin-upload-chart.tsx",
       "dependsOn": [],
       "usedBy": []
     },
@@ -381,6 +420,7 @@
         "lib/hooks/use-dwell-tracker.ts",
         "lib/hooks/use-favorite-counts.ts",
         "lib/normalize.ts",
+        "lib/offline/network-status.ts",
         "lib/recommendation/diversity.ts",
         "lib/recommendation/feed-merge.ts",
         "lib/recommendation/personalized-feed.ts",
@@ -398,19 +438,6 @@
       ],
       "risk": "LOW",
       "centralFile": "lib/actions/image-actions.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Config",
-      "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "risk": "LOW",
-      "centralFile": "lib/constants/admin-templates.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -471,6 +498,7 @@
     "lib/queries/keys.ts",
     "lib/cache/logger.ts",
     "lib/cache/keys.ts",
+    "lib/offline/types.ts",
     ".github/workflows/sync-pornhub-ranks.yml",
     ".tokencap/constitution/api-contracts.yaml",
     ".tokencap/constitution/constitution.yaml",
@@ -480,8 +508,7 @@
     "app/(public)/models/loading.tsx",
     "app/(public)/models/page.tsx",
     "app/admin/models/page.tsx",
-    "app/api/admin/celebrities/[id]/route.ts",
-    "app/api/admin/celebrities/route.ts"
+    "app/api/admin/celebrities/[id]/route.ts"
   ],
   "architecture": {
     "style": "Modular",
@@ -499,7 +526,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 95 modules with elevated risk."
+      "reason": "Frontend contains 94 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -568,12 +595,50 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Dashboard",
+      "cluster": "Database",
       "level": "MEDIUM",
       "files": [
-        "components/admin-upload-chart.tsx"
+        ".tokencap/constitution/schema-invariants.yaml",
+        "components/add-model-modal.tsx",
+        "components/model-card.tsx",
+        "components/model-form.tsx",
+        "components/model-gallery.tsx"
       ],
-      "reason": "Dashboard contains 1 modules with elevated risk."
+      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
+    },
+    {
+      "cluster": "Components (offline-provider)",
+      "level": "MEDIUM",
+      "files": [
+        "components/offline-banner.tsx",
+        "components/providers/offline-provider.tsx",
+        "components/offline-sync-indicator.tsx",
+        "components/ui/button.tsx"
+      ],
+      "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
+    },
+    {
+      "cluster": "Config",
+      "level": "MEDIUM",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
+    },
+    {
+      "cluster": "Offline (db)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/offline/actions.ts",
+        "lib/offline/db.ts",
+        "lib/offline/types.ts",
+        "lib/offline/cache-store.ts",
+        "lib/offline/sync-engine.ts"
+      ],
+      "reason": "Offline (db) contains 5 modules with elevated risk. Most-connected file: db.ts (3 importers)."
     },
     {
       "cluster": "Test (reputation)",
@@ -601,7 +666,7 @@
         "app/(public)/creator/page.tsx",
         "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (95 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (94 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -704,19 +769,30 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 26,
+    "filesChanged": 47,
     "riskLevel": "CRITICAL",
     "featuresAdded": [
-      "Authentication System: Constitution 2026 10 28"
+      "Frontend Layer: Offline Provider",
+      "Application Logic: Offline"
     ],
     "featuresModified": [
       "Authentication System",
       "Authentication System",
+      "Authentication System: Constitution 2026 10 28",
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
       "Authentication System",
-      "Frontend Layer: Admin Upload Chart"
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Layout",
+      "Frontend Layer: Page",
+      "Frontend Layer",
+      "Database Layer: Page",
+      "Application Logic: Next Env.D",
+      "Configuration: Tsconfig"
     ]
   },
   "rules": [

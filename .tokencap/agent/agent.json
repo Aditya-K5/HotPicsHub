@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-28T05:35:46.952Z",
+  "generatedAt": "2026-10-28T06:16:54.095Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -35,13 +35,13 @@
     "clusters": [
       {
         "name": "Frontend",
-        "size": 95,
+        "size": 94,
         "risk": "HIGH",
         "centralFile": "page.tsx"
       },
       {
         "name": "Utilities",
-        "size": 27,
+        "size": 28,
         "risk": "LOW",
         "centralFile": "image-actions.ts"
       },
@@ -66,7 +66,7 @@
       {
         "name": "Database",
         "size": 11,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "schema-invariants.yaml"
       },
       {
@@ -94,9 +94,21 @@
         "centralFile": "page.tsx"
       },
       {
+        "name": "Offline (db)",
+        "size": 5,
+        "risk": "MEDIUM",
+        "centralFile": "db.ts"
+      },
+      {
+        "name": "Components (offline-provider)",
+        "size": 4,
+        "risk": "MEDIUM",
+        "centralFile": "offline-provider.tsx"
+      },
+      {
         "name": "Config",
         "size": 4,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "admin-templates.ts"
       },
       {
@@ -138,7 +150,7 @@
       {
         "name": "Dashboard",
         "size": 1,
-        "risk": "MEDIUM",
+        "risk": "LOW",
         "centralFile": "admin-upload-chart.tsx"
       },
       {
@@ -156,12 +168,12 @@
     "lib/queries/keys.ts",
     "lib/cache/logger.ts",
     "lib/cache/keys.ts",
+    "lib/offline/types.ts",
     ".github/workflows/sync-pornhub-ranks.yml",
     ".tokencap/constitution/api-contracts.yaml",
     ".tokencap/constitution/constitution.yaml",
     ".tokencap/constitution/schema-invariants.yaml",
-    "app/(public)/models/[slug]/loading.tsx",
-    "app/(public)/models/[slug]/page.tsx"
+    "app/(public)/models/[slug]/loading.tsx"
   ],
   "riskAreas": [
     {
@@ -172,7 +184,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 95 modules with elevated risk."
+      "reason": "Frontend contains 94 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -241,12 +253,50 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Dashboard",
+      "cluster": "Database",
       "level": "MEDIUM",
       "files": [
-        "components/admin-upload-chart.tsx"
+        ".tokencap/constitution/schema-invariants.yaml",
+        "components/add-model-modal.tsx",
+        "components/model-card.tsx",
+        "components/model-form.tsx",
+        "components/model-gallery.tsx"
       ],
-      "reason": "Dashboard contains 1 modules with elevated risk."
+      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
+    },
+    {
+      "cluster": "Components (offline-provider)",
+      "level": "MEDIUM",
+      "files": [
+        "components/offline-banner.tsx",
+        "components/providers/offline-provider.tsx",
+        "components/offline-sync-indicator.tsx",
+        "components/ui/button.tsx"
+      ],
+      "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
+    },
+    {
+      "cluster": "Config",
+      "level": "MEDIUM",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
+    },
+    {
+      "cluster": "Offline (db)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/offline/actions.ts",
+        "lib/offline/db.ts",
+        "lib/offline/types.ts",
+        "lib/offline/cache-store.ts",
+        "lib/offline/sync-engine.ts"
+      ],
+      "reason": "Offline (db) contains 5 modules with elevated risk. Most-connected file: db.ts (3 importers)."
     },
     {
       "cluster": "Test (reputation)",
@@ -274,7 +324,7 @@
         "app/(public)/creator/page.tsx",
         "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (95 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (94 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -397,7 +447,7 @@
     "Cache (logger)",
     "Queries (keys)",
     "Authentication",
-    "Components (explore-app)"
+    "Offline (db)"
   ],
   "agentInjectHooks": {}
 }

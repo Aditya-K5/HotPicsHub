@@ -1,10 +1,17 @@
 'use client'
 
 import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, Grid3x3, Search, ArrowRight } from 'lucide-react'
-import { useState, useMemo, useRef } from 'react'
+import { useState, useMemo, useRef, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
-import { createCategory, deleteCategory, createTag, deleteTag } from '@/lib/actions/taxonomy-actions'
+import {
+  offlineCreateCategory,
+  offlineDeleteCategory,
+  offlineCreateTag,
+  offlineDeleteTag,
+} from '@/lib/offline/actions'
+import { cacheTags, getCachedTags, cacheCategories, getCachedCategories } from '@/lib/offline/cache-store'
+import { EntitySyncBadge } from '@/components/offline-sync-indicator'
 import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
 import Link from 'next/link'
 
@@ -27,6 +34,27 @@ export function AdminTags({
 
   const [loading, setLoading] = useState<Record<string, boolean>>({})
 
+  useEffect(() => {
+    if (initialTags && initialTags.length > 0) {
+      cacheTags(initialTags)
+    } else {
+      getCachedTags().then((cached) => {
+        if (cached && cached.length > 0) {
+          setTags(cached)
+        }
+      })
+    }
+    if (initialCategories && initialCategories.length > 0) {
+      cacheCategories(initialCategories)
+    } else {
+      getCachedCategories().then((cached) => {
+        if (cached && cached.length > 0) {
+          setCategories(cached)
+        }
+      })
+    }
+  }, [initialTags, initialCategories])
+
   function setBusy(id: string, busy: boolean) {
     setLoading(prev => ({ ...prev, [id]: busy }))
   }
@@ -44,7 +72,7 @@ export function AdminTags({
     const id = 'add-category'
     setBusy(id, true)
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
-    const res = await createCategory(name, slug)
+    const res = await offlineCreateCategory(name, slug)
     if (res.error) {
       toast.error(res.error)
     } else if (res.category) {
@@ -52,7 +80,11 @@ export function AdminTags({
         setCategories(current => [...current, res.category])
       }
       setCategoryName('')
-      toast.success(`Category “${res.category.name}” created`)
+      if (res.offline) {
+        toast.info(`Category “${res.category.name}” created offline — will sync when online`)
+      } else {
+        toast.success(`Category “${res.category.name}” created`)
+      }
     }
     setBusy(id, false)
   }
@@ -76,7 +108,7 @@ export function AdminTags({
         continue
       }
 
-      const res = await createTag(name)
+      const res = await offlineCreateTag(name)
       if (res.error || !res.tag) {
         toast.error(res.error || `Failed to create tag “${name}”`)
       } else {
@@ -124,12 +156,16 @@ export function AdminTags({
   async function handleDeleteCategory(category: Taxonomy) {
     if (!confirm('Delete this category?')) return
     setBusy(category.id, true)
-    const res = await deleteCategory(category.id)
+    const res = await offlineDeleteCategory(category.id)
     if (res.error) {
       toast.error(res.error)
     } else {
       setCategories(current => current.filter(c => c.id !== category.id))
-      toast.success(`Category “${category.name}” deleted`)
+      if (res.offline) {
+        toast.info(`Category “${category.name}” deleted locally — will sync when online`)
+      } else {
+        toast.success(`Category “${category.name}” deleted`)
+      }
     }
     setBusy(category.id, false)
   }
@@ -137,12 +173,16 @@ export function AdminTags({
   async function handleDeleteTag(tag: Taxonomy) {
     if (!confirm('Delete this tag?')) return
     setBusy(tag.id, true)
-    const res = await deleteTag(tag.id)
+    const res = await offlineDeleteTag(tag.id)
     if (res.error) {
       toast.error(res.error)
     } else {
       setTags(current => current.filter(t => t.id !== tag.id))
-      toast.success(`Tag “${tag.name}” deleted`)
+      if (res.offline) {
+        toast.info(`Tag “${tag.name}” deleted locally — will sync when online`)
+      } else {
+        toast.success(`Tag “${tag.name}” deleted`)
+      }
     }
     setBusy(tag.id, false)
   }
@@ -219,6 +259,7 @@ export function AdminTags({
                       <div className="min-w-0 pr-2">
                         <span className="font-medium text-sm text-foreground">{tag.name}</span>
                         <span className="text-xs text-muted-foreground ml-3 font-mono">{tag.slug}</span>
+                        <span className="ml-2"><EntitySyncBadge entityId={tag.id} /></span>
                       </div>
                       <button
                         onClick={() => handleDeleteTag(tag)}
@@ -285,6 +326,7 @@ export function AdminTags({
                       <div className="min-w-0 pr-2">
                         <span className="font-medium text-sm text-foreground">{category.name}</span>
                         <span className="text-xs text-muted-foreground ml-3 font-mono">{category.slug}</span>
+                        <span className="ml-2"><EntitySyncBadge entityId={category.id} /></span>
                       </div>
                       <button
                         onClick={() => handleDeleteCategory(category)}

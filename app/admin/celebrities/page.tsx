@@ -10,32 +10,37 @@ export default async function AdminCelebritiesPage() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!isUserAdmin(user)) redirect('/')
 
-  // Fetch celebrities for initial render
-  const { data: celebrities } = await supabase
-    .from('celebrities')
-    .select('id, name, slug, description, seo_title, seo_description, thumbnail_url, created_at')
-    .order('created_at', { ascending: false })
+  try {
+    // Fetch celebrities for initial render
+    const { data: celebrities } = await supabase
+      .from('celebrities')
+      .select('id, name, slug, description, seo_title, seo_description, thumbnail_url, created_at')
+      .order('created_at', { ascending: false })
 
-  const celebrityIds = (celebrities || []).map(c => c.id)
-  let countMap: Record<string, number> = {}
+    const celebrityIds = (celebrities || []).map(c => c.id)
+    let countMap: Record<string, number> = {}
 
-  if (celebrityIds.length > 0) {
-    const { data: imageCounts } = await supabase
-      .from('images')
-      .select('celebrity_id')
-      .in('celebrity_id', celebrityIds)
+    if (celebrityIds.length > 0) {
+      const { data: imageCounts } = await supabase
+        .from('images')
+        .select('celebrity_id')
+        .in('celebrity_id', celebrityIds)
 
-    for (const row of imageCounts || []) {
-      if (row.celebrity_id) {
-        countMap[row.celebrity_id] = (countMap[row.celebrity_id] || 0) + 1
+      for (const row of imageCounts || []) {
+        if (row.celebrity_id) {
+          countMap[row.celebrity_id] = (countMap[row.celebrity_id] || 0) + 1
+        }
       }
     }
+
+    const enrichedCelebrities = (celebrities || []).map(c => ({
+      ...c,
+      image_count: countMap[c.id] || 0,
+    }))
+
+    return <CelebrityManagement initialCelebrities={enrichedCelebrities} />
+  } catch (err) {
+    console.warn('[AdminCelebritiesPage] Server fetch failed (offline fallback):', err)
+    return <CelebrityManagement initialCelebrities={[]} />
   }
-
-  const enrichedCelebrities = (celebrities || []).map(c => ({
-    ...c,
-    image_count: countMap[c.id] || 0,
-  }))
-
-  return <CelebrityManagement initialCelebrities={enrichedCelebrities} />
 }

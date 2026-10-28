@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useOffline } from '@/components/providers/offline-provider'
+import { WifiOff } from 'lucide-react'
 import {
   AlertTriangle,
   CheckCircle2,
@@ -151,6 +153,7 @@ async function filesFromDataTransfer(dataTransfer: DataTransfer): Promise<File[]
 }
 
 export function BulkUploader({ categories = [], allTags = [] }: { categories?: Category[]; allTags?: Tag[] }) {
+  const { isOnline } = useOffline()
 
   // ── Queue state ─────────────────────────────────────────────────────────
   // itemsRef mirrors state so the async upload workers always read fresh data
@@ -515,7 +518,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
             role="button"
             tabIndex={0}
             aria-label="Drop images here or click to browse"
-            onClick={() => !isRunning && fileInputRef.current?.click()}
+            onClick={() => !isRunning && isOnline && fileInputRef.current?.click()}
             onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') fileInputRef.current?.click() }}
             onDragOver={event => { event.preventDefault(); if (!isRunning) setIsDragging(true) }}
             onDragLeave={event => { event.preventDefault(); setIsDragging(false) }}
@@ -817,7 +820,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                     <X className="mr-2 size-4" /> Cancel
                   </Button>
                 ) : (
-                  <Button type="button" className="rounded-xl" onClick={startUpload} disabled={stats.ready === 0}>
+                  <Button type="button" className="rounded-xl" onClick={startUpload} disabled={stats.ready === 0 || !isOnline} title={!isOnline ? 'Internet connection required to upload' : undefined}>
                     {stats.ready === 0 ? (
                       'All images processed'
                     ) : (

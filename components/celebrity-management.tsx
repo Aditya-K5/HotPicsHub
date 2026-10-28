@@ -1,6 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { offlineDeleteCelebrity } from '@/lib/offline/actions'
+import { cacheCelebrities, getCachedCelebrities } from '@/lib/offline/cache-store'
+import { EntitySyncBadge } from '@/components/offline-sync-indicator'
 import { Plus, Pencil, Trash2, Loader2, Search, Sparkles, ExternalLink, User } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { Upload, Images, Tags, Layers, Grid3x3 } from 'lucide-react'
@@ -23,6 +26,18 @@ export function CelebrityManagement({ initialCelebrities = [] }: { initialCelebr
   const [editingCelebrity, setEditingCelebrity] = useState<Celebrity | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string; imageCount: number } | null>(null)
+
+  useEffect(() => {
+    if (initialCelebrities && initialCelebrities.length > 0) {
+      cacheCelebrities(initialCelebrities)
+    } else {
+      getCachedCelebrities().then((cached: any[] | null) => {
+        if (cached && cached.length > 0) {
+          setCelebrities(cached)
+        }
+      })
+    }
+  }, [initialCelebrities])
 
   const filtered = celebrities.filter(c =>
     c.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -52,15 +67,15 @@ export function CelebrityManagement({ initialCelebrities = [] }: { initialCelebr
   async function handleDeleteClick(celebrity: Celebrity) {
     setDeletingId(celebrity.id)
     try {
-      const res = await fetch(`/api/admin/celebrities/${celebrity.id}`, { method: 'DELETE' })
-      const data = await res.json()
+      const res = await offlineDeleteCelebrity(celebrity.id)
+      const data = res
 
-      if (res.status === 409 && data.requiresConfirm) {
-        setDeleteConfirm({ id: celebrity.id, name: celebrity.name, imageCount: data.imageCount })
+      if (data.requiresConfirm) {
+        setDeleteConfirm({ id: celebrity.id, name: celebrity.name, imageCount: data.imageCount || 0 })
         return
       }
 
-      if (!res.ok) {
+      if (res.error) {
         toast.error(data.error || 'Failed to delete celebrity')
         return
       }
@@ -78,9 +93,9 @@ export function CelebrityManagement({ initialCelebrities = [] }: { initialCelebr
     setDeleteConfirm(null)
     setDeletingId(id)
     try {
-      const res = await fetch(`/api/admin/celebrities/${id}?force=true`, { method: 'DELETE' })
-      const data = await res.json()
-      if (!res.ok) { toast.error(data.error || 'Failed to delete celebrity'); return }
+      const res = await offlineDeleteCelebrity(id, true)
+      const data = res
+      if (res.error) { toast.error(data.error || 'Failed to delete celebrity'); return }
       setCelebrities(prev => prev.filter(c => c.id !== id))
       toast.success(`"${name}" deleted`)
     } finally {
@@ -170,6 +185,7 @@ export function CelebrityManagement({ initialCelebrities = [] }: { initialCelebr
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <p className="font-medium truncate">{celebrity.name}</p>
+                              <EntitySyncBadge entityId={celebrity.id} />
                               <Link
                                 href={`/celebrity/${celebrity.slug}`}
                                 target="_blank"

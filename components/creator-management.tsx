@@ -1,6 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { offlineDeleteCreator } from '@/lib/offline/actions'
+import { cacheCreators, getCachedCreators } from '@/lib/offline/cache-store'
+import { EntitySyncBadge } from '@/components/offline-sync-indicator'
 import { Plus, Pencil, Trash2, Loader2, Search, Video, ExternalLink, User, Sparkles } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { Upload, Images, Tags, Layers, Grid3x3 } from 'lucide-react'
@@ -23,6 +26,18 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
   const [editingCreator, setEditingCreator] = useState<Creator | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string; imageCount: number } | null>(null)
+
+  useEffect(() => {
+    if (initialCreators && initialCreators.length > 0) {
+      cacheCreators(initialCreators)
+    } else {
+      getCachedCreators().then((cached: any[] | null) => {
+        if (cached && cached.length > 0) {
+          setCreators(cached)
+        }
+      })
+    }
+  }, [initialCreators])
 
   const filtered = creators.filter(c =>
     c.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -52,15 +67,15 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
   async function handleDeleteClick(creator: Creator) {
     setDeletingId(creator.id)
     try {
-      const res = await fetch(`/api/admin/creators/${creator.id}`, { method: 'DELETE' })
-      const data = await res.json()
+      const res = await offlineDeleteCreator(creator.id)
+      const data = res
 
-      if (res.status === 409 && data.requiresConfirm) {
-        setDeleteConfirm({ id: creator.id, name: creator.name, imageCount: data.imageCount })
+      if (data.requiresConfirm) {
+        setDeleteConfirm({ id: creator.id, name: creator.name, imageCount: data.imageCount || 0 })
         return
       }
 
-      if (!res.ok) {
+      if (res.error) {
         toast.error(data.error || 'Failed to delete creator')
         return
       }
@@ -78,9 +93,9 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
     setDeleteConfirm(null)
     setDeletingId(id)
     try {
-      const res = await fetch(`/api/admin/creators/${id}?force=true`, { method: 'DELETE' })
-      const data = await res.json()
-      if (!res.ok) { toast.error(data.error || 'Failed to delete creator'); return }
+      const res = await offlineDeleteCreator(id, true)
+      const data = res
+      if (res.error) { toast.error(data.error || 'Failed to delete creator'); return }
       setCreators(prev => prev.filter(c => c.id !== id))
       toast.success(`"${name}" deleted`)
     } finally {
@@ -170,6 +185,7 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <p className="font-medium truncate">{creator.name}</p>
+                              <EntitySyncBadge entityId={creator.id} />
                               <Link
                                 href={`/creator/${creator.slug}`}
                                 target="_blank"

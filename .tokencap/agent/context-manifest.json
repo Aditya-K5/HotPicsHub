@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-28T05:35:46.973Z",
+  "generatedAt": "2026-10-28T06:16:54.101Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -15,12 +15,13 @@
     "test-(env)",
     "cache-(logger)",
     "queries-(keys)",
-    "utilities",
+    "dashboard",
     "test-(reputation)",
     "database",
     "components-(explore-app)",
     "ui-(cld-image)",
     "actions-(auth-actions)",
+    "utilities",
     "config",
     "recommendation-(guest-profile)",
     "services-(pornhub-rank-sync)",
@@ -193,8 +194,8 @@
     "queries-keys": [
       "lib/queries/**"
     ],
-    "utilities": [
-      "lib/**"
+    "dashboard": [
+      "components/admin-upload-chart*"
     ],
     "test-reputation": [
       "lib/reputation*",
@@ -218,6 +219,9 @@
     "actions-auth-actions": [
       "lib/actions/auth-actions*",
       "test/auth-flow.test*"
+    ],
+    "utilities": [
+      "lib/**"
     ],
     "config": [
       "lib/constants/admin-templates*",
@@ -290,7 +294,7 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "utilities": [
+    "dashboard": [
       "architecture.md",
       "rules.md"
     ],
