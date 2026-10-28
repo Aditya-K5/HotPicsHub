@@ -2,10 +2,8 @@
 
 import React, { useState, useMemo } from 'react'
 import {
-  BarChart3,
   TrendingUp,
   Calendar,
-  Sparkles,
   ArrowUpRight,
   ArrowDownRight,
   Upload,
@@ -34,7 +32,6 @@ export function AdminUploadChart({
   className = '',
 }: AdminUploadChartProps) {
   const [timeRange, setTimeRange] = useState<'7' | '14' | '30'>('30')
-  const [viewMode, setViewMode] = useState<'bars' | 'area'>('bars')
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   // Standardize dataset from rich data or fallback legacy normalized activity
@@ -89,7 +86,6 @@ export function AdminUploadChart({
 
   const maxCount = useMemo(() => {
     const maxVal = Math.max(...days.map((d) => d.count), 1)
-    // Round up max for clean ceiling lines
     if (maxVal <= 5) return 5
     if (maxVal <= 10) return 10
     if (maxVal <= 25) return 25
@@ -101,21 +97,29 @@ export function AdminUploadChart({
   const activeHoverDay = hoveredIndex !== null && days[hoveredIndex] ? days[hoveredIndex] : null
 
   // SVG Area Path generator for smooth cubic spline
-  const { linePath, areaPath, points } = useMemo(() => {
-    if (days.length === 0) return { linePath: '', areaPath: '', points: [] }
+  const { linePath, areaPath, points, padTop, padBottom, svgHeight } = useMemo(() => {
+    const defaultRes = {
+      linePath: '',
+      areaPath: '',
+      points: [] as Array<{ x: number; y: number; day: UploadActivityDay; index: number }>,
+      padTop: 18,
+      padBottom: 24,
+      svgHeight: 200,
+    }
+    if (days.length === 0) return defaultRes
 
     const svgWidth = 1000
-    const svgHeight = 200
-    const padX = 24
-    const padTop = 18
-    const padBottom = 24
-    const chartHeight = svgHeight - padTop - padBottom
-    const chartWidth = svgWidth - padX * 2
+    const h = 200
+    const pX = 24
+    const pTop = 18
+    const pBottom = 24
+    const chartHeight = h - pTop - pBottom
+    const chartWidth = svgWidth - pX * 2
 
     const pts = days.map((day, i) => {
-      const x = padX + (days.length === 1 ? chartWidth / 2 : (i / (days.length - 1)) * chartWidth)
+      const x = pX + (days.length === 1 ? chartWidth / 2 : (i / (days.length - 1)) * chartWidth)
       const ratio = day.count / maxCount
-      const y = svgHeight - padBottom - ratio * chartHeight
+      const y = h - pBottom - ratio * chartHeight
       return { x, y, day, index: i }
     })
 
@@ -123,8 +127,11 @@ export function AdminUploadChart({
       const p = pts[0]
       return {
         linePath: `M ${p.x - 20} ${p.y} L ${p.x + 20} ${p.y}`,
-        areaPath: `M ${p.x - 20} ${svgHeight - padBottom} L ${p.x - 20} ${p.y} L ${p.x + 20} ${p.y} L ${p.x + 20} ${svgHeight - padBottom} Z`,
+        areaPath: `M ${p.x - 20} ${h - pBottom} L ${p.x - 20} ${p.y} L ${p.x + 20} ${p.y} L ${p.x + 20} ${h - pBottom} Z`,
         points: pts,
+        padTop: pTop,
+        padBottom: pBottom,
+        svgHeight: h,
       }
     }
 
@@ -146,39 +153,39 @@ export function AdminUploadChart({
 
     const first = pts[0]
     const last = pts[pts.length - 1]
-    const area = `${line} L ${last.x.toFixed(1)} ${svgHeight - padBottom} L ${first.x.toFixed(1)} ${svgHeight - padBottom} Z`
+    const area = `${line} L ${last.x.toFixed(1)} ${h - pBottom} L ${first.x.toFixed(1)} ${h - pBottom} Z`
 
-    return { linePath: line, areaPath: area, points: pts }
+    return {
+      linePath: line,
+      areaPath: area,
+      points: pts,
+      padTop: pTop,
+      padBottom: pBottom,
+      svgHeight: h,
+    }
   }, [days, maxCount])
+
+  const hoveredPoint = hoveredIndex !== null && points[hoveredIndex] ? points[hoveredIndex] : null
 
   return (
     <div
       className={`rounded-2xl border border-border/80 bg-card/60 p-5 md:p-6 shadow-sm backdrop-blur-sm transition-all ${className}`}
     >
-      {/* ── Header & Mode Controls ─────────────────────────────────── */}
+      {/* ── Header & Time Range Controls ───────────────────────────── */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-lg font-bold tracking-tight text-foreground md:text-xl">
-              Upload Activity
-            </h2>
-            <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
-              <Sparkles className="size-2.5" />
-              Live Library Metrics
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-            Daily image upload and publication volume over time
-          </p>
+          <h2 className="text-lg font-bold tracking-tight text-foreground md:text-xl">
+            Upload Activity
+          </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           {/* Time range pills */}
           <div className="inline-flex items-center rounded-xl border border-border bg-muted/60 p-1 text-xs font-medium">
             <button
               type="button"
               onClick={() => setTimeRange('7')}
-              className={`rounded-lg px-2.5 py-1 transition ${
+              className={`rounded-lg px-3 py-1 transition ${
                 timeRange === '7'
                   ? 'bg-background font-semibold text-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -189,7 +196,7 @@ export function AdminUploadChart({
             <button
               type="button"
               onClick={() => setTimeRange('14')}
-              className={`rounded-lg px-2.5 py-1 transition ${
+              className={`rounded-lg px-3 py-1 transition ${
                 timeRange === '14'
                   ? 'bg-background font-semibold text-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -200,43 +207,13 @@ export function AdminUploadChart({
             <button
               type="button"
               onClick={() => setTimeRange('30')}
-              className={`rounded-lg px-2.5 py-1 transition ${
+              className={`rounded-lg px-3 py-1 transition ${
                 timeRange === '30'
                   ? 'bg-background font-semibold text-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               30D
-            </button>
-          </div>
-
-          {/* View mode toggle: Bars vs Area Curve */}
-          <div className="inline-flex items-center rounded-xl border border-border bg-muted/60 p-1 text-xs font-medium">
-            <button
-              type="button"
-              onClick={() => setViewMode('bars')}
-              className={`flex items-center gap-1 rounded-lg px-2 py-1 transition ${
-                viewMode === 'bars'
-                  ? 'bg-background font-semibold text-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-              title="Bar chart view"
-            >
-              <BarChart3 className="size-3.5" />
-              <span className="hidden sm:inline">Bars</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('area')}
-              className={`flex items-center gap-1 rounded-lg px-2 py-1 transition ${
-                viewMode === 'area'
-                  ? 'bg-background font-semibold text-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-              title="Smooth trend curve"
-            >
-              <TrendingUp className="size-3.5" />
-              <span className="hidden sm:inline">Trend</span>
             </button>
           </div>
         </div>
@@ -341,19 +318,15 @@ export function AdminUploadChart({
             </div>
           </div>
         ) : (
-          <div className="flex items-center justify-between w-full text-muted-foreground">
-            <span className="flex items-center gap-1.5 text-xs">
-              <Sparkles className="size-3.5 text-primary/70" />
-              Hover over any day to inspect exact uploads and breakdown
-            </span>
-            <span className="text-[11px] text-muted-foreground/70 hidden sm:inline">
+          <div className="flex items-center justify-end w-full text-muted-foreground">
+            <span className="text-[11px] text-muted-foreground/70">
               Active upload days: <strong className="text-foreground font-semibold">{activeDaysCount}</strong> / {days.length}
             </span>
           </div>
         )}
       </div>
 
-      {/* ── Chart Canvas ───────────────────────────────────────────── */}
+      {/* ── Smooth SVG Area Trend Curve ────────────────────────────── */}
       <div className="relative mt-6">
         {/* Background Y-Axis Reference Gridlines */}
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-between pb-8 pt-2">
@@ -377,145 +350,114 @@ export function AdminUploadChart({
           </div>
         </div>
 
-        {/* ── VIEW 1: Bar Chart ─────────────────────────────────────── */}
-        {viewMode === 'bars' && (
-          <div
-            className="relative z-10 flex h-48 items-end gap-1 sm:gap-2 pl-9 pr-1 pt-4 pb-8"
-            onMouseLeave={() => setHoveredIndex(null)}
+        {/* SVG Curve Container */}
+        <div
+          className="relative z-10 h-52 pl-9 pr-1 pt-4 pb-8"
+          onMouseLeave={() => setHoveredIndex(null)}
+        >
+          <svg
+            className="h-full w-full overflow-visible"
+            viewBox="0 0 1000 200"
+            preserveAspectRatio="none"
           >
-            {days.map((item, index) => {
-              const heightPercent = maxCount > 0 ? (item.count / maxCount) * 100 : 0
-              const isHovered = hoveredIndex === index
-              const isPeak = item.count === peakDay.count && peakDay.count > 0
+            <defs>
+              <linearGradient id="uploadAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--color-primary, #8b5cf6)" stopOpacity="0.45" />
+                <stop offset="60%" stopColor="var(--color-primary, #8b5cf6)" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="var(--color-primary, #8b5cf6)" stopOpacity="0.0" />
+              </linearGradient>
+              <linearGradient id="uploadLineGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#8b5cf6" />
+                <stop offset="50%" stopColor="#a855f7" />
+                <stop offset="100%" stopColor="#ec4899" />
+              </linearGradient>
+            </defs>
+
+            {/* Area fill under curve */}
+            {areaPath && (
+              <path
+                d={areaPath}
+                fill="url(#uploadAreaGradient)"
+                className="transition-all duration-300"
+              />
+            )}
+
+            {/* Vertical crosshair guide line for hovered point */}
+            {hoveredPoint && (
+              <line
+                x1={hoveredPoint.x}
+                y1={padTop}
+                x2={hoveredPoint.x}
+                y2={svgHeight - padBottom}
+                stroke="#8b5cf6"
+                strokeWidth="1.5"
+                strokeDasharray="4 4"
+                className="opacity-60 transition-opacity"
+              />
+            )}
+
+            {/* Glowing line path */}
+            {linePath && (
+              <path
+                d={linePath}
+                fill="none"
+                stroke="url(#uploadLineGradient)"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="transition-all duration-300 filter drop-shadow-[0_2px_8px_rgba(139,92,246,0.35)]"
+              />
+            )}
+
+            {/* Points on curve */}
+            {points.map((pt) => {
+              const isHovered = hoveredIndex === pt.index
+              const isPeak = pt.day.count === peakDay.count && peakDay.count > 0
 
               return (
-                <div
-                  key={item.date}
-                  className="group relative flex h-full flex-1 flex-col items-center justify-end cursor-pointer"
-                  onMouseEnter={() => setHoveredIndex(index)}
-                  onClick={() => setHoveredIndex(index)}
+                <g
+                  key={pt.day.date}
+                  className="cursor-pointer"
+                  onMouseEnter={() => setHoveredIndex(pt.index)}
+                  onClick={() => setHoveredIndex(pt.index)}
                 >
-                  {/* Floating count pill on hover */}
+                  {/* Invisible wide hover hit column */}
+                  <rect
+                    x={pt.x - 15}
+                    y={padTop}
+                    width="30"
+                    height={svgHeight - padTop - padBottom}
+                    fill="transparent"
+                  />
+
+                  {/* Outer glowing halo on hover */}
                   {isHovered && (
-                    <div className="absolute -top-7 z-30 whitespace-nowrap rounded-md bg-foreground px-1.5 py-0.5 text-[10px] font-bold text-background shadow-md animate-in fade-in-0 zoom-in-95 pointer-events-none">
-                      {item.count}
-                    </div>
-                  )}
-
-                  {/* Vertical bar */}
-                  <div
-                    className={`relative w-full rounded-t-md transition-all duration-200 ${
-                      isHovered
-                        ? 'bg-gradient-to-t from-primary via-primary to-violet-300 shadow-md shadow-primary/40 brightness-110'
-                        : isPeak
-                        ? 'bg-gradient-to-t from-emerald-500/80 to-emerald-400'
-                        : item.isToday
-                        ? 'bg-gradient-to-t from-primary/90 to-primary ring-1 ring-primary/50'
-                        : item.count > 0
-                        ? 'bg-gradient-to-t from-primary/50 to-primary/80 group-hover:from-primary/70 group-hover:to-primary'
-                        : 'bg-muted/40 group-hover:bg-muted'
-                    }`}
-                    style={{
-                      height: `${Math.max(heightPercent, 3)}%`,
-                    }}
-                  >
-                    {/* Top highlight bar */}
-                    {item.count > 0 && (
-                      <div className="absolute inset-x-0 top-0 h-1 rounded-t-md bg-white/30" />
-                    )}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        )}
-
-        {/* ── VIEW 2: SVG Area Trend Curve ──────────────────────────── */}
-        {viewMode === 'area' && (
-          <div
-            className="relative z-10 h-48 pl-9 pr-1 pt-4 pb-8"
-            onMouseLeave={() => setHoveredIndex(null)}
-          >
-            <svg
-              className="h-full w-full overflow-visible"
-              viewBox="0 0 1000 200"
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <linearGradient id="uploadAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--color-primary, #8b5cf6)" stopOpacity="0.45" />
-                  <stop offset="60%" stopColor="var(--color-primary, #8b5cf6)" stopOpacity="0.12" />
-                  <stop offset="100%" stopColor="var(--color-primary, #8b5cf6)" stopOpacity="0.0" />
-                </linearGradient>
-                <linearGradient id="uploadLineGradient" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#8b5cf6" />
-                  <stop offset="50%" stopColor="#a855f7" />
-                  <stop offset="100%" stopColor="#ec4899" />
-                </linearGradient>
-              </defs>
-
-              {/* Area fill */}
-              {areaPath && (
-                <path d={areaPath} fill="url(#uploadAreaGradient)" className="transition-all duration-300" />
-              )}
-
-              {/* Line path */}
-              {linePath && (
-                <path
-                  d={linePath}
-                  fill="none"
-                  stroke="url(#uploadLineGradient)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="transition-all duration-300 filter drop-shadow-[0_2px_8px_rgba(139,92,246,0.35)]"
-                />
-              )}
-
-              {/* Points on curve */}
-              {points.map((pt) => {
-                const isHovered = hoveredIndex === pt.index
-                const isPeak = pt.day.count === peakDay.count && peakDay.count > 0
-
-                return (
-                  <g
-                    key={pt.day.date}
-                    className="cursor-pointer"
-                    onMouseEnter={() => setHoveredIndex(pt.index)}
-                    onClick={() => setHoveredIndex(pt.index)}
-                  >
-                    {/* Invisible larger hover hit area */}
-                    <circle cx={pt.x} cy={pt.y} r="18" fill="transparent" />
-
-                    {/* Outer glowing halo on hover */}
-                    {isHovered && (
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r="9"
-                        fill="none"
-                        stroke="#8b5cf6"
-                        strokeWidth="2"
-                        className="animate-ping opacity-75"
-                      />
-                    )}
-
-                    {/* Point dot */}
                     <circle
                       cx={pt.x}
                       cy={pt.y}
-                      r={isHovered ? 6 : isPeak ? 4.5 : pt.day.count > 0 ? 3.5 : 2}
-                      fill={isPeak ? '#10b981' : isHovered ? '#ffffff' : '#8b5cf6'}
-                      stroke={isHovered ? '#8b5cf6' : '#1e1b4b'}
-                      strokeWidth={isHovered ? 2.5 : 1.5}
-                      className="transition-all duration-150"
+                      r="10"
+                      fill="none"
+                      stroke="#8b5cf6"
+                      strokeWidth="2"
+                      className="animate-ping opacity-75"
                     />
-                  </g>
-                )
-              })}
-            </svg>
-          </div>
-        )}
+                  )}
+
+                  {/* Point circle dot */}
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r={isHovered ? 6.5 : isPeak ? 5 : pt.day.count > 0 ? 3.5 : 2}
+                    fill={isPeak ? '#10b981' : isHovered ? '#ffffff' : '#8b5cf6'}
+                    stroke={isHovered ? '#8b5cf6' : '#1e1b4b'}
+                    strokeWidth={isHovered ? 2.5 : 1.5}
+                    className="transition-all duration-150"
+                  />
+                </g>
+              )
+            })}
+          </svg>
+        </div>
 
         {/* ── X-Axis Labels ─────────────────────────────────────────── */}
         <div className="flex justify-between pl-9 pr-1 pt-1 text-[10px] text-muted-foreground select-none">
