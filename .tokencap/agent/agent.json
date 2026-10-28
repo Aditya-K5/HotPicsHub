@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-28T06:16:54.095Z",
+  "generatedAt": "2026-10-28T13:05:03.691Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -108,7 +108,7 @@
       {
         "name": "Config",
         "size": 4,
-        "risk": "MEDIUM",
+        "risk": "LOW",
         "centralFile": "admin-templates.ts"
       },
       {
@@ -253,6 +253,15 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
+      "cluster": "Unclassified: .tokencap/constitution",
+      "level": "MEDIUM",
+      "files": [
+        ".tokencap/constitution/api-contracts.yaml",
+        ".tokencap/constitution/constitution.yaml"
+      ],
+      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
+    },
+    {
       "cluster": "Database",
       "level": "MEDIUM",
       "files": [
@@ -274,17 +283,6 @@
         "components/ui/button.tsx"
       ],
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
-    },
-    {
-      "cluster": "Config",
-      "level": "MEDIUM",
-      "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
     },
     {
       "cluster": "Offline (db)",

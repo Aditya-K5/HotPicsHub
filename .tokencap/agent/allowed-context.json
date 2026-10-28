@@ -84,18 +84,24 @@
   "queries-keys": [
     "lib/queries/**"
   ],
-  "dashboard": [
-    "components/admin-upload-chart*"
-  ],
-  "test-reputation": [
-    "lib/reputation*",
-    "test/**"
-  ],
   "database": [
     ".tokencap/constitution/schema-invariants*",
     "components/**",
     "lib/actions/model-actions*",
     "scripts/test-tools/recommendation-sql-test*"
+  ],
+  "components-offline-provider": [
+    "components/**"
+  ],
+  "offline-db": [
+    "lib/offline/**"
+  ],
+  "test-reputation": [
+    "lib/reputation*",
+    "test/**"
+  ],
+  "dashboard": [
+    "components/admin-upload-chart*"
   ],
   "components-explore-app": [
     "components/explore-app*",

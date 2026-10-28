@@ -1,10 +1,10 @@
 # TokenCap Constitution Engine
-# Generated: 2026-10-28T06:16:57.042Z
+# Generated: 2026-10-28T13:05:05.891Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-10-28T06:16:57.042Z"
+  generated_at: "2026-10-28T13:05:05.891Z"
   rule_count: 41
 
   score:
@@ -80,7 +80,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - "app/(public)/leaderboard/page.tsx"
+        - ".tokencap/snapshot.md"
 
     - id: "CONST-COMP-002"
       category: "Compliance"
@@ -98,7 +98,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - "app/(public)/dmca/page.tsx"
+        - ".tokencap/snapshot.md"
 
     - id: "CONST-COMP-003"
       category: "Compliance"
@@ -116,6 +116,7 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
+        - ".tokencap/snapshot.md"
 
     - id: "CONST-FLOW-001"
       category: "CriticalFlow"
@@ -650,4 +651,4 @@ constitution:
         - ".tokencap/constitution/compliance-rules.md"
         - ".tokencap/constitution/constitution.md"
         - ".tokencap/constitution/constitution.yaml"
-        - "app/(public)/privacy/page.tsx"
+        - ".tokencap/snapshot.md"

@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-28T06:16:59.446Z",
+  "generatedAt": "2026-10-28T13:05:07.284Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -320,19 +320,6 @@
       "usedBy": []
     },
     {
-      "name": "Config",
-      "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/constants/admin-templates.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
       "name": "Offline (db)",
       "files": [
         "lib/offline/actions.ts",
@@ -438,6 +425,19 @@
       ],
       "risk": "LOW",
       "centralFile": "lib/actions/image-actions.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Config",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "risk": "LOW",
+      "centralFile": "lib/constants/admin-templates.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -595,6 +595,15 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
+      "cluster": "Unclassified: .tokencap/constitution",
+      "level": "MEDIUM",
+      "files": [
+        ".tokencap/constitution/api-contracts.yaml",
+        ".tokencap/constitution/constitution.yaml"
+      ],
+      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
+    },
+    {
       "cluster": "Database",
       "level": "MEDIUM",
       "files": [
@@ -616,17 +625,6 @@
         "components/ui/button.tsx"
       ],
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
-    },
-    {
-      "cluster": "Config",
-      "level": "MEDIUM",
-      "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
     },
     {
       "cluster": "Offline (db)",
@@ -769,29 +767,20 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 47,
+    "filesChanged": 32,
     "riskLevel": "CRITICAL",
-    "featuresAdded": [
-      "Frontend Layer: Offline Provider",
-      "Application Logic: Offline"
-    ],
+    "featuresAdded": [],
     "featuresModified": [
       "Authentication System",
+      "Authentication System: Brain",
       "Authentication System",
       "Authentication System: Constitution 2026 10 28",
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
       "Authentication System",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
       "Frontend Layer: Layout",
-      "Frontend Layer: Page",
       "Frontend Layer",
-      "Database Layer: Page",
-      "Application Logic: Next Env.D",
       "Configuration: Tsconfig"
     ]
   },

@@ -150,7 +150,7 @@
 
 **What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
 
-**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/leaderboard/page.tsx`
+**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
 
 #### 🔴 CONST-COMP-002
 
@@ -168,7 +168,7 @@
 
 **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
 
-**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/dmca/page.tsx`
+**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
 
 #### 🔴 CONST-COMP-003
 
@@ -186,7 +186,7 @@
 
 **What breaks:** Compliance audit failures. Inability to investigate security incidents. Regulatory violations.
 
-**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`
+**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
 
 #### 🟠 CONST-COMP-004
 
@@ -204,7 +204,7 @@
 
 **What breaks:** SOC 2 audit failure. Enterprise customer contracts voided.
 
-**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/privacy/page.tsx`
+**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
 
 ### CriticalFlow (2)
 

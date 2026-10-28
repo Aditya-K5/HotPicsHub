@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-28T06:16:54.101Z",
+  "generatedAt": "2026-10-28T13:05:03.694Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -15,9 +15,11 @@
     "test-(env)",
     "cache-(logger)",
     "queries-(keys)",
-    "dashboard",
-    "test-(reputation)",
     "database",
+    "components-(offline-provider)",
+    "offline-(db)",
+    "test-(reputation)",
+    "dashboard",
     "components-(explore-app)",
     "ui-(cld-image)",
     "actions-(auth-actions)",
@@ -33,12 +35,12 @@
     "lib/queries/keys.ts",
     "lib/cache/logger.ts",
     "lib/cache/keys.ts",
+    "lib/offline/types.ts",
     ".github/workflows/sync-pornhub-ranks.yml",
     ".tokencap/constitution/api-contracts.yaml",
     ".tokencap/constitution/constitution.yaml",
     ".tokencap/constitution/schema-invariants.yaml",
-    "app/(public)/models/[slug]/loading.tsx",
-    "app/(public)/models/[slug]/page.tsx"
+    "app/(public)/models/[slug]/loading.tsx"
   ],
   "riskAreas": [
     {
@@ -194,18 +196,24 @@
     "queries-keys": [
       "lib/queries/**"
     ],
-    "dashboard": [
-      "components/admin-upload-chart*"
-    ],
-    "test-reputation": [
-      "lib/reputation*",
-      "test/**"
-    ],
     "database": [
       ".tokencap/constitution/schema-invariants*",
       "components/**",
       "lib/actions/model-actions*",
       "scripts/test-tools/recommendation-sql-test*"
+    ],
+    "components-offline-provider": [
+      "components/**"
+    ],
+    "offline-db": [
+      "lib/offline/**"
+    ],
+    "test-reputation": [
+      "lib/reputation*",
+      "test/**"
+    ],
+    "dashboard": [
+      "components/admin-upload-chart*"
     ],
     "components-explore-app": [
       "components/explore-app*",
@@ -294,7 +302,15 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "dashboard": [
+    "database": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "components-(offline-provider)": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "offline-(db)": [
       "architecture.md",
       "rules.md"
     ],

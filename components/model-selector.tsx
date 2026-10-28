@@ -97,47 +97,63 @@ export function ModelSelector({
 
   return (
     <div ref={containerRef} className="relative">
-      {/* Trigger button */}
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
+      {/* Trigger container */}
+      <div
         className={`flex h-11 w-full items-center gap-2 rounded-xl border px-3 text-sm transition ${
           open
             ? 'border-foreground/25 bg-background ring-4 ring-ring/10'
             : 'border-input bg-background hover:border-foreground/20'
         }`}
       >
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none cursor-pointer"
+        >
+          {value ? (
+            <>
+              {value.thumbnail_url ? (
+                <img
+                  src={value.thumbnail_url}
+                  alt={value.name}
+                  className="size-6 rounded-full object-cover shrink-0"
+                />
+              ) : (
+                <span className="grid size-6 place-items-center rounded-full bg-muted shrink-0">
+                  <User className="size-3.5 text-muted-foreground" />
+                </span>
+              )}
+              <span className="flex-1 text-left font-medium truncate">{value.name}</span>
+            </>
+          ) : (
+            <>
+              <User className="size-4 shrink-0 text-muted-foreground" />
+              <span className="flex-1 text-left text-muted-foreground truncate">{placeholder}</span>
+            </>
+          )}
+        </button>
+
         {value ? (
-          <>
-            {value.thumbnail_url ? (
-              <img
-                src={value.thumbnail_url}
-                alt={value.name}
-                className="size-6 rounded-full object-cover shrink-0"
-              />
-            ) : (
-              <span className="grid size-6 place-items-center rounded-full bg-muted shrink-0">
-                <User className="size-3.5 text-muted-foreground" />
-              </span>
-            )}
-            <span className="flex-1 text-left font-medium truncate">{value.name}</span>
-            <button
-              type="button"
-              onClick={handleClear}
-              className="grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition"
-              aria-label="Clear pornstar selection"
-            >
-              <X className="size-3" />
-            </button>
-          </>
+          <button
+            type="button"
+            onClick={handleClear}
+            className="grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition cursor-pointer"
+            aria-label="Clear pornstar selection"
+          >
+            <X className="size-3" />
+          </button>
         ) : (
-          <>
-            <User className="size-4 shrink-0 text-muted-foreground" />
-            <span className="flex-1 text-left text-muted-foreground">{placeholder}</span>
-            <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
-          </>
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-label="Open pornstar selection"
+            tabIndex={-1}
+            className="shrink-0 text-muted-foreground cursor-pointer"
+          >
+            <ChevronDown className={`size-4 transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
+          </button>
         )}
-      </button>
+      </div>
 
       {/* Dropdown */}
       {open && (

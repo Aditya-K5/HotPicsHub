@@ -217,12 +217,6 @@
     "components/offline-sync-indicator.tsx",
     "components/ui/button.tsx"
   ],
-  "config": [
-    "lib/constants/admin-templates.ts",
-    "next-env.d.ts",
-    "next.config.mjs",
-    "postcss.config.mjs"
-  ],
   "offline (db)": [
     "lib/offline/actions.ts",
     "lib/offline/db.ts",
@@ -280,6 +274,12 @@
     "lib/supabase/server.ts",
     "lib/supabase/unwrap.ts",
     "lib/utils/parse-profile-description.ts"
+  ],
+  "config": [
+    "lib/constants/admin-templates.ts",
+    "next-env.d.ts",
+    "next.config.mjs",
+    "postcss.config.mjs"
   ],
   "recommendation (guest-profile)": [
     "lib/recommendation/guest-profile.ts",

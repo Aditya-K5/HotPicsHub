@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/28/2026, 11:46:52 AM
+Generated: 10/28/2026, 6:35:03 PM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,28 +8,11 @@ Generated: 10/28/2026, 11:46:52 AM
 
 ## Changed Files
 
-- app/admin/categories/page.tsx
-- app/admin/celebrities/page.tsx
-- app/admin/creators/page.tsx
-- app/admin/images/page.tsx
-- app/admin/layout.tsx
-- app/admin/models/page.tsx
-- app/admin/tags/page.tsx
-- components/admin-categories.tsx
-- components/admin-images.tsx
-- components/admin-tags.tsx
-- components/bulk-uploader.tsx
-- components/celebrity-form.tsx
-- components/celebrity-management.tsx
-- components/cloudinary-uploader.tsx
-- components/creator-form.tsx
-- components/creator-management.tsx
-- components/model-form.tsx
-- components/model-management.tsx
-- components/offline-banner.tsx
-- components/providers/offline-provider.tsx
-- components/offline-sync-indicator.tsx
-- next-env.d.ts
+- .tokencap/constitution/constitution.yaml
+- app/layout.tsx
+- components/celebrity-selector.tsx
+- components/creator-selector.tsx
+- components/model-selector.tsx
 
 ## File Relationships
 
@@ -238,19 +221,19 @@ test/search-ranking.test.ts
 - app/(public)/videos/page.tsx — route
 - app/admin/accounts/page.tsx — route
 - app/admin/bulk-upload/page.tsx — route
-- app/admin/categories/page.tsx — route *(changed)*
-- app/admin/celebrities/page.tsx — route *(changed)*
-- app/admin/creators/page.tsx — route *(changed)*
-- app/admin/images/page.tsx — route *(changed)*
-- app/admin/layout.tsx — route *(changed)*
+- app/admin/categories/page.tsx — route
+- app/admin/celebrities/page.tsx — route
+- app/admin/creators/page.tsx — route
+- app/admin/images/page.tsx — route
+- app/admin/layout.tsx — route
 - app/admin/page.tsx — route
 - app/admin/pornstars/page.tsx — route
-- app/admin/tags/page.tsx — route *(changed)*
+- app/admin/tags/page.tsx — route
 - app/admin/upload/page.tsx — route
 - app/admin/users/page.tsx — route
 - app/auth/callback/route.ts — route
 - app/feed.xml/route.ts — route
-- app/layout.tsx — route
+- app/layout.tsx — route *(changed)*
 - app/sitemap-images.xml/route.ts — route
 - app/api/admin/celebrities/[id]/route.ts — api
 - app/api/admin/celebrities/route.ts — api
@@ -286,30 +269,30 @@ test/search-ranking.test.ts
 - components/add-celebrity-modal.tsx — component
 - components/add-creator-modal.tsx — component
 - components/add-model-modal.tsx — component
-- components/admin-categories.tsx — component *(changed)*
-- components/admin-images.tsx — component *(changed)*
+- components/admin-categories.tsx — component
+- components/admin-images.tsx — component
 - components/admin-nav.tsx — component
 - components/admin-pornstar-rank-sync-card.tsx — component
-- components/admin-tags.tsx — component *(changed)*
+- components/admin-tags.tsx — component
 - components/admin-upload-chart.tsx — component
 - components/age-gate.tsx — component
 - components/auth-form.tsx — component
 - components/back-to-top.tsx — component
-- components/bulk-uploader.tsx — component *(changed)*
+- components/bulk-uploader.tsx — component
 - components/celebrity-card.tsx — component
-- components/celebrity-form.tsx — component *(changed)*
+- components/celebrity-form.tsx — component
 - components/celebrity-grid.tsx — component
-- components/celebrity-management.tsx — component *(changed)*
-- components/celebrity-selector.tsx — component
+- components/celebrity-management.tsx — component
+- components/celebrity-selector.tsx — component *(changed)*
 - components/celebrity-similar-nav.tsx — component
-- components/cloudinary-uploader.tsx — component *(changed)*
+- components/cloudinary-uploader.tsx — component
 - components/comments-panel.tsx — component
 - components/contact-form.tsx — component
 - components/creator-card.tsx — component
-- components/creator-form.tsx — component *(changed)*
+- components/creator-form.tsx — component
 - components/creator-grid.tsx — component
-- components/creator-management.tsx — component *(changed)*
-- components/creator-selector.tsx — component
+- components/creator-management.tsx — component
+- components/creator-selector.tsx — component *(changed)*
 - components/creator-similar-nav.tsx — component
 - components/dots-ring.tsx — component
 - components/explore-app.tsx — component
@@ -323,21 +306,21 @@ test/search-ranking.test.ts
 - components/legal/legal-page-shell.tsx — component
 - components/matrix-coming-soon.tsx — component
 - components/model-card.tsx — component
-- components/model-form.tsx — component *(changed)*
+- components/model-form.tsx — component
 - components/model-gallery.tsx — component
 - components/model-grid.tsx — component
-- components/model-management.tsx — component *(changed)*
-- components/model-selector.tsx — component
+- components/model-management.tsx — component
+- components/model-selector.tsx — component *(changed)*
 - components/model-similar-nav.tsx — component
-- components/offline-banner.tsx — component *(changed)*
-- components/offline-sync-indicator.tsx — component *(changed)*
+- components/offline-banner.tsx — component
+- components/offline-sync-indicator.tsx — component
 - components/photo-engagement-bar.tsx — component
 - components/photo-owner-edit-button.tsx — component
 - components/photo-share-button.tsx — component
 - components/pinch-zoom-image.tsx — component
 - components/profile-about-card.tsx — component
 - components/profile-view.tsx — component
-- components/providers/offline-provider.tsx — component *(changed)*
+- components/providers/offline-provider.tsx — component
 - components/providers/query-provider.tsx — component
 - components/seo/breadcrumbs.tsx — component
 - components/seo/faq-section.tsx — component
@@ -360,7 +343,7 @@ test/search-ranking.test.ts
 - app/(public)/models/[slug]/page.tsx — database
 - app/(public)/models/loading.tsx — database
 - app/(public)/models/page.tsx — database
-- app/admin/models/page.tsx — database *(changed)*
+- app/admin/models/page.tsx — database
 - app/api/admin/models/[id]/route.ts — database
 - app/api/admin/models/route.ts — database
 - app/api/admin/models/sync-ranks/route.ts — database
@@ -403,19 +386,19 @@ Total: 263 JS/TS files scanned.
 - app/(public)/videos/page.tsx
 - app/admin/accounts/page.tsx
 - app/admin/bulk-upload/page.tsx
-- app/admin/categories/page.tsx *(changed)*
-- app/admin/celebrities/page.tsx *(changed)*
-- app/admin/creators/page.tsx *(changed)*
-- app/admin/images/page.tsx *(changed)*
-- app/admin/layout.tsx *(changed)*
+- app/admin/categories/page.tsx
+- app/admin/celebrities/page.tsx
+- app/admin/creators/page.tsx
+- app/admin/images/page.tsx
+- app/admin/layout.tsx
 - app/admin/page.tsx
 - app/admin/pornstars/page.tsx
-- app/admin/tags/page.tsx *(changed)*
+- app/admin/tags/page.tsx
 - app/admin/upload/page.tsx
 - app/admin/users/page.tsx
 - app/auth/callback/route.ts
 - app/feed.xml/route.ts
-- app/layout.tsx
+- app/layout.tsx *(changed)*
 - app/sitemap-images.xml/route.ts
 
 ### 🔌 Api (19)
@@ -457,30 +440,30 @@ Total: 263 JS/TS files scanned.
 - components/add-celebrity-modal.tsx
 - components/add-creator-modal.tsx
 - components/add-model-modal.tsx
-- components/admin-categories.tsx *(changed)*
-- components/admin-images.tsx *(changed)*
+- components/admin-categories.tsx
+- components/admin-images.tsx
 - components/admin-nav.tsx
 - components/admin-pornstar-rank-sync-card.tsx
-- components/admin-tags.tsx *(changed)*
+- components/admin-tags.tsx
 - components/admin-upload-chart.tsx
 - components/age-gate.tsx
 - components/auth-form.tsx
 - components/back-to-top.tsx
-- components/bulk-uploader.tsx *(changed)*
+- components/bulk-uploader.tsx
 - components/celebrity-card.tsx
-- components/celebrity-form.tsx *(changed)*
+- components/celebrity-form.tsx
 - components/celebrity-grid.tsx
-- components/celebrity-management.tsx *(changed)*
-- components/celebrity-selector.tsx
+- components/celebrity-management.tsx
+- components/celebrity-selector.tsx *(changed)*
 - components/celebrity-similar-nav.tsx
-- components/cloudinary-uploader.tsx *(changed)*
+- components/cloudinary-uploader.tsx
 - components/comments-panel.tsx
 - components/contact-form.tsx
 - components/creator-card.tsx
-- components/creator-form.tsx *(changed)*
+- components/creator-form.tsx
 - components/creator-grid.tsx
-- components/creator-management.tsx *(changed)*
-- components/creator-selector.tsx
+- components/creator-management.tsx
+- components/creator-selector.tsx *(changed)*
 - components/creator-similar-nav.tsx
 - components/dots-ring.tsx
 - components/explore-app.tsx
@@ -494,21 +477,21 @@ Total: 263 JS/TS files scanned.
 - components/legal/legal-page-shell.tsx
 - components/matrix-coming-soon.tsx
 - components/model-card.tsx
-- components/model-form.tsx *(changed)*
+- components/model-form.tsx
 - components/model-gallery.tsx
 - components/model-grid.tsx
-- components/model-management.tsx *(changed)*
-- components/model-selector.tsx
+- components/model-management.tsx
+- components/model-selector.tsx *(changed)*
 - components/model-similar-nav.tsx
-- components/offline-banner.tsx *(changed)*
-- components/offline-sync-indicator.tsx *(changed)*
+- components/offline-banner.tsx
+- components/offline-sync-indicator.tsx
 - components/photo-engagement-bar.tsx
 - components/photo-owner-edit-button.tsx
 - components/photo-share-button.tsx
 - components/pinch-zoom-image.tsx
 - components/profile-about-card.tsx
 - components/profile-view.tsx
-- components/providers/offline-provider.tsx *(changed)*
+- components/providers/offline-provider.tsx
 - components/providers/query-provider.tsx
 - components/seo/breadcrumbs.tsx
 - components/seo/faq-section.tsx
@@ -537,7 +520,7 @@ Total: 263 JS/TS files scanned.
 - app/(public)/models/[slug]/page.tsx
 - app/(public)/models/loading.tsx
 - app/(public)/models/page.tsx
-- app/admin/models/page.tsx *(changed)*
+- app/admin/models/page.tsx
 - app/api/admin/models/[id]/route.ts
 - app/api/admin/models/route.ts
 - app/api/admin/models/sync-ranks/route.ts
@@ -553,7 +536,7 @@ Total: 263 JS/TS files scanned.
 
 - .github/workflows/sync-pornhub-ranks.yml
 - .tokencap/constitution/api-contracts.yaml
-- .tokencap/constitution/constitution.yaml
+- .tokencap/constitution/constitution.yaml *(changed)*
 - .tokencap/constitution/schema-invariants.yaml
 - app/manifest.ts
 - app/robots.ts
@@ -612,7 +595,7 @@ Total: 263 JS/TS files scanned.
 - lib/supabase/server.ts
 - lib/supabase/unwrap.ts
 - lib/utils.ts
-- next-env.d.ts *(changed)*
+- next-env.d.ts
 - proxy.ts
 - scratch/test-mobile-ux.ts
 - scripts/cron-weekly-sync.ts
