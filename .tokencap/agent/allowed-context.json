@@ -84,6 +84,9 @@
   "queries-keys": [
     "lib/queries/**"
   ],
+  "utilities": [
+    "lib/**"
+  ],
   "test-reputation": [
     "lib/reputation*",
     "test/**"
@@ -106,9 +109,6 @@
   "actions-auth-actions": [
     "lib/actions/auth-actions*",
     "test/auth-flow.test*"
-  ],
-  "utilities": [
-    "lib/**"
   ],
   "config": [
     "lib/constants/admin-templates*",

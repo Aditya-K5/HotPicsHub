@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/23/2026, 8:16:55 PM
+Generated: 10/28/2026, 11:05:45 AM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,7 +8,7 @@ Generated: 10/23/2026, 8:16:55 PM
 
 ## Changed Files
 
-- lib/data/avatar-styles.ts
+- components/admin-upload-chart.tsx
 
 ## File Relationships
 
@@ -192,6 +192,7 @@ test/search-ranking.test.ts
 - app/(public)/upload/page.tsx — route
 - app/(public)/user/[id]/page.tsx — route
 - app/(public)/videos/page.tsx — route
+- app/admin/accounts/page.tsx — route
 - app/admin/bulk-upload/page.tsx — route
 - app/admin/categories/page.tsx — route
 - app/admin/celebrities/page.tsx — route
@@ -202,6 +203,7 @@ test/search-ranking.test.ts
 - app/admin/pornstars/page.tsx — route
 - app/admin/tags/page.tsx — route
 - app/admin/upload/page.tsx — route
+- app/admin/users/page.tsx — route
 - app/auth/callback/route.ts — route
 - app/feed.xml/route.ts — route
 - app/layout.tsx — route
@@ -245,6 +247,7 @@ test/search-ranking.test.ts
 - components/admin-nav.tsx — component
 - components/admin-pornstar-rank-sync-card.tsx — component
 - components/admin-tags.tsx — component
+- components/admin-upload-chart.tsx — component *(changed)*
 - components/age-gate.tsx — component
 - components/auth-form.tsx — component
 - components/back-to-top.tsx — component
@@ -270,6 +273,7 @@ test/search-ranking.test.ts
 - components/feedback-panel.tsx — component
 - components/footer.tsx — component
 - components/gallery-card.tsx — component
+- components/grid-size-selector.tsx — component
 - components/image-skeleton.tsx — component
 - components/image-viewer-modal.tsx — component
 - components/legal/legal-page-shell.tsx — component
@@ -282,6 +286,7 @@ test/search-ranking.test.ts
 - components/model-selector.tsx — component
 - components/model-similar-nav.tsx — component
 - components/photo-engagement-bar.tsx — component
+- components/photo-owner-edit-button.tsx — component
 - components/photo-share-button.tsx — component
 - components/pinch-zoom-image.tsx — component
 - components/profile-about-card.tsx — component
@@ -292,10 +297,13 @@ test/search-ranking.test.ts
 - components/seo/indexnow-admin-card.tsx — component
 - components/seo/json-ld.tsx — component
 - components/sidebar.tsx — component
+- components/sponsor-cta.tsx — component
 - components/tag-combobox.tsx — component
 - components/ui/button.tsx — component
 - components/ui/cld-image.tsx — component
+- components/user-edit-image-modal.tsx — component
 - components/user-icon.tsx — component
+- components/user-management.tsx — component
 - components/user-rank-badge.tsx — component
 - components/user-upload-modal.tsx — component
 - lib/services/pornhub-rank-sync.ts — service
@@ -316,9 +324,9 @@ test/search-ranking.test.ts
 
 ## All Scanned Files
 
-Total: 245 JS/TS files scanned.
+Total: 254 JS/TS files scanned.
 
-### 🛣️ Route (40)
+### 🛣️ Route (42)
 
 - app/(public)/2257/page.tsx
 - app/(public)/categories/[slug]/page.tsx
@@ -346,6 +354,7 @@ Total: 245 JS/TS files scanned.
 - app/(public)/upload/page.tsx
 - app/(public)/user/[id]/page.tsx
 - app/(public)/videos/page.tsx
+- app/admin/accounts/page.tsx
 - app/admin/bulk-upload/page.tsx
 - app/admin/categories/page.tsx
 - app/admin/celebrities/page.tsx
@@ -356,6 +365,7 @@ Total: 245 JS/TS files scanned.
 - app/admin/pornstars/page.tsx
 - app/admin/tags/page.tsx
 - app/admin/upload/page.tsx
+- app/admin/users/page.tsx
 - app/auth/callback/route.ts
 - app/feed.xml/route.ts
 - app/layout.tsx
@@ -383,7 +393,7 @@ Total: 245 JS/TS files scanned.
 - app/api/search/suggestions/route.ts
 - app/api/upload/route.ts
 
-### 🧩 Component (73)
+### 🧩 Component (79)
 
 - app/(public)/categories/[slug]/loading.tsx
 - app/(public)/categories/loading.tsx
@@ -405,6 +415,7 @@ Total: 245 JS/TS files scanned.
 - components/admin-nav.tsx
 - components/admin-pornstar-rank-sync-card.tsx
 - components/admin-tags.tsx
+- components/admin-upload-chart.tsx *(changed)*
 - components/age-gate.tsx
 - components/auth-form.tsx
 - components/back-to-top.tsx
@@ -430,6 +441,7 @@ Total: 245 JS/TS files scanned.
 - components/feedback-panel.tsx
 - components/footer.tsx
 - components/gallery-card.tsx
+- components/grid-size-selector.tsx
 - components/image-skeleton.tsx
 - components/image-viewer-modal.tsx
 - components/legal/legal-page-shell.tsx
@@ -442,6 +454,7 @@ Total: 245 JS/TS files scanned.
 - components/model-selector.tsx
 - components/model-similar-nav.tsx
 - components/photo-engagement-bar.tsx
+- components/photo-owner-edit-button.tsx
 - components/photo-share-button.tsx
 - components/pinch-zoom-image.tsx
 - components/profile-about-card.tsx
@@ -452,10 +465,13 @@ Total: 245 JS/TS files scanned.
 - components/seo/indexnow-admin-card.tsx
 - components/seo/json-ld.tsx
 - components/sidebar.tsx
+- components/sponsor-cta.tsx
 - components/tag-combobox.tsx
 - components/ui/button.tsx
 - components/ui/cld-image.tsx
+- components/user-edit-image-modal.tsx
 - components/user-icon.tsx
+- components/user-management.tsx
 - components/user-rank-badge.tsx
 - components/user-upload-modal.tsx
 
@@ -483,7 +499,7 @@ Total: 245 JS/TS files scanned.
 - next.config.mjs
 - postcss.config.mjs
 
-### 📄 Unknown (75)
+### 📄 Unknown (76)
 
 - .github/workflows/sync-pornhub-ranks.yml
 - .tokencap/constitution/api-contracts.yaml
@@ -498,6 +514,7 @@ Total: 245 JS/TS files scanned.
 - lib/actions/model-actions.ts
 - lib/actions/profile-actions.ts
 - lib/actions/taxonomy-actions.ts
+- lib/actions/user-actions.ts
 - lib/admin-guard.ts
 - lib/auth-admin.ts
 - lib/cache/counters.ts
@@ -512,7 +529,7 @@ Total: 245 JS/TS files scanned.
 - lib/cache/store.ts
 - lib/cloudinary.ts
 - lib/constants/admin-templates.ts
-- lib/data/avatar-styles.ts *(changed)*
+- lib/data/avatar-styles.ts
 - lib/data/gallery-queries.ts
 - lib/data/public-gallery.ts
 - lib/event-buffer.ts

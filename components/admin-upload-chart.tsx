@@ -84,13 +84,19 @@ export function AdminUploadChart({
     return Math.round(((recent - older) / older) * 100)
   }, [days])
 
-  const maxCount = useMemo(() => {
-    const maxVal = Math.max(...days.map((d) => d.count), 1)
-    if (maxVal <= 5) return 5
-    if (maxVal <= 10) return 10
-    if (maxVal <= 25) return 25
-    if (maxVal <= 50) return 50
-    return Math.ceil(maxVal / 10) * 10
+  // Step by 20: 0, 20, 40, 60, ... with minimum ceiling of 40
+  const { maxCount, displayTicks } = useMemo(() => {
+    const rawMax = Math.max(...days.map((d) => d.count), 0)
+    const step = 20
+    const maxVal = Math.max(step * 2, Math.ceil(rawMax / step) * step)
+    const ticks: number[] = []
+    for (let v = 0; v <= maxVal; v += step) {
+      ticks.push(v)
+    }
+    return {
+      maxCount: maxVal,
+      displayTicks: [...ticks].reverse(), // [..., 40, 20, 0]
+    }
   }, [days])
 
   // Currently active/hovered day or default to latest day
@@ -328,31 +334,28 @@ export function AdminUploadChart({
 
       {/* ── Smooth SVG Area Trend Curve ────────────────────────────── */}
       <div className="relative mt-6">
-        {/* Background Y-Axis Reference Gridlines */}
-        <div className="pointer-events-none absolute inset-0 flex flex-col justify-between pb-8 pt-2">
-          <div className="flex items-center border-b border-dashed border-border/30">
-            <span className="text-[10px] font-mono text-muted-foreground/60 w-8 text-right pr-2 select-none">
-              {maxCount}
-            </span>
-            <div className="flex-1" />
-          </div>
-          <div className="flex items-center border-b border-dashed border-border/30">
-            <span className="text-[10px] font-mono text-muted-foreground/60 w-8 text-right pr-2 select-none">
-              {Math.round(maxCount / 2)}
-            </span>
-            <div className="flex-1" />
-          </div>
-          <div className="flex items-center border-b border-border/60">
-            <span className="text-[10px] font-mono text-muted-foreground/60 w-8 text-right pr-2 select-none">
-              0
-            </span>
-            <div className="flex-1" />
-          </div>
+        {/* Background Y-Axis Reference Gridlines with 0, 20, 40... in white text */}
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-between pb-8 pt-4">
+          {displayTicks.map((val) => (
+            <div
+              key={val}
+              className={`flex items-center ${
+                val === 0
+                  ? 'border-b border-border/70'
+                  : 'border-b border-dashed border-border/30'
+              }`}
+            >
+              <span className="text-[11px] font-mono font-medium text-white w-10 text-right pr-2.5 select-none drop-shadow-xs">
+                {val}
+              </span>
+              <div className="flex-1" />
+            </div>
+          ))}
         </div>
 
         {/* SVG Curve Container */}
         <div
-          className="relative z-10 h-52 pl-9 pr-1 pt-4 pb-8"
+          className="relative z-10 h-52 pl-10 pr-1 pt-4 pb-8"
           onMouseLeave={() => setHoveredIndex(null)}
         >
           <svg
@@ -460,7 +463,7 @@ export function AdminUploadChart({
         </div>
 
         {/* ── X-Axis Labels ─────────────────────────────────────────── */}
-        <div className="flex justify-between pl-9 pr-1 pt-1 text-[10px] text-muted-foreground select-none">
+        <div className="flex justify-between pl-10 pr-1 pt-1 text-[10px] text-muted-foreground select-none">
           {days.length > 0 && (
             <>
               <span>{days[0]?.label}</span>

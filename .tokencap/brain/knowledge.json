@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-23T14:47:02.953Z",
+  "generatedAt": "2026-10-28T05:35:55.124Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -100,6 +100,7 @@
         "app/(public)/upload/page.tsx",
         "app/(public)/user/[id]/page.tsx",
         "app/(public)/videos/page.tsx",
+        "app/admin/accounts/page.tsx",
         "app/admin/bulk-upload/page.tsx",
         "app/admin/categories/page.tsx",
         "app/admin/celebrities/page.tsx",
@@ -111,6 +112,7 @@
         "app/admin/pornstars/page.tsx",
         "app/admin/tags/page.tsx",
         "app/admin/upload/page.tsx",
+        "app/admin/users/page.tsx",
         "app/layout.tsx",
         "components/add-celebrity-modal.tsx",
         "components/add-creator-modal.tsx",
@@ -141,11 +143,13 @@
         "components/feedback-panel.tsx",
         "components/footer.tsx",
         "components/gallery-card.tsx",
+        "components/grid-size-selector.tsx",
         "components/image-skeleton.tsx",
         "components/image-viewer-modal.tsx",
         "components/legal/legal-page-shell.tsx",
         "components/matrix-coming-soon.tsx",
         "components/photo-engagement-bar.tsx",
+        "components/photo-owner-edit-button.tsx",
         "components/photo-share-button.tsx",
         "components/pinch-zoom-image.tsx",
         "components/profile-about-card.tsx",
@@ -156,9 +160,12 @@
         "components/seo/indexnow-admin-card.tsx",
         "components/seo/json-ld.tsx",
         "components/sidebar.tsx",
+        "components/sponsor-cta.tsx",
         "components/tag-combobox.tsx",
         "components/ui/button.tsx",
+        "components/user-edit-image-modal.tsx",
         "components/user-icon.tsx",
+        "components/user-management.tsx",
         "components/user-rank-badge.tsx",
         "components/user-upload-modal.tsx"
       ],
@@ -281,37 +288,12 @@
       "usedBy": []
     },
     {
-      "name": "Utilities",
+      "name": "Dashboard",
       "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/avatar-styles.ts",
-        "lib/data/gallery-queries.ts",
-        "lib/data/public-gallery.ts",
-        "lib/event-buffer.ts",
-        "lib/hooks/use-column-count.ts",
-        "lib/hooks/use-dwell-tracker.ts",
-        "lib/hooks/use-favorite-counts.ts",
-        "lib/normalize.ts",
-        "lib/recommendation/diversity.ts",
-        "lib/recommendation/feed-merge.ts",
-        "lib/recommendation/personalized-feed.ts",
-        "lib/recommendation/types.ts",
-        "lib/search-history.ts",
-        "lib/seo/image-seo.ts",
-        "lib/seo/indexnow.ts",
-        "lib/services/search-personalization.ts",
-        "lib/services/search-ranking.ts",
-        "lib/supabase/client.ts",
-        "lib/supabase/public.ts",
-        "lib/supabase/server.ts",
-        "lib/supabase/unwrap.ts",
-        "lib/utils/parse-profile-description.ts"
+        "components/admin-upload-chart.tsx"
       ],
       "risk": "MEDIUM",
-      "centralFile": "lib/actions/image-actions.ts",
+      "centralFile": "components/admin-upload-chart.tsx",
       "dependsOn": [],
       "usedBy": []
     },
@@ -380,6 +362,42 @@
       ],
       "risk": "LOW",
       "centralFile": "lib/actions/auth-actions.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Utilities",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/user-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/data/avatar-styles.ts",
+        "lib/data/gallery-queries.ts",
+        "lib/data/public-gallery.ts",
+        "lib/event-buffer.ts",
+        "lib/hooks/use-column-count.ts",
+        "lib/hooks/use-dwell-tracker.ts",
+        "lib/hooks/use-favorite-counts.ts",
+        "lib/normalize.ts",
+        "lib/recommendation/diversity.ts",
+        "lib/recommendation/feed-merge.ts",
+        "lib/recommendation/personalized-feed.ts",
+        "lib/recommendation/types.ts",
+        "lib/search-history.ts",
+        "lib/seo/image-seo.ts",
+        "lib/seo/indexnow.ts",
+        "lib/services/search-personalization.ts",
+        "lib/services/search-ranking.ts",
+        "lib/supabase/client.ts",
+        "lib/supabase/public.ts",
+        "lib/supabase/server.ts",
+        "lib/supabase/unwrap.ts",
+        "lib/utils/parse-profile-description.ts"
+      ],
+      "risk": "LOW",
+      "centralFile": "lib/actions/image-actions.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -481,7 +499,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 88 modules with elevated risk."
+      "reason": "Frontend contains 95 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -550,16 +568,12 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Utilities",
+      "cluster": "Dashboard",
       "level": "MEDIUM",
       "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/avatar-styles.ts"
+        "components/admin-upload-chart.tsx"
       ],
-      "reason": "Utilities contains 26 modules with elevated risk."
+      "reason": "Dashboard contains 1 modules with elevated risk."
     },
     {
       "cluster": "Test (reputation)",
@@ -587,7 +601,7 @@
         "app/(public)/creator/page.tsx",
         "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (88 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (95 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -690,18 +704,19 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 24,
-    "riskLevel": "HIGH",
-    "featuresAdded": [],
+    "filesChanged": 26,
+    "riskLevel": "CRITICAL",
+    "featuresAdded": [
+      "Authentication System: Constitution 2026 10 28"
+    ],
     "featuresModified": [
       "Authentication System",
       "Authentication System",
-      "Authentication System: Constitution 2026 10 23",
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
       "Authentication System",
-      "Application Logic: Avatar Styles"
+      "Frontend Layer: Admin Upload Chart"
     ]
   },
   "rules": [

@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-23T14:46:56.562Z",
+  "generatedAt": "2026-10-28T05:35:46.952Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -35,14 +35,14 @@
     "clusters": [
       {
         "name": "Frontend",
-        "size": 88,
+        "size": 95,
         "risk": "HIGH",
         "centralFile": "page.tsx"
       },
       {
         "name": "Utilities",
-        "size": 26,
-        "risk": "MEDIUM",
+        "size": 27,
+        "risk": "LOW",
         "centralFile": "image-actions.ts"
       },
       {
@@ -136,6 +136,12 @@
         "centralFile": "pornhub-rank-sync.ts"
       },
       {
+        "name": "Dashboard",
+        "size": 1,
+        "risk": "MEDIUM",
+        "centralFile": "admin-upload-chart.tsx"
+      },
+      {
         "name": "Services",
         "size": 1,
         "risk": "LOW",
@@ -166,7 +172,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 88 modules with elevated risk."
+      "reason": "Frontend contains 95 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -235,16 +241,12 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Utilities",
+      "cluster": "Dashboard",
       "level": "MEDIUM",
       "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/avatar-styles.ts"
+        "components/admin-upload-chart.tsx"
       ],
-      "reason": "Utilities contains 26 modules with elevated risk."
+      "reason": "Dashboard contains 1 modules with elevated risk."
     },
     {
       "cluster": "Test (reputation)",
@@ -272,7 +274,7 @@
         "app/(public)/creator/page.tsx",
         "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (88 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (95 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
