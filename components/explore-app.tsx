@@ -1853,6 +1853,7 @@ export function ExploreApp({
 // Admin dashboard
 // ---------------------------------------------------------------------------
 import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
+import { AdminUploadChart, type UploadActivityDay } from '@/components/admin-upload-chart'
 
 export type AdminDashboardStats = {
   published: number
@@ -1871,10 +1872,12 @@ const uploadButtonClass =
 export function AdminDashboard({
   stats = { published: 0 },
   libraryActivity = Array(30).fill(0),
+  activityData,
   children,
 }: {
   stats?: AdminDashboardStats
   libraryActivity?: number[]
+  activityData?: UploadActivityDay[]
   children?: React.ReactNode
 }) {
   return (
@@ -1971,25 +1974,9 @@ export function AdminDashboard({
             </div>
           </div>
 
-          {/* Activity Chart */}
-          <div className="mt-8 rounded-2xl border border-border bg-card p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="font-semibold">Library activity</h2>
-                <p className="mt-1 text-sm text-muted-foreground">Images published over the last 30 days</p>
-              </div>
-              <BarChart3 className="size-5 text-muted-foreground" />
-            </div>
-            <div className="mt-6 flex h-40 items-end gap-1.5 sm:gap-2">
-              {libraryActivity.map((height, index) => (
-                <div
-                  key={index}
-                  className="flex-1 rounded-t-md bg-primary/70 transition hover:bg-primary"
-                  style={{ height: `${height}%`, minHeight: '3px' }}
-                  title={`Day -${29 - index}: activity weight ${height}%`}
-                />
-              ))}
-            </div>
+          {/* Interactive Library Activity & Upload Chart */}
+          <div className="mt-8">
+            <AdminUploadChart data={activityData} legacyActivity={libraryActivity} />
           </div>
 
           {children}

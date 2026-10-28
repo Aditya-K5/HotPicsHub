@@ -15,13 +15,16 @@ import Link from 'next/link'
 import { IndexNowAdminCard } from '@/components/seo/indexnow-admin-card'
 import { PornstarRankSyncCard } from '@/components/admin-pornstar-rank-sync-card'
 
+import type { UploadActivityDay } from '@/components/admin-upload-chart'
+
 export default async function AdminPage() {
   const supabase = await createAdminClient()
 
   // Calculate 30-day window upfront
   const now = new Date()
-  const thirtyDaysAgo = new Date()
+  const thirtyDaysAgo = new Date(now)
   thirtyDaysAgo.setDate(now.getDate() - 29)
+  thirtyDaysAgo.setHours(0, 0, 0, 0)
 
   // Fetch counts and recent 30-day activity in parallel
   const [
@@ -46,23 +49,40 @@ export default async function AdminPage() {
     supabase.from('images').select('created_at').eq('is_published', true).gte('created_at', thirtyDaysAgo.toISOString()),
   ])
 
-  // Calculate Library Activity (Last 30 Days)
-  const dailyCounts = Array(30).fill(0)
+  // Pre-fill all 30 days in chronological order with exact dates
+  const dayBuckets: Record<string, number> = {}
+  const dateKeys: string[] = []
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(now)
+    d.setDate(now.getDate() - i)
+    const key = d.toISOString().slice(0, 10)
+    dayBuckets[key] = 0
+    dateKeys.push(key)
+  }
 
-  ;(recentImages || []).forEach((img) => {
-    const imgDate = new Date(img.created_at)
-    if (imgDate >= thirtyDaysAgo) {
-      const diffTime = now.getTime() - imgDate.getTime()
-      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
-      const index = 29 - diffDays
-      if (index >= 0 && index < 30) {
-        dailyCounts[index] += 1
+  ;(recentImages || []).forEach((img: any) => {
+    if (img.created_at) {
+      const key = new Date(img.created_at).toISOString().slice(0, 10)
+      if (typeof dayBuckets[key] === 'number') {
+        dayBuckets[key] += 1
       }
     }
   })
 
-  const maxCount = Math.max(...dailyCounts, 1) // avoid div by zero
-  const libraryActivity = dailyCounts.map((count) => Math.round((count / maxCount) * 100))
+  const activityData: UploadActivityDay[] = dateKeys.map((dateStr) => {
+    const d = new Date(dateStr + 'T12:00:00Z')
+    const isToday = dateStr === now.toISOString().slice(0, 10)
+    return {
+      date: dateStr,
+      label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      dayOfWeek: d.toLocaleDateString('en-US', { weekday: 'short' }),
+      count: dayBuckets[dateStr] || 0,
+      isToday,
+    }
+  })
+
+  const maxCount = Math.max(...activityData.map((d) => d.count), 1)
+  const libraryActivity = activityData.map((d) => Math.round((d.count / maxCount) * 100))
 
   const stats = {
     published: publishedCount || 0,
@@ -76,7 +96,7 @@ export default async function AdminPage() {
   }
 
   return (
-    <AdminDashboard stats={stats} libraryActivity={libraryActivity}>
+    <AdminDashboard stats={stats} libraryActivity={libraryActivity} activityData={activityData}>
       <div className="mt-8 space-y-6">
         <PornstarRankSyncCard />
         <IndexNowAdminCard />
