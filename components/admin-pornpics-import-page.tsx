@@ -18,6 +18,10 @@ import {
   CheckSquare,
   Square,
   Maximize2,
+  X,
+  ZoomIn,
+  LayoutGrid,
+  Columns,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav';
@@ -71,6 +75,10 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
 
   // --- RECENT IMPORTS LOG ---
   const [importHistory, setImportHistory] = useState<any[]>([]);
+
+  // --- PREVIEW SIZING & LIGHTBOX STATE ---
+  const [cardSize, setCardSize] = useState<'standard' | 'large'>('large');
+  const [lightboxImage, setLightboxImage] = useState<any | null>(null);
 
   // Auto-fetch gallery preview when a valid URL is pasted
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -142,6 +150,32 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
     if (!urlPreview?.images) return;
     const subset = new Set<string>(urlPreview.images.slice(0, n).map((img: any) => String(img.id)));
     setSelectedPhotoIds(subset);
+  };
+
+  const selectLandscapes = () => {
+    if (!urlPreview?.images) return;
+    const ids = urlPreview.images
+      .filter((img: any) => (img.width && img.height ? img.width > img.height : false))
+      .map((img: any) => String(img.id));
+    if (ids.length === 0) {
+      toast.info('No landscape photos found in this gallery');
+      return;
+    }
+    setSelectedPhotoIds(new Set(ids));
+    toast.success(`Selected ${ids.length} landscape photos`);
+  };
+
+  const selectPortraits = () => {
+    if (!urlPreview?.images) return;
+    const ids = urlPreview.images
+      .filter((img: any) => (img.width && img.height ? img.height >= img.width : true))
+      .map((img: any) => String(img.id));
+    if (ids.length === 0) {
+      toast.info('No portrait photos found in this gallery');
+      return;
+    }
+    setSelectedPhotoIds(new Set(ids));
+    toast.success(`Selected ${ids.length} portrait photos`);
   };
 
   // Import Selected Photos in Direct URL mode
@@ -415,35 +449,81 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       )}
                     </div>
 
-                    {/* Quick Selection Buttons */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={selectAllPhotos}
-                        className="text-xs h-9"
-                      >
-                        Select All ({urlPreview.imageCount})
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => selectFirstN(10)}
-                        className="text-xs h-9"
-                      >
-                        Pick 10
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={deselectAllPhotos}
-                        className="text-xs h-9"
-                      >
-                        Clear
-                      </Button>
+                    {/* Quick Selection Buttons & View Controls */}
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={selectAllPhotos}
+                          className="text-xs h-8"
+                        >
+                          Select All ({urlPreview.imageCount})
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => selectFirstN(10)}
+                          className="text-xs h-8"
+                        >
+                          Pick 10
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={selectLandscapes}
+                          className="text-xs h-8 text-blue-400 hover:text-blue-300 border-blue-500/30 hover:bg-blue-500/10"
+                        >
+                          Pick Landscapes
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={selectPortraits}
+                          className="text-xs h-8 text-emerald-400 hover:text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/10"
+                        >
+                          Pick Portraits
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={deselectAllPhotos}
+                          className="text-xs h-8 text-muted-foreground hover:text-foreground"
+                        >
+                          Clear
+                        </Button>
+                      </div>
+
+                      {/* Preview Size Toggle */}
+                      <div className="flex items-center gap-1 bg-muted/60 p-1 rounded-lg border border-border/60">
+                        <button
+                          type="button"
+                          onClick={() => setCardSize('large')}
+                          className={`px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
+                            cardSize === 'large'
+                              ? 'bg-pink-600 text-white shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                        >
+                          Large View
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCardSize('standard')}
+                          className={`px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
+                            cardSize === 'standard'
+                              ? 'bg-pink-600 text-white shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                        >
+                          Standard Grid
+                        </button>
+                      </div>
                     </div>
                   </div>
 
@@ -502,55 +582,93 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                     </div>
                   </div>
 
-                  {/* Interactive Photos Grid */}
+                  {/* Interactive Photos Grid (Orientation & Size Aware) */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-xs font-medium text-foreground">
-                        Click on any image to choose or unchoose:
+                        Click on any image to choose or unchoose (preserves original landscape &amp; portrait aspect ratios):
                       </span>
                       <span className="text-xs font-mono text-pink-400 font-semibold bg-pink-500/10 px-2.5 py-0.5 rounded-full border border-pink-500/20">
                         {selectedPhotoIds.size} of {urlPreview.imageCount} selected
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+                    <div
+                      className={
+                        cardSize === 'large'
+                          ? 'columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-4'
+                          : 'columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-3'
+                      }
+                    >
                       {urlPreview.images.map((img: any, idx: number) => {
                         const isSelected = selectedPhotoIds.has(img.id);
+                        const isLandscape =
+                          img.width && img.height ? img.width > img.height : false;
+                        const aspect =
+                          img.width && img.height && img.width > 0 && img.height > 0
+                            ? `${img.width} / ${img.height}`
+                            : isLandscape
+                              ? '16 / 10'
+                              : '3 / 4';
+
                         return (
                           <div
                             key={img.id}
                             onClick={() => togglePhotoSelection(img.id)}
-                            className={`group relative rounded-xl overflow-hidden border transition-all cursor-pointer select-none aspect-[3/4] bg-muted ${
+                            className={`group relative mb-4 break-inside-avoid rounded-2xl overflow-hidden border transition-all cursor-pointer select-none bg-muted/40 shadow-sm hover:shadow-xl ${
                               isSelected
-                                ? 'border-pink-500 ring-2 ring-pink-500 shadow-lg'
-                                : 'border-border/70 hover:border-border opacity-70 hover:opacity-100'
+                                ? 'border-pink-500 ring-4 ring-pink-500/30 shadow-pink-500/10'
+                                : 'border-border/70 hover:border-border/90 opacity-75 hover:opacity-100'
                             }`}
+                            style={{ aspectRatio: aspect }}
                           >
                             <img
                               src={img.thumbnailUrl}
                               alt={img.alt || `Photo ${idx + 1}`}
+                              loading="lazy"
                               referrerPolicy="no-referrer"
-                              className="size-full object-cover transition-transform group-hover:scale-105"
+                              className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                             />
 
                             {/* Checkbox badge */}
                             <div
-                              className={`absolute top-2 left-2 size-6 rounded-lg grid place-items-center transition-all ${
+                              className={`absolute top-2.5 left-2.5 size-7 rounded-xl grid place-items-center transition-all ${
                                 isSelected
-                                  ? 'bg-pink-600 text-white shadow-md'
-                                  : 'bg-black/60 text-white/70 border border-white/30 group-hover:bg-black/80'
+                                  ? 'bg-pink-600 text-white shadow-lg ring-2 ring-white/30'
+                                  : 'bg-black/65 text-white/80 border border-white/20 group-hover:bg-black/85'
                               }`}
                             >
                               {isSelected ? (
                                 <Check className="size-4 stroke-[3]" />
                               ) : (
-                                <span className="text-[10px] font-mono">{idx + 1}</span>
+                                <span className="text-[11px] font-mono font-medium">{idx + 1}</span>
                               )}
                             </div>
 
-                            {/* Resolution badge */}
-                            <div className="absolute bottom-1.5 right-1.5 bg-black/75 px-1.5 py-0.5 rounded text-[10px] text-white font-mono pointer-events-none">
-                              {img.width ? `${img.width}x${img.height}` : `#${idx + 1}`}
+                            {/* Full-res Zoom Lightbox Trigger */}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setLightboxImage(img);
+                              }}
+                              title="Inspect full resolution"
+                              className="absolute top-2.5 right-2.5 size-7 rounded-xl grid place-items-center bg-black/60 hover:bg-black/90 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition-all backdrop-blur-sm shadow-md"
+                            >
+                              <Maximize2 className="size-3.5" />
+                            </button>
+
+                            {/* Orientation & Resolution badge */}
+                            <div className="absolute bottom-2 right-2 flex items-center gap-1.5 bg-black/80 backdrop-blur-sm px-2 py-0.5 rounded-lg border border-white/10 text-[10px] text-white/90 font-mono pointer-events-none">
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full ${
+                                  isLandscape ? 'bg-blue-400' : 'bg-emerald-400'
+                                }`}
+                              />
+                              <span>{isLandscape ? 'Landscape' : 'Portrait'}</span>
+                              {img.width ? (
+                                <span className="text-white/60">• {img.width}x{img.height}</span>
+                              ) : null}
                             </div>
                           </div>
                         );
@@ -660,6 +778,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                             new Set<string>(selectedGallery.images.map((img: any) => String(img.id)))
                           )
                         }
+                        className="text-xs h-8"
                       >
                         Select All
                       </Button>
@@ -667,7 +786,38 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         type="button"
                         variant="outline"
                         size="sm"
+                        onClick={() => {
+                          const ids = selectedGallery.images
+                            .filter((img: any) => (img.width && img.height ? img.width > img.height : false))
+                            .map((img: any) => String(img.id));
+                          setSearchSelectedPhotoIds(new Set(ids));
+                          toast.info(`Selected ${ids.length} landscape photos`);
+                        }}
+                        className="text-xs h-8 text-blue-400 hover:text-blue-300 border-blue-500/30 hover:bg-blue-500/10"
+                      >
+                        Pick Landscapes
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          const ids = selectedGallery.images
+                            .filter((img: any) => (img.width && img.height ? img.height >= img.width : true))
+                            .map((img: any) => String(img.id));
+                          setSearchSelectedPhotoIds(new Set(ids));
+                          toast.info(`Selected ${ids.length} portrait photos`);
+                        }}
+                        className="text-xs h-8 text-emerald-400 hover:text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/10"
+                      >
+                        Pick Portraits
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
                         onClick={() => setSearchSelectedPhotoIds(new Set())}
+                        className="text-xs h-8 text-muted-foreground hover:text-foreground"
                       >
                         Clear
                       </Button>
@@ -675,12 +825,12 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         type="button"
                         onClick={handleImportSearchSelected}
                         disabled={searchImporting || searchSelectedPhotoIds.size === 0}
-                        className="bg-pink-600 hover:bg-pink-700 text-white"
+                        className="bg-pink-600 hover:bg-pink-700 text-white text-xs h-8 shadow-sm"
                       >
                         {searchImporting ? (
-                          <Loader2 className="size-4 animate-spin mr-1" />
+                          <Loader2 className="size-3.5 animate-spin mr-1" />
                         ) : (
-                          <DownloadCloud className="size-4 mr-1" />
+                          <DownloadCloud className="size-3.5 mr-1" />
                         )}
                         Import Selected ({searchSelectedPhotoIds.size})
                       </Button>
@@ -689,16 +839,32 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         variant="ghost"
                         size="sm"
                         onClick={() => setSelectedGallery(null)}
+                        className="text-xs h-8"
                       >
                         Close
                       </Button>
                     </div>
                   </div>
 
-                  {/* Photo picker grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 max-h-96 overflow-y-auto p-1">
+                  {/* Photo picker grid (Orientation & Aspect Ratio Aware) */}
+                  <div
+                    className={
+                      cardSize === 'large'
+                        ? 'columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-4 max-h-[600px] overflow-y-auto p-2 border border-border/40 rounded-xl bg-muted/20'
+                        : 'columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-3 max-h-[600px] overflow-y-auto p-2 border border-border/40 rounded-xl bg-muted/20'
+                    }
+                  >
                     {selectedGallery.images.map((img: any, idx: number) => {
                       const isSelected = searchSelectedPhotoIds.has(img.id);
+                      const isLandscape =
+                        img.width && img.height ? img.width > img.height : false;
+                      const aspect =
+                        img.width && img.height && img.width > 0 && img.height > 0
+                          ? `${img.width} / ${img.height}`
+                          : isLandscape
+                            ? '16 / 10'
+                            : '3 / 4';
+
                       return (
                         <div
                           key={img.id}
@@ -710,24 +876,54 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                               return next;
                             });
                           }}
-                          className={`group relative rounded-xl overflow-hidden border transition-all cursor-pointer aspect-[3/4] bg-muted ${
+                          className={`group relative mb-3.5 break-inside-avoid rounded-2xl overflow-hidden border transition-all cursor-pointer select-none bg-muted/40 shadow-sm hover:shadow-lg ${
                             isSelected
-                              ? 'border-pink-500 ring-2 ring-pink-500 shadow-md'
-                              : 'border-border/60 opacity-60 hover:opacity-100'
+                              ? 'border-pink-500 ring-4 ring-pink-500/30 shadow-pink-500/10'
+                              : 'border-border/60 opacity-75 hover:opacity-100'
                           }`}
+                          style={{ aspectRatio: aspect }}
                         >
                           <img
                             src={img.thumbnailUrl}
                             alt={img.alt}
+                            loading="lazy"
                             referrerPolicy="no-referrer"
-                            className="size-full object-cover"
+                            className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                           />
+
+                          {/* Checkbox badge */}
                           <div
-                            className={`absolute top-1.5 left-1.5 size-5 rounded-md grid place-items-center ${
-                              isSelected ? 'bg-pink-600 text-white' : 'bg-black/60 text-white/70'
+                            className={`absolute top-2 left-2 size-6 rounded-lg grid place-items-center transition-all ${
+                              isSelected
+                                ? 'bg-pink-600 text-white shadow-md ring-1 ring-white/30'
+                                : 'bg-black/60 text-white/80 border border-white/20'
                             }`}
                           >
                             {isSelected ? <Check className="size-3.5 stroke-[3]" /> : idx + 1}
+                          </div>
+
+                          {/* Full-res Zoom Lightbox Trigger */}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setLightboxImage(img);
+                            }}
+                            title="Inspect full resolution"
+                            className="absolute top-2 right-2 size-6 rounded-lg grid place-items-center bg-black/60 hover:bg-black/90 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition-all backdrop-blur-sm shadow-md"
+                          >
+                            <Maximize2 className="size-3" />
+                          </button>
+
+                          {/* Orientation & Resolution badge */}
+                          <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-black/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[9px] text-white/90 font-mono pointer-events-none">
+                            <span
+                              className={`w-1 h-1 rounded-full ${
+                                isLandscape ? 'bg-blue-400' : 'bg-emerald-400'
+                              }`}
+                            />
+                            <span>{isLandscape ? 'Landscape' : 'Portrait'}</span>
+                            {img.width ? <span className="text-white/60">• {img.width}x{img.height}</span> : null}
                           </div>
                         </div>
                       );
@@ -855,6 +1051,69 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                     </span>
                   </div>
                 ))}
+              </div>
+            </div>
+          )}
+          {/* ================= FULL RESOLUTION LIGHTBOX MODAL ================= */}
+          {lightboxImage && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in"
+              onClick={() => setLightboxImage(null)}
+            >
+              <div
+                className="relative max-w-5xl w-full max-h-[92vh] flex flex-col items-center"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxImage(null)}
+                  className="absolute -top-12 right-0 p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-all"
+                  aria-label="Close Preview"
+                >
+                  <X className="size-6" />
+                </button>
+
+                <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black/50 shadow-2xl max-h-[80vh] flex items-center justify-center">
+                  <img
+                    src={lightboxImage.highResUrl || lightboxImage.thumbnailUrl}
+                    alt={lightboxImage.alt || 'Full Resolution Preview'}
+                    referrerPolicy="no-referrer"
+                    className="max-h-[78vh] w-auto max-w-full object-contain select-none"
+                  />
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between w-full text-xs text-white/80 bg-white/10 px-4 py-2.5 rounded-xl border border-white/10 backdrop-blur-md">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-white truncate max-w-md">
+                      {lightboxImage.alt || 'Gallery Image'}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-semibold ${
+                        lightboxImage.width > lightboxImage.height
+                          ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                          : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                      }`}
+                    >
+                      {lightboxImage.width > lightboxImage.height ? 'Landscape' : 'Portrait'}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    {lightboxImage.width ? (
+                      <span className="font-mono text-white/70">
+                        {lightboxImage.width} x {lightboxImage.height} px
+                      </span>
+                    ) : null}
+                    <a
+                      href={lightboxImage.highResUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-pink-400 hover:text-pink-300 underline font-medium flex items-center gap-1"
+                    >
+                      Open Original CDN URL <ExternalLink className="size-3" />
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           )}
