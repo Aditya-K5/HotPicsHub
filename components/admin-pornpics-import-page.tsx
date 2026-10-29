@@ -6,7 +6,6 @@ import {
   DownloadCloud,
   Search,
   Layers,
-  Tv,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -47,7 +46,7 @@ interface Props {
 }
 
 export function AdminPornpicsImportPage({ categories, models }: Props) {
-  const [activeTab, setActiveTab] = useState<'url' | 'search' | 'channel'>('url');
+  const [activeTab, setActiveTab] = useState<'url' | 'search'>('url');
 
   // --- DIRECT URL TAB STATE ---
   const [directUrl, setDirectUrl] = useState('');
@@ -71,14 +70,6 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   const [loadingGalleryTitle, setLoadingGalleryTitle] = useState<string>('');
   const [searchSelectedPhotoIds, setSearchSelectedPhotoIds] = useState<Set<string>>(new Set());
   const [searchImporting, setSearchImporting] = useState(false);
-
-  // --- CHANNEL TAB STATE ---
-  const [channelInput, setChannelInput] = useState('');
-  const [channelMaxGalleries, setChannelMaxGalleries] = useState('3');
-  const [channelPhotosPerGallery, setChannelPhotosPerGallery] = useState('5');
-  const [channelLoading, setChannelLoading] = useState(false);
-  const [channelPreview, setChannelPreview] = useState<any | null>(null);
-  const [channelPreviewLoading, setChannelPreviewLoading] = useState(false);
 
   // --- RECENT IMPORTS LOG ---
   const [importHistory, setImportHistory] = useState<any[]>([]);
@@ -372,56 +363,6 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
     }
   };
 
-  // --- CHANNEL TAB HANDLERS ---
-  const handlePreviewChannel = async () => {
-    if (!channelInput.trim()) return;
-    setChannelPreviewLoading(true);
-    setChannelPreview(null);
-    try {
-      const cleanSlug = channelInput.trim().replace(/^.*\/channels\//, '').replace(/\/.*$/, '');
-      const res = await fetch(`/api/pornpics/search?q=${encodeURIComponent(cleanSlug)}&limit=6`);
-      const data = await res.json();
-      if (!data.success) throw new Error(data.error || 'Channel not found');
-      setChannelPreview({
-        slug: cleanSlug,
-        name: cleanSlug.replace(/-/g, ' ').toUpperCase(),
-        galleries: data.results || [],
-        count: data.count || 0,
-      });
-    } catch (err: any) {
-      toast.error(err.message || 'Failed to fetch channel');
-    } finally {
-      setChannelPreviewLoading(false);
-    }
-  };
-
-  const handleImportChannel = async () => {
-    if (!channelInput.trim()) return;
-    setChannelLoading(true);
-    try {
-      const res = await fetch('/api/admin/pornpics/import-channel', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          channelUrl: channelInput.trim(),
-          maxGalleries: parseInt(channelMaxGalleries, 10) || 3,
-          photosPerGallery: parseInt(channelPhotosPerGallery, 10) || 5,
-          categoryId: selectedCategoryId || undefined,
-          uploadToCloudinary,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || data.error) throw new Error(data.error || 'Channel import failed');
-
-      toast.success(`Imported studio channel "${data.channel?.name}" with ${data.totalPhotosImported} photos!`);
-      setImportHistory((prev) => [data, ...prev]);
-    } catch (err: any) {
-      toast.error(err.message || 'Failed to import channel');
-    } finally {
-      setChannelLoading(false);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Toaster theme="dark" position="bottom-right" />
@@ -440,7 +381,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                 <h1 className="text-3xl font-semibold tracking-tight">Pornpics Importer</h1>
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
-                Paste any gallery link to inspect all photos, choose exactly which ones to import, or batch-import studio channels.
+                Paste any gallery link to inspect all photos, choose exactly which ones to import, or search & browse galleries.
               </p>
             </div>
 
@@ -469,18 +410,6 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
               >
                 <Search className="size-3.5" />
                 Search & Browse
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('channel')}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium transition ${
-                  activeTab === 'channel'
-                    ? 'bg-background text-foreground shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                <Tv className="size-3.5" />
-                Studio / Channel
               </button>
             </div>
           </div>
@@ -531,7 +460,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         </span>
                         {urlPreview.channel && (
                           <span className="text-xs text-muted-foreground">
-                            Channel: <strong className="text-foreground">{urlPreview.channel.name}</strong>
+                            Creator: <strong className="text-foreground">{urlPreview.channel.name}</strong>
                           </span>
                         )}
                       </div>
@@ -965,7 +894,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         {selectedGallery.models?.length > 0 && (
                           <> &bull; Models: {selectedGallery.models.map((m: any) => m.name).join(', ')}</>
                         )}
-                        {selectedGallery.channel && <> &bull; Channel: {selectedGallery.channel.name}</>}
+                        {selectedGallery.channel && <> &bull; Creator: {selectedGallery.channel.name}</>}
                       </p>
                     </div>
 
@@ -1135,126 +1064,6 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
             </div>
           )}
 
-          {/* ================= TAB 3: CHANNEL / STUDIO IMPORT ================= */}
-          {activeTab === 'channel' && (
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm max-w-3xl">
-              <h2 className="text-lg font-semibold">Import Studio / Channel</h2>
-              <p className="text-xs text-muted-foreground mt-1 mb-4">
-                Enter a studio or channel name (e.g. <code className="bg-muted px-1 py-0.5 rounded">met-art</code>).
-                This registers the Creator profile in your database, uploads their studio logo, and batches their photo galleries into your library.
-              </p>
-
-              <div className="space-y-4">
-                <div>
-                  <label className="text-xs font-medium text-foreground block mb-1.5">Channel Slug or Link</label>
-                  <input
-                    type="text"
-                    value={channelInput}
-                    onChange={(e) => setChannelInput(e.target.value)}
-                    placeholder="met-art or https://www.pornpics.com/channels/met-art/"
-                    className="w-full h-11 px-3 rounded-xl border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="text-xs font-medium text-foreground block mb-1.5">Number of Galleries</label>
-                    <select
-                      value={channelMaxGalleries}
-                      onChange={(e) => setChannelMaxGalleries(e.target.value)}
-                      className="w-full h-11 px-3 rounded-xl border border-input bg-background text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                    >
-                      <option value="1">1 Gallery</option>
-                      <option value="3">3 Galleries</option>
-                      <option value="5">5 Galleries</option>
-                      <option value="10">10 Galleries</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-medium text-foreground block mb-1.5">Photos per Gallery</label>
-                    <select
-                      value={channelPhotosPerGallery}
-                      onChange={(e) => setChannelPhotosPerGallery(e.target.value)}
-                      className="w-full h-11 px-3 rounded-xl border border-input bg-background text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                    >
-                      <option value="3">3 Photos</option>
-                      <option value="5">5 Photos</option>
-                      <option value="10">10 Photos</option>
-                      <option value="20">20 Photos</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 pt-1 pb-1">
-                  <label className="flex items-center gap-2 text-xs font-medium cursor-pointer text-foreground select-none">
-                    <input
-                      type="checkbox"
-                      checked={uploadToCloudinary}
-                      onChange={(e) => setUploadToCloudinary(e.target.checked)}
-                      className="rounded border-input text-purple-600 focus:ring-purple-500 size-4 cursor-pointer"
-                    />
-                    <span>
-                      Upload all photos to Cloudinary{' '}
-                      <span className="text-muted-foreground font-normal">
-                        (Unchecked = Direct Pornpics CDN mode: 100% free, instant import, zero Cloudinary quota used)
-                      </span>
-                    </span>
-                  </label>
-                </div>
-
-                <div className="flex gap-2 pt-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handlePreviewChannel}
-                    disabled={channelPreviewLoading || !channelInput.trim()}
-                    className="h-11 px-4"
-                  >
-                    {channelPreviewLoading ? (
-                      <Loader2 className="size-4 animate-spin mr-1" />
-                    ) : (
-                      <Eye className="size-4 mr-1" />
-                    )}
-                    Preview Channel
-                  </Button>
-                  <Button
-                    type="button"
-                    onClick={handleImportChannel}
-                    disabled={channelLoading || !channelInput.trim()}
-                    className="h-11 px-6 bg-purple-600 hover:bg-purple-700 text-white font-medium"
-                  >
-                    {channelLoading ? (
-                      <Loader2 className="size-4 animate-spin mr-1" />
-                    ) : (
-                      <Tv className="size-4 mr-1" />
-                    )}
-                    Import Entire Channel
-                  </Button>
-                </div>
-
-                {channelPreview && (
-                  <div className="mt-4 rounded-xl border border-purple-500/30 bg-purple-500/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <h4 className="text-sm font-semibold text-purple-200">{channelPreview.name}</h4>
-                      <p className="text-xs text-purple-300/80 mt-1">
-                        Found {channelPreview.count} galleries matching this channel. Ready to import.
-                      </p>
-                    </div>
-                    <Link
-                      href={`/creator/${channelPreview.slug}`}
-                      target="_blank"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-500/40 text-xs font-semibold transition shrink-0"
-                    >
-                      View Creator
-                      <ExternalLink className="size-3" />
-                    </Link>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
           {/* ================= RECENT IMPORT HISTORY ================= */}
           {importHistory.length > 0 && (
             <div className="mt-10 rounded-2xl border border-border bg-card p-6">
@@ -1264,26 +1073,14 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                   <div key={idx} className="py-3 flex items-center justify-between gap-3">
                     <div>
                       <p className="text-sm font-medium text-foreground">
-                        {item.galleryTitle || item.channel?.name || 'Imported Content'}
+                        {item.galleryTitle || 'Imported Content'}
                       </p>
                       <p className="text-xs text-muted-foreground mt-0.5">
                         {item.importedCount ? `${item.importedCount} photos imported` : ''}
-                        {item.totalPhotosImported
-                          ? `${item.totalPhotosImported} photos across ${item.importedGalleriesCount} galleries`
-                          : ''}
                         {item.modelLinked ? ` • Linked to ${item.modelLinked}` : ''}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      {item.channel?.slug && (
-                        <Link
-                          href={`/creator/${item.channel.slug}`}
-                          target="_blank"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition shadow-sm"
-                        >
-                          View Creator
-                        </Link>
-                      )}
                       <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
                         <Check className="size-3.5" /> Done
                       </span>
