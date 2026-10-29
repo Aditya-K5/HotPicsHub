@@ -270,11 +270,12 @@ export function UserManagement({ initialUsers, currentAdminId }: UserManagementP
       <Toaster theme="dark" position="bottom-right" />
       <AdminMobileNav active="/admin/users" />
 
-      <div className="mx-auto flex max-w-7xl">
+      <div className="flex min-h-screen w-full">
         <AdminSidebar active="/admin/users" />
 
         {/* Main Content Area */}
-        <main className="min-w-0 flex-1 p-5 md:p-10">
+        <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
+          <div className="max-w-7xl w-full mx-auto">
           {/* Header */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -708,7 +709,8 @@ export function UserManagement({ initialUsers, currentAdminId }: UserManagementP
               </div>
             )}
           </div>
-        </main>
+        </div>
+      </main>
       </div>
 
       {/* Account Details Slide-Over / Modal */}

@@ -108,10 +108,11 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
       <Toaster theme="dark" />
       <AdminMobileNav />
 
-      <div className="mx-auto flex max-w-7xl">
+      <div className="flex min-h-screen w-full">
         <AdminSidebar />
 
-        <main className="min-w-0 flex-1 p-5 md:p-10">
+        <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
+          <div className="max-w-7xl w-full mx-auto">
           <div className="mb-8 flex items-center justify-between gap-4">
             <div>
               <h1 className="text-3xl font-semibold tracking-tight">Creators</h1>
@@ -185,13 +186,28 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <p className="font-medium truncate">{creator.name}</p>
+                              {creator.seo_description?.toLowerCase().includes('[channel]') ||
+                              creator.description?.toLowerCase().includes('official channel') ? (
+                                <span className="rounded bg-purple-500/15 text-purple-300 border border-purple-500/30 text-[10px] px-1.5 py-0.2 font-semibold">
+                                  Channel
+                                </span>
+                              ) : (
+                                <span className="rounded bg-pink-500/15 text-pink-300 border border-pink-500/30 text-[10px] px-1.5 py-0.2 font-semibold">
+                                  Creator
+                                </span>
+                              )}
                               <EntitySyncBadge entityId={creator.id} />
                               <Link
-                                href={`/creator/${creator.slug}`}
+                                href={
+                                  creator.seo_description?.toLowerCase().includes('[channel]') ||
+                                  creator.description?.toLowerCase().includes('official channel')
+                                    ? `/channels/${creator.slug}`
+                                    : `/creator/${creator.slug}`
+                                }
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-muted-foreground hover:text-foreground"
-                                title="View public creator page"
+                                title="View public page"
                               >
                                 <ExternalLink className="size-3" />
                               </Link>
@@ -237,6 +253,7 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
               </table>
             </div>
           )}
+          </div>
         </main>
       </div>
 

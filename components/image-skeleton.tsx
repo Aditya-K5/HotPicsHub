@@ -81,22 +81,22 @@ export function ModelCardSkeleton() {
 // ---------------------------------------------------------------------------
 export function ModelGridSkeleton({ count = 15 }: { count?: number }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-3.5 sm:space-y-4">
       {/* Toolbar skeleton */}
-      <div className="rounded-xl border border-border/40 bg-muted/20 p-4 space-y-3">
-        <div className="flex items-center justify-between gap-3">
+      <div className="rounded-xl border border-border/40 bg-muted/20 p-2.5 sm:p-3 space-y-2">
+        <div className="flex items-center justify-between gap-2.5">
           <div className="flex gap-2">
-            <Skeleton className="h-8 w-24 rounded-lg" />
-            <Skeleton className="h-8 w-20 rounded-lg" />
-            <Skeleton className="h-8 w-24 rounded-lg hidden sm:block" />
+            <Skeleton className="h-7 w-20 rounded-lg" />
+            <Skeleton className="h-7 w-20 rounded-lg" />
+            <Skeleton className="h-7 w-20 rounded-lg hidden sm:block" />
           </div>
-          <Skeleton className="h-9 w-48 rounded-lg" />
+          <Skeleton className="h-8 w-44 rounded-lg" />
         </div>
-        <Skeleton className="h-6 w-full rounded" />
+        <Skeleton className="h-5 w-full rounded" />
       </div>
 
       {/* Grid skeleton */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3.5 md:gap-4">
         {Array.from({ length: count }).map((_, i) => (
           <ModelCardSkeleton key={i} />
         ))}
@@ -145,22 +145,21 @@ export function PageHeaderSkeleton({ withCount = true }: { withCount?: boolean }
 export function ModelHeaderSkeleton() {
   return (
     <header className="border-b border-border/60 bg-background">
-      <div className="mx-auto max-w-[1500px] px-4 py-6 md:px-8">
-        <Skeleton className="mb-4 h-4 w-24" />
-        <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-5">
-            <Skeleton className="size-20 shrink-0 rounded-xl" />
-            <div className="flex flex-col gap-2">
-              <Skeleton className="h-8 w-48 md:h-9 md:w-64" />
-              <Skeleton className="h-4 w-72" />
-              <Skeleton className="h-4 w-56" />
+      <div className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-6 md:px-8 md:py-3">
+        <Skeleton className="mb-2 h-3.5 w-24" />
+        <div className="mt-2 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3.5 sm:gap-4">
+            <Skeleton className="size-16 sm:size-[72px] md:size-20 shrink-0 rounded-xl" />
+            <div className="flex flex-col gap-1.5">
+              <Skeleton className="h-7 w-40 md:h-8 md:w-56" />
+              <Skeleton className="h-3.5 w-48" />
             </div>
           </div>
-          <div className="sm:ml-auto flex flex-col gap-2 min-w-[200px] rounded-xl border border-border/40 bg-muted/30 p-4">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="flex items-center justify-between gap-6">
-                <Skeleton className="h-4 w-16" />
-                <Skeleton className="h-4 w-20" />
+          <div className="sm:ml-auto flex flex-col gap-1.5 min-w-[200px] rounded-xl border border-border/40 bg-muted/30 p-2.5 sm:p-3">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="flex items-center justify-between gap-4">
+                <Skeleton className="h-3.5 w-14" />
+                <Skeleton className="h-3.5 w-16" />
               </div>
             ))}
           </div>

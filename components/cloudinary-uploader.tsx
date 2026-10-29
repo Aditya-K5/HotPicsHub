@@ -123,9 +123,10 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
     <div className="min-h-screen bg-background text-foreground">
       <Toaster theme="dark" />
       <AdminMobileNav />
-      <div className="mx-auto flex max-w-7xl">
+      <div className="flex min-h-screen w-full">
         <AdminSidebar />
-        <main className="min-w-0 flex-1 p-5 md:p-10">
+        <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
+          <div className="max-w-7xl w-full mx-auto">
           <div className="mb-8">
             <h1 className="text-3xl font-semibold tracking-tight">Upload a new image</h1>
             <p className="mt-2 text-sm text-muted-foreground">Cloudinary delivery — images appear in the gallery once published.</p>
@@ -268,6 +269,7 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
               </div>
             </div>
           </form>
+          </div>
         </main>
       </div>
     </div>

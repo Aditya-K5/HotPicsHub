@@ -76,7 +76,7 @@ export function ModelCard({
     >
       {/* Rank Badge — consecutive site rank with gold/silver/bronze medals + global PH rank tag for admins */}
       {typeof displayedRank === 'number' && (
-        <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5 pointer-events-none">
+        <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 flex items-center gap-1.5 pointer-events-none">
           <div
             className={`flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] tracking-tight md:backdrop-blur-md border [@media(hover:hover)]:transition-transform [@media(hover:hover)]:group-hover:scale-105 ${
               isGold
@@ -127,14 +127,14 @@ export function ModelCard({
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent opacity-90 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:duration-300 [@media(hover:hover)]:group-hover:opacity-100" />
 
       {/* Content at the bottom */}
-      <div className="absolute bottom-0 left-0 p-2.5 sm:p-3.5 w-full pointer-events-none">
+      <div className="absolute bottom-0 left-0 p-2 sm:p-2.5 w-full pointer-events-none">
         <div className="flex items-center gap-1.5 min-w-0">
           <p className="text-white font-bold text-sm sm:text-base truncate drop-shadow-sm [@media(hover:hover)]:group-hover:text-primary [@media(hover:hover)]:transition-colors">
             {model.name}
           </p>
           <VerifiedBadge className="size-3.5 sm:size-4" />
         </div>
-        <div className="text-white/75 text-[11px] sm:text-xs font-medium mt-0.5 sm:mt-1">
+        <div className="text-white/75 text-[11px] sm:text-xs font-medium mt-0.5">
           <span>
             {model.image_count === 0
               ? 'No photos'

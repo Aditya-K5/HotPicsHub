@@ -54,8 +54,8 @@ export function CreatorSimilarNav({ creators }: CreatorSimilarNavProps) {
   if (!creators || creators.length === 0) return null
 
   return (
-    <div className="mt-5 border-t border-border/30 pt-3.5">
-      <div className="flex items-center justify-between mb-2 px-1">
+    <div className="mt-2.5 sm:mt-3 border-t border-border/30 pt-2 sm:pt-2.5">
+      <div className="flex items-center justify-between mb-1.5 px-0.5">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
           Other Popular Creators
         </span>
@@ -73,7 +73,7 @@ export function CreatorSimilarNav({ creators }: CreatorSimilarNavProps) {
           <button
             onClick={() => scroll('left')}
             aria-label="Scroll left"
-            className="absolute -left-3 top-[32px] -translate-y-1/2 z-30 hidden md:grid size-8 place-items-center rounded-full bg-background/90 backdrop-blur-md border border-border/80 text-foreground shadow-md transition-all duration-200 hover:bg-background hover:scale-110 active:scale-95"
+            className="absolute -left-3 top-[30px] -translate-y-1/2 z-30 hidden md:grid size-8 place-items-center rounded-full bg-background/90 backdrop-blur-md border border-border/80 text-foreground shadow-md transition-all duration-200 hover:bg-background hover:scale-110 active:scale-95"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -87,7 +87,7 @@ export function CreatorSimilarNav({ creators }: CreatorSimilarNavProps) {
         {/* Horizontal Scroll Track */}
         <div
           ref={scrollRef}
-          className="flex items-center gap-2.5 overflow-x-auto py-1 scrollbar-none touch-pan-x select-none"
+          className="flex items-center gap-2.5 overflow-x-auto py-0.5 scrollbar-none touch-pan-x select-none"
           style={{
             scrollSnapType: 'x proximity',
             WebkitOverflowScrolling: 'touch',
@@ -144,7 +144,7 @@ export function CreatorSimilarNav({ creators }: CreatorSimilarNavProps) {
           <button
             onClick={() => scroll('right')}
             aria-label="Scroll right"
-            className="absolute -right-3 top-[32px] -translate-y-1/2 z-30 hidden md:grid size-8 place-items-center rounded-full bg-background/90 backdrop-blur-md border border-border/80 text-foreground shadow-md transition-all duration-200 hover:bg-background hover:scale-110 active:scale-95"
+            className="absolute -right-3 top-[30px] -translate-y-1/2 z-30 hidden md:grid size-8 place-items-center rounded-full bg-background/90 backdrop-blur-md border border-border/80 text-foreground shadow-md transition-all duration-200 hover:bg-background hover:scale-110 active:scale-95"
           >
             <ChevronRight className="size-4" />
           </button>

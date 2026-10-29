@@ -55,17 +55,24 @@ export function AdminSidebar({ active }: { active?: string }) {
   const effectivePath = active || currentPath
 
   return (
-    <aside className="hidden min-h-screen w-64 shrink-0 flex-col border-r border-border p-6 md:flex">
+    <aside className="hidden md:flex sticky top-0 h-screen w-64 shrink-0 flex-col border-r border-border/80 bg-background/95 md:bg-[#0c0c0e]/95 backdrop-blur-md p-5 z-30 overflow-y-auto scrollbar-none select-none">
+      {/* Brand Header */}
       <Link
         href="/admin"
-        className="flex items-center gap-2 font-semibold transition hover:opacity-90"
+        className="flex items-center gap-3 font-semibold transition hover:opacity-90 shrink-0 pb-1"
         style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
       >
-        <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />
-        HotPicsHub Studio
+        <div className="relative size-10 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/60 shadow-md flex items-center justify-center">
+          <img src="/gh-logo.svg" alt="HotPicsHub logo" className="size-8 rounded-lg object-cover" />
+        </div>
+        <div className="flex flex-col leading-tight">
+          <span className="text-base font-bold tracking-tight text-white">HotPicsHub</span>
+          <span className="text-sm font-semibold tracking-wider text-white/90">Studio</span>
+        </div>
       </Link>
 
-      <nav className="mt-10 flex flex-col gap-1.5 text-sm">
+      {/* Navigation Links */}
+      <nav className="mt-7 flex flex-col gap-1 text-sm font-medium flex-1">
         {ADMIN_NAV_ITEMS.map((link) => {
           const isActive = isNavActive(link.href, effectivePath)
           const Icon = link.icon
@@ -73,23 +80,24 @@ export function AdminSidebar({ active }: { active?: string }) {
             <Link
               key={link.href}
               href={link.href}
-              className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-medium transition ${
+              className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 transition-all duration-150 ${
                 isActive
-                  ? 'bg-muted text-foreground font-semibold shadow-sm'
-                  : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+                  ? 'bg-white/15 text-white font-semibold shadow-sm backdrop-blur-sm'
+                  : 'text-zinc-400 hover:bg-white/5 hover:text-white'
               }`}
             >
-              <Icon className="size-4 shrink-0" />
-              <span>{link.label}</span>
+              <Icon className={`size-4.5 shrink-0 ${isActive ? 'text-white' : 'text-zinc-400'}`} />
+              <span className="truncate">{link.label}</span>
             </Link>
           )
         })}
       </nav>
 
-      <div className="mt-auto pt-8 border-t border-border/60">
+      {/* Footer link to public gallery */}
+      <div className="mt-auto pt-6 border-t border-border/50 shrink-0">
         <Link
           href="/"
-          className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
+          className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium text-muted-foreground transition hover:bg-white/5 hover:text-foreground"
         >
           <span>View Public Gallery</span>
           <ExternalLink className="size-3.5" />

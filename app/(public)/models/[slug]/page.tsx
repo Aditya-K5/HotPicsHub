@@ -252,23 +252,20 @@ export default async function ModelPage({ params }: Props) {
 
   const modelHeader = (
     <header className="border-b border-border/60 bg-background">
-      <div className="mx-auto max-w-[1500px] px-4 py-3 md:py-3.5 md:px-8">
+      <div className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-6 md:px-8 md:py-3">
         <Breadcrumbs
           items={[
             { name: 'Home', href: '/' },
             { name: 'Pornstars', href: '/pornstar' },
             { name: model.name },
           ]}
-          className="mb-1.5"
+          className="mb-1 sm:mb-1.5"
         />
 
-        <div className="mt-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-6">
-          <div className="flex items-center gap-4 sm:gap-5 shrink-0">
+        <div className="mt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+          <div className="flex items-center gap-3.5 sm:gap-4 shrink-0">
             {/* Thumbnail */}
-            <div
-              className="relative shrink-0 overflow-hidden rounded-xl border border-border bg-muted"
-              style={{ width: 80, height: 80 }}
-            >
+            <div className="relative shrink-0 overflow-hidden rounded-xl border border-border bg-muted size-16 sm:size-[72px] md:size-20">
               {model.thumbnail_url ? (
                 <CldImage
                   src={model.thumbnail_url}
@@ -279,19 +276,19 @@ export default async function ModelPage({ params }: Props) {
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center">
-                  <span className="text-2xl text-muted-foreground/40">👤</span>
+                  <span className="text-xl sm:text-2xl text-muted-foreground/40">👤</span>
                 </div>
               )}
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">
                   {model.name}
                 </h1>
-                <VerifiedBadge className="size-5 sm:size-6" />
+                <VerifiedBadge className="size-4 sm:size-5" />
               </div>
-              <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="mt-0.5 flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
                 <span>
                   {formattedImages.length}{' '}
                   {formattedImages.length === 1 ? 'image' : 'images'}
@@ -312,7 +309,7 @@ export default async function ModelPage({ params }: Props) {
                   </>
                 )}
               </div>
-              <div className="mt-2.5">
+              <div className="mt-1.5 sm:mt-2">
                 <SponsorCta
                   label={`Watch ${model.name} in 4K`}
                   source={`model_hdr_${slug}`}
@@ -389,7 +386,7 @@ export default async function ModelPage({ params }: Props) {
   ]
 
   const modelFooter = (
-    <div className="mt-8 space-y-6">
+    <div className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
       {/* 4K Model Sponsor Banner */}
       <SponsorCta
         label={`Unlock Full 4K Sets & Videos of ${model.name}`}
@@ -400,11 +397,11 @@ export default async function ModelPage({ params }: Props) {
       />
 
       {/* 150-300 word Long-Tail Model SEO Section */}
-      <section className="rounded-2xl border border-border/60 bg-muted/20 p-6 md:p-8">
-        <h2 className="text-lg font-bold tracking-tight text-foreground md:text-xl mb-4">
+      <section className="rounded-xl sm:rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 md:p-6">
+        <h2 className="text-base sm:text-lg font-bold tracking-tight text-foreground md:text-xl mb-2.5 sm:mb-3">
           About {model.name} — OnlyFans Photos & Bio Measurements
         </h2>
-        <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+        <div className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
           <p>{seoOverview.bioParagraph}</p>
           <p>{seoOverview.longTailParagraph}</p>
           <p>{seoOverview.closingParagraph}</p>
@@ -412,16 +409,16 @@ export default async function ModelPage({ params }: Props) {
       </section>
 
       {modelCategories.length > 0 && (
-        <section className="rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+        <section className="rounded-xl sm:rounded-2xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 md:p-5">
+          <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-2 sm:mb-2.5">
             Browse {model.name} by Category
           </h2>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {modelCategories.map((cat) => (
               <Link
                 key={cat.slug}
                 href={`/categories/${cat.slug}`}
-                className="rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs font-medium text-foreground hover:bg-muted hover:border-foreground/30 transition"
+                className="rounded-full border border-border/60 bg-background/80 px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted hover:border-foreground/30 transition"
               >
                 {cat.name} Porn Pics
               </Link>

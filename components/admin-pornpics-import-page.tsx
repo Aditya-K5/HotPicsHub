@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import {
   DownloadCloud,
   Search,
@@ -394,9 +395,10 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
     <div className="min-h-screen bg-background text-foreground">
       <Toaster theme="dark" position="bottom-right" />
       <AdminMobileNav active="/admin/pornpics" />
-      <div className="mx-auto flex max-w-7xl">
+      <div className="flex min-h-screen w-full">
         <AdminSidebar active="/admin/pornpics" />
-        <main className="min-w-0 flex-1 p-5 md:p-10">
+        <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
+          <div className="max-w-7xl w-full mx-auto">
           {/* Header */}
           <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
@@ -1201,11 +1203,22 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                 </div>
 
                 {channelPreview && (
-                  <div className="mt-4 rounded-xl border border-purple-500/30 bg-purple-500/10 p-4">
-                    <h4 className="text-sm font-semibold text-purple-200">{channelPreview.name}</h4>
-                    <p className="text-xs text-purple-300/80 mt-1">
-                      Found {channelPreview.count} galleries matching this channel. Ready to import.
-                    </p>
+                  <div className="mt-4 rounded-xl border border-purple-500/30 bg-purple-500/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <h4 className="text-sm font-semibold text-purple-200">{channelPreview.name}</h4>
+                      <p className="text-xs text-purple-300/80 mt-1">
+                        Found {channelPreview.count} galleries matching this channel. Ready to import.
+                      </p>
+                    </div>
+                    <Link
+                      href={`/channels/${channelPreview.slug}`}
+                      target="_blank"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-500/40 text-xs font-semibold transition shrink-0"
+                    >
+                      <Tv className="size-3.5" />
+                      View Channel Page
+                      <ExternalLink className="size-3" />
+                    </Link>
                   </div>
                 )}
               </div>
@@ -1218,7 +1231,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
               <h3 className="text-base font-semibold mb-3">Recent Imports in this Session</h3>
               <div className="divide-y divide-border">
                 {importHistory.map((item, idx) => (
-                  <div key={idx} className="py-3 flex items-center justify-between">
+                  <div key={idx} className="py-3 flex items-center justify-between gap-3">
                     <div>
                       <p className="text-sm font-medium text-foreground">
                         {item.galleryTitle || item.channel?.name || 'Imported Content'}
@@ -1231,9 +1244,21 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         {item.modelLinked ? ` • Linked to ${item.modelLinked}` : ''}
                       </p>
                     </div>
-                    <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
-                      <Check className="size-3.5" /> Done
-                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {item.channel?.slug && (
+                        <Link
+                          href={`/channels/${item.channel.slug}`}
+                          target="_blank"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition shadow-sm"
+                        >
+                          <Tv className="size-3" />
+                          View Channel
+                        </Link>
+                      )}
+                      <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+                        <Check className="size-3.5" /> Done
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1302,6 +1327,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
               </div>
             </div>
           )}
+          </div>
         </main>
       </div>
     </div>

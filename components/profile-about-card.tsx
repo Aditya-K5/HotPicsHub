@@ -50,9 +50,9 @@ export function ProfileAboutCard({
 
   return (
     <div
-      className={`relative flex flex-col shrink-0 w-full sm:w-72 md:w-80 sm:ml-auto rounded-xl border border-border/50 bg-black/40 p-3 shadow-sm backdrop-blur-md transition-all ${className}`}
+      className={`relative flex flex-col shrink-0 w-full sm:w-72 md:w-80 sm:ml-auto rounded-xl border border-border/50 bg-black/40 p-2 sm:p-2.5 shadow-sm backdrop-blur-md transition-all ${className}`}
     >
-      <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-border/40 text-xs">
+      <div className="flex items-center justify-between pb-1 mb-1 border-b border-border/40 text-xs">
         <h2 className="font-semibold tracking-tight text-foreground truncate mr-2">
           About {name}
         </h2>
@@ -66,14 +66,14 @@ export function ProfileAboutCard({
       <div className="relative">
         <div
           ref={scrollRef}
-          className="max-h-[84px] sm:max-h-[88px] overflow-y-auto pr-1.5 space-y-1.5 text-xs [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-white/5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/25 hover:[&::-webkit-scrollbar-thumb]:bg-white/40"
+          className="max-h-[76px] sm:max-h-[80px] overflow-y-auto pr-1 space-y-1 text-xs [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-white/5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/25 hover:[&::-webkit-scrollbar-thumb]:bg-white/40"
         >
           {hasStats && (
             <div className="flex flex-col divide-y divide-border/20 text-xs">
               {Object.entries(stats).map(([key, val]) => (
                 <div
                   key={key}
-                  className="flex items-center justify-between gap-3 py-1 first:pt-0 last:pb-0"
+                  className="flex items-center justify-between gap-3 py-0.5 first:pt-0 last:pb-0"
                 >
                   <span className="text-muted-foreground shrink-0">{key}</span>
                   <span className="font-medium text-foreground text-right truncate pl-2">
@@ -85,7 +85,7 @@ export function ProfileAboutCard({
           )}
 
           {hasText && (
-            <div className={hasStats ? 'border-t border-border/30 pt-1.5 mt-1.5' : ''}>
+            <div className={hasStats ? 'border-t border-border/30 pt-1 mt-1' : ''}>
               <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line">
                 {text}
               </p>

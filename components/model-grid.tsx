@@ -171,20 +171,20 @@ export function ModelGrid({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3.5 sm:space-y-4">
       {/* ── PornHub Toolbar: Sort Tabs + In-page Search ────────────────── */}
-      <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-muted/40 md:backdrop-blur-sm p-3.5 sm:p-4">
+      <div className="flex flex-col gap-2.5 sm:gap-3 rounded-xl border border-border/60 bg-muted/40 md:backdrop-blur-sm p-2.5 sm:p-3">
         {/* Row 1: Sort Tabs & Search Box */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-2.5">
           {/* Sorting Tabs */}
           <div 
-            className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none touch-pan-x"
+            className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0 scrollbar-none touch-pan-x"
             style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}
           >
             <button
               type="button"
               onClick={() => setSortBy('popular')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                 sortBy === 'popular'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -197,7 +197,7 @@ export function ModelGrid({
             <button
               type="button"
               onClick={() => setSortBy('trending')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                 sortBy === 'trending'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -210,7 +210,7 @@ export function ModelGrid({
             <button
               type="button"
               onClick={() => setSortBy('photos')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                 sortBy === 'photos'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -223,7 +223,7 @@ export function ModelGrid({
             <button
               type="button"
               onClick={() => setSortBy('alphabetical')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                 sortBy === 'alphabetical'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -235,20 +235,20 @@ export function ModelGrid({
           </div>
 
           {/* In-page Model Search */}
-          <div className="relative w-full sm:w-64 shrink-0">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+          <div className="relative w-full sm:w-56 md:w-64 shrink-0">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search pornstars..."
-              className="h-9 w-full rounded-lg border border-border/70 bg-background/80 pl-8 pr-8 text-xs outline-none transition placeholder:text-muted-foreground/60 focus:border-foreground/30 focus:ring-2 focus:ring-ring/15"
+              className="h-8 w-full rounded-lg border border-border/70 bg-background/80 pl-8 pr-7 text-xs outline-none transition placeholder:text-muted-foreground/60 focus:border-foreground/30 focus:ring-2 focus:ring-ring/15"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 aria-label="Clear search"
               >
                 <X className="size-3.5" />
@@ -259,7 +259,7 @@ export function ModelGrid({
 
         {/* Row 2: PornHub A–Z Filter Bar */}
         <div 
-          className="flex items-center gap-1 overflow-x-auto border-t border-border/40 pt-3 pb-1 scrollbar-none touch-pan-x"
+          className="flex items-center gap-1 overflow-x-auto border-t border-border/40 pt-2 pb-0.5 scrollbar-none touch-pan-x"
           style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}
         >
           <span className="text-[11px] font-semibold uppercase text-muted-foreground/70 shrink-0 mr-1 hidden sm:inline">
@@ -272,7 +272,7 @@ export function ModelGrid({
                 key={letter}
                 type="button"
                 onClick={() => setSelectedLetter(letter)}
-                className={`grid min-w-[28px] h-7 place-items-center rounded px-1 text-xs font-bold transition shrink-0 ${
+                className={`grid min-w-[26px] h-6.5 sm:min-w-[28px] sm:h-7 place-items-center rounded px-1 text-xs font-bold transition shrink-0 ${
                   isActive
                     ? 'bg-primary text-primary-foreground shadow-sm'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -286,7 +286,7 @@ export function ModelGrid({
       </div>
 
       {/* ── Active Filter Bar & Results Count ─────────────────────────── */}
-      <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
+      <div className="flex items-center justify-between text-xs text-muted-foreground px-0.5">
         <div>
           Showing <span className="font-semibold text-foreground">{filteredModels.length}</span> of{' '}
           <span className="font-semibold text-foreground">{initialModels.length}</span> pornstars
@@ -342,7 +342,7 @@ export function ModelGrid({
       ) : (
         /* ── Models Grid (2-col mobile, 3-4 col tablet, 4-5 col desktop) ─ */
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5 touch-pan-y">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3.5 md:gap-4 touch-pan-y">
             {renderedModels.map((model, idx) => (
               <ModelCard 
                 key={model.id} 
@@ -358,7 +358,7 @@ export function ModelGrid({
           {hasMoreModels && (
             <div
               ref={sentinelRef}
-              className="my-8 flex flex-col items-center justify-center gap-2 py-4"
+              className="my-4 sm:my-6 flex flex-col items-center justify-center gap-1.5 py-2"
             >
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <div className="size-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />

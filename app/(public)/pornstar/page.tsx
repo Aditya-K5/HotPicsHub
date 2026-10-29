@@ -113,19 +113,19 @@ export default async function PornstarDirectoryPage() {
         isLoggedIn={!!user} 
         isAdmin={isAdmin}
       >
-        <main className="mx-auto max-w-[1500px] px-3.5 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8">
-          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Pornstars' }]} className="mb-3 sm:mb-4" />
-          <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 border-b border-border/40 pb-4 sm:pb-5">
+        <main className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-6 sm:py-3.5 md:px-8 md:py-4">
+          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Pornstars' }]} className="mb-2 sm:mb-2.5" />
+          <div className="mb-3 sm:mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-3 border-b border-border/40 pb-2.5 sm:pb-3">
             <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <h1 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
                   Top Pornstars
                 </h1>
                 <span className="inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-muted-foreground">
                   {enrichedModels.length}
                 </span>
               </div>
-              <p className="mt-1 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+              <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-normal">
                 Browse official profiles, high-resolution photo sets, and trending galleries of top pornstars.
               </p>
             </div>
@@ -133,8 +133,8 @@ export default async function PornstarDirectoryPage() {
           <ModelGrid models={enrichedModels} isAdmin={isAdmin} />
 
           {/* SEO Content Section / Page Footer */}
-          <section className="mt-10 sm:mt-12 rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 md:p-6 text-foreground" aria-label="About Pornstars on HotPicsHub">
-            <h2 className="text-xs sm:text-sm font-semibold tracking-tight text-foreground mb-1.5">
+          <section className="mt-6 sm:mt-8 rounded-xl sm:rounded-2xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 md:p-5 text-foreground" aria-label="About Pornstars on HotPicsHub">
+            <h2 className="text-xs sm:text-sm font-semibold tracking-tight text-foreground mb-1">
               Explore Free Pornstar Pictures &amp; Sexy Adult Galleries
             </h2>
             <p className="text-[11px] leading-relaxed text-muted-foreground">

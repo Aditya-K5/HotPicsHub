@@ -105,19 +105,19 @@ export default async function CreatorDirectoryPage() {
         isLoggedIn={!!user} 
         isAdmin={isAdmin}
       >
-        <main className="mx-auto max-w-[1500px] px-3.5 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8">
-          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Creators' }]} className="mb-3 sm:mb-4" />
-          <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 border-b border-border/40 pb-4 sm:pb-5">
+        <main className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-6 sm:py-3.5 md:px-8 md:py-4">
+          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Creators' }]} className="mb-2 sm:mb-2.5" />
+          <div className="mb-3 sm:mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-3 border-b border-border/40 pb-2.5 sm:pb-3">
             <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <h1 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
                   Popular Creators
                 </h1>
                 <span className="inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-muted-foreground">
                   {enrichedCreators.length}
                 </span>
               </div>
-              <p className="mt-1 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+              <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-normal">
                 Browse verified profiles, high-resolution nude galleries, and exclusive photo collections of famous content creators.
               </p>
             </div>

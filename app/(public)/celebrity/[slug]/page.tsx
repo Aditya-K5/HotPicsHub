@@ -211,23 +211,20 @@ export default async function CelebrityProfilePage({ params }: Props) {
 
   const celebrityHeader = (
     <header className="border-b border-border/60 bg-background">
-      <div className="mx-auto max-w-[1500px] px-4 py-3 md:py-3.5 md:px-8">
+      <div className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-6 md:px-8 md:py-3">
         <Breadcrumbs
           items={[
             { name: 'Home', href: '/' },
             { name: 'Celebrities', href: '/celebrity' },
             { name: celebrity.name },
           ]}
-          className="mb-1.5"
+          className="mb-1 sm:mb-1.5"
         />
 
-        <div className="mt-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-6">
-          <div className="flex items-center gap-4 sm:gap-5 shrink-0">
+        <div className="mt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+          <div className="flex items-center gap-3.5 sm:gap-4 shrink-0">
             {/* Thumbnail */}
-            <div
-              className="relative shrink-0 overflow-hidden rounded-xl border border-border bg-muted"
-              style={{ width: 80, height: 80 }}
-            >
+            <div className="relative shrink-0 overflow-hidden rounded-xl border border-border bg-muted size-16 sm:size-[72px] md:size-20">
               {celebrity.thumbnail_url ? (
                 <CldImage
                   src={celebrity.thumbnail_url}
@@ -238,23 +235,23 @@ export default async function CelebrityProfilePage({ params }: Props) {
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center">
-                  <span className="text-2xl text-muted-foreground/40">👤</span>
+                  <span className="text-xl sm:text-2xl text-muted-foreground/40">👤</span>
                 </div>
               )}
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">
                   {celebrity.name}
                 </h1>
-                <VerifiedBadge className="size-5 sm:size-6" />
+                <VerifiedBadge className="size-4 sm:size-5" />
                 <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 px-2 py-0.5 text-xs text-amber-300 border border-amber-500/30 font-medium">
                   <Sparkles className="size-3 text-amber-400" />
                   Celebrity
                 </span>
               </div>
-              <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="mt-0.5 flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
                 <span>
                   {formattedImages.length}{' '}
                   {formattedImages.length === 1 ? 'image' : 'images'}
@@ -327,18 +324,18 @@ export default async function CelebrityProfilePage({ params }: Props) {
   ]
 
   const celebrityFooter = (
-    <div className="mt-8">
+    <div className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
       {celebrityCategories.length > 0 && (
-        <section className="mb-6 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+        <section className="rounded-xl sm:rounded-2xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 md:p-5">
+          <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-2 sm:mb-2.5">
             Browse {celebrity.name} by Category
           </h2>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {celebrityCategories.map((cat) => (
               <Link
                 key={cat.slug}
                 href={`/categories/${cat.slug}`}
-                className="rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs font-medium text-foreground hover:bg-muted hover:border-foreground/30 transition"
+                className="rounded-full border border-border/60 bg-background/80 px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted hover:border-foreground/30 transition"
               >
                 {cat.name} Pics
               </Link>

@@ -410,9 +410,10 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   return <div className="min-h-screen bg-background text-foreground">
     <Toaster theme="dark" />
     <AdminMobileNav active="/admin/images" />
-    <div className="mx-auto flex max-w-7xl">
+    <div className="flex min-h-screen w-full">
       <AdminSidebar active="/admin/images" />
-      <main className="min-w-0 flex-1 p-5 md:p-10">
+      <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
+        <div className="max-w-7xl w-full mx-auto">
         <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight">Image library & moderation</h1>
@@ -773,6 +774,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
               )}
             </div>
           )}
+        </div>
         </div>
       </main>
 

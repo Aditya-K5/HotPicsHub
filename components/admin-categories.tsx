@@ -310,9 +310,10 @@ export function AdminCategories({
   return <div className="min-h-screen bg-background text-foreground">
     <Toaster theme="dark" />
     <AdminMobileNav active="/admin/categories" />
-    <div className="mx-auto flex max-w-7xl">
+    <div className="flex min-h-screen w-full">
       <AdminSidebar active="/admin/categories" />
-      <main className="min-w-0 flex-1 p-5 md:p-10">
+      <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
+        <div className="max-w-7xl w-full mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl font-semibold tracking-tight">Categories</h1>
           <p className="mt-2 text-sm text-muted-foreground">Manage categories and their thumbnails.</p>
@@ -604,6 +605,7 @@ export function AdminCategories({
               </div>
             </div>
           </section>
+        </div>
         </div>
       </main>
     </div>

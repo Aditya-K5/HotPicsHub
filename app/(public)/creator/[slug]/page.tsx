@@ -1,9 +1,16 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
-import { getCreatorDetail, getGalleryImages, getCategoryList, getCreatorsWithCounts, mapToGalleryImage } from '@/lib/data/public-gallery'
+import {
+  getCreatorDetail,
+  getGalleryImages,
+  getCategoryList,
+  getCreatorsWithCounts,
+  mapToGalleryImage,
+} from '@/lib/data/public-gallery'
+import { isChannelCreator } from '@/lib/data/gallery-queries'
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -31,10 +38,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const { stats, text } = parseDescription(creator.description || '')
-  let seoDescription = text || `View all high-resolution nude photos, leaked sex pics, and verified galleries of ${creator.name} on HotPicsHub.`
+  let seoDescription =
+    text ||
+    `View all high-resolution nude photos, leaked sex pics, and verified galleries of ${creator.name} on HotPicsHub.`
 
   if (Object.keys(stats).length > 0) {
-    const statsStr = Object.entries(stats).map(([k, v]) => `${k}: ${v}`).join(', ')
+    const statsStr = Object.entries(stats)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join(', ')
     seoDescription = `${creator.name} content creator photos & bio (${statsStr}). ${seoDescription}`
   }
 
@@ -64,7 +75,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     other: {
-      ...(lastUploaded ? { 'article:modified_time': lastUploaded, 'og:updated_time': lastUploaded } : {}),
+      ...(lastUploaded
+        ? { 'article:modified_time': lastUploaded, 'og:updated_time': lastUploaded }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -93,6 +106,11 @@ export default async function CreatorProfilePage({ params }: Props) {
   ])
 
   if (!creator) notFound()
+
+  // If this entry is actually a studio channel, redirect to the dedicated /channels route
+  if (isChannelCreator(creator)) {
+    redirect(`/channels/${slug}`)
+  }
 
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)
@@ -125,7 +143,9 @@ export default async function CreatorProfilePage({ params }: Props) {
         '@id': `https://www.hotpicshub.online/creator/${slug}#webpage`,
         url: `https://www.hotpicshub.online/creator/${slug}`,
         name: `${creator.name} Leaked Photos | HotPicsHub`,
-        description: text || `View all high-resolution nude photos and leaked sex pics of ${creator.name} on HotPicsHub.`,
+        description:
+          text ||
+          `View all high-resolution nude photos and leaked sex pics of ${creator.name} on HotPicsHub.`,
         dateModified: creator.last_uploaded_at || creator.created_at || undefined,
         datePublished: creator.created_at || undefined,
         mainEntity: {
@@ -287,21 +307,21 @@ export default async function CreatorProfilePage({ params }: Props) {
     },
     ...(Object.keys(stats).length > 0
       ? [
-        {
-          question: `What are ${creator.name}'s bio details?`,
-          answer: `${creator.name}'s recorded details: ${Object.entries(stats)
-            .map(([k, v]) => `${k}: ${v}`)
-            .join(', ')}.`,
-        },
-      ]
+          {
+            question: `What are ${creator.name}'s bio details?`,
+            answer: `${creator.name}'s recorded details: ${Object.entries(stats)
+              .map(([k, v]) => `${k}: ${v}`)
+              .join(', ')}.`,
+          },
+        ]
       : []),
     {
       question: `What categories does ${creator.name} appear in?`,
       answer:
         creatorCategories.length > 0
           ? `${creator.name} is featured across multiple categories including ${creatorCategories
-            .map((c) => c.name)
-            .join(', ')}.`
+              .map((c) => c.name)
+              .join(', ')}.`
           : `${creator.name} is featured in our verified creator galleries on HotPicsHub.`,
     },
   ]

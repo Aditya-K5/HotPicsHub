@@ -84,7 +84,16 @@ export function getCreatorsWithCounts(): Promise<queries.CreatorListItem[]> {
   return getOrSetCache(
     cacheKeys.creatorsList(),
     CACHE_TTL.modelsList,
-    () => queries.fetchCreatorsWithCounts(),
+    () => queries.fetchPureCreatorsWithCounts(),
+    { tags: [CACHE_TAG.creators] }
+  )
+}
+
+export function getChannelsWithCounts(): Promise<queries.CreatorListItem[]> {
+  return getOrSetCache(
+    'channels:list',
+    CACHE_TTL.modelsList,
+    () => queries.fetchChannelsWithStats(),
     { tags: [CACHE_TAG.creators] }
   )
 }
@@ -95,6 +104,15 @@ export function getCreatorDetail(slug: string): Promise<queries.CreatorDetailIte
     CACHE_TTL.modelDetail,
     () => queries.fetchCreatorBySlug(slug),
     { tags: [CACHE_TAG.creators] }
+  )
+}
+
+export function getChannelFeaturedModels(creatorId: string): Promise<queries.ChannelFeaturedModel[]> {
+  return getOrSetCache(
+    `channel:featured-models:${creatorId}`,
+    CACHE_TTL.modelDetail,
+    () => queries.fetchChannelFeaturedModels(creatorId),
+    { tags: [CACHE_TAG.creators, CACHE_TAG.models] }
   )
 }
 
@@ -385,6 +403,7 @@ export function mapToGalleryImage(img: queries.PublicImageRow): GalleryImage {
     description: img.description || '',
     category: cat?.name || 'Uncategorized',
     category_slug: cat?.slug || undefined,
+    model_id: mdl?.id || (img as any).model_id || undefined,
     model_name: mdl?.name || undefined,
     model_slug: mdl?.slug || undefined,
     celebrity_name: cel?.name || undefined,

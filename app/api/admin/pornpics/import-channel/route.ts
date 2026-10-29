@@ -3,7 +3,7 @@ import { getAdminUser } from '@/lib/admin-guard';
 import { createAdminClient } from '@/lib/supabase/server';
 import { cloudinary } from '@/lib/cloudinary';
 import { getPornpicsChannel, getPornpicsGallery, downloadPornpicsImage, PornpicsGalleryImage } from '@/lib/services/pornpics';
-import { invalidateAfterImageChange, invalidateAfterCreatorChange } from '@/lib/cache/invalidate';
+import { invalidateAfterImageChange, invalidateAfterCreatorChange, invalidateAfterModelChange } from '@/lib/cache/invalidate';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // Allow 60s timeout on serverless
@@ -124,7 +124,7 @@ export async function POST(request: Request) {
           description: channel.description || `Official channel for ${channel.name}`,
           thumbnail_url: uploadedLogoUrl,
           seo_title: `${channel.name} Photos & Galleries`,
-          seo_description: `Browse latest high resolution photos from ${channel.name}`,
+          seo_description: `[channel] Browse latest high resolution photos from ${channel.name}`,
         })
         .select('id, name, slug')
         .single();
@@ -151,17 +151,37 @@ export async function POST(request: Request) {
         const fullGallery = await getPornpicsGallery(galItem.galleryUrl);
         if (!fullGallery || fullGallery.images.length === 0) continue;
 
-        // Auto-match model if available
+        // Auto-match or create model if available
         let resolvedModelId: string | null = null;
         if (fullGallery.models.length > 0) {
           const m = fullGallery.models[0];
+          const cleanModelSlug = m.slug || m.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
           const { data: matchedModel } = await supabaseAdmin
             .from('models')
             .select('id')
-            .or(`slug.eq.${m.slug},name.ilike.%${m.name}%`)
+            .or(`slug.eq.${cleanModelSlug},name.ilike.%${m.name}%`)
             .maybeSingle();
+
           if (matchedModel?.id) {
             resolvedModelId = matchedModel.id;
+          } else {
+            // Auto-create model in models table so that the channel's photos link to this pornstar!
+            const previewThumb = fullGallery.images[0]?.highResUrl || null;
+            const { data: newModel } = await supabaseAdmin
+              .from('models')
+              .insert({
+                name: m.name,
+                slug: cleanModelSlug,
+                thumbnail_url: previewThumb,
+                description: `Verified gallery for pornstar ${m.name}.`,
+              })
+              .select('id')
+              .maybeSingle();
+
+            if (newModel?.id) {
+              resolvedModelId = newModel.id;
+              await invalidateAfterModelChange([cleanModelSlug]).catch(() => {});
+            }
           }
         }
 

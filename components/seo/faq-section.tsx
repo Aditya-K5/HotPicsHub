@@ -39,22 +39,22 @@ export function FAQSection({
   return (
     <section
       aria-label="Frequently Asked Questions"
-      className={`mt-10 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-8 ${className}`}
+      className={`mt-6 sm:mt-8 rounded-xl sm:rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 md:p-6 ${className}`}
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <div className="flex items-center gap-2 text-foreground">
-        <HelpCircle className="size-5 text-muted-foreground" />
-        <h2 className="text-lg font-bold tracking-tight md:text-xl">{title}</h2>
+        <HelpCircle className="size-4 sm:size-5 text-muted-foreground" />
+        <h2 className="text-base font-bold tracking-tight sm:text-lg md:text-xl">{title}</h2>
       </div>
 
-      <div className="mt-4 divide-y divide-border/40">
+      <div className="mt-3 divide-y divide-border/40">
         {items.map((item, idx) => {
           const isOpen = openIndex === idx
           return (
-            <div key={idx} className="py-3">
+            <div key={idx} className="py-2.5 sm:py-3">
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}

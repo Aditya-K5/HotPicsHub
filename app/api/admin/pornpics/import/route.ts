@@ -3,7 +3,7 @@ import { getAdminUser } from '@/lib/admin-guard';
 import { createAdminClient } from '@/lib/supabase/server';
 import { cloudinary } from '@/lib/cloudinary';
 import { getPornpicsGallery, downloadPornpicsImage, PornpicsGalleryImage } from '@/lib/services/pornpics';
-import { invalidateAfterImageChange } from '@/lib/cache/invalidate';
+import { invalidateAfterImageChange, invalidateAfterModelChange } from '@/lib/cache/invalidate';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // Allow full 60 seconds on Vercel/serverless
@@ -81,16 +81,37 @@ export async function POST(request: Request) {
 
     if (!resolvedModelId && gallery.models.length > 0) {
       for (const m of gallery.models) {
+        const cleanModelSlug = m.slug || m.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
         const { data: matchedModel } = await supabaseAdmin
           .from('models')
           .select('id, name')
-          .or(`slug.eq.${m.slug},name.ilike.%${m.name}%`)
+          .or(`slug.eq.${cleanModelSlug},name.ilike.%${m.name}%`)
           .maybeSingle();
 
         if (matchedModel?.id) {
           resolvedModelId = matchedModel.id;
           resolvedModelName = matchedModel.name;
           break;
+        } else {
+          // Auto-create model in models table so photos are linked to this pornstar
+          const previewThumb = gallery.images[0]?.highResUrl || null;
+          const { data: newModel } = await supabaseAdmin
+            .from('models')
+            .insert({
+              name: m.name,
+              slug: cleanModelSlug,
+              thumbnail_url: previewThumb,
+              description: `Official photo gallery and profile for ${m.name}.`,
+            })
+            .select('id, name')
+            .maybeSingle();
+
+          if (newModel?.id) {
+            resolvedModelId = newModel.id;
+            resolvedModelName = newModel.name;
+            await invalidateAfterModelChange([cleanModelSlug]).catch(() => {});
+            break;
+          }
         }
       }
     }

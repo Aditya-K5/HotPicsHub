@@ -48,6 +48,7 @@ export type GalleryImage = {
   views?: number
   created_at?: string
   category_slug?: string
+  model_id?: string
   model_name?: string
   model_slug?: string
   celebrity_name?: string
@@ -1495,15 +1496,15 @@ export function ExploreApp({
               {headerContent}
 
               <main className={compactHeader
-                ? 'mx-auto max-w-[1500px] px-4 pb-10 pt-2 md:px-8'
+                ? 'mx-auto max-w-[1500px] px-3.5 pb-10 pt-1.5 sm:px-6 md:pt-2 md:px-8'
                 : headerContent
-                  ? 'mx-auto max-w-[1500px] px-4 pb-16 pt-2 md:pt-2.5 md:px-8'
+                  ? 'mx-auto max-w-[1500px] px-3.5 pb-10 pt-1.5 sm:px-6 md:pt-2 md:px-8 md:pb-12'
                   : 'px-4 pb-16 pt-2 md:px-6 md:pt-3'
               }>
                 {/* ── Results header ─────────────────────────────────────── */}
                 <div className={compactHeader
                   ? 'mb-2 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-2.5'
-                  : 'mb-2.5 md:mb-3 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-2.5 sm:gap-3'
+                  : 'mb-2 sm:mb-2.5 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-end justify-between gap-2 sm:gap-2.5'
                 }>
                   {(query || category || showFavorites) ? (
                     <div>
@@ -1884,11 +1885,12 @@ export function AdminDashboard({
     <div className="min-h-screen bg-background text-foreground">
       <AdminMobileNav />
 
-      <div className="mx-auto flex max-w-7xl">
+      <div className="flex min-h-screen w-full">
         <AdminSidebar />
 
         {/* Main */}
-        <main className="min-w-0 flex-1 p-5 md:p-10">
+        <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
+          <div className="max-w-7xl w-full mx-auto">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs uppercase tracking-wider font-semibold text-primary">Creator workspace</p>
@@ -1980,7 +1982,7 @@ export function AdminDashboard({
           </div>
 
           {children}
-
+          </div>
         </main>
       </div>
     </div>

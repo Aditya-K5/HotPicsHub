@@ -94,17 +94,17 @@ export function CelebrityGrid({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3.5 sm:space-y-4">
       {/* ── Toolbar: Sort Tabs + In-page Search ────────────────── */}
-      <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-muted/40 md:bg-muted/25 p-3.5 sm:p-4 md:backdrop-blur-sm">
+      <div className="flex flex-col gap-2.5 sm:gap-3 rounded-xl border border-border/60 bg-muted/40 md:bg-muted/25 p-2.5 sm:p-3 md:backdrop-blur-sm">
         {/* Row 1: Sort Tabs & Search Box */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-2.5">
           {/* Sorting Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+          <div className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0 scrollbar-none">
             <button
               type="button"
               onClick={() => setSortBy('alphabetical')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                 sortBy === 'alphabetical'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -117,7 +117,7 @@ export function CelebrityGrid({
             <button
               type="button"
               onClick={() => setSortBy('popular')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                 sortBy === 'popular'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -130,20 +130,20 @@ export function CelebrityGrid({
 
           {/* In-page Celebrity Search */}
           <div className="relative flex-1 sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search celebrities..."
               aria-label="Search celebrities in list"
-              className="w-full rounded-lg border border-border/60 bg-background/80 py-1.5 pl-9 pr-8 text-xs placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition"
+              className="h-8 w-full rounded-lg border border-border/60 bg-background/80 py-1 pl-8 pr-7 text-xs placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 aria-label="Clear search"
               >
                 <X className="size-3.5" />
@@ -153,7 +153,7 @@ export function CelebrityGrid({
         </div>
 
         {/* Row 2: Alphabet Quick-Bar */}
-        <div className="flex items-center gap-1 overflow-x-auto pt-1 pb-0.5 border-t border-border/40 scrollbar-none">
+        <div className="flex items-center gap-1 overflow-x-auto pt-2 pb-0.5 border-t border-border/40 scrollbar-none">
           {ALPHABET.map((letter) => {
             const isSelected = selectedLetter === letter
             return (
@@ -161,7 +161,7 @@ export function CelebrityGrid({
                 key={letter}
                 type="button"
                 onClick={() => setSelectedLetter(letter)}
-                className={`flex h-7 min-w-[28px] shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-bold transition ${
+                className={`flex h-6.5 min-w-[26px] sm:h-7 sm:min-w-[28px] shrink-0 items-center justify-center rounded-md px-1 text-xs font-bold transition ${
                   isSelected
                     ? 'bg-primary text-primary-foreground shadow-sm'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -175,7 +175,7 @@ export function CelebrityGrid({
       </div>
 
       {/* ── Results Info Bar ────────────────────────────────────────── */}
-      <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+      <div className="flex items-center justify-between px-0.5 text-xs text-muted-foreground">
         <p>
           Showing <span className="font-semibold text-foreground">{filteredCelebrities.length}</span>{' '}
           {filteredCelebrities.length === 1 ? 'celebrity' : 'celebrities'}
@@ -197,7 +197,7 @@ export function CelebrityGrid({
       {/* ── Grid of Celebrities ─────────────────────────────────────── */}
       {filteredCelebrities.length > 0 ? (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 sm:gap-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 sm:gap-3.5 md:gap-4">
             {renderedCelebrities.map((celebrity, idx) => (
               <CelebrityCard 
                 key={celebrity.id} 
@@ -212,7 +212,7 @@ export function CelebrityGrid({
           {hasMoreCelebrities && (
             <div
               ref={sentinelRef}
-              className="my-8 flex flex-col items-center justify-center gap-2 py-4"
+              className="my-4 sm:my-6 flex flex-col items-center justify-center gap-1.5 py-2"
             >
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <div className="size-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
