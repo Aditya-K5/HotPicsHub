@@ -160,6 +160,7 @@
     "app/api/pornpics/gallery/route.ts",
     "app/api/pornpics/image-proxy/route.ts",
     "app/api/pornpics/pornstar/route.ts",
+    "app/api/pornpics/pornstars/route.ts",
     "app/api/pornpics/route.ts",
     "app/api/pornpics/search/route.ts",
     "app/api/recommendations/route.ts",

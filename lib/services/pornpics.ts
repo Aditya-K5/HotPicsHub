@@ -78,6 +78,16 @@ export interface PornpicsChannel {
   galleries: PornpicsSearchItem[];
 }
 
+export interface PornpicsDirectoryPornstar {
+  id: string;
+  name: string;
+  slug: string;
+  url: string;
+  image: string;
+  galleryCount: number;
+  country?: string;
+}
+
 const ROTATING_USER_AGENTS = [
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
@@ -541,4 +551,68 @@ export async function getPornpicsChannel(
     galleryCount: galleries.length,
     galleries,
   };
+}
+
+/**
+ * Fetches the popular pornstars directory from https://www.pornpics.com/pornstars/
+ */
+export async function getPornpicsPornstarsList(
+  page = 1
+): Promise<{ pornstars: PornpicsDirectoryPornstar[]; hasMore: boolean }> {
+  const targetUrl =
+    page > 1 ? `https://www.pornpics.com/pornstars/${page}/` : 'https://www.pornpics.com/pornstars/';
+  const cacheKey = `pornstars:list:${page}`;
+
+  const cached = memoryCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
+
+  const html = await fetchPornpicsText(targetUrl);
+  const items: PornpicsDirectoryPornstar[] = [];
+  const itemRegex =
+    /<li[^>]*class=['"][^'"]*thumbwook[^'"]*['"][^>]*data-mid=['"](\d+)['"][^>]*>([\s\S]*?)<\/li>/gi;
+  let match: RegExpExecArray | null;
+
+  while ((match = itemRegex.exec(html)) !== null) {
+    const mid = match[1];
+    const block = match[2];
+
+    const hrefMatch = block.match(/href=['"]\/pornstars\/([^'"]+?)\/?['"]/i);
+    const slug = hrefMatch ? hrefMatch[1].replace(/^\/|\/$/g, '') : '';
+
+    const nameMatch =
+      block.match(/<span[^>]*class=['"]m-name['"][^>]*>([\s\S]*?)<\/span>/i) ||
+      block.match(/title=['"]([^'"]+)['"]/i);
+    const name = nameMatch
+      ? nameMatch[1].replace(/&amp;/g, '&').replace(/&#039;/g, "'").trim()
+      : slug;
+
+    const countMatch = block.match(/<span[^>]*class=['"]g-count['"][^>]*>[\s\S]*?([0-9,]+)\s*<\/span>/i);
+    const galleryCount = countMatch ? parseInt(countMatch[1].replace(/,/g, ''), 10) : 0;
+
+    const imgMatch =
+      block.match(/data-src=['"]([^'"]+)['"]/i) || block.match(/src=['"]([^'"]+)['"]/i);
+    const image = imgMatch ? imgMatch[1] : '';
+
+    const flagMatch = block.match(/class=['"][^'"]*flag-icon-([a-z]{2})['"]/i);
+    const country = flagMatch ? flagMatch[1].toUpperCase() : '';
+
+    items.push({
+      id: mid,
+      name,
+      slug,
+      url: `https://www.pornpics.com/pornstars/${slug}/`,
+      image,
+      galleryCount,
+      country,
+    });
+  }
+
+  const hasMore = items.length >= 30;
+  const result = { pornstars: items, hasMore };
+
+  // Cache for 15 minutes
+  memoryCache.set(cacheKey, { data: result, expiresAt: Date.now() + 15 * 60 * 1000 });
+  return result;
 }

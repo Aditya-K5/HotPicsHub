@@ -1,4 +1,4 @@
-<!-- TokenCap v1.6 Savings: baseline 642,106 tok → actual 27,137 tok (95.8% saved) -->
+<!-- TokenCap v1.6 Savings: baseline 644,395 tok → actual 33,094 tok (94.9% saved) -->
 # AI ENTRY POINT
 
 This repository has been indexed by TokenCap.
@@ -21,12 +21,12 @@ Do not rediscover the repository from scratch.
 
 | Field | Value |
 | --- | --- |
-| Generated | 2026-10-29T20:42:34.625Z |
+| Generated | 2026-10-29T21:02:09.720Z |
 | Workspace | c:\Users\ap106\Downloads\V0-fixed |
 | Profile | balanced |
-| Selected files | 26 |
-| Source bytes | 219999 |
-| Estimated source tokens | 50844 |
+| Selected files | 35 |
+| Source bytes | 219972 |
+| Estimated source tokens | 52200 |
 
 ## Read First
 
@@ -41,13 +41,13 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 | Field | Value |
 | --- | --- |
-| Read order | app/(public)/creator/[slug]/page.tsx > app/api/admin/pornpics/import-channel/route.ts > components/creator-form.tsx > components/creator-management.tsx > components/sidebar.tsx |
-| Primary anchors | app/(public)/creator/[slug]/page.tsx, app/api/admin/pornpics/import-channel/route.ts, components/creator-form.tsx |
-| Changed files | 16 |
+| Read order | lib/services/pornpics.ts > components/admin-images.tsx > components/admin-pornpics-import-page.tsx > .context/decisions/README.md > .tokencap/agent/START_HERE.md |
+| Primary anchors | lib/services/pornpics.ts, components/admin-images.tsx, components/admin-pornpics-import-page.tsx |
+| Changed files | 5 |
 | TODO notes | 0 |
-| File budget used | 29% |
+| File budget used | 39% |
 | Source budget used | 100% |
-| Token estimate | 50844 |
+| Token estimate | 52200 |
 | Contents mode | enabled |
 
 ## Handoff Guidelines
@@ -66,34 +66,23 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 Recent commits:
 ```text
+97e5f2d feat: add admin pornpics import page component
+7905ca9 chore: add TokenCap configuration and admin pornpics import features
 3b875f1 chore: initialize TokenCap agent configuration and project intelligence files
 40763ec feat: add public gallery views, admin import routes, and components
 eb0d785 feat(pornpics): add optional Cloudinary upload and CDN import mode
 9d870f2 The photo preview on /admin/pornpics has been upgraded with enlarged preview cards, true landscape/portrait aspect ratios, orientation badges, and a full-resolution inspector
 b912cd0 refactor: migrate image proxy to fetch with proxy dispatcher
 5da8813 Links have been completely removed from the IAFD import
-6f9dceb chore: refresh TokenCap project intelligence with updated risk metrics
-acb0de8 chore: refresh TokenCap project intelligence and build statistics
 ```
 
 Status:
 ```text
- D app/(public)/channel/[slug]/page.tsx
- D app/(public)/channels/[slug]/loading.tsx
- D app/(public)/channels/[slug]/page.tsx
- D app/(public)/channels/loading.tsx
- D app/(public)/channels/page.tsx
- M app/(public)/creator/[slug]/page.tsx
- M app/api/admin/pornpics/import-channel/route.ts
+ M components/admin-images.tsx
  M components/admin-pornpics-import-page.tsx
- D components/channel-profile-view.tsx
- D components/channels-directory-view.tsx
- M components/creator-form.tsx
- M components/creator-management.tsx
- M components/sidebar.tsx
- M lib/data/gallery-queries.ts
- M lib/data/public-gallery.ts
+ M lib/services/pornpics.ts
  M tsconfig.tsbuildinfo
+?? app/api/pornpics/pornstars/
 ```
 
 ## Project Map
@@ -197,6 +186,7 @@ app/api/pornpics/
 app/api/pornpics/gallery/
 app/api/pornpics/image-proxy/
 app/api/pornpics/pornstar/
+app/api/pornpics/pornstars/
 app/api/pornpics/search/
 app/api/recommendations/
 app/api/search/
@@ -318,200 +308,163 @@ app/(public)/loading.tsx
 app/(public)/login/page.tsx
 app/(public)/models/[slug]/loading.tsx
 app/(public)/models/[slug]/page.tsx
-app/(public)/models/loading.tsx
-... 276 more entries omitted
+... 278 more entries omitted
 ```
 
 ## File Manifest
 
 | File | Bytes | Score | Why |
 | --- | ---: | ---: | --- |
-| app/(public)/creator/[slug]/page.tsx | 12773 | 119 | changed |
-| app/api/admin/pornpics/import-channel/route.ts | 12435 | 119 | changed |
-| components/creator-form.tsx | 15250 | 119 | changed |
-| components/creator-management.tsx | 12341 | 119 | changed |
-| components/sidebar.tsx | 15219 | 119 | changed |
-| lib/data/public-gallery.ts | 13826 | 119 | changed |
-| lib/data/gallery-queries.ts | 50802 | 116 | changed |
-| components/admin-pornpics-import-page.tsx | 63265 | 115 | changed |
+| lib/services/pornpics.ts | 18822 | 119 | changed |
+| components/admin-images.tsx | 52702 | 116 | changed |
+| components/admin-pornpics-import-page.tsx | 54598 | 116 | changed |
 | .context/decisions/README.md | 434 | 105 | project-metadata, high-signal-doc |
 | .tokencap/agent/START_HERE.md | 1242 | 105 | project-metadata, high-signal-doc |
 | next.config.mjs | 2181 | 70 | project-metadata |
 | package.json | 1311 | 70 | project-metadata |
 | tsconfig.json | 680 | 70 | project-metadata |
 | .context/architecture.md | 3051 | 35 | high-signal-doc |
-| .tokencap/agent/architecture.md | 1067 | 35 | high-signal-doc |
+| .tokencap/agent/architecture.md | 1072 | 35 | high-signal-doc |
 | .tokencap/constitution/architecture-laws.md | 1638 | 35 | high-signal-doc |
 | .vercel/README.txt | 520 | 35 | high-signal-doc |
 | scratch/test-curl-exec.ts | 1985 | 18 | test |
 | scratch/test-sequence.ts | 2862 | 18 | test |
+| scripts/test-all-scrolling.ts | 8366 | 18 | test |
 | scripts/test-alt-text.ts | 5766 | 18 | test |
+| scripts/test-pinch-zoom.ts | 9157 | 18 | test |
+| scripts/test-tools/check-users.ts | 2472 | 18 | test |
+| scripts/test-tools/feed-merge-test.mjs | 7080 | 18 | test |
+| scripts/test-tools/guest-recommendation-test.mjs | 5375 | 18 | test |
+| scripts/test-tools/recommendation-sql-test.mjs | 2110 | 18 | test |
+| scripts/test-tools/recommendation-test.mjs | 5358 | 18 | test |
 | scripts/test-tools/search-logic-test.mjs | 0 | 18 | test |
-| .agents/rules/context-curation.md | 1021 | 0 | context |
+| test/admin-invalidation-wiring.test.ts | 4462 | 18 | test |
+| test/auth-flow.test.ts | 1434 | 18 | test |
+| test/cache-invalidation.test.ts | 3318 | 18 | test |
+| test/cache-keys.test.ts | 4865 | 18 | test |
+| test/cache-policy.test.ts | 3491 | 18 | test |
+| test/cache-store.test.ts | 8091 | 18 | test |
+| test/comment-actions.test.ts | 3168 | 18 | test |
+| test/leaderboard.test.ts | 1956 | 18 | test |
 | .cursor/mcp.json | 220 | 0 | context |
+| .vercel/project.json | 120 | 0 | context |
 | public/3e25a933780c41c1b84ffa40e20ff6f2.txt | 32 | 0 | context |
 | public/45243ed2d3724744a0417a0c31bd4f04.txt | 33 | 0 | context |
-| test-results/.last-run.json | 45 | 0 | context |
 
 ## Changed Files
 
--  D app/(public)/channel/[slug]/page.tsx
--  D app/(public)/channels/[slug]/loading.tsx
--  D app/(public)/channels/[slug]/page.tsx
--  D app/(public)/channels/loading.tsx
--  D app/(public)/channels/page.tsx
--  M app/(public)/creator/[slug]/page.tsx
--  M app/api/admin/pornpics/import-channel/route.ts
+-  M components/admin-images.tsx
 -  M components/admin-pornpics-import-page.tsx
--  D components/channel-profile-view.tsx
--  D components/channels-directory-view.tsx
--  M components/creator-form.tsx
--  M components/creator-management.tsx
--  M components/sidebar.tsx
--  M lib/data/gallery-queries.ts
--  M lib/data/public-gallery.ts
+-  M lib/services/pornpics.ts
 -  M tsconfig.tsbuildinfo
+- ?? app/api/pornpics/pornstars/
 
 ## Git Diff Snippets
 
 ### Unstaged Changes Diff
 
 ```diff
-// … lines 1–55
-diff --git a/app/(public)/channel/[slug]/page.tsx b/app/(public)/channel/[slug]/page.tsx
-deleted file mode 100644
-index dcf7f1b..0000000
---- a/app/(public)/channel/[slug]/page.tsx
-+++ /dev/null
-@@ -1,8 +0,0 @@
--import { redirect } from 'next/navigation'
--
--type Props = { params: Promise<{ slug: string }> }
--
--export default async function ChannelRedirect({ params }: Props) {
--  const { slug } = await params
--  redirect(`/channels/${slug}`)
--}
-diff --git a/app/(public)/channels/[slug]/loading.tsx b/app/(public)/channels/[slug]/loading.tsx
-deleted file mode 100644
-index fc52eae..0000000
---- a/app/(public)/channels/[slug]/loading.tsx
-+++ /dev/null
-@@ -1,12 +0,0 @@
--import { AppShellSkeleton, PageHeaderSkeleton, ImageGridSkeleton } from '@/components/image-skeleton'
--
--export default function ChannelDetailLoading() {
--  return (
--    <AppShellSkeleton>
--      <main className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-6 sm:py-3.5 md:px-8 md:py-4">
--        <PageHeaderSkeleton />
--        <ImageGridSkeleton count={16} />
--      </main>
--    </AppShellSkeleton>
--  )
--}
-diff --git a/app/(public)/channels/[slug]/page.tsx b/app/(public)/channels/[slug]/page.tsx
-deleted file mode 100644
-index 953140d..0000000
---- a/app/(public)/channels/[slug]/page.tsx
-+++ /dev/null
-@@ -1,222 +0,0 @@
--import { createClient } from '@/lib/supabase/server'
--import { notFound, redirect } from 'next/navigation'
--import { ExploreApp } from '@/components/explore-app'
--import { isUserAdmin } from '@/lib/auth-admin'
--import {
--  getCreatorDetail,
--  getGalleryImages,
--  getCategoryList,
--  getChannelsWithCounts,
--  getChannelFeaturedModels,
--  mapToGalleryImage,
--} from '@/lib/data/public-gallery'
--import { isChannelCreator } from '@/lib/data/gallery-queries'
--import type { Metadata } from 'next'
--import { JsonLd } from '@/components/seo/json-ld'
--import { parseDescription } from '@/lib/utils/parse-profile-description'
--import { ChannelProfileView } from '@/components/channel-profile-view'
-// … lines 268–273
--
--export default function ChannelsLoading() {
--  return (
--    <AppShellSkeleton>
--      <main className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-6 sm:py-3.5 md:px-8 md:py-4">
--        <PageHeaderSkeleton />
-// … lines 466–471
-+++ b/components/admin-pornpics-import-page.tsx
-@@ -68,6 +68,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
-   const [loadingMore, setLoadingMore] = useState(false);
-   const [selectedGallery, setSelectedGallery] = useState<any | null>(null);
-   const [galleryDetailsLoading, setGalleryDetailsLoading] = useState(false);
-+  const [loadingGalleryTitle, setLoadingGalleryTitle] = useState<string>('');
-// … lines 513–518
+// … lines 1–17
+diff --git a/components/admin-images.tsx b/components/admin-images.tsx
+index eeac901..78f7fa6 100644
+--- a/components/admin-images.tsx
++++ b/components/admin-images.tsx
+@@ -1,6 +1,6 @@
+ 'use client'
  
--  const handleInspectGallery = async (galleryUrl: string) => {
-+  const handleInspectGallery = async (galleryUrl: string, title?: string) => {
-+    setLoadingGalleryTitle(title || '');
+-import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Sparkles, Video, Grid3x3, Search, ArrowUpDown, Filter, ExternalLink, ShieldCheck, ShieldAlert } from 'lucide-react'
++import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Sparkles, Video, Grid3x3, Search, ArrowUpDown, Filter, ExternalLink, ShieldCheck, ShieldAlert, LayoutGrid, Grid2X2, Square } from 'lucide-react'
+ import { useState, useEffect, useMemo } from 'react'
+ import { Toaster, toast } from 'sonner'
+ import {
+@@ -118,6 +118,33 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
+   const [filterStatus, setFilterStatus] = useState<'all' | 'published' | 'taken_down'>('all')
+   const [filterSpecificUploaderId, setFilterSpecificUploaderId] = useState<string | null>(null)
+ 
++  // View mode & grid density state
+// … lines 29–41
++
++  const handleViewModeChange = (mode: 'cards' | 'grid') => {
++    setViewMode(mode)
++    try {
++      localStorage.setItem('hph_admin_images_view', mode)
++    } catch {}
++  }
++
++  const handleGridDensityChange = (density: 'compact' | 'normal' | 'large') => {
++    setGridDensity(density)
++    try {
++      localStorage.setItem('hph_admin_images_grid_density', density)
++    } catch {}
+// … lines 46–51
+   const [editTitle, setEditTitle] = useState('')
+@@ -612,13 +639,231 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
+               </button>
+             )}
+ 
+-            <span className="text-xs text-muted-foreground sm:ml-auto">
+// … lines 282–287
+               <div>
+@@ -775,6 +1020,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
+             </div>
+           )}
+         </div>
++        )}
+// … lines 304–309
+ import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav';
+@@ -71,6 +74,15 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
+   const [searchSelectedPhotoIds, setSearchSelectedPhotoIds] = useState<Set<string>>(new Set());
+   const [searchImporting, setSearchImporting] = useState(false);
+ 
++  // --- PORNSTARS DIRECTORY STATE (https://www.pornpics.com/pornstars/) ---
+// … lines 320–325
+ 
+@@ -246,9 +258,14 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
+   ) => {
+     if (e) e.preventDefault();
+     const query = (overrideQuery ?? searchQuery).trim();
+-    if (!query) return;
+// … lines 336–346
+     setHasMoreSearch(true);
+@@ -307,15 +324,55 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
+     }
+   };
+ 
+-  // Auto-browse initial galleries when search tab is first viewed
++  const loadPornstars = async (page = 1) => {
++    if (page === 1) {
++      setPornstarsLoading(true);
++    } else {
++      setLoadingMorePornstars(true);
+// … lines 381–399
+ 
++  const handleSelectPornstar = (star: any) => {
++    setSelectedPornstarName(star.name);
++    setSearchQuery(star.name);
++    setBrowseView('galleries');
++    handleSearch(undefined, star.name, 60);
++  };
++
++  const handleBackToPornstars = () => {
++    setBrowseView('pornstars');
++    setSearchQuery('');
++    setSelectedPornstarName('');
++  };
++
+   const handleInspectGallery = async (galleryUrl: string, title?: string) => {
+     setLoadingGalleryTitle(title || '');
      setGalleryDetailsLoading(true);
-     setSelectedGallery(null);
-// … lines 536–541
-                           <img
-@@ -1211,12 +1242,11 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
-                       </p>
-                     </div>
-                     <Link
--                      href={`/channels/${channelPreview.slug}`}
-// … lines 686–691
--  useEffect(() => {
--    function handleClickOutside(e: MouseEvent) {
--      if (sortDropdownRef.current && !sortDropdownRef.current.contains(e.target as Node)) {
--        setSortOpen(false)
--      }
--    }
-// … lines 1528–1533
-   const [removeThumbnail, setRemoveThumbnail] = useState(false)
-@@ -111,19 +107,12 @@ export function CreatorForm({ initial, onClose, onSaved }: CreatorFormProps) {
-     setError('')
- 
-     try {
--      let finalSeoDesc = seoDescription.trim()
-// … lines 1631–1636
- 
-@@ -233,15 +233,6 @@ export function Sidebar({
-           onClick={(e) => handleItemClick(e)}
-         />
- 
--        <NavItem
-// … lines 1682–1687
- 
- export interface CreatorDetailItem {
-@@ -730,7 +720,7 @@ export async function fetchCreatorsWithCounts(): Promise<CreatorListItem[]> {
- 
-   const { data: imageRows } = await supabase
-     .from('images')
-// … lines 1725–1730
--
--export async function fetchPureCreatorsWithCounts(): Promise<CreatorListItem[]> {
--  const all = await fetchCreatorsWithCounts()
--  return all.filter((c) => !isChannelCreator(c))
--}
--
-// … lines 1789–1794
-+++ b/lib/data/public-gallery.ts
-@@ -84,16 +84,7 @@ export function getCreatorsWithCounts(): Promise<queries.CreatorListItem[]> {
-   return getOrSetCache(
-     cacheKeys.creatorsList(),
-     CACHE_TTL.modelsList,
--    () => queries.fetchPureCreatorsWithCounts(),
-// … lines 1811–1816
- 
--export function getChannelFeaturedModels(creatorId: string): Promise<queries.ChannelFeaturedModel[]> {
--  return getOrSetCache(
--    `channel:featured-models:${creatorId}`,
--    CACHE_TTL.modelDetail,
--    () => queries.fetchChannelFeaturedModels(creatorId),
+@@ -801,10 +858,169 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
+                     </button>
+// … lines 786–791
++ */
++export async function getPornpicsPornstarsList(
++  page = 1
++): Promise<{ pornstars: PornpicsDirectoryPornstar[]; hasMore: boolean }> {
++  const targetUrl =
++    page > 1 ? `https://www.pornpics.com/pornstars/${page}/` : 'https://www.pornpics.com/pornstars/';
 
-_Not shown (ask if needed): generateMetadata, ChannelDetailPage, ChannelsDirectoryPage, CreatorProfilePage, POST, AdminPornpicsImportPage, handleKeyDown, ChannelProfileViewProps, ChannelProfileView, ChannelsDirectoryViewProps, ChannelsDirectoryView, CreatorForm, CreatorManagement, MobileSidebarDrawer, CreatorListItem … and 8 more._
+_Not shown (ask if needed): AdminPornpicsImportPage, PornpicsChannel, PornpicsDirectoryPornstar, getPornpicsChannel._
 ```
 
 ## TODO / FIXME / HACK Notes
@@ -520,1851 +473,316 @@ No TODO/FIXME/HACK notes found in selected files.
 
 ## Selected File Context
 
-### app/(public)/creator/[slug]/page.tsx
+### lib/services/pornpics.ts
 
 | Field | Value |
 | --- | --- |
-| Bytes | 12773 |
-| Score | 119 |
-| Why | changed |
-| Status | Full content |
-
-
-```tsx
-import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
-import { notFound } from 'next/navigation'
-import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
-import {
-  getCreatorDetail,
-  getGalleryImages,
-  getCategoryList,
-  getCreatorsWithCounts,
-  mapToGalleryImage,
-} from '@/lib/data/public-gallery'
-import type { Metadata } from 'next'
-import { CldImage } from '@/components/ui/cld-image'
-import { JsonLd } from '@/components/seo/json-ld'
-import { Breadcrumbs } from '@/components/seo/breadcrumbs'
-import { FAQSection, type FAQItem } from '@/components/seo/faq-section'
-import { VerifiedBadge } from '@/components/model-card'
-import { Video } from 'lucide-react'
-import { parseDescription } from '@/lib/utils/parse-profile-description'
-import { ProfileAboutCard } from '@/components/profile-about-card'
-import { CreatorSimilarNav } from '@/components/creator-similar-nav'
-
-export const revalidate = 3600
-
-type Props = { params: Promise<{ slug: string }> }
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const creator = await getCreatorDetail(slug)
-
-  if (!creator) {
-    return {
-      title: 'Creator Not Found',
-      robots: { index: false, follow: false },
-    }
-  }
-
-  const { stats, text } = parseDescription(creator.description || '')
-  let seoDescription =
-    text ||
-    `View all high-resolution nude photos, leaked sex pics, and verified galleries of ${creator.name} on HotPicsHub.`
-
-  if (Object.keys(stats).length > 0) {
-    const statsStr = Object.entries(stats)
-      .map(([k, v]) => `${k}: ${v}`)
-      .join(', ')
-    seoDescription = `${creator.name} content creator photos & bio (${statsStr}). ${seoDescription}`
-  }
-
-  const title = creator.seo_title || `${creator.name} - Leaked Photos & Sex Galleries`
-  const description = creator.seo_description || seoDescription.slice(0, 160)
-  const imageUrl = creator.thumbnail_url || '/og-image.png'
-
-  const lastUploaded = creator.last_uploaded_at || creator.created_at || undefined
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `https://www.hotpicshub.online/creator/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      type: 'profile',
-      url: `https://www.hotpicshub.online/creator/${slug}`,
-      ...(lastUploaded ? { modifiedTime: lastUploaded } : {}),
-      images: [
-        {
-          url: imageUrl,
-          alt: `${creator.name} Leaked Photos | HotPicsHub`,
-        },
-      ],
-    },
-    other: {
-      ...(lastUploaded
-        ? { 'article:modified_time': lastUploaded, 'og:updated_time': lastUploaded }
-        : {}),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [imageUrl],
-    },
-  }
-}
-
-export default async function CreatorProfilePage({ params }: Props) {
-  const { slug } = await params
-  const supabase = await createClient()
-
-  // Parallel fetches: user auth, categories, creator details, and all creators from cache
-  const [
-    { data: userResp },
-    categories,
-    creator,
-    allCreators,
-  ] = await Promise.all([
-    supabase.auth.getUser(),
-    getCategoryList(),
-    getCreatorDetail(slug),
-    getCreatorsWithCounts(),
-  ])
-
-  if (!creator) notFound()
-
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
-  const { stats, text } = parseDescription(creator.description || '')
-
-  // Load published images for this creator from cache
-  const images = await getGalleryImages({ creatorId: creator.id, creatorSlug: slug })
-
-  // Pre-load the user's existing favorites for this creator's images
-  let initialFavorites: string[] = []
-  if (user) {
-    const imageIds = images.map((img) => img.id)
-    if (imageIds.length > 0) {
-      const { data: favData } = await supabase
-        .from('favorites')
-        .select('image_id')
-        .eq('user_id', user.id)
-        .in('image_id', imageIds)
-      initialFavorites = (favData || []).map((f) => f.image_id)
-    }
-  }
-
-  const formattedImages = images.map(mapToGalleryImage)
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'ProfilePage',
-        '@id': `https://www.hotpicshub.online/creator/${slug}#webpage`,
-        url: `https://www.hotpicshub.online/creator/${slug}`,
-        name: `${creator.name} Leaked Photos | HotPicsHub`,
-        description:
-          text ||
-          `View all high-resolution nude photos and leaked sex pics of ${creator.name} on HotPicsHub.`,
-        dateModified: creator.last_uploaded_at || creator.created_at || undefined,
-        datePublished: creator.created_at || undefined,
-        mainEntity: {
-          '@type': 'Person',
-          name: creator.name,
-          jobTitle: 'Content Creator',
-          image: creator.thumbnail_url || 'https://www.hotpicshub.online/og-image.png',
-          description: text || undefined,
-          additionalProperty: Object.entries(stats).map(([k, v]) => ({
-            '@type': 'PropertyValue',
-            name: k,
-            value: v,
-          })),
-        },
-        breadcrumb: {
-          '@id': `https://www.hotpicshub.online/creator/${slug}#breadcrumb`,
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `https://www.hotpicshub.online/creator/${slug}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: 'https://www.hotpicshub.online/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Creators',
-            item: 'https://www.hotpicshub.online/creator',
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: creator.name,
-            item: `https://www.hotpicshub.online/creator/${slug}`,
-          },
-        ],
-      },
-      {
-        '@type': 'ImageGallery',
-        '@id': `https://www.hotpicshub.online/creator/${slug}#gallery`,
-        name: creator.seo_title || `${creator.name} Content Creator Photo Gallery`,
-        url: `https://www.hotpicshub.online/creator/${slug}`,
-        dateModified: creator.last_uploaded_at || creator.created_at || undefined,
-        datePublished: creator.created_at || undefined,
-        image: formattedImages.slice(0, 20).map((img) => ({
-          '@type': 'ImageObject',
-          name: img.title || `${creator.name} photo`,
-          contentUrl: img.src,
-          caption: img.title || `${creator.name} photo`,
-          uploadDate: (img as any).created_at || undefined,
-          datePublished: (img as any).created_at || undefined,
-        })),
-      },
-    ],
-  }
-
-  const relatedCreators = (allCreators || []).filter((c) => c.slug !== slug).slice(0, 20)
-
-  const creatorHeader = (
-    <header className="border-b border-border/60 bg-background">
-      <div className="mx-auto max-w-[1500px] px-4 py-3 md:py-3.5 md:px-8">
-        <Breadcrumbs
-          items={[
-            { name: 'Home', href: '/' },
-            { name: 'Creators', href: '/creator' },
-            { name: creator.name },
-          ]}
-          className="mb-1.5"
-        />
-
-        <div className="mt-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-6">
-          <div className="flex items-center gap-4 sm:gap-5 shrink-0">
-            {/* Thumbnail */}
-            <div
-              className="relative shrink-0 overflow-hidden rounded-xl border border-border bg-muted"
-              style={{ width: 80, height: 80 }}
-            >
-              {creator.thumbnail_url ? (
-                <CldImage
-                  src={creator.thumbnail_url}
-                  alt={`${creator.name} profile photo`}
-                  fill
-                  sizes="80px"
-                  className="object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center">
-                  <span className="text-2xl text-muted-foreground/40">👤</span>
-                </div>
-              )}
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-                  {creator.name}
-                </h1>
-                <VerifiedBadge className="size-5 sm:size-6" />
-                <span className="inline-flex items-center gap-1 rounded-md bg-pink-500/20 px-2 py-0.5 text-xs text-pink-300 border border-pink-500/30 font-medium">
-                  <Video className="size-3 text-pink-400" />
-                  Creator
-                </span>
-              </div>
-              <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
-                <span>
-                  {formattedImages.length}{' '}
-                  {formattedImages.length === 1 ? 'image' : 'images'}
-                </span>
-                {creator.last_uploaded_at && (
-                  <>
-                    <span className="text-border">•</span>
-                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground/90">
-                      <span>Updated</span>
-                      <time dateTime={creator.last_uploaded_at}>
-                        {new Intl.DateTimeFormat('en-US', {
-                          month: 'short',
-                          day: 'numeric',
-                          year: 'numeric',
-                        }).format(new Date(creator.last_uploaded_at))}
-                      </time>
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* About & Stats Box */}
-          <ProfileAboutCard name={creator.name} stats={stats} text={text} />
-        </div>
-
-        {/* Creator Similar Carousel Nav */}
-        <CreatorSimilarNav creators={relatedCreators} />
-      </div>
-    </header>
-  )
-
-  const creatorCategories = Array.from(
-    new Map(
-      formattedImages
-        .filter((img) => img.category && img.category_slug)
-        .map((img) => [img.category_slug, { name: img.category, slug: img.category_slug! }])
-    ).values()
-  )
-
-  const creatorFaqItems: FAQItem[] = [
-    {
-      question: `How many nude photos of ${creator.name} are on HotPicsHub?`,
-      answer: `HotPicsHub currently features ${formattedImages.length} high-resolution photos and galleries of ${creator.name}, with new sets added regularly.`,
-    },
-    {
-      question: `Are ${creator.name}'s pictures free to view and download?`,
-      answer: `Yes, all ${creator.name} photos are completely free to view in full resolution and download without an account or subscription.`,
-    },
-    ...(Object.keys(stats).length > 0
-      ? [
-          {
-            question: `What are ${creator.name}'s bio details?`,
-            answer: `${creator.name}'s recorded details: ${Object.entries(stats)
-              .map(([k, v]) => `${k}: ${v}`)
-              .join(', ')}.`,
-          },
-        ]
-      : []),
-    {
-      question: `What categories does ${creator.name} appear in?`,
-      answer:
-        creatorCategories.length > 0
-          ? `${creator.name} is featured across multiple categories including ${creatorCategories
-              .map((c) => c.name)
-              .join(', ')}.`
-          : `${creator.name} is featured in our verified creator galleries on HotPicsHub.`,
-    },
-  ]
-
-  const creatorFooter = (
-    <div className="mt-8">
-      {creatorCategories.length > 0 && (
-        <section className="mb-6 rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-            Browse {creator.name} by Category
-          </h2>
-          <div className="flex flex-wrap items-center gap-2">
-            {creatorCategories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/categories/${cat.slug}`}
-                className="rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs font-medium text-foreground hover:bg-muted hover:border-foreground/30 transition"
-              >
-                {cat.name} Pics
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-      <FAQSection
-        items={creatorFaqItems}
-        title={`${creator.name} — Frequently Asked Questions`}
-      />
-    </div>
-  )
-
-  return (
-    <>
-      <JsonLd data={jsonLd} />
-      <ExploreApp
-        initialImages={formattedImages}
-        initialFavorites={initialFavorites}
-        initialCategories={categories || []}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
-        headerContent={creatorHeader}
-        footerContent={creatorFooter}
-      />
-    </>
-  )
-}
-```
-
-### app/api/admin/pornpics/import-channel/route.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 12435 |
-| Score | 119 |
-| Why | changed |
-| Status | Full content |
-
-
-```ts
-import { NextResponse } from 'next/server';
-import { getAdminUser } from '@/lib/admin-guard';
-import { createAdminClient } from '@/lib/supabase/server';
-import { cloudinary } from '@/lib/cloudinary';
-import { getPornpicsChannel, getPornpicsGallery, downloadPornpicsImage, PornpicsGalleryImage } from '@/lib/services/pornpics';
-import { invalidateAfterImageChange, invalidateAfterCreatorChange, invalidateAfterModelChange } from '@/lib/cache/invalidate';
-
-export const dynamic = 'force-dynamic';
-export const maxDuration = 60; // Allow 60s timeout on serverless
-
-const CREATORS_FOLDER = process.env.CLOUDINARY_CREATORS_FOLDER || 'Creators/Thumbnails';
-const UPLOAD_FOLDER = (process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls') + '/Pornpics';
-
-/**
- * POST /api/admin/pornpics/import-channel
- *
- * Imports an entire Pornpics channel/studio:
- * 1. Creates or matches the Creator in the database.
- * 2. Fetches channel galleries and imports photos into the library.
- * 3. Supports direct CDN mode (instant, no Cloudinary) or Cloudinary mode.
- */
-export async function POST(request: Request) {
-  try {
-    const user = await getAdminUser();
-    if (!user) {
-      const hasAdminEnv = !!process.env.ADMIN_USER_ID;
-      return NextResponse.json(
-        {
-          error: hasAdminEnv
-            ? 'Unauthorized: Admin access required. Please sign in with an admin account.'
-            : 'Unauthorized: ADMIN_USER_ID is not configured in environment variables on this deployment.',
-        },
-        { status: 401 }
-      );
-    }
-
-    const body = await request.json();
-    const {
-      channelUrl,
-      maxGalleries = 3,
-      photosPerGallery = 5,
-      categoryId,
-      createCreator = true,
-      uploadToCloudinary = false,
-    } = body;
-
-    if (uploadToCloudinary) {
-      if (
-        !process.env.CLOUDINARY_CLOUD_NAME ||
-        !process.env.CLOUDINARY_API_KEY ||
-        !process.env.CLOUDINARY_API_SECRET
-      ) {
-        return NextResponse.json(
-          {
-            error:
-              'Cloudinary credentials are missing. Uncheck "Upload to Cloudinary" to import directly via CDN with zero dependencies.',
-          },
-          { status: 500 }
-        );
-      }
-    }
-
-    if (!channelUrl || typeof channelUrl !== 'string') {
-      return NextResponse.json({ error: 'channelUrl is required' }, { status: 400 });
-    }
-
-    const galleryLimit = Math.min(Math.max(Number(maxGalleries) || 3, 1), 10);
-    const photoLimit = Math.min(Math.max(Number(photosPerGallery) || 5, 1), 20);
-
-    // 1. Fetch channel metadata and gallery listings
-    const channel = await getPornpicsChannel(channelUrl, { limit: galleryLimit });
-    if (!channel || channel.galleries.length === 0) {
-      return NextResponse.json(
-        { error: `No galleries found for channel "${channel?.name || channelUrl}"` },
-        { status: 404 }
-      );
-    }
-
-    const supabaseAdmin = await createAdminClient();
-
-    // 2. Find or Create Creator in Database
-    let creatorId: string | null = null;
-    let creatorSlug: string = channel.slug;
-
-    const { data: existingCreator } = await supabaseAdmin
-      .from('creators')
-      .select('id, name, slug')
-      .or(`slug.eq.${channel.slug},name.ilike.%${channel.name}%`)
-      .maybeSingle();
-
-    if (existingCreator?.id) {
-      creatorId = existingCreator.id;
-      creatorSlug = existingCreator.slug;
-    } else if (createCreator) {
-      let uploadedLogoUrl: string | null = channel.logoUrl || null;
-
-      if (uploadToCloudinary && channel.logoUrl) {
-        try {
-          const logoUpload = await cloudinary.uploader.upload(channel.logoUrl, {
-            folder: CREATORS_FOLDER,
-            resource_type: 'image',
-          });
-          uploadedLogoUrl = logoUpload.secure_url;
-        } catch {
-          try {
-            const logoBuffer = await downloadPornpicsImage(channel.logoUrl);
-            const dataUri = `data:image/png;base64,${logoBuffer.toString('base64')}`;
-            const uploadRes = await cloudinary.uploader.upload(dataUri, {
-              folder: CREATORS_FOLDER,
-              resource_type: 'image',
-            });
-            uploadedLogoUrl = uploadRes.secure_url;
-          } catch (logoErr) {
-            console.warn('[Channel Import] Logo upload failed, continuing with direct URL:', logoErr);
-          }
-        }
-      }
-
-      const { data: newCreator, error: createError } = await supabaseAdmin
-        .from('creators')
-        .insert({
-          name: channel.name,
-          slug: channel.slug,
-          description: channel.description || `Official channel for ${channel.name}`,
-          thumbnail_url: uploadedLogoUrl,
-          seo_title: `${channel.name} Photos & Galleries`,
-          seo_description: `Browse latest high resolution photos from ${channel.name}`,
-        })
-        .select('id, name, slug')
-        .single();
-
-      if (createError) {
-        console.error('[Channel Import] Failed to create creator:', createError);
-      } else if (newCreator?.id) {
-        creatorId = newCreator.id;
-        creatorSlug = newCreator.slug;
-        await invalidateAfterCreatorChange([creatorSlug]).catch(() => {});
-      }
-    }
-
-    // 3. Import Galleries
-    const galleriesToProcess = channel.galleries.slice(0, galleryLimit);
-    const importedGalleriesReport: Array<{
-      title: string;
-      photosImported: number;
-    }> = [];
-    let totalPhotosImported = 0;
-
-    for (const galItem of galleriesToProcess) {
-      try {
-        const fullGallery = await getPornpicsGallery(galItem.galleryUrl);
-        if (!fullGallery || fullGallery.images.length === 0) continue;
-
-        // Auto-match or create model if available
-        let resolvedModelId: string | null = null;
-        if (fullGallery.models.length > 0) {
-          const m = fullGallery.models[0];
-          const cleanModelSlug = m.slug || m.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-          const { data: matchedModel } = await supabaseAdmin
-            .from('models')
-            .select('id')
-            .or(`slug.eq.${cleanModelSlug},name.ilike.%${m.name}%`)
-            .maybeSingle();
-
-          if (matchedModel?.id) {
-            resolvedModelId = matchedModel.id;
-          } else {
-            // Auto-create model in models table so that the channel's photos link to this pornstar!
-            const previewThumb = fullGallery.images[0]?.highResUrl || null;
-            const { data: newModel } = await supabaseAdmin
-              .from('models')
-              .insert({
-                name: m.name,
-                slug: cleanModelSlug,
-                thumbnail_url: previewThumb,
-                description: `Verified gallery for pornstar ${m.name}.`,
-              })
-              .select('id')
-              .maybeSingle();
-
-            if (newModel?.id) {
-              resolvedModelId = newModel.id;
-              await invalidateAfterModelChange([cleanModelSlug]).catch(() => {});
-            }
-          }
-        }
-
-        // Resolve tags for this gallery
-        const tagNames = [
-          ...fullGallery.tags.map((t) => t.name),
-          ...fullGallery.categories.map((c) => c.name),
-        ];
-        const uniqueTagNames = Array.from(new Set(tagNames.map((t) => t.trim().toLowerCase()).filter(Boolean)));
-        const tagIds: string[] = [];
-
-        for (const tName of uniqueTagNames) {
-          const tSlug = tName.replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-          if (!tSlug) continue;
-
-          const { data: existingTag } = await supabaseAdmin
-            .from('tags')
-            .select('id')
-            .eq('slug', tSlug)
-            .maybeSingle();
-
-          if (existingTag?.id) {
-            tagIds.push(existingTag.id);
-          } else {
-            const { data: newTag } = await supabaseAdmin
-              .from('tags')
-              .insert({ name: tName, slug: tSlug })
-              .select('id')
-              .single();
-            if (newTag?.id) tagIds.push(newTag.id);
-          }
-        }
-
-        const photos = fullGallery.images.slice(0, photoLimit);
-        let gallerySuccessCount = 0;
-
-        const uploadChannelPhoto = async (photo: PornpicsGalleryImage, pIdx: number) => {
-          let finalImageUrl = photo.highResUrl;
-          let finalPublicId: string | null = null;
-          let imgWidth = photo.width || 1280;
-          let imgHeight = photo.height || 853;
-
-          if (uploadToCloudinary) {
-            let uploadResult: any = null;
-            try {
-              uploadResult = await cloudinary.uploader.upload(photo.highResUrl, {
-                folder: UPLOAD_FOLDER,
-                resource_type: 'image',
-              });
-            } catch {
-              try {
-                const imgBuffer = await downloadPornpicsImage(photo.highResUrl);
-                const dataUri = `data:image/jpeg;base64,${imgBuffer.toString('base64')}`;
-                uploadResult = await cloudinary.uploader.upload(dataUri, {
-                  folder: UPLOAD_FOLDER,
-                  resource_type: 'image',
-                });
-              } catch (err: any) {
-                console.error(`[Channel Import] Photo upload error:`, err?.message || err);
-                return false;
-              }
-            }
-
-            if (uploadResult?.secure_url) {
-              finalImageUrl = uploadResult.secure_url;
-              finalPublicId = uploadResult.public_id;
-              imgWidth = uploadResult.width;
-              imgHeight = uploadResult.height;
-            }
-          }
-
-          const photoTitle = `${fullGallery.title} - Photo ${pIdx + 1}`;
-          const { data: dbImage, error: imgError } = await supabaseAdmin
-            .from('images')
-            .insert({
-              title: photoTitle,
-              alt_text: photo.alt || photoTitle,
-              image_url: finalImageUrl,
-              cloudinary_public_id: finalPublicId,
-              width: imgWidth,
-              height: imgHeight,
-              category_id: categoryId || null,
-              model_id: resolvedModelId,
-              content_creator_id: creatorId,
-              creator_id: user.id,
-              is_published: true,
-            })
-            .select('id')
-            .single();
-
-          if (imgError) return false;
-
-          if (tagIds.length > 0) {
-            const tagRows = tagIds.map((tid) => ({
-              image_id: dbImage.id,
-              tag_id: tid,
-            }));
-            try {
-              await supabaseAdmin.from('image_tags').insert(tagRows);
-            } catch {
-              // Non-critical
-            }
-          }
-
-          return true;
-        };
-
-        if (!uploadToCloudinary) {
-          const results = await Promise.all(photos.map((p, pIdx) => uploadChannelPhoto(p, pIdx)));
-          for (const s of results) {
-            if (s) {
-              gallerySuccessCount++;
-              totalPhotosImported++;
-            }
-          }
-        } else {
-          const CONCURRENCY = 3;
-          for (let pIdx = 0; pIdx < photos.length; pIdx += CONCURRENCY) {
-            const batch = photos.slice(pIdx, pIdx + CONCURRENCY);
-            const results = await Promise.all(
-              batch.map((p, offset) => uploadChannelPhoto(p, pIdx + offset))
-            );
-            for (const s of results) {
-              if (s) {
-                gallerySuccessCount++;
-                totalPhotosImported++;
-              }
-            }
-          }
-        }
-
-        importedGalleriesReport.push({
-          title: fullGallery.title,
-          photosImported: gallerySuccessCount,
-        });
-      } catch (galErr) {
-        console.error(`[Channel Import] Error processing gallery:`, galErr);
-      }
-    }
-
-    // Invalidate overall image cache
-    try {
-      await invalidateAfterImageChange({
-        creatorSlugs: creatorSlug ? [creatorSlug] : [],
-        searchChanged: true,
-      });
-    } catch {}
-
-    return NextResponse.json({
-      success: true,
-      mode: uploadToCloudinary ? 'cloudinary' : 'direct-cdn',
-      channel: {
-        name: channel.name,
-        slug: channel.slug,
-        creatorId,
-      },
-      importedGalleriesCount: importedGalleriesReport.length,
-      totalPhotosImported,
-      galleries: importedGalleriesReport,
-    });
-  } catch (error: any) {
-    console.error('[/api/admin/pornpics/import-channel] Error:', error);
-    return NextResponse.json({ error: error.message || 'Channel import failed' }, { status: 500 });
-  }
-}
-```
-
-### components/creator-form.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 15250 |
+| Bytes | 18822 |
 | Score | 119 |
 | Why | changed |
 | Status | Truncated (budget limit) |
 
 **Structural Outline:**
-  - `fn generateSlug` (line 9)
-  - `interface CreatorFormProps` (line 30)
-  - `fn CreatorForm` (line 36)
-  - `fn onKey` (line 69)
-  - `fn handleFileChange` (line 83)
-  - `fn handleRemoveThumbnail` (line 93)
-  - `fn handleSubmit` (line 99)
-
-
-```tsx
-// … lines 1–51
-'use client'
-
-import { useState, useEffect, useRef } from 'react'
-import { X, UploadCloud, Loader2, Video, Trash2 } from 'lucide-react'
-import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
-import { offlineSaveCreator } from '@/lib/offline/actions'
-import { toast } from 'sonner'
-
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
-export type CreatorFormData = {
-  id?: string
-  name: string
-  slug: string
-  description: string
-  seo_title?: string | null
-  seo_description?: string | null
-  thumbnail_url?: string | null
-  thumbnail_public_id?: string | null
-}
-
-interface CreatorFormProps {
-  initial?: CreatorFormData
-  onClose: () => void
-  onSaved: (creator: CreatorFormData & { id: string; thumbnail_url: string | null }) => void
-}
-
-export function CreatorForm({ initial, onClose, onSaved }: CreatorFormProps) {
-  const isEdit = !!initial?.id
-  const [name, setName] = useState(initial?.name || '')
-  const [slug, setSlug] = useState(initial?.slug || '')
-  const [description, setDescription] = useState(initial?.description || DEFAULT_ABOUT_TEMPLATE)
-  const [seoTitle, setSeoTitle] = useState(initial?.seo_title || '')
-  const [seoDescription, setSeoDescription] = useState(initial?.seo_description || '')
-  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
-  const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
-  const [removeThumbnail, setRemoveThumbnail] = useState(false)
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState('')
-  const [slugEdited, setSlugEdited] = useState(isEdit)
-  const nameRef = useRef<HTMLInputElement>(null)
-
-  // Auto-generate slug from name if not manually edited
-// … lines 68–73
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !saving) onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-// … lines 82–87
-
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
-    if (!file.type.startsWith('image/')) { setError('Only image files allowed.'); return }
-    if (file.size > 10 * 1024 * 1024) { setError('Max 10MB file size.'); return }
-// … lines 92–103
-
-  function handleRemoveThumbnail() {
-    setThumbnailFile(null)
-    setThumbnailPreview(null)
-    setRemoveThumbnail(true)
-  }
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    const trimmedName = name.trim()
-    const trimmedSlug = slug.trim()
-    if (!trimmedName) { setError('Name is required.'); return }
-```
-
-### components/creator-management.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 12341 |
-| Score | 119 |
-| Why | changed |
-| Status | Full content |
-
-
-```tsx
-'use client'
-
-import { useState, useEffect } from 'react'
-import { offlineDeleteCreator } from '@/lib/offline/actions'
-import { cacheCreators, getCachedCreators } from '@/lib/offline/cache-store'
-import { EntitySyncBadge } from '@/components/offline-sync-indicator'
-import { Plus, Pencil, Trash2, Loader2, Search, Video, ExternalLink, User, Sparkles } from 'lucide-react'
-import { Toaster, toast } from 'sonner'
-import { Upload, Images, Tags, Layers, Grid3x3 } from 'lucide-react'
-import { CreatorForm, type CreatorFormData } from '@/components/creator-form'
-import Link from 'next/link'
-
-type Creator = CreatorFormData & {
-  id: string
-  thumbnail_url: string | null
-  image_count?: number
-  created_at?: string
-}
-
-import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
-
-export function CreatorManagement({ initialCreators = [] }: { initialCreators: Creator[] }) {
-  const [creators, setCreators] = useState<Creator[]>(initialCreators)
-  const [searchQuery, setSearchQuery] = useState('')
-  const [showForm, setShowForm] = useState(false)
-  const [editingCreator, setEditingCreator] = useState<Creator | null>(null)
-  const [deletingId, setDeletingId] = useState<string | null>(null)
-  const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string; imageCount: number } | null>(null)
-
-  useEffect(() => {
-    if (initialCreators && initialCreators.length > 0) {
-      cacheCreators(initialCreators)
-    } else {
-      getCachedCreators().then((cached: any[] | null) => {
-        if (cached && cached.length > 0) {
-          setCreators(cached)
-        }
-      })
-    }
-  }, [initialCreators])
-
-  const filtered = creators.filter(c =>
-    c.name.toLowerCase().includes(searchQuery.toLowerCase())
-  )
-
-  function openCreate() {
-    setEditingCreator(null)
-    setShowForm(true)
-  }
-
-  function openEdit(creator: Creator) {
-    setEditingCreator(creator)
-    setShowForm(true)
-  }
-
-  function handleSaved(saved: Creator & { id: string; thumbnail_url: string | null }) {
-    setCreators(prev => {
-      const exists = prev.some(c => c.id === saved.id)
-      if (exists) return prev.map(c => c.id === saved.id ? { ...c, ...saved } : c)
-      return [saved, ...prev]
-    })
-    setShowForm(false)
-    setEditingCreator(null)
-    toast.success(editingCreator ? `"${saved.name}" updated` : `"${saved.name}" created`)
-  }
-
-  async function handleDeleteClick(creator: Creator) {
-    setDeletingId(creator.id)
-    try {
-      const res = await offlineDeleteCreator(creator.id)
-      const data = res
-
-      if (data.requiresConfirm) {
-        setDeleteConfirm({ id: creator.id, name: creator.name, imageCount: data.imageCount || 0 })
-        return
-      }
-
-      if (res.error) {
-        toast.error(data.error || 'Failed to delete creator')
-        return
-      }
-
-      setCreators(prev => prev.filter(c => c.id !== creator.id))
-      toast.success(`"${creator.name}" deleted`)
-    } finally {
-      setDeletingId(null)
-    }
-  }
-
-  async function handleForceDelete() {
-    if (!deleteConfirm) return
-    const { id, name } = deleteConfirm
-    setDeleteConfirm(null)
-    setDeletingId(id)
-    try {
-      const res = await offlineDeleteCreator(id, true)
-      const data = res
-      if (res.error) { toast.error(data.error || 'Failed to delete creator'); return }
-      setCreators(prev => prev.filter(c => c.id !== id))
-      toast.success(`"${name}" deleted`)
-    } finally {
-      setDeletingId(null)
-    }
-  }
-
-  return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Toaster theme="dark" />
-      <AdminMobileNav />
-
-      <div className="flex min-h-screen w-full">
-        <AdminSidebar />
-
-        <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
-          <div className="max-w-7xl w-full mx-auto">
-          <div className="mb-8 flex items-center justify-between gap-4">
-            <div>
-              <h1 className="text-3xl font-semibold tracking-tight">Creators</h1>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Create and manage creators for your image gallery.
-              </p>
-            </div>
-            <button
-              onClick={openCreate}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/80"
-            >
-              <Plus className="size-4" />
-              New creator
-            </button>
-          </div>
-
-          {/* Search */}
-          <div className="mb-6 relative max-w-sm">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
-            <input
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search creators..."
-              className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition"
-            />
-          </div>
-
-          {/* Creators table */}
-          {filtered.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border py-16 text-center">
-              <Video className="mx-auto size-10 text-muted-foreground/40" />
-              <p className="mt-4 font-medium">
-                {searchQuery ? 'No creators match your search.' : 'No creators yet.'}
-              </p>
-              {!searchQuery && (
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Create your first creator profile to get started.
-                </p>
-              )}
-            </div>
-          ) : (
-            <div className="rounded-xl border border-border overflow-hidden">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border bg-muted/40">
-                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">Creator</th>
-                    <th className="px-4 py-3 text-left font-medium text-muted-foreground hidden sm:table-cell">Slug</th>
-                    <th className="px-4 py-3 text-right font-medium text-muted-foreground hidden md:table-cell">Images</th>
-                    <th className="px-4 py-3 text-right font-medium text-muted-foreground">Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.map((creator, i) => (
-                    <tr
-                      key={creator.id}
-                      className={`border-b border-border last:border-0 transition hover:bg-muted/20 ${i % 2 === 0 ? '' : 'bg-muted/10'}`}
-                    >
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-3">
-                          {creator.thumbnail_url ? (
-                            <img
-                              src={creator.thumbnail_url}
-                              alt={creator.name}
-                              className="size-10 rounded-lg object-cover shrink-0"
-                            />
-                          ) : (
-                            <span className="grid size-10 place-items-center rounded-lg bg-muted shrink-0">
-                              <Video className="size-5 text-muted-foreground" />
-                            </span>
-                          )}
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-1.5">
-                              <p className="font-medium truncate">{creator.name}</p>
-                              <EntitySyncBadge entityId={creator.id} />
-                              <Link
-                                href={`/creator/${creator.slug}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-muted-foreground hover:text-foreground"
-                                title="View public creator page"
-                              >
-                                <ExternalLink className="size-3" />
-                              </Link>
-                            </div>
-                            {creator.description && (
-                              <p className="text-xs text-muted-foreground truncate max-w-[220px]">{creator.description}</p>
-                            )}
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 font-mono text-xs text-muted-foreground hidden sm:table-cell">
-                        {creator.slug}
-                      </td>
-                      <td className="px-4 py-3 text-right text-muted-foreground hidden md:table-cell">
-                        {creator.image_count ?? 0}
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="flex items-center justify-end gap-2">
-                          <button
-                            onClick={() => openEdit(creator)}
-                            disabled={!!deletingId}
-                            aria-label={`Edit ${creator.name}`}
-                            className="grid size-8 place-items-center rounded-lg bg-muted transition hover:bg-accent disabled:opacity-50"
-                          >
-                            <Pencil className="size-4" />
-                          </button>
-                          <button
-                            onClick={() => handleDeleteClick(creator)}
-                            disabled={!!deletingId}
-                            aria-label={`Delete ${creator.name}`}
-                            className="grid size-8 place-items-center rounded-lg bg-destructive/10 text-destructive transition hover:bg-destructive/20 disabled:opacity-50"
-                          >
-                            {deletingId === creator.id
-                              ? <Loader2 className="size-4 animate-spin" />
-                              : <Trash2 className="size-4" />
-                            }
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-          </div>
-        </main>
-      </div>
-
-      {/* Create / Edit form modal */}
-      {showForm && (
-        <CreatorForm
-          initial={editingCreator ? {
-            id: editingCreator.id,
-            name: editingCreator.name,
-            slug: editingCreator.slug,
-            description: editingCreator.description || '',
-            thumbnail_url: editingCreator.thumbnail_url,
-          } : undefined}
-          onClose={() => { setShowForm(false); setEditingCreator(null) }}
-          onSaved={handleSaved}
-        />
-      )}
-
-      {/* Delete confirmation modal */}
-      {deleteConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setDeleteConfirm(null)} />
-          <div className="relative z-10 w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl">
-            <h2 className="text-lg font-semibold">Delete creator?</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              <strong>"{deleteConfirm.name}"</strong> has{' '}
-              <strong>{deleteConfirm.imageCount} image{deleteConfirm.imageCount !== 1 ? 's' : ''}</strong>{' '}
-              associated with it. Deleting this creator will disassociate those images (they will not be deleted).
-            </p>
-            <div className="mt-5 flex gap-2 justify-end">
-              <button
-                onClick={() => setDeleteConfirm(null)}
-                className="h-10 rounded-xl border border-input px-4 text-sm hover:bg-muted transition"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleForceDelete}
-                className="h-10 rounded-xl bg-destructive px-4 text-sm font-medium text-white hover:bg-destructive/80 transition"
-              >
-                Delete anyway
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
-```
-
-### components/sidebar.tsx
-
-| Field | Value |
-| --- | --- |
-| Bytes | 15219 |
-| Score | 119 |
-| Why | changed |
-| Status | Truncated (budget limit) |
-
-**Structural Outline:**
-  - `interface SidebarProps` (line 9)
-  - `fn NavItem` (line 25)
-  - `fn Sidebar` (line 105)
-  - `fn handleMouseEnter` (line 117)
-  - `fn handleMouseLeave` (line 125)
-  - `fn handleClickOutside` (line 138)
-  - `fn handleItemClick` (line 156)
-  - `fn MobileSidebarDrawer` (line 254)
-  - `fn onKey` (line 277)
-  - `fn HamburgerButton` (line 488)
-
-
-```tsx
-// … lines 1–13
-'use client'
-
-import { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
-import { Home, Grid3x3, User, Sparkles, Video, X, Menu, Shield, LogIn, UserPlus, Film, Trophy, MessageSquare } from 'lucide-react'
-
-export type SidebarCategory = { id: string; name: string; slug?: string }
-
-interface SidebarProps {
-  categories?: SidebarCategory[]
-  activePath?: string
-  isLoggedIn?: boolean
-  /** Controlled open state for mobile drawer (optional) */
-// … lines 24–29
-// ---------------------------------------------------------------------------
-function NavItem({
-  href,
-  icon: Icon,
-  label,
-  active,
-// … lines 104–109
-
-export function Sidebar({
-  categories = [],
-  activePath,
-  isLoggedIn,
-  isCollapsed = true,
-// … lines 116–129
-
-  const handleMouseEnter = () => {
-    if (leaveTimerRef.current) {
-      clearTimeout(leaveTimerRef.current)
-      leaveTimerRef.current = null
-    }
-    setIsHovered(true)
-  }
-
-  const handleMouseLeave = () => {
-    leaveTimerRef.current = setTimeout(() => {
-      setIsHovered(false)
-    }, 140)
-  }
-// … lines 137–142
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (asideRef.current && !asideRef.current.contains(e.target as Node)) {
-        setIsHovered(false)
-      }
-    }
-// … lines 155–160
-
-  const handleItemClick = (e: React.MouseEvent, originalOnClick?: (e: React.MouseEvent) => void) => {
-    setIsHovered(false)
-    originalOnClick?.(e)
-  }
-
-// … lines 253–258
-// ---------------------------------------------------------------------------
-export function MobileSidebarDrawer({
-  categories = [],
-  activePath,
-  isLoggedIn,
-  isAdmin,
-// … lines 276–281
-    if (!open) return
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-// … lines 487–492
-// ---------------------------------------------------------------------------
-export function HamburgerButton({
-  onClick,
-  className,
-}: {
-  onClick: () => void
-```
-
-### lib/data/public-gallery.ts
-
-| Field | Value |
-| --- | --- |
-| Bytes | 13826 |
-| Score | 119 |
-| Why | changed |
-| Status | Full content |
+  - `interface PornpicsSearchItem` (line 13)
+  - `interface PornpicsGalleryImage` (line 22)
+  - `interface PornpicsGallery` (line 31)
+  - `interface PornpicsPornstarProfile` (line 61)
+  - `interface PornpicsChannel` (line 71)
+  - `interface PornpicsDirectoryPornstar` (line 81)
+  - `fn waitForPoliteInterval` (line 104)
+  - `fn getProxyDispatcher` (line 113)
+  - `fn fetchPornpicsText` (line 136)
+  - `fn searchPornpics` (line 206)
+  - `fn fetchPromise` (line 228)
+  - `fn getPornpicsGallery` (line 266)
+  - `fn fetchPromise` (line 283)
+  - `fn getPornpicsPornstar` (line 418)
+  - `fn downloadPornpicsImage` (line 457)
+  - `fn getPornpicsChannel` (line 498)
+  - `fn getPornpicsPornstarsList` (line 559)
 
 
 ```ts
-import 'server-only'
-import { unstable_cache } from 'next/cache'
-
-import { getOrSetCache, getSearchVersion } from '@/lib/cache'
-import { cacheKeys, CACHE_TAG, type CacheKeyFilters } from '@/lib/cache/keys'
-import { CACHE_TTL } from '@/lib/cache/policy'
-import { normalizeSearchTerm } from '@/lib/normalize'
-import type { FormattedRecommendation } from '@/lib/recommendation/types'
-import type { RecommendationProfile } from '@/lib/recommendation/types'
-import type { GalleryImage } from '@/components/explore-app'
-import * as queries from '@/lib/data/gallery-queries'
-
-// ---------------------------------------------------------------------------
-// Redis-backed public reads (phases 10, 12, 21, 23).
-//
-// Supabase stays the source of truth; Redis only mirrors what it is asked for.
-// Every entry carries the tags needed to invalidate it from an admin mutation,
-// every entry has a TTL, and nothing user-specific is ever cached here.
-// ---------------------------------------------------------------------------
-
-// ---------------------------------------------------------------------------
-// Models (TTL: 10 minutes)
-// ---------------------------------------------------------------------------
-
-export function getModelsWithCounts(): Promise<queries.ModelListItem[]> {
-  return getOrSetCache(
-    cacheKeys.modelsList(),
-    CACHE_TTL.modelsList,
-    () => queries.fetchModelsWithCounts(),
-    { tags: [CACHE_TAG.models] }
-  )
-}
-
-export function getModelDetail(slug: string): Promise<queries.ModelDetailItem | null> {
-  return getOrSetCache(
-    cacheKeys.modelDetail(slug),
-    CACHE_TTL.modelDetail,
-    () => queries.fetchModelBySlug(slug),
-    { tags: [CACHE_TAG.models] }
-  )
-}
-
-export function getModelImagesPage(
-  slug: string,
-  modelId: string,
-  page: number,
-  limit: number
-): Promise<queries.PaginatedModelImages> {
-  return getOrSetCache(
-    cacheKeys.modelImages(slug, page, limit),
-    CACHE_TTL.imagesBrowse,
-    () => queries.fetchModelImagesPage(modelId, page, limit),
-    { tags: [CACHE_TAG.model(slug), CACHE_TAG.images] }
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Celebrities (TTL: 10 minutes)
-// ---------------------------------------------------------------------------
-
-export function getCelebritiesWithCounts(): Promise<queries.CelebrityListItem[]> {
-  return getOrSetCache(
-    cacheKeys.celebritiesList(),
-    CACHE_TTL.modelsList,
-    () => queries.fetchCelebritiesWithCounts(),
-    { tags: [CACHE_TAG.celebrities] }
-  )
-}
-
-export function getCelebrityDetail(slug: string): Promise<queries.CelebrityDetailItem | null> {
-  return getOrSetCache(
-    cacheKeys.celebrityDetail(slug),
-    CACHE_TTL.modelDetail,
-    () => queries.fetchCelebrityBySlug(slug),
-    { tags: [CACHE_TAG.celebrities] }
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Creators (TTL: 10 minutes)
-// ---------------------------------------------------------------------------
-
-export function getCreatorsWithCounts(): Promise<queries.CreatorListItem[]> {
-  return getOrSetCache(
-    cacheKeys.creatorsList(),
-    CACHE_TTL.modelsList,
-    () => queries.fetchCreatorsWithCounts(),
-    { tags: [CACHE_TAG.creators] }
-  )
-}
-
-export function getCreatorDetail(slug: string): Promise<queries.CreatorDetailItem | null> {
-  return getOrSetCache(
-    cacheKeys.creatorDetail(slug),
-    CACHE_TTL.modelDetail,
-    () => queries.fetchCreatorBySlug(slug),
-    { tags: [CACHE_TAG.creators] }
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Categories (TTL: 10 minutes)
-// ---------------------------------------------------------------------------
-
-export function getCategoryList(): Promise<queries.CategoryListItem[]> {
-  return getOrSetCache(
-    cacheKeys.categoriesList(),
-    CACHE_TTL.categories,
-    () => queries.fetchCategoryList(),
-    { tags: [CACHE_TAG.categories] }
-  )
-}
-
-export function getCategoriesWithCounts(): Promise<queries.CategoryWithCounts[]> {
-  return getOrSetCache(
-    cacheKeys.categoriesWithCounts(),
-    CACHE_TTL.categories,
-    () => queries.fetchCategoriesWithCounts(),
-    { tags: [CACHE_TAG.categories] }
-  )
-}
-
-export function getCategoryBySlug(slug: string): Promise<queries.CategoryRef | null> {
-  return getOrSetCache(
-    cacheKeys.categoryDetail(slug),
-    CACHE_TTL.categories,
-    () => queries.fetchCategoryBySlug(slug),
-    { tags: [CACHE_TAG.categories, CACHE_TAG.category(slug)] }
-  )
-}
-
-export function getCategoryForSeo(slug: string): Promise<{
-  name: string
-  description: string | null
-  seo_title?: string | null
-  seo_description?: string | null
-  thumbnail_url: string | null
-  last_uploaded_at?: string | null
-} | null> {
-  return getOrSetCache(
-    cacheKeys.categorySeo(slug),
-    CACHE_TTL.categories,
-    () => queries.fetchCategoryForSeo(slug),
-    { tags: [CACHE_TAG.categories] }
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Tags (TTL: 10 minutes)
-// ---------------------------------------------------------------------------
-
-export const getTagsWithCounts = unstable_cache(
-  (): Promise<queries.TagWithCounts[]> =>
-    getOrSetCache(
-      cacheKeys.tagsList(),
-      CACHE_TTL.tagsList,
-      () => queries.fetchTagsWithCounts(),
-      { tags: [CACHE_TAG.tags] }
-    ),
-  ['tags-with-counts'],
-  { revalidate: CACHE_TTL.tagsList, tags: [CACHE_TAG.tags] }
-)
-
-export function getTagBySlug(slug: string): Promise<queries.TagWithCounts | null> {
-  return getOrSetCache(
-    cacheKeys.tagDetail(slug),
-    CACHE_TTL.tagDetail,
-    () => queries.fetchTagBySlug(slug),
-    { tags: [CACHE_TAG.tags, CACHE_TAG.tag(slug)] }
-  )
-}
-
-export function getTagImages(tagId: string, tagSlug: string): Promise<queries.PublicImageRow[]> {
-  return getOrSetCache(
-    cacheKeys.imagesForTag(tagId),
-    CACHE_TTL.imagesList,
-    () => queries.fetchImagesForTag(tagId),
-    { tags: [CACHE_TAG.images, CACHE_TAG.tag(tagSlug)] }
-  )
-}
-
-export function getImageDetail(id: string): Promise<queries.ImageDetailData | null> {
-  return getOrSetCache(
-    `gallery:v1:image:detail:${id}`,
-    CACHE_TTL.imagesBrowse,
-    () => queries.fetchImageDetail(id),
-    { tags: [CACHE_TAG.images] }
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Image lists (TTL: 60 seconds)
-// ---------------------------------------------------------------------------
-
-export interface GalleryImagesRequest {
-  categoryId?: string
-  modelId?: string
-  celebrityId?: string
-  creatorId?: string
-  /** Used only to broaden invalidation, never as part of the payload. */
-  categorySlug?: string
-  modelSlug?: string
-  celebritySlug?: string
-  creatorSlug?: string
-}
-
+// … lines 1–17
 /**
- * The unscoped home feed, or all published images of one category/model.
+ * lib/services/pornpics.ts
  *
- * The payload is unbounded by design (the gallery renders everything), so the
- * cache store's size ceiling decides whether it can be parked in Redis: small
- * galleries get cached, a gallery that grows past the ceiling degrades to
- * querying Supabase on every request instead of failing.
+ * Core service for querying pornpics.com:
+ * - Search endpoint (JSON)
+ * - Gallery details and high-resolution image scraper (HTML parsing)
+ * - Performer/pornstar galleries and profile
+ * - Built-in TLS session renegotiation support for Angie web server
  */
-export function getGalleryImages(
-  request: GalleryImagesRequest = {}
-): Promise<queries.PublicImageRow[]> {
-  const tags: string[] = [CACHE_TAG.images]
-  if (request.categorySlug) tags.push(CACHE_TAG.category(request.categorySlug))
-  if (request.modelSlug) tags.push(CACHE_TAG.model(request.modelSlug))
-  if (request.celebritySlug) tags.push(CACHE_TAG.celebrity(request.celebritySlug))
-  if (request.creatorSlug) tags.push(CACHE_TAG.creator(request.creatorSlug))
 
-  const key = request.creatorId
-    ? cacheKeys.imagesForCreator(request.creatorId)
-    : request.celebrityId
-      ? cacheKeys.imagesForCelebrity(request.celebrityId)
-      : request.modelId
-        ? cacheKeys.imagesForModel(request.modelId)
-        : request.categoryId
-          ? cacheKeys.imagesForCategory(request.categoryId)
-          : cacheKeys.imagesHome()
+import { ProxyAgent } from 'undici';
 
-  return getOrSetCache(
-    key,
-    CACHE_TTL.imagesList,
-    () =>
-      queries.fetchPublishedImages({
-        categoryId: request.categoryId,
-        modelId: request.modelId,
-        celebrityId: request.celebrityId,
-        creatorId: request.creatorId,
-      }),
-    { tags }
-  )
-}
+export interface PornpicsSearchItem {
+  id: string;
+  galleryUrl: string;
+  title: string;
+  cover300: string;
+// … lines 21–26
 
-/**
- * Total number of published images — the size of one full unscoped feed.
- *
- * Cached under the same `images` tag as the lists it describes, so an upload,
- * delete or publish flip invalidates it alongside them.
+export interface PornpicsGalleryImage {
+  id: string;
+  highResUrl: string; // 1280px full image
+  thumbnailUrl: string; // 460px thumbnail
+  width: number;
+// … lines 30–35
+
+export interface PornpicsGallery {
+  id: string;
+  url: string;
+  title: string;
+  channel?: {
+// … lines 60–65
+
+export interface PornpicsPornstarProfile {
+  name: string;
+  slug: string;
+  url: string;
+  avatarUrl?: string;
+// … lines 70–75
+
+export interface PornpicsChannel {
+  name: string;
+  slug: string;
+  url: string;
+  logoUrl?: string;
+// … lines 80–85
+
+export interface PornpicsDirectoryPornstar {
+  id: string;
+  name: string;
+  slug: string;
+  url: string;
+// … lines 102–107
+
+async function waitForPoliteInterval(minIntervalMs = 1200): Promise<void> {
+  const now = Date.now();
+  const elapsed = now - lastOutboundTime;
+  if (elapsed < minIntervalMs) {
+    await new Promise((resolve) => setTimeout(resolve, minIntervalMs - elapsed));
+// … lines 111–116
+
+function getProxyDispatcher(): ProxyAgent | undefined {
+  const proxyUrl =
+    process.env.PORNPICS_PROXY ||
+    process.env.SCRAPER_PROXY ||
+    process.env.HTTPS_PROXY ||
+// … lines 134–139
  */
-export function getPublishedImageCount(): Promise<number> {
-  return getOrSetCache(
-    cacheKeys.imagesPublishedCount(),
-    CACHE_TTL.imagesList,
-    () => queries.fetchPublishedImageCount(),
-    { tags: [CACHE_TAG.images] }
-  )
-}
+export async function fetchPornpicsText(url: string, retries = 2): Promise<string> {
+  await waitForPoliteInterval();
 
-// ---------------------------------------------------------------------------
-// Paginated public image API (TTL: 60 seconds)
-// ---------------------------------------------------------------------------
-
-export interface ImagePageRequest {
-  page: number
-  limit: number
-  categorySlug?: string | null
-}
-
-export function getImageBrowsePage(request: ImagePageRequest): Promise<queries.PaginatedImages> {
-  const filters: CacheKeyFilters = {
-    page: request.page,
-    limit: request.limit,
-    category: request.categorySlug ?? '',
-  }
-  const tags: string[] = [CACHE_TAG.images]
-  if (request.categorySlug) tags.push(CACHE_TAG.category(request.categorySlug))
-
-  return getOrSetCache(
-    cacheKeys.imagesBrowse(filters),
-    CACHE_TTL.imagesBrowse,
-    () => queries.fetchBrowseImages(request),
-    { tags }
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Search (TTL: 60 seconds, namespaced by a bump-able version)
-// ---------------------------------------------------------------------------
-
-export interface SearchPageRequest extends ImagePageRequest {
-  query: string
-  userId?: string | null
-  personalization?: RecommendationProfile | null
-}
-
-export async function getSearchImagePage(
-  request: SearchPageRequest
-): Promise<queries.PaginatedImages> {
-  const normalized = normalizeSearchTerm(request.query)
-  if (!normalized) {
-    return getImageBrowsePage(request)
-  }
-
-  const version = await getSearchVersion()
-  const filters: CacheKeyFilters = {
-    q: normalized,
-    page: request.page,
-    limit: request.limit,
-    category: request.categorySlug ?? '',
-  }
-
-  const personalized = Boolean(request.userId && request.personalization)
-  const key = personalized
-    ? cacheKeys.personalizedSearchImages(version, request.userId!, filters)
-    : cacheKeys.searchImages(version, filters)
-
-  return getOrSetCache(
-    key,
-    personalized ? CACHE_TTL.personalizedSearchImages : CACHE_TTL.searchImages,
-    () => queries.fetchSearchImages({
-      ...request,
-      query: normalized,
-      personalization: request.personalization,
-    }),
-    { tags: [CACHE_TAG.images] }
-  )
-}
-
-export async function getSearchSuggestions(term: string): Promise<string[]> {
-  const normalized = normalizeSearchTerm(term)
-  if (!normalized) return []
-
-  const version = await getSearchVersion()
-  return getOrSetCache(
-    cacheKeys.searchSuggestions(version, normalized),
-    CACHE_TTL.searchSuggestions,
-    () => queries.fetchSearchSuggestions(normalized),
-    { tags: [CACHE_TAG.images] }
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Related images ("More like this") — TTL: 5 minutes
-// ---------------------------------------------------------------------------
-
-/**
- * Cache the *non-personalised* related-image result.
- *
- * `/api/images/related` ranks results with the caller's affinity, so the
- * authenticated variant must never be served from a shared cache: the fetcher
- * decides whether it is cacheable (anonymous → cache, personalised → bypass)
- * and this module stays responsible only for the key and the TTL.
+  const userAgent = ROTATING_USER_AGENTS[Math.floor(Math.random() * ROTATING_USER_AGENTS.length)];
+  const dispatcher = getProxyDispatcher();
+// … lines 202–207
  */
-export function getRelatedImages(
-  imageId: string,
-  limit: number,
-  fetcher: () => Promise<FormattedRecommendation[]>
-): Promise<FormattedRecommendation[]> {
-  return getOrSetCache(
-    cacheKeys.relatedImages(imageId, limit),
-    CACHE_TTL.relatedImages,
-    fetcher,
-    { tags: [CACHE_TAG.related] }
-  )
-}
+export async function searchPornpics(
+  query: string,
+  options: { limit?: number; offset?: number } = {}
+): Promise<PornpicsSearchItem[]> {
+  const trimmed = query.trim();
+// … lines 224–229
 
-/**
- * Standard mapper to convert PublicImageRow (from Supabase queries) into client-ready GalleryImage
- * with complete community uploader and comment counts.
+  const fetchPromise = (async () => {
+    const searchUrl = `https://www.pornpics.com/search/srch.php?q=${encodeURIComponent(trimmed)}&lang=en&limit=${limit}&offset=${offset}`;
+    const responseText = await fetchPornpicsText(searchUrl);
+    let parsed: any[];
+
+// … lines 262–267
  */
-export function mapToGalleryImage(img: queries.PublicImageRow): GalleryImage {
-  const cat = Array.isArray(img.category) ? img.category[0] : img.category
-  const mdl = Array.isArray(img.model) ? img.model[0] : img.model
-  const cel = Array.isArray(img.celebrity) ? img.celebrity[0] : img.celebrity
-  const cre = Array.isArray(img.creator) ? img.creator[0] : img.creator
+export async function getPornpicsGallery(galleryUrlOrSlug: string): Promise<PornpicsGallery> {
+  let targetUrl = galleryUrlOrSlug.trim();
+  if (!targetUrl.startsWith('http')) {
+    const cleanSlug = targetUrl.replace(/^\/+|\/+$/g, '');
+    targetUrl = `https://www.pornpics.com/galleries/${cleanSlug}/`;
+// … lines 555–560
+ */
+export async function getPornpicsPornstarsList(
+  page = 1
+): Promise<{ pornstars: PornpicsDirectoryPornstar[]; hasMore: boolean }> {
+  const targetUrl =
+    page > 1 ? `https://www.pornpics.com/pornstars/${page}/` : 'https://www.pornpics.com/pornstars/';
 
-  return {
-    id: img.id,
-    title: img.title,
-    alt_text: (img as any).alt_text || undefined,
-    description: img.description || '',
-    category: cat?.name || 'Uncategorized',
-    category_slug: cat?.slug || undefined,
-    model_id: mdl?.id || (img as any).model_id || undefined,
-    model_name: mdl?.name || undefined,
-    model_slug: mdl?.slug || undefined,
-    celebrity_name: cel?.name || undefined,
-    celebrity_slug: cel?.slug || undefined,
-    creator_name: cre?.name || undefined,
-    creator_slug: cre?.slug || undefined,
-    uploader_id: img.uploader?.id ?? null,
-    uploader_name: img.uploader?.name ?? null,
-    uploader_avatar: img.uploader?.avatar_url ?? null,
-    uploader_rank_tier: img.uploader?.rank_tier ?? null,
-    uploader_rank_title: img.uploader?.rank_title ?? null,
-    comments_count: img.comments_count ?? 0,
-    src: img.image_url,
-    ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
-    favorites_count: img.favorites_count ?? 0,
-    dislikes_count: (img as any).dislikes_count ?? 0,
-    views: (img as any).views ?? 0,
-    created_at: img.created_at,
-    width: img.width ?? undefined,
-    height: img.height ?? undefined,
-  }
-}
+_Not shown (ask if needed): fetchPromise, getPornpicsPornstar, downloadPornpicsImage, getPornpicsChannel._
 ```
 
-### lib/data/gallery-queries.ts
+### components/admin-images.tsx
 
 | Field | Value |
 | --- | --- |
-| Bytes | 50802 |
+| Bytes | 52702 |
 | Score | 116 |
 | Why | changed |
 | Status | Truncated (budget limit) |
 
 **Structural Outline:**
-  - `fn getAdminClient` (line 13)
-  - `interface CategoryRef` (line 41)
-  - `interface ModelRef` (line 50)
-  - `interface CelebrityRef` (line 56)
-  - `interface CreatorRef` (line 62)
-  - `interface ImageTagJunction` (line 74)
-  - `interface PublicImageRow` (line 78)
-  - `interface FormattedPublicImage` (line 112)
-  - `interface PaginationMeta` (line 145)
-  - `interface PaginatedImages` (line 152)
-  - `interface ModelPageImage` (line 158)
-  - `interface PaginatedModelImages` (line 174)
-  - `interface ModelListItem` (line 179)
-  - `interface ModelDetailItem` (line 193)
-  - `interface CelebrityListItem` (line 209)
-  - `interface CelebrityDetailItem` (line 219)
-  - `interface CreatorListItem` (line 231)
-  - `interface CreatorDetailItem` (line 241)
-  - `interface CategoryListItem` (line 253)
-  - `interface CategoryWithCounts` (line 258)
-  - `fn formatPublicImage` (line 353)
-  - `fn sanitizeSearchInput` (line 393)
-  - `fn buildSearchCandidateSeeds` (line 405)
-  - `interface FetchPublishedImagesOptions` (line 416)
-  - `interface CommunityUploaderMeta` (line 427)
-  - `fn enrichImagesWithCommunityData` (line 439)
-  - `fn fetchPublishedImages` (line 515)
-  - `fn fetchPublishedImageCount` (line 561)
-  - `fn fetchModelsWithCounts` (line 572)
-  - `fn fetchModelBySlug` (line 609)
-  - ... and 22 more definitions
+  - `fn uniquePeople` (line 65)
+  - `fn byModelName` (line 76)
+  - `fn displayTitle` (line 86)
+  - `fn AdminImagesLibrary` (line 92)
+  - `fn handleViewModeChange` (line 134)
+  - `fn handleGridDensityChange` (line 141)
+  - `fn matchesName` (line 177)
+  - `fn uploadedAt` (line 215)
+  - `fn resetFilters` (line 246)
+  - `fn onKeyDown` (line 263)
+  - `fn openEdit` (line 274)
+  - `fn closeEdit` (line 308)
+  - `fn handleSaveEdit` (line 313)
+  - `fn setBusy` (line 367)
+  - `fn handleDelete` (line 371)
+  - `fn handleTogglePublish` (line 389)
+  - `fn handleTakeDown` (line 405)
+  - `fn handleRestore` (line 421)
 
 
-```ts
-// … lines 1–17
-import { normalizeSearchTerm } from '@/lib/normalize'
+```tsx
+// … lines 1–20
+'use client'
+
+import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Sparkles, Video, Grid3x3, Search, ArrowUpDown, Filter, ExternalLink, ShieldCheck, ShieldAlert, LayoutGrid, Grid2X2, Square } from 'lucide-react'
+import { useState, useEffect, useMemo } from 'react'
+import { Toaster, toast } from 'sonner'
 import {
-  rankSearchDocuments,
-  rankSearchSuggestions,
-  type SearchSuggestionCandidate,
-} from '@/lib/services/search-ranking'
-import type { RecommendationProfile } from '@/lib/recommendation/types'
-import { createPublicClient } from '@/lib/supabase/public'
-import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js'
-
-let adminClientInstance: SupabaseClient | null = null
-
-function getAdminClient(): SupabaseClient | null {
-  if (adminClientInstance) return adminClientInstance
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-  if (!url || !serviceKey) return null
-// … lines 61–66
-
-export interface CreatorRef {
-  id: string
-  name: string
-  slug: string
+  offlineDeleteImage,
+  offlineTogglePublishImage,
+  offlineUpdateImageMetadata,
+  offlineTakeDownImage,
+  offlineRestoreImage,
+} from '@/lib/offline/actions'
+import { cacheImages, getCachedImages, cacheCategories } from '@/lib/offline/cache-store'
+import { EntitySyncBadge } from '@/components/offline-sync-indicator'
+import { TagCombobox, type TagItem } from '@/components/tag-combobox'
+import { Button } from '@/components/ui/button'
+import { ModelSelector, type ModelOption } from '@/components/model-selector'
+import { CelebritySelector, type CelebrityOption } from '@/components/celebrity-selector'
+import { CreatorSelector, type CreatorOption } from '@/components/creator-selector'
+import { CldImage } from '@/components/ui/cld-image'
+// … lines 64–69
+/** Collapse models / celebrities / creators into unique filter options sorted by name. */
+function uniquePeople(people: (PersonRef | null | undefined)[]): PersonRef[] {
+  const byId = new Map<string, PersonRef>()
+  for (const person of people) {
+    if (person) byId.set(person.id, person)
+  }
+// … lines 75–80
+/** Comparator for the "model name" sorts — images without a model sink to the bottom. */
+function byModelName(a: AdminImage, b: AdminImage): number {
+  const aName = a.model?.name
+  const bName = b.model?.name
+  if (!aName && !bName) return 0
+  if (!aName) return 1
+// … lines 85–96
+/** Display-only label for untitled images (stored value stays empty). */
+function displayTitle(image: Pick<AdminImage, 'title'>): string {
+  return image.title?.trim() || 'Untitled'
 }
-// … lines 144–149
 
-export interface PaginationMeta {
-  page: number
-  limit: number
-  total: number
-  totalPages: number
-// … lines 178–183
+import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
 
-export interface ModelListItem {
-  id: string
-  name: string
-  slug: string
-  thumbnail_url: string | null
-// … lines 230–235
+export function AdminImagesLibrary({ initialImages = [], categories = [] }: { initialImages: AdminImage[], categories?: Category[] }) {
+  const [images, setImages] = useState<AdminImage[]>(initialImages)
+  const [loading, setLoading] = useState<Record<string, boolean>>({})
 
-export interface CreatorListItem {
-  id: string
-  name: string
-  slug: string
-  thumbnail_url: string | null
-// … lines 352–357
- */
-export function formatPublicImage(row: PublicImageRow): FormattedPublicImage {
-  const category = joinedOne(row.category)
-  const model = joinedOne(row.model)
-  const celebrity = joinedOne(row.celebrity)
-  const creator = joinedOne(row.creator)
-// … lines 426–431
+  useEffect(() => {
+// … lines 133–145
 
-export interface CommunityUploaderMeta {
-  id: string
-  name: string
-  avatar_url: string | null
-  rank_tier: number
-// … lines 571–576
+  const handleViewModeChange = (mode: 'cards' | 'grid') => {
+    setViewMode(mode)
+    try {
+      localStorage.setItem('hph_admin_images_view', mode)
+    } catch {}
+  }
 
-export async function fetchModelsWithCounts(): Promise<ModelListItem[]> {
-  const supabase = createPublicClient()
+  const handleGridDensityChange = (density: 'compact' | 'normal' | 'large') => {
+    setGridDensity(density)
+    try {
+      localStorage.setItem('hph_admin_images_grid_density', density)
+    } catch {}
+// … lines 176–181
+    const q = searchQuery.toLowerCase().trim()
+    const matchesName = (value: string | null | undefined) => (value || '').toLowerCase().includes(q)
 
-  const { data: models, error } = await supabase
-    .from('models')
-// … lines 703–708
+    const result = images.filter(image => {
+      // Source filter
+      if (filterSource === 'community') {
+// … lines 214–219
 
-export async function fetchCreatorsWithCounts(): Promise<CreatorListItem[]> {
-  const supabase = createPublicClient()
+    const uploadedAt = (image: AdminImage) => (image.created_at ? new Date(image.created_at).getTime() : 0)
 
-  const { data: creators, error } = await supabase
-    .from('creators')
-// … lines 820–825
+    return result.sort((a, b) => {
+      switch (sortBy) {
+        case 'oldest': {
+// … lines 245–250
 
-export async function fetchCategoryBySlug(slug: string): Promise<CategoryRef | null> {
-  const supabase = createPublicClient()
-  const { data, error } = await supabase
-    .from('categories')
-    .select('id, name, slug, seo_title, seo_description')
-// … lines 927–932
+  function resetFilters() {
+    setSearchQuery('')
+    setFilterModel('')
+    setFilterCelebrity('')
+    setFilterCreator('')
+// … lines 262–267
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeEdit()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+// … lines 273–278
 
-export async function fetchTagBySlug(slug: string): Promise<TagWithCounts | null> {
-  const supabase = createPublicClient()
-  const { data: tag, error } = await supabase
-    .from('tags')
-    .select('id, name, slug')
-// … lines 1014–1019
+  function openEdit(image: AdminImage) {
+    setEditing(image)
+    setEditTitle(image.title || '')
+    setEditAltText(image.alt_text || '')
+    setEditCategoryId(image.category_id || '')
+// … lines 307–312
 
-export async function fetchImageDetail(id: string): Promise<ImageDetailData | null> {
-  const supabase = createPublicClient()
-  let { data, error } = await supabase
-    .from('images')
-    .select(`
-// … lines 1537–1542
- */
-export async function fetchSearchSuggestions(rawTerm: string): Promise<string[]> {
-  const term = (rawTerm ?? '').replace(/\s+/g, ' ').trim()
+  function closeEdit() {
+    if (saving) return
+    setEditing(null)
+  }
 
-  // Empty or absurdly long queries get an immediate empty response
-  if (!term || term.length > SEARCH_MAX_QUERY_LENGTH) return []
+// … lines 419–424
 
-_Not shown (ask if needed): CategoryRef, ModelRef, CelebrityRef, ImageTagJunction, PublicImageRow, FormattedPublicImage, PaginatedImages, ModelPageImage, PaginatedModelImages, ModelDetailItem, CelebrityListItem, CelebrityDetailItem, CreatorDetailItem, CategoryListItem, CategoryWithCounts … and 24 more._
+  async function handleRestore(image: AdminImage) {
+    setBusy(image.id, true)
+    const res = await offlineRestoreImage(image.id)
+    if (res.error) {
+      toast.error(res.error)
+
+_Not shown (ask if needed): handleSaveEdit, setBusy, handleDelete, handleTogglePublish, handleTakeDown._
 ```
 
 ### components/admin-pornpics-import-page.tsx
 
 | Field | Value |
 | --- | --- |
-| Bytes | 63265 |
-| Score | 115 |
+| Bytes | 54598 |
+| Score | 116 |
 | Why | changed |
 | Status | Truncated (budget limit) |
 
 **Structural Outline:**
-  - `interface CategoryOption` (line 32)
-  - `interface ModelOption` (line 38)
-  - `interface Props` (line 44)
-  - `fn AdminPornpicsImportPage` (line 49)
-  - `fn handleKeyDown` (line 105)
-  - `fn handleUrlChange` (line 122)
-  - `fn togglePhotoSelection` (line 163)
-  - `fn selectAllPhotos` (line 175)
-  - `fn deselectAllPhotos` (line 181)
-  - `fn selectFirstN` (line 185)
-  - `fn selectLandscapes` (line 191)
-  - `fn selectPortraits` (line 204)
+  - `interface CategoryOption` (line 34)
+  - `interface ModelOption` (line 40)
+  - `interface Props` (line 46)
+  - `fn AdminPornpicsImportPage` (line 51)
+  - `fn handleKeyDown` (line 108)
+  - `fn handleUrlChange` (line 125)
+  - `fn togglePhotoSelection` (line 166)
+  - `fn selectAllPhotos` (line 178)
+  - `fn deselectAllPhotos` (line 184)
+  - `fn selectFirstN` (line 188)
+  - `fn selectLandscapes` (line 194)
+  - `fn selectPortraits` (line 207)
+  - `fn handleSelectPornstar` (line 363)
+  - `fn handleBackToPornstars` (line 370)
 
 
 ```tsx
-// … lines 1–53
+// … lines 1–55
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -2373,7 +791,6 @@ import {
   DownloadCloud,
   Search,
   Layers,
-  Tv,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -2391,6 +808,9 @@ import {
   LayoutGrid,
   Columns,
   ChevronDown,
+  Users,
+  ArrowLeft,
+  Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav';
@@ -2414,39 +834,39 @@ interface Props {
 }
 
 export function AdminPornpicsImportPage({ categories, models }: Props) {
-  const [activeTab, setActiveTab] = useState<'url' | 'search' | 'channel'>('url');
+  const [activeTab, setActiveTab] = useState<'url' | 'search'>('url');
 
   // --- DIRECT URL TAB STATE ---
   const [directUrl, setDirectUrl] = useState('');
-// … lines 104–109
+// … lines 107–112
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (lightboxImage) {
           setLightboxImage(null);
         } else if ((selectedGallery || galleryDetailsLoading) && !searchImporting) {
-// … lines 121–126
+// … lines 124–129
 
   const handleUrlChange = (value: string) => {
     setDirectUrl(value);
     if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
 
     const trimmed = value.trim();
-// … lines 133–138
+// … lines 136–141
 
   const fetchDirectGallery = async (urlToFetch?: string) => {
     const target = urlToFetch || directUrl.trim();
     if (!target) return;
 
     setUrlPreviewLoading(true);
-// … lines 162–167
+// … lines 165–170
   // Toggle selection for a photo in Direct URL mode
   const togglePhotoSelection = (id: string) => {
     setSelectedPhotoIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) {
         next.delete(id);
-// … lines 174–195
+// … lines 177–198
 
   const selectAllPhotos = () => {
     if (!urlPreview?.images) return;
@@ -2469,15 +889,15 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
     const ids = urlPreview.images
       .filter((img: any) => (img.width && img.height ? img.width > img.height : false))
       .map((img: any) => String(img.id));
-// … lines 397–402
+// … lines 396–401
 
-  const handleImportChannel = async () => {
-    if (!channelInput.trim()) return;
-    setChannelLoading(true);
+  const handleImportSearchSelected = async () => {
+    if (!selectedGallery || searchSelectedPhotoIds.size === 0) return;
+    setSearchImporting(true);
     try {
-      const res = await fetch('/api/admin/pornpics/import-channel', {
+      const res = await fetch('/api/admin/pornpics/import', {
 
-_Not shown (ask if needed): selectPortraits, handleImportSelectedPhotos, handleLoadMoreSearch, handleInspectGallery, handleImportSearchSelected, handlePreviewChannel._
+_Not shown (ask if needed): selectPortraits, handleImportSelectedPhotos, handleLoadMoreSearch, loadPornstars, handleSelectPornstar, handleBackToPornstars, handleInspectGallery._
 ```
 
 ### .context/decisions/README.md
@@ -2518,7 +938,7 @@ Keep entries to **2–3 concise lines** to keep context lean and actionable:
 ```markdown
 # START HERE - my-project
 
-> Generated by TokenCap - 2026-10-29T20:32:28.404Z
+> Generated by TokenCap - 2026-10-29T20:42:37.752Z
 
 Project type: Next.js + React + TypeScript
 Architecture: Modular
@@ -2840,7 +1260,7 @@ The application enforces strict separation of Supabase client contexts:
 
 | Field | Value |
 | --- | --- |
-| Bytes | 1067 |
+| Bytes | 1072 |
 | Score | 35 |
 | Why | high-signal-doc |
 | Status | Full content |
@@ -2849,7 +1269,7 @@ The application enforces strict separation of Supabase client contexts:
 ```markdown
 # Architecture - my-project
 
-> Generated by TokenCap v0.8 - 2026-10-29T20:32:28.396Z
+> Generated by TokenCap v0.8 - 2026-10-29T20:42:37.747Z
 
 ---
 
@@ -2871,10 +1291,10 @@ Modular
 
 | Cluster | Files | Risk | Central File |
 | --- | --- | --- | --- |
-| **Frontend** | 102 | [HIGH] HIGH | `page.tsx` |
+| **Frontend** | 97 | [HIGH] HIGH | `page.tsx` |
 | **API** | 32 | [HIGH] HIGH | `route.ts` |
-| **Utilities** | 28 | [LOW] LOW | `image-actions.ts` |
-| **Unclassified** | 27 | [HIGH] HIGH | `sync-pornhub-ranks.yml` |
+| **Utilities** | 28 | [MEDIUM] MEDIUM | `image-actions.ts` |
+| **Unclassified** | 25 | [HIGH] HIGH | `sync-pornhub-ranks.yml` |
 | **Test (env)** | 18 | [HIGH] HIGH | `env.ts` |
 | **Database** | 11 | [LOW] LOW | `schema-invariants.yaml` |
 | **Testing** | 11 | [LOW] LOW | `test-curl-exec.ts` |
@@ -3138,6 +1558,272 @@ async function testSequence() {
 testSequence().catch(console.error);
 ```
 
+### scripts/test-all-scrolling.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 8366 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { chromium, devices } from 'playwright'
+import fs from 'fs'
+
+const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+
+interface PageScrollReport {
+  pageName: string
+  url: string
+  device: string
+  initialCards: number
+  cardsAfterScroll1: number
+  cardsAfterScroll2: number
+  cardsAfterScroll3: number
+  scrollDurationMs: number
+  longFramesCount: number // frames taking > 32ms (~30fps drop)
+  totalScrollDistance: number
+  consoleErrors: string[]
+  success: boolean
+}
+
+async function testPageScroll(
+  browser: any,
+  url: string,
+  pageName: string,
+  deviceConfig: any,
+  deviceName: string
+): Promise<PageScrollReport> {
+  const context = await browser.newContext({
+    ...deviceConfig,
+  })
+
+  // Set age verification cookie so age gate doesn't block testing
+  await context.addCookies([
+    {
+      name: 'age_verified',
+      value: 'true',
+      url: 'http://localhost:3000',
+    },
+    {
+      name: 'age_verified',
+      value: 'true',
+      domain: 'localhost',
+      path: '/',
+    },
+  ])
+
+  const page = await context.newPage()
+  const consoleErrors: string[] = []
+
+  page.on('console', (msg: any) => {
+    if (msg.type() === 'error') {
+      const text = msg.text()
+      // Ignore favicon or non-critical 404s
+      if (!text.includes('favicon') && !text.includes('404')) {
+        consoleErrors.push(text)
+      }
+    }
+  })
+
+  page.on('pageerror', (err: any) => {
+    consoleErrors.push(err.message)
+  })
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 })
+    await page.waitForTimeout(1500)
+
+    // Bypass age gate if modal appears
+    const enterBtn = page.locator('button:has-text("I am 18 or older"), button:has-text("Enter")')
+    if (await enterBtn.count() > 0 && await enterBtn.first().isVisible()) {
+      await enterBtn.first().click()
+      await page.waitForTimeout(500)
+    }
+
+    // 1. Check initial cards count
+    const initialCards = await page.locator('article[data-image-id]').count()
+
+    // 2. Scroll 1: moderate scroll down by 1500px
+    const scroll1Metrics = await page.evaluate(async () => {
+      let longFrames = 0
+      let lastTime = performance.now()
+      const start = performance.now()
+
+      for (let y = 0; y <= 1500; y += 80) {
+        window.scrollTo(0, y)
+        const now = performance.now()
+        if (now - lastTime > 32) longFrames++
+        lastTime = now
+        await new Promise((r) => setTimeout(r, 16))
+      }
+
+      return { longFrames, duration: performance.now() - start }
+    })
+
+    // Allow observer/chunk ingestion to settle
+    await page.waitForTimeout(600)
+    const cardsAfterScroll1 = await page.locator('article[data-image-id]').count()
+
+    // 3. Scroll 2: rapid momentum flick scroll down another 2500px
+    const scroll2Metrics = await page.evaluate(async () => {
+      let longFrames = 0
+      let lastTime = performance.now()
+      const start = performance.now()
+      const currentY = window.scrollY
+
+      for (let y = currentY; y <= currentY + 2500; y += 150) {
+        window.scrollTo(0, y)
+        const now = performance.now()
+        if (now - lastTime > 32) longFrames++
+        lastTime = now
+        await new Promise((r) => setTimeout(r, 16))
+      }
+
+      return { longFrames, duration: performance.now() - start }
+    })
+
+    await page.waitForTimeout(800)
+    const cardsAfterScroll2 = await page.locator('article[data-image-id]').count()
+
+    // 4. Scroll 3: scroll further to test continuous streaming
+    const scroll3Metrics = await page.evaluate(async () => {
+      let longFrames = 0
+      let lastTime = performance.now()
+      const start = performance.now()
+      const currentY = window.scrollY
+
+      for (let y = currentY; y <= currentY + 3000; y += 200) {
+        window.scrollTo(0, y)
+        const now = performance.now()
+        if (now - lastTime > 32) longFrames++
+        lastTime = now
+        await new Promise((r) => setTimeout(r, 16))
+      }
+
+      return { longFrames, duration: performance.now() - start }
+    })
+
+    await page.waitForTimeout(1000)
+    const cardsAfterScroll3 = await page.locator('article[data-image-id]').count()
+
+    const totalDistance = await page.evaluate(() => window.scrollY)
+
+    const totalDuration = scroll1Metrics.duration + scroll2Metrics.duration + scroll3Metrics.duration
+    const totalLongFrames = scroll1Metrics.longFrames + scroll2Metrics.longFrames + scroll3Metrics.longFrames
+
+    await context.close()
+
+    return {
+      pageName,
+      url,
+      device: deviceName,
+      initialCards,
+      cardsAfterScroll1,
+      cardsAfterScroll2,
+      cardsAfterScroll3,
+      scrollDurationMs: Math.round(totalDuration),
+      longFramesCount: totalLongFrames,
+      totalScrollDistance: totalDistance,
+      consoleErrors,
+      success: consoleErrors.length === 0 && cardsAfterScroll3 >= initialCards,
+    }
+  } catch (err: any) {
+    await context.close()
+    return {
+      pageName,
+      url,
+      device: deviceName,
+      initialCards: 0,
+      cardsAfterScroll1: 0,
+      cardsAfterScroll2: 0,
+      cardsAfterScroll3: 0,
+      scrollDurationMs: 0,
+      longFramesCount: 0,
+      totalScrollDistance: 0,
+      consoleErrors: [err.message],
+      success: false,
+    }
+  }
+}
+
+async function main() {
+  console.log('====================================================')
+  console.log('   AUTOMATED SITE-WIDE SCROLLING STRESS TEST')
+  console.log('====================================================\n')
+
+  const browser = await chromium.launch({
+    executablePath: fs.existsSync(edgePath) ? edgePath : undefined,
+    headless: true,
+  })
+
+  const mobileConfig = {
+    ...devices['iPhone 14'],
+    hasTouch: true,
+    isMobile: true,
+  }
+
+  const desktopConfig = {
+    viewport: { width: 1440, height: 900 },
+    hasTouch: false,
+    isMobile: false,
+  }
+
+  const tests = [
+    // 1. Home / Explore Page (Mobile)
+    { url: 'http://localhost:3000/', name: 'Explore Page (Home)', config: mobileConfig, device: 'Mobile (iPhone 14)' },
+    // 2. Home / Explore Page (Desktop)
+    { url: 'http://localhost:3000/', name: 'Explore Page (Home)', config: desktopConfig, device: 'Desktop (1440px)' },
+    // 3. Category Page (Mobile)
+    { url: 'http://localhost:3000/categories/rule-34', name: 'Category: Rule-34', config: mobileConfig, device: 'Mobile (iPhone 14)' },
+    // 4. Category Page (Desktop)
+    { url: 'http://localhost:3000/categories/asian', name: 'Category: Asian', config: desktopConfig, device: 'Desktop (1440px)' },
+    // 5. Model Detail Page (Mobile)
+    { url: 'http://localhost:3000/models/angela-white', name: 'Model: Angela White', config: mobileConfig, device: 'Mobile (iPhone 14)' },
+    // 6. Celebrity Detail Page (Desktop)
+    { url: 'http://localhost:3000/celebrity/jacqueline-fernandez', name: 'Celebrity: Jacqueline', config: desktopConfig, device: 'Desktop (1440px)' },
+    // 7. Search Feed (Mobile)
+    { url: 'http://localhost:3000/?q=asian', name: 'Search: "asian"', config: mobileConfig, device: 'Mobile (iPhone 14)' },
+  ]
+
+  const results: PageScrollReport[] = []
+
+  for (const t of tests) {
+    console.log(`Testing [${t.device}] ${t.name} (${t.url})...`)
+    const res = await testPageScroll(browser, t.url, t.name, t.config, t.device)
+    results.push(res)
+    console.log(`  -> Initial: ${res.initialCards} cards | Scroll 1: ${res.cardsAfterScroll1} | Scroll 2: ${res.cardsAfterScroll2} | Scroll 3: ${res.cardsAfterScroll3}`)
+    console.log(`  -> Distance: ${res.totalScrollDistance}px | Long frames: ${res.longFramesCount} | Errors: ${res.consoleErrors.length}`)
+    if (res.consoleErrors.length > 0) {
+      console.log(`  -> Error details:`, res.consoleErrors)
+    }
+    console.log(`  -> Status: ${res.success ? 'PASSED (Smooth)' : 'FAILED'}\n`)
+  }
+
+  await browser.close()
+
+  console.log('====================================================')
+  console.log('                 FINAL TEST SUMMARY')
+  console.log('====================================================')
+  console.table(
+    results.map((r) => ({
+      Page: r.pageName,
+      Device: r.device,
+      'Initial Cards': r.initialCards,
+      'Cards After Scroll': r.cardsAfterScroll3,
+      'Scroll Dist (px)': r.totalScrollDistance,
+      'Long Frames (>32ms)': r.longFramesCount,
+      'Console Errors': r.consoleErrors.length,
+      Result: r.success ? 'PASS' : 'FAIL',
+    }))
+  )
+}
+
+main().catch(console.error)
+```
+
 ### scripts/test-alt-text.ts
 
 | Field | Value |
@@ -3307,6 +1993,923 @@ run().catch((err) => {
 })
 ```
 
+### scripts/test-pinch-zoom.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 9157 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { chromium, devices } from 'playwright'
+import fs from 'fs'
+import path from 'path'
+
+async function run() {
+  console.log('--- Starting Mobile Pinch-to-Zoom Test ---')
+
+  const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+  const browser = await chromium.launch({
+    executablePath: fs.existsSync(edgePath) ? edgePath : undefined,
+    headless: true,
+  })
+
+  const context = await browser.newContext({
+    ...devices['iPhone 14'],
+    hasTouch: true,
+    isMobile: true,
+  })
+
+  // Set age verification cookie so AgeGate is bypassed
+  await context.addCookies([
+    {
+      name: 'age_verified',
+      value: 'true',
+      url: 'http://localhost:3000',
+    },
+    {
+      name: 'age_verified',
+      value: 'true',
+      domain: 'localhost',
+      path: '/',
+    },
+  ])
+
+  const page = await context.newPage()
+
+  try {
+    console.log('1. Navigating to http://localhost:3000 ...')
+    await page.goto('http://localhost:3000', { waitUntil: 'domcontentloaded', timeout: 30000 })
+    await page.waitForTimeout(2000)
+
+    // Check if age gate button exists and click it just in case
+    const enterBtn = page.locator('button:has-text("I am 18 or older"), button:has-text("Enter")')
+    if (await enterBtn.count() > 0 && await enterBtn.first().isVisible()) {
+      console.log('Clicking age verification button...')
+      await enterBtn.first().click()
+      await page.waitForTimeout(1000)
+    }
+
+    // Wait for the gallery articles to appear
+    console.log('2. Waiting for gallery articles...')
+    await page.waitForSelector('article[data-idx="0"] a', { timeout: 15000 })
+
+    console.log('3. Clicking first image to open ImageViewerModal...')
+    await page.click('article[data-idx="0"] a')
+    await page.waitForTimeout(1500)
+
+    // Verify modal opened
+    const modalImage = page.locator('div[style*="will-change"] img, div[style*="transform"] img').first()
+    await modalImage.waitFor({ state: 'visible', timeout: 15000 })
+    console.log('✓ ImageViewerModal is open and main image is visible.')
+
+    // Find the touch target container
+    const touchTarget = page.locator('div.relative.select-none, div[class*="touch-pan-y"]').first()
+
+    console.log('4. Dispatching 2-finger pinch gesture on the main image...')
+    const result = await page.evaluate(async () => {
+      // Find the main image container inside the viewer
+      const img = document.querySelector('div[style*="transform"] img') as HTMLElement
+      const wrapper = img?.parentElement as HTMLElement
+      const container = wrapper?.parentElement as HTMLElement
+
+      if (!wrapper || !container) {
+        return { error: 'Could not find image wrapper or container' }
+      }
+
+      const rect = wrapper.getBoundingClientRect()
+      const cx = rect.left + rect.width / 2
+      const cy = rect.top + rect.height / 2
+
+      // Step 1: Touchstart with 2 fingers 100px apart
+      const t1_start = new Touch({
+        identifier: 1,
+        target: wrapper,
+        clientX: cx - 50,
+        clientY: cy,
+        pageX: cx - 50,
+        pageY: cy,
+      })
+      const t2_start = new Touch({
+        identifier: 2,
+        target: wrapper,
+        clientX: cx + 50,
+        clientY: cy,
+        pageX: cx + 50,
+        pageY: cy,
+      })
+
+      container.dispatchEvent(
+        new TouchEvent('touchstart', {
+          touches: [t1_start, t2_start],
+          targetTouches: [t1_start, t2_start],
+          changedTouches: [t1_start, t2_start],
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+
+      // Step 2: Touchmove spreading fingers to 250px apart (2.5x distance)
+      const t1_move = new Touch({
+        identifier: 1,
+        target: wrapper,
+        clientX: cx - 125,
+        clientY: cy,
+        pageX: cx - 125,
+        pageY: cy,
+      })
+      const t2_move = new Touch({
+        identifier: 2,
+        target: wrapper,
+        clientX: cx + 125,
+        clientY: cy,
+        pageX: cx + 125,
+        pageY: cy,
+      })
+
+      container.dispatchEvent(
+        new TouchEvent('touchmove', {
+          touches: [t1_move, t2_move],
+          targetTouches: [t1_move, t2_move],
+          changedTouches: [t1_move, t2_move],
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+
+      // Wait 100ms for React render
+      await new Promise((r) => setTimeout(r, 100))
+
+      // Capture transform state during pinch
+      const styleDuringPinch = wrapper.style.transform
+      const originDuringPinch = wrapper.style.transformOrigin
+      const zIndexDuringPinch = wrapper.style.zIndex
+
+      // Check for backdrop dimming element
+      const dimOverlay = document.querySelector('div.fixed.inset-0.z-40.bg-black, div.fixed.inset-0.z-30.bg-black') as HTMLElement
+      const dimOpacity = dimOverlay ? window.getComputedStyle(dimOverlay).opacity : null
+
+      // Step 3: Touchend (release fingers)
+      container.dispatchEvent(
+        new TouchEvent('touchend', {
+          touches: [],
+          targetTouches: [],
+          changedTouches: [t1_move, t2_move],
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+
+      return {
+        styleDuringPinch,
+        originDuringPinch,
+        zIndexDuringPinch,
+        dimOpacity,
+      }
+    })
+
+    console.log('Pinch Gesture Evaluation Results:', result)
+
+    // Wait for the 250ms snap-back animation to finish
+    console.log('5. Waiting 400ms for spring-back snap animation...')
+    await page.waitForTimeout(400)
+
+    const resetResult = await page.evaluate(() => {
+      const img = document.querySelector('div[style*="transform"] img') as HTMLElement
+      const wrapper = img?.parentElement as HTMLElement
+      return {
+        styleAfterReset: wrapper?.style.transform ?? null,
+        zIndexAfterReset: wrapper?.style.zIndex ?? null,
+      }
+    })
+
+    console.log('Reset Evaluation Results:', resetResult)
+
+    const screenshotsDir = path.join(process.cwd(), 'test-screenshots')
+    if (!fs.existsSync(screenshotsDir)) fs.mkdirSync(screenshotsDir, { recursive: true })
+    await page.screenshot({ path: path.join(screenshotsDir, 'mobile-viewer-modal.png') })
+    console.log('✓ Captured screenshot to test-screenshots/mobile-viewer-modal.png')
+
+    // Test 6: Standalone Photo Page Pinch Zoom
+    console.log('6. Testing photo detail page (/photo/...)...')
+    const imgId = await page.evaluate(() => {
+      const url = new URL(window.location.href)
+      return url.searchParams.get('img')
+    })
+
+    if (imgId) {
+      await page.goto(`http://localhost:3000/photo/${imgId}`, { waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(2000)
+
+      const photoDetailResult = await page.evaluate(async () => {
+        const wrapper = document.querySelector('div.will-change-transform') as HTMLElement
+        const container = wrapper?.parentElement as HTMLElement
+        if (!wrapper || !container) return { error: 'Could not find PinchZoomImage' }
+
+        const rect = wrapper.getBoundingClientRect()
+        const cx = rect.left + rect.width / 2
+        const cy = rect.top + rect.height / 2
+
+        // 2-finger start (80px apart)
+        const t1_s = new Touch({ identifier: 1, target: wrapper, clientX: cx - 40, clientY: cy })
+        const t2_s = new Touch({ identifier: 2, target: wrapper, clientX: cx + 40, clientY: cy })
+        container.dispatchEvent(new TouchEvent('touchstart', { touches: [t1_s, t2_s], bubbles: true, cancelable: true }))
+
+        // 2-finger move (200px apart = 2.5x scale)
+        const t1_m = new Touch({ identifier: 1, target: wrapper, clientX: cx - 100, clientY: cy })
+        const t2_m = new Touch({ identifier: 2, target: wrapper, clientX: cx + 100, clientY: cy })
+        container.dispatchEvent(new TouchEvent('touchmove', { touches: [t1_m, t2_m], bubbles: true, cancelable: true }))
+
+        // Wait 100ms for React render
+        await new Promise((r) => setTimeout(r, 100))
+        const styleDuringPinch = wrapper.style.transform
+        const zIndexDuringPinch = wrapper.style.zIndex
+
+        // Release
+        container.dispatchEvent(new TouchEvent('touchend', { touches: [], bubbles: true, cancelable: true }))
+
+        // Wait 350ms for spring-back reset
+        await new Promise((r) => setTimeout(r, 350))
+        const styleAfterReset = wrapper.style.transform
+
+        return { styleDuringPinch, zIndexDuringPinch, styleAfterReset }
+      })
+
+      console.log('Photo Detail Page Pinch Result:', photoDetailResult)
+      await page.screenshot({ path: path.join(screenshotsDir, 'photo-detail-page.png') })
+      console.log('✓ Captured photo detail screenshot.')
+    }
+
+    console.log('\n=============================================')
+    console.log('ALL TESTS PASSED SUCCESSFULLY! ✓')
+    console.log('=============================================')
+  } finally {
+    await browser.close()
+  }
+}
+
+run().catch((err) => {
+  console.error('Test Failed:', err)
+  process.exit(1)
+})
+```
+
+### scripts/test-tools/check-users.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2472 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { createClient } from '@supabase/supabase-js'
+import fs from 'fs'
+
+// Minimal .env.local loader (avoids the dotenv dependency).
+// Run with: npx tsx check-users.ts
+for (const line of fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)) {
+  if (line.trim().startsWith('#')) continue
+  const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/)
+  if (!m) continue
+  if (!(m[1] in process.env)) process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '')
+}
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
+const supabase = createClient(supabaseUrl, supabaseKey)
+
+async function main() {
+  // First, check if there are users
+  const { data: users, error } = await supabase.auth.admin.listUsers()
+  if (error) {
+    console.error('Error fetching users:', error)
+    return
+  }
+  
+  const allUsers = users.users
+  console.log('Total users:', allUsers.length)
+  
+  if (allUsers.length === 0) {
+    console.log('No users found. Creating admin@luma.com / password123...')
+    const { data: newUser, error: createError } = await supabase.auth.admin.createUser({
+      email: 'admin@luma.com',
+      password=[REDACTED:SECRET],
+      email_confirm: true,
+    })
+    
+    if (createError) {
+      console.error('Failed to create user:', createError)
+      return
+    }
+    
+    console.log('User created:', newUser.user.id)
+    updateEnv(newUser.user.id)
+    return
+  }
+
+  // Find designated admin or keep existing
+  const designatedAdmin = allUsers.find(u => u.email === 'aditya007.g1@gmail.com') || allUsers.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0]
+  console.log(`Admin user: ${designatedAdmin.email} (ID: ${designatedAdmin.id})`)
+
+  if (!designatedAdmin.confirmed_at) {
+    console.log('Email not confirmed. Confirming now...')
+    await supabase.auth.admin.updateUserById(designatedAdmin.id, { email_confirm: true })
+    console.log('Email confirmed.')
+  }
+
+  updateEnv(designatedAdmin.id)
+}
+
+function updateEnv(adminId: string) {
+  let env = fs.readFileSync('.env.local', 'utf8')
+  
+  if (env.includes('ADMIN_USER_ID=')) {
+    env = env.replace(/ADMIN_USER_ID="[^"]*"/, `ADMIN_USER_ID="${adminId}"`)
+  } else {
+    env += `\nADMIN_USER_ID="${adminId}"\n`
+  }
+  
+  fs.writeFileSync('.env.local', env)
+  console.log(`Updated .env.local with ADMIN_USER_ID="${adminId}"`)
+}
+
+main()
+```
+
+### scripts/test-tools/feed-merge-test.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 7080 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```mjs
+// =============================================================================
+// feed-merge-test.mjs — unit checks for the personalized feed merge
+// (run: node feed-merge-test.mjs)
+//
+// Requires Node >= 22.18 (native TypeScript type-stripping). `feed-merge.ts`
+// has no runtime imports, so it loads as-is.
+//
+// The first case is the production regression: the unscoped feed renders the
+// whole published catalog, so every recommendation was already on screen and
+// the old "drop recommendations that are already rendered" filter returned the
+// untouched organic feed on every load.
+// =============================================================================
+import { mergePersonalizedFeed, RECOMMENDATION_CADENCE } from './lib/recommendation/feed-merge.ts'
+
+let failures = 0
+
+function check(name, cond) {
+  if (cond) {
+    console.log(`  ✓ ${name}`)
+  } else {
+    console.error(`  ✗ ${name}`)
+    failures++
+  }
+}
+
+function feed(ids) {
+  return ids.map((id) => ({ id }))
+}
+
+function duplicateIds(images) {
+  const seen = new Set()
+  const dupes = new Set()
+  for (const image of images) {
+    if (seen.has(image.id)) dupes.add(image.id)
+    seen.add(image.id)
+  }
+  return [...dupes]
+}
+
+function positionsOf(output, recs) {
+  const wanted = new Set(recs.map((r) => r.id))
+  return output.map((img, i) => (wanted.has(img.id) ? i : -1)).filter((i) => i >= 0)
+}
+
+// ---------------------------------------------------------------------------
+// 1. Regression: whole catalog already rendered + every recommendation on screen
+//    152 organic images, 24 ranked recommendations, all already in the feed —
+//    the exact situation that produced an unchanged feed before.
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(Array.from({ length: 152 }, (_, i) => `img-${i}`))
+  // Scattered (not newest-first) picks, so a no-op merge cannot pass by luck.
+  const recs = feed(Array.from({ length: 24 }, (_, i) => `img-${i * 6}`))
+
+  const out = mergePersonalizedFeed(organic, recs)
+
+  check(`length preserved across a fully covered feed (got ${out.length})`, out.length === 152)
+  check('no id rendered twice', duplicateIds(out).length === 0)
+  check(
+    'no image lost (organic ids ⊆ output ids)',
+    new Set(out.map((o) => o.id)).size === 152 &&
+      organic.every((img) => out.some((o) => o.id === img.id))
+  )
+  check(
+    'feed order actually changed',
+    out.map((o) => o.id).join(',') !== organic.map((o) => o.id).join(',')
+  )
+
+  const positions = positionsOf(out, recs)
+  check(`all ${recs.length} recommendations survived the merge`, positions.length === 24)
+  check(
+    `first recommendation at the first reserved slot (index ${positions[0]})`,
+    positions[0] === RECOMMENDATION_CADENCE
+  )
+  check(
+    'every recommendation sits on a reserved slot',
+    positions.every((p) => (p + 1) % (RECOMMENDATION_CADENCE + 1) === 0)
+  )
+  check(
+    'recommendation rank order preserved',
+    positions.every((p, i) => i === 0 || p > positions[i - 1])
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 2. Recommendations that are not in the feed extend it with new content
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(['o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'o8'])
+  const recs = feed(['new1', 'new2']) // slots = floor(8 / 4) = 2
+
+  const out = mergePersonalizedFeed(organic, recs)
+  check(
+    'new recommendations are added',
+    out.some((o) => o.id === 'new1') && out.some((o) => o.id === 'new2')
+  )
+  check(`length grows by the new items (got ${out.length})`, out.length === 10)
+  check('no duplicate ids', duplicateIds(out).length === 0)
+  check(
+    'new recommendations land on reserved slots',
+    positionsOf(out, recs).join(',') === `${RECOMMENDATION_CADENCE},${RECOMMENDATION_CADENCE * 2 + 1}`
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 3. Cadence placement with a clean feed (12 organic, 3 recommendations)
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(Array.from({ length: 12 }, (_, i) => `o${i}`))
+  const recs = feed(['r0', 'r1', 'r2'])
+
+  const out = mergePersonalizedFeed(organic, recs)
+  const positions = positionsOf(out, recs)
+  check(
+    `recommendations placed every ${RECOMMENDATION_CADENCE + 1} slots (got ${positions.join(',')})`,
+    positions.join(',') === '4,9,14'
+  )
+  check('no duplicates', duplicateIds(out).length === 0)
+}
+
+// ---------------------------------------------------------------------------
+// 4. Short feed: no reserved slot available, nothing may be duplicated
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(['a', 'b', 'c'])
+  const recs = feed(['a', 'b', 'x'])
+
+  const out = mergePersonalizedFeed(organic, recs)
+  check(
+    'short feed keeps every organic image',
+    ['a', 'b', 'c'].every((id) => out.some((o) => o.id === id))
+  )
+  check('overlapping recommendations do not duplicate', duplicateIds(out).length === 0)
+  check('the genuinely new recommendation is still appended', out[out.length - 1].id === 'x')
+}
+
+// ---------------------------------------------------------------------------
+// 5. Defensive dedupe + determinism
+// ---------------------------------------------------------------------------
+{
+  const organic = feed(Array.from({ length: 20 }, (_, i) => `o${i}`))
+  const recs = feed(['o3', 'o3', 'o7', 'o7', 'o7'])
+
+  const out = mergePersonalizedFeed(organic, recs)
+  check('repeated recommendation entries collapse to one occurrence', duplicateIds(out).length === 0)
+  check('output is never shorter than the organic feed', out.length >= organic.length)
+
+  const out1 = mergePersonalizedFeed(organic, recs)
+  const out2 = mergePersonalizedFeed(organic, recs)
+  check('deterministic output', JSON.stringify(out1) === JSON.stringify(out2))
+}
+
+// ---------------------------------------------------------------------------
+// 6. Edge cases
+// ---------------------------------------------------------------------------
+check('empty organic feed passthrough', mergePersonalizedFeed([], feed(['r1'])).length === 0)
+check('empty recommendations passthrough', mergePersonalizedFeed(feed(['o1', 'o2']), []).length === 2)
+check(
+  'single image that is both organic and recommended is not duplicated',
+  duplicateIds(mergePersonalizedFeed(feed(['o1']), feed(['o1']))).length === 0
+)
+check(
+  'invalid cadence throws',
+  (() => {
+    try {
+      mergePersonalizedFeed(feed(['o1']), feed(['r1']), 0)
+      return false
+    } catch {
+      return true
+    }
+  })()
+)
+
+// ---------------------------------------------------------------------------
+if (failures > 0) {
+  console.error(`\n${failures} check(s) FAILED`)
+  process.exit(1)
+} else {
+  console.log('\nAll feed-merge checks passed')
+}
+```
+
+### scripts/test-tools/guest-recommendation-test.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 5375 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```mjs
+// Unit checks for anonymous browser-local recommendation behavior.
+// Run: node guest-recommendation-test.mjs
+import {
+  personalizeGuestFeed,
+  recordGuestInteraction,
+} from './lib/recommendation/guest-profile.ts'
+
+let failures = 0
+function check(name, condition) {
+  if (condition) console.log(`  ✓ ${name}`)
+  else {
+    console.error(`  ✗ ${name}`)
+    failures++
+  }
+}
+
+function image(id, category, model) {
+  return { id, category, category_slug: category, model_name: model, model_slug: model }
+}
+
+const empty = {
+  categories: {},
+  models: {},
+  seen: [],
+  interactions: 0,
+  updatedAt: Date.now(),
+}
+const portrait = image('portrait-1', 'portraits', 'model-a')
+const landscape = image('landscape-1', 'landscapes', 'model-b')
+
+const afterView = recordGuestInteraction(portrait, 'view', empty)
+const profile = recordGuestInteraction(portrait, 'download', afterView)
+
+check('strong action outweighs ordinary view', profile.models['model-a'] > 0.8)
+check('multiple dimensions are retained', profile.categories.portraits > 0)
+check('recently viewed ids are stored without duplication', profile.seen.length === 1)
+
+const feed = [
+  portrait,
+  landscape,
+  image('portrait-2', 'portraits', 'model-a'),
+  image('other-1', 'abstract', 'model-c'),
+  image('portrait-3', 'portraits', 'model-a'),
+  image('other-2', 'nature', 'model-d'),
+]
+const ranked = personalizeGuestFeed(feed, profile)
+check('known interests move toward the front', ranked[0].id === 'portrait-2')
+check(
+  'seen content is penalized relative to unseen matches',
+  ranked.findIndex((item) => item.id === portrait.id) > ranked.findIndex((item) => item.id === 'portrait-2')
+)
+check(
+  'guest ranking preserves every image exactly once',
+  ranked.length === feed.length && new Set(ranked.map((item) => item.id)).size === feed.length
+)
+check(
+  'controlled exploration remains present',
+  ranked.some((item) => item.category_slug === 'abstract' || item.category_slug === 'nature')
+)
+
+// ---------------------------------------------------------------------------
+// 4:1 Interleaving Test with at least 8 relevant items and sufficient discovery
+// ---------------------------------------------------------------------------
+const eightRelevantFourDiscovery = [
+  ...Array.from({ length: 8 }, (_, i) => image(`rel-${i + 1}`, 'portraits', 'model-a')),
+  ...Array.from({ length: 4 }, (_, i) => image(`disc-${i + 1}`, 'unexplored-cat', `unexplored-mod-${i}`)),
+]
+const ranked8x4 = personalizeGuestFeed(eightRelevantFourDiscovery, profile)
+
+check(
+  '4:1 interleaving: feed length preserved',
+  ranked8x4.length === 12 && new Set(ranked8x4.map((img) => img.id)).size === 12
+)
+check(
+  '4:1 interleaving: first discovery item is at index 4',
+  ranked8x4[4].id.startsWith('disc-')
+)
+check(
+  '4:1 interleaving: items 0-3 are relevant',
+  ranked8x4.slice(0, 4).every((img) => img.id.startsWith('rel-'))
+)
+check(
+  '4:1 interleaving: second discovery item is at index 9',
+  ranked8x4[9].id.startsWith('disc-')
+)
+check(
+  '4:1 interleaving: items 5-8 are relevant',
+  ranked8x4.slice(5, 9).every((img) => img.id.startsWith('rel-'))
+)
+check(
+  '4:1 interleaving: remaining discovery items appended at tail',
+  ranked8x4[10].id.startsWith('disc-') && ranked8x4[11].id.startsWith('disc-')
+)
+
+// ---------------------------------------------------------------------------
+// Small Feed Tests: Ensure no out-of-range, NaN, or unexpected insertion
+// ---------------------------------------------------------------------------
+// Case A: 3 relevant (< 4) + 2 discovery -> discovery appended at end
+const smallFeedA = [
+  ...Array.from({ length: 3 }, (_, i) => image(`rel-s-${i + 1}`, 'portraits', 'model-a')),
+  ...Array.from({ length: 2 }, (_, i) => image(`disc-s-${i + 1}`, 'unexplored-cat', `mod-${i}`)),
+]
+const rankedSmallA = personalizeGuestFeed(smallFeedA, profile)
+check(
+  'small feed (< 4 relevant): all 3 relevant first, then discovery',
+  rankedSmallA.slice(0, 3).every((img) => img.id.startsWith('rel-s-')) &&
+  rankedSmallA.slice(3).every((img) => img.id.startsWith('disc-s-')) &&
+  rankedSmallA.length === 5
+)
+
+// Case B: 5 relevant + 2 discovery -> slot 4 is discovery, slot 5 is 5th relevant, slot 6 is discovery
+const smallFeedB = [
+  ...Array.from({ length: 5 }, (_, i) => image(`rel-b-${i + 1}`, 'portraits', 'model-a')),
+  ...Array.from({ length: 2 }, (_, i) => image(`disc-b-${i + 1}`, 'unexplored-cat', `mod-${i}`)),
+]
+const rankedSmallB = personalizeGuestFeed(smallFeedB, profile)
+check(
+  'small feed (5 relevant): discovery at slot 4 and slot 6',
+  rankedSmallB[4].id.startsWith('disc-b-') &&
+  rankedSmallB[5].id.startsWith('rel-b-') &&
+  rankedSmallB[6].id.startsWith('disc-b-') &&
+  rankedSmallB.length === 7
+)
+
+// Case C: 0 relevant + 4 discovery -> preserved as-is
+const smallFeedC = Array.from({ length: 4 }, (_, i) => image(`disc-c-${i + 1}`, 'unexplored-cat', `mod-${i}`))
+const rankedSmallC = personalizeGuestFeed(smallFeedC, profile)
+check(
+  'small feed (0 relevant): discovery items preserved in order',
+  rankedSmallC.length === 4 && rankedSmallC.every((img, i) => img.id === `disc-c-${i + 1}`)
+)
+
+if (failures > 0) {
+  console.error(`\n${failures} check(s) FAILED`)
+  process.exit(1)
+}
+console.log('\nAll guest recommendation checks passed')
+```
+
+### scripts/test-tools/recommendation-sql-test.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 2110 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```mjs
+// Static migration contract checks. These do not replace executing the SQL
+// against Supabase, but they catch accidental removal of core safety/ranking
+// invariants without requiring a database fixture.
+import { readFileSync } from 'node:fs'
+
+const sql = readFileSync(new URL('./recommendation-migration.sql', import.meta.url), 'utf8')
+const checks = [
+  ['retry-safe event key', /unique \(user_id, event_key\)/i],
+  ['actual impression event', /'skip', 'impression'/],
+  ['short-term category profile', /'short_categories'/],
+  ['long-term category profile', /'long_categories'/],
+  ['per-interest candidate quota', /partition by tm\.id/],
+  ['visible exposure suppression', /event_type = 'impression'/],
+  ['collaborative candidate source', /'collaborative'::text/],
+  ['confidence ramp for light users', /ln\(count\(\*\)::float \+ 1\.0\) \/ ln\(21\.0\)/],
+  ['RPCs revoked from public', /revoke execute on function public\.rank_candidates[\s\S]*from anon, authenticated, public/i],
+  ['profile self-update policy removed', /drop policy if exists "Users can update their own profile"/],
+  ['retention aligned with 180-day profile window', /delete from public\.user_events\s+where created_at < now\(\) - interval '180 days'/i],
+  ['fail-fast schema upgrade (no silent exception catch)', (s) => !/raise warning 'user_events dedup upgrade skipped/i.test(s)],
+  ['postcondition check: event_key column', /raise exception 'Postcondition failed: public\.user_events missing event_key column'/i],
+  ['postcondition check: event_key constraint', /raise exception 'Postcondition failed: public\.user_events missing user_events_event_key_unique constraint'/i],
+]
+
+let failures = 0
+for (const [name, pattern] of checks) {
+  const passed = typeof pattern === 'function' ? pattern(sql) : pattern.test(sql)
+  if (passed) console.log(`  ✓ ${name}`)
+  else {
+    console.error(`  ✗ ${name}`)
+    failures++
+  }
+}
+
+if (failures > 0) {
+  console.error(`\n${failures} SQL contract check(s) FAILED`)
+  process.exit(1)
+}
+console.log('\nAll recommendation SQL contract checks passed')
+```
+
+### scripts/test-tools/recommendation-test.mjs
+
+| Field | Value |
+| --- | --- |
+| Bytes | 5358 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```mjs
+// =============================================================================
+// recommendation-test.mjs — unit checks for the recommendation system's
+// pure functions (run: node recommendation-test.mjs)
+//
+// Requires Node >= 22.18 (native TypeScript type-stripping). The diversity
+// module's only import is a type-only import, which is erased at runtime.
+// =============================================================================
+import { diversifyFeed } from './lib/recommendation/diversity.ts'
+
+let failures = 0
+
+function check(name, cond) {
+  if (cond) {
+    console.log(`  ✓ ${name}`)
+  } else {
+    console.error(`  ✗ ${name}`)
+    failures++
+  }
+}
+
+function img(id, model, cat, score) {
+  return {
+    image_id: id,
+    final_score: score,
+    category_id: cat,
+    model_id: model,
+    title: id,
+    image_url: id,
+    width: 100,
+    height: 100,
+    category_name: cat,
+    category_slug: cat,
+    model_name_out: model,
+    model_slug: model,
+    favorites_count: 0,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 1. Consecutive model limit (≤ 3) — with alternatives available
+// ---------------------------------------------------------------------------
+{
+  const images = [
+    img('m1', 'M', 'c1', 100),
+    img('m2', 'M', 'c1', 99),
+    img('m3', 'M', 'c2', 98),
+    img('m4', 'M', 'c2', 97),
+    img('a1', 'A', 'c3', 96),
+    img('m5', 'M', 'c1', 95),
+    img('m6', 'M', 'c2', 94),
+    img('b1', 'B', 'c3', 93),
+  ]
+  const out = diversifyFeed(images, new Set(['c1', 'c2', 'c3']))
+  let maxRun = 1
+  let run = 1
+  for (let i = 1; i < out.length; i++) {
+    run = out[i].model_id === out[i - 1].model_id ? run + 1 : 1
+    maxRun = Math.max(maxRun, run)
+  }
+  check(`model run limit ≤ 3 (got max run ${maxRun})`, maxRun <= 3)
+  check(
+    'permutation preserved (model test)',
+    out.length === images.length &&
+      new Set(out.map((o) => o.image_id)).size === images.length
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 2. Consecutive category limit (≤ 4) — with alternatives available
+// ---------------------------------------------------------------------------
+{
+  const images = [
+    img('c1', 'm1', 'C', 100),
+    img('c2', 'm2', 'C', 99),
+    img('c3', 'm3', 'C', 98),
+    img('c4', 'm4', 'C', 97),
+    img('c5', 'm5', 'C', 96),
+    img('x1', 'm6', 'X', 95),
+    img('y1', 'm7', 'Y', 94),
+  ]
+  const out = diversifyFeed(images, new Set(['C', 'X', 'Y']))
+  let maxRun = 1
+  let run = 1
+  for (let i = 1; i < out.length; i++) {
+    run = out[i].category_id === out[i - 1].category_id ? run + 1 : 1
+    maxRun = Math.max(maxRun, run)
+  }
+  check(`category run limit ≤ 4 (got max run ${maxRun})`, maxRun <= 4)
+  check(
+    'permutation preserved (category test)',
+    out.length === images.length &&
+      new Set(out.map((o) => o.image_id)).size === images.length
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 3. Controlled exploration: one unexplored category is promoted into the
+//    early feed, while the full candidate permutation is preserved.
+// ---------------------------------------------------------------------------
+{
+  const images = []
+  for (let i = 0; i < 8; i++) {
+    images.push(img(`e${i}`, `me${i}`, i % 2 === 0 ? 'c1' : 'c2', 100 - i))
+  }
+  images.push(img('u0', 'mu0', 'unexplored', 10))
+  images.push(img('u1', 'mu1', 'unexplored', 9))
+
+  const out = diversifyFeed(images, new Set(['c1', 'c2']))
+  const headUnexplored = out
+    .slice(0, 8)
+    .filter((o) => o.category_id === 'unexplored').length
+  check(
+    `controlled discovery reaches the early feed (head unexplored: ${headUnexplored})`,
+    headUnexplored === 1
+  )
+  check(
+    'permutation preserved (exploration test)',
+    out.length === images.length &&
+      new Set(out.map((o) => o.image_id)).size === images.length
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 4. Determinism
+// ---------------------------------------------------------------------------
+{
+  const images = [
+    img('d1', 'M1', 'C1', 100),
+    img('d2', 'M2', 'C2', 99),
+    img('d3', 'M3', 'C3', 98),
+    img('d4', 'M4', 'C4', 97),
+    img('d5', 'M5', 'C5', 96),
+  ]
+  const out1 = diversifyFeed(images, new Set(['C1', 'C2', 'C3', 'C4', 'C5']))
+  const out2 = diversifyFeed(images, new Set(['C1', 'C2', 'C3', 'C4', 'C5']))
+  check(
+    'deterministic output',
+    JSON.stringify(out1.map((o) => o.image_id)) ===
+      JSON.stringify(out2.map((o) => o.image_id))
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 5. Edge cases
+// ---------------------------------------------------------------------------
+check('empty array passthrough', diversifyFeed([], new Set()).length === 0)
+{
+  const single = [img('s1', 'M', 'C', 100)]
+  check(
+    'single item passthrough',
+    diversifyFeed(single, new Set(['C']))[0].image_id === 's1'
+  )
+}
+
+// ---------------------------------------------------------------------------
+if (failures > 0) {
+  console.error(`\n${failures} check(s) FAILED`)
+  process.exit(1)
+} else {
+  console.log('\nAll recommendation checks passed')
+}
+```
+
 ### scripts/test-tools/search-logic-test.mjs
 
 | Field | Value |
@@ -3321,30 +2924,1001 @@ run().catch((err) => {
 
 ```
 
-### .agents/rules/context-curation.md
+### test/admin-invalidation-wiring.test.ts
 
 | Field | Value |
 | --- | --- |
-| Bytes | 1021 |
-| Score | 0 |
-| Why | context |
+| Bytes | 4462 |
+| Score | 18 |
+| Why | test |
 | Status | Full content |
 
 
-```markdown
-# Context Curation and Grounding Rule
+```ts
+import './env'
 
-## 1. Curate `.context/` Documents
-Whenever you solve a tricky bug, resolve an edge case, or make an architectural decision:
-- **Tricky bugs & pitfalls**: Append 2–3 concise lines directly to `.context/gotchas.md` specifying the pitfall, cause, and preventative rule.
-- **Architectural decisions**: Append 2–3 concise lines to `.context/decisions/` (either in `README.md` or a dated entry) recording the context, the decision made, and the rationale.
-- Keep all additions succinct, actionable, and focused on preventing regressions.
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
 
-## 2. Reference Context for Implementations
-- When asked to reference context (e.g., `"Check .context/api-patterns.md and implement..."` or when working on features documented in `.context/`):
-  1. Inspect the referenced file in `.context/` before writing any code.
-  2. Adhere strictly to the established patterns, security boundaries, and database/API conventions documented there.
-  3. Ensure no architectural contradictions are introduced.
+import {
+  CACHE_TAG,
+  imageChangeTags,
+  modelChangeTags,
+  categoryChangeTags,
+  taxonomyChangeTags,
+  shouldBumpSearchVersion,
+} from '@/lib/cache/keys'
+
+describe('admin mutation invalidation wiring (Phase 14)', () => {
+  test('image upload: invalidates images, category, model, and bumps search', () => {
+    const context = {
+      categorySlugs: ['curvy'],
+      modelSlugs: ['elena-k'],
+      relatedChanged: false,
+      searchChanged: true,
+    }
+    const tags = imageChangeTags(context)
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('curvy')))
+    assert.ok(tags.includes(CACHE_TAG.model('elena-k')))
+    assert.equal(tags.includes(CACHE_TAG.related), false)
+    assert.equal(shouldBumpSearchVersion(context), true)
+  })
+
+  test('image edit: changing category invalidates both old and new category tags and related', () => {
+    const context = {
+      categorySlugs: ['blonde', 'brunette'],
+      modelSlugs: ['elena-k', 'elena-k'],
+      relatedChanged: true,
+      searchChanged: true,
+    }
+    const tags = imageChangeTags(context)
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('blonde')))
+    assert.ok(tags.includes(CACHE_TAG.category('brunette')))
+    assert.ok(tags.includes(CACHE_TAG.model('elena-k')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+    assert.equal(shouldBumpSearchVersion(context), true)
+  })
+
+  test('image edit: metadata-only edit does not invalidate related images', () => {
+    const context = {
+      categorySlugs: ['blonde', 'blonde'],
+      modelSlugs: ['elena-k', 'elena-k'],
+      relatedChanged: false,
+      searchChanged: true,
+    }
+    const tags = imageChangeTags(context)
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.equal(tags.includes(CACHE_TAG.related), false)
+    assert.equal(shouldBumpSearchVersion(context), true)
+  })
+
+  test('image deletion: invalidates images, category, model, and related images', () => {
+    const context = {
+      categorySlugs: ['petite'],
+      modelSlugs: ['sara-j'],
+      relatedChanged: true,
+      searchChanged: true,
+    }
+    const tags = imageChangeTags(context)
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('petite')))
+    assert.ok(tags.includes(CACHE_TAG.model('sara-j')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+  })
+
+  test('model create: invalidates models list, images, and model slug', () => {
+    const tags = modelChangeTags(['new-model'])
+    assert.ok(tags.includes(CACHE_TAG.models))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.model('new-model')))
+  })
+
+  test('model update/rename: invalidates old and new model slugs and related', () => {
+    const tags = modelChangeTags(['old-slug', 'new-slug'], { relatedChanged: true })
+    assert.ok(tags.includes(CACHE_TAG.models))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.model('old-slug')))
+    assert.ok(tags.includes(CACHE_TAG.model('new-slug')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+  })
+
+  test('model delete: invalidates models list, images, and model slug', () => {
+    const tags = modelChangeTags(['deleted-model'], { relatedChanged: true })
+    assert.ok(tags.includes(CACHE_TAG.models))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.model('deleted-model')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+  })
+
+  test('category create/rename/delete: invalidates categories, images, and category slugs', () => {
+    const tags = categoryChangeTags(['curvy', 'voluptuous'])
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('curvy')))
+    assert.ok(tags.includes(CACHE_TAG.category('voluptuous')))
+  })
+
+  test('category thumbnail update: invalidates categories list', () => {
+    const tags = categoryChangeTags([])
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.ok(tags.includes(CACHE_TAG.images))
+  })
+
+  test('tag create/delete: invalidates search taxonomy and images', () => {
+    const tags = taxonomyChangeTags()
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.equal(tags.includes(CACHE_TAG.related), false)
+  })
+})
+```
+
+### test/auth-flow.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1434 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { sanitizeRedirect } from '../lib/actions/auth-actions'
+
+test('Authentication Flow - Redirection Security & Sanitization', async (t) => {
+  await t.test('allows valid relative internal paths', async () => {
+    assert.equal(await sanitizeRedirect('/favorites'), '/favorites')
+    assert.equal(await sanitizeRedirect('/creator/eva-elfie'), '/creator/eva-elfie')
+    assert.equal(await sanitizeRedirect('/admin/upload'), '/admin/upload')
+    assert.equal(await sanitizeRedirect('/photo/123?tab=info'), '/photo/123?tab=info')
+  })
+
+  await t.test('blocks protocol-relative URLs (open redirect vector //evil.com)', async () => {
+    assert.equal(await sanitizeRedirect('//evil.com'), '/')
+    assert.equal(await sanitizeRedirect('//google.com/phishing'), '/')
+  })
+
+  await t.test('blocks absolute external URLs', async () => {
+    assert.equal(await sanitizeRedirect('https://malicious.example.com'), '/')
+    assert.equal(await sanitizeRedirect('http://attacker.com/steal-token'), '/')
+    assert.equal(await sanitizeRedirect('javascript:alert(1)'), '/')
+  })
+
+  await t.test('handles empty or missing parameters gracefully', async () => {
+    assert.equal(await sanitizeRedirect(''), '/')
+    assert.equal(await sanitizeRedirect(null), '/')
+    assert.equal(await sanitizeRedirect(undefined), '/')
+    assert.equal(await sanitizeRedirect('   '), '/')
+  })
+})
+```
+
+### test/cache-invalidation.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3318 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import {
+  CACHE_TAG,
+  categoryChangeTags,
+  imageChangeTags,
+  modelChangeTags,
+  shouldBumpSearchVersion,
+  taxonomyChangeTags,
+} from '@/lib/cache/keys'
+
+describe('image mutations invalidate the right caches', () => {
+  test('a new image drops image lists and both scoped pages', () => {
+    const tags = new Set(
+      imageChangeTags({
+        categorySlugs: ['curvy'],
+        modelSlugs: ['gal-gadot'],
+        relatedChanged: false,
+        searchChanged: true,
+      })
+    )
+
+    assert.equal(tags.has(CACHE_TAG.images), true)
+    assert.equal(tags.has(CACHE_TAG.category('curvy')), true)
+    assert.equal(tags.has(CACHE_TAG.model('gal-gadot')), true)
+    assert.equal(tags.has(CACHE_TAG.related), false, 'similarity graph did not change')
+    assert.equal(shouldBumpSearchVersion({ searchChanged: true }), true)
+  })
+
+  test('changing an image category drops BOTH categories', () => {
+    const tags = imageChangeTags({
+      categorySlugs: ['curvy', 'petite'],
+      modelSlugs: [null, undefined, ''],
+      relatedChanged: true,
+      searchChanged: true,
+    })
+
+    assert.ok(tags.includes(CACHE_TAG.category('curvy')))
+    assert.ok(tags.includes(CACHE_TAG.category('petite')))
+    assert.ok(tags.includes(CACHE_TAG.related))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.equal(tags.some((tag) => tag.startsWith('model:')), false)
+  })
+
+  test('metadata-only edits do not churn related-image caches', () => {
+    const tags = imageChangeTags({ searchChanged: true })
+    assert.deepEqual(tags, [CACHE_TAG.images])
+    assert.equal(shouldBumpSearchVersion({ searchChanged: true }), true)
+    assert.equal(shouldBumpSearchVersion({ searchChanged: false }), false)
+    assert.equal(shouldBumpSearchVersion({}), false)
+  })
+
+  test('publishing or unpublishing invalidates the list cache', () => {
+    assert.deepEqual(imageChangeTags({}), [CACHE_TAG.images])
+  })
+})
+
+describe('taxonomy and model mutations', () => {
+  test('renaming a model drops the models, images and both model memo keys', () => {
+    const tags = modelChangeTags(['old-slug', 'new-slug'], { relatedChanged: true })
+    assert.ok(tags.includes(CACHE_TAG.models))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.related))
+    assert.ok(tags.includes(CACHE_TAG.model('old-slug')))
+    assert.ok(tags.includes(CACHE_TAG.model('new-slug')))
+  })
+
+  test('renaming a category drops the categories list and the category pages', () => {
+    const tags = categoryChangeTags(['curvy'])
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.category('curvy')))
+  })
+
+  test('tag changes only affect search-visible payloads', () => {
+    const tags = taxonomyChangeTags()
+    assert.ok(tags.includes(CACHE_TAG.images))
+    assert.ok(tags.includes(CACHE_TAG.categories))
+    assert.equal(tags.includes(CACHE_TAG.related), false)
+  })
+
+  test('empty slug values are never turned into tags', () => {
+    const tags = imageChangeTags({ categorySlugs: [null, '', undefined] })
+    assert.deepEqual(tags, [CACHE_TAG.images])
+  })
+})
+```
+
+### test/cache-keys.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 4865 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import {
+  CACHE_NAMESPACE,
+  CACHE_TAG,
+  categoryChangeTags,
+  cacheKeys,
+  hashFilters,
+  imageChangeTags,
+  modelChangeTags,
+  shouldBumpSearchVersion,
+  stableStringify,
+  taxonomyChangeTags,
+} from '@/lib/cache/keys'
+import { isCacheLoggingEnabled, maskKeyForLog } from '@/lib/cache/logger'
+import { normalizeSearchTerm } from '@/lib/normalize'
+
+describe('cache keys — namespace', () => {
+  test('every key lives under the versioned namespace', () => {
+    const keys = [
+      cacheKeys.modelsList(),
+      cacheKeys.modelDetail('gal-gadot'),
+      cacheKeys.modelImages('gal-gadot', 2, 24),
+      cacheKeys.categoriesList(),
+      cacheKeys.categoriesWithCounts(),
+      cacheKeys.imagesHome(),
+      cacheKeys.imagesForModel('model-id'),
+      cacheKeys.imagesForCategory('category-id'),
+      cacheKeys.imagesBrowse({ page: 1, limit: 20 }),
+      cacheKeys.searchImages(3, { q: 'pink hair', page: 1 }),
+      cacheKeys.personalizedSearchImages(3, 'user-id', { q: 'pink hair', page: 1 }),
+      cacheKeys.searchSuggestions(3, 'pink hair'),
+      cacheKeys.relatedImages('image-id', 48),
+      cacheKeys.trendingImages(20),
+      cacheKeys.searchVersion(),
+      cacheKeys.tagSet(CACHE_TAG.images),
+    ]
+
+    for (const key of keys) {
+      assert.ok(
+        key.startsWith(`${CACHE_NAMESPACE}:`),
+        `expected ${key} to start with the cache namespace`
+      )
+    }
+  })
+
+  test('a namespace bump invalidates everything by construction', () => {
+    assert.equal(CACHE_NAMESPACE, 'gallery:v1')
+    assert.match(cacheKeys.searchImages(7, { page: 1 }), /:search:v7:images:/)
+  })
+})
+
+describe('cache keys — deterministic filters', () => {
+  test('property order does not change the hash', () => {
+    const a = hashFilters({ page: 1, category: 'curvy', limit: 20 })
+    const b = hashFilters({ limit: 20, category: 'curvy', page: 1 })
+    assert.equal(a, b)
+  })
+
+  test('empty and undefined values are ignored', () => {
+    const withEmpty = hashFilters({ page: 1, category: undefined, q: '', limit: 20 })
+    const withoutThem = hashFilters({ page: 1, limit: 20 })
+    assert.equal(withEmpty, withoutThem)
+    assert.equal(stableStringify({ page: 1, q: null }), 'page=1')
+  })
+
+  test('different filters produce different hashes', () => {
+    assert.notEqual(
+      hashFilters({ page: 1, limit: 20 }),
+      hashFilters({ page: 2, limit: 20 })
+    )
+    assert.notEqual(
+      hashFilters({ category: 'curvy' }),
+      hashFilters({ category: 'petite' })
+    )
+  })
+
+  test('a query string parses to the same key regardless of parameter order', () => {
+    const first = new URLSearchParams('page=1&category=curvy&limit=20')
+    const second = new URLSearchParams('limit=20&category=curvy&page=1')
+    const toFilters = (params: URLSearchParams) => ({
+      page: params.get('page'),
+      category: params.get('category'),
+      limit: params.get('limit'),
+    })
+    assert.equal(hashFilters(toFilters(first)), hashFilters(toFilters(second)))
+  })
+})
+
+describe('search term normalisation', () => {
+  test('trim, case and repeated whitespace collapse to one key', () => {
+    const expected = normalizeSearchTerm('pink hair')
+    for (const variant of [' Pink Hair ', 'pink hair', 'PINK   HAIR', 'pink\thair']) {
+      assert.equal(normalizeSearchTerm(variant), expected)
+    }
+  })
+
+  test('empty input normalises to an empty key', () => {
+    assert.equal(normalizeSearchTerm('   '), '')
+    assert.equal(normalizeSearchTerm(null), '')
+  })
+
+  test('meaningful multi-word phrases are preserved', () => {
+    assert.equal(normalizeSearchTerm('Gal Gadot'), 'gal gadot')
+    assert.equal(normalizeSearchTerm('curvy'), 'curvy')
+  })
+})
+
+describe('private data never shares a public key', () => {
+  test('personalized search keys are scoped per user', () => {
+    const filters = { q: 'pink hair', page: 1 }
+    assert.notEqual(
+      cacheKeys.personalizedSearchImages(2, 'user-a', filters),
+      cacheKeys.personalizedSearchImages(2, 'user-b', filters)
+    )
+    assert.notEqual(
+      cacheKeys.personalizedSearchImages(2, 'user-a', filters),
+      cacheKeys.searchImages(2, filters)
+    )
+  })
+
+  test('the suggestions key is redacted before logging', () => {
+    const key = cacheKeys.searchSuggestions(2, 'pink hair')
+    assert.equal(key.endsWith('pink hair'), true)
+    assert.equal(maskKeyForLog(key).includes('pink hair'), false)
+  })
+
+  test('non-search keys are logged as-is (they only contain ids/slugs)', () => {
+    const key = cacheKeys.modelDetail('gal-gadot')
+    assert.equal(maskKeyForLog(key), key)
+    assert.equal(isCacheLoggingEnabled(), false, 'test env silences the logger')
+  })
+})
+```
+
+### test/cache-policy.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3491 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import {
+  buildPublicCacheControl,
+  CACHE_TTL,
+  HTTP_CACHE,
+  MAX_CACHE_VALUE_BYTES,
+  PRIVATE_NO_STORE,
+} from '@/lib/cache/policy'
+import { jsonPrivate, jsonPublic, jsonNoStore } from '@/lib/cache/http'
+import { NextResponse } from 'next/server'
+
+describe('cache TTLs follow the client cache policy', () => {
+  test('models and categories are allowed to be stale for minutes', () => {
+    for (const ttl of [
+      CACHE_TTL.modelsList,
+      CACHE_TTL.modelDetail,
+      CACHE_TTL.categories,
+    ]) {
+      assert.ok(
+        ttl >= 300 && ttl <= 900,
+        `expected ${ttl}s to sit inside the 5-15 minute window`
+      )
+    }
+  })
+
+  test('image and search caches stay short so uploads surface quickly', () => {
+    for (const ttl of [
+      CACHE_TTL.imagesList,
+      CACHE_TTL.imagesBrowse,
+      CACHE_TTL.searchImages,
+      CACHE_TTL.searchSuggestions,
+    ]) {
+      assert.ok(ttl >= 30 && ttl <= 120, `expected ${ttl}s to sit inside 30-120s`)
+    }
+  })
+
+  test('related images live for about five minutes', () => {
+    assert.ok(CACHE_TTL.relatedImages >= 240 && CACHE_TTL.relatedImages <= 360)
+  })
+
+  test('no cache value can approach the Upstash REST payload limit', () => {
+    assert.ok(MAX_CACHE_VALUE_BYTES <= 900 * 1024)
+  })
+})
+
+describe('HTTP cache-control headers', () => {
+  test('public GET endpoints advertise s-maxage with stale-while-revalidate', () => {
+    assert.equal(
+      buildPublicCacheControl(HTTP_CACHE.models),
+      'public, s-maxage=60, stale-while-revalidate=300'
+    )
+    assert.equal(
+      buildPublicCacheControl(HTTP_CACHE.searchSuggestions),
+      'public, s-maxage=30, stale-while-revalidate=120'
+    )
+  })
+
+  test('public endpoints are short-lived enough that admin edits surface fast', () => {
+    for (const policy of Object.values(HTTP_CACHE)) {
+      assert.ok(policy.sMaxAge <= 60, `s-maxage must be <= 60s (got ${policy.sMaxAge})`)
+    }
+  })
+
+  test('private endpoints are never cached anywhere', () => {
+    assert.equal(PRIVATE_NO_STORE, 'private, no-store')
+  })
+
+  test('jsonPublic stamps the public policy on the response', () => {
+    const response = jsonPublic({ models: [] }, HTTP_CACHE.models)
+    assert.equal(
+      response.headers.get('Cache-Control'),
+      'public, s-maxage=60, stale-while-revalidate=300'
+    )
+  })
+
+  test('jsonPublic preserves explicit headers it was given', () => {
+    const response = jsonPublic({ ok: true }, HTTP_CACHE.images, {
+      headers: { 'X-Request-Id': 'abc' },
+    })
+    assert.equal(response.headers.get('X-Request-Id'), 'abc')
+    assert.ok(response.headers.get('Cache-Control')?.startsWith('public'))
+  })
+
+  test('jsonPrivate and jsonNoStore are never cacheable', () => {
+    assert.equal(jsonPrivate({ error: 'Unauthorized' }, { status: 401 }).headers.get('Cache-Control'), 'private, no-store')
+    assert.equal(jsonNoStore({ ok: true }).headers.get('Cache-Control'), 'private, no-store')
+  })
+
+  test('an existing NextResponse can be re-stamped safely', () => {
+    const response = NextResponse.json({ ok: true })
+    assert.ok(jsonNoStore(response) instanceof NextResponse)
+    assert.equal(
+      NextResponse.json({ ok: true }).headers.get('Cache-Control'),
+      null,
+      'a bare NextResponse has no cache header, matching current behaviour'
+    )
+  })
+})
+```
+
+### test/cache-store.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 8091 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+
+import { cacheKeys, CACHE_TAG } from '@/lib/cache/keys'
+import { CACHE_TTL, MAX_CACHE_VALUE_BYTES } from '@/lib/cache/policy'
+import { createCacheStore } from '@/lib/cache/store'
+import { FakeRedis } from './fake-redis'
+
+function makeStore(redis: FakeRedis | null) {
+  return createCacheStore({
+    getClient: () => redis,
+    namespace: 'gallery:v1',
+  })
+}
+
+const KEY = cacheKeys.modelsList()
+
+describe('cache store — read path', () => {
+  test('miss fetches from the source and stores the value', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    let fetches = 0
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => {
+      fetches += 1
+      return { models: ['a'] }
+    })
+
+    assert.deepEqual(value, { models: ['a'] })
+    assert.equal(fetches, 1)
+    assert.equal(redis.has(KEY), true)
+  })
+
+  test('hit returns the cached value without touching the source', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+
+    await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => ({ models: ['a'] }))
+
+    let fetches = 0
+    const second = await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => {
+      fetches += 1
+      return { models: ['b'] }
+    })
+
+    assert.deepEqual(second, { models: ['a'] })
+    assert.equal(fetches, 0, 'a hit must not call the fetcher')
+  })
+
+  test('entry expires after its TTL and is refetched', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+
+    await store.getOrSet(KEY, CACHE_TTL.imagesBrowse, async () => ({ page: 1 }))
+    redis.advance(CACHE_TTL.imagesBrowse * 1000 + 1)
+
+    const refreshed = await store.getOrSet(KEY, CACHE_TTL.imagesBrowse, async () => ({
+      page: 2,
+    }))
+    assert.deepEqual(refreshed, { page: 2 })
+  })
+
+  test('a cached null survives a round trip and still counts as a hit', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+
+    await store.getOrSet(KEY, CACHE_TTL.modelDetail, async () => null)
+
+    let fetches = 0
+    const value = await store.getOrSet(KEY, CACHE_TTL.modelDetail, async () => {
+      fetches += 1
+      return { unexpected: true }
+    })
+
+    assert.equal(value, null)
+    assert.equal(fetches, 0, 'negative results are cached, not refetched')
+  })
+
+  test('concurrent requests for one key share a single fetch', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    let fetches = 0
+
+    const fetcher = async () => {
+      fetches += 1
+      return { models: ['a'] }
+    }
+
+    const [a, b, c] = await Promise.all([
+      store.getOrSet(KEY, CACHE_TTL.modelsList, fetcher),
+      store.getOrSet(KEY, CACHE_TTL.modelsList, fetcher),
+      store.getOrSet(KEY, CACHE_TTL.modelsList, fetcher),
+    ])
+
+    assert.deepEqual(a, { models: ['a'] })
+    assert.deepEqual(b, a)
+    assert.deepEqual(c, a)
+    assert.equal(fetches, 1, 'stampede protection should dedupe the fetch')
+  })
+})
+
+describe('cache store — failure handling', () => {
+  test('a Redis outage degrades to the fetcher and never throws', async () => {
+    const redis = new FakeRedis()
+    redis.failAll = true
+    const store = makeStore(redis)
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => ({
+      models: ['fallback'],
+    }))
+
+    assert.deepEqual(value, { models: ['fallback'] })
+  })
+
+  test('an unconfigured Redis behaves exactly like a miss', async () => {
+    const store = makeStore(null)
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.modelsList, async () => ({ ok: true }))
+    assert.deepEqual(value, { ok: true })
+
+    const invalidation = await store.invalidateTags([CACHE_TAG.images])
+    assert.equal(invalidation, 0)
+  })
+
+  test('values larger than the ceiling are returned but not cached', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const huge = { blob: 'x'.repeat(MAX_CACHE_VALUE_BYTES + 100) }
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.imagesList, async () => huge)
+
+    assert.equal(value.blob.length, huge.blob.length)
+    assert.equal(redis.has(KEY), false, 'oversized payloads are skipped')
+  })
+})
+
+describe('cache store — serialisation', () => {
+  test('objects, arrays and pagination metadata round-trip intact', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const payload = {
+      images: [{ id: '1', title: null, nested: { tags: ['a', 'b'] } }],
+      pagination: { page: 1, limit: 20, total: 1, totalPages: 1 },
+    }
+
+    await store.getOrSet(KEY, CACHE_TTL.imagesBrowse, async () => payload)
+    const cached = await store.read<typeof payload>(KEY)
+
+    assert.equal(cached.hit, true)
+    assert.deepEqual(cached.value, payload)
+  })
+
+  test('non-serialisable data is not cached and the request still succeeds', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const circular: Record<string, unknown> = { name: 'loop' }
+    circular.self = circular
+
+    const value = await store.getOrSet(KEY, CACHE_TTL.imagesList, async () => circular)
+
+    assert.equal(value.name, 'loop')
+    assert.equal(redis.has(KEY), false)
+  })
+})
+
+describe('cache store — invalidation', () => {
+  test('tagged keys are deleted together when the tag is invalidated', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const listKey = cacheKeys.imagesBrowse({ page: 1, limit: 20 })
+    const otherKey = cacheKeys.modelsList()
+
+    await store.getOrSet(listKey, CACHE_TTL.imagesBrowse, async () => ({ a: 1 }), {
+      tags: [CACHE_TAG.images],
+    })
+    await store.getOrSet(otherKey, CACHE_TTL.modelsList, async () => ({ b: 2 }), {
+      tags: [CACHE_TAG.models],
+    })
+
+    await store.invalidateTags([CACHE_TAG.images])
+
+    assert.equal(redis.has(listKey), false, 'the images entry must be gone')
+    assert.equal(redis.has(otherKey), true, 'unrelated entries must survive')
+    assert.equal(redis.setMembers(cacheKeys.tagSet(CACHE_TAG.images)).length, 0)
+  })
+
+  test('scoped tags delete only their own model/category pages', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const alpha = cacheKeys.modelImages('alpha', 1, 24)
+    const beta = cacheKeys.modelImages('beta', 1, 24)
+
+    await store.getOrSet(alpha, CACHE_TTL.imagesList, async () => ({ slug: 'alpha' }), {
+      tags: [CACHE_TAG.model('alpha')],
+    })
+    await store.getOrSet(beta, CACHE_TTL.imagesList, async () => ({ slug: 'beta' }), {
+      tags: [CACHE_TAG.model('beta')],
+    })
+
+    await store.invalidateTags([CACHE_TAG.model('alpha')])
+
+    assert.equal(redis.has(alpha), false)
+    assert.equal(redis.has(beta), true)
+  })
+
+  test('deleteByPattern uses a bounded scan and reports what it removed', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+
+    for (let page = 1; page <= 3; page += 1) {
+      const key = cacheKeys.imagesBrowse({ page, limit: 20 })
+      await store.write(key, { page }, CACHE_TTL.imagesBrowse)
+    }
+    await store.write(cacheKeys.modelsList(), { models: [] }, CACHE_TTL.modelsList)
+
+    const deleted = await store.deleteByPattern('gallery:v1:images:*')
+    assert.equal(deleted, 3)
+    assert.equal(redis.commandCounts.get('scan'), 1)
+    assert.equal(redis.has(cacheKeys.modelsList()), true)
+  })
+
+  test('counters are readable and bumpable', async () => {
+    const redis = new FakeRedis()
+    const store = makeStore(redis)
+    const key = cacheKeys.searchVersion()
+
+    assert.equal(await store.getCounter(key), 0)
+    assert.equal(await store.incrementCounter(key), 1)
+    assert.equal(await store.incrementCounter(key), 2)
+    assert.equal(await store.getCounter(key), 2)
+  })
+})
+```
+
+### test/comment-actions.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 3168 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import './env'
+
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import type { PhotoComment } from '../lib/actions/comment-actions'
+
+describe('comment structures and client state', () => {
+  test('PhotoComment structure supports author rank, ownership, and deletion permissions', () => {
+    const comment: PhotoComment = {
+      id: 'comment-1',
+      image_id: 'img-100',
+      user_id: 'user-abc',
+      content: 'Stunning capture! The lighting is incredible.',
+      created_at: '2026-10-21T12:00:00Z',
+      isOwner: true,
+      canDelete: true,
+      author: {
+        id: 'user-abc',
+        name: 'Alex Photographer',
+        avatar_url: null,
+        role: 'user',
+        rank: {
+          tier: 4,
+          title: 'Gold Creator',
+          badgeColor: 'text-yellow-400',
+          textColor: 'text-yellow-300',
+          bgColor: 'bg-yellow-500/15',
+          borderColor: 'border-yellow-500/40',
+        },
+      },
+    }
+
+    assert.equal(comment.id, 'comment-1')
+    assert.equal(comment.isOwner, true)
+    assert.equal(comment.canDelete, true)
+    assert.equal(comment.author.rank.title, 'Gold Creator')
+    assert.equal(comment.author.rank.tier, 4)
+  })
+
+  test('validates comment content constraints', () => {
+    function validateContent(content: string): { valid: boolean; error?: string } {
+      const trimmed = (content || '').trim()
+      if (!trimmed) {
+        return { valid: false, error: 'Comment cannot be empty' }
+      }
+      if (trimmed.length > 1000) {
+        return { valid: false, error: 'Comment is too long (maximum 1,000 characters)' }
+      }
+      return { valid: true }
+    }
+
+    assert.equal(validateContent('').valid, false)
+    assert.equal(validateContent('   ').valid, false)
+    assert.equal(validateContent('A valid comment').valid, true)
+    assert.equal(validateContent('a'.repeat(1001)).valid, false)
+    assert.equal(validateContent('a'.repeat(1000)).valid, true)
+  })
+
+  test('optimistic additions prepend new comment to list', () => {
+    const initialList: PhotoComment[] = [
+      {
+        id: 'c-1',
+        image_id: 'img-1',
+        user_id: 'u-1',
+        content: 'Older comment',
+        created_at: '2026-10-20T00:00:00Z',
+        isOwner: false,
+        canDelete: false,
+        author: {
+          id: 'u-1',
+          name: 'User 1',
+          avatar_url: null,
+          role: 'user',
+          rank: { tier: 1, title: 'Novice', badgeColor: '', textColor: '', bgColor: '', borderColor: '' },
+        },
+      },
+    ]
+
+    const newComment: PhotoComment = {
+      id: 'c-2',
+      image_id: 'img-1',
+      user_id: 'u-current',
+      content: 'Fresh new comment',
+      created_at: '2026-10-21T00:00:00Z',
+      isOwner: true,
+      canDelete: true,
+      author: {
+        id: 'u-current',
+        name: 'Current User',
+        avatar_url: null,
+        role: 'user',
+        rank: { tier: 3, title: 'Silver', badgeColor: '', textColor: '', bgColor: '', borderColor: '' },
+      },
+    }
+
+    const updated = [newComment, ...initialList]
+    assert.equal(updated.length, 2)
+    assert.equal(updated[0].id, 'c-2')
+    assert.equal(updated[1].id, 'c-1')
+  })
+})
+```
+
+### test/leaderboard.test.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1956 |
+| Score | 18 |
+| Why | test |
+| Status | Full content |
+
+
+```ts
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+import { getUserRank, calculatePoints } from '../lib/reputation'
+
+describe('leaderboard ranking & podium calculations', () => {
+  it('correctly orders contributors by points and assigns 1-indexed ranks', () => {
+    const rawUsers = [
+      {
+        id: 'u1',
+        name: 'User 1',
+        uploads: 5,
+        views: 250,
+        likes: 10,
+        commentsGiven: 2,
+      },
+      {
+        id: 'u2',
+        name: 'User 2',
+        uploads: 20,
+        views: 5000,
+        likes: 80,
+        commentsGiven: 15,
+      },
+      {
+        id: 'u3',
+        name: 'User 3',
+        uploads: 1,
+        views: 50,
+        likes: 2,
+        commentsGiven: 0,
+      },
+    ]
+
+    const scored = rawUsers.map((u) => {
+      const rank = getUserRank({
+        totalUploads: u.uploads,
+        totalViews: u.views,
+        totalLikes: u.likes,
+        commentsGiven: u.commentsGiven,
+      })
+      return {
+        ...u,
+        points: rank.points,
+        tier: rank.tier,
+      }
+    })
+
+    scored.sort((a, b) => b.points - a.points)
+    const ranked = scored.map((u, index) => ({ ...u, rankNumber: index + 1 }))
+
+    assert.equal(ranked[0].id, 'u2')
+    assert.equal(ranked[0].rankNumber, 1)
+    assert.ok(ranked[0].points > ranked[1].points)
+
+    assert.equal(ranked[1].id, 'u1')
+    assert.equal(ranked[1].rankNumber, 2)
+
+    assert.equal(ranked[2].id, 'u3')
+    assert.equal(ranked[2].rankNumber, 3)
+  })
+
+  it('handles ties with secondary criteria (total uploads)', () => {
+    const userA = {
+      id: 'a',
+      uploads: 10,
+      points: 250,
+    }
+    const userB = {
+      id: 'b',
+      uploads: 5,
+      points: 250,
+    }
+
+    const list = [userB, userA]
+    list.sort((a, b) => {
+      if (b.points !== a.points) return b.points - a.points
+      return b.uploads - a.uploads
+    })
+
+    assert.equal(list[0].id, 'a')
+    assert.equal(list[1].id, 'b')
+  })
+})
 ```
 
 ### .cursor/mcp.json
@@ -3368,6 +3942,20 @@ Whenever you solve a tricky bug, resolve an edge case, or make an architectural 
     }
   }
 }
+```
+
+### .vercel/project.json
+
+| Field | Value |
+| --- | --- |
+| Bytes | 120 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```json
+{"projectId":"[REDACTED:ENTROPY]","orgId":"team_NOvcph2gdd8iUYATRvvOEs5y","projectName":"v0-fixed-1-copy"}
 ```
 
 ### public/3e25a933780c41c1b84ffa40e20ff6f2.txt
@@ -3396,21 +3984,4 @@ Whenever you solve a tricky bug, resolve an edge case, or make an architectural 
 
 ```txt
 45243ed2d3724744a0417a0c31bd4f04
-```
-
-### test-results/.last-run.json
-
-| Field | Value |
-| --- | --- |
-| Bytes | 45 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```json
-{
-  "status": "failed",
-  "failedTests": []
-}
 ```

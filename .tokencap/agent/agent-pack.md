@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-10-29T20:42:37.750Z
+**Generated:** 2026-10-29T21:02:12.842Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -115,7 +115,7 @@ Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. C
 
 ### [HIGH] API Review Group
 
-Shared dependency chain (32 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (33 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/api/admin/celebrities/[id]/route.ts`
 - `app/api/admin/celebrities/route.ts`

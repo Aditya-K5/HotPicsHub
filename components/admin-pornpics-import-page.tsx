@@ -17,16 +17,61 @@ import {
   Check,
   CheckSquare,
   Square,
+  Grid2X2,
+  Grid3X3,
   Maximize2,
   X,
   ZoomIn,
   LayoutGrid,
   Columns,
   ChevronDown,
+  Users,
+  ArrowLeft,
+  Sparkles,
+  Tag,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav';
 import { Toaster, toast } from 'sonner';
+
+const TOP_PORN_CATEGORIES = [
+  { name: 'Amateur', slug: 'amateur', description: 'Real home-made and verified amateur content' },
+  { name: 'Anal', slug: 'anal', description: 'Explicit back-door & anal photo shoots' },
+  { name: 'Asian', slug: 'asian', description: 'Exotic Asian beauties, Japanese & Korean models' },
+  { name: 'BBW', slug: 'bbw', description: 'Curvy, plus size & thick models' },
+  { name: 'Big Ass', slug: 'big-ass', description: 'Curvy behinds, bubble butts & booty closeups' },
+  { name: 'Big Tits', slug: 'big-tits', description: 'Huge natural & enhanced busts' },
+  { name: 'Blonde', slug: 'blonde', description: 'Golden blonde babes & fair hair stunners' },
+  { name: 'Blowjob', slug: 'blowjob', description: 'Oral sex & deep-throat photo shoots' },
+  { name: 'Brunette', slug: 'brunette', description: 'Dark-haired vixens & natural brunettes' },
+  { name: 'Cosplay', slug: 'cosplay', description: 'Anime, gaming & comic costume roleplay' },
+  { name: 'Creampie', slug: 'creampie', description: 'Internal releases & messy climaxes' },
+  { name: 'Cumshot', slug: 'cumshot', description: 'Facials, body shots & messy endings' },
+  { name: 'Ebony', slug: 'ebony', description: 'Gorgeous Black & dark-skinned models' },
+  { name: 'Fetish', slug: 'fetish', description: 'Latex, leather, stockings, high heels & feet' },
+  { name: 'Hardcore', slug: 'hardcore', description: 'Explicit penetrative action and intense scenes' },
+  { name: 'Hentai', slug: 'hentai', description: 'Animated & illustrated 2D/3D erotic art' },
+  { name: 'Interracial', slug: 'interracial', description: 'Passionate multi-ethnic pairings' },
+  { name: 'Japanese', slug: 'japanese', description: 'JAV idols, uncensored sets & cosplay' },
+  { name: 'Latina', slug: 'latina', description: 'Fiery Latin, Brazilian & Hispanic stunners' },
+  { name: 'Lesbian', slug: 'lesbian', description: 'Girl-on-girl passion & sensual lesbian love' },
+  { name: 'Lingerie', slug: 'lingerie', description: 'Lace, silk, corsets, bras and sexy underwear' },
+  { name: 'Masturbation', slug: 'masturbation', description: 'Solo play, toys, fingers and orgasms' },
+  { name: 'MILF', slug: 'milf', description: 'Mature women, hot moms & experienced babes' },
+  { name: 'Outdoor', slug: 'outdoor', description: 'Nature, beach, pool, woods and public places' },
+  { name: 'Pantyhose', slug: 'pantyhose', description: 'Sheer tights, stockings, nylons & legs' },
+  { name: 'POV', slug: 'pov', description: 'First-person viewpoint intimate experiences' },
+  { name: 'Public', slug: 'public', description: 'Risky flashings & exhibitionist photo shoots' },
+  { name: 'Redhead', slug: 'redhead', description: 'Natural fiery redheads & ginger beauties' },
+  { name: 'Shemale', slug: 'shemale', description: 'Transgender & TS beauties with extra charm' },
+  { name: 'Solo', slug: 'solo', description: 'Single model glamour, posing & tease' },
+  { name: 'Striptease', slug: 'striptease', description: 'Sensual undressing & seductive tease' },
+  { name: 'Tattoos', slug: 'tattoos', description: 'Inked babes, alt models & body art' },
+  { name: 'Teen', slug: 'teen', description: 'Barely legal 18+ college girls & fresh faces' },
+  { name: 'Threesome', slug: 'threesome', description: 'FFM, MMF and group sexual dynamic sets' },
+  { name: 'Vintage', slug: 'vintage', description: 'Retro 70s, 80s & 90s classic erotica' },
+  { name: 'Yoga Pants', slug: 'yoga-pants', description: 'Tight leggings, athletic wear & gym babes' },
+];
 
 interface CategoryOption {
   id: string;
@@ -71,13 +116,40 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   const [searchSelectedPhotoIds, setSearchSelectedPhotoIds] = useState<Set<string>>(new Set());
   const [searchImporting, setSearchImporting] = useState(false);
 
+  // --- PORNSTARS DIRECTORY STATE (https://www.pornpics.com/pornstars/) ---
+  const [pornstars, setPornstars] = useState<any[]>([]);
+  const [pornstarsLoading, setPornstarsLoading] = useState(false);
+  const [pornstarsPage, setPornstarsPage] = useState(1);
+  const [hasMorePornstars, setHasMorePornstars] = useState(true);
+  const [loadingMorePornstars, setLoadingMorePornstars] = useState(false);
+  const [browseView, setBrowseView] = useState<'pornstars' | 'categories' | 'galleries'>('pornstars');
+  const [selectedPornstarName, setSelectedPornstarName] = useState<string>('');
+  const [selectedCategoryName, setSelectedCategoryName] = useState<string>('');
+  const [categoryFilterQuery, setCategoryFilterQuery] = useState<string>('');
+
   // --- RECENT IMPORTS LOG ---
   const [importHistory, setImportHistory] = useState<any[]>([]);
 
   // --- PREVIEW SIZING & LIGHTBOX STATE ---
-  const [cardSize, setCardSize] = useState<'standard' | 'large'>('large');
+  const [cardSize, setCardSize] = useState<'compact' | 'standard' | 'large'>('standard');
   const [lightboxImage, setLightboxImage] = useState<any | null>(null);
   const [uploadToCloudinary, setUploadToCloudinary] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('hph_admin_pornpics_grid_size') as 'compact' | 'standard' | 'large';
+      if (saved === 'compact' || saved === 'standard' || saved === 'large') {
+        setCardSize(saved);
+      }
+    } catch {}
+  }, []);
+
+  const handleCardSizeChange = (size: 'compact' | 'standard' | 'large') => {
+    setCardSize(size);
+    try {
+      localStorage.setItem('hph_admin_pornpics_grid_size', size);
+    } catch {}
+  };
 
   // Prevent background scrolling when floating gallery modal or lightbox is open
   useEffect(() => {
@@ -246,9 +318,14 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   ) => {
     if (e) e.preventDefault();
     const query = (overrideQuery ?? searchQuery).trim();
-    if (!query) return;
+    if (!query) {
+      setBrowseView('pornstars');
+      if (pornstars.length === 0) loadPornstars(1);
+      return;
+    }
 
     const limitToUse = overrideLimit ?? searchLimit;
+    setBrowseView('galleries');
     setSearchLoading(true);
     setSearchOffset(0);
     setHasMoreSearch(true);
@@ -307,14 +384,68 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
     }
   };
 
-  // Auto-browse initial galleries when search tab is first viewed
+  const loadPornstars = async (page = 1) => {
+    if (page === 1) {
+      setPornstarsLoading(true);
+    } else {
+      setLoadingMorePornstars(true);
+    }
+
+    try {
+      const res = await fetch(`/api/pornpics/pornstars?page=${page}`);
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Failed to load pornstars');
+
+      const items = data.pornstars || [];
+      if (page === 1) {
+        setPornstars(items);
+        setBrowseView('pornstars');
+      } else {
+        setPornstars((prev) => [...prev, ...items]);
+      }
+      setPornstarsPage(page);
+      setHasMorePornstars(data.hasMore !== false && items.length > 0);
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to load pornstars from Pornpics');
+    } finally {
+      setPornstarsLoading(false);
+      setLoadingMorePornstars(false);
+    }
+  };
+
+  // Auto-browse pornstars directory from https://www.pornpics.com/pornstars/ by default
   useEffect(() => {
-    if (activeTab === 'search' && searchResults.length === 0 && !searchLoading && !searchQuery) {
-      const defaultTopic = 'Eva Elfie';
-      setSearchQuery(defaultTopic);
-      handleSearch(undefined, defaultTopic, 60);
+    if (activeTab === 'search' && pornstars.length === 0 && !pornstarsLoading && !searchQuery) {
+      loadPornstars(1);
     }
   }, [activeTab]);
+
+  const handleSelectPornstar = (star: any) => {
+    setSelectedPornstarName(star.name);
+    setSearchQuery(star.name);
+    setBrowseView('galleries');
+    handleSearch(undefined, star.name, 60);
+  };
+
+  const handleBackToPornstars = () => {
+    setBrowseView('pornstars');
+    setSearchQuery('');
+    setSelectedPornstarName('');
+  };
+
+  const handleSelectCategory = (categoryName: string) => {
+    setSelectedCategoryName(categoryName);
+    setSelectedPornstarName('');
+    setSearchQuery(categoryName);
+    setBrowseView('galleries');
+    handleSearch(undefined, categoryName, 60);
+  };
+
+  const handleBackToCategories = () => {
+    setBrowseView('categories');
+    setSearchQuery('');
+    setSelectedCategoryName('');
+  };
 
   const handleInspectGallery = async (galleryUrl: string, title?: string) => {
     setLoadingGalleryTitle(title || '');
@@ -362,6 +493,25 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
       setSearchImporting(false);
     }
   };
+
+  const dbCategorySlugs = new Set(categories.map((c) => c.slug.toLowerCase()));
+
+  const allCategories = [
+    ...TOP_PORN_CATEGORIES,
+    ...categories
+      .filter((c) => !TOP_PORN_CATEGORIES.some((tc) => tc.slug.toLowerCase() === c.slug.toLowerCase()))
+      .map((c) => ({
+        name: c.name,
+        slug: c.slug,
+        description: `Database category: ${c.name}`,
+      })),
+  ];
+
+  const filteredCategories = categoryFilterQuery.trim()
+    ? allCategories.filter((c) =>
+        c.name.toLowerCase().includes(categoryFilterQuery.toLowerCase().trim())
+      )
+    : allCategories;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -531,25 +681,42 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       <div className="flex items-center gap-1 bg-muted/60 p-1 rounded-lg border border-border/60">
                         <button
                           type="button"
-                          onClick={() => setCardSize('large')}
-                          className={`px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
+                          onClick={() => handleCardSizeChange('large')}
+                          className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
                             cardSize === 'large'
                               ? 'bg-pink-600 text-white shadow-sm'
                               : 'text-muted-foreground hover:text-foreground'
                           }`}
+                          title="Large View (1-4 cols)"
                         >
+                          <Square className="size-3" />
                           Large View
                         </button>
                         <button
                           type="button"
-                          onClick={() => setCardSize('standard')}
-                          className={`px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
+                          onClick={() => handleCardSizeChange('standard')}
+                          className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
                             cardSize === 'standard'
                               ? 'bg-pink-600 text-white shadow-sm'
                               : 'text-muted-foreground hover:text-foreground'
                           }`}
+                          title="Standard Grid (2-6 cols)"
                         >
+                          <Grid2X2 className="size-3" />
                           Standard Grid
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCardSizeChange('compact')}
+                          className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
+                            cardSize === 'compact'
+                              ? 'bg-pink-600 text-white shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                          title="Compact Grid (3-8 cols)"
+                        >
+                          <Grid3X3 className="size-3" />
+                          Compact
                         </button>
                       </div>
                     </div>
@@ -642,7 +809,9 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       className={
                         cardSize === 'large'
                           ? 'columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-4'
-                          : 'columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-3'
+                          : cardSize === 'compact'
+                            ? 'columns-2 sm:columns-3 md:columns-5 lg:columns-6 xl:columns-8 gap-2'
+                            : 'columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-3'
                       }
                     >
                       {urlPreview.images.map((img: any, idx: number) => {
@@ -801,12 +970,261 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                     </button>
                   ))}
                 </div>
+
+                {/* Search / Directory Mode Selector */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBrowseView('pornstars');
+                        if (pornstars.length === 0) loadPornstars(1);
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                        browseView === 'pornstars'
+                          ? 'bg-pink-600 text-white shadow-sm'
+                          : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      <Users className="size-3.5" />
+                      Browse Top Pornstars
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBrowseView('categories');
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                        browseView === 'categories'
+                          ? 'bg-pink-600 text-white shadow-sm'
+                          : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      <Layers className="size-3.5" />
+                      Top Porn Categories
+                    </button>
+
+                    {searchResults.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setBrowseView('galleries')}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                          browseView === 'galleries'
+                            ? 'bg-pink-600 text-white shadow-sm'
+                            : 'bg-muted/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                        }`}
+                      >
+                        <ImageIcon className="size-3.5" />
+                        Galleries {selectedCategoryName ? `(${selectedCategoryName})` : selectedPornstarName ? `(${selectedPornstarName})` : `(${searchResults.length})`}
+                      </button>
+                    )}
+                  </div>
+
+                  {browseView === 'galleries' && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={selectedCategoryName ? handleBackToCategories : handleBackToPornstars}
+                      className="text-xs h-8 text-pink-400 hover:text-pink-300 hover:bg-pink-500/10"
+                    >
+                      <ArrowLeft className="size-3.5 mr-1" />
+                      {selectedCategoryName ? 'Back to Categories' : 'Back to Top Pornstars'}
+                    </Button>
+                  )}
+                </div>
               </div>
 
-              {/* Search Results Grid */}
-              {searchResults.length > 0 && (
+              {/* Top Pornstars Directory Grid (https://www.pornpics.com/pornstars/) */}
+              {browseView === 'pornstars' && (
                 <div>
                   <div className="flex items-center justify-between mb-3 bg-muted/20 p-2.5 rounded-xl border border-border/50">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold text-foreground">
+                        Top Pornstars Directory
+                      </span>
+                      <a
+                        href="https://www.pornpics.com/pornstars/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[11px] text-pink-400 hover:underline flex items-center gap-1 font-mono bg-pink-500/10 px-2 py-0.5 rounded border border-pink-500/20"
+                      >
+                        https://www.pornpics.com/pornstars/ <ExternalLink className="size-2.5" />
+                      </a>
+                    </div>
+                    <span className="text-xs text-muted-foreground hidden sm:inline">
+                      Click any model to preview &amp; import their photo galleries
+                    </span>
+                  </div>
+
+                  {pornstarsLoading ? (
+                    <div className="flex flex-col items-center justify-center py-20 gap-3">
+                      <Loader2 className="size-8 animate-spin text-pink-500" />
+                      <p className="text-sm font-medium text-foreground">Loading pornstars from pornpics.com/pornstars/...</p>
+                      <p className="text-xs text-muted-foreground">Connecting to Pornpics directory</p>
+                    </div>
+                  ) : pornstars.length > 0 ? (
+                    <>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5">
+                        {pornstars.map((star) => (
+                          <div
+                            key={star.id}
+                            className="group relative rounded-2xl border border-border/80 bg-card overflow-hidden hover:border-pink-500 hover:ring-2 hover:ring-pink-500/20 transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-lg"
+                            onClick={() => handleSelectPornstar(star)}
+                          >
+                            <div className="aspect-[3/4] w-full overflow-hidden bg-muted relative">
+                              <img
+                                src={star.image}
+                                alt={star.name}
+                                loading="lazy"
+                                referrerPolicy="no-referrer"
+                                className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                              {star.country && (
+                                <div className="absolute top-2 left-2 bg-black/75 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] text-white font-mono font-semibold">
+                                  {star.country}
+                                </div>
+                              )}
+                              <div className="absolute top-2 right-2 bg-black/75 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] text-pink-300 font-mono">
+                                ID: {star.id}
+                              </div>
+                            </div>
+                            <div className="p-3 flex-1 flex flex-col justify-between">
+                              <p className="text-xs font-semibold text-foreground line-clamp-1 leading-snug group-hover:text-pink-400 transition-colors">
+                                {star.name}
+                              </p>
+                              <div className="mt-2.5 pt-2 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground">
+                                <span className="font-mono text-[10px] text-pink-400 font-medium">
+                                  {star.galleryCount ? `${star.galleryCount.toLocaleString()} galleries` : 'Galleries'}
+                                </span>
+                                <span className="text-pink-400 font-medium group-hover:underline flex items-center text-[10px]">
+                                  Browse <ChevronRight className="size-3 ml-0.5" />
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Pagination for pornstars */}
+                      {hasMorePornstars && (
+                        <div className="flex flex-col items-center justify-center pt-8 pb-4">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="lg"
+                            disabled={loadingMorePornstars}
+                            onClick={() => loadPornstars(pornstarsPage + 1)}
+                            className="px-8 h-11 border-pink-500/40 text-pink-400 hover:bg-pink-500/10 hover:border-pink-500 rounded-xl font-medium shadow-sm"
+                          >
+                            {loadingMorePornstars ? (
+                              <Loader2 className="size-4 animate-spin mr-2" />
+                            ) : (
+                              <ChevronDown className="size-4 mr-2" />
+                            )}
+                            Load More Pornstars (+40)
+                          </Button>
+                          <span className="text-xs text-muted-foreground mt-2 font-mono">
+                            Viewing {pornstars.length} models from pornpics.com/pornstars/
+                          </span>
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <div className="text-center py-16 bg-muted/20 rounded-2xl border border-dashed border-border/60">
+                      <p className="text-sm font-medium text-foreground">No pornstars found</p>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => loadPornstars(1)}
+                        className="mt-3 text-xs"
+                      >
+                        Try Loading Again
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Top Porn Categories Directory Grid */}
+              {browseView === 'categories' && (
+                <div className="space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-muted/20 p-3 rounded-xl border border-border/50">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                        <Layers className="size-4 text-pink-500" /> Top Porn Categories
+                      </span>
+                      <span className="text-[11px] text-muted-foreground font-mono bg-muted/60 px-2 py-0.5 rounded border border-border/60">
+                        {filteredCategories.length} categories available
+                      </span>
+                    </div>
+
+                    <div className="relative w-full sm:w-64">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+                      <input
+                        type="text"
+                        value={categoryFilterQuery}
+                        onChange={(e) => setCategoryFilterQuery(e.target.value)}
+                        placeholder="Filter categories (e.g. Asian, MILF)..."
+                        className="w-full h-8 pl-8 pr-3 rounded-lg border border-input bg-card text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                      />
+                      {categoryFilterQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setCategoryFilterQuery('')}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                        >
+                          <X className="size-3" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
+                    {filteredCategories.map((cat) => {
+                      const isDbCategory = dbCategorySlugs.has(cat.slug.toLowerCase());
+                      return (
+                        <div
+                          key={cat.slug}
+                          onClick={() => handleSelectCategory(cat.name)}
+                          className="group relative rounded-xl border border-border/80 bg-card p-4 hover:border-pink-500 hover:ring-2 hover:ring-pink-500/20 transition-all cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="size-7 rounded-lg bg-pink-500/10 text-pink-400 border border-pink-500/20 grid place-items-center group-hover:bg-pink-600 group-hover:text-white transition-colors">
+                                <Tag className="size-3.5" />
+                              </span>
+                              {isDbCategory && (
+                                <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+                                  Synced
+                                </span>
+                              )}
+                            </div>
+                            <h4 className="text-xs font-semibold text-foreground group-hover:text-pink-400 transition-colors line-clamp-1">
+                              {cat.name}
+                            </h4>
+                            <p className="text-[11px] text-muted-foreground mt-1 line-clamp-2 leading-relaxed">
+                              {cat.description || 'Explore top rated galleries and photos'}
+                            </p>
+                          </div>
+
+                          <div className="mt-3 pt-2.5 border-t border-border/40 flex items-center justify-between text-[11px] text-pink-400 font-medium group-hover:underline">
+                            <span>Browse Galleries</span>
+                            <ChevronRight className="size-3" />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Search Results Grid */}
+              {browseView === 'galleries' && searchResults.length > 0 && (
+                <div>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3 bg-muted/20 p-2.5 rounded-xl border border-border/50">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-semibold text-foreground">
                         Showing {searchResults.length} galleries
@@ -815,12 +1233,63 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         Query: &quot;{searchQuery}&quot;
                       </span>
                     </div>
-                    <span className="text-xs text-muted-foreground hidden sm:inline">
-                      Click any gallery to preview &amp; pick photos
-                    </span>
+
+                    {/* Search Results Grid View Option */}
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-muted-foreground hidden md:inline">Grid:</span>
+                      <div className="flex items-center gap-1 bg-muted/60 p-0.5 rounded-lg border border-border/60">
+                        <button
+                          type="button"
+                          onClick={() => handleCardSizeChange('large')}
+                          className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
+                            cardSize === 'large'
+                              ? 'bg-pink-600 text-white shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                          title="Large Grid (1-4 cols)"
+                        >
+                          <Square className="size-3" />
+                          <span className="hidden sm:inline">Large</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCardSizeChange('standard')}
+                          className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
+                            cardSize === 'standard'
+                              ? 'bg-pink-600 text-white shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                          title="Standard Grid (2-6 cols)"
+                        >
+                          <Grid2X2 className="size-3" />
+                          <span className="hidden sm:inline">Standard</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCardSizeChange('compact')}
+                          className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-md font-medium transition-all ${
+                            cardSize === 'compact'
+                              ? 'bg-pink-600 text-white shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                          title="Compact Grid (3-8 cols)"
+                        >
+                          <Grid3X3 className="size-3" />
+                          <span className="hidden sm:inline">Compact</span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5">
+                  <div
+                    className={
+                      cardSize === 'large'
+                        ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'
+                        : cardSize === 'compact'
+                          ? 'grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 gap-2.5'
+                          : 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5'
+                    }
+                  >
                     {searchResults.map((item) => (
                       <div
                         key={item.id}
@@ -882,7 +1351,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
 
               {/* Search Gallery Inspector & Photo Selector */}
               {selectedGallery && (
-                <div className="rounded-2xl border border-pink-500/30 bg-card p-6 shadow-xl space-y-4">
+                <div className="mt-6 rounded-2xl border border-pink-500/30 bg-card p-6 shadow-xl space-y-4">
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-border pb-4">
                     <div>
                       <span className="text-xs font-semibold text-pink-400 uppercase tracking-wider">
@@ -899,6 +1368,49 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
+                      {/* Grid view selector in modal */}
+                      <div className="flex items-center gap-1 bg-muted/60 p-1 rounded-lg border border-border/60">
+                        <button
+                          type="button"
+                          onClick={() => handleCardSizeChange('large')}
+                          className={`flex items-center gap-1 px-2 py-1 text-xs rounded-md font-medium transition-all ${
+                            cardSize === 'large'
+                              ? 'bg-pink-600 text-white shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                          title="Large View"
+                        >
+                          <Square className="size-3" />
+                          Large
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCardSizeChange('standard')}
+                          className={`flex items-center gap-1 px-2 py-1 text-xs rounded-md font-medium transition-all ${
+                            cardSize === 'standard'
+                              ? 'bg-pink-600 text-white shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                          title="Standard Grid"
+                        >
+                          <Grid2X2 className="size-3" />
+                          Standard
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCardSizeChange('compact')}
+                          className={`flex items-center gap-1 px-2 py-1 text-xs rounded-md font-medium transition-all ${
+                            cardSize === 'compact'
+                              ? 'bg-pink-600 text-white shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                          title="Compact Grid"
+                        >
+                          <Grid3X3 className="size-3" />
+                          Compact
+                        </button>
+                      </div>
+
                       <Button
                         type="button"
                         variant="outline"
@@ -981,7 +1493,9 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                     className={
                       cardSize === 'large'
                         ? 'columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-4 max-h-[600px] overflow-y-auto p-2 border border-border/40 rounded-xl bg-muted/20'
-                        : 'columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-3 max-h-[600px] overflow-y-auto p-2 border border-border/40 rounded-xl bg-muted/20'
+                        : cardSize === 'compact'
+                          ? 'columns-2 sm:columns-3 md:columns-5 lg:columns-6 xl:columns-8 gap-2 max-h-[600px] overflow-y-auto p-2 border border-border/40 rounded-xl bg-muted/20'
+                          : 'columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-3 max-h-[600px] overflow-y-auto p-2 border border-border/40 rounded-xl bg-muted/20'
                     }
                   >
                     {selectedGallery.images.map((img: any, idx: number) => {
@@ -1042,7 +1556,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                             title="Inspect full resolution"
                             className="absolute top-2 right-2 size-6 rounded-lg grid place-items-center bg-black/60 hover:bg-black/90 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition-all backdrop-blur-sm shadow-md"
                           >
-                            <Maximize2 className="size-3" />
+                            <ZoomIn className="size-3.5" />
                           </button>
 
                           {/* Orientation & Resolution badge */}

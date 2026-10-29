@@ -1,11 +1,11 @@
 # TokenCap Constitution Engine
-# Generated: 2026-10-29T20:42:40.118Z
+# Generated: 2026-10-29T21:02:15.237Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-10-29T20:42:40.118Z"
-  rule_count: 50
+  generated_at: "2026-10-29T21:02:15.237Z"
+  rule_count: 51
 
   score:
     total:            96
@@ -588,6 +588,21 @@ constitution:
       source: "nextjs"
       manual: false
       description: |-
+        /api/pornpics/pornstars public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/pornpics/pornstars/route.ts"
+
+    - id: "CONST-API-030"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
         /api/pornpics public response structure must remain backward compatible.
       reason: |-
         Public API endpoints form the contract between this service and its consumers.
@@ -596,7 +611,7 @@ constitution:
       derived_from:
         - "app/api/pornpics/route.ts"
 
-    - id: "CONST-API-030"
+    - id: "CONST-API-031"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -611,7 +626,7 @@ constitution:
       derived_from:
         - "app/api/pornpics/search/route.ts"
 
-    - id: "CONST-API-031"
+    - id: "CONST-API-032"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -626,7 +641,7 @@ constitution:
       derived_from:
         - "app/api/recommendations/route.ts"
 
-    - id: "CONST-API-032"
+    - id: "CONST-API-033"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -641,7 +656,7 @@ constitution:
       derived_from:
         - "app/api/search/suggestions/route.ts"
 
-    - id: "CONST-API-033"
+    - id: "CONST-API-034"
       category: "API"
       severity: "HIGH"
       confidence: 0.72

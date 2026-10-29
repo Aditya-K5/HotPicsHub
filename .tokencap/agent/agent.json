@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-29T20:42:37.751Z",
+  "generatedAt": "2026-10-29T21:02:12.843Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -41,7 +41,7 @@
       },
       {
         "name": "API",
-        "size": 32,
+        "size": 33,
         "risk": "HIGH",
         "centralFile": "route.ts"
       },
@@ -377,7 +377,7 @@
         "app/api/admin/models/route.ts",
         "app/api/admin/models/sync-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (32 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (33 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {

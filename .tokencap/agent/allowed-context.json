@@ -13,9 +13,6 @@
     "app/(public)/celebrities/page*",
     "app/(public)/celebrity/[slug]/page*",
     "app/(public)/celebrity/page*",
-    "app/(public)/channel/[slug]/page*",
-    "app/(public)/channels/[slug]/page*",
-    "app/(public)/channels/page*",
     "app/(public)/contact/page*",
     "app/(public)/creator/[slug]/page*",
     "app/(public)/creator/page*",
@@ -99,6 +96,9 @@
   "components-offline-provider": [
     "components/**"
   ],
+  "utilities": [
+    "lib/**"
+  ],
   "offline-db": [
     "lib/offline/**"
   ],
@@ -133,9 +133,6 @@
   "actions-auth-actions": [
     "lib/actions/auth-actions*",
     "test/auth-flow.test*"
-  ],
-  "utilities": [
-    "lib/**"
   ],
   "config": [
     "lib/constants/admin-templates*",

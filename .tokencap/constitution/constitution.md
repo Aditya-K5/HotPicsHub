@@ -18,7 +18,7 @@
 
 ---
 
-## Rules (50 total)
+## Rules (51 total)
 
 ### Schema (3)
 
@@ -248,7 +248,7 @@
 
 **Relationships:** dependsOn:CONST-SEC-001, dependsOn:CONST-SEC-003
 
-### API (33)
+### API (34)
 
 #### 🟠 CONST-API-001
 
@@ -756,6 +756,24 @@
 
 #### 🟠 CONST-API-029
 
+**/api/pornpics/pornstars public response structure must remain backward compatible.**
+
+| Field | Value |
+|---|---|
+| Severity | `HIGH` |
+| Category | API |
+| Source | nextjs |
+| Confidence | ███████░░░ 72% |
+| Manual | No |
+
+**Why:** Public API endpoints form the contract between this service and its consumers.
+
+**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+**Derived from:** `app/api/pornpics/pornstars/route.ts`
+
+#### 🟠 CONST-API-030
+
 **/api/pornpics public response structure must remain backward compatible.**
 
 | Field | Value |
@@ -772,7 +790,7 @@
 
 **Derived from:** `app/api/pornpics/route.ts`
 
-#### 🟠 CONST-API-030
+#### 🟠 CONST-API-031
 
 **/api/pornpics/search public response structure must remain backward compatible.**
 
@@ -790,7 +808,7 @@
 
 **Derived from:** `app/api/pornpics/search/route.ts`
 
-#### 🟠 CONST-API-031
+#### 🟠 CONST-API-032
 
 **/api/recommendations public response structure must remain backward compatible.**
 
@@ -808,7 +826,7 @@
 
 **Derived from:** `app/api/recommendations/route.ts`
 
-#### 🟠 CONST-API-032
+#### 🟠 CONST-API-033
 
 **/api/search/suggestions public response structure must remain backward compatible.**
 
@@ -826,7 +844,7 @@
 
 **Derived from:** `app/api/search/suggestions/route.ts`
 
-#### 🟠 CONST-API-033
+#### 🟠 CONST-API-034
 
 **/api/upload public response structure must remain backward compatible.**
 

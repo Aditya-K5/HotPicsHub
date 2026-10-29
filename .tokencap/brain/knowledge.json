@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-29T20:42:41.513Z",
+  "generatedAt": "2026-10-29T21:02:17.470Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -220,6 +220,7 @@
         "app/api/pornpics/gallery/route.ts",
         "app/api/pornpics/image-proxy/route.ts",
         "app/api/pornpics/pornstar/route.ts",
+        "app/api/pornpics/pornstars/route.ts",
         "app/api/pornpics/route.ts",
         "app/api/pornpics/search/route.ts",
         "app/api/recommendations/route.ts",
@@ -739,7 +740,7 @@
         "app/api/admin/models/route.ts",
         "app/api/admin/models/sync-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (32 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (33 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -795,9 +796,11 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 41,
+    "filesChanged": 31,
     "riskLevel": "CRITICAL",
-    "featuresAdded": [],
+    "featuresAdded": [
+      "API Layer: Pornstars"
+    ],
     "featuresModified": [
       "Authentication System",
       "Authentication System",
@@ -806,10 +809,8 @@
       "Authentication System: Summary",
       "Authentication System: Memory",
       "Authentication System",
-      "Frontend Layer: Page",
-      "Frontend Layer",
-      "API Layer: Route",
-      "Application Logic: Data",
+      "Frontend Layer: Components",
+      "Application Logic: Pornpics",
       "Configuration: Tsconfig"
     ]
   },

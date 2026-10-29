@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-10-29T20:42:40.118Z",
+  "generatedAt": "2026-10-29T21:02:15.237Z",
   "rules": [
     {
       "id": "CONST-API-001",
@@ -512,6 +512,24 @@
       "severity": "HIGH",
       "confidence": 0.72,
       "source": "nextjs",
+      "description": "/api/pornpics/pornstars public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/pornstars."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/pornstars/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-030",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
       "description": "/api/pornpics public response structure must remain backward compatible.",
       "reason": "Public API endpoints form the contract between this service and its consumers.",
       "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
@@ -525,7 +543,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-030",
+      "id": "CONST-API-031",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -543,7 +561,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-031",
+      "id": "CONST-API-032",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -561,7 +579,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-032",
+      "id": "CONST-API-033",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -579,7 +597,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-033",
+      "id": "CONST-API-034",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
