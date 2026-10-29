@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-29T20:32:32.069Z",
+  "generatedAt": "2026-10-29T20:42:41.513Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -46,8 +46,6 @@
         "app/(public)/categories/loading.tsx",
         "app/(public)/celebrity/[slug]/loading.tsx",
         "app/(public)/celebrity/loading.tsx",
-        "app/(public)/channels/[slug]/loading.tsx",
-        "app/(public)/channels/loading.tsx",
         "app/(public)/creator/[slug]/loading.tsx",
         "app/(public)/creator/loading.tsx",
         "app/(public)/favorites/loading.tsx",
@@ -81,9 +79,6 @@
         "app/(public)/celebrities/page.tsx",
         "app/(public)/celebrity/[slug]/page.tsx",
         "app/(public)/celebrity/page.tsx",
-        "app/(public)/channel/[slug]/page.tsx",
-        "app/(public)/channels/[slug]/page.tsx",
-        "app/(public)/channels/page.tsx",
         "app/(public)/contact/page.tsx",
         "app/(public)/creator/[slug]/page.tsx",
         "app/(public)/creator/page.tsx",
@@ -138,8 +133,6 @@
         "components/celebrity-management.tsx",
         "components/celebrity-selector.tsx",
         "components/celebrity-similar-nav.tsx",
-        "components/channel-profile-view.tsx",
-        "components/channels-directory-view.tsx",
         "components/cloudinary-uploader.tsx",
         "components/comments-panel.tsx",
         "components/contact-form.tsx",
@@ -319,6 +312,43 @@
       "usedBy": []
     },
     {
+      "name": "Utilities",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/user-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/data/avatar-styles.ts",
+        "lib/data/gallery-queries.ts",
+        "lib/data/public-gallery.ts",
+        "lib/event-buffer.ts",
+        "lib/hooks/use-column-count.ts",
+        "lib/hooks/use-dwell-tracker.ts",
+        "lib/hooks/use-favorite-counts.ts",
+        "lib/normalize.ts",
+        "lib/offline/network-status.ts",
+        "lib/recommendation/diversity.ts",
+        "lib/recommendation/feed-merge.ts",
+        "lib/recommendation/personalized-feed.ts",
+        "lib/recommendation/types.ts",
+        "lib/search-history.ts",
+        "lib/seo/image-seo.ts",
+        "lib/seo/indexnow.ts",
+        "lib/services/pornpics.ts",
+        "lib/services/search-personalization.ts",
+        "lib/services/search-ranking.ts",
+        "lib/supabase/client.ts",
+        "lib/supabase/public.ts",
+        "lib/supabase/server.ts",
+        "lib/supabase/unwrap.ts"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/actions/image-actions.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
       "name": "Offline (db)",
       "files": [
         "lib/offline/actions.ts",
@@ -424,43 +454,6 @@
       "usedBy": []
     },
     {
-      "name": "Utilities",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/actions/user-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/avatar-styles.ts",
-        "lib/data/gallery-queries.ts",
-        "lib/data/public-gallery.ts",
-        "lib/event-buffer.ts",
-        "lib/hooks/use-column-count.ts",
-        "lib/hooks/use-dwell-tracker.ts",
-        "lib/hooks/use-favorite-counts.ts",
-        "lib/normalize.ts",
-        "lib/offline/network-status.ts",
-        "lib/recommendation/diversity.ts",
-        "lib/recommendation/feed-merge.ts",
-        "lib/recommendation/personalized-feed.ts",
-        "lib/recommendation/types.ts",
-        "lib/search-history.ts",
-        "lib/seo/image-seo.ts",
-        "lib/seo/indexnow.ts",
-        "lib/services/pornpics.ts",
-        "lib/services/search-personalization.ts",
-        "lib/services/search-ranking.ts",
-        "lib/supabase/client.ts",
-        "lib/supabase/public.ts",
-        "lib/supabase/server.ts",
-        "lib/supabase/unwrap.ts"
-      ],
-      "risk": "LOW",
-      "centralFile": "lib/actions/image-actions.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
       "name": "Config",
       "files": [
         "lib/constants/admin-templates.ts",
@@ -559,7 +552,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 102 modules with elevated risk."
+      "reason": "Frontend contains 97 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -639,6 +632,18 @@
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
     },
     {
+      "cluster": "Utilities",
+      "level": "MEDIUM",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/user-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts"
+      ],
+      "reason": "Utilities contains 28 modules with elevated risk."
+    },
+    {
       "cluster": "Offline (db)",
       "level": "MEDIUM",
       "files": [
@@ -682,12 +687,12 @@
         "app/(public)/celebrities/page.tsx",
         "app/(public)/celebrity/[slug]/page.tsx",
         "app/(public)/celebrity/page.tsx",
-        "app/(public)/channel/[slug]/page.tsx",
-        "app/(public)/channels/[slug]/page.tsx",
-        "app/(public)/channels/page.tsx",
-        "app/(public)/contact/page.tsx"
+        "app/(public)/contact/page.tsx",
+        "app/(public)/creator/[slug]/page.tsx",
+        "app/(public)/creator/page.tsx",
+        "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (102 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (97 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -790,7 +795,7 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 25,
+    "filesChanged": 41,
     "riskLevel": "CRITICAL",
     "featuresAdded": [],
     "featuresModified": [
@@ -800,7 +805,12 @@
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
-      "Authentication System"
+      "Authentication System",
+      "Frontend Layer: Page",
+      "Frontend Layer",
+      "API Layer: Route",
+      "Application Logic: Data",
+      "Configuration: Tsconfig"
     ]
   },
   "rules": [

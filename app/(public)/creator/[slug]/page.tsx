@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
-import { notFound, redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
 import { isUserAdmin } from '@/lib/auth-admin'
 import {
@@ -10,7 +10,6 @@ import {
   getCreatorsWithCounts,
   mapToGalleryImage,
 } from '@/lib/data/public-gallery'
-import { isChannelCreator } from '@/lib/data/gallery-queries'
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -106,11 +105,6 @@ export default async function CreatorProfilePage({ params }: Props) {
   ])
 
   if (!creator) notFound()
-
-  // If this entry is actually a studio channel, redirect to the dedicated /channels route
-  if (isChannelCreator(creator)) {
-    redirect(`/channels/${slug}`)
-  }
 
   const user = userResp?.user
   const isAdmin = isUserAdmin(user)

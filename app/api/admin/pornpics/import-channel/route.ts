@@ -124,7 +124,7 @@ export async function POST(request: Request) {
           description: channel.description || `Official channel for ${channel.name}`,
           thumbnail_url: uploadedLogoUrl,
           seo_title: `${channel.name} Photos & Galleries`,
-          seo_description: `[channel] Browse latest high resolution photos from ${channel.name}`,
+          seo_description: `Browse latest high resolution photos from ${channel.name}`,
         })
         .select('id, name, slug')
         .single();

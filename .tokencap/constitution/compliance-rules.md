@@ -20,7 +20,7 @@
 
 > **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
 
-*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/dmca/page.tsx`
 
 ## 🔴 CONST-COMP-003 — CRITICAL
 
@@ -30,7 +30,7 @@
 
 > **What breaks:** Compliance audit failures. Inability to investigate security incidents. Regulatory violations.
 
-*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`
 
 ## 🟠 CONST-COMP-004 — HIGH
 
@@ -40,4 +40,4 @@
 
 > **What breaks:** SOC 2 audit failure. Enterprise customer contracts voided.
 
-*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
+*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/privacy/page.tsx`

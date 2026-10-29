@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-29T20:32:28.401Z",
+  "generatedAt": "2026-10-29T20:42:37.751Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -35,7 +35,7 @@
     "clusters": [
       {
         "name": "Frontend",
-        "size": 102,
+        "size": 97,
         "risk": "HIGH",
         "centralFile": "page.tsx"
       },
@@ -48,12 +48,12 @@
       {
         "name": "Utilities",
         "size": 28,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "image-actions.ts"
       },
       {
         "name": "Unclassified",
-        "size": 27,
+        "size": 25,
         "risk": "HIGH",
         "centralFile": "sync-pornhub-ranks.yml"
       },
@@ -190,7 +190,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 102 modules with elevated risk."
+      "reason": "Frontend contains 97 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -270,6 +270,18 @@
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
     },
     {
+      "cluster": "Utilities",
+      "level": "MEDIUM",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/user-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts"
+      ],
+      "reason": "Utilities contains 28 modules with elevated risk."
+    },
+    {
       "cluster": "Offline (db)",
       "level": "MEDIUM",
       "files": [
@@ -313,12 +325,12 @@
         "app/(public)/celebrities/page.tsx",
         "app/(public)/celebrity/[slug]/page.tsx",
         "app/(public)/celebrity/page.tsx",
-        "app/(public)/channel/[slug]/page.tsx",
-        "app/(public)/channels/[slug]/page.tsx",
-        "app/(public)/channels/page.tsx",
-        "app/(public)/contact/page.tsx"
+        "app/(public)/contact/page.tsx",
+        "app/(public)/creator/[slug]/page.tsx",
+        "app/(public)/creator/page.tsx",
+        "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (102 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (97 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {

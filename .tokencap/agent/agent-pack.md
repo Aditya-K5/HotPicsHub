@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-10-29T20:32:28.400Z
+**Generated:** 2026-10-29T20:42:37.750Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -63,7 +63,7 @@ No end-to-end layered dependency chain was verified from the import graph; treat
 
 ## 5. High-Risk Areas
 
-- [HIGH] **Frontend** - HIGH: Frontend contains 102 modules with elevated risk.
+- [HIGH] **Frontend** - HIGH: Frontend contains 97 modules with elevated risk.
 - [HIGH] **Authentication** - HIGH: Authentication controls access to the entire application. Bugs here cause security breaches.
 - [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH: Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk.
 - [HIGH] **Unclassified: app/(public)/models** - HIGH: Unclassified: app/(public)/models contains 1 modules with elevated risk.
@@ -78,7 +78,7 @@ When any of these files change, review ALL files in the group together:
 
 ### [HIGH] Frontend Review Group
 
-Shared dependency chain (102 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (97 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/(public)/2257/page.tsx`
 - `app/(public)/categories/[slug]/page.tsx`
@@ -86,8 +86,8 @@ Shared dependency chain (102 files). Central file: page.tsx with 0 importers. Ch
 - `app/(public)/celebrities/page.tsx`
 - `app/(public)/celebrity/[slug]/page.tsx`
 - `app/(public)/celebrity/page.tsx`
-- `app/(public)/channel/[slug]/page.tsx`
-- `app/(public)/channels/[slug]/page.tsx`
+- `app/(public)/contact/page.tsx`
+- `app/(public)/creator/[slug]/page.tsx`
 
 ### [HIGH] Authentication Review Group
 

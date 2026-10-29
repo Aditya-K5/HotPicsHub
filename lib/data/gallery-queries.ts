@@ -236,16 +236,6 @@ export interface CreatorListItem {
   description: string | null
   image_count: number
   last_uploaded_at?: string | null
-  models_count?: number
-}
-
-export interface ChannelFeaturedModel {
-  id: string
-  name: string
-  slug: string
-  thumbnail_url: string | null
-  pornhub_rank?: number | null
-  photo_count: number
 }
 
 export interface CreatorDetailItem {
@@ -730,7 +720,7 @@ export async function fetchCreatorsWithCounts(): Promise<CreatorListItem[]> {
 
   const { data: imageRows } = await supabase
     .from('images')
-    .select('content_creator_id, model_id, created_at')
+    .select('content_creator_id, created_at')
     .in('content_creator_id', creatorIds)
     .eq('is_published', true)
     .order('created_at', { ascending: false })
@@ -741,90 +731,14 @@ export async function fetchCreatorsWithCounts(): Promise<CreatorListItem[]> {
       if (!lastUploadedMap[row.content_creator_id] && row.created_at) {
         lastUploadedMap[row.content_creator_id] = row.created_at
       }
-      if (row.model_id) {
-        if (!channelModelsMap[row.content_creator_id]) {
-          channelModelsMap[row.content_creator_id] = new Set()
-        }
-        channelModelsMap[row.content_creator_id].add(row.model_id)
-      }
     }
   }
 
   return creators.map((c) => ({
     ...c,
     image_count: countMap[c.id] ?? 0,
-    models_count: channelModelsMap[c.id]?.size ?? 0,
     last_uploaded_at: lastUploadedMap[c.id] ?? null,
   }))
-}
-
-export function isChannelCreator(c: {
-  seo_description?: string | null
-  description?: string | null
-  models_count?: number
-}): boolean {
-  if (c.seo_description && c.seo_description.toLowerCase().includes('[channel]')) return true
-  if (c.description && /official\s+channel/i.test(c.description)) return true
-  if (c.description && /studio\s+channel/i.test(c.description)) return true
-  if (typeof c.models_count === 'number' && c.models_count > 0) return true
-  return false
-}
-
-export async function fetchPureCreatorsWithCounts(): Promise<CreatorListItem[]> {
-  const all = await fetchCreatorsWithCounts()
-  return all.filter((c) => !isChannelCreator(c))
-}
-
-export async function fetchChannelsWithStats(): Promise<CreatorListItem[]> {
-  const all = await fetchCreatorsWithCounts()
-  return all.filter((c) => isChannelCreator(c))
-}
-
-export async function fetchChannelFeaturedModels(creatorId: string): Promise<ChannelFeaturedModel[]> {
-  const supabase = createPublicClient()
-
-  const { data: imageRows, error } = await supabase
-    .from('images')
-    .select('id, model_id, image_url')
-    .eq('content_creator_id', creatorId)
-    .eq('is_published', true)
-    .not('model_id', 'is', null)
-
-  if (error || !imageRows || imageRows.length === 0) return []
-
-  const countMap: Record<string, number> = {}
-  const fallbackThumbMap: Record<string, string> = {}
-
-  for (const row of imageRows) {
-    if (row.model_id) {
-      countMap[row.model_id] = (countMap[row.model_id] || 0) + 1
-      if (!fallbackThumbMap[row.model_id] && row.image_url) {
-        fallbackThumbMap[row.model_id] = row.image_url
-      }
-    }
-  }
-
-  const modelIds = Object.keys(countMap)
-  if (modelIds.length === 0) return []
-
-  const { data: models, error: modelErr } = await supabase
-    .from('models')
-    .select('id, name, slug, thumbnail_url, pornhub_rank')
-    .in('id', modelIds)
-
-  if (modelErr || !models) return []
-
-  const results: ChannelFeaturedModel[] = models.map((m) => ({
-    id: m.id,
-    name: m.name,
-    slug: m.slug,
-    thumbnail_url: m.thumbnail_url || fallbackThumbMap[m.id] || null,
-    pornhub_rank: m.pornhub_rank ?? null,
-    photo_count: countMap[m.id] || 0,
-  }))
-
-  results.sort((a, b) => b.photo_count - a.photo_count)
-  return results
 }
 
 export async function fetchCreatorBySlug(slug: string): Promise<CreatorDetailItem | null> {

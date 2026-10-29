@@ -84,16 +84,7 @@ export function getCreatorsWithCounts(): Promise<queries.CreatorListItem[]> {
   return getOrSetCache(
     cacheKeys.creatorsList(),
     CACHE_TTL.modelsList,
-    () => queries.fetchPureCreatorsWithCounts(),
-    { tags: [CACHE_TAG.creators] }
-  )
-}
-
-export function getChannelsWithCounts(): Promise<queries.CreatorListItem[]> {
-  return getOrSetCache(
-    'channels:list',
-    CACHE_TTL.modelsList,
-    () => queries.fetchChannelsWithStats(),
+    () => queries.fetchCreatorsWithCounts(),
     { tags: [CACHE_TAG.creators] }
   )
 }
@@ -104,15 +95,6 @@ export function getCreatorDetail(slug: string): Promise<queries.CreatorDetailIte
     CACHE_TTL.modelDetail,
     () => queries.fetchCreatorBySlug(slug),
     { tags: [CACHE_TAG.creators] }
-  )
-}
-
-export function getChannelFeaturedModels(creatorId: string): Promise<queries.ChannelFeaturedModel[]> {
-  return getOrSetCache(
-    `channel:featured-models:${creatorId}`,
-    CACHE_TTL.modelDetail,
-    () => queries.fetchChannelFeaturedModels(creatorId),
-    { tags: [CACHE_TAG.creators, CACHE_TAG.models] }
   )
 }
 

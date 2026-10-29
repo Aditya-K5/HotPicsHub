@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/30/2026, 2:02:27 AM
+Generated: 10/30/2026, 2:12:37 AM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,7 +8,14 @@ Generated: 10/30/2026, 2:02:27 AM
 
 ## Changed Files
 
-_No changed files detected, or Git is unavailable._
+- app/(public)/creator/[slug]/page.tsx
+- app/api/admin/pornpics/import-channel/route.ts
+- components/admin-pornpics-import-page.tsx
+- components/creator-form.tsx
+- components/creator-management.tsx
+- components/sidebar.tsx
+- lib/data/gallery-queries.ts
+- lib/data/public-gallery.ts
 
 ## File Relationships
 
@@ -203,11 +210,8 @@ test/search-ranking.test.ts
 - app/(public)/celebrities/page.tsx — route
 - app/(public)/celebrity/[slug]/page.tsx — route
 - app/(public)/celebrity/page.tsx — route
-- app/(public)/channel/[slug]/page.tsx — route
-- app/(public)/channels/[slug]/page.tsx — route
-- app/(public)/channels/page.tsx — route
 - app/(public)/contact/page.tsx — route
-- app/(public)/creator/[slug]/page.tsx — route
+- app/(public)/creator/[slug]/page.tsx — route *(changed)*
 - app/(public)/creator/page.tsx — route
 - app/(public)/creators/page.tsx — route
 - app/(public)/dmca/page.tsx — route
@@ -248,7 +252,7 @@ test/search-ranking.test.ts
 - app/api/admin/creators/[id]/route.ts — api
 - app/api/admin/creators/route.ts — api
 - app/api/admin/indexnow/route.ts — api
-- app/api/admin/pornpics/import-channel/route.ts — api
+- app/api/admin/pornpics/import-channel/route.ts — api *(changed)*
 - app/api/admin/pornpics/import/route.ts — api
 - app/api/admin/upload/route.ts — api
 - app/api/auth/login/route.ts — api
@@ -273,8 +277,6 @@ test/search-ranking.test.ts
 - app/(public)/categories/loading.tsx — component
 - app/(public)/celebrity/[slug]/loading.tsx — component
 - app/(public)/celebrity/loading.tsx — component
-- app/(public)/channels/[slug]/loading.tsx — component
-- app/(public)/channels/loading.tsx — component
 - app/(public)/creator/[slug]/loading.tsx — component
 - app/(public)/creator/loading.tsx — component
 - app/(public)/favorites/loading.tsx — component
@@ -290,7 +292,7 @@ test/search-ranking.test.ts
 - components/admin-iafd-sync-card.tsx — component
 - components/admin-images.tsx — component
 - components/admin-nav.tsx — component
-- components/admin-pornpics-import-page.tsx — component
+- components/admin-pornpics-import-page.tsx — component *(changed)*
 - components/admin-pornstar-rank-sync-card.tsx — component
 - components/admin-tags.tsx — component
 - components/admin-upload-chart.tsx — component
@@ -304,15 +306,13 @@ test/search-ranking.test.ts
 - components/celebrity-management.tsx — component
 - components/celebrity-selector.tsx — component
 - components/celebrity-similar-nav.tsx — component
-- components/channel-profile-view.tsx — component
-- components/channels-directory-view.tsx — component
 - components/cloudinary-uploader.tsx — component
 - components/comments-panel.tsx — component
 - components/contact-form.tsx — component
 - components/creator-card.tsx — component
-- components/creator-form.tsx — component
+- components/creator-form.tsx — component *(changed)*
 - components/creator-grid.tsx — component
-- components/creator-management.tsx — component
+- components/creator-management.tsx — component *(changed)*
 - components/creator-selector.tsx — component
 - components/creator-similar-nav.tsx — component
 - components/dots-ring.tsx — component
@@ -347,7 +347,7 @@ test/search-ranking.test.ts
 - components/seo/faq-section.tsx — component
 - components/seo/indexnow-admin-card.tsx — component
 - components/seo/json-ld.tsx — component
-- components/sidebar.tsx — component
+- components/sidebar.tsx — component *(changed)*
 - components/sponsor-cta.tsx — component
 - components/tag-combobox.tsx — component
 - components/ui/button.tsx — component
@@ -379,9 +379,9 @@ test/search-ranking.test.ts
 
 ## All Scanned Files
 
-Total: 287 JS/TS files scanned.
+Total: 280 JS/TS files scanned.
 
-### 🛣️ Route (46)
+### 🛣️ Route (43)
 
 - app/(public)/2257/page.tsx
 - app/(public)/categories/[slug]/page.tsx
@@ -389,11 +389,8 @@ Total: 287 JS/TS files scanned.
 - app/(public)/celebrities/page.tsx
 - app/(public)/celebrity/[slug]/page.tsx
 - app/(public)/celebrity/page.tsx
-- app/(public)/channel/[slug]/page.tsx
-- app/(public)/channels/[slug]/page.tsx
-- app/(public)/channels/page.tsx
 - app/(public)/contact/page.tsx
-- app/(public)/creator/[slug]/page.tsx
+- app/(public)/creator/[slug]/page.tsx *(changed)*
 - app/(public)/creator/page.tsx
 - app/(public)/creators/page.tsx
 - app/(public)/dmca/page.tsx
@@ -437,7 +434,7 @@ Total: 287 JS/TS files scanned.
 - app/api/admin/creators/[id]/route.ts
 - app/api/admin/creators/route.ts
 - app/api/admin/indexnow/route.ts
-- app/api/admin/pornpics/import-channel/route.ts
+- app/api/admin/pornpics/import-channel/route.ts *(changed)*
 - app/api/admin/pornpics/import/route.ts
 - app/api/admin/upload/route.ts
 - app/api/auth/login/route.ts
@@ -459,14 +456,12 @@ Total: 287 JS/TS files scanned.
 - app/api/search/suggestions/route.ts
 - app/api/upload/route.ts
 
-### 🧩 Component (88)
+### 🧩 Component (84)
 
 - app/(public)/categories/[slug]/loading.tsx
 - app/(public)/categories/loading.tsx
 - app/(public)/celebrity/[slug]/loading.tsx
 - app/(public)/celebrity/loading.tsx
-- app/(public)/channels/[slug]/loading.tsx
-- app/(public)/channels/loading.tsx
 - app/(public)/creator/[slug]/loading.tsx
 - app/(public)/creator/loading.tsx
 - app/(public)/favorites/loading.tsx
@@ -482,7 +477,7 @@ Total: 287 JS/TS files scanned.
 - components/admin-iafd-sync-card.tsx
 - components/admin-images.tsx
 - components/admin-nav.tsx
-- components/admin-pornpics-import-page.tsx
+- components/admin-pornpics-import-page.tsx *(changed)*
 - components/admin-pornstar-rank-sync-card.tsx
 - components/admin-tags.tsx
 - components/admin-upload-chart.tsx
@@ -496,15 +491,13 @@ Total: 287 JS/TS files scanned.
 - components/celebrity-management.tsx
 - components/celebrity-selector.tsx
 - components/celebrity-similar-nav.tsx
-- components/channel-profile-view.tsx
-- components/channels-directory-view.tsx
 - components/cloudinary-uploader.tsx
 - components/comments-panel.tsx
 - components/contact-form.tsx
 - components/creator-card.tsx
-- components/creator-form.tsx
+- components/creator-form.tsx *(changed)*
 - components/creator-grid.tsx
-- components/creator-management.tsx
+- components/creator-management.tsx *(changed)*
 - components/creator-selector.tsx
 - components/creator-similar-nav.tsx
 - components/dots-ring.tsx
@@ -539,7 +532,7 @@ Total: 287 JS/TS files scanned.
 - components/seo/faq-section.tsx
 - components/seo/indexnow-admin-card.tsx
 - components/seo/json-ld.tsx
-- components/sidebar.tsx
+- components/sidebar.tsx *(changed)*
 - components/sponsor-cta.tsx
 - components/tag-combobox.tsx
 - components/ui/button.tsx
@@ -609,8 +602,8 @@ Total: 287 JS/TS files scanned.
 - lib/cloudinary.ts
 - lib/constants/admin-templates.ts
 - lib/data/avatar-styles.ts
-- lib/data/gallery-queries.ts
-- lib/data/public-gallery.ts
+- lib/data/gallery-queries.ts *(changed)*
+- lib/data/public-gallery.ts *(changed)*
 - lib/event-buffer.ts
 - lib/normalize.ts
 - lib/offline/actions.ts

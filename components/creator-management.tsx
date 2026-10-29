@@ -186,28 +186,13 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <p className="font-medium truncate">{creator.name}</p>
-                              {creator.seo_description?.toLowerCase().includes('[channel]') ||
-                              creator.description?.toLowerCase().includes('official channel') ? (
-                                <span className="rounded bg-purple-500/15 text-purple-300 border border-purple-500/30 text-[10px] px-1.5 py-0.2 font-semibold">
-                                  Channel
-                                </span>
-                              ) : (
-                                <span className="rounded bg-pink-500/15 text-pink-300 border border-pink-500/30 text-[10px] px-1.5 py-0.2 font-semibold">
-                                  Creator
-                                </span>
-                              )}
                               <EntitySyncBadge entityId={creator.id} />
                               <Link
-                                href={
-                                  creator.seo_description?.toLowerCase().includes('[channel]') ||
-                                  creator.description?.toLowerCase().includes('official channel')
-                                    ? `/channels/${creator.slug}`
-                                    : `/creator/${creator.slug}`
-                                }
+                                href={`/creator/${creator.slug}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-muted-foreground hover:text-foreground"
-                                title="View public page"
+                                title="View public creator page"
                               >
                                 <ExternalLink className="size-3" />
                               </Link>

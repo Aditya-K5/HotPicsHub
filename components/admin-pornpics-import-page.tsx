@@ -68,6 +68,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   const [loadingMore, setLoadingMore] = useState(false);
   const [selectedGallery, setSelectedGallery] = useState<any | null>(null);
   const [galleryDetailsLoading, setGalleryDetailsLoading] = useState(false);
+  const [loadingGalleryTitle, setLoadingGalleryTitle] = useState<string>('');
   const [searchSelectedPhotoIds, setSearchSelectedPhotoIds] = useState<Set<string>>(new Set());
   const [searchImporting, setSearchImporting] = useState(false);
 
@@ -86,6 +87,34 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   const [cardSize, setCardSize] = useState<'standard' | 'large'>('large');
   const [lightboxImage, setLightboxImage] = useState<any | null>(null);
   const [uploadToCloudinary, setUploadToCloudinary] = useState(false);
+
+  // Prevent background scrolling when floating gallery modal or lightbox is open
+  useEffect(() => {
+    if (selectedGallery || galleryDetailsLoading || lightboxImage) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedGallery, galleryDetailsLoading, lightboxImage]);
+
+  // Close modals on Escape key press
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (lightboxImage) {
+          setLightboxImage(null);
+        } else if ((selectedGallery || galleryDetailsLoading) && !searchImporting) {
+          setSelectedGallery(null);
+          setGalleryDetailsLoading(false);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxImage, selectedGallery, galleryDetailsLoading, searchImporting]);
 
   // Auto-fetch gallery preview when a valid URL is pasted
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -296,7 +325,8 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
     }
   }, [activeTab]);
 
-  const handleInspectGallery = async (galleryUrl: string) => {
+  const handleInspectGallery = async (galleryUrl: string, title?: string) => {
+    setLoadingGalleryTitle(title || '');
     setGalleryDetailsLoading(true);
     setSelectedGallery(null);
     setSearchSelectedPhotoIds(new Set());
@@ -334,6 +364,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
 
       toast.success(`Imported ${data.importedCount} photos from "${data.galleryTitle}"!`);
       setImportHistory((prev) => [data, ...prev]);
+      setSelectedGallery(null);
     } catch (err: any) {
       toast.error(err.message || 'Failed to import gallery photos');
     } finally {
@@ -865,7 +896,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       <div
                         key={item.id}
                         className="group relative rounded-2xl border border-border/80 bg-card overflow-hidden hover:border-pink-500 hover:ring-2 hover:ring-pink-500/20 transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-lg"
-                        onClick={() => handleInspectGallery(item.galleryUrl)}
+                        onClick={() => handleInspectGallery(item.galleryUrl, item.title)}
                       >
                         <div className="aspect-[3/4] w-full overflow-hidden bg-muted relative">
                           <img
@@ -1211,12 +1242,11 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       </p>
                     </div>
                     <Link
-                      href={`/channels/${channelPreview.slug}`}
+                      href={`/creator/${channelPreview.slug}`}
                       target="_blank"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-500/40 text-xs font-semibold transition shrink-0"
                     >
-                      <Tv className="size-3.5" />
-                      View Channel Page
+                      View Creator
                       <ExternalLink className="size-3" />
                     </Link>
                   </div>
@@ -1247,12 +1277,11 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                     <div className="flex items-center gap-2 shrink-0">
                       {item.channel?.slug && (
                         <Link
-                          href={`/channels/${item.channel.slug}`}
+                          href={`/creator/${item.channel.slug}`}
                           target="_blank"
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition shadow-sm"
                         >
-                          <Tv className="size-3" />
-                          View Channel
+                          View Creator
                         </Link>
                       )}
                       <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-400 border border-emerald-500/20 flex items-center gap-1">

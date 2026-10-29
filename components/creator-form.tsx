@@ -40,10 +40,6 @@ export function CreatorForm({ initial, onClose, onSaved }: CreatorFormProps) {
   const [description, setDescription] = useState(initial?.description || DEFAULT_ABOUT_TEMPLATE)
   const [seoTitle, setSeoTitle] = useState(initial?.seo_title || '')
   const [seoDescription, setSeoDescription] = useState(initial?.seo_description || '')
-  const [isChannel, setIsChannel] = useState(
-    (initial?.seo_description || '').toLowerCase().includes('[channel]') ||
-    (initial?.description || '').toLowerCase().includes('official channel')
-  )
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
@@ -111,19 +107,12 @@ export function CreatorForm({ initial, onClose, onSaved }: CreatorFormProps) {
     setError('')
 
     try {
-      let finalSeoDesc = seoDescription.trim()
-      if (isChannel && !finalSeoDesc.toLowerCase().includes('[channel]')) {
-        finalSeoDesc = `[channel] ${finalSeoDesc}`.trim()
-      } else if (!isChannel && finalSeoDesc.toLowerCase().includes('[channel]')) {
-        finalSeoDesc = finalSeoDesc.replace(/\[channel\]\s*/gi, '').trim()
-      }
-
       const formData = new FormData()
       formData.append('name', trimmedName)
       formData.append('slug', trimmedSlug)
       formData.append('description', description.trim())
       formData.append('seo_title', seoTitle.trim())
-      formData.append('seo_description', finalSeoDesc)
+      formData.append('seo_description', seoDescription.trim())
       if (thumbnailFile) formData.append('thumbnail', thumbnailFile)
       if (removeThumbnail) formData.append('removeThumbnail', 'true')
 
@@ -133,7 +122,7 @@ export function CreatorForm({ initial, onClose, onSaved }: CreatorFormProps) {
         slug: trimmedSlug,
         description: description.trim(),
         seo_title: seoTitle.trim(),
-        seo_description: finalSeoDesc,
+        seo_description: seoDescription.trim(),
         thumbnailFile,
         removeThumbnail,
       })
@@ -310,24 +299,6 @@ export function CreatorForm({ initial, onClose, onSaved }: CreatorFormProps) {
               Stats (Height, Weight, Figure Measurements) and biography text will show in the scrollable &ldquo;About&rdquo; card on the creator profile page.
             </p>
           </label>
-
-          {/* Channel vs Creator Toggle */}
-          <div className="rounded-xl border border-border/60 bg-muted/30 p-3.5">
-            <label className="flex items-start gap-3 cursor-pointer text-sm font-medium text-foreground select-none">
-              <input
-                type="checkbox"
-                checked={isChannel}
-                onChange={(e) => setIsChannel(e.target.checked)}
-                className="mt-0.5 rounded border-input text-purple-600 focus:ring-purple-500 size-4 cursor-pointer"
-              />
-              <div>
-                <span className="font-semibold text-foreground">Mark as Studio Channel</span>
-                <p className="text-xs text-muted-foreground mt-0.5 font-normal">
-                  Check this if this entry represents an adult production studio (e.g. Brazzers, Met-Art, BangBros) rather than an individual influencer. It will appear on <code>/channels</code> and enable featured porn star filtering.
-                </p>
-              </div>
-            </label>
-          </div>
 
           {/* Custom Unique SEO Title */}
           <label className="flex flex-col gap-2 text-sm">
