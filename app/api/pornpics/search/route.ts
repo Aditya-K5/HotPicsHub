@@ -12,7 +12,7 @@ export const maxDuration = 30;
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const query = searchParams.get('q') ?? '';
-  const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '20', 10) || 20, 1), 60);
+  const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '60', 10) || 60, 1), 100);
   const offset = Math.max(parseInt(searchParams.get('offset') || '0', 10) || 0, 0);
 
   if (!query.trim()) {

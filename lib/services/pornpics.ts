@@ -160,6 +160,28 @@ export async function fetchPornpicsText(url: string, retries = 2): Promise<strin
     return await res.text();
   } catch (err: any) {
     clearTimeout(timeoutId);
+
+    // Fallback: Use curl.exe if available to seamlessly handle Angie TLS session renegotiation
+    try {
+      const { execFile } = await import('node:child_process');
+      const stdout = await new Promise<string>((resolve, reject) => {
+        execFile(
+          'curl.exe',
+          ['-s', '--compressed', '-H', 'Referer: https://www.pornpics.com/', url],
+          { maxBuffer: 25 * 1024 * 1024, timeout: 15000 },
+          (cErr, cOut) => {
+            if (cErr) reject(cErr);
+            else resolve(cOut);
+          }
+        );
+      });
+      if (stdout && stdout.trim().length > 0) {
+        return stdout;
+      }
+    } catch {
+      // Ignore curl failure and proceed with retry
+    }
+
     if (retries > 0) {
       await new Promise((r) => setTimeout(r, 1000));
       return fetchPornpicsText(url, retries - 1);
@@ -178,7 +200,7 @@ export async function searchPornpics(
   const trimmed = query.trim();
   if (!trimmed) return [];
 
-  const limit = options.limit ?? 20;
+  const limit = options.limit ?? 60;
   const offset = options.offset ?? 0;
   const cacheKey = `search:${trimmed.toLowerCase()}:${limit}:${offset}`;
 

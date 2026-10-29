@@ -11,8 +11,13 @@ export const maxDuration = 60; // Allow full 60 seconds on Vercel/serverless
 /**
  * POST /api/admin/pornpics/import
  *
- * Imports photos from a Pornpics gallery into Cloudinary and the HotPicsHub database.
- * Supports direct CDN URL ingest (ultra fast, low memory) with buffer fallback.
+ * Imports photos from a Pornpics gallery into HotPicsHub.
+ *
+ * Supports two storage modes:
+ * 1. Direct CDN Mode (uploadToCloudinary = false):
+ *    Directly links cdni.pornpics.com URLs. Instant (0.1s), zero Cloudinary quota used, zero timeouts.
+ * 2. Cloudinary Mode (uploadToCloudinary = true):
+ *    Uploads high-res images to Cloudinary for permanent cloud hosting.
  */
 export async function POST(request: Request) {
   try {
@@ -29,21 +34,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Verify Cloudinary configuration
-    if (
-      !process.env.CLOUDINARY_CLOUD_NAME ||
-      !process.env.CLOUDINARY_API_KEY ||
-      !process.env.CLOUDINARY_API_SECRET
-    ) {
-      return NextResponse.json(
-        {
-          error:
-            'Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) are missing on the deployed site.',
-        },
-        { status: 500 }
-      );
-    }
-
     const body = await request.json();
     const {
       galleryUrl,
@@ -53,7 +43,25 @@ export async function POST(request: Request) {
       isPublished = true,
       customTags = [],
       selectedPhotoIds,
+      uploadToCloudinary = false, // Default: Direct CDN mode (Instant, 100% Free)
     } = body;
+
+    // Verify Cloudinary configuration ONLY if Cloudinary upload was explicitly requested
+    if (uploadToCloudinary) {
+      if (
+        !process.env.CLOUDINARY_CLOUD_NAME ||
+        !process.env.CLOUDINARY_API_KEY ||
+        !process.env.CLOUDINARY_API_SECRET
+      ) {
+        return NextResponse.json(
+          {
+            error:
+              'Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) are missing on the deployed site. You can uncheck "Upload to Cloudinary" to import directly via CDN with zero dependencies.',
+          },
+          { status: 500 }
+        );
+      }
+    }
 
     if (!galleryUrl || typeof galleryUrl !== 'string') {
       return NextResponse.json({ error: 'galleryUrl is required' }, { status: 400 });
@@ -134,33 +142,42 @@ export async function POST(request: Request) {
 
     const uploadFolder = (process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls') + '/Pornpics';
 
-    // Helper: Upload single photo with direct URL first, buffer fallback
+    // Helper: Process single photo (Direct CDN URL or Cloudinary upload)
     const processPhoto = async (photo: PornpicsGalleryImage, idx: number) => {
-      let uploadResult: any = null;
+      let finalImageUrl = photo.highResUrl;
+      let finalPublicId: string | null = null;
+      let imgWidth = photo.width || 1280;
+      let imgHeight = photo.height || 853;
 
-      // Primary: Direct URL upload (Cloudinary server pulls from CDN edge in <1.5s, 0 serverless RAM)
-      try {
-        uploadResult = await cloudinary.uploader.upload(photo.highResUrl, {
-          folder: uploadFolder,
-          resource_type: 'image',
-        });
-      } catch (directUrlErr) {
-        // Fallback: Download binary buffer and upload via data URI
+      if (uploadToCloudinary) {
+        let uploadResult: any = null;
         try {
-          const imageBuffer = await downloadPornpicsImage(photo.highResUrl);
-          const dataUri = `data:image/jpeg;base64,${imageBuffer.toString('base64')}`;
-          uploadResult = await cloudinary.uploader.upload(dataUri, {
+          // Direct URL ingest on Cloudinary
+          uploadResult = await cloudinary.uploader.upload(photo.highResUrl, {
             folder: uploadFolder,
             resource_type: 'image',
           });
-        } catch (bufErr: any) {
-          console.error(`[Pornpics Import] Failed to upload photo #${idx + 1}:`, bufErr?.message || bufErr);
-          return null;
+        } catch {
+          // Fallback: download buffer
+          try {
+            const imageBuffer = await downloadPornpicsImage(photo.highResUrl);
+            const dataUri = `data:image/jpeg;base64,${imageBuffer.toString('base64')}`;
+            uploadResult = await cloudinary.uploader.upload(dataUri, {
+              folder: uploadFolder,
+              resource_type: 'image',
+            });
+          } catch (err: any) {
+            console.error(`[Pornpics Import] Failed to upload photo #${idx + 1} to Cloudinary:`, err);
+            return null;
+          }
         }
-      }
 
-      if (!uploadResult?.secure_url) {
-        return null;
+        if (uploadResult?.secure_url) {
+          finalImageUrl = uploadResult.secure_url;
+          finalPublicId = uploadResult.public_id;
+          imgWidth = uploadResult.width;
+          imgHeight = uploadResult.height;
+        }
       }
 
       // Insert into Supabase images table
@@ -170,10 +187,10 @@ export async function POST(request: Request) {
         .insert({
           title: photoTitle,
           alt_text: photo.alt || photoTitle,
-          image_url: uploadResult.secure_url,
-          cloudinary_public_id: uploadResult.public_id,
-          width: uploadResult.width,
-          height: uploadResult.height,
+          image_url: finalImageUrl,
+          cloudinary_public_id: finalPublicId,
+          width: imgWidth,
+          height: imgHeight,
           category_id: categoryId || null,
           model_id: resolvedModelId,
           creator_id: user.id,
@@ -207,17 +224,27 @@ export async function POST(request: Request) {
       };
     };
 
-    // Process with concurrency pool of 3 to finish rapidly within serverless limits
-    const CONCURRENCY = 3;
+    // If direct CDN mode: run all inserts in parallel for lightning-fast completion (<0.2s)
+    // If Cloudinary upload mode: run in concurrent batches of 3
     const importedImages: Array<{ id: string; title: string; url: string }> = [];
 
-    for (let i = 0; i < photosToImport.length; i += CONCURRENCY) {
-      const slice = photosToImport.slice(i, i + CONCURRENCY);
-      const batchResults = await Promise.all(
-        slice.map((photo, offset) => processPhoto(photo, i + offset))
+    if (!uploadToCloudinary) {
+      const results = await Promise.all(
+        photosToImport.map((photo, idx) => processPhoto(photo, idx))
       );
-      for (const res of batchResults) {
+      for (const res of results) {
         if (res) importedImages.push(res);
+      }
+    } else {
+      const CONCURRENCY = 3;
+      for (let i = 0; i < photosToImport.length; i += CONCURRENCY) {
+        const slice = photosToImport.slice(i, i + CONCURRENCY);
+        const batchResults = await Promise.all(
+          slice.map((photo, offset) => processPhoto(photo, i + offset))
+        );
+        for (const res of batchResults) {
+          if (res) importedImages.push(res);
+        }
       }
     }
 
@@ -234,6 +261,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
+      mode: uploadToCloudinary ? 'cloudinary' : 'direct-cdn',
       galleryTitle: gallery.title,
       totalInGallery: gallery.imageCount,
       importedCount: importedImages.length,

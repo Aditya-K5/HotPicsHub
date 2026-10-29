@@ -22,6 +22,7 @@ import {
   ZoomIn,
   LayoutGrid,
   Columns,
+  ChevronDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav';
@@ -60,6 +61,10 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [searchLimit, setSearchLimit] = useState(60);
+  const [searchOffset, setSearchOffset] = useState(0);
+  const [hasMoreSearch, setHasMoreSearch] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [selectedGallery, setSelectedGallery] = useState<any | null>(null);
   const [galleryDetailsLoading, setGalleryDetailsLoading] = useState(false);
   const [searchSelectedPhotoIds, setSearchSelectedPhotoIds] = useState<Set<string>>(new Set());
@@ -79,6 +84,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   // --- PREVIEW SIZING & LIGHTBOX STATE ---
   const [cardSize, setCardSize] = useState<'standard' | 'large'>('large');
   const [lightboxImage, setLightboxImage] = useState<any | null>(null);
+  const [uploadToCloudinary, setUploadToCloudinary] = useState(false);
 
   // Auto-fetch gallery preview when a valid URL is pasted
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -195,6 +201,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
           selectedPhotoIds: Array.from(selectedPhotoIds),
           categoryId: selectedCategoryId || undefined,
           modelId: selectedModelId || undefined,
+          uploadToCloudinary,
         }),
       });
 
@@ -211,18 +218,35 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   };
 
   // --- SEARCH TAB HANDLERS ---
-  const handleSearch = async (e?: React.FormEvent) => {
+  const handleSearch = async (
+    e?: React.FormEvent,
+    overrideQuery?: string,
+    overrideLimit?: number
+  ) => {
     if (e) e.preventDefault();
-    if (!searchQuery.trim()) return;
+    const query = (overrideQuery ?? searchQuery).trim();
+    if (!query) return;
 
+    const limitToUse = overrideLimit ?? searchLimit;
     setSearchLoading(true);
+    setSearchOffset(0);
+    setHasMoreSearch(true);
+    setSelectedGallery(null);
+
     try {
-      const res = await fetch(`/api/pornpics/search?q=${encodeURIComponent(searchQuery.trim())}&limit=24`);
+      const res = await fetch(
+        `/api/pornpics/search?q=${encodeURIComponent(query)}&limit=${limitToUse}&offset=0`
+      );
       const data = await res.json();
       if (!data.success) throw new Error(data.error || 'Search failed');
-      setSearchResults(data.results || []);
-      if ((data.results || []).length === 0) {
-        toast.info('No galleries found matching your query');
+      const results = data.results || [];
+      setSearchResults(results);
+      setHasMoreSearch(results.length >= limitToUse);
+
+      if (results.length === 0) {
+        toast.info(`No galleries found matching "${query}"`);
+      } else {
+        toast.success(`Loaded ${results.length} galleries for "${query}"`);
       }
     } catch (err: any) {
       toast.error(err.message || 'Failed to search Pornpics');
@@ -230,6 +254,46 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
       setSearchLoading(false);
     }
   };
+
+  const handleLoadMoreSearch = async () => {
+    const query = searchQuery.trim();
+    if (!query || loadingMore) return;
+
+    const nextOffset = searchOffset + searchLimit;
+    setLoadingMore(true);
+
+    try {
+      const res = await fetch(
+        `/api/pornpics/search?q=${encodeURIComponent(query)}&limit=${searchLimit}&offset=${nextOffset}`
+      );
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Failed to load more galleries');
+      const newItems = data.results || [];
+
+      if (newItems.length === 0) {
+        setHasMoreSearch(false);
+        toast.info('No more galleries available for this search');
+      } else {
+        setSearchResults((prev) => [...prev, ...newItems]);
+        setSearchOffset(nextOffset);
+        setHasMoreSearch(newItems.length >= searchLimit);
+        toast.success(`Loaded +${newItems.length} more galleries!`);
+      }
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to load more');
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
+  // Auto-browse initial galleries when search tab is first viewed
+  useEffect(() => {
+    if (activeTab === 'search' && searchResults.length === 0 && !searchLoading && !searchQuery) {
+      const defaultTopic = 'Eva Elfie';
+      setSearchQuery(defaultTopic);
+      handleSearch(undefined, defaultTopic, 60);
+    }
+  }, [activeTab]);
 
   const handleInspectGallery = async (galleryUrl: string) => {
     setGalleryDetailsLoading(true);
@@ -261,6 +325,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
         body: JSON.stringify({
           galleryUrl: selectedGallery.url,
           selectedPhotoIds: Array.from(searchSelectedPhotoIds),
+          uploadToCloudinary,
         }),
       });
       const data = await res.json();
@@ -310,6 +375,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
           maxGalleries: parseInt(channelMaxGalleries, 10) || 3,
           photosPerGallery: parseInt(channelPhotosPerGallery, 10) || 5,
           categoryId: selectedCategoryId || undefined,
+          uploadToCloudinary,
         }),
       });
       const data = await res.json();
@@ -580,6 +646,23 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         Import Selected ({selectedPhotoIds.size})
                       </Button>
                     </div>
+
+                    <div className="sm:col-span-2 md:col-span-3 flex items-center justify-between pt-2 border-t border-border/40">
+                      <label className="flex items-center gap-2 text-xs font-medium cursor-pointer text-foreground select-none">
+                        <input
+                          type="checkbox"
+                          checked={uploadToCloudinary}
+                          onChange={(e) => setUploadToCloudinary(e.target.checked)}
+                          className="rounded border-input text-pink-600 focus:ring-pink-500 size-4 cursor-pointer"
+                        />
+                        <span>
+                          Upload to Cloudinary{' '}
+                          <span className="text-muted-foreground font-normal">
+                            (Unchecked = Direct Pornpics CDN mode: 100% free, instant 0.1s import, zero Cloudinary quota used)
+                          </span>
+                        </span>
+                      </label>
+                    </div>
                   </div>
 
                   {/* Interactive Photos Grid (Orientation & Size Aware) */}
@@ -683,70 +766,155 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
           {/* ================= TAB 2: LIVE SEARCH & BROWSE ================= */}
           {activeTab === 'search' && (
             <div className="space-y-6">
-              <form onSubmit={handleSearch} className="flex gap-2">
-                <div className="relative flex-1">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search galleries by model, tag, or keyword (e.g. Eva Elfie, blonde, outdoor)..."
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-input bg-card text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                  />
+              <div className="space-y-2.5">
+                <form onSubmit={handleSearch} className="flex flex-wrap sm:flex-nowrap gap-2">
+                  <div className="relative flex-1 min-w-[240px]">
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search galleries by model, tag, or keyword (e.g. Eva Elfie, blonde, outdoor)..."
+                      className="w-full h-11 pl-10 pr-4 rounded-xl border border-input bg-card text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    />
+                  </div>
+
+                  <select
+                    value={searchLimit}
+                    onChange={(e) => setSearchLimit(Number(e.target.value))}
+                    className="h-11 px-3 rounded-xl border border-input bg-card text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
+                    title="Number of galleries to fetch per batch"
+                  >
+                    <option value="60">Show 60 per page</option>
+                    <option value="100">Show 100 per page (Max)</option>
+                    <option value="30">Show 30 per page</option>
+                  </select>
+
+                  <Button
+                    type="submit"
+                    disabled={searchLoading || !searchQuery.trim()}
+                    className="h-11 px-6 bg-pink-600 hover:bg-pink-700 text-white font-medium"
+                  >
+                    {searchLoading ? (
+                      <Loader2 className="size-4 animate-spin mr-1.5" />
+                    ) : (
+                      <Search className="size-4 mr-1.5" />
+                    )}
+                    Search
+                  </Button>
+                </form>
+
+                {/* Popular Topics Quick-Click Pills */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="text-xs text-muted-foreground mr-1 flex items-center gap-1">
+                    <Filter className="size-3" /> Popular:
+                  </span>
+                  {[
+                    'Eva Elfie',
+                    'Liya Silver',
+                    'Sweetie Fox',
+                    'Gia Derza',
+                    'Blonde',
+                    'Brunette',
+                    'Teen',
+                    'Milf',
+                    'Asian',
+                    'Russian',
+                    'Redhead',
+                    'Outdoor',
+                    'Tattoos',
+                    'Bikini',
+                    'Lingerie',
+                  ].map((topic) => (
+                    <button
+                      key={topic}
+                      type="button"
+                      onClick={() => {
+                        setSearchQuery(topic);
+                        handleSearch(undefined, topic);
+                      }}
+                      className="px-2.5 py-1 text-xs rounded-full bg-muted/60 hover:bg-pink-500/10 hover:text-pink-400 hover:border-pink-500/30 border border-border/60 transition-all text-muted-foreground font-medium"
+                    >
+                      {topic}
+                    </button>
+                  ))}
                 </div>
-                <Button
-                  type="submit"
-                  disabled={searchLoading || !searchQuery.trim()}
-                  className="h-11 px-5 bg-pink-600 hover:bg-pink-700 text-white"
-                >
-                  {searchLoading ? (
-                    <Loader2 className="size-4 animate-spin mr-1" />
-                  ) : (
-                    <Search className="size-4 mr-1" />
-                  )}
-                  Search
-                </Button>
-              </form>
+              </div>
 
               {/* Search Results Grid */}
               {searchResults.length > 0 && (
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs text-muted-foreground font-mono">
-                      Found {searchResults.length} galleries
+                  <div className="flex items-center justify-between mb-3 bg-muted/20 p-2.5 rounded-xl border border-border/50">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold text-foreground">
+                        Showing {searchResults.length} galleries
+                      </span>
+                      <span className="text-[11px] text-muted-foreground font-mono bg-muted/60 px-2 py-0.5 rounded border border-border/60">
+                        Query: &quot;{searchQuery}&quot;
+                      </span>
+                    </div>
+                    <span className="text-xs text-muted-foreground hidden sm:inline">
+                      Click any gallery to preview &amp; pick photos
                     </span>
-                    <span className="text-xs text-muted-foreground">Click a gallery to choose photos</span>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5">
                     {searchResults.map((item) => (
                       <div
                         key={item.id}
-                        className="group relative rounded-xl border border-border bg-card overflow-hidden hover:border-pink-500/50 transition cursor-pointer flex flex-col"
+                        className="group relative rounded-2xl border border-border/80 bg-card overflow-hidden hover:border-pink-500 hover:ring-2 hover:ring-pink-500/20 transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-lg"
                         onClick={() => handleInspectGallery(item.galleryUrl)}
                       >
-                        <div className="aspect-[3/4] w-full overflow-hidden bg-muted">
+                        <div className="aspect-[3/4] w-full overflow-hidden bg-muted relative">
                           <img
                             src={item.cover460 || item.cover300}
                             alt={item.title}
+                            loading="lazy"
                             referrerPolicy="no-referrer"
-                            className="size-full object-cover transition group-hover:scale-105"
+                            className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                           />
+                          <div className="absolute top-2 right-2 bg-black/75 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] text-white font-mono">
+                            ID: {item.id}
+                          </div>
                         </div>
-                        <div className="p-2.5 flex-1 flex flex-col justify-between">
-                          <p className="text-xs font-medium text-foreground line-clamp-2 leading-snug">
+                        <div className="p-3 flex-1 flex flex-col justify-between">
+                          <p className="text-xs font-medium text-foreground line-clamp-2 leading-snug group-hover:text-pink-400 transition-colors">
                             {item.title}
                           </p>
-                          <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-                            <span>ID: {item.id}</span>
-                            <span className="text-pink-400 group-hover:underline flex items-center">
-                              Choose Photos <ChevronRight className="size-3 ml-0.5" />
+                          <div className="mt-2.5 pt-2 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground">
+                            <span className="font-mono text-[10px]">Photo Gallery</span>
+                            <span className="text-pink-400 font-medium group-hover:underline flex items-center">
+                              Pick Photos <ChevronRight className="size-3 ml-0.5" />
                             </span>
                           </div>
                         </div>
                       </div>
                     ))}
                   </div>
+
+                  {/* Load More Galleries Pagination Button */}
+                  {hasMoreSearch && (
+                    <div className="flex flex-col items-center justify-center pt-8 pb-4">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="lg"
+                        disabled={loadingMore}
+                        onClick={handleLoadMoreSearch}
+                        className="px-8 h-11 border-pink-500/40 text-pink-400 hover:bg-pink-500/10 hover:border-pink-500 rounded-xl font-medium shadow-sm"
+                      >
+                        {loadingMore ? (
+                          <Loader2 className="size-4 animate-spin mr-2" />
+                        ) : (
+                          <ChevronDown className="size-4 mr-2" />
+                        )}
+                        Load More Galleries (+{searchLimit})
+                      </Button>
+                      <span className="text-xs text-muted-foreground mt-2 font-mono">
+                        Currently viewing {searchResults.length} galleries
+                      </span>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -983,6 +1151,23 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       <option value="20">20 Photos</option>
                     </select>
                   </div>
+                </div>
+
+                <div className="flex items-center gap-2 pt-1 pb-1">
+                  <label className="flex items-center gap-2 text-xs font-medium cursor-pointer text-foreground select-none">
+                    <input
+                      type="checkbox"
+                      checked={uploadToCloudinary}
+                      onChange={(e) => setUploadToCloudinary(e.target.checked)}
+                      className="rounded border-input text-purple-600 focus:ring-purple-500 size-4 cursor-pointer"
+                    />
+                    <span>
+                      Upload all photos to Cloudinary{' '}
+                      <span className="text-muted-foreground font-normal">
+                        (Unchecked = Direct Pornpics CDN mode: 100% free, instant import, zero Cloudinary quota used)
+                      </span>
+                    </span>
+                  </label>
                 </div>
 
                 <div className="flex gap-2 pt-2">
