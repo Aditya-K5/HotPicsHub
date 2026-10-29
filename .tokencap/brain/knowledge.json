@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-28T13:05:07.284Z",
+  "generatedAt": "2026-10-29T14:57:57.043Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -109,6 +109,7 @@
         "app/admin/layout.tsx",
         "app/admin/models/page.tsx",
         "app/admin/page.tsx",
+        "app/admin/pornpics/page.tsx",
         "app/admin/pornstars/page.tsx",
         "app/admin/tags/page.tsx",
         "app/admin/upload/page.tsx",
@@ -117,8 +118,10 @@
         "components/add-celebrity-modal.tsx",
         "components/add-creator-modal.tsx",
         "components/admin-categories.tsx",
+        "components/admin-iafd-sync-card.tsx",
         "components/admin-images.tsx",
         "components/admin-nav.tsx",
+        "components/admin-pornpics-import-page.tsx",
         "components/admin-pornstar-rank-sync-card.tsx",
         "components/admin-tags.tsx",
         "components/age-gate.tsx",
@@ -198,8 +201,12 @@
         "app/api/admin/creators/route.ts",
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
+        "app/api/admin/models/iafd/route.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts",
         "app/api/admin/models/route.ts",
         "app/api/admin/models/sync-ranks/route.ts",
+        "app/api/admin/pornpics/import-channel/route.ts",
+        "app/api/admin/pornpics/import/route.ts",
         "app/api/admin/upload/route.ts",
         "app/api/contact/route.ts",
         "app/api/cron/sync-pornhub-ranks/route.ts",
@@ -210,6 +217,11 @@
         "app/api/images/route.ts",
         "app/api/models/[slug]/route.ts",
         "app/api/models/route.ts",
+        "app/api/pornpics/gallery/route.ts",
+        "app/api/pornpics/image-proxy/route.ts",
+        "app/api/pornpics/pornstar/route.ts",
+        "app/api/pornpics/route.ts",
+        "app/api/pornpics/search/route.ts",
         "app/api/recommendations/route.ts",
         "app/api/search/suggestions/route.ts",
         "app/api/upload/route.ts",
@@ -320,6 +332,56 @@
       "usedBy": []
     },
     {
+      "name": "Utilities",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/user-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/data/avatar-styles.ts",
+        "lib/data/gallery-queries.ts",
+        "lib/data/public-gallery.ts",
+        "lib/event-buffer.ts",
+        "lib/hooks/use-column-count.ts",
+        "lib/hooks/use-dwell-tracker.ts",
+        "lib/hooks/use-favorite-counts.ts",
+        "lib/normalize.ts",
+        "lib/offline/network-status.ts",
+        "lib/recommendation/diversity.ts",
+        "lib/recommendation/feed-merge.ts",
+        "lib/recommendation/personalized-feed.ts",
+        "lib/recommendation/types.ts",
+        "lib/search-history.ts",
+        "lib/seo/image-seo.ts",
+        "lib/seo/indexnow.ts",
+        "lib/services/pornpics.ts",
+        "lib/services/search-personalization.ts",
+        "lib/services/search-ranking.ts",
+        "lib/supabase/client.ts",
+        "lib/supabase/public.ts",
+        "lib/supabase/server.ts",
+        "lib/supabase/unwrap.ts"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/actions/image-actions.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Config",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/constants/admin-templates.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
       "name": "Offline (db)",
       "files": [
         "lib/offline/actions.ts",
@@ -345,6 +407,19 @@
       "dependsOn": [
         "Test (env)"
       ],
+      "usedBy": []
+    },
+    {
+      "name": "Services (iafd-service)",
+      "files": [
+        "lib/services/iafd-service.ts",
+        "lib/utils/parse-profile-description.ts",
+        "scripts/sync-iafd-data.ts",
+        "test/iafd-parsing.test.ts"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "lib/services/iafd-service.ts",
+      "dependsOn": [],
       "usedBy": []
     },
     {
@@ -392,56 +467,6 @@
       "usedBy": []
     },
     {
-      "name": "Utilities",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/actions/user-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/avatar-styles.ts",
-        "lib/data/gallery-queries.ts",
-        "lib/data/public-gallery.ts",
-        "lib/event-buffer.ts",
-        "lib/hooks/use-column-count.ts",
-        "lib/hooks/use-dwell-tracker.ts",
-        "lib/hooks/use-favorite-counts.ts",
-        "lib/normalize.ts",
-        "lib/offline/network-status.ts",
-        "lib/recommendation/diversity.ts",
-        "lib/recommendation/feed-merge.ts",
-        "lib/recommendation/personalized-feed.ts",
-        "lib/recommendation/types.ts",
-        "lib/search-history.ts",
-        "lib/seo/image-seo.ts",
-        "lib/seo/indexnow.ts",
-        "lib/services/search-personalization.ts",
-        "lib/services/search-ranking.ts",
-        "lib/supabase/client.ts",
-        "lib/supabase/public.ts",
-        "lib/supabase/server.ts",
-        "lib/supabase/unwrap.ts",
-        "lib/utils/parse-profile-description.ts"
-      ],
-      "risk": "LOW",
-      "centralFile": "lib/actions/image-actions.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Config",
-      "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "risk": "LOW",
-      "centralFile": "lib/constants/admin-templates.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
       "name": "Recommendation (guest-profile)",
       "files": [
         "lib/recommendation/guest-profile.ts",
@@ -464,9 +489,18 @@
       "usedBy": []
     },
     {
+      "name": "Services",
+      "files": [
+        "scripts/generate-favicons.mjs"
+      ],
+      "risk": "LOW",
+      "centralFile": "scripts/generate-favicons.mjs",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
       "name": "Testing",
       "files": [
-        "scratch/test-mobile-ux.ts",
         "scripts/test-all-scrolling.ts",
         "scripts/test-alt-text.ts",
         "scripts/test-pinch-zoom.ts",
@@ -478,17 +512,7 @@
         "scripts/test-tools/verify-fix.cjs"
       ],
       "risk": "LOW",
-      "centralFile": "scratch/test-mobile-ux.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Services",
-      "files": [
-        "scripts/generate-favicons.mjs"
-      ],
-      "risk": "LOW",
-      "centralFile": "scripts/generate-favicons.mjs",
+      "centralFile": "scripts/test-all-scrolling.ts",
       "dependsOn": [],
       "usedBy": []
     }
@@ -526,7 +550,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 94 modules with elevated risk."
+      "reason": "Frontend contains 97 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -564,8 +588,8 @@
         "app/api/admin/creators/route.ts",
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
-        "app/api/admin/models/route.ts",
-        "app/api/admin/models/sync-ranks/route.ts"
+        "app/api/admin/models/iafd/route.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts"
       ],
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
@@ -627,6 +651,29 @@
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
     },
     {
+      "cluster": "Utilities",
+      "level": "MEDIUM",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/user-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts"
+      ],
+      "reason": "Utilities contains 28 modules with elevated risk."
+    },
+    {
+      "cluster": "Config",
+      "level": "MEDIUM",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
+    },
+    {
       "cluster": "Offline (db)",
       "level": "MEDIUM",
       "files": [
@@ -647,6 +694,17 @@
         "test/reputation-ranking.test.ts"
       ],
       "reason": "Test (reputation) contains 3 modules with elevated risk. Most-connected file: reputation.ts (2 importers)."
+    },
+    {
+      "cluster": "Services (iafd-service)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/services/iafd-service.ts",
+        "lib/utils/parse-profile-description.ts",
+        "scripts/sync-iafd-data.ts",
+        "test/iafd-parsing.test.ts"
+      ],
+      "reason": "Services (iafd-service) contains 4 modules with elevated risk. Most-connected file: iafd-service.ts (2 importers)."
     }
   ],
   "reviewGroups": [
@@ -664,7 +722,7 @@
         "app/(public)/creator/page.tsx",
         "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (94 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (97 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -706,12 +764,12 @@
         "app/api/admin/creators/route.ts",
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
+        "app/api/admin/models/iafd/route.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts",
         "app/api/admin/models/route.ts",
-        "app/api/admin/models/sync-ranks/route.ts",
-        "app/api/admin/upload/route.ts",
-        "app/api/contact/route.ts"
+        "app/api/admin/models/sync-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (23 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (32 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -767,21 +825,34 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 32,
+    "filesChanged": 50,
     "riskLevel": "CRITICAL",
-    "featuresAdded": [],
+    "featuresAdded": [
+      "Authentication System: Constitution 2026 10 29",
+      "Database Layer: Iafd",
+      "Frontend Layer: Pornpics",
+      "API Layer: Pornpics",
+      "API Layer: Pornpics",
+      "Application Logic: Services",
+      "Application Logic: Sync Iafd Data",
+      "Test Suite: Iafd Parsing.Test"
+    ],
     "featuresModified": [
       "Authentication System",
       "Authentication System: Brain",
       "Authentication System",
-      "Authentication System: Constitution 2026 10 28",
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
       "Authentication System",
-      "Frontend Layer: Layout",
+      "Database Layer: Page",
+      "Frontend Layer: Page",
       "Frontend Layer",
-      "Configuration: Tsconfig"
+      "API Layer: Route",
+      "Application Logic: Admin Templates",
+      "Application Logic: Parse Profile Description",
+      "Application Logic: Next Env.D",
+      "Configuration: Package.Json"
     ]
   },
   "rules": [

@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase/server'
 
 import { IndexNowAdminCard } from '@/components/seo/indexnow-admin-card'
 import { PornstarRankSyncCard } from '@/components/admin-pornstar-rank-sync-card'
+import { IafdSyncCard } from '@/components/admin-iafd-sync-card'
 
 import type { UploadActivityDay } from '@/components/admin-upload-chart'
 
@@ -87,10 +88,9 @@ export default async function AdminPage() {
   return (
     <AdminDashboard stats={stats} libraryActivity={libraryActivity} activityData={activityData}>
       <div className="mt-8 space-y-6">
+        <IafdSyncCard />
         <PornstarRankSyncCard />
         <IndexNowAdminCard />
-
-
       </div>
     </AdminDashboard>
   )

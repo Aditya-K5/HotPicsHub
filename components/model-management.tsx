@@ -33,6 +33,7 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string; imageCount: number } | null>(null)
   const [isSyncing, setIsSyncing] = useState(false)
+  const [isIafdSyncing, setIsIafdSyncing] = useState(false)
 
   useEffect(() => {
     if (initialModels && initialModels.length > 0) {
@@ -175,6 +176,52 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
     }
   }
 
+  async function handleSyncIafdAll() {
+    setIsIafdSyncing(true)
+    toast.info('Starting IAFD metadata sync for all pornstars...')
+    try {
+      const res = await fetch('/api/admin/models/iafd/sync-all', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ forceAll: false }),
+      })
+      const data = await res.json()
+
+      if (!res.ok || !data.success) {
+        toast.error(data.error || 'Failed to sync with IAFD')
+        return
+      }
+
+      if (Array.isArray(data.updatedModels) && data.updatedModels.length > 0) {
+        const updateMap = new Map<string, string>()
+        for (const u of data.updatedModels) {
+          if (u.id && u.description) updateMap.set(u.id, u.description)
+        }
+
+        setModels(prev => {
+          const updated = prev.map(m => {
+            const newDesc = updateMap.get(m.id)
+            if (newDesc) {
+              return { ...m, description: newDesc }
+            }
+            return m
+          })
+          cacheModels(updated)
+          return updated
+        })
+      }
+
+      toast.success(
+        data.message ||
+          `IAFD sync complete: ${data.updatedCount ?? 0} updated, ${data.skippedCount ?? 0} already had stats.`
+      )
+    } catch (err: any) {
+      toast.error(err?.message || 'Network error while syncing IAFD data')
+    } finally {
+      setIsIafdSyncing(false)
+    }
+  }
+
   async function handleDeleteClick(model: Model) {
     setDeletingId(model.id)
     try {
@@ -229,10 +276,23 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
                 Create and manage pornstars for your image gallery.
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                onClick={handleSyncIafdAll}
+                disabled={isIafdSyncing || isSyncing}
+                title="Sync all performer bios, aliases, and body measurements from IAFD (npm run sync:iafd -- --sync-all)"
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-purple-500/30 bg-purple-500/10 px-3.5 text-sm font-medium text-purple-400 transition hover:bg-purple-500/20 disabled:opacity-50"
+              >
+                {isIafdSyncing ? (
+                  <Loader2 className="size-4 animate-spin text-purple-400" />
+                ) : (
+                  <Sparkles className="size-4 text-purple-400" />
+                )}
+                {isIafdSyncing ? 'Syncing IAFD...' : 'Sync IAFD (All)'}
+              </button>
               <button
                 onClick={handleSyncRankings}
-                disabled={isSyncing}
+                disabled={isSyncing || isIafdSyncing}
                 title="Sync rankings with Pornhub"
                 className="inline-flex h-9 items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 text-sm font-medium text-amber-500 transition hover:bg-amber-500/20 disabled:opacity-50"
               >

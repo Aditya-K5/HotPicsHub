@@ -1,25 +1,25 @@
 {
   "baseline": {
-    "tokens": 586100,
-    "dollars": 1.46525
+    "tokens": 629826,
+    "dollars": 1.574565
   },
   "actual": {
-    "tokens": 53978,
-    "dollars": 0.134945
+    "tokens": 60258,
+    "dollars": 0.150645
   },
   "savings": {
-    "tokens": 532122,
-    "dollars": 1.3303049999999998,
-    "percent": 90.8
+    "tokens": 569568,
+    "dollars": 1.42392,
+    "percent": 90.4
   },
-  "generatedAt": "2026-10-28T13:05:02.869Z",
+  "generatedAt": "2026-10-29T14:57:52.346Z",
   "profile": "balanced",
   "stats": {
     "version": 2,
-    "runCount": 24,
-    "totalTokensSaved": 9298702,
-    "lastBuildSavings": 532122,
-    "lastBuildAt": "2026-10-28T13:05:02.869Z",
+    "runCount": 30,
+    "totalTokensSaved": 12655762,
+    "lastBuildSavings": 569568,
+    "lastBuildAt": "2026-10-29T14:57:52.346Z",
     "notifiedMilestones": [
       50000,
       100000,
@@ -68,14 +68,31 @@
       8600000,
       8800000,
       9000000,
-      9200000
+      9200000,
+      9400000,
+      9600000,
+      9800000,
+      10000000,
+      10200000,
+      10400000,
+      10600000,
+      10800000,
+      11000000,
+      11200000,
+      11400000,
+      11600000,
+      11800000,
+      12000000,
+      12200000,
+      12400000,
+      12600000
     ],
     "newMilestones": [
-      8800000,
-      9000000,
-      9200000
+      12200000,
+      12400000,
+      12600000
     ],
-    "notice": "TokenCap has saved 9,298,702 context tokens across 24 builds.",
+    "notice": "TokenCap has saved 12,655,762 context tokens across 30 builds.",
     "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
     "tokenizerProfile": "tokencap-estimate-v1",
     "runs": [
@@ -292,6 +309,60 @@
         "baselineTokens": 586100,
         "snapshotTokens": 53978,
         "savedTokens": 532122,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-29T14:13:20.089Z",
+        "profile": "balanced",
+        "baselineTokens": 598573,
+        "snapshotTokens": 52191,
+        "savedTokens": 546382,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-29T14:16:16.344Z",
+        "profile": "balanced",
+        "baselineTokens": 614057,
+        "snapshotTokens": 56102,
+        "savedTokens": 557955,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-29T14:31:01.990Z",
+        "profile": "balanced",
+        "baselineTokens": 616036,
+        "snapshotTokens": 56466,
+        "savedTokens": 559570,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-29T14:38:22.592Z",
+        "profile": "balanced",
+        "baselineTokens": 617707,
+        "snapshotTokens": 55931,
+        "savedTokens": 561776,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-29T14:43:28.704Z",
+        "profile": "balanced",
+        "baselineTokens": 621897,
+        "snapshotTokens": 60088,
+        "savedTokens": 561809,
+        "tokenizerProfile": "tokencap-estimate-v1",
+        "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+      },
+      {
+        "generatedAt": "2026-10-29T14:57:52.346Z",
+        "profile": "balanced",
+        "baselineTokens": 629826,
+        "snapshotTokens": 60258,
+        "savedTokens": 569568,
         "tokenizerProfile": "tokencap-estimate-v1",
         "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
       }

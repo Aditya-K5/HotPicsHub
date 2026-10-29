@@ -41,12 +41,19 @@ function buildModelSeoOverview({
   const measurementsList: string[] = []
   if (stats['Height']) measurementsList.push(`standing ${stats['Height']}`)
   if (stats['Weight']) measurementsList.push(`weighing ${stats['Weight']}`)
-  if (stats['Breast']) measurementsList.push(`with ${stats['Breast']} bra cup size`)
+  if (stats['Breast size'] || stats['Breast']) {
+    measurementsList.push(`with ${stats['Breast size'] || stats['Breast']} bust measurements`)
+  }
+  if (stats['Breast type']) {
+    measurementsList.push(`featuring ${stats['Breast type'].toLowerCase()} breasts`)
+  }
   if (stats['Figure Measurements'] || stats['Body Measurements'] || stats['Measurements']) {
     measurementsList.push(`featuring ${stats['Figure Measurements'] || stats['Body Measurements'] || stats['Measurements']} body proportions`)
   }
+  if (stats['Nationality']) measurementsList.push(`holding ${stats['Nationality']} nationality`)
   if (stats['Ethnicity']) measurementsList.push(`of ${stats['Ethnicity']} descent`)
   if (stats['Country of birth']) measurementsList.push(`originally from ${stats['Country of birth']}`)
+  if (stats['Aliases']) measurementsList.push(`also performing as ${stats['Aliases']}`)
 
   const statsSentence =
     measurementsList.length > 0
@@ -180,11 +187,14 @@ export default async function ModelPage({ params }: Props) {
         mainEntity: {
           '@type': 'Person',
           name: model.name,
-          gender: 'Female',
+          gender: stats['Gender'] || 'Female',
           jobTitle: 'Adult Film Actress',
           knowsAbout: ['Adult Entertainment', 'Pornographic Films', 'Glamour Photography'],
           image: model.thumbnail_url || 'https://www.hotpicshub.online/og-image.png',
           description: text || undefined,
+          ...(stats['Birthday'] ? { birthDate: stats['Birthday'] } : {}),
+          ...(stats['Nationality'] ? { nationality: stats['Nationality'] } : {}),
+          ...(stats['Aliases'] ? { alternateName: stats['Aliases'].split(',').map((s) => s.trim()) } : {}),
           additionalProperty: Object.entries(stats).map(([k, v]) => ({
             '@type': 'PropertyValue',
             name: k,

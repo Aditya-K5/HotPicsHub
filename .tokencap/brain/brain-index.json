@@ -63,6 +63,7 @@
     "app/admin/layout.tsx",
     "app/admin/models/page.tsx",
     "app/admin/page.tsx",
+    "app/admin/pornpics/page.tsx",
     "app/admin/pornstars/page.tsx",
     "app/admin/tags/page.tsx",
     "app/admin/upload/page.tsx",
@@ -71,8 +72,10 @@
     "components/add-celebrity-modal.tsx",
     "components/add-creator-modal.tsx",
     "components/admin-categories.tsx",
+    "components/admin-iafd-sync-card.tsx",
     "components/admin-images.tsx",
     "components/admin-nav.tsx",
+    "components/admin-pornpics-import-page.tsx",
     "components/admin-pornstar-rank-sync-card.tsx",
     "components/admin-tags.tsx",
     "components/age-gate.tsx",
@@ -138,8 +141,12 @@
     "app/api/admin/creators/route.ts",
     "app/api/admin/indexnow/route.ts",
     "app/api/admin/models/[id]/route.ts",
+    "app/api/admin/models/iafd/route.ts",
+    "app/api/admin/models/iafd/sync-all/route.ts",
     "app/api/admin/models/route.ts",
     "app/api/admin/models/sync-ranks/route.ts",
+    "app/api/admin/pornpics/import-channel/route.ts",
+    "app/api/admin/pornpics/import/route.ts",
     "app/api/admin/upload/route.ts",
     "app/api/contact/route.ts",
     "app/api/cron/sync-pornhub-ranks/route.ts",
@@ -150,6 +157,11 @@
     "app/api/images/route.ts",
     "app/api/models/[slug]/route.ts",
     "app/api/models/route.ts",
+    "app/api/pornpics/gallery/route.ts",
+    "app/api/pornpics/image-proxy/route.ts",
+    "app/api/pornpics/pornstar/route.ts",
+    "app/api/pornpics/route.ts",
+    "app/api/pornpics/search/route.ts",
     "app/api/recommendations/route.ts",
     "app/api/search/suggestions/route.ts",
     "app/api/upload/route.ts",
@@ -217,34 +229,6 @@
     "components/offline-sync-indicator.tsx",
     "components/ui/button.tsx"
   ],
-  "offline (db)": [
-    "lib/offline/actions.ts",
-    "lib/offline/db.ts",
-    "lib/offline/types.ts",
-    "lib/offline/cache-store.ts",
-    "lib/offline/sync-engine.ts"
-  ],
-  "test (reputation)": [
-    "lib/reputation.ts",
-    "test/leaderboard.test.ts",
-    "test/reputation-ranking.test.ts"
-  ],
-  "dashboard": [
-    "components/admin-upload-chart.tsx"
-  ],
-  "components (explore-app)": [
-    "components/explore-app.tsx",
-    "lib/utils.ts",
-    "test/gallery-sort-randomization.test.ts"
-  ],
-  "ui (cld-image)": [
-    "components/ui/cld-image.tsx",
-    "test/lcp-image-optimization.test.ts"
-  ],
-  "actions (auth-actions)": [
-    "lib/actions/auth-actions.ts",
-    "test/auth-flow.test.ts"
-  ],
   "utilities": [
     "lib/actions/image-actions.ts",
     "lib/actions/taxonomy-actions.ts",
@@ -267,19 +251,53 @@
     "lib/search-history.ts",
     "lib/seo/image-seo.ts",
     "lib/seo/indexnow.ts",
+    "lib/services/pornpics.ts",
     "lib/services/search-personalization.ts",
     "lib/services/search-ranking.ts",
     "lib/supabase/client.ts",
     "lib/supabase/public.ts",
     "lib/supabase/server.ts",
-    "lib/supabase/unwrap.ts",
-    "lib/utils/parse-profile-description.ts"
+    "lib/supabase/unwrap.ts"
   ],
   "config": [
     "lib/constants/admin-templates.ts",
     "next-env.d.ts",
     "next.config.mjs",
     "postcss.config.mjs"
+  ],
+  "offline (db)": [
+    "lib/offline/actions.ts",
+    "lib/offline/db.ts",
+    "lib/offline/types.ts",
+    "lib/offline/cache-store.ts",
+    "lib/offline/sync-engine.ts"
+  ],
+  "test (reputation)": [
+    "lib/reputation.ts",
+    "test/leaderboard.test.ts",
+    "test/reputation-ranking.test.ts"
+  ],
+  "services (iafd-service)": [
+    "lib/services/iafd-service.ts",
+    "lib/utils/parse-profile-description.ts",
+    "scripts/sync-iafd-data.ts",
+    "test/iafd-parsing.test.ts"
+  ],
+  "dashboard": [
+    "components/admin-upload-chart.tsx"
+  ],
+  "components (explore-app)": [
+    "components/explore-app.tsx",
+    "lib/utils.ts",
+    "test/gallery-sort-randomization.test.ts"
+  ],
+  "ui (cld-image)": [
+    "components/ui/cld-image.tsx",
+    "test/lcp-image-optimization.test.ts"
+  ],
+  "actions (auth-actions)": [
+    "lib/actions/auth-actions.ts",
+    "test/auth-flow.test.ts"
   ],
   "recommendation (guest-profile)": [
     "lib/recommendation/guest-profile.ts",
@@ -289,8 +307,10 @@
     "lib/services/pornhub-rank-sync.ts",
     "scripts/sync-pornhub-ranks.ts"
   ],
+  "services": [
+    "scripts/generate-favicons.mjs"
+  ],
   "testing": [
-    "scratch/test-mobile-ux.ts",
     "scripts/test-all-scrolling.ts",
     "scripts/test-alt-text.ts",
     "scripts/test-pinch-zoom.ts",
@@ -300,8 +320,5 @@
     "scripts/test-tools/recommendation-test.mjs",
     "scripts/test-tools/search-logic-test.mjs",
     "scripts/test-tools/verify-fix.cjs"
-  ],
-  "services": [
-    "scripts/generate-favicons.mjs"
   ]
 }

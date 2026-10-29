@@ -54,8 +54,11 @@
     "app/api/admin/creators/route*",
     "app/api/admin/indexnow/route*",
     "app/api/admin/models/[id]/route*",
+    "app/api/admin/models/iafd/route*",
+    "app/api/admin/models/iafd/sync-all/route*",
     "app/api/admin/models/route*",
     "app/api/admin/models/sync-ranks/route*",
+    "app/api/admin/pornpics/import/route*",
     "app/api/admin/upload/route*",
     "app/api/contact/route*",
     "app/api/cron/sync-pornhub-ranks/route*",
@@ -66,6 +69,11 @@
     "app/api/images/route*",
     "app/api/models/[slug]/route*",
     "app/api/models/route*",
+    "app/api/pornpics/gallery/route*",
+    "app/api/pornpics/image-proxy/route*",
+    "app/api/pornpics/pornstar/route*",
+    "app/api/pornpics/route*",
+    "app/api/pornpics/search/route*",
     "app/api/recommendations/route*",
     "app/api/search/suggestions/route*",
     "app/api/upload/route*",
@@ -93,12 +101,27 @@
   "components-offline-provider": [
     "components/**"
   ],
+  "utilities": [
+    "lib/**"
+  ],
+  "config": [
+    "lib/constants/admin-templates*",
+    "next-env.d*",
+    "next.config*",
+    "postcss.config*"
+  ],
   "offline-db": [
     "lib/offline/**"
   ],
   "test-reputation": [
     "lib/reputation*",
     "test/**"
+  ],
+  "services-iafd-service": [
+    "lib/services/iafd-service*",
+    "lib/utils/parse-profile-description*",
+    "scripts/sync-iafd-data*",
+    "test/iafd-parsing.test*"
   ],
   "dashboard": [
     "components/admin-upload-chart*"
@@ -116,15 +139,6 @@
     "lib/actions/auth-actions*",
     "test/auth-flow.test*"
   ],
-  "utilities": [
-    "lib/**"
-  ],
-  "config": [
-    "lib/constants/admin-templates*",
-    "next-env.d*",
-    "next.config*",
-    "postcss.config*"
-  ],
   "recommendation-guest-profile": [
     "lib/recommendation/guest-profile*",
     "test/guest-viewer-modal.test*"
@@ -134,7 +148,7 @@
     "scripts/sync-pornhub-ranks*"
   ],
   "testing": [
-    "scratch/test-mobile-ux*",
+    "scratch/test-download*",
     "scripts/**"
   ],
   "services": [

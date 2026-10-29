@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-28T13:05:03.691Z",
+  "generatedAt": "2026-10-29T14:57:53.735Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -35,14 +35,20 @@
     "clusters": [
       {
         "name": "Frontend",
-        "size": 94,
+        "size": 97,
         "risk": "HIGH",
         "centralFile": "page.tsx"
       },
       {
+        "name": "API",
+        "size": 32,
+        "risk": "HIGH",
+        "centralFile": "route.ts"
+      },
+      {
         "name": "Utilities",
         "size": 28,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "image-actions.ts"
       },
       {
@@ -50,12 +56,6 @@
         "size": 25,
         "risk": "HIGH",
         "centralFile": "sync-pornhub-ranks.yml"
-      },
-      {
-        "name": "API",
-        "size": 23,
-        "risk": "HIGH",
-        "centralFile": "route.ts"
       },
       {
         "name": "Test (env)",
@@ -77,9 +77,9 @@
       },
       {
         "name": "Testing",
-        "size": 10,
+        "size": 9,
         "risk": "LOW",
-        "centralFile": "test-mobile-ux.ts"
+        "centralFile": "test-all-scrolling.ts"
       },
       {
         "name": "Queries (keys)",
@@ -108,8 +108,14 @@
       {
         "name": "Config",
         "size": 4,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "admin-templates.ts"
+      },
+      {
+        "name": "Services (iafd-service)",
+        "size": 4,
+        "risk": "MEDIUM",
+        "centralFile": "iafd-service.ts"
       },
       {
         "name": "Components (explore-app)",
@@ -184,7 +190,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 94 modules with elevated risk."
+      "reason": "Frontend contains 97 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -222,8 +228,8 @@
         "app/api/admin/creators/route.ts",
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
-        "app/api/admin/models/route.ts",
-        "app/api/admin/models/sync-ranks/route.ts"
+        "app/api/admin/models/iafd/route.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts"
       ],
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
@@ -285,6 +291,29 @@
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
     },
     {
+      "cluster": "Utilities",
+      "level": "MEDIUM",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/user-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts"
+      ],
+      "reason": "Utilities contains 28 modules with elevated risk."
+    },
+    {
+      "cluster": "Config",
+      "level": "MEDIUM",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
+    },
+    {
       "cluster": "Offline (db)",
       "level": "MEDIUM",
       "files": [
@@ -305,6 +334,17 @@
         "test/reputation-ranking.test.ts"
       ],
       "reason": "Test (reputation) contains 3 modules with elevated risk. Most-connected file: reputation.ts (2 importers)."
+    },
+    {
+      "cluster": "Services (iafd-service)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/services/iafd-service.ts",
+        "lib/utils/parse-profile-description.ts",
+        "scripts/sync-iafd-data.ts",
+        "test/iafd-parsing.test.ts"
+      ],
+      "reason": "Services (iafd-service) contains 4 modules with elevated risk. Most-connected file: iafd-service.ts (2 importers)."
     }
   ],
   "reviewGroups": [
@@ -322,7 +362,7 @@
         "app/(public)/creator/page.tsx",
         "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (94 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (97 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -364,12 +404,12 @@
         "app/api/admin/creators/route.ts",
         "app/api/admin/indexnow/route.ts",
         "app/api/admin/models/[id]/route.ts",
+        "app/api/admin/models/iafd/route.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts",
         "app/api/admin/models/route.ts",
-        "app/api/admin/models/sync-ranks/route.ts",
-        "app/api/admin/upload/route.ts",
-        "app/api/contact/route.ts"
+        "app/api/admin/models/sync-ranks/route.ts"
       ],
-      "reason": "Shared dependency chain (23 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (32 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {

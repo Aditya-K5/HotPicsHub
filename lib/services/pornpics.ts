@@ -1,0 +1,526 @@
+/**
+ * lib/services/pornpics.ts
+ *
+ * Core service for querying pornpics.com:
+ * - Search endpoint (JSON)
+ * - Gallery details and high-resolution image scraper (HTML parsing)
+ * - Performer/pornstar galleries and profile
+ * - Built-in TLS session renegotiation support for Angie web server
+ */
+
+import https from 'node:https';
+
+export interface PornpicsSearchItem {
+  id: string;
+  galleryUrl: string;
+  title: string;
+  cover300: string;
+  cover460: string;
+  height: number;
+}
+
+export interface PornpicsGalleryImage {
+  id: string;
+  highResUrl: string; // 1280px full image
+  thumbnailUrl: string; // 460px thumbnail
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export interface PornpicsGallery {
+  id: string;
+  url: string;
+  title: string;
+  channel?: {
+    name: string;
+    url: string;
+  };
+  models: Array<{
+    name: string;
+    slug: string;
+    url: string;
+  }>;
+  categories: Array<{
+    name: string;
+    url: string;
+  }>;
+  tags: Array<{
+    name: string;
+    slug: string;
+    url: string;
+  }>;
+  stats: {
+    views?: string;
+    rating?: string;
+  };
+  imageCount: number;
+  images: PornpicsGalleryImage[];
+}
+
+export interface PornpicsPornstarProfile {
+  name: string;
+  slug: string;
+  url: string;
+  avatarUrl?: string;
+  bio?: Record<string, string>;
+  galleryCount?: number;
+  galleries: PornpicsSearchItem[];
+}
+
+export interface PornpicsChannel {
+  name: string;
+  slug: string;
+  url: string;
+  logoUrl?: string;
+  description?: string;
+  galleryCount: number;
+  galleries: PornpicsSearchItem[];
+}
+
+const ROTATING_USER_AGENTS = [
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0',
+];
+
+// ---------------------------------------------------------------------------
+// In-Memory Cache & Polite Request Serialization
+// ---------------------------------------------------------------------------
+const memoryCache = new Map<string, { data: any; expiresAt: number }>();
+const inFlightRequests = new Map<string, Promise<any>>();
+let lastOutboundTime = 0;
+
+async function waitForPoliteInterval(minIntervalMs = 1200): Promise<void> {
+  const now = Date.now();
+  const elapsed = now - lastOutboundTime;
+  if (elapsed < minIntervalMs) {
+    await new Promise((resolve) => setTimeout(resolve, minIntervalMs - elapsed));
+  }
+  lastOutboundTime = Date.now();
+}
+
+/**
+ * Custom HTTPS request helper configured for Angie server TLS renegotiation with auto-retry.
+ */
+export async function fetchPornpicsText(url: string, retries = 2): Promise<string> {
+  await waitForPoliteInterval();
+
+  const parsed = new URL(url);
+  const userAgent = ROTATING_USER_AGENTS[Math.floor(Math.random() * ROTATING_USER_AGENTS.length)];
+
+  return new Promise((resolve, reject) => {
+    const req = https.request(
+      {
+        hostname: parsed.hostname,
+        port: 443,
+        path: parsed.pathname + parsed.search,
+        method: 'GET',
+        headers: {
+          'User-Agent': userAgent,
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.9',
+          'Referer': 'https://www.pornpics.com/',
+          'Connection': 'close',
+        },
+        minVersion: 'TLSv1.2',
+        maxVersion: 'TLSv1.3',
+        ciphers: 'DEFAULT:@SECLEVEL=1',
+        agent: false, // create fresh socket per request to avoid reset on Angie server
+        timeout: 12000,
+      },
+      (res) => {
+        if (res.statusCode && res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          // Handle redirect
+          const redirectUrl = new URL(res.headers.location, url).toString();
+          fetchPornpicsText(redirectUrl, retries).then(resolve).catch(reject);
+          return;
+        }
+
+        if (res.statusCode && res.statusCode >= 400) {
+          reject(new Error(`Pornpics request failed with status: ${res.statusCode}`));
+          return;
+        }
+
+        let data = '';
+        res.setEncoding('utf8');
+        res.on('data', (chunk) => {
+          data += chunk;
+        });
+        res.on('end', () => resolve(data));
+      }
+    );
+
+    req.on('timeout', () => {
+      req.destroy();
+      if (retries > 0) {
+        setTimeout(() => fetchPornpicsText(url, retries - 1).then(resolve).catch(reject), 1000);
+      } else {
+        reject(new Error('Pornpics request timed out'));
+      }
+    });
+
+    req.on('error', (err) => {
+      req.destroy();
+      if (retries > 0) {
+        setTimeout(() => fetchPornpicsText(url, retries - 1).then(resolve).catch(reject), 1000);
+      } else {
+        reject(err);
+      }
+    });
+
+    req.end();
+  });
+}
+
+/**
+ * Searches Pornpics using their native JSON search API.
+ */
+export async function searchPornpics(
+  query: string,
+  options: { limit?: number; offset?: number } = {}
+): Promise<PornpicsSearchItem[]> {
+  const trimmed = query.trim();
+  if (!trimmed) return [];
+
+  const limit = options.limit ?? 20;
+  const offset = options.offset ?? 0;
+  const cacheKey = `search:${trimmed.toLowerCase()}:${limit}:${offset}`;
+
+  // Check cache
+  const cached = memoryCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
+
+  // Deduplicate in-flight requests
+  if (inFlightRequests.has(cacheKey)) {
+    return inFlightRequests.get(cacheKey)!;
+  }
+
+  const fetchPromise = (async () => {
+    const searchUrl = `https://www.pornpics.com/search/srch.php?q=${encodeURIComponent(trimmed)}&lang=en&limit=${limit}&offset=${offset}`;
+    const responseText = await fetchPornpicsText(searchUrl);
+    let parsed: any[];
+
+    try {
+      parsed = JSON.parse(responseText);
+    } catch (err) {
+      throw new Error(`Failed to parse Pornpics search JSON: ${err instanceof Error ? err.message : String(err)}`);
+    }
+
+    if (!Array.isArray(parsed)) return [];
+
+    const results = parsed.map((item) => ({
+      id: String(item.gid || ''),
+      galleryUrl: item.g_url || '',
+      title: (item.desc || '').replace(/&amp;/g, '&').replace(/&#039;/g, "'"),
+      cover300: item.t_url || '',
+      cover460: item.t_url_460 || item.t_url || '',
+      height: Number(item.h || 0),
+    }));
+
+    // Cache for 5 minutes
+    memoryCache.set(cacheKey, { data: results, expiresAt: Date.now() + 5 * 60 * 1000 });
+    return results;
+  })();
+
+  inFlightRequests.set(cacheKey, fetchPromise);
+  try {
+    return await fetchPromise;
+  } finally {
+    inFlightRequests.delete(cacheKey);
+  }
+}
+
+/**
+ * Scrapes a single Pornpics gallery page and extracts all high-res photos and metadata.
+ */
+export async function getPornpicsGallery(galleryUrlOrSlug: string): Promise<PornpicsGallery> {
+  let targetUrl = galleryUrlOrSlug.trim();
+  if (!targetUrl.startsWith('http')) {
+    const cleanSlug = targetUrl.replace(/^\/+|\/+$/g, '');
+    targetUrl = `https://www.pornpics.com/galleries/${cleanSlug}/`;
+  }
+
+  const cacheKey = `gallery:${targetUrl}`;
+  const cached = memoryCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
+
+  if (inFlightRequests.has(cacheKey)) {
+    return inFlightRequests.get(cacheKey)!;
+  }
+
+  const fetchPromise = (async () => {
+    const html = await fetchPornpicsText(targetUrl);
+
+  // 1. Gallery Title
+  const titleMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, '').trim() : '';
+
+  // 2. Channel / Sponsor
+  const channelMatch = html.match(/<div class=['"]gallery-info__item['"]><span class=['"]gallery-info__title['"]>Channel:&nbsp;<\/span><a href=['"]([^'"]+)['"][^>]*>([\s\S]*?)<\/a>/i);
+  const channel = channelMatch ? {
+    url: `https://www.pornpics.com${channelMatch[1]}`,
+    name: channelMatch[2].trim(),
+  } : undefined;
+
+  // 3. Models / Pornstars
+  const models: PornpicsGallery['models'] = [];
+  const modelRegex = /<a href=['"]\/pornstars\/([^'"]+)\/['"][^>]*><span>([\s\S]*?)<\/span><\/a>/gi;
+  let mMatch;
+  while ((mMatch = modelRegex.exec(html)) !== null) {
+    const slug = mMatch[1];
+    const name = mMatch[2].trim();
+    if (!models.some((m) => m.slug === slug)) {
+      models.push({
+        slug,
+        name,
+        url: `https://www.pornpics.com/pornstars/${slug}/`,
+      });
+    }
+  }
+
+  // 4. Categories
+  const categories: PornpicsGallery['categories'] = [];
+  const catSection = html.match(/<span class="gallery-info__title">Categories:<\/span>[\s\S]*?<div class="gallery-info__content">([\s\S]*?)<\/div>/i);
+  if (catSection) {
+    const catRegex = /<a href=['"](\/[^'"]+\/)['"][^>]*><span>([\s\S]*?)<\/span><\/a>/gi;
+    let cMatch;
+    while ((cMatch = catRegex.exec(catSection[1])) !== null) {
+      categories.push({
+        url: `https://www.pornpics.com${cMatch[1]}`,
+        name: cMatch[2].trim(),
+      });
+    }
+  }
+
+  // 5. Tags
+  const tags: PornpicsGallery['tags'] = [];
+  const tagSection = html.match(/<span class="gallery-info__title">Tags:<\/span>[\s\S]*?<div class="gallery-info__content">([\s\S]*?)<\/div>/i);
+  if (tagSection) {
+    const tagRegex = /<a href=['"]\/tags\/([^'"]+)\/['"][^>]*><span>([\s\S]*?)<\/span><\/a>/gi;
+    let tMatch;
+    while ((tMatch = tagRegex.exec(tagSection[1])) !== null) {
+      const slug = tMatch[1];
+      tags.push({
+        slug,
+        name: tMatch[2].trim(),
+        url: `https://www.pornpics.com/tags/${slug}/`,
+      });
+    }
+  }
+
+  // 6. Stats (Views & Rating)
+  const viewsMatch = html.match(/<span class=['"]info-views['"]>Views:\s*([^<]+)<\/span>/i);
+  const ratingMatch = html.match(/<span class=['"]rate-count['"]>([^<]+)<\/span>/i);
+  const stats = {
+    views: viewsMatch ? viewsMatch[1].trim() : undefined,
+    rating: ratingMatch ? ratingMatch[1].trim() : undefined,
+  };
+
+  // 7. Images Extraction (li.thumbwook)
+  const images: PornpicsGalleryImage[] = [];
+  const itemRegex = /<li class=['"]thumbwook['"][^>]*>([\s\S]*?)<\/li>/gi;
+  let itemMatch;
+
+  while ((itemMatch = itemRegex.exec(html)) !== null) {
+    const block = itemMatch[1];
+
+    const highResMatch = block.match(/<a[^>]+href=['"]([^'"]+)['"][^>]*>/i);
+    const highResUrl = highResMatch ? highResMatch[1] : '';
+
+    // Thumbnail src or data-src
+    const thumbMatch = block.match(/<img[^>]+(?:data-src|src)=['"]([^'"]+)['"][^>]*>/i);
+    const thumbUrl = thumbMatch ? thumbMatch[1] : '';
+
+    // Dimensions
+    const widthMatch = block.match(/data-pswp-width=['"](\d+)['"]/i);
+    const heightMatch = block.match(/data-pswp-height=['"](\d+)['"]/i);
+    const tidMatch = block.match(/data-tid=['"]([^'"]+)['"]/i);
+    const altMatch = block.match(/alt=['"]([^'"]+)['"]/i);
+
+    if (highResUrl && !highResUrl.includes('1px.png')) {
+      images.push({
+        id: tidMatch ? tidMatch[1] : String(images.length + 1),
+        highResUrl,
+        thumbnailUrl: thumbUrl && !thumbUrl.includes('1px.png') ? thumbUrl : highResUrl,
+        width: widthMatch ? parseInt(widthMatch[1], 10) : 0,
+        height: heightMatch ? parseInt(heightMatch[1], 10) : 0,
+        alt: altMatch ? altMatch[1] : title,
+      });
+    }
+  }
+
+  // Extract gallery ID from URL if possible
+  const gidMatch = targetUrl.match(/-(\d+)\/?$/);
+  const id = gidMatch ? gidMatch[1] : '';
+
+    const result: PornpicsGallery = {
+      id,
+      url: targetUrl,
+      title,
+      channel,
+      models,
+      categories,
+      tags,
+      stats,
+      imageCount: images.length,
+      images,
+    };
+
+    // Cache for 10 minutes
+    memoryCache.set(cacheKey, { data: result, expiresAt: Date.now() + 10 * 60 * 1000 });
+    return result;
+  })();
+
+  inFlightRequests.set(cacheKey, fetchPromise);
+  try {
+    return await fetchPromise;
+  } finally {
+    inFlightRequests.delete(cacheKey);
+  }
+}
+
+/**
+ * Fetches pornstar details and galleries.
+ * Uses the resilient search endpoint as the primary data source to bypass ISP/DPI path blocks.
+ */
+export async function getPornpicsPornstar(
+  slugOrName: string,
+  options: { limit?: number; offset?: number } = {}
+): Promise<PornpicsPornstarProfile> {
+  const cleanName = slugOrName.trim().replace(/-/g, ' ');
+  const cleanSlug = slugOrName.trim().toLowerCase().replace(/\s+/g, '-');
+  const profileUrl = `https://www.pornpics.com/pornstars/${cleanSlug}/`;
+
+  // 1. Fetch galleries for this model via search (100% resilient)
+  const galleries = await searchPornpics(cleanName, options);
+
+  let displayName = cleanName
+    .split(' ')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+
+  // 2. Try fetching the profile page gracefully, but do not fail if DPI or server resets connection
+  try {
+    const html = await fetchPornpicsText(profileUrl, 0);
+    const titleMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+    if (titleMatch) {
+      displayName = titleMatch[1].replace(/<[^>]+>/g, '').trim();
+    }
+  } catch {
+    // Graceful fallback to search data
+  }
+
+  return {
+    name: displayName,
+    slug: cleanSlug,
+    url: profileUrl,
+    galleryCount: galleries.length,
+    galleries,
+  };
+}
+
+/**
+ * Downloads binary image buffer from Pornpics CDN with appropriate Referer headers.
+ */
+export async function downloadPornpicsImage(url: string): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const parsed = new URL(url);
+    const req = https.request(
+      {
+        hostname: parsed.hostname,
+        port: 443,
+        path: parsed.pathname + parsed.search,
+        method: 'GET',
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+          'Referer': 'https://www.pornpics.com/',
+          'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
+        },
+        timeout: 15000,
+      },
+      (res) => {
+        if (res.statusCode && res.statusCode >= 400) {
+          reject(new Error(`Failed to download image from CDN, status: ${res.statusCode}`));
+          return;
+        }
+        const chunks: Buffer[] = [];
+        res.on('data', (chunk) => chunks.push(Buffer.from(chunk)));
+        res.on('end', () => resolve(Buffer.concat(chunks)));
+      }
+    );
+
+    req.on('error', reject);
+    req.on('timeout', () => {
+      req.destroy();
+      reject(new Error('Timeout downloading image from Pornpics CDN'));
+    });
+    req.end();
+  });
+}
+
+/**
+ * Fetches Pornpics channel/studio details and its galleries.
+ */
+export async function getPornpicsChannel(
+  channelUrlOrSlug: string,
+  options: { limit?: number; offset?: number } = {}
+): Promise<PornpicsChannel> {
+  let targetUrl = channelUrlOrSlug.trim();
+  let cleanSlug = '';
+
+  if (targetUrl.startsWith('http')) {
+    const slugMatch = targetUrl.match(/\/channels\/([^/]+)/);
+    cleanSlug = slugMatch ? slugMatch[1] : '';
+  } else {
+    cleanSlug = targetUrl.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/\s+/g, '-');
+    targetUrl = `https://www.pornpics.com/channels/${cleanSlug}/`;
+  }
+
+  let channelName = cleanSlug
+    .replace(/-/g, ' ')
+    .split(' ')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+  let logoUrl: string | undefined;
+  let description: string | undefined;
+
+  try {
+    const html = await fetchPornpicsText(targetUrl, 1);
+
+    // Channel Name from H1
+    const titleMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+    if (titleMatch) {
+      const rawTitle = titleMatch[1].replace(/<[^>]+>/g, '').trim();
+      channelName = rawTitle.replace(/\s+Pics$/i, '').trim();
+    }
+
+    // Logo / Avatar
+    const logoMatch =
+      html.match(/<div class=['"]channel-avatar['"][^>]*>[\s\S]*?<img[^>]+src=['"]([^'"]+)['"]/i) ||
+      html.match(/<img[^>]+src=['"]([^'"]*hfma\.pornpics\.com[^'"]*)['"]/i);
+    if (logoMatch) {
+      logoUrl = logoMatch[1];
+    }
+  } catch {
+    // If direct HTML fetch fails, continue with name-based search
+  }
+
+  // Fetch galleries associated with this channel/studio
+  const galleries = await searchPornpics(channelName, options);
+
+  return {
+    name: channelName,
+    slug: cleanSlug,
+    url: targetUrl,
+    logoUrl,
+    description,
+    galleryCount: galleries.length,
+    galleries,
+  };
+}

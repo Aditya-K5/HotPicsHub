@@ -8,6 +8,7 @@
     "start": "next start",
     "sync:ranks": "tsx scripts/sync-pornhub-ranks.ts",
     "sync:ranks:daemon": "tsx scripts/cron-weekly-sync.ts",
+    "sync:iafd": "tsx scripts/sync-iafd-data.ts",
     "diagnose:masonry": "tsx scripts/diagnose-masonry.ts"
   },
   "dependencies": {

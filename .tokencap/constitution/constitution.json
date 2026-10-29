@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-10-28T13:05:05.891Z",
+  "generatedAt": "2026-10-29T14:57:55.535Z",
   "rules": [
     {
       "id": "CONST-API-001",
@@ -98,6 +98,42 @@
       "severity": "HIGH",
       "confidence": 0.72,
       "source": "nextjs",
+      "description": "/api/admin/models/iafd public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/models/iafd."
+      ],
+      "derivedFrom": [
+        "app/api/admin/models/iafd/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-007",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/models/iafd/sync-all public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/models/iafd/sync-all."
+      ],
+      "derivedFrom": [
+        "app/api/admin/models/iafd/sync-all/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-008",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
       "description": "/api/admin/models public response structure must remain backward compatible.",
       "reason": "Public API endpoints form the contract between this service and its consumers.",
       "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
@@ -111,7 +147,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-007",
+      "id": "CONST-API-009",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -129,7 +165,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-008",
+      "id": "CONST-API-010",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -147,7 +183,43 @@
       "manual": false
     },
     {
-      "id": "CONST-API-009",
+      "id": "CONST-API-011",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/pornpics/import public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/pornpics/import."
+      ],
+      "derivedFrom": [
+        "app/api/admin/pornpics/import/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-012",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/pornpics/import-channel public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/pornpics/import-channel."
+      ],
+      "derivedFrom": [
+        "app/api/admin/pornpics/import-channel/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-013",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -165,7 +237,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-010",
+      "id": "CONST-API-014",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -183,7 +255,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-011",
+      "id": "CONST-API-015",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -201,7 +273,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-012",
+      "id": "CONST-API-016",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -219,7 +291,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-013",
+      "id": "CONST-API-017",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -237,7 +309,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-014",
+      "id": "CONST-API-018",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -255,7 +327,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-015",
+      "id": "CONST-API-019",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -273,7 +345,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-016",
+      "id": "CONST-API-020",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -291,7 +363,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-017",
+      "id": "CONST-API-021",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -309,7 +381,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-018",
+      "id": "CONST-API-022",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -327,7 +399,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-019",
+      "id": "CONST-API-023",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -345,7 +417,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-020",
+      "id": "CONST-API-024",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -363,7 +435,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-021",
+      "id": "CONST-API-025",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -381,7 +453,97 @@
       "manual": false
     },
     {
-      "id": "CONST-API-022",
+      "id": "CONST-API-026",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics/gallery public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/gallery."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/gallery/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-027",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics/image-proxy public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/image-proxy."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/image-proxy/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-028",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics/pornstar public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/pornstar."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/pornstar/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-029",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-030",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics/search public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/search."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/search/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-031",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -399,7 +561,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-023",
+      "id": "CONST-API-032",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -417,7 +579,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-024",
+      "id": "CONST-API-033",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -740,9 +902,9 @@
       "relationships": [
         "dependsOn:CONST-SEC-001",
         "dependsOn:CONST-SEC-003",
-        "dependsOn:CONST-API-010",
-        "dependsOn:CONST-API-011",
-        "dependsOn:CONST-API-012"
+        "dependsOn:CONST-API-014",
+        "dependsOn:CONST-API-015",
+        "dependsOn:CONST-API-016"
       ],
       "manual": false
     },

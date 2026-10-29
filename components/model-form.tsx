@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { X, UploadCloud, Loader2, User, Trash2 } from 'lucide-react'
+import { X, UploadCloud, Loader2, User, Trash2, Sparkles } from 'lucide-react'
 import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 import { offlineSaveModel } from '@/lib/offline/actions'
 import { toast } from 'sonner'
@@ -44,9 +44,50 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [fetchingIafd, setFetchingIafd] = useState(false)
   const [error, setError] = useState('')
   const [slugEdited, setSlugEdited] = useState(isEdit)
   const nameRef = useRef<HTMLInputElement>(null)
+
+  async function handleFetchFromIafd() {
+    const q = name.trim()
+    if (!q) {
+      toast.error('Please enter a pornstar name first.')
+      return
+    }
+
+    setFetchingIafd(true)
+    setError('')
+    try {
+      const res = await fetch(`/api/admin/models/iafd?query=${encodeURIComponent(q)}`)
+      const json = await res.json()
+
+      if (!res.ok || !json.success || !json.data) {
+        toast.error(json.error || `No IAFD record found for "${q}".`)
+        return
+      }
+
+      const bio = json.data
+      setDescription(bio.formattedDescription)
+
+      // Suggest canonical name if different
+      if (bio.name && name.toLowerCase() !== bio.name.toLowerCase()) {
+        setName(bio.name)
+        if (!slugEdited) setSlug(generateSlug(bio.name))
+      }
+
+      // Prefill thumbnail preview if none exists
+      if (!thumbnailPreview && !thumbnailFile && bio.headshotUrl) {
+        setThumbnailPreview(bio.headshotUrl)
+      }
+
+      toast.success(`Loaded bio details for ${bio.name} from IAFD!`)
+    } catch {
+      toast.error('Network error while querying IAFD.')
+    } finally {
+      setFetchingIafd(false)
+    }
+  }
 
   // Auto-generate slug from name if not manually edited
   useEffect(() => {
@@ -190,12 +231,28 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           {/* Name */}
           <label className="flex flex-col gap-2 text-sm">
-            <span>Pornstar Name</span>
+            <div className="flex items-center justify-between">
+              <span>Pornstar Name</span>
+              <button
+                type="button"
+                onClick={handleFetchFromIafd}
+                disabled={fetchingIafd || !name.trim()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-purple-500/30 bg-purple-500/10 px-2 py-1 text-xs font-medium text-purple-400 hover:bg-purple-500/20 transition disabled:opacity-40"
+                title="Fetch bio, body measurements, birthday, aliases and stats from www.iafd.com"
+              >
+                {fetchingIafd ? (
+                  <Loader2 className="size-3 animate-spin" />
+                ) : (
+                  <Sparkles className="size-3 text-purple-400" />
+                )}
+                <span>Autofill from IAFD</span>
+              </button>
+            </div>
             <input
               ref={nameRef}
               value={name}
               onChange={e => setName(e.target.value)}
-              placeholder="e.g. Angela White"
+              placeholder="e.g. Angela White or Dylan Vox"
               required
               className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 transition"
             />
@@ -266,23 +323,35 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
                 Biography / Information / About{' '}
                 <span className="text-muted-foreground font-normal">(Optional)</span>
               </span>
-              <button
-                type="button"
-                onClick={() => setDescription(DEFAULT_ABOUT_TEMPLATE)}
-                className="text-[11px] text-amber-500 hover:text-amber-400 font-medium transition"
-              >
-                Insert Template
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleFetchFromIafd}
+                  disabled={fetchingIafd || !name.trim()}
+                  className="inline-flex items-center gap-1 text-[11px] text-purple-400 hover:text-purple-300 font-medium transition disabled:opacity-40"
+                >
+                  <Sparkles className="size-2.5" />
+                  IAFD Bio
+                </button>
+                <span className="text-border">•</span>
+                <button
+                  type="button"
+                  onClick={() => setDescription(DEFAULT_ABOUT_TEMPLATE)}
+                  className="text-[11px] text-amber-500 hover:text-amber-400 font-medium transition"
+                >
+                  Insert Template
+                </button>
+              </div>
             </div>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder={`Height: \nWeight: \nFigure Measurements:     (breast-waist-hips)\n\nAbout biography...`}
-              rows={5}
-              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[110px] font-mono text-xs sm:text-sm"
+              placeholder={`Aliases:\nGender: Female\nCountry of birth: United States\nEthnicity: White\nNationality: American\nBirthday: 2000-01-09\nHeight: 158 cm (5 feet 2 inches)\nWeight: 51 kg (112 lbs)\nHair color: Blonde\nTattoos: Yes\nBreast size: 34DD-24-34\nBreast type: Fake Tits\nLinks:\nhttps://...`}
+              rows={8}
+              className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[140px] font-mono text-xs sm:text-sm"
             />
             <p className="text-[11px] text-muted-foreground">
-              Stats (Height, Weight, Figure Measurements) and biography text will show in the scrollable &ldquo;About&rdquo; card on the profile page and power Google SEO rich snippets.
+              Physical attributes (Height, Weight, Breast size, Birthday, Country of birth, Aliases, etc.) display in the verified &ldquo;About&rdquo; card and power Google SEO rich snippets.
             </p>
           </label>
 
