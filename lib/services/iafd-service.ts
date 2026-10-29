@@ -439,10 +439,9 @@ export async function fetchPerformerBio(
   // Breast type
   const breastType = detectBreastType(html)
 
-  // Construct formatted description in exact user template:
+  // Construct formatted description in exact user template (without links):
   const formattedDescription = formatIafdDescription({
     aliases,
-    links: uniqueLinks,
     gender,
     countryOfBirth,
     ethnicity,
@@ -459,7 +458,7 @@ export async function fetchPerformerBio(
   return {
     name: performerName,
     aliases,
-    links: uniqueLinks,
+    links: [],
     gender,
     countryOfBirth,
     ethnicity,
@@ -487,9 +486,7 @@ export function formatIafdDescription(bio: Partial<IafdPerformerBio>): string {
   if (bio.aliases && bio.aliases.length > 0) {
     parts.push(`Aliases:\n${bio.aliases.join(', ')}`)
   }
-  if (bio.links && bio.links.length > 0) {
-    parts.push(`Links:\n${bio.links.join('\n')}`)
-  }
+  // Excluded: Links are not imported per requirement
   if (bio.gender) {
     parts.push(`Gender:\n${bio.gender}`)
   }

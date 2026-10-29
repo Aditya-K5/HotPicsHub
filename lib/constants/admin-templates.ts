@@ -10,5 +10,4 @@ Hair color:
 Tattoos:
 Breast size:
 Breast type:
-Links:
 `

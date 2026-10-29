@@ -135,7 +135,9 @@ Examples:
   console.log(`Tattoos          : ${bio.tattoos}`)
   console.log(`Breast size      : ${bio.breastSize || 'Unknown'}`)
   console.log(`Breast type      : ${bio.breastType || 'Unknown'}`)
-  console.log(`Links            :\n  ${bio.links.join('\n  ')}`)
+  if (bio.links && bio.links.length > 0) {
+    console.log(`Links            :\n  ${bio.links.join('\n  ')}`)
+  }
   if (bio.headshotUrl) {
     console.log(`Headshot URL     : ${bio.headshotUrl}`)
   }

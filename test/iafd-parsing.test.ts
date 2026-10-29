@@ -90,10 +90,9 @@ Fake Tits`
   assert.strictEqual(parsed.stats['Breast type'], 'Fake Tits')
   console.log('✅ parseDescription user sample test passed')
 
-  // 7. formatIafdDescription round-trip
+  // 7. formatIafdDescription round-trip (no links)
   const formatted = formatIafdDescription({
     aliases: ['Dylan Vox', 'Dylan Voxe'],
-    links: ['https://www.iafd.com/person.rme/id=123'],
     gender: 'Female',
     countryOfBirth: 'United States',
     ethnicity: 'White',
@@ -107,11 +106,13 @@ Fake Tits`
     breastType: 'Fake Tits',
   })
 
+  assert.strictEqual(formatted.includes('Links:'), false)
   const roundTripParsed = parseDescription(formatted)
   assert.strictEqual(roundTripParsed.stats['Aliases'], 'Dylan Vox, Dylan Voxe')
   assert.strictEqual(roundTripParsed.stats['Birthday'], '2000-01-09')
   assert.strictEqual(roundTripParsed.stats['Breast size'], '34DD-24-34')
   assert.strictEqual(roundTripParsed.stats['Breast type'], 'Fake Tits')
+  assert.strictEqual(roundTripParsed.stats['Links'], undefined)
   console.log('✅ formatIafdDescription round-trip passed')
 
   console.log('\n🎉 ALL TESTS PASSED!\n')

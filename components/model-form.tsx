@@ -346,7 +346,7 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder={`Aliases:\nGender: Female\nCountry of birth: United States\nEthnicity: White\nNationality: American\nBirthday: 2000-01-09\nHeight: 158 cm (5 feet 2 inches)\nWeight: 51 kg (112 lbs)\nHair color: Blonde\nTattoos: Yes\nBreast size: 34DD-24-34\nBreast type: Fake Tits\nLinks:\nhttps://...`}
+              placeholder={`Aliases:\nGender: Female\nCountry of birth: United States\nEthnicity: White\nNationality: American\nBirthday: 2000-01-09\nHeight: 158 cm (5 feet 2 inches)\nWeight: 51 kg (112 lbs)\nHair color: Blonde\nTattoos: Yes\nBreast size: 34DD-24-34\nBreast type: Fake Tits`}
               rows={8}
               className="rounded-xl border border-input bg-background p-3 text-sm outline-none focus:ring-4 focus:ring-ring/10 transition resize-y min-h-[140px] font-mono text-xs sm:text-sm"
             />
