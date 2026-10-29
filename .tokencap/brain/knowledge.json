@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-29T14:57:57.043Z",
+  "generatedAt": "2026-10-29T18:30:00.075Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -299,26 +299,6 @@
       "usedBy": []
     },
     {
-      "name": "Database",
-      "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx",
-        "components/model-grid.tsx",
-        "components/model-management.tsx",
-        "components/model-selector.tsx",
-        "components/model-similar-nav.tsx",
-        "lib/actions/model-actions.ts",
-        "scripts/test-tools/recommendation-sql-test.mjs"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": ".tokencap/constitution/schema-invariants.yaml",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
       "name": "Components (offline-provider)",
       "files": [
         "components/offline-banner.tsx",
@@ -328,56 +308,6 @@
       ],
       "risk": "MEDIUM",
       "centralFile": "components/providers/offline-provider.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Utilities",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/actions/user-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/avatar-styles.ts",
-        "lib/data/gallery-queries.ts",
-        "lib/data/public-gallery.ts",
-        "lib/event-buffer.ts",
-        "lib/hooks/use-column-count.ts",
-        "lib/hooks/use-dwell-tracker.ts",
-        "lib/hooks/use-favorite-counts.ts",
-        "lib/normalize.ts",
-        "lib/offline/network-status.ts",
-        "lib/recommendation/diversity.ts",
-        "lib/recommendation/feed-merge.ts",
-        "lib/recommendation/personalized-feed.ts",
-        "lib/recommendation/types.ts",
-        "lib/search-history.ts",
-        "lib/seo/image-seo.ts",
-        "lib/seo/indexnow.ts",
-        "lib/services/pornpics.ts",
-        "lib/services/search-personalization.ts",
-        "lib/services/search-ranking.ts",
-        "lib/supabase/client.ts",
-        "lib/supabase/public.ts",
-        "lib/supabase/server.ts",
-        "lib/supabase/unwrap.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/actions/image-actions.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Config",
-      "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/constants/admin-templates.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -419,6 +349,26 @@
       ],
       "risk": "MEDIUM",
       "centralFile": "lib/services/iafd-service.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Database",
+      "files": [
+        ".tokencap/constitution/schema-invariants.yaml",
+        "components/add-model-modal.tsx",
+        "components/model-card.tsx",
+        "components/model-form.tsx",
+        "components/model-gallery.tsx",
+        "components/model-grid.tsx",
+        "components/model-management.tsx",
+        "components/model-selector.tsx",
+        "components/model-similar-nav.tsx",
+        "lib/actions/model-actions.ts",
+        "scripts/test-tools/recommendation-sql-test.mjs"
+      ],
+      "risk": "LOW",
+      "centralFile": ".tokencap/constitution/schema-invariants.yaml",
       "dependsOn": [],
       "usedBy": []
     },
@@ -467,6 +417,56 @@
       "usedBy": []
     },
     {
+      "name": "Utilities",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/user-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/data/avatar-styles.ts",
+        "lib/data/gallery-queries.ts",
+        "lib/data/public-gallery.ts",
+        "lib/event-buffer.ts",
+        "lib/hooks/use-column-count.ts",
+        "lib/hooks/use-dwell-tracker.ts",
+        "lib/hooks/use-favorite-counts.ts",
+        "lib/normalize.ts",
+        "lib/offline/network-status.ts",
+        "lib/recommendation/diversity.ts",
+        "lib/recommendation/feed-merge.ts",
+        "lib/recommendation/personalized-feed.ts",
+        "lib/recommendation/types.ts",
+        "lib/search-history.ts",
+        "lib/seo/image-seo.ts",
+        "lib/seo/indexnow.ts",
+        "lib/services/pornpics.ts",
+        "lib/services/search-personalization.ts",
+        "lib/services/search-ranking.ts",
+        "lib/supabase/client.ts",
+        "lib/supabase/public.ts",
+        "lib/supabase/server.ts",
+        "lib/supabase/unwrap.ts"
+      ],
+      "risk": "LOW",
+      "centralFile": "lib/actions/image-actions.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Config",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "risk": "LOW",
+      "centralFile": "lib/constants/admin-templates.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
       "name": "Recommendation (guest-profile)",
       "files": [
         "lib/recommendation/guest-profile.ts",
@@ -489,18 +489,10 @@
       "usedBy": []
     },
     {
-      "name": "Services",
-      "files": [
-        "scripts/generate-favicons.mjs"
-      ],
-      "risk": "LOW",
-      "centralFile": "scripts/generate-favicons.mjs",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
       "name": "Testing",
       "files": [
+        "scratch/test-curl-exec.ts",
+        "scratch/test-sequence.ts",
         "scripts/test-all-scrolling.ts",
         "scripts/test-alt-text.ts",
         "scripts/test-pinch-zoom.ts",
@@ -512,7 +504,17 @@
         "scripts/test-tools/verify-fix.cjs"
       ],
       "risk": "LOW",
-      "centralFile": "scripts/test-all-scrolling.ts",
+      "centralFile": "scratch/test-curl-exec.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Services",
+      "files": [
+        "scripts/generate-favicons.mjs"
+      ],
+      "risk": "LOW",
+      "centralFile": "scripts/generate-favicons.mjs",
       "dependsOn": [],
       "usedBy": []
     }
@@ -619,27 +621,6 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Unclassified: .tokencap/constitution",
-      "level": "MEDIUM",
-      "files": [
-        ".tokencap/constitution/api-contracts.yaml",
-        ".tokencap/constitution/constitution.yaml"
-      ],
-      "reason": "Unclassified: .tokencap/constitution contains 2 modules with elevated risk."
-    },
-    {
-      "cluster": "Database",
-      "level": "MEDIUM",
-      "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx"
-      ],
-      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
-    },
-    {
       "cluster": "Components (offline-provider)",
       "level": "MEDIUM",
       "files": [
@@ -649,29 +630,6 @@
         "components/ui/button.tsx"
       ],
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
-    },
-    {
-      "cluster": "Utilities",
-      "level": "MEDIUM",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/actions/user-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts"
-      ],
-      "reason": "Utilities contains 28 modules with elevated risk."
-    },
-    {
-      "cluster": "Config",
-      "level": "MEDIUM",
-      "files": [
-        "lib/constants/admin-templates.ts",
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
     },
     {
       "cluster": "Offline (db)",
@@ -825,34 +783,17 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 50,
+    "filesChanged": 23,
     "riskLevel": "CRITICAL",
-    "featuresAdded": [
-      "Authentication System: Constitution 2026 10 29",
-      "Database Layer: Iafd",
-      "Frontend Layer: Pornpics",
-      "API Layer: Pornpics",
-      "API Layer: Pornpics",
-      "Application Logic: Services",
-      "Application Logic: Sync Iafd Data",
-      "Test Suite: Iafd Parsing.Test"
-    ],
+    "featuresAdded": [],
     "featuresModified": [
       "Authentication System",
-      "Authentication System: Brain",
       "Authentication System",
+      "Authentication System: Constitution 2026 10 29",
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
-      "Authentication System",
-      "Database Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer",
-      "API Layer: Route",
-      "Application Logic: Admin Templates",
-      "Application Logic: Parse Profile Description",
-      "Application Logic: Next Env.D",
-      "Configuration: Package.Json"
+      "Authentication System"
     ]
   },
   "rules": [

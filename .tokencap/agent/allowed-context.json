@@ -58,6 +58,7 @@
     "app/api/admin/models/iafd/sync-all/route*",
     "app/api/admin/models/route*",
     "app/api/admin/models/sync-ranks/route*",
+    "app/api/admin/pornpics/import-channel/route*",
     "app/api/admin/pornpics/import/route*",
     "app/api/admin/upload/route*",
     "app/api/contact/route*",
@@ -147,11 +148,10 @@
     "lib/services/pornhub-rank-sync*",
     "scripts/sync-pornhub-ranks*"
   ],
-  "testing": [
-    "scratch/test-download*",
-    "scripts/**"
-  ],
   "services": [
     "scripts/generate-favicons*"
+  ],
+  "testing": [
+    "scripts/**"
   ]
 }

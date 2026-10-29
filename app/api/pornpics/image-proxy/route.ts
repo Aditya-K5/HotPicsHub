@@ -1,6 +1,27 @@
 import { NextResponse } from 'next/server';
-import https from 'node:https';
-import { Readable } from 'node:stream';
+import { ProxyAgent } from 'undici';
+
+export const dynamic = 'force-dynamic';
+export const maxDuration = 30;
+
+function getProxyDispatcher(): ProxyAgent | undefined {
+  const proxyUrl =
+    process.env.PORNPICS_PROXY ||
+    process.env.SCRAPER_PROXY ||
+    process.env.HTTPS_PROXY ||
+    process.env.HTTP_PROXY ||
+    process.env.ALL_PROXY ||
+    null;
+
+  if (proxyUrl) {
+    try {
+      return new ProxyAgent(proxyUrl);
+    } catch {
+      // ignore
+    }
+  }
+  return undefined;
+}
 
 /**
  * GET /api/pornpics/image-proxy?url=<encoded_cdn_url>
@@ -30,58 +51,55 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Forbidden host' }, { status: 403 });
   }
 
-  return new Promise<Response>((resolve) => {
-    const req = https.request(
-      {
-        hostname: parsed.hostname,
-        port: 443,
-        path: parsed.pathname + parsed.search,
-        method: 'GET',
-        headers: {
-          'User-Agent':
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
-          'Referer': 'https://www.pornpics.com/',
-          'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
-        },
-        timeout: 10000,
+  const dispatcher = getProxyDispatcher();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const fetchOptions: any = {
+      method: 'GET',
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+        'Referer': 'https://www.pornpics.com/',
+        'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
       },
-      (res) => {
-        if (res.statusCode && res.statusCode >= 400) {
-          resolve(
-            NextResponse.json(
-              { error: `Upstream CDN returned status ${res.statusCode}` },
-              { status: res.statusCode }
-            )
-          );
-          return;
-        }
+      redirect: 'follow',
+      signal: controller.signal,
+    };
 
-        const contentType = res.headers['content-type'] || 'image/jpeg';
-        const contentLength = res.headers['content-length'];
+    if (dispatcher) {
+      fetchOptions.dispatcher = dispatcher;
+    }
 
-        const responseHeaders: Record<string, string> = {
-          'Content-Type': contentType,
-          'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
-          'Access-Control-Allow-Origin': '*',
-        };
-        if (contentLength) {
-          responseHeaders['Content-Length'] = contentLength;
-        }
+    const res = await fetch(imageUrl, fetchOptions);
+    clearTimeout(timeoutId);
 
-        const webStream = Readable.toWeb(res) as unknown as ReadableStream;
-        resolve(new Response(webStream, { headers: responseHeaders }));
-      }
-    );
+    if (!res.ok) {
+      return NextResponse.json(
+        { error: `Upstream CDN returned status ${res.status}` },
+        { status: res.status }
+      );
+    }
 
-    req.on('timeout', () => {
-      req.destroy();
-      resolve(NextResponse.json({ error: 'Gateway Timeout' }, { status: 504 }));
+    const contentType = res.headers.get('content-type') || 'image/jpeg';
+    const contentLength = res.headers.get('content-length');
+
+    const headers: Record<string, string> = {
+      'Content-Type': contentType,
+      'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
+      'Access-Control-Allow-Origin': '*',
+    };
+    if (contentLength) {
+      headers['Content-Length'] = contentLength;
+    }
+
+    return new Response(res.body, {
+      status: 200,
+      headers,
     });
-
-    req.on('error', (err) => {
-      resolve(NextResponse.json({ error: err.message }, { status: 502 }));
-    });
-
-    req.end();
-  });
+  } catch (err: any) {
+    clearTimeout(timeoutId);
+    return NextResponse.json({ error: err.message || 'Image proxy failed' }, { status: 502 });
+  }
 }

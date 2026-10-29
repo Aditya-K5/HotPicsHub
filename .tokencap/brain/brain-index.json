@@ -210,6 +210,30 @@
     "lib/queries/models.ts",
     "lib/queries/recommendations.ts"
   ],
+  "components (offline-provider)": [
+    "components/offline-banner.tsx",
+    "components/providers/offline-provider.tsx",
+    "components/offline-sync-indicator.tsx",
+    "components/ui/button.tsx"
+  ],
+  "offline (db)": [
+    "lib/offline/actions.ts",
+    "lib/offline/db.ts",
+    "lib/offline/types.ts",
+    "lib/offline/cache-store.ts",
+    "lib/offline/sync-engine.ts"
+  ],
+  "test (reputation)": [
+    "lib/reputation.ts",
+    "test/leaderboard.test.ts",
+    "test/reputation-ranking.test.ts"
+  ],
+  "services (iafd-service)": [
+    "lib/services/iafd-service.ts",
+    "lib/utils/parse-profile-description.ts",
+    "scripts/sync-iafd-data.ts",
+    "test/iafd-parsing.test.ts"
+  ],
   "database": [
     ".tokencap/constitution/schema-invariants.yaml",
     "components/add-model-modal.tsx",
@@ -223,11 +247,21 @@
     "lib/actions/model-actions.ts",
     "scripts/test-tools/recommendation-sql-test.mjs"
   ],
-  "components (offline-provider)": [
-    "components/offline-banner.tsx",
-    "components/providers/offline-provider.tsx",
-    "components/offline-sync-indicator.tsx",
-    "components/ui/button.tsx"
+  "dashboard": [
+    "components/admin-upload-chart.tsx"
+  ],
+  "components (explore-app)": [
+    "components/explore-app.tsx",
+    "lib/utils.ts",
+    "test/gallery-sort-randomization.test.ts"
+  ],
+  "ui (cld-image)": [
+    "components/ui/cld-image.tsx",
+    "test/lcp-image-optimization.test.ts"
+  ],
+  "actions (auth-actions)": [
+    "lib/actions/auth-actions.ts",
+    "test/auth-flow.test.ts"
   ],
   "utilities": [
     "lib/actions/image-actions.ts",
@@ -265,40 +299,6 @@
     "next.config.mjs",
     "postcss.config.mjs"
   ],
-  "offline (db)": [
-    "lib/offline/actions.ts",
-    "lib/offline/db.ts",
-    "lib/offline/types.ts",
-    "lib/offline/cache-store.ts",
-    "lib/offline/sync-engine.ts"
-  ],
-  "test (reputation)": [
-    "lib/reputation.ts",
-    "test/leaderboard.test.ts",
-    "test/reputation-ranking.test.ts"
-  ],
-  "services (iafd-service)": [
-    "lib/services/iafd-service.ts",
-    "lib/utils/parse-profile-description.ts",
-    "scripts/sync-iafd-data.ts",
-    "test/iafd-parsing.test.ts"
-  ],
-  "dashboard": [
-    "components/admin-upload-chart.tsx"
-  ],
-  "components (explore-app)": [
-    "components/explore-app.tsx",
-    "lib/utils.ts",
-    "test/gallery-sort-randomization.test.ts"
-  ],
-  "ui (cld-image)": [
-    "components/ui/cld-image.tsx",
-    "test/lcp-image-optimization.test.ts"
-  ],
-  "actions (auth-actions)": [
-    "lib/actions/auth-actions.ts",
-    "test/auth-flow.test.ts"
-  ],
   "recommendation (guest-profile)": [
     "lib/recommendation/guest-profile.ts",
     "test/guest-viewer-modal.test.ts"
@@ -307,10 +307,9 @@
     "lib/services/pornhub-rank-sync.ts",
     "scripts/sync-pornhub-ranks.ts"
   ],
-  "services": [
-    "scripts/generate-favicons.mjs"
-  ],
   "testing": [
+    "scratch/test-curl-exec.ts",
+    "scratch/test-sequence.ts",
     "scripts/test-all-scrolling.ts",
     "scripts/test-alt-text.ts",
     "scripts/test-pinch-zoom.ts",
@@ -320,5 +319,8 @@
     "scripts/test-tools/recommendation-test.mjs",
     "scripts/test-tools/search-logic-test.mjs",
     "scripts/test-tools/verify-fix.cjs"
+  ],
+  "services": [
+    "scripts/generate-favicons.mjs"
   ]
 }

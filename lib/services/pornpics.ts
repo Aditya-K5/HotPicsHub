@@ -8,7 +8,7 @@
  * - Built-in TLS session renegotiation support for Angie web server
  */
 
-import https from 'node:https';
+import { ProxyAgent } from 'undici';
 
 export interface PornpicsSearchItem {
   id: string;
@@ -100,77 +100,72 @@ async function waitForPoliteInterval(minIntervalMs = 1200): Promise<void> {
   lastOutboundTime = Date.now();
 }
 
+function getProxyDispatcher(): ProxyAgent | undefined {
+  const proxyUrl =
+    process.env.PORNPICS_PROXY ||
+    process.env.SCRAPER_PROXY ||
+    process.env.HTTPS_PROXY ||
+    process.env.HTTP_PROXY ||
+    process.env.ALL_PROXY ||
+    null;
+
+  if (proxyUrl) {
+    try {
+      return new ProxyAgent(proxyUrl);
+    } catch (e) {
+      console.warn('[Pornpics Service] Failed to initialize ProxyAgent:', e);
+    }
+  }
+  return undefined;
+}
+
 /**
- * Custom HTTPS request helper configured for Angie server TLS renegotiation with auto-retry.
+ * Resilient fetch helper using modern undici/fetch with rotating headers,
+ * proxy support, and auto-retry.
  */
 export async function fetchPornpicsText(url: string, retries = 2): Promise<string> {
   await waitForPoliteInterval();
 
-  const parsed = new URL(url);
   const userAgent = ROTATING_USER_AGENTS[Math.floor(Math.random() * ROTATING_USER_AGENTS.length)];
+  const dispatcher = getProxyDispatcher();
 
-  return new Promise((resolve, reject) => {
-    const req = https.request(
-      {
-        hostname: parsed.hostname,
-        port: 443,
-        path: parsed.pathname + parsed.search,
-        method: 'GET',
-        headers: {
-          'User-Agent': userAgent,
-          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-          'Accept-Language': 'en-US,en;q=0.9',
-          'Referer': 'https://www.pornpics.com/',
-          'Connection': 'close',
-        },
-        minVersion: 'TLSv1.2',
-        maxVersion: 'TLSv1.3',
-        ciphers: 'DEFAULT:@SECLEVEL=1',
-        agent: false, // create fresh socket per request to avoid reset on Angie server
-        timeout: 12000,
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const fetchOptions: any = {
+      method: 'GET',
+      headers: {
+        'User-Agent': userAgent,
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9',
+        'Referer': 'https://www.pornpics.com/',
+        'Cache-Control': 'no-cache',
       },
-      (res) => {
-        if (res.statusCode && res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-          // Handle redirect
-          const redirectUrl = new URL(res.headers.location, url).toString();
-          fetchPornpicsText(redirectUrl, retries).then(resolve).catch(reject);
-          return;
-        }
+      redirect: 'follow',
+      signal: controller.signal,
+    };
 
-        if (res.statusCode && res.statusCode >= 400) {
-          reject(new Error(`Pornpics request failed with status: ${res.statusCode}`));
-          return;
-        }
+    if (dispatcher) {
+      fetchOptions.dispatcher = dispatcher;
+    }
 
-        let data = '';
-        res.setEncoding('utf8');
-        res.on('data', (chunk) => {
-          data += chunk;
-        });
-        res.on('end', () => resolve(data));
-      }
-    );
+    const res = await fetch(url, fetchOptions);
+    clearTimeout(timeoutId);
 
-    req.on('timeout', () => {
-      req.destroy();
-      if (retries > 0) {
-        setTimeout(() => fetchPornpicsText(url, retries - 1).then(resolve).catch(reject), 1000);
-      } else {
-        reject(new Error('Pornpics request timed out'));
-      }
-    });
+    if (!res.ok) {
+      throw new Error(`Pornpics request failed with status: ${res.status} ${res.statusText}`);
+    }
 
-    req.on('error', (err) => {
-      req.destroy();
-      if (retries > 0) {
-        setTimeout(() => fetchPornpicsText(url, retries - 1).then(resolve).catch(reject), 1000);
-      } else {
-        reject(err);
-      }
-    });
-
-    req.end();
-  });
+    return await res.text();
+  } catch (err: any) {
+    clearTimeout(timeoutId);
+    if (retries > 0) {
+      await new Promise((r) => setTimeout(r, 1000));
+      return fetchPornpicsText(url, retries - 1);
+    }
+    throw new Error(`Pornpics network request failed: ${err.message || String(err)}`);
+  }
 }
 
 /**
@@ -428,40 +423,41 @@ export async function getPornpicsPornstar(
  * Downloads binary image buffer from Pornpics CDN with appropriate Referer headers.
  */
 export async function downloadPornpicsImage(url: string): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    const parsed = new URL(url);
-    const req = https.request(
-      {
-        hostname: parsed.hostname,
-        port: 443,
-        path: parsed.pathname + parsed.search,
-        method: 'GET',
-        headers: {
-          'User-Agent':
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
-          'Referer': 'https://www.pornpics.com/',
-          'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
-        },
-        timeout: 15000,
-      },
-      (res) => {
-        if (res.statusCode && res.statusCode >= 400) {
-          reject(new Error(`Failed to download image from CDN, status: ${res.statusCode}`));
-          return;
-        }
-        const chunks: Buffer[] = [];
-        res.on('data', (chunk) => chunks.push(Buffer.from(chunk)));
-        res.on('end', () => resolve(Buffer.concat(chunks)));
-      }
-    );
+  const userAgent = ROTATING_USER_AGENTS[Math.floor(Math.random() * ROTATING_USER_AGENTS.length)];
+  const dispatcher = getProxyDispatcher();
 
-    req.on('error', reject);
-    req.on('timeout', () => {
-      req.destroy();
-      reject(new Error('Timeout downloading image from Pornpics CDN'));
-    });
-    req.end();
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const fetchOptions: any = {
+      method: 'GET',
+      headers: {
+        'User-Agent': userAgent,
+        'Referer': 'https://www.pornpics.com/',
+        'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
+      },
+      redirect: 'follow',
+      signal: controller.signal,
+    };
+
+    if (dispatcher) {
+      fetchOptions.dispatcher = dispatcher;
+    }
+
+    const res = await fetch(url, fetchOptions);
+    clearTimeout(timeoutId);
+
+    if (!res.ok) {
+      throw new Error(`Failed to download image from CDN, status: ${res.status}`);
+    }
+
+    const arrayBuffer = await res.arrayBuffer();
+    return Buffer.from(arrayBuffer);
+  } catch (err: any) {
+    clearTimeout(timeoutId);
+    throw new Error(`Pornpics CDN download failed: ${err.message || String(err)}`);
+  }
 }
 
 /**

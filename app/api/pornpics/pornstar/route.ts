@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { getPornpicsPornstar } from '@/lib/services/pornpics';
 
+export const dynamic = 'force-dynamic';
+export const maxDuration = 30;
+
 /**
  * GET /api/pornpics/pornstar?slug=<slug_or_name>&limit=20&offset=0
  *

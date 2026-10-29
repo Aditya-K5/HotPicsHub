@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/29/2026, 8:27:52 PM
+Generated: 10/29/2026, 11:59:55 PM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,23 +8,7 @@ Generated: 10/29/2026, 8:27:52 PM
 
 ## Changed Files
 
-- .tokencap/constitution/api-contracts.yaml
-- .tokencap/constitution/constitution.yaml
-- app/(public)/models/[slug]/page.tsx
-- app/admin/page.tsx
-- app/api/admin/upload/route.ts
-- components/admin-iafd-sync-card.tsx
-- components/admin-nav.tsx
-- components/admin-pornpics-import-page.tsx
-- components/model-form.tsx
-- components/model-management.tsx
-- lib/constants/admin-templates.ts
-- lib/services/iafd-service.ts
-- lib/services/pornpics.ts
-- lib/utils/parse-profile-description.ts
-- next-env.d.ts
-- scripts/sync-iafd-data.ts
-- test/iafd-parsing.test.ts
+_No changed files detected, or Git is unavailable._
 
 ## File Relationships
 
@@ -193,7 +177,7 @@ test/search-ranking.test.ts
 - lib/hooks/use-dwell-tracker.ts — hook
 - lib/hooks/use-favorite-counts.ts — hook
 - lib/hooks/use-image-reactions.ts — hook
-- lib/utils/parse-profile-description.ts — utility *(changed)*
+- lib/utils/parse-profile-description.ts — utility
 - test/admin-invalidation-wiring.test.ts — test
 - test/auth-flow.test.ts — test
 - test/cache-invalidation.test.ts — test
@@ -203,7 +187,7 @@ test/search-ranking.test.ts
 - test/comment-actions.test.ts — test
 - test/gallery-sort-randomization.test.ts — test
 - test/guest-viewer-modal.test.ts — test
-- test/iafd-parsing.test.ts — test *(changed)*
+- test/iafd-parsing.test.ts — test
 - test/lcp-image-optimization.test.ts — test
 - test/leaderboard.test.ts — test
 - test/likes-dislikes-views.test.ts — test
@@ -246,7 +230,7 @@ test/search-ranking.test.ts
 - app/admin/creators/page.tsx — route
 - app/admin/images/page.tsx — route
 - app/admin/layout.tsx — route
-- app/admin/page.tsx — route *(changed)*
+- app/admin/page.tsx — route
 - app/admin/pornpics/page.tsx — route
 - app/admin/pornstars/page.tsx — route
 - app/admin/tags/page.tsx — route
@@ -263,7 +247,7 @@ test/search-ranking.test.ts
 - app/api/admin/indexnow/route.ts — api
 - app/api/admin/pornpics/import-channel/route.ts — api
 - app/api/admin/pornpics/import/route.ts — api
-- app/api/admin/upload/route.ts — api *(changed)*
+- app/api/admin/upload/route.ts — api
 - app/api/auth/login/route.ts — api
 - app/api/auth/logout/route.ts — api
 - app/api/auth/register/route.ts — api
@@ -298,10 +282,10 @@ test/search-ranking.test.ts
 - components/add-creator-modal.tsx — component
 - components/add-model-modal.tsx — component
 - components/admin-categories.tsx — component
-- components/admin-iafd-sync-card.tsx — component *(changed)*
+- components/admin-iafd-sync-card.tsx — component
 - components/admin-images.tsx — component
-- components/admin-nav.tsx — component *(changed)*
-- components/admin-pornpics-import-page.tsx — component *(changed)*
+- components/admin-nav.tsx — component
+- components/admin-pornpics-import-page.tsx — component
 - components/admin-pornstar-rank-sync-card.tsx — component
 - components/admin-tags.tsx — component
 - components/admin-upload-chart.tsx — component
@@ -336,10 +320,10 @@ test/search-ranking.test.ts
 - components/legal/legal-page-shell.tsx — component
 - components/matrix-coming-soon.tsx — component
 - components/model-card.tsx — component
-- components/model-form.tsx — component *(changed)*
+- components/model-form.tsx — component
 - components/model-gallery.tsx — component
 - components/model-grid.tsx — component
-- components/model-management.tsx — component *(changed)*
+- components/model-management.tsx — component
 - components/model-selector.tsx — component
 - components/model-similar-nav.tsx — component
 - components/offline-banner.tsx — component
@@ -366,13 +350,13 @@ test/search-ranking.test.ts
 - components/user-management.tsx — component
 - components/user-rank-badge.tsx — component
 - components/user-upload-modal.tsx — component
-- lib/services/iafd-service.ts — service *(changed)*
+- lib/services/iafd-service.ts — service
 - lib/services/pornhub-rank-sync.ts — service
-- lib/services/pornpics.ts — service *(changed)*
+- lib/services/pornpics.ts — service
 - lib/services/search-personalization.ts — service
 - lib/services/search-ranking.ts — service
 - app/(public)/models/[slug]/loading.tsx — database
-- app/(public)/models/[slug]/page.tsx — database *(changed)*
+- app/(public)/models/[slug]/page.tsx — database
 - app/(public)/models/loading.tsx — database
 - app/(public)/models/page.tsx — database
 - app/admin/models/page.tsx — database
@@ -388,7 +372,7 @@ test/search-ranking.test.ts
 
 ## All Scanned Files
 
-Total: 278 JS/TS files scanned.
+Total: 280 JS/TS files scanned.
 
 ### 🛣️ Route (43)
 
@@ -425,7 +409,7 @@ Total: 278 JS/TS files scanned.
 - app/admin/creators/page.tsx
 - app/admin/images/page.tsx
 - app/admin/layout.tsx
-- app/admin/page.tsx *(changed)*
+- app/admin/page.tsx
 - app/admin/pornpics/page.tsx
 - app/admin/pornstars/page.tsx
 - app/admin/tags/page.tsx
@@ -445,7 +429,7 @@ Total: 278 JS/TS files scanned.
 - app/api/admin/indexnow/route.ts
 - app/api/admin/pornpics/import-channel/route.ts
 - app/api/admin/pornpics/import/route.ts
-- app/api/admin/upload/route.ts *(changed)*
+- app/api/admin/upload/route.ts
 - app/api/auth/login/route.ts
 - app/api/auth/logout/route.ts
 - app/api/auth/register/route.ts
@@ -483,10 +467,10 @@ Total: 278 JS/TS files scanned.
 - components/add-creator-modal.tsx
 - components/add-model-modal.tsx
 - components/admin-categories.tsx
-- components/admin-iafd-sync-card.tsx *(changed)*
+- components/admin-iafd-sync-card.tsx
 - components/admin-images.tsx
-- components/admin-nav.tsx *(changed)*
-- components/admin-pornpics-import-page.tsx *(changed)*
+- components/admin-nav.tsx
+- components/admin-pornpics-import-page.tsx
 - components/admin-pornstar-rank-sync-card.tsx
 - components/admin-tags.tsx
 - components/admin-upload-chart.tsx
@@ -521,10 +505,10 @@ Total: 278 JS/TS files scanned.
 - components/legal/legal-page-shell.tsx
 - components/matrix-coming-soon.tsx
 - components/model-card.tsx
-- components/model-form.tsx *(changed)*
+- components/model-form.tsx
 - components/model-gallery.tsx
 - components/model-grid.tsx
-- components/model-management.tsx *(changed)*
+- components/model-management.tsx
 - components/model-selector.tsx
 - components/model-similar-nav.tsx
 - components/offline-banner.tsx
@@ -554,16 +538,16 @@ Total: 278 JS/TS files scanned.
 
 ### ⚙️ Service (5)
 
-- lib/services/iafd-service.ts *(changed)*
+- lib/services/iafd-service.ts
 - lib/services/pornhub-rank-sync.ts
-- lib/services/pornpics.ts *(changed)*
+- lib/services/pornpics.ts
 - lib/services/search-personalization.ts
 - lib/services/search-ranking.ts
 
 ### 🗄️ Database (12)
 
 - app/(public)/models/[slug]/loading.tsx
-- app/(public)/models/[slug]/page.tsx *(changed)*
+- app/(public)/models/[slug]/page.tsx
 - app/(public)/models/loading.tsx
 - app/(public)/models/page.tsx
 - app/admin/models/page.tsx
@@ -580,11 +564,11 @@ Total: 278 JS/TS files scanned.
 - next.config.mjs
 - postcss.config.mjs
 
-### 📄 Unknown (82)
+### 📄 Unknown (84)
 
 - .github/workflows/sync-pornhub-ranks.yml
-- .tokencap/constitution/api-contracts.yaml *(changed)*
-- .tokencap/constitution/constitution.yaml *(changed)*
+- .tokencap/constitution/api-contracts.yaml
+- .tokencap/constitution/constitution.yaml
 - .tokencap/constitution/schema-invariants.yaml
 - app/manifest.ts
 - app/robots.ts
@@ -609,7 +593,7 @@ Total: 278 JS/TS files scanned.
 - lib/cache/redis.ts
 - lib/cache/store.ts
 - lib/cloudinary.ts
-- lib/constants/admin-templates.ts *(changed)*
+- lib/constants/admin-templates.ts
 - lib/data/avatar-styles.ts
 - lib/data/gallery-queries.ts
 - lib/data/public-gallery.ts
@@ -643,14 +627,16 @@ Total: 278 JS/TS files scanned.
 - lib/supabase/server.ts
 - lib/supabase/unwrap.ts
 - lib/utils.ts
-- next-env.d.ts *(changed)*
+- next-env.d.ts
 - proxy.ts
+- scratch/test-curl-exec.ts
+- scratch/test-sequence.ts
 - scripts/cron-weekly-sync.ts
 - scripts/diagnose-masonry.ts
 - scripts/diagnose-mobile-scroll.ts
 - scripts/generate-favicons.mjs
 - scripts/indexnow-submit.mjs
-- scripts/sync-iafd-data.ts *(changed)*
+- scripts/sync-iafd-data.ts
 - scripts/sync-pornhub-ranks.ts
 - scripts/test-all-scrolling.ts
 - scripts/test-alt-text.ts

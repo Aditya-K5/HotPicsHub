@@ -2,8 +2,11 @@ import { NextResponse } from 'next/server';
 import { getAdminUser } from '@/lib/admin-guard';
 import { createAdminClient } from '@/lib/supabase/server';
 import { cloudinary } from '@/lib/cloudinary';
-import { getPornpicsChannel, getPornpicsGallery, downloadPornpicsImage } from '@/lib/services/pornpics';
+import { getPornpicsChannel, getPornpicsGallery, downloadPornpicsImage, PornpicsGalleryImage } from '@/lib/services/pornpics';
 import { invalidateAfterImageChange, invalidateAfterCreatorChange } from '@/lib/cache/invalidate';
+
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60; // Allow 60s timeout on serverless
 
 const CREATORS_FOLDER = process.env.CLOUDINARY_CREATORS_FOLDER || 'Creators/Thumbnails';
 const UPLOAD_FOLDER = (process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls') + '/Pornpics';
@@ -20,7 +23,29 @@ export async function POST(request: Request) {
   try {
     const user = await getAdminUser();
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized: Admin access required' }, { status: 401 });
+      const hasAdminEnv = !!process.env.ADMIN_USER_ID;
+      return NextResponse.json(
+        {
+          error: hasAdminEnv
+            ? 'Unauthorized: Admin access required. Please sign in with an admin account.'
+            : 'Unauthorized: ADMIN_USER_ID is not configured in environment variables on this deployment.',
+        },
+        { status: 401 }
+      );
+    }
+
+    if (
+      !process.env.CLOUDINARY_CLOUD_NAME ||
+      !process.env.CLOUDINARY_API_KEY ||
+      !process.env.CLOUDINARY_API_SECRET
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            'Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) are missing on the deployed site.',
+        },
+        { status: 500 }
+      );
     }
 
     const body = await request.json();
@@ -43,7 +68,7 @@ export async function POST(request: Request) {
     const channel = await getPornpicsChannel(channelUrl, { limit: galleryLimit });
     if (!channel || channel.galleries.length === 0) {
       return NextResponse.json(
-        { error: `No galleries found for channel "${channel.name || channelUrl}"` },
+        { error: `No galleries found for channel "${channel?.name || channelUrl}"` },
         { status: 404 }
       );
     }
@@ -68,15 +93,25 @@ export async function POST(request: Request) {
 
       if (channel.logoUrl) {
         try {
-          const logoBuffer = await downloadPornpicsImage(channel.logoUrl);
-          const dataUri = `data:image/png;base64,${logoBuffer.toString('base64')}`;
-          const uploadRes = await cloudinary.uploader.upload(dataUri, {
+          // Direct URL upload first
+          const logoUpload = await cloudinary.uploader.upload(channel.logoUrl, {
             folder: CREATORS_FOLDER,
             resource_type: 'image',
           });
-          uploadedLogoUrl = uploadRes.secure_url;
-        } catch (logoErr) {
-          console.warn('[Channel Import] Logo upload failed, continuing without thumbnail:', logoErr);
+          uploadedLogoUrl = logoUpload.secure_url;
+        } catch {
+          // Fallback to downloading buffer
+          try {
+            const logoBuffer = await downloadPornpicsImage(channel.logoUrl);
+            const dataUri = `data:image/png;base64,${logoBuffer.toString('base64')}`;
+            const uploadRes = await cloudinary.uploader.upload(dataUri, {
+              folder: CREATORS_FOLDER,
+              resource_type: 'image',
+            });
+            uploadedLogoUrl = uploadRes.secure_url;
+          } catch (logoErr) {
+            console.warn('[Channel Import] Logo upload failed, continuing without thumbnail:', logoErr);
+          }
         }
       }
 
@@ -162,55 +197,77 @@ export async function POST(request: Request) {
         const photos = fullGallery.images.slice(0, photoLimit);
         let gallerySuccessCount = 0;
 
-        for (let pIdx = 0; pIdx < photos.length; pIdx++) {
-          const photo = photos[pIdx];
+        // Upload single photo with direct URL first, buffer fallback
+        const uploadChannelPhoto = async (photo: PornpicsGalleryImage, pIdx: number) => {
+          let uploadResult: any = null;
           try {
-            const imgBuffer = await downloadPornpicsImage(photo.highResUrl);
-            const dataUri = `data:image/jpeg;base64,${imgBuffer.toString('base64')}`;
-
-            const uploadResult = await cloudinary.uploader.upload(dataUri, {
+            uploadResult = await cloudinary.uploader.upload(photo.highResUrl, {
               folder: UPLOAD_FOLDER,
               resource_type: 'image',
             });
-
-            const photoTitle = `${fullGallery.title} - Photo ${pIdx + 1}`;
-            const { data: dbImage, error: imgError } = await supabaseAdmin
-              .from('images')
-              .insert({
-                title: photoTitle,
-                alt_text: photo.alt || photoTitle,
-                image_url: uploadResult.secure_url,
-                cloudinary_public_id: uploadResult.public_id,
-                width: uploadResult.width,
-                height: uploadResult.height,
-                category_id: categoryId || null,
-                model_id: resolvedModelId,
-                content_creator_id: creatorId,
-                creator_id: user.id,
-                is_published: true,
-              })
-              .select('id')
-              .single();
-
-            if (imgError) continue;
-
-            // Link tags
-            if (tagIds.length > 0) {
-              const tagRows = tagIds.map((tid) => ({
-                image_id: dbImage.id,
-                tag_id: tid,
-              }));
-              try {
-                await supabaseAdmin.from('image_tags').insert(tagRows);
-              } catch {
-                // Non-critical
-              }
+          } catch {
+            try {
+              const imgBuffer = await downloadPornpicsImage(photo.highResUrl);
+              const dataUri = `data:image/jpeg;base64,${imgBuffer.toString('base64')}`;
+              uploadResult = await cloudinary.uploader.upload(dataUri, {
+                folder: UPLOAD_FOLDER,
+                resource_type: 'image',
+              });
+            } catch (err: any) {
+              console.error(`[Channel Import] Photo upload error:`, err?.message || err);
+              return false;
             }
+          }
 
-            gallerySuccessCount++;
-            totalPhotosImported++;
-          } catch (photoErr) {
-            console.error(`[Channel Import] Photo upload error:`, photoErr);
+          if (!uploadResult?.secure_url) return false;
+
+          const photoTitle = `${fullGallery.title} - Photo ${pIdx + 1}`;
+          const { data: dbImage, error: imgError } = await supabaseAdmin
+            .from('images')
+            .insert({
+              title: photoTitle,
+              alt_text: photo.alt || photoTitle,
+              image_url: uploadResult.secure_url,
+              cloudinary_public_id: uploadResult.public_id,
+              width: uploadResult.width,
+              height: uploadResult.height,
+              category_id: categoryId || null,
+              model_id: resolvedModelId,
+              content_creator_id: creatorId,
+              creator_id: user.id,
+              is_published: true,
+            })
+            .select('id')
+            .single();
+
+          if (imgError) return false;
+
+          if (tagIds.length > 0) {
+            const tagRows = tagIds.map((tid) => ({
+              image_id: dbImage.id,
+              tag_id: tid,
+            }));
+            try {
+              await supabaseAdmin.from('image_tags').insert(tagRows);
+            } catch {
+              // Non-critical
+            }
+          }
+
+          return true;
+        };
+
+        const CONCURRENCY = 3;
+        for (let pIdx = 0; pIdx < photos.length; pIdx += CONCURRENCY) {
+          const batch = photos.slice(pIdx, pIdx + CONCURRENCY);
+          const results = await Promise.all(
+            batch.map((p, offset) => uploadChannelPhoto(p, pIdx + offset))
+          );
+          for (const s of results) {
+            if (s) {
+              gallerySuccessCount++;
+              totalPhotosImported++;
+            }
           }
         }
 

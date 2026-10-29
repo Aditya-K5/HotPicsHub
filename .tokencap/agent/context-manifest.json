@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-29T14:57:53.739Z",
+  "generatedAt": "2026-10-29T18:29:55.673Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -28,8 +28,8 @@
     "actions-(auth-actions)",
     "recommendation-(guest-profile)",
     "services-(pornhub-rank-sync)",
-    "testing",
-    "services"
+    "services",
+    "testing"
   ],
   "criticalFiles": [
     "test/env.ts",
@@ -171,6 +171,7 @@
       "app/api/admin/models/iafd/sync-all/route*",
       "app/api/admin/models/route*",
       "app/api/admin/models/sync-ranks/route*",
+      "app/api/admin/pornpics/import-channel/route*",
       "app/api/admin/pornpics/import/route*",
       "app/api/admin/upload/route*",
       "app/api/contact/route*",
@@ -260,12 +261,11 @@
       "lib/services/pornhub-rank-sync*",
       "scripts/sync-pornhub-ranks*"
     ],
-    "testing": [
-      "scratch/test-download*",
-      "scripts/**"
-    ],
     "services": [
       "scripts/generate-favicons*"
+    ],
+    "testing": [
+      "scripts/**"
     ]
   },
   "recommendedReads": {

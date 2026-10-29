@@ -2,20 +2,46 @@ import { NextResponse } from 'next/server';
 import { getAdminUser } from '@/lib/admin-guard';
 import { createAdminClient } from '@/lib/supabase/server';
 import { cloudinary } from '@/lib/cloudinary';
-import { getPornpicsGallery, downloadPornpicsImage } from '@/lib/services/pornpics';
+import { getPornpicsGallery, downloadPornpicsImage, PornpicsGalleryImage } from '@/lib/services/pornpics';
 import { invalidateAfterImageChange } from '@/lib/cache/invalidate';
+
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60; // Allow full 60 seconds on Vercel/serverless
 
 /**
  * POST /api/admin/pornpics/import
  *
  * Imports photos from a Pornpics gallery into Cloudinary and the HotPicsHub database.
- * Auto-links to matching models and tags.
+ * Supports direct CDN URL ingest (ultra fast, low memory) with buffer fallback.
  */
 export async function POST(request: Request) {
   try {
     const user = await getAdminUser();
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized: Admin access required' }, { status: 401 });
+      const hasAdminEnv = !!process.env.ADMIN_USER_ID;
+      return NextResponse.json(
+        {
+          error: hasAdminEnv
+            ? 'Unauthorized: Admin access required. Please sign in with an admin account.'
+            : 'Unauthorized: ADMIN_USER_ID is not configured in environment variables on this deployment.',
+        },
+        { status: 401 }
+      );
+    }
+
+    // Verify Cloudinary configuration
+    if (
+      !process.env.CLOUDINARY_CLOUD_NAME ||
+      !process.env.CLOUDINARY_API_KEY ||
+      !process.env.CLOUDINARY_API_SECRET
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            'Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) are missing on the deployed site.',
+        },
+        { status: 500 }
+      );
     }
 
     const body = await request.json();
@@ -41,7 +67,7 @@ export async function POST(request: Request) {
 
     const supabaseAdmin = await createAdminClient();
 
-    // 2. Resolve Model (if not provided explicitly, attempt auto-match with existing models)
+    // 2. Resolve Model (auto-match if not provided)
     let resolvedModelId: string | null = modelId || null;
     let resolvedModelName: string | null = null;
 
@@ -96,8 +122,8 @@ export async function POST(request: Request) {
       }
     }
 
-    // 4. Download and upload selected photos
-    let photosToImport = gallery.images;
+    // 4. Determine Photos to Import
+    let photosToImport: PornpicsGalleryImage[] = gallery.images;
     if (Array.isArray(selectedPhotoIds) && selectedPhotoIds.length > 0) {
       const idSet = new Set(selectedPhotoIds.map(String));
       photosToImport = gallery.images.filter((img) => idSet.has(img.id));
@@ -106,78 +132,104 @@ export async function POST(request: Request) {
       photosToImport = gallery.images.slice(0, limit);
     }
 
-    const importedImages: Array<{ id: string; title: string; url: string }> = [];
     const uploadFolder = (process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls') + '/Pornpics';
 
-    for (let i = 0; i < photosToImport.length; i++) {
-      const photo = photosToImport[i];
-      try {
-        // Download binary buffer from CDN
-        const imageBuffer = await downloadPornpicsImage(photo.highResUrl);
-        const dataUri = `data:image/jpeg;base64,${imageBuffer.toString('base64')}`;
+    // Helper: Upload single photo with direct URL first, buffer fallback
+    const processPhoto = async (photo: PornpicsGalleryImage, idx: number) => {
+      let uploadResult: any = null;
 
-        // Upload to Cloudinary
-        const uploadResult = await cloudinary.uploader.upload(dataUri, {
+      // Primary: Direct URL upload (Cloudinary server pulls from CDN edge in <1.5s, 0 serverless RAM)
+      try {
+        uploadResult = await cloudinary.uploader.upload(photo.highResUrl, {
           folder: uploadFolder,
           resource_type: 'image',
         });
-
-        // Insert into Supabase images table
-        const photoTitle = `${gallery.title} - Photo ${i + 1}`;
-        const { data: dbImage, error: dbError } = await supabaseAdmin
-          .from('images')
-          .insert({
-            title: photoTitle,
-            alt_text: photo.alt || photoTitle,
-            image_url: uploadResult.secure_url,
-            cloudinary_public_id: uploadResult.public_id,
-            width: uploadResult.width,
-            height: uploadResult.height,
-            category_id: categoryId || null,
-            model_id: resolvedModelId,
-            creator_id: user.id,
-            is_published: isPublished,
-          })
-          .select('id, title, image_url')
-          .single();
-
-        if (dbError) {
-          console.error('[Pornpics Import] DB Insert error:', dbError);
-          continue;
-        }
-
-        // Attach tags
-        if (resolvedTagIds.length > 0) {
-          const tagRecords = resolvedTagIds.map((tagId) => ({
-            image_id: dbImage.id,
-            tag_id: tagId,
-          }));
-          try {
-            await supabaseAdmin.from('image_tags').insert(tagRecords);
-          } catch {
-            // Non-critical tag link error
-          }
-        }
-
-        // Invalidate cache
+      } catch (directUrlErr) {
+        // Fallback: Download binary buffer and upload via data URI
         try {
-          await invalidateAfterImageChange({
-            modelSlugs: resolvedModelName ? [resolvedModelName.toLowerCase().replace(/\s+/g, '-')] : [],
-            categorySlugs: [],
-            searchChanged: true,
+          const imageBuffer = await downloadPornpicsImage(photo.highResUrl);
+          const dataUri = `data:image/jpeg;base64,${imageBuffer.toString('base64')}`;
+          uploadResult = await cloudinary.uploader.upload(dataUri, {
+            folder: uploadFolder,
+            resource_type: 'image',
           });
-        } catch {
-          // Invalidation is non-blocking
+        } catch (bufErr: any) {
+          console.error(`[Pornpics Import] Failed to upload photo #${idx + 1}:`, bufErr?.message || bufErr);
+          return null;
         }
-
-        importedImages.push({
-          id: dbImage.id,
-          title: dbImage.title,
-          url: dbImage.image_url,
-        });
-      } catch (uploadErr) {
-        console.error(`[Pornpics Import] Failed to import photo #${i + 1}:`, uploadErr);
       }
+
+      if (!uploadResult?.secure_url) {
+        return null;
+      }
+
+      // Insert into Supabase images table
+      const photoTitle = `${gallery.title} - Photo ${idx + 1}`;
+      const { data: dbImage, error: dbError } = await supabaseAdmin
+        .from('images')
+        .insert({
+          title: photoTitle,
+          alt_text: photo.alt || photoTitle,
+          image_url: uploadResult.secure_url,
+          cloudinary_public_id: uploadResult.public_id,
+          width: uploadResult.width,
+          height: uploadResult.height,
+          category_id: categoryId || null,
+          model_id: resolvedModelId,
+          creator_id: user.id,
+          is_published: isPublished,
+        })
+        .select('id, title, image_url')
+        .single();
+
+      if (dbError) {
+        console.error('[Pornpics Import] DB Insert error:', dbError);
+        return null;
+      }
+
+      // Attach tags
+      if (resolvedTagIds.length > 0) {
+        const tagRecords = resolvedTagIds.map((tagId) => ({
+          image_id: dbImage.id,
+          tag_id: tagId,
+        }));
+        try {
+          await supabaseAdmin.from('image_tags').insert(tagRecords);
+        } catch {
+          // Non-critical tag link error
+        }
+      }
+
+      return {
+        id: dbImage.id,
+        title: dbImage.title,
+        url: dbImage.image_url,
+      };
+    };
+
+    // Process with concurrency pool of 3 to finish rapidly within serverless limits
+    const CONCURRENCY = 3;
+    const importedImages: Array<{ id: string; title: string; url: string }> = [];
+
+    for (let i = 0; i < photosToImport.length; i += CONCURRENCY) {
+      const slice = photosToImport.slice(i, i + CONCURRENCY);
+      const batchResults = await Promise.all(
+        slice.map((photo, offset) => processPhoto(photo, i + offset))
+      );
+      for (const res of batchResults) {
+        if (res) importedImages.push(res);
+      }
+    }
+
+    // Invalidate cache
+    try {
+      await invalidateAfterImageChange({
+        modelSlugs: resolvedModelName ? [resolvedModelName.toLowerCase().replace(/\s+/g, '-')] : [],
+        categorySlugs: [],
+        searchChanged: true,
+      });
+    } catch {
+      // Invalidation failure is non-blocking
     }
 
     return NextResponse.json({
