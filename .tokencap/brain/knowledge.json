@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-29T20:16:48.675Z",
+  "generatedAt": "2026-10-29T20:32:32.069Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -306,38 +306,6 @@
       "usedBy": []
     },
     {
-      "name": "Database",
-      "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx",
-        "components/model-grid.tsx",
-        "components/model-management.tsx",
-        "components/model-selector.tsx",
-        "components/model-similar-nav.tsx",
-        "lib/actions/model-actions.ts",
-        "scripts/test-tools/recommendation-sql-test.mjs"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": ".tokencap/constitution/schema-invariants.yaml",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Components (explore-app)",
-      "files": [
-        "components/explore-app.tsx",
-        "lib/utils.ts",
-        "test/gallery-sort-randomization.test.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "components/explore-app.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
       "name": "Components (offline-provider)",
       "files": [
         "components/offline-banner.tsx",
@@ -347,43 +315,6 @@
       ],
       "risk": "MEDIUM",
       "centralFile": "components/providers/offline-provider.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Utilities",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/actions/user-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/avatar-styles.ts",
-        "lib/data/gallery-queries.ts",
-        "lib/data/public-gallery.ts",
-        "lib/event-buffer.ts",
-        "lib/hooks/use-column-count.ts",
-        "lib/hooks/use-dwell-tracker.ts",
-        "lib/hooks/use-favorite-counts.ts",
-        "lib/normalize.ts",
-        "lib/offline/network-status.ts",
-        "lib/recommendation/diversity.ts",
-        "lib/recommendation/feed-merge.ts",
-        "lib/recommendation/personalized-feed.ts",
-        "lib/recommendation/types.ts",
-        "lib/search-history.ts",
-        "lib/seo/image-seo.ts",
-        "lib/seo/indexnow.ts",
-        "lib/services/pornpics.ts",
-        "lib/services/search-personalization.ts",
-        "lib/services/search-ranking.ts",
-        "lib/supabase/client.ts",
-        "lib/supabase/public.ts",
-        "lib/supabase/server.ts",
-        "lib/supabase/unwrap.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/actions/image-actions.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -429,12 +360,44 @@
       "usedBy": []
     },
     {
+      "name": "Database",
+      "files": [
+        ".tokencap/constitution/schema-invariants.yaml",
+        "components/add-model-modal.tsx",
+        "components/model-card.tsx",
+        "components/model-form.tsx",
+        "components/model-gallery.tsx",
+        "components/model-grid.tsx",
+        "components/model-management.tsx",
+        "components/model-selector.tsx",
+        "components/model-similar-nav.tsx",
+        "lib/actions/model-actions.ts",
+        "scripts/test-tools/recommendation-sql-test.mjs"
+      ],
+      "risk": "LOW",
+      "centralFile": ".tokencap/constitution/schema-invariants.yaml",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
       "name": "Dashboard",
       "files": [
         "components/admin-upload-chart.tsx"
       ],
       "risk": "LOW",
       "centralFile": "components/admin-upload-chart.tsx",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Components (explore-app)",
+      "files": [
+        "components/explore-app.tsx",
+        "lib/utils.ts",
+        "test/gallery-sort-randomization.test.ts"
+      ],
+      "risk": "LOW",
+      "centralFile": "components/explore-app.tsx",
       "dependsOn": [],
       "usedBy": []
     },
@@ -457,6 +420,43 @@
       ],
       "risk": "LOW",
       "centralFile": "lib/actions/auth-actions.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Utilities",
+      "files": [
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/user-actions.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/data/avatar-styles.ts",
+        "lib/data/gallery-queries.ts",
+        "lib/data/public-gallery.ts",
+        "lib/event-buffer.ts",
+        "lib/hooks/use-column-count.ts",
+        "lib/hooks/use-dwell-tracker.ts",
+        "lib/hooks/use-favorite-counts.ts",
+        "lib/normalize.ts",
+        "lib/offline/network-status.ts",
+        "lib/recommendation/diversity.ts",
+        "lib/recommendation/feed-merge.ts",
+        "lib/recommendation/personalized-feed.ts",
+        "lib/recommendation/types.ts",
+        "lib/search-history.ts",
+        "lib/seo/image-seo.ts",
+        "lib/seo/indexnow.ts",
+        "lib/services/pornpics.ts",
+        "lib/services/search-personalization.ts",
+        "lib/services/search-ranking.ts",
+        "lib/supabase/client.ts",
+        "lib/supabase/public.ts",
+        "lib/supabase/server.ts",
+        "lib/supabase/unwrap.ts"
+      ],
+      "risk": "LOW",
+      "centralFile": "lib/actions/image-actions.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -628,68 +628,6 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Database",
-      "level": "MEDIUM",
-      "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx"
-      ],
-      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/celebrity/[slug]",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/celebrity/[slug]/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/celebrity/[slug] contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/celebrity",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/celebrity/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/celebrity contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/creator/[slug]",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/creator/[slug]/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/creator/[slug] contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/creator",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/creator/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/creator contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/pornstar",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/pornstar/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/pornstar contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Components (explore-app)",
-      "level": "MEDIUM",
-      "files": [
-        "components/explore-app.tsx",
-        "lib/utils.ts",
-        "test/gallery-sort-randomization.test.ts"
-      ],
-      "reason": "Components (explore-app) contains 3 modules with elevated risk. Most-connected file: explore-app.tsx (1 importers)."
-    },
-    {
       "cluster": "Components (offline-provider)",
       "level": "MEDIUM",
       "files": [
@@ -699,18 +637,6 @@
         "components/ui/button.tsx"
       ],
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
-    },
-    {
-      "cluster": "Utilities",
-      "level": "MEDIUM",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/actions/user-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts"
-      ],
-      "reason": "Utilities contains 28 modules with elevated risk."
     },
     {
       "cluster": "Offline (db)",
@@ -864,12 +790,9 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 72,
+    "filesChanged": 25,
     "riskLevel": "CRITICAL",
-    "featuresAdded": [
-      "Frontend Layer: Channel",
-      "Frontend Layer: Channels"
-    ],
+    "featuresAdded": [],
     "featuresModified": [
       "Authentication System",
       "Authentication System",
@@ -877,19 +800,7 @@
       "Authentication System: Notes",
       "Authentication System: Summary",
       "Authentication System: Memory",
-      "Authentication System",
-      "Frontend Layer: [Slug]",
-      "Frontend Layer: Celebrity",
-      "Frontend Layer: [Slug]",
-      "Frontend Layer: Creator",
-      "Frontend Layer: Pornstar",
-      "Frontend Layer",
-      "Frontend Layer: Faq Section",
-      "Database Layer: [Slug]",
-      "API Layer: Route",
-      "API Layer: Route",
-      "Application Logic: Data",
-      "Configuration: Tsconfig"
+      "Authentication System"
     ]
   },
   "rules": [

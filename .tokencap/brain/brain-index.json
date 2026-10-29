@@ -217,6 +217,30 @@
     "lib/queries/models.ts",
     "lib/queries/recommendations.ts"
   ],
+  "components (offline-provider)": [
+    "components/offline-banner.tsx",
+    "components/providers/offline-provider.tsx",
+    "components/offline-sync-indicator.tsx",
+    "components/ui/button.tsx"
+  ],
+  "offline (db)": [
+    "lib/offline/actions.ts",
+    "lib/offline/db.ts",
+    "lib/offline/types.ts",
+    "lib/offline/cache-store.ts",
+    "lib/offline/sync-engine.ts"
+  ],
+  "test (reputation)": [
+    "lib/reputation.ts",
+    "test/leaderboard.test.ts",
+    "test/reputation-ranking.test.ts"
+  ],
+  "services (iafd-service)": [
+    "lib/services/iafd-service.ts",
+    "lib/utils/parse-profile-description.ts",
+    "scripts/sync-iafd-data.ts",
+    "test/iafd-parsing.test.ts"
+  ],
   "database": [
     ".tokencap/constitution/schema-invariants.yaml",
     "components/add-model-modal.tsx",
@@ -230,16 +254,21 @@
     "lib/actions/model-actions.ts",
     "scripts/test-tools/recommendation-sql-test.mjs"
   ],
+  "dashboard": [
+    "components/admin-upload-chart.tsx"
+  ],
   "components (explore-app)": [
     "components/explore-app.tsx",
     "lib/utils.ts",
     "test/gallery-sort-randomization.test.ts"
   ],
-  "components (offline-provider)": [
-    "components/offline-banner.tsx",
-    "components/providers/offline-provider.tsx",
-    "components/offline-sync-indicator.tsx",
-    "components/ui/button.tsx"
+  "ui (cld-image)": [
+    "components/ui/cld-image.tsx",
+    "test/lcp-image-optimization.test.ts"
+  ],
+  "actions (auth-actions)": [
+    "lib/actions/auth-actions.ts",
+    "test/auth-flow.test.ts"
   ],
   "utilities": [
     "lib/actions/image-actions.ts",
@@ -270,35 +299,6 @@
     "lib/supabase/public.ts",
     "lib/supabase/server.ts",
     "lib/supabase/unwrap.ts"
-  ],
-  "offline (db)": [
-    "lib/offline/actions.ts",
-    "lib/offline/db.ts",
-    "lib/offline/types.ts",
-    "lib/offline/cache-store.ts",
-    "lib/offline/sync-engine.ts"
-  ],
-  "test (reputation)": [
-    "lib/reputation.ts",
-    "test/leaderboard.test.ts",
-    "test/reputation-ranking.test.ts"
-  ],
-  "services (iafd-service)": [
-    "lib/services/iafd-service.ts",
-    "lib/utils/parse-profile-description.ts",
-    "scripts/sync-iafd-data.ts",
-    "test/iafd-parsing.test.ts"
-  ],
-  "dashboard": [
-    "components/admin-upload-chart.tsx"
-  ],
-  "ui (cld-image)": [
-    "components/ui/cld-image.tsx",
-    "test/lcp-image-optimization.test.ts"
-  ],
-  "actions (auth-actions)": [
-    "lib/actions/auth-actions.ts",
-    "test/auth-flow.test.ts"
   ],
   "config": [
     "lib/constants/admin-templates.ts",

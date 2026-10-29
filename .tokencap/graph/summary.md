@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/30/2026, 1:46:36 AM
+Generated: 10/30/2026, 2:02:27 AM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,50 +8,7 @@ Generated: 10/30/2026, 1:46:36 AM
 
 ## Changed Files
 
-- app/(public)/celebrity/[slug]/loading.tsx
-- app/(public)/celebrity/[slug]/page.tsx
-- app/(public)/celebrity/loading.tsx
-- app/(public)/celebrity/page.tsx
-- app/(public)/creator/[slug]/loading.tsx
-- app/(public)/creator/[slug]/page.tsx
-- app/(public)/creator/loading.tsx
-- app/(public)/creator/page.tsx
-- app/(public)/models/[slug]/loading.tsx
-- app/(public)/models/[slug]/page.tsx
-- app/(public)/pornstar/loading.tsx
-- app/(public)/pornstar/page.tsx
-- app/api/admin/pornpics/import-channel/route.ts
-- app/api/admin/pornpics/import/route.ts
-- components/admin-categories.tsx
-- components/admin-images.tsx
-- components/admin-nav.tsx
-- components/admin-pornpics-import-page.tsx
-- components/admin-tags.tsx
-- components/bulk-uploader.tsx
-- components/celebrity-card.tsx
-- components/celebrity-grid.tsx
-- components/celebrity-management.tsx
-- components/celebrity-similar-nav.tsx
-- components/channel-profile-view.tsx
-- components/channels-directory-view.tsx
-- components/cloudinary-uploader.tsx
-- components/creator-card.tsx
-- components/creator-form.tsx
-- components/creator-grid.tsx
-- components/creator-management.tsx
-- components/creator-similar-nav.tsx
-- components/explore-app.tsx
-- components/image-skeleton.tsx
-- components/model-card.tsx
-- components/model-grid.tsx
-- components/model-management.tsx
-- components/model-similar-nav.tsx
-- components/profile-about-card.tsx
-- components/seo/faq-section.tsx
-- components/sidebar.tsx
-- components/user-management.tsx
-- lib/data/gallery-queries.ts
-- lib/data/public-gallery.ts
+_No changed files detected, or Git is unavailable._
 
 ## File Relationships
 
@@ -244,14 +201,14 @@ test/search-ranking.test.ts
 - app/(public)/categories/[slug]/page.tsx — route
 - app/(public)/categories/page.tsx — route
 - app/(public)/celebrities/page.tsx — route
-- app/(public)/celebrity/[slug]/page.tsx — route *(changed)*
-- app/(public)/celebrity/page.tsx — route *(changed)*
+- app/(public)/celebrity/[slug]/page.tsx — route
+- app/(public)/celebrity/page.tsx — route
 - app/(public)/channel/[slug]/page.tsx — route
 - app/(public)/channels/[slug]/page.tsx — route
 - app/(public)/channels/page.tsx — route
 - app/(public)/contact/page.tsx — route
-- app/(public)/creator/[slug]/page.tsx — route *(changed)*
-- app/(public)/creator/page.tsx — route *(changed)*
+- app/(public)/creator/[slug]/page.tsx — route
+- app/(public)/creator/page.tsx — route
 - app/(public)/creators/page.tsx — route
 - app/(public)/dmca/page.tsx — route
 - app/(public)/favorites/page.tsx — route
@@ -259,7 +216,7 @@ test/search-ranking.test.ts
 - app/(public)/login/page.tsx — route
 - app/(public)/page.tsx — route
 - app/(public)/photo/[id]/page.tsx — route
-- app/(public)/pornstar/page.tsx — route *(changed)*
+- app/(public)/pornstar/page.tsx — route
 - app/(public)/privacy/page.tsx — route
 - app/(public)/profile/page.tsx — route
 - app/(public)/register/page.tsx — route
@@ -291,8 +248,8 @@ test/search-ranking.test.ts
 - app/api/admin/creators/[id]/route.ts — api
 - app/api/admin/creators/route.ts — api
 - app/api/admin/indexnow/route.ts — api
-- app/api/admin/pornpics/import-channel/route.ts — api *(changed)*
-- app/api/admin/pornpics/import/route.ts — api *(changed)*
+- app/api/admin/pornpics/import-channel/route.ts — api
+- app/api/admin/pornpics/import/route.ts — api
 - app/api/admin/upload/route.ts — api
 - app/api/auth/login/route.ts — api
 - app/api/auth/logout/route.ts — api
@@ -314,90 +271,90 @@ test/search-ranking.test.ts
 - app/api/upload/route.ts — api
 - app/(public)/categories/[slug]/loading.tsx — component
 - app/(public)/categories/loading.tsx — component
-- app/(public)/celebrity/[slug]/loading.tsx — component *(changed)*
-- app/(public)/celebrity/loading.tsx — component *(changed)*
+- app/(public)/celebrity/[slug]/loading.tsx — component
+- app/(public)/celebrity/loading.tsx — component
 - app/(public)/channels/[slug]/loading.tsx — component
 - app/(public)/channels/loading.tsx — component
-- app/(public)/creator/[slug]/loading.tsx — component *(changed)*
-- app/(public)/creator/loading.tsx — component *(changed)*
+- app/(public)/creator/[slug]/loading.tsx — component
+- app/(public)/creator/loading.tsx — component
 - app/(public)/favorites/loading.tsx — component
 - app/(public)/loading.tsx — component
-- app/(public)/pornstar/loading.tsx — component *(changed)*
+- app/(public)/pornstar/loading.tsx — component
 - app/(public)/tags/[slug]/loading.tsx — component
 - app/(public)/tags/loading.tsx — component
 - app/not-found.tsx — component
 - components/add-celebrity-modal.tsx — component
 - components/add-creator-modal.tsx — component
 - components/add-model-modal.tsx — component
-- components/admin-categories.tsx — component *(changed)*
+- components/admin-categories.tsx — component
 - components/admin-iafd-sync-card.tsx — component
-- components/admin-images.tsx — component *(changed)*
-- components/admin-nav.tsx — component *(changed)*
-- components/admin-pornpics-import-page.tsx — component *(changed)*
+- components/admin-images.tsx — component
+- components/admin-nav.tsx — component
+- components/admin-pornpics-import-page.tsx — component
 - components/admin-pornstar-rank-sync-card.tsx — component
-- components/admin-tags.tsx — component *(changed)*
+- components/admin-tags.tsx — component
 - components/admin-upload-chart.tsx — component
 - components/age-gate.tsx — component
 - components/auth-form.tsx — component
 - components/back-to-top.tsx — component
-- components/bulk-uploader.tsx — component *(changed)*
-- components/celebrity-card.tsx — component *(changed)*
+- components/bulk-uploader.tsx — component
+- components/celebrity-card.tsx — component
 - components/celebrity-form.tsx — component
-- components/celebrity-grid.tsx — component *(changed)*
-- components/celebrity-management.tsx — component *(changed)*
+- components/celebrity-grid.tsx — component
+- components/celebrity-management.tsx — component
 - components/celebrity-selector.tsx — component
-- components/celebrity-similar-nav.tsx — component *(changed)*
-- components/channel-profile-view.tsx — component *(changed)*
-- components/channels-directory-view.tsx — component *(changed)*
-- components/cloudinary-uploader.tsx — component *(changed)*
+- components/celebrity-similar-nav.tsx — component
+- components/channel-profile-view.tsx — component
+- components/channels-directory-view.tsx — component
+- components/cloudinary-uploader.tsx — component
 - components/comments-panel.tsx — component
 - components/contact-form.tsx — component
-- components/creator-card.tsx — component *(changed)*
-- components/creator-form.tsx — component *(changed)*
-- components/creator-grid.tsx — component *(changed)*
-- components/creator-management.tsx — component *(changed)*
+- components/creator-card.tsx — component
+- components/creator-form.tsx — component
+- components/creator-grid.tsx — component
+- components/creator-management.tsx — component
 - components/creator-selector.tsx — component
-- components/creator-similar-nav.tsx — component *(changed)*
+- components/creator-similar-nav.tsx — component
 - components/dots-ring.tsx — component
-- components/explore-app.tsx — component *(changed)*
+- components/explore-app.tsx — component
 - components/favorite-count-badge.tsx — component
 - components/feedback-panel.tsx — component
 - components/footer.tsx — component
 - components/gallery-card.tsx — component
 - components/grid-size-selector.tsx — component
-- components/image-skeleton.tsx — component *(changed)*
+- components/image-skeleton.tsx — component
 - components/image-viewer-modal.tsx — component
 - components/legal/legal-page-shell.tsx — component
 - components/matrix-coming-soon.tsx — component
-- components/model-card.tsx — component *(changed)*
+- components/model-card.tsx — component
 - components/model-form.tsx — component
 - components/model-gallery.tsx — component
-- components/model-grid.tsx — component *(changed)*
-- components/model-management.tsx — component *(changed)*
+- components/model-grid.tsx — component
+- components/model-management.tsx — component
 - components/model-selector.tsx — component
-- components/model-similar-nav.tsx — component *(changed)*
+- components/model-similar-nav.tsx — component
 - components/offline-banner.tsx — component
 - components/offline-sync-indicator.tsx — component
 - components/photo-engagement-bar.tsx — component
 - components/photo-owner-edit-button.tsx — component
 - components/photo-share-button.tsx — component
 - components/pinch-zoom-image.tsx — component
-- components/profile-about-card.tsx — component *(changed)*
+- components/profile-about-card.tsx — component
 - components/profile-view.tsx — component
 - components/providers/offline-provider.tsx — component
 - components/providers/query-provider.tsx — component
 - components/seo/breadcrumbs.tsx — component
-- components/seo/faq-section.tsx — component *(changed)*
+- components/seo/faq-section.tsx — component
 - components/seo/indexnow-admin-card.tsx — component
 - components/seo/json-ld.tsx — component
-- components/sidebar.tsx — component *(changed)*
+- components/sidebar.tsx — component
 - components/sponsor-cta.tsx — component
 - components/tag-combobox.tsx — component
 - components/ui/button.tsx — component
 - components/ui/cld-image.tsx — component
 - components/user-edit-image-modal.tsx — component
 - components/user-icon.tsx — component
-- components/user-management.tsx — component *(changed)*
+- components/user-management.tsx — component
 - components/user-rank-badge.tsx — component
 - components/user-upload-modal.tsx — component
 - lib/services/iafd-service.ts — service
@@ -405,8 +362,8 @@ test/search-ranking.test.ts
 - lib/services/pornpics.ts — service
 - lib/services/search-personalization.ts — service
 - lib/services/search-ranking.ts — service
-- app/(public)/models/[slug]/loading.tsx — database *(changed)*
-- app/(public)/models/[slug]/page.tsx — database *(changed)*
+- app/(public)/models/[slug]/loading.tsx — database
+- app/(public)/models/[slug]/page.tsx — database
 - app/(public)/models/loading.tsx — database
 - app/(public)/models/page.tsx — database
 - app/admin/models/page.tsx — database
@@ -430,14 +387,14 @@ Total: 287 JS/TS files scanned.
 - app/(public)/categories/[slug]/page.tsx
 - app/(public)/categories/page.tsx
 - app/(public)/celebrities/page.tsx
-- app/(public)/celebrity/[slug]/page.tsx *(changed)*
-- app/(public)/celebrity/page.tsx *(changed)*
+- app/(public)/celebrity/[slug]/page.tsx
+- app/(public)/celebrity/page.tsx
 - app/(public)/channel/[slug]/page.tsx
 - app/(public)/channels/[slug]/page.tsx
 - app/(public)/channels/page.tsx
 - app/(public)/contact/page.tsx
-- app/(public)/creator/[slug]/page.tsx *(changed)*
-- app/(public)/creator/page.tsx *(changed)*
+- app/(public)/creator/[slug]/page.tsx
+- app/(public)/creator/page.tsx
 - app/(public)/creators/page.tsx
 - app/(public)/dmca/page.tsx
 - app/(public)/favorites/page.tsx
@@ -445,7 +402,7 @@ Total: 287 JS/TS files scanned.
 - app/(public)/login/page.tsx
 - app/(public)/page.tsx
 - app/(public)/photo/[id]/page.tsx
-- app/(public)/pornstar/page.tsx *(changed)*
+- app/(public)/pornstar/page.tsx
 - app/(public)/privacy/page.tsx
 - app/(public)/profile/page.tsx
 - app/(public)/register/page.tsx
@@ -480,8 +437,8 @@ Total: 287 JS/TS files scanned.
 - app/api/admin/creators/[id]/route.ts
 - app/api/admin/creators/route.ts
 - app/api/admin/indexnow/route.ts
-- app/api/admin/pornpics/import-channel/route.ts *(changed)*
-- app/api/admin/pornpics/import/route.ts *(changed)*
+- app/api/admin/pornpics/import-channel/route.ts
+- app/api/admin/pornpics/import/route.ts
 - app/api/admin/upload/route.ts
 - app/api/auth/login/route.ts
 - app/api/auth/logout/route.ts
@@ -506,90 +463,90 @@ Total: 287 JS/TS files scanned.
 
 - app/(public)/categories/[slug]/loading.tsx
 - app/(public)/categories/loading.tsx
-- app/(public)/celebrity/[slug]/loading.tsx *(changed)*
-- app/(public)/celebrity/loading.tsx *(changed)*
+- app/(public)/celebrity/[slug]/loading.tsx
+- app/(public)/celebrity/loading.tsx
 - app/(public)/channels/[slug]/loading.tsx
 - app/(public)/channels/loading.tsx
-- app/(public)/creator/[slug]/loading.tsx *(changed)*
-- app/(public)/creator/loading.tsx *(changed)*
+- app/(public)/creator/[slug]/loading.tsx
+- app/(public)/creator/loading.tsx
 - app/(public)/favorites/loading.tsx
 - app/(public)/loading.tsx
-- app/(public)/pornstar/loading.tsx *(changed)*
+- app/(public)/pornstar/loading.tsx
 - app/(public)/tags/[slug]/loading.tsx
 - app/(public)/tags/loading.tsx
 - app/not-found.tsx
 - components/add-celebrity-modal.tsx
 - components/add-creator-modal.tsx
 - components/add-model-modal.tsx
-- components/admin-categories.tsx *(changed)*
+- components/admin-categories.tsx
 - components/admin-iafd-sync-card.tsx
-- components/admin-images.tsx *(changed)*
-- components/admin-nav.tsx *(changed)*
-- components/admin-pornpics-import-page.tsx *(changed)*
+- components/admin-images.tsx
+- components/admin-nav.tsx
+- components/admin-pornpics-import-page.tsx
 - components/admin-pornstar-rank-sync-card.tsx
-- components/admin-tags.tsx *(changed)*
+- components/admin-tags.tsx
 - components/admin-upload-chart.tsx
 - components/age-gate.tsx
 - components/auth-form.tsx
 - components/back-to-top.tsx
-- components/bulk-uploader.tsx *(changed)*
-- components/celebrity-card.tsx *(changed)*
+- components/bulk-uploader.tsx
+- components/celebrity-card.tsx
 - components/celebrity-form.tsx
-- components/celebrity-grid.tsx *(changed)*
-- components/celebrity-management.tsx *(changed)*
+- components/celebrity-grid.tsx
+- components/celebrity-management.tsx
 - components/celebrity-selector.tsx
-- components/celebrity-similar-nav.tsx *(changed)*
-- components/channel-profile-view.tsx *(changed)*
-- components/channels-directory-view.tsx *(changed)*
-- components/cloudinary-uploader.tsx *(changed)*
+- components/celebrity-similar-nav.tsx
+- components/channel-profile-view.tsx
+- components/channels-directory-view.tsx
+- components/cloudinary-uploader.tsx
 - components/comments-panel.tsx
 - components/contact-form.tsx
-- components/creator-card.tsx *(changed)*
-- components/creator-form.tsx *(changed)*
-- components/creator-grid.tsx *(changed)*
-- components/creator-management.tsx *(changed)*
+- components/creator-card.tsx
+- components/creator-form.tsx
+- components/creator-grid.tsx
+- components/creator-management.tsx
 - components/creator-selector.tsx
-- components/creator-similar-nav.tsx *(changed)*
+- components/creator-similar-nav.tsx
 - components/dots-ring.tsx
-- components/explore-app.tsx *(changed)*
+- components/explore-app.tsx
 - components/favorite-count-badge.tsx
 - components/feedback-panel.tsx
 - components/footer.tsx
 - components/gallery-card.tsx
 - components/grid-size-selector.tsx
-- components/image-skeleton.tsx *(changed)*
+- components/image-skeleton.tsx
 - components/image-viewer-modal.tsx
 - components/legal/legal-page-shell.tsx
 - components/matrix-coming-soon.tsx
-- components/model-card.tsx *(changed)*
+- components/model-card.tsx
 - components/model-form.tsx
 - components/model-gallery.tsx
-- components/model-grid.tsx *(changed)*
-- components/model-management.tsx *(changed)*
+- components/model-grid.tsx
+- components/model-management.tsx
 - components/model-selector.tsx
-- components/model-similar-nav.tsx *(changed)*
+- components/model-similar-nav.tsx
 - components/offline-banner.tsx
 - components/offline-sync-indicator.tsx
 - components/photo-engagement-bar.tsx
 - components/photo-owner-edit-button.tsx
 - components/photo-share-button.tsx
 - components/pinch-zoom-image.tsx
-- components/profile-about-card.tsx *(changed)*
+- components/profile-about-card.tsx
 - components/profile-view.tsx
 - components/providers/offline-provider.tsx
 - components/providers/query-provider.tsx
 - components/seo/breadcrumbs.tsx
-- components/seo/faq-section.tsx *(changed)*
+- components/seo/faq-section.tsx
 - components/seo/indexnow-admin-card.tsx
 - components/seo/json-ld.tsx
-- components/sidebar.tsx *(changed)*
+- components/sidebar.tsx
 - components/sponsor-cta.tsx
 - components/tag-combobox.tsx
 - components/ui/button.tsx
 - components/ui/cld-image.tsx
 - components/user-edit-image-modal.tsx
 - components/user-icon.tsx
-- components/user-management.tsx *(changed)*
+- components/user-management.tsx
 - components/user-rank-badge.tsx
 - components/user-upload-modal.tsx
 
@@ -603,8 +560,8 @@ Total: 287 JS/TS files scanned.
 
 ### 🗄️ Database (12)
 
-- app/(public)/models/[slug]/loading.tsx *(changed)*
-- app/(public)/models/[slug]/page.tsx *(changed)*
+- app/(public)/models/[slug]/loading.tsx
+- app/(public)/models/[slug]/page.tsx
 - app/(public)/models/loading.tsx
 - app/(public)/models/page.tsx
 - app/admin/models/page.tsx
@@ -652,8 +609,8 @@ Total: 287 JS/TS files scanned.
 - lib/cloudinary.ts
 - lib/constants/admin-templates.ts
 - lib/data/avatar-styles.ts
-- lib/data/gallery-queries.ts *(changed)*
-- lib/data/public-gallery.ts *(changed)*
+- lib/data/gallery-queries.ts
+- lib/data/public-gallery.ts
 - lib/event-buffer.ts
 - lib/normalize.ts
 - lib/offline/actions.ts

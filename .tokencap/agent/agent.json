@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-29T20:16:37.908Z",
+  "generatedAt": "2026-10-29T20:32:28.401Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -48,7 +48,7 @@
       {
         "name": "Utilities",
         "size": 28,
-        "risk": "MEDIUM",
+        "risk": "LOW",
         "centralFile": "image-actions.ts"
       },
       {
@@ -66,7 +66,7 @@
       {
         "name": "Database",
         "size": 11,
-        "risk": "MEDIUM",
+        "risk": "LOW",
         "centralFile": "schema-invariants.yaml"
       },
       {
@@ -120,7 +120,7 @@
       {
         "name": "Components (explore-app)",
         "size": 3,
-        "risk": "MEDIUM",
+        "risk": "LOW",
         "centralFile": "explore-app.tsx"
       },
       {
@@ -259,68 +259,6 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
-      "cluster": "Database",
-      "level": "MEDIUM",
-      "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx"
-      ],
-      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/celebrity/[slug]",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/celebrity/[slug]/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/celebrity/[slug] contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/celebrity",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/celebrity/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/celebrity contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/creator/[slug]",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/creator/[slug]/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/creator/[slug] contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/creator",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/creator/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/creator contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Unclassified: app/(public)/pornstar",
-      "level": "MEDIUM",
-      "files": [
-        "app/(public)/pornstar/loading.tsx"
-      ],
-      "reason": "Unclassified: app/(public)/pornstar contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Components (explore-app)",
-      "level": "MEDIUM",
-      "files": [
-        "components/explore-app.tsx",
-        "lib/utils.ts",
-        "test/gallery-sort-randomization.test.ts"
-      ],
-      "reason": "Components (explore-app) contains 3 modules with elevated risk. Most-connected file: explore-app.tsx (1 importers)."
-    },
-    {
       "cluster": "Components (offline-provider)",
       "level": "MEDIUM",
       "files": [
@@ -330,18 +268,6 @@
         "components/ui/button.tsx"
       ],
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
-    },
-    {
-      "cluster": "Utilities",
-      "level": "MEDIUM",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/actions/user-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts"
-      ],
-      "reason": "Utilities contains 28 modules with elevated risk."
     },
     {
       "cluster": "Offline (db)",

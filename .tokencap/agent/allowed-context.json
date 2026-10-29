@@ -13,6 +13,9 @@
     "app/(public)/celebrities/page*",
     "app/(public)/celebrity/[slug]/page*",
     "app/(public)/celebrity/page*",
+    "app/(public)/channel/[slug]/page*",
+    "app/(public)/channels/[slug]/page*",
+    "app/(public)/channels/page*",
     "app/(public)/contact/page*",
     "app/(public)/creator/[slug]/page*",
     "app/(public)/creator/page*",
@@ -93,8 +96,22 @@
   "queries-keys": [
     "lib/queries/**"
   ],
+  "database": [
+    ".tokencap/constitution/schema-invariants*",
+    "components/**",
+    "lib/actions/model-actions*",
+    "scripts/test-tools/recommendation-sql-test*"
+  ],
+  "components-explore-app": [
+    "components/explore-app*",
+    "lib/utils*",
+    "test/gallery-sort-randomization.test*"
+  ],
   "components-offline-provider": [
     "components/**"
+  ],
+  "utilities": [
+    "lib/**"
   ],
   "offline-db": [
     "lib/offline/**"
@@ -109,19 +126,8 @@
     "scripts/sync-iafd-data*",
     "test/iafd-parsing.test*"
   ],
-  "database": [
-    ".tokencap/constitution/schema-invariants*",
-    "components/**",
-    "lib/actions/model-actions*",
-    "scripts/test-tools/recommendation-sql-test*"
-  ],
   "dashboard": [
     "components/admin-upload-chart*"
-  ],
-  "components-explore-app": [
-    "components/explore-app*",
-    "lib/utils*",
-    "test/gallery-sort-randomization.test*"
   ],
   "ui-cld-image": [
     "components/ui/cld-image*",
@@ -130,9 +136,6 @@
   "actions-auth-actions": [
     "lib/actions/auth-actions*",
     "test/auth-flow.test*"
-  ],
-  "utilities": [
-    "lib/**"
   ],
   "config": [
     "lib/constants/admin-templates*",

@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-10-29T20:16:45.376Z",
+  "generatedAt": "2026-10-29T20:32:30.737Z",
   "rules": [
     {
       "id": "CONST-API-001",
@@ -808,7 +808,7 @@
         ".tokencap/constitution/compliance-rules.md",
         ".tokencap/constitution/constitution.md",
         ".tokencap/constitution/constitution.yaml",
-        "app/(public)/leaderboard/page.tsx"
+        ".tokencap/snapshot.md"
       ],
       "relationships": [],
       "manual": false
@@ -830,7 +830,7 @@
         ".tokencap/constitution/compliance-rules.md",
         ".tokencap/constitution/constitution.md",
         ".tokencap/constitution/constitution.yaml",
-        "app/(public)/dmca/page.tsx"
+        ".tokencap/snapshot.md"
       ],
       "relationships": [],
       "manual": false
@@ -851,7 +851,8 @@
       "derivedFrom": [
         ".tokencap/constitution/compliance-rules.md",
         ".tokencap/constitution/constitution.md",
-        ".tokencap/constitution/constitution.yaml"
+        ".tokencap/constitution/constitution.yaml",
+        ".tokencap/snapshot.md"
       ],
       "relationships": [],
       "manual": false
@@ -873,7 +874,7 @@
         ".tokencap/constitution/compliance-rules.md",
         ".tokencap/constitution/constitution.md",
         ".tokencap/constitution/constitution.yaml",
-        "app/(public)/privacy/page.tsx"
+        ".tokencap/snapshot.md"
       ],
       "relationships": [],
       "manual": false
