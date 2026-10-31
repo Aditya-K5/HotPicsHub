@@ -8,7 +8,7 @@
  * - Built-in TLS session renegotiation support for Angie web server
  */
 
-import { ProxyAgent } from 'undici';
+import { ProxyAgent, fetch as undiciFetch } from 'undici';
 
 export interface PornpicsSearchItem {
   id: string;
@@ -165,6 +165,30 @@ export async function fetchPornpicsText(url: string, retries = 2): Promise<strin
   const timeoutId = setTimeout(() => controller.abort(), 12000);
 
   try {
+    // 1. Support ScraperAPI if configured (popular Cloudflare/Datacenter bypass)
+    if (process.env.SCRAPERAPI_KEY) {
+      const scraperUrl = `https://api.scraperapi.com?api_key=${encodeURIComponent(process.env.SCRAPERAPI_KEY)}&url=${encodeURIComponent(safeUrl)}&country_code=us`;
+      const res = await undiciFetch(scraperUrl, { signal: controller.signal as any });
+      clearTimeout(timeoutId);
+      if (res.ok) return await res.text();
+    }
+
+    // 2. Support ZenRows if configured
+    if (process.env.ZENROWS_API_KEY) {
+      const zenUrl = `https://api.zenrows.com/v1/?apikey=${encodeURIComponent(process.env.ZENROWS_API_KEY)}&url=${encodeURIComponent(safeUrl)}&antibot=true`;
+      const res = await undiciFetch(zenUrl, { signal: controller.signal as any });
+      clearTimeout(timeoutId);
+      if (res.ok) return await res.text();
+    }
+
+    // 3. Support ScrapingBee if configured
+    if (process.env.SCRAPINGBEE_API_KEY) {
+      const beeUrl = `https://app.scrapingbee.com/api/v1/?api_key=${encodeURIComponent(process.env.SCRAPINGBEE_API_KEY)}&url=${encodeURIComponent(safeUrl)}`;
+      const res = await undiciFetch(beeUrl, { signal: controller.signal as any });
+      clearTimeout(timeoutId);
+      if (res.ok) return await res.text();
+    }
+
     const fetchOptions: any = {
       method: 'GET',
       headers: {
@@ -182,7 +206,8 @@ export async function fetchPornpicsText(url: string, retries = 2): Promise<strin
       fetchOptions.dispatcher = dispatcher;
     }
 
-    let res = await fetch(safeUrl, fetchOptions);
+    // Use undiciFetch so proxy dispatcher works in Next.js Server Components
+    let res = await undiciFetch(safeUrl, fetchOptions);
 
     // Handle safe redirects within Pornpics domain only
     if (res.status >= 300 && res.status < 400) {
@@ -190,7 +215,7 @@ export async function fetchPornpicsText(url: string, retries = 2): Promise<strin
       if (location) {
         const nextUrl = new URL(location, safeUrl).toString();
         const safeNextUrl = validatePornpicsUrl(nextUrl);
-        res = await fetch(safeNextUrl, fetchOptions);
+        res = await undiciFetch(safeNextUrl, fetchOptions);
       }
     }
 
@@ -204,12 +229,13 @@ export async function fetchPornpicsText(url: string, retries = 2): Promise<strin
   } catch (err: any) {
     clearTimeout(timeoutId);
 
-    // Fallback: Use curl.exe if available to seamlessly handle Angie TLS session renegotiation
+    // Fallback: Use curl if available (cross-platform Linux/Windows)
     try {
       const { execFile } = await import('node:child_process');
+      const curlBin = process.platform === 'win32' ? 'curl.exe' : 'curl';
       const stdout = await new Promise<string>((resolve, reject) => {
         execFile(
-          'curl.exe',
+          curlBin,
           ['-s', '--compressed', '-H', 'Referer: https://www.pornpics.com/', safeUrl],
           { maxBuffer: 25 * 1024 * 1024, timeout: 15000 },
           (cErr, cOut) => {
@@ -229,7 +255,23 @@ export async function fetchPornpicsText(url: string, retries = 2): Promise<strin
       await new Promise((r) => setTimeout(r, 1000));
       return fetchPornpicsText(url, retries - 1);
     }
-    throw new Error(`Pornpics network request failed: ${err.message || String(err)}`);
+
+    const causeMsg = err?.cause ? ` (${err.cause.code || err.cause.message || err.cause})` : '';
+    const isCloudDatacenterError =
+      err?.message === 'fetch failed' ||
+      err?.code === 'ECONNRESET' ||
+      err?.code === 'ETIMEDOUT' ||
+      err?.cause?.code === 'UND_ERR_CONNECT_TIMEOUT' ||
+      err?.cause?.code === 'ECONNRESET' ||
+      err?.cause?.code === 'ETIMEDOUT';
+
+    if (isCloudDatacenterError && !dispatcher && !process.env.SCRAPERAPI_KEY) {
+      throw new Error(
+        `Pornpics blocked cloud connection (Datacenter IP block: ${err.message}${causeMsg}). Pornpics blocks direct AWS/Vercel server IPs. Fix: Add PORNPICS_PROXY or SCRAPERAPI_KEY in Vercel environment variables, or use the "Paste HTML Source" tab to import instantly without a proxy.`
+      );
+    }
+
+    throw new Error(`Pornpics network request failed: ${err.message || String(err)}${causeMsg}`);
   }
 }
 
@@ -296,28 +338,11 @@ export async function searchPornpics(
 /**
  * Scrapes a single Pornpics gallery page and extracts all high-res photos and metadata.
  */
-export async function getPornpicsGallery(galleryUrlOrSlug: string): Promise<PornpicsGallery> {
-  let targetUrl = galleryUrlOrSlug.trim();
-  if (!targetUrl.startsWith('http')) {
-    const cleanSlug = targetUrl.replace(/^\/+|\/+$/g, '');
-    targetUrl = `https://www.pornpics.com/galleries/${cleanSlug}/`;
-  } else {
-    targetUrl = validatePornpicsUrl(targetUrl);
-  }
-
-  const cacheKey = `gallery:${targetUrl}`;
-  const cached = memoryCache.get(cacheKey);
-  if (cached && cached.expiresAt > Date.now()) {
-    return cached.data;
-  }
-
-  if (inFlightRequests.has(cacheKey)) {
-    return inFlightRequests.get(cacheKey)!;
-  }
-
-  const fetchPromise = (async () => {
-    const html = await fetchPornpicsText(targetUrl);
-
+/**
+ * Pure HTML parser for any Pornpics gallery page.
+ * Completely immune to network blocks — parses HTML extracted by browser or proxy.
+ */
+export function parsePornpicsGalleryHtml(html: string, targetUrl = 'https://www.pornpics.com/'): PornpicsGallery {
   // 1. Gallery Title
   const titleMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
   const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, '').trim() : '';
@@ -420,20 +445,45 @@ export async function getPornpicsGallery(galleryUrlOrSlug: string): Promise<Porn
   const gidMatch = targetUrl.match(/-(\d+)\/?$/);
   const id = gidMatch ? gidMatch[1] : '';
 
-    const result: PornpicsGallery = {
-      id,
-      url: targetUrl,
-      title,
-      channel,
-      models,
-      categories,
-      tags,
-      stats,
-      imageCount: images.length,
-      images,
-    };
+  return {
+    id,
+    url: targetUrl,
+    title,
+    channel,
+    models,
+    categories,
+    tags,
+    stats,
+    imageCount: images.length,
+    images,
+  };
+}
 
-    // Cache for 10 minutes
+/**
+ * Scrapes a single Pornpics gallery page and extracts all high-res photos and metadata.
+ */
+export async function getPornpicsGallery(galleryUrlOrSlug: string): Promise<PornpicsGallery> {
+  let targetUrl = galleryUrlOrSlug.trim();
+  if (!targetUrl.startsWith('http')) {
+    const cleanSlug = targetUrl.replace(/^\/+|\/+$/g, '');
+    targetUrl = `https://www.pornpics.com/galleries/${cleanSlug}/`;
+  } else {
+    targetUrl = validatePornpicsUrl(targetUrl);
+  }
+
+  const cacheKey = `gallery:${targetUrl}`;
+  const cached = memoryCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
+
+  if (inFlightRequests.has(cacheKey)) {
+    return inFlightRequests.get(cacheKey)!;
+  }
+
+  const fetchPromise = (async () => {
+    const html = await fetchPornpicsText(targetUrl);
+    const result = parsePornpicsGalleryHtml(html, targetUrl);
     memoryCache.set(cacheKey, { data: result, expiresAt: Date.now() + 10 * 60 * 1000 });
     return result;
   })();

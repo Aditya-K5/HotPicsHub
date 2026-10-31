@@ -28,6 +28,9 @@ import {
   Users,
   ArrowLeft,
   Tag,
+  Code,
+  HelpCircle,
+  ShieldAlert,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav';
@@ -100,6 +103,9 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   const [urlPreviewLoading, setUrlPreviewLoading] = useState(false);
   const [selectedPhotoIds, setSelectedPhotoIds] = useState<Set<string>>(new Set());
   const [urlImporting, setUrlImporting] = useState(false);
+  const [directMode, setDirectMode] = useState<'url' | 'html'>('url');
+  const [pastedHtml, setPastedHtml] = useState('');
+  const [showProxyInfo, setShowProxyInfo] = useState(false);
 
   // --- SEARCH TAB STATE ---
   const [searchQuery, setSearchQuery] = useState('');
@@ -193,6 +199,50 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
     }
   };
 
+  const handleParsePastedHtml = async () => {
+    const raw = pastedHtml.trim();
+    if (!raw) {
+      toast.error('Please paste the gallery page HTML source first');
+      return;
+    }
+
+    setUrlPreviewLoading(true);
+    setUrlPreview(null);
+    setSelectedPhotoIds(new Set());
+
+    try {
+      const res = await fetch('/api/pornpics/gallery', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          html: raw,
+          url: directUrl.trim() || 'https://www.pornpics.com/',
+        }),
+      });
+
+      const data = await res.json();
+      if (!data.success || !data.gallery) {
+        throw new Error(data.error || 'Failed to parse gallery HTML source');
+      }
+
+      setUrlPreview(data.gallery);
+      if (data.gallery.url && !directUrl) {
+        setDirectUrl(data.gallery.url);
+      }
+      const defaultSelected = new Set<string>(
+        data.gallery.images.slice(0, 10).map((img: any) => String(img.id))
+      );
+      setSelectedPhotoIds(defaultSelected);
+      toast.success(
+        `Loaded "${data.gallery.title}" (${data.gallery.images.length} photos) from HTML!`
+      );
+    } catch (err: any) {
+      toast.error(err.message || 'Error parsing gallery HTML');
+    } finally {
+      setUrlPreviewLoading(false);
+    }
+  };
+
   const fetchDirectGallery = async (urlToFetch?: string) => {
     const target = urlToFetch || directUrl.trim();
     if (!target) return;
@@ -215,7 +265,11 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
 
       toast.success(`Loaded "${data.gallery.title}" (${data.gallery.images.length} photos)`);
     } catch (err: any) {
-      toast.error(err.message || 'Error loading gallery preview');
+      const msg = err.message || 'Error loading gallery preview';
+      toast.error(msg);
+      if (msg.includes('blocked') || msg.includes('Datacenter') || msg.includes('fetch failed')) {
+        setShowProxyInfo(true);
+      }
     } finally {
       setUrlPreviewLoading(false);
     }
@@ -290,6 +344,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           galleryUrl: urlPreview.url,
+          galleryData: urlPreview,
           selectedPhotoIds: Array.from(selectedPhotoIds),
           categoryId: selectedCategoryId || undefined,
           modelId: selectedModelId || undefined,
@@ -346,7 +401,11 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
         toast.success(`Loaded ${results.length} galleries for "${query}"`);
       }
     } catch (err: any) {
-      toast.error(err.message || 'Failed to search Pornpics');
+      const msg = err.message || 'Failed to search Pornpics';
+      toast.error(msg);
+      if (msg.includes('blocked') || msg.includes('Datacenter') || msg.includes('fetch failed')) {
+        setShowProxyInfo(true);
+      }
     } finally {
       setSearchLoading(false);
     }
@@ -476,6 +535,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           galleryUrl: selectedGallery.url,
+          galleryData: selectedGallery,
           selectedPhotoIds: Array.from(searchSelectedPhotoIds),
           uploadToCloudinary,
         }),
@@ -536,7 +596,17 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
             </div>
 
             {/* Mode Tabs */}
-            <div className="flex rounded-xl bg-muted/60 p-1 border border-border/40 text-xs self-start md:self-auto">
+            <div className="flex items-center gap-2 self-start md:self-auto">
+              <button
+                type="button"
+                onClick={() => setShowProxyInfo((prev) => !prev)}
+                className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border/60 bg-card text-xs font-medium text-muted-foreground hover:text-foreground hover:border-pink-500/40 transition shadow-sm"
+                title="Proxy & Deployment Troubleshooting"
+              >
+                <ShieldAlert className="size-3.5 text-amber-400" />
+                <span>Cloud Proxy Info</span>
+              </button>
+              <div className="flex rounded-xl bg-muted/60 p-1 border border-border/40 text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('url')}
@@ -562,40 +632,162 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                 Search & Browse
               </button>
             </div>
+            </div>
           </div>
+
+          {/* Cloud Hosting / Proxy Notice Banner */}
+          {showProxyInfo && (
+            <div className="mb-6 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-amber-200 shadow-md animate-in fade-in duration-200">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <div className="rounded-xl bg-amber-500/20 p-2 text-amber-400 mt-0.5 shrink-0 border border-amber-500/30">
+                    <ShieldAlert className="size-5" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <h4 className="text-sm font-semibold text-amber-300">
+                      Cloud Datacenter Block Detected (Vercel &amp; AWS IP Restrictions)
+                    </h4>
+                    <p className="text-xs text-amber-200/90 leading-relaxed max-w-3xl">
+                      Target adult networks like Pornpics frequently drop direct inbound connections from major cloud provider datacenters (like Vercel &amp; AWS), which causes Node.js <em>&quot;fetch failed&quot;</em> errors on your deployed production site.
+                    </p>
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveTab('url');
+                          setDirectMode('html');
+                          setShowProxyInfo(false);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold shadow-sm transition"
+                      >
+                        <Code className="size-3.5" />
+                        Use Paste HTML Source (Instant &amp; 100% Free)
+                      </button>
+                      <div className="text-xs text-amber-300/80 font-mono">
+                        Or set <code className="bg-black/40 px-1.5 py-0.5 rounded text-amber-200 font-bold">PORNPICS_PROXY</code> or <code className="bg-black/40 px-1.5 py-0.5 rounded text-amber-200 font-bold">SCRAPERAPI_KEY</code> in Vercel Environment Variables
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowProxyInfo(false)}
+                  className="rounded-lg p-1.5 text-amber-400 hover:bg-amber-500/20 hover:text-amber-200 transition shrink-0"
+                  aria-label="Dismiss notice"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* ================= TAB 1: PASTE LINK & CHOOSE PHOTOS ================= */}
           {activeTab === 'url' && (
             <div className="space-y-6">
               {/* Input Card */}
-              <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-                <label className="text-sm font-semibold text-foreground block mb-2">
-                  Pornpics Gallery Link
-                </label>
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <div className="relative flex-1">
-                    <input
-                      type="text"
-                      value={directUrl}
-                      onChange={(e) => handleUrlChange(e.target.value)}
-                      placeholder="Paste gallery URL (e.g. https://www.pornpics.com/galleries/...)"
-                      className="w-full h-11 px-4 rounded-xl border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                    />
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
+                  <div className="flex items-center gap-1.5 bg-muted/60 p-1 rounded-xl border border-border/40">
+                    <button
+                      type="button"
+                      onClick={() => setDirectMode('url')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                        directMode === 'url'
+                          ? 'bg-background text-foreground shadow-sm font-semibold'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      Paste Gallery URL
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDirectMode('html')}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                        directMode === 'html'
+                          ? 'bg-pink-600 text-white shadow-sm font-semibold'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      <Code className="size-3.5" />
+                      Paste HTML Source
+                      <span className="bg-emerald-500/20 text-emerald-400 text-[10px] px-1.5 py-0.5 rounded font-mono font-medium">
+                        100% Free / No Proxy
+                      </span>
+                    </button>
                   </div>
-                  <Button
-                    type="button"
-                    onClick={() => fetchDirectGallery()}
-                    disabled={urlPreviewLoading || !directUrl.trim()}
-                    className="h-11 px-5 bg-pink-600 hover:bg-pink-700 text-white font-medium shrink-0"
-                  >
-                    {urlPreviewLoading ? (
-                      <Loader2 className="size-4 animate-spin mr-1.5" />
-                    ) : (
-                      <Search className="size-4 mr-1.5" />
-                    )}
-                    Inspect Photos
-                  </Button>
+
+                  <span className="text-xs text-muted-foreground hidden md:inline">
+                    {directMode === 'url' ? 'Direct URL scraper mode' : 'Bypasses Cloudflare & datacenter IP blocks completely'}
+                  </span>
                 </div>
+
+                {directMode === 'url' ? (
+                  <div>
+                    <label className="text-sm font-semibold text-foreground block mb-2">
+                      Pornpics Gallery Link
+                    </label>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <div className="relative flex-1">
+                        <input
+                          type="text"
+                          value={directUrl}
+                          onChange={(e) => handleUrlChange(e.target.value)}
+                          placeholder="Paste gallery URL (e.g. https://www.pornpics.com/galleries/...)"
+                          className="w-full h-11 px-4 rounded-xl border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                        />
+                      </div>
+                      <Button
+                        type="button"
+                        onClick={() => fetchDirectGallery()}
+                        disabled={urlPreviewLoading || !directUrl.trim()}
+                        className="h-11 px-5 bg-pink-600 hover:bg-pink-700 text-white font-medium shrink-0"
+                      >
+                        {urlPreviewLoading ? (
+                          <Loader2 className="size-4 animate-spin mr-1.5" />
+                        ) : (
+                          <Search className="size-4 mr-1.5" />
+                        )}
+                        Inspect Photos
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                      <label className="text-sm font-semibold text-foreground">
+                        Gallery Page HTML Source
+                      </label>
+                      <span className="text-xs text-muted-foreground">
+                        In your browser: Open gallery &rarr; Press <kbd className="px-1.5 py-0.5 rounded bg-muted font-mono text-[11px] border border-border">Ctrl+U</kbd> &rarr; Copy All (<kbd className="px-1.5 py-0.5 rounded bg-muted font-mono text-[11px] border border-border">Ctrl+A</kbd>, <kbd className="px-1.5 py-0.5 rounded bg-muted font-mono text-[11px] border border-border">Ctrl+C</kbd>) &rarr; Paste here
+                      </span>
+                    </div>
+                    <textarea
+                      value={pastedHtml}
+                      onChange={(e) => setPastedHtml(e.target.value)}
+                      placeholder="Paste raw Pornpics gallery page source HTML here..."
+                      rows={6}
+                      className="w-full p-3 rounded-xl border border-input bg-background text-xs font-mono text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-y"
+                    />
+                    <div className="mt-3 flex items-center justify-between">
+                      <p className="text-xs text-muted-foreground">
+                        Extracts all 1280px images, models, categories &amp; tags with zero network blocks.
+                      </p>
+                      <Button
+                        type="button"
+                        onClick={handleParsePastedHtml}
+                        disabled={urlPreviewLoading || !pastedHtml.trim()}
+                        className="h-10 px-5 bg-pink-600 hover:bg-pink-700 text-white font-medium text-xs rounded-xl shadow-md"
+                      >
+                        {urlPreviewLoading ? (
+                          <Loader2 className="size-3.5 animate-spin mr-1.5" />
+                        ) : (
+                          <Check className="size-3.5 mr-1.5" />
+                        )}
+                        Parse &amp; Inspect Photos
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Photo Selector & Gallery Inspector */}

@@ -2,7 +2,13 @@ import { NextResponse } from 'next/server';
 import { getAdminUser } from '@/lib/admin-guard';
 import { createAdminClient } from '@/lib/supabase/server';
 import { cloudinary } from '@/lib/cloudinary';
-import { getPornpicsGallery, downloadPornpicsImage, PornpicsGalleryImage } from '@/lib/services/pornpics';
+import {
+  getPornpicsGallery,
+  parsePornpicsGalleryHtml,
+  downloadPornpicsImage,
+  PornpicsGallery,
+  PornpicsGalleryImage,
+} from '@/lib/services/pornpics';
 import { invalidateAfterImageChange, invalidateAfterModelChange } from '@/lib/cache/invalidate';
 
 export const dynamic = 'force-dynamic';
@@ -37,6 +43,8 @@ export async function POST(request: Request) {
     const body = await request.json();
     const {
       galleryUrl,
+      galleryData,
+      rawHtml,
       categoryId,
       modelId,
       maxPhotos = 10,
@@ -63,12 +71,22 @@ export async function POST(request: Request) {
       }
     }
 
-    if (!galleryUrl || typeof galleryUrl !== 'string') {
-      return NextResponse.json({ error: 'galleryUrl is required' }, { status: 400 });
+    // 1. Resolve gallery details (from client galleryData, rawHtml, or remote URL)
+    let gallery: PornpicsGallery;
+    if (galleryData && Array.isArray(galleryData.images) && galleryData.images.length > 0) {
+      gallery = galleryData;
+    } else if (rawHtml && typeof rawHtml === 'string' && rawHtml.trim()) {
+      gallery = parsePornpicsGalleryHtml(rawHtml, galleryUrl || 'https://www.pornpics.com/');
+    } else {
+      if (!galleryUrl || typeof galleryUrl !== 'string') {
+        return NextResponse.json(
+          { error: 'galleryUrl, galleryData, or rawHtml is required' },
+          { status: 400 }
+        );
+      }
+      gallery = await getPornpicsGallery(galleryUrl);
     }
 
-    // 1. Fetch gallery details
-    const gallery = await getPornpicsGallery(galleryUrl);
     if (!gallery || !gallery.images || gallery.images.length === 0) {
       return NextResponse.json({ error: 'No photos found in the specified gallery' }, { status: 404 });
     }
