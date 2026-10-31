@@ -2,7 +2,7 @@
 
 > TokenCap Constitution Engine
 
-## 🔴 CONST-FLOW-001 — CRITICAL
+## 🔴 CONST-FLOW-88E4F2 — CRITICAL
 
 **Authentication Flow is repository-critical and must remain intact end-to-end.**
 
@@ -12,7 +12,7 @@
 
 *Files:* `app/(public)/login/page.tsx`, `app/api/auth/login/route.ts`, `app/api/auth/logout/route.ts`, `app/api/auth/register/route.ts`, `app/auth/callback/route.ts`
 
-## 🔴 CONST-FLOW-002 — CRITICAL
+## 🔴 CONST-FLOW-FEB65F — CRITICAL
 
 **User Registration Flow must remain functional. New users must be able to create accounts.**
 

@@ -18,11 +18,11 @@
 
 ---
 
-## Rules (54 total)
+## Rules (53 total)
 
 ### Schema (3)
 
-#### 🔒 CONST-SCHEMA-003
+#### 🔒 CONST-SCHEMA-39FE4B
 
 **public(image_id, tag_id) primary key must not change type or be removed.**
 
@@ -40,7 +40,7 @@
 
 **Derived from:** `scripts/migrations/supabase-schema.sql`
 
-#### 🟠 CONST-SCHEMA-001
+#### 🟠 CONST-SCHEMA-CDF268
 
 **UNIQUE constraint on (user_id, image_id) must not be removed without data audit.**
 
@@ -58,7 +58,7 @@
 
 **Derived from:** `scripts/migrations/likes-dislikes-views-migration.sql`
 
-#### 🟠 CONST-SCHEMA-002
+#### 🟠 CONST-SCHEMA-F16F01
 
 **UNIQUE constraint on (user_id, event_key) must not be removed without data audit.**
 
@@ -78,7 +78,7 @@
 
 ### Security (5)
 
-#### 🔴 CONST-SEC-001
+#### 🔴 CONST-SEC-E58E40
 
 **Encryption implementation must remain algorithm-compatible.**
 
@@ -96,7 +96,7 @@
 
 **Derived from:** `.agents/skills/hallmark/scripts/sloplint.mjs`
 
-#### 🔴 CONST-SEC-002
+#### 🔴 CONST-SEC-C1EDC7
 
 **Environment secrets must never be hardcoded in source files.**
 
@@ -114,7 +114,7 @@
 
 **Derived from:** `.agents/skills/hallmark/scripts/capture.mjs`, `.agents/skills/hallmark/scripts/imagegen.mjs`, `.agents/skills/hallmark/scripts/picture.mjs`, `.agents/skills/hallmark/scripts/sloplint-render.mjs`
 
-#### 🔴 CONST-SEC-005
+#### 🔴 CONST-SEC-A2EA57
 
 **Environment variable files (.env) must never be committed to version control.**
 
@@ -132,7 +132,7 @@
 
 **Derived from:** `.env.local`
 
-#### 🟠 CONST-SEC-003
+#### 🟠 CONST-SEC-4B0E09
 
 **Security middleware (helmet, CORS, CSRF) must remain enabled.**
 
@@ -150,7 +150,7 @@
 
 **Derived from:** `lib/auth-security.ts`
 
-#### 🟠 CONST-SEC-004
+#### 🟠 CONST-SEC-248EB8
 
 **Rate limiting must not be removed from public endpoints.**
 
@@ -168,9 +168,9 @@
 
 **Derived from:** `app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`, `app/api/contact/route.ts`, `app/api/feedback/route.ts`
 
-### Compliance (5)
+### Compliance (4)
 
-#### 🔴 CONST-COMP-001
+#### 🔴 CONST-COMP-1A246E
 
 **Payment processing (PCI-DSS) — all Stripe/payment code requires compliance review.**
 
@@ -188,7 +188,7 @@
 
 **Derived from:** `.agents/skills/hallmark/references/brand-truth.md`, `.agents/skills/hallmark/references/flow.md`, `.agents/skills/hallmark/references/gates.md`, `.agents/skills/hallmark/references/imagery.md`
 
-#### 🔴 CONST-COMP-002
+#### 🔴 CONST-COMP-9F837A
 
 **GDPR compliance — personal data handling must preserve user rights (consent, erasure, portability).**
 
@@ -204,9 +204,9 @@
 
 **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
 
-**Derived from:** `.agents/skills/hallmark/references/redesign.md`, `.agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md`, `.agents/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md`, `.tokencap/constitution/compliance-rules.md`
+**Derived from:** `.agents/skills/hallmark/references/redesign.md`, `.agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md`, `.agents/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md`, `PRD.md`
 
-#### 🔴 CONST-COMP-003
+#### 🔴 CONST-COMP-B625B2
 
 **HIPAA compliance — protected health information (PHI) handling must remain compliant.**
 
@@ -224,25 +224,7 @@
 
 **Derived from:** `.agents/skills/hallmark/references/themes/dose.md`
 
-#### 🔴 CONST-COMP-004
-
-**Audit logging must always be written and never removed.**
-
-| Field | Value |
-|---|---|
-| Severity | `CRITICAL` |
-| Category | Compliance |
-| Source | heuristic |
-| Confidence | █████████░ 85% |
-| Manual | No |
-
-**Why:** Audit logs provide the immutable record required for compliance, forensic investigation, and regulatory review.
-
-**What breaks:** Compliance audit failures. Inability to investigate security incidents. Regulatory violations.
-
-**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`
-
-#### 🟠 CONST-COMP-005
+#### 🟠 CONST-COMP-31B2CF
 
 **SOC 2 — security event logging and access controls must remain intact.**
 
@@ -258,11 +240,11 @@
 
 **What breaks:** SOC 2 audit failure. Enterprise customer contracts voided.
 
-**Derived from:** `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/privacy/page.tsx`
+**Derived from:** `app/(public)/privacy/page.tsx`
 
 ### CriticalFlow (2)
 
-#### 🔴 CONST-FLOW-001
+#### 🔴 CONST-FLOW-88E4F2
 
 **Authentication Flow is repository-critical and must remain intact end-to-end.**
 
@@ -280,9 +262,9 @@
 
 **Derived from:** `app/(public)/login/page.tsx`, `app/api/auth/login/route.ts`, `app/api/auth/logout/route.ts`, `app/api/auth/register/route.ts`, `app/auth/callback/route.ts`
 
-**Relationships:** dependsOn:CONST-SEC-001, dependsOn:CONST-SEC-002, dependsOn:CONST-SEC-005, dependsOn:CONST-API-014, dependsOn:CONST-API-015
+**Relationships:** dependsOn:CONST-SEC-E58E40, dependsOn:CONST-SEC-C1EDC7, dependsOn:CONST-SEC-A2EA57, dependsOn:CONST-API-D69E37, dependsOn:CONST-API-27F992
 
-#### 🔴 CONST-FLOW-002
+#### 🔴 CONST-FLOW-FEB65F
 
 **User Registration Flow must remain functional. New users must be able to create accounts.**
 
@@ -300,29 +282,11 @@
 
 **Derived from:** `app/(public)/register/page.tsx`, `app/api/auth/register/route.ts`
 
-**Relationships:** dependsOn:CONST-SEC-001, dependsOn:CONST-SEC-002, dependsOn:CONST-SEC-005
+**Relationships:** dependsOn:CONST-SEC-E58E40, dependsOn:CONST-SEC-C1EDC7, dependsOn:CONST-SEC-A2EA57
 
 ### API (34)
 
-#### 🟠 CONST-API-001
-
-**/api/admin/celebrities public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/admin/celebrities/route.ts`
-
-#### 🟠 CONST-API-002
+#### 🟠 CONST-API-82D879
 
 **/api/admin/celebrities/[id] public response structure must remain backward compatible.**
 
@@ -340,9 +304,9 @@
 
 **Derived from:** `app/api/admin/celebrities/[id]/route.ts`
 
-#### 🟠 CONST-API-003
+#### 🟠 CONST-API-92890C
 
-**/api/admin/creators public response structure must remain backward compatible.**
+**/api/admin/celebrities public response structure must remain backward compatible.**
 
 | Field | Value |
 |---|---|
@@ -356,9 +320,9 @@
 
 **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
-**Derived from:** `app/api/admin/creators/route.ts`
+**Derived from:** `app/api/admin/celebrities/route.ts`
 
-#### 🟠 CONST-API-004
+#### 🟠 CONST-API-D65239
 
 **/api/admin/creators/[id] public response structure must remain backward compatible.**
 
@@ -376,7 +340,25 @@
 
 **Derived from:** `app/api/admin/creators/[id]/route.ts`
 
-#### 🟠 CONST-API-005
+#### 🟠 CONST-API-9F9C9C
+
+**/api/admin/creators public response structure must remain backward compatible.**
+
+| Field | Value |
+|---|---|
+| Severity | `HIGH` |
+| Category | API |
+| Source | nextjs |
+| Confidence | ███████░░░ 72% |
+| Manual | No |
+
+**Why:** Public API endpoints form the contract between this service and its consumers.
+
+**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+**Derived from:** `app/api/admin/creators/route.ts`
+
+#### 🟠 CONST-API-E52837
 
 **/api/admin/indexnow public response structure must remain backward compatible.**
 
@@ -394,79 +376,7 @@
 
 **Derived from:** `app/api/admin/indexnow/route.ts`
 
-#### 🟠 CONST-API-006
-
-**/api/admin/models/iafd public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/admin/models/iafd/route.ts`
-
-#### 🟠 CONST-API-007
-
-**/api/admin/models/iafd/sync-all public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/admin/models/iafd/sync-all/route.ts`
-
-#### 🟠 CONST-API-008
-
-**/api/admin/models public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/admin/models/route.ts`
-
-#### 🟠 CONST-API-009
-
-**/api/admin/models/sync-ranks public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/admin/models/sync-ranks/route.ts`
-
-#### 🟠 CONST-API-010
+#### 🟠 CONST-API-34FA4A
 
 **/api/admin/models/[id] public response structure must remain backward compatible.**
 
@@ -484,9 +394,9 @@
 
 **Derived from:** `app/api/admin/models/[id]/route.ts`
 
-#### 🟠 CONST-API-011
+#### 🟠 CONST-API-CB250F
 
-**/api/admin/pornpics/import public response structure must remain backward compatible.**
+**/api/admin/models/iafd public response structure must remain backward compatible.**
 
 | Field | Value |
 |---|---|
@@ -500,9 +410,63 @@
 
 **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
-**Derived from:** `app/api/admin/pornpics/import/route.ts`
+**Derived from:** `app/api/admin/models/iafd/route.ts`
 
-#### 🟠 CONST-API-012
+#### 🟠 CONST-API-842EB8
+
+**/api/admin/models/iafd/sync-all public response structure must remain backward compatible.**
+
+| Field | Value |
+|---|---|
+| Severity | `HIGH` |
+| Category | API |
+| Source | nextjs |
+| Confidence | ███████░░░ 72% |
+| Manual | No |
+
+**Why:** Public API endpoints form the contract between this service and its consumers.
+
+**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+**Derived from:** `app/api/admin/models/iafd/sync-all/route.ts`
+
+#### 🟠 CONST-API-7A6D9B
+
+**/api/admin/models public response structure must remain backward compatible.**
+
+| Field | Value |
+|---|---|
+| Severity | `HIGH` |
+| Category | API |
+| Source | nextjs |
+| Confidence | ███████░░░ 72% |
+| Manual | No |
+
+**Why:** Public API endpoints form the contract between this service and its consumers.
+
+**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+**Derived from:** `app/api/admin/models/route.ts`
+
+#### 🟠 CONST-API-D32C47
+
+**/api/admin/models/sync-ranks public response structure must remain backward compatible.**
+
+| Field | Value |
+|---|---|
+| Severity | `HIGH` |
+| Category | API |
+| Source | nextjs |
+| Confidence | ███████░░░ 72% |
+| Manual | No |
+
+**Why:** Public API endpoints form the contract between this service and its consumers.
+
+**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+**Derived from:** `app/api/admin/models/sync-ranks/route.ts`
+
+#### 🟠 CONST-API-40837A
 
 **/api/admin/pornpics/import-channel public response structure must remain backward compatible.**
 
@@ -520,7 +484,25 @@
 
 **Derived from:** `app/api/admin/pornpics/import-channel/route.ts`
 
-#### 🟠 CONST-API-013
+#### 🟠 CONST-API-5FFAE5
+
+**/api/admin/pornpics/import public response structure must remain backward compatible.**
+
+| Field | Value |
+|---|---|
+| Severity | `HIGH` |
+| Category | API |
+| Source | nextjs |
+| Confidence | ███████░░░ 72% |
+| Manual | No |
+
+**Why:** Public API endpoints form the contract between this service and its consumers.
+
+**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+**Derived from:** `app/api/admin/pornpics/import/route.ts`
+
+#### 🟠 CONST-API-72A9F6
 
 **/api/admin/upload public response structure must remain backward compatible.**
 
@@ -538,7 +520,7 @@
 
 **Derived from:** `app/api/admin/upload/route.ts`
 
-#### 🟠 CONST-API-014
+#### 🟠 CONST-API-D69E37
 
 **/api/auth/login public response structure must remain backward compatible.**
 
@@ -556,7 +538,7 @@
 
 **Derived from:** `app/api/auth/login/route.ts`
 
-#### 🟠 CONST-API-015
+#### 🟠 CONST-API-27F992
 
 **/api/auth/logout public response structure must remain backward compatible.**
 
@@ -574,7 +556,7 @@
 
 **Derived from:** `app/api/auth/logout/route.ts`
 
-#### 🟠 CONST-API-016
+#### 🟠 CONST-API-C44153
 
 **/api/auth/register public response structure must remain backward compatible.**
 
@@ -592,7 +574,7 @@
 
 **Derived from:** `app/api/auth/register/route.ts`
 
-#### 🟠 CONST-API-017
+#### 🟠 CONST-API-BEC661
 
 **/api/contact public response structure must remain backward compatible.**
 
@@ -610,7 +592,7 @@
 
 **Derived from:** `app/api/contact/route.ts`
 
-#### 🟠 CONST-API-018
+#### 🟠 CONST-API-FAF5CA
 
 **/api/cron/sync-pornhub-ranks public response structure must remain backward compatible.**
 
@@ -628,7 +610,7 @@
 
 **Derived from:** `app/api/cron/sync-pornhub-ranks/route.ts`
 
-#### 🟠 CONST-API-019
+#### 🟠 CONST-API-B31A73
 
 **/api/events public response structure must remain backward compatible.**
 
@@ -646,7 +628,7 @@
 
 **Derived from:** `app/api/events/route.ts`
 
-#### 🟠 CONST-API-020
+#### 🟠 CONST-API-A629D8
 
 **/api/feedback public response structure must remain backward compatible.**
 
@@ -664,7 +646,7 @@
 
 **Derived from:** `app/api/feedback/route.ts`
 
-#### 🟠 CONST-API-021
+#### 🟠 CONST-API-C6D48A
 
 **/api/health public response structure must remain backward compatible.**
 
@@ -682,7 +664,7 @@
 
 **Derived from:** `app/api/health/route.ts`
 
-#### 🟠 CONST-API-022
+#### 🟠 CONST-API-178CE4
 
 **/api/images/related public response structure must remain backward compatible.**
 
@@ -700,7 +682,7 @@
 
 **Derived from:** `app/api/images/related/route.ts`
 
-#### 🟠 CONST-API-023
+#### 🟠 CONST-API-9E788A
 
 **/api/images public response structure must remain backward compatible.**
 
@@ -718,25 +700,7 @@
 
 **Derived from:** `app/api/images/route.ts`
 
-#### 🟠 CONST-API-024
-
-**/api/models public response structure must remain backward compatible.**
-
-| Field | Value |
-|---|---|
-| Severity | `HIGH` |
-| Category | API |
-| Source | nextjs |
-| Confidence | ███████░░░ 72% |
-| Manual | No |
-
-**Why:** Public API endpoints form the contract between this service and its consumers.
-
-**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-**Derived from:** `app/api/models/route.ts`
-
-#### 🟠 CONST-API-025
+#### 🟠 CONST-API-7232A5
 
 **/api/models/[slug] public response structure must remain backward compatible.**
 
@@ -754,7 +718,25 @@
 
 **Derived from:** `app/api/models/[slug]/route.ts`
 
-#### 🟠 CONST-API-026
+#### 🟠 CONST-API-E7D262
+
+**/api/models public response structure must remain backward compatible.**
+
+| Field | Value |
+|---|---|
+| Severity | `HIGH` |
+| Category | API |
+| Source | nextjs |
+| Confidence | ███████░░░ 72% |
+| Manual | No |
+
+**Why:** Public API endpoints form the contract between this service and its consumers.
+
+**What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+**Derived from:** `app/api/models/route.ts`
+
+#### 🟠 CONST-API-584B17
 
 **/api/pornpics/gallery public response structure must remain backward compatible.**
 
@@ -772,7 +754,7 @@
 
 **Derived from:** `app/api/pornpics/gallery/route.ts`
 
-#### 🟠 CONST-API-027
+#### 🟠 CONST-API-1112B7
 
 **/api/pornpics/image-proxy public response structure must remain backward compatible.**
 
@@ -790,7 +772,7 @@
 
 **Derived from:** `app/api/pornpics/image-proxy/route.ts`
 
-#### 🟠 CONST-API-028
+#### 🟠 CONST-API-5558E9
 
 **/api/pornpics/pornstar public response structure must remain backward compatible.**
 
@@ -808,7 +790,7 @@
 
 **Derived from:** `app/api/pornpics/pornstar/route.ts`
 
-#### 🟠 CONST-API-029
+#### 🟠 CONST-API-E7CFC3
 
 **/api/pornpics/pornstars public response structure must remain backward compatible.**
 
@@ -826,7 +808,7 @@
 
 **Derived from:** `app/api/pornpics/pornstars/route.ts`
 
-#### 🟠 CONST-API-030
+#### 🟠 CONST-API-C4607E
 
 **/api/pornpics public response structure must remain backward compatible.**
 
@@ -844,7 +826,7 @@
 
 **Derived from:** `app/api/pornpics/route.ts`
 
-#### 🟠 CONST-API-031
+#### 🟠 CONST-API-38620B
 
 **/api/pornpics/search public response structure must remain backward compatible.**
 
@@ -862,7 +844,7 @@
 
 **Derived from:** `app/api/pornpics/search/route.ts`
 
-#### 🟠 CONST-API-032
+#### 🟠 CONST-API-FA8814
 
 **/api/recommendations public response structure must remain backward compatible.**
 
@@ -880,7 +862,7 @@
 
 **Derived from:** `app/api/recommendations/route.ts`
 
-#### 🟠 CONST-API-033
+#### 🟠 CONST-API-076232
 
 **/api/search/suggestions public response structure must remain backward compatible.**
 
@@ -898,7 +880,7 @@
 
 **Derived from:** `app/api/search/suggestions/route.ts`
 
-#### 🟠 CONST-API-034
+#### 🟠 CONST-API-14A5A6
 
 **/api/upload public response structure must remain backward compatible.**
 
@@ -918,7 +900,7 @@
 
 ### Architecture (5)
 
-#### 🟠 CONST-ARCH-001
+#### 🟠 CONST-ARCH-BD3B55
 
 **Services cannot import UI components.**
 
@@ -934,7 +916,7 @@
 
 **What breaks:** Server-side services gain browser-only dependencies. Unit tests for services fail. SSR breaks.
 
-#### 🟠 CONST-ARCH-002
+#### 🟠 CONST-ARCH-C8FC0E
 
 **Controllers cannot access the database directly.**
 
@@ -950,7 +932,7 @@
 
 **What breaks:** Business logic leaks into controllers. Database coupling makes refactoring expensive.
 
-#### 🟠 CONST-ARCH-003
+#### 🟠 CONST-ARCH-AB5D67
 
 **Route handlers cannot access the database directly.**
 
@@ -966,7 +948,7 @@
 
 **What breaks:** Business logic scattered across route files. Impossible to test in isolation.
 
-#### 🟠 CONST-ARCH-004
+#### 🟠 CONST-ARCH-5A618E
 
 **UI components cannot import server-only modules.**
 
@@ -982,9 +964,9 @@
 
 **What breaks:** Build errors in browser environments. Potential secret exposure.
 
-#### 🟠 CONST-ARCH-005
+#### 🟠 CONST-ARCH-84091E
 
-**High-impact clusters (Other, Database, Frontend) must not gain new circular dependencies.**
+**High-impact clusters (Other, Components (client), (Public) (image-skeleton)) must not gain new circular dependencies.**
 
 | Field | Value |
 |---|---|

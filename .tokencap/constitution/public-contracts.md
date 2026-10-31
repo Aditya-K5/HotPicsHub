@@ -2,17 +2,7 @@
 
 > TokenCap Constitution Engine
 
-## 🟠 CONST-API-001 — HIGH
-
-**/api/admin/celebrities public response structure must remain backward compatible.**
-
-> **Why:** Public API endpoints form the contract between this service and its consumers.
-
-> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-*Files:* `app/api/admin/celebrities/route.ts`
-
-## 🟠 CONST-API-002 — HIGH
+## 🟠 CONST-API-82D879 — HIGH
 
 **/api/admin/celebrities/[id] public response structure must remain backward compatible.**
 
@@ -22,17 +12,17 @@
 
 *Files:* `app/api/admin/celebrities/[id]/route.ts`
 
-## 🟠 CONST-API-003 — HIGH
+## 🟠 CONST-API-92890C — HIGH
 
-**/api/admin/creators public response structure must remain backward compatible.**
+**/api/admin/celebrities public response structure must remain backward compatible.**
 
 > **Why:** Public API endpoints form the contract between this service and its consumers.
 
 > **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
-*Files:* `app/api/admin/creators/route.ts`
+*Files:* `app/api/admin/celebrities/route.ts`
 
-## 🟠 CONST-API-004 — HIGH
+## 🟠 CONST-API-D65239 — HIGH
 
 **/api/admin/creators/[id] public response structure must remain backward compatible.**
 
@@ -42,7 +32,17 @@
 
 *Files:* `app/api/admin/creators/[id]/route.ts`
 
-## 🟠 CONST-API-005 — HIGH
+## 🟠 CONST-API-9F9C9C — HIGH
+
+**/api/admin/creators public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/creators/route.ts`
+
+## 🟠 CONST-API-E52837 — HIGH
 
 **/api/admin/indexnow public response structure must remain backward compatible.**
 
@@ -52,47 +52,7 @@
 
 *Files:* `app/api/admin/indexnow/route.ts`
 
-## 🟠 CONST-API-006 — HIGH
-
-**/api/admin/models/iafd public response structure must remain backward compatible.**
-
-> **Why:** Public API endpoints form the contract between this service and its consumers.
-
-> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-*Files:* `app/api/admin/models/iafd/route.ts`
-
-## 🟠 CONST-API-007 — HIGH
-
-**/api/admin/models/iafd/sync-all public response structure must remain backward compatible.**
-
-> **Why:** Public API endpoints form the contract between this service and its consumers.
-
-> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-*Files:* `app/api/admin/models/iafd/sync-all/route.ts`
-
-## 🟠 CONST-API-008 — HIGH
-
-**/api/admin/models public response structure must remain backward compatible.**
-
-> **Why:** Public API endpoints form the contract between this service and its consumers.
-
-> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-*Files:* `app/api/admin/models/route.ts`
-
-## 🟠 CONST-API-009 — HIGH
-
-**/api/admin/models/sync-ranks public response structure must remain backward compatible.**
-
-> **Why:** Public API endpoints form the contract between this service and its consumers.
-
-> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-*Files:* `app/api/admin/models/sync-ranks/route.ts`
-
-## 🟠 CONST-API-010 — HIGH
+## 🟠 CONST-API-34FA4A — HIGH
 
 **/api/admin/models/[id] public response structure must remain backward compatible.**
 
@@ -102,17 +62,47 @@
 
 *Files:* `app/api/admin/models/[id]/route.ts`
 
-## 🟠 CONST-API-011 — HIGH
+## 🟠 CONST-API-CB250F — HIGH
 
-**/api/admin/pornpics/import public response structure must remain backward compatible.**
+**/api/admin/models/iafd public response structure must remain backward compatible.**
 
 > **Why:** Public API endpoints form the contract between this service and its consumers.
 
 > **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
-*Files:* `app/api/admin/pornpics/import/route.ts`
+*Files:* `app/api/admin/models/iafd/route.ts`
 
-## 🟠 CONST-API-012 — HIGH
+## 🟠 CONST-API-842EB8 — HIGH
+
+**/api/admin/models/iafd/sync-all public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/iafd/sync-all/route.ts`
+
+## 🟠 CONST-API-7A6D9B — HIGH
+
+**/api/admin/models public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/route.ts`
+
+## 🟠 CONST-API-D32C47 — HIGH
+
+**/api/admin/models/sync-ranks public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/sync-ranks/route.ts`
+
+## 🟠 CONST-API-40837A — HIGH
 
 **/api/admin/pornpics/import-channel public response structure must remain backward compatible.**
 
@@ -122,7 +112,17 @@
 
 *Files:* `app/api/admin/pornpics/import-channel/route.ts`
 
-## 🟠 CONST-API-013 — HIGH
+## 🟠 CONST-API-5FFAE5 — HIGH
+
+**/api/admin/pornpics/import public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/pornpics/import/route.ts`
+
+## 🟠 CONST-API-72A9F6 — HIGH
 
 **/api/admin/upload public response structure must remain backward compatible.**
 
@@ -132,7 +132,7 @@
 
 *Files:* `app/api/admin/upload/route.ts`
 
-## 🟠 CONST-API-014 — HIGH
+## 🟠 CONST-API-D69E37 — HIGH
 
 **/api/auth/login public response structure must remain backward compatible.**
 
@@ -142,7 +142,7 @@
 
 *Files:* `app/api/auth/login/route.ts`
 
-## 🟠 CONST-API-015 — HIGH
+## 🟠 CONST-API-27F992 — HIGH
 
 **/api/auth/logout public response structure must remain backward compatible.**
 
@@ -152,7 +152,7 @@
 
 *Files:* `app/api/auth/logout/route.ts`
 
-## 🟠 CONST-API-016 — HIGH
+## 🟠 CONST-API-C44153 — HIGH
 
 **/api/auth/register public response structure must remain backward compatible.**
 
@@ -162,7 +162,7 @@
 
 *Files:* `app/api/auth/register/route.ts`
 
-## 🟠 CONST-API-017 — HIGH
+## 🟠 CONST-API-BEC661 — HIGH
 
 **/api/contact public response structure must remain backward compatible.**
 
@@ -172,7 +172,7 @@
 
 *Files:* `app/api/contact/route.ts`
 
-## 🟠 CONST-API-018 — HIGH
+## 🟠 CONST-API-FAF5CA — HIGH
 
 **/api/cron/sync-pornhub-ranks public response structure must remain backward compatible.**
 
@@ -182,7 +182,7 @@
 
 *Files:* `app/api/cron/sync-pornhub-ranks/route.ts`
 
-## 🟠 CONST-API-019 — HIGH
+## 🟠 CONST-API-B31A73 — HIGH
 
 **/api/events public response structure must remain backward compatible.**
 
@@ -192,7 +192,7 @@
 
 *Files:* `app/api/events/route.ts`
 
-## 🟠 CONST-API-020 — HIGH
+## 🟠 CONST-API-A629D8 — HIGH
 
 **/api/feedback public response structure must remain backward compatible.**
 
@@ -202,7 +202,7 @@
 
 *Files:* `app/api/feedback/route.ts`
 
-## 🟠 CONST-API-021 — HIGH
+## 🟠 CONST-API-C6D48A — HIGH
 
 **/api/health public response structure must remain backward compatible.**
 
@@ -212,7 +212,7 @@
 
 *Files:* `app/api/health/route.ts`
 
-## 🟠 CONST-API-022 — HIGH
+## 🟠 CONST-API-178CE4 — HIGH
 
 **/api/images/related public response structure must remain backward compatible.**
 
@@ -222,7 +222,7 @@
 
 *Files:* `app/api/images/related/route.ts`
 
-## 🟠 CONST-API-023 — HIGH
+## 🟠 CONST-API-9E788A — HIGH
 
 **/api/images public response structure must remain backward compatible.**
 
@@ -232,17 +232,7 @@
 
 *Files:* `app/api/images/route.ts`
 
-## 🟠 CONST-API-024 — HIGH
-
-**/api/models public response structure must remain backward compatible.**
-
-> **Why:** Public API endpoints form the contract between this service and its consumers.
-
-> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
-
-*Files:* `app/api/models/route.ts`
-
-## 🟠 CONST-API-025 — HIGH
+## 🟠 CONST-API-7232A5 — HIGH
 
 **/api/models/[slug] public response structure must remain backward compatible.**
 
@@ -252,7 +242,17 @@
 
 *Files:* `app/api/models/[slug]/route.ts`
 
-## 🟠 CONST-API-026 — HIGH
+## 🟠 CONST-API-E7D262 — HIGH
+
+**/api/models public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/models/route.ts`
+
+## 🟠 CONST-API-584B17 — HIGH
 
 **/api/pornpics/gallery public response structure must remain backward compatible.**
 
@@ -262,7 +262,7 @@
 
 *Files:* `app/api/pornpics/gallery/route.ts`
 
-## 🟠 CONST-API-027 — HIGH
+## 🟠 CONST-API-1112B7 — HIGH
 
 **/api/pornpics/image-proxy public response structure must remain backward compatible.**
 
@@ -272,7 +272,7 @@
 
 *Files:* `app/api/pornpics/image-proxy/route.ts`
 
-## 🟠 CONST-API-028 — HIGH
+## 🟠 CONST-API-5558E9 — HIGH
 
 **/api/pornpics/pornstar public response structure must remain backward compatible.**
 
@@ -282,7 +282,7 @@
 
 *Files:* `app/api/pornpics/pornstar/route.ts`
 
-## 🟠 CONST-API-029 — HIGH
+## 🟠 CONST-API-E7CFC3 — HIGH
 
 **/api/pornpics/pornstars public response structure must remain backward compatible.**
 
@@ -292,7 +292,7 @@
 
 *Files:* `app/api/pornpics/pornstars/route.ts`
 
-## 🟠 CONST-API-030 — HIGH
+## 🟠 CONST-API-C4607E — HIGH
 
 **/api/pornpics public response structure must remain backward compatible.**
 
@@ -302,7 +302,7 @@
 
 *Files:* `app/api/pornpics/route.ts`
 
-## 🟠 CONST-API-031 — HIGH
+## 🟠 CONST-API-38620B — HIGH
 
 **/api/pornpics/search public response structure must remain backward compatible.**
 
@@ -312,7 +312,7 @@
 
 *Files:* `app/api/pornpics/search/route.ts`
 
-## 🟠 CONST-API-032 — HIGH
+## 🟠 CONST-API-FA8814 — HIGH
 
 **/api/recommendations public response structure must remain backward compatible.**
 
@@ -322,7 +322,7 @@
 
 *Files:* `app/api/recommendations/route.ts`
 
-## 🟠 CONST-API-033 — HIGH
+## 🟠 CONST-API-076232 — HIGH
 
 **/api/search/suggestions public response structure must remain backward compatible.**
 
@@ -332,7 +332,7 @@
 
 *Files:* `app/api/search/suggestions/route.ts`
 
-## 🟠 CONST-API-034 — HIGH
+## 🟠 CONST-API-14A5A6 — HIGH
 
 **/api/upload public response structure must remain backward compatible.**
 

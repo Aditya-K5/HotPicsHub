@@ -1,167 +1,192 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-31T05:21:03.116Z",
+  "generatedAt": "2026-10-31T08:37:38.782Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
     "type": "Next.js + React + TypeScript",
-    "architectureStyle": "Modular"
+    "architectureStyle": "Component Layer -> Service Layer"
   },
   "clusters": [
-    "other",
+    "components-client",
+    "public-image-skeleton",
+    "components-public-gallery",
     "frontend",
-    "authentication",
+    "components-auth-admin",
+    "lib-server",
+    "components-button",
+    "test-keys",
     "api",
-    "test-(env)",
-    "cache-(logger)",
-    "queries-(keys)",
-    "components-(offline-provider)",
-    "utilities",
-    "offline-(db)",
-    "test-(reputation)",
-    "services-(iafd-service)",
-    "database",
-    "dashboard",
-    "components-(explore-app)",
-    "ui-(cld-image)",
-    "actions-(auth-actions)",
+    "queries-normalize",
+    "other",
+    "security-audit-validate-coverage-ledger",
+    "components-back-to-top",
     "config",
-    "recommendation-(guest-profile)",
-    "services-(pornhub-rank-sync)",
+    "database",
+    "services",
     "testing",
-    "services"
+    "utilities",
+    "recommendation-guest-profile"
   ],
   "criticalFiles": [
-    "test/env.ts",
-    "lib/queries/keys.ts",
-    "lib/cache/logger.ts",
-    "lib/cache/keys.ts",
-    "lib/offline/types.ts",
-    ".github/workflows/sync-pornhub-ranks.yml",
-    ".tokencap/constitution/api-contracts.yaml",
-    ".tokencap/constitution/constitution.yaml",
-    ".tokencap/constitution/schema-invariants.yaml",
-    "app/(public)/models/[slug]/loading.tsx"
+    "lib/supabase/server.ts",
+    "lib/data/public-gallery.ts",
+    "components/explore-app.tsx",
+    "components/ui/cld-image.tsx",
+    "lib/auth-admin.ts",
+    "components/ui/button.tsx",
+    "components/seo/breadcrumbs.tsx",
+    "lib/admin-guard.ts",
+    "components/image-skeleton.tsx",
+    "lib/cloudinary.ts"
   ],
   "riskAreas": [
+    {
+      "cluster": "components-client",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "public-image-skeleton",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "components-public-gallery",
+      "level": "HIGH"
+    },
     {
       "cluster": "frontend",
       "level": "HIGH"
     },
     {
-      "cluster": "authentication",
+      "cluster": "components-auth-admin",
       "level": "HIGH"
     },
     {
-      "cluster": "unclassified:-app/(public)/models/[slug]",
+      "cluster": "lib-server",
       "level": "HIGH"
     },
     {
-      "cluster": "unclassified:-app/(public)/models",
+      "cluster": "components-button",
       "level": "HIGH"
     },
     {
-      "cluster": "api",
-      "level": "HIGH"
-    },
-    {
-      "cluster": "test-(env)",
-      "level": "HIGH"
-    },
-    {
-      "cluster": "cache-(logger)",
-      "level": "HIGH"
-    },
-    {
-      "cluster": "queries-(keys)",
+      "cluster": "test-keys",
       "level": "HIGH"
     }
   ],
   "reviewGroups": [
     {
+      "name": "Components (client) Review Group",
+      "fileCount": 14
+    },
+    {
+      "name": "(Public) (image-skeleton) Review Group",
+      "fileCount": 13
+    },
+    {
+      "name": "Components (public-gallery) Review Group",
+      "fileCount": 14
+    },
+    {
       "name": "Frontend Review Group",
-      "fileCount": 10
+      "fileCount": 4
     },
     {
-      "name": "Authentication Review Group",
-      "fileCount": 7
+      "name": "Components (auth-admin) Review Group",
+      "fileCount": 14
     },
     {
-      "name": "Unclassified: app/(public)/models/[slug] Review Group",
-      "fileCount": 1
+      "name": "Lib (server) Review Group",
+      "fileCount": 14
     },
     {
-      "name": "Unclassified: app/(public)/models Review Group",
-      "fileCount": 1
+      "name": "Components (button) Review Group",
+      "fileCount": 14
     },
     {
-      "name": "API Review Group",
-      "fileCount": 10
-    },
-    {
-      "name": "Test (env) Review Group",
-      "fileCount": 11
-    },
-    {
-      "name": "Cache (logger) Review Group",
-      "fileCount": 10
-    },
-    {
-      "name": "Queries (keys) Review Group",
-      "fileCount": 8
+      "name": "Test (keys) Review Group",
+      "fileCount": 14
     }
   ],
   "allowedContext": {
-    "other": [
-      ".github/workflows/sync-pornhub-ranks*",
-      ".tokencap/constitution/**",
-      "app/**",
-      "proxy*",
-      "scripts/**"
-    ],
-    "frontend": [
+    "components-client": [
       "app/(public)/2257/page*",
+      "app/(public)/contact/page*",
+      "components/**",
+      "app/(public)/dmca/page*",
+      "app/(public)/photo/[id]/page*",
+      "app/(public)/privacy/page*",
+      "app/(public)/terms/page*",
+      "lib/actions/comment-actions*",
+      "lib/supabase/client*",
+      "lib/hooks/use-image-reactions*",
+      "test/**"
+    ],
+    "public-image-skeleton": [
+      "app/(public)/categories/[slug]/loading*",
+      "components/image-skeleton*",
+      "app/(public)/categories/loading*",
+      "app/(public)/celebrity/[slug]/loading*",
+      "app/(public)/celebrity/loading*",
+      "app/(public)/creator/[slug]/loading*",
+      "app/(public)/creator/loading*",
+      "app/(public)/favorites/loading*",
+      "app/(public)/loading*",
+      "app/(public)/models/[slug]/loading*",
+      "app/(public)/models/loading*",
+      "app/(public)/pornstar/loading*",
+      "app/(public)/tags/[slug]/loading*",
+      "app/(public)/tags/loading*"
+    ],
+    "components-public-gallery": [
       "app/(public)/categories/[slug]/page*",
+      "components/**",
       "app/(public)/categories/page*",
-      "app/(public)/celebrities/page*",
       "app/(public)/celebrity/[slug]/page*",
       "app/(public)/celebrity/page*",
-      "app/(public)/contact/page*",
       "app/(public)/creator/[slug]/page*",
       "app/(public)/creator/page*",
-      "app/(public)/creators/page*",
-      "app/(public)/dmca/page*",
-      "app/(public)/favorites/page*",
-      "app/(public)/leaderboard/page*",
       "app/(public)/models/[slug]/page*",
-      "app/(public)/models/page*",
       "app/(public)/page*",
-      "app/(public)/photo/[id]/page*",
+      "lib/**",
       "app/(public)/pornstar/page*",
-      "app/(public)/privacy/page*",
-      "app/(public)/profile/page*",
-      "app/(public)/register/page*",
       "app/(public)/tags/[slug]/page*",
       "app/(public)/tags/page*",
-      "app/(public)/terms/page*",
       "app/(public)/upload/page*",
-      "app/(public)/user/[id]/page*",
-      "app/(public)/videos/page*",
-      "app/admin/**",
-      "app/layout*",
-      "components/**"
+      "app/feed.xml/route*",
+      "app/sitemap-images.xml/route*",
+      "app/sitemap*",
+      "test/**"
     ],
-    "authentication": [
+    "frontend": [
+      "app/(public)/celebrities/page*",
+      "app/(public)/creators/page*",
+      "app/(public)/models/page*",
+      "app/admin/accounts/page*"
+    ],
+    "components-auth-admin": [
+      "app/(public)/favorites/page*",
+      "lib/**",
+      "app/(public)/leaderboard/page*",
+      "components/**",
       "app/(public)/login/page*",
-      "app/api/auth/login/route*",
-      "app/api/auth/logout/route*",
-      "app/api/auth/register/route*",
+      "app/(public)/profile/page*",
+      "app/(public)/register/page*",
+      "app/(public)/user/[id]/page*",
+      "app/admin/celebrities/page*",
+      "app/admin/creators/page*",
+      "app/admin/models/page*",
+      "app/admin/pornstars/page*",
+      "app/admin/users/page*",
       "app/auth/callback/route*",
-      "components/auth-form*",
-      "lib/auth-admin*"
+      "proxy*",
+      "test/**"
     ],
-    "api": [
+    "lib-server": [
+      "app/admin/tags/page*",
+      "app/admin/upload/page*",
       "app/api/admin/celebrities/[id]/route*",
+      "lib/**",
       "app/api/admin/celebrities/route*",
       "app/api/admin/creators/[id]/route*",
       "app/api/admin/creators/route*",
@@ -174,122 +199,136 @@
       "app/api/admin/pornpics/import-channel/route*",
       "app/api/admin/pornpics/import/route*",
       "app/api/admin/upload/route*",
-      "app/api/contact/route*",
+      "app/api/auth/login/route*",
+      "app/api/auth/logout/route*",
+      "app/api/auth/register/route*",
       "app/api/cron/sync-pornhub-ranks/route*",
-      "app/api/events/route*",
-      "app/api/feedback/route*",
-      "app/api/health/route*",
-      "app/api/images/related/route*",
-      "app/api/images/route*",
-      "app/api/models/[slug]/route*",
-      "app/api/models/route*",
       "app/api/pornpics/gallery/route*",
-      "app/api/pornpics/image-proxy/route*",
       "app/api/pornpics/pornstar/route*",
       "app/api/pornpics/pornstars/route*",
-      "app/api/pornpics/route*",
       "app/api/pornpics/search/route*",
-      "app/api/recommendations/route*",
-      "app/api/search/suggestions/route*",
       "app/api/upload/route*",
-      "app/feed.xml/route*",
-      "app/sitemap-images.xml/route*"
-    ],
-    "test-env": [
-      "components/favorite-count-badge*",
-      "lib/actions/**",
-      "lib/hooks/use-image-reactions*",
-      "test/**"
-    ],
-    "cache-logger": [
-      "lib/cache/**"
-    ],
-    "queries-keys": [
-      "lib/queries/**"
-    ],
-    "components-offline-provider": [
-      "components/**"
-    ],
-    "utilities": [
-      "lib/**"
-    ],
-    "offline-db": [
-      "lib/offline/**"
-    ],
-    "test-reputation": [
-      "lib/reputation*",
-      "test/**"
-    ],
-    "services-iafd-service": [
-      "lib/services/iafd-service*",
-      "lib/utils/parse-profile-description*",
-      "scripts/sync-iafd-data*",
+      "scripts/**",
       "test/iafd-parsing.test*"
     ],
-    "database": [
-      ".tokencap/constitution/schema-invariants*",
+    "components-button": [
       "components/**",
-      "lib/actions/model-actions*",
-      "scripts/test-tools/recommendation-sql-test*"
+      "app/admin/**",
+      "lib/constants/admin-templates*",
+      "lib/offline/**"
     ],
-    "dashboard": [
-      "components/admin-upload-chart*"
+    "test-keys": [
+      "lib/cache/**",
+      "app/api/contact/route*",
+      "app/api/feedback/route*",
+      "app/api/images/related/route*",
+      "lib/recommendation/**",
+      "app/api/images/route*",
+      "lib/services/search-personalization*",
+      "app/api/models/[slug]/route*",
+      "app/api/models/route*",
+      "app/api/recommendations/route*",
+      "app/api/search/suggestions/route*",
+      "lib/event-buffer*",
+      "test/**"
     ],
-    "components-explore-app": [
-      "components/explore-app*",
-      "lib/utils*",
-      "test/gallery-sort-randomization.test*"
+    "api": [
+      "app/api/events/route*",
+      "app/api/pornpics/image-proxy/route*",
+      "app/api/pornpics/route*"
     ],
-    "ui-cld-image": [
-      "components/ui/cld-image*",
-      "test/lcp-image-optimization.test*"
+    "queries-normalize": [
+      "app/api/health/route*",
+      "lib/supabase/public*",
+      "lib/queries/**",
+      "lib/data/gallery-queries*",
+      "lib/normalize*",
+      "lib/services/search-ranking*",
+      "test/**"
     ],
-    "actions-auth-actions": [
-      "lib/actions/auth-actions*",
-      "test/auth-flow.test*"
+    "other": [
+      ".agents/skills/hallmark/agents/openai*",
+      ".agents/skills/hallmark/scripts/**",
+      ".github/workflows/sync-pornhub-ranks*",
+      "app/**",
+      "scripts/**"
+    ],
+    "security-audit-validate-coverage-ledger": [
+      ".agents/skills/security-audit/**"
+    ],
+    "components-back-to-top": [
+      "app/layout*",
+      "components/**"
     ],
     "config": [
-      "lib/constants/admin-templates*",
       "next-env.d*",
       "next.config*",
       "postcss.config*"
     ],
-    "recommendation-guest-profile": [
-      "lib/recommendation/guest-profile*",
-      "test/guest-viewer-modal.test*"
-    ],
-    "services-pornhub-rank-sync": [
-      "lib/services/pornhub-rank-sync*",
-      "scripts/sync-pornhub-ranks*"
-    ],
-    "testing": [
-      "scratch/**",
+    "database": [
       "scripts/**"
     ],
     "services": [
+      ".agents/skills/hallmark/scripts/**",
       "scripts/generate-favicons*"
+    ],
+    "testing": [
+      ".agents/skills/hallmark/scripts/theme.test*",
+      "scripts/**"
+    ],
+    "utilities": [
+      "lib/hooks/use-dwell-tracker*",
+      "lib/recommendation/feed-merge*"
+    ],
+    "recommendation-guest-profile": [
+      "lib/recommendation/guest-profile*",
+      "test/guest-viewer-modal.test*"
     ]
   },
   "recommendedReads": {
+    "components-client": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "public-image-skeleton": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "components-public-gallery": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
     "frontend": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
       "review-rules.md"
     ],
-    "authentication": [
+    "components-auth-admin": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
       "review-rules.md"
     ],
-    "unclassified:-app/(public)/models/[slug]": [
+    "lib-server": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
       "review-rules.md"
     ],
-    "unclassified:-app/(public)/models": [
+    "components-button": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "test-keys": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
@@ -301,41 +340,33 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "test-(env)": [
+    "queries-normalize": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
       "review-rules.md"
     ],
-    "cache-(logger)": [
-      "architecture.md",
-      "rules.md",
-      "risk-map.md",
-      "review-rules.md"
-    ],
-    "queries-(keys)": [
-      "architecture.md",
-      "rules.md",
-      "risk-map.md",
-      "review-rules.md"
-    ],
-    "components-(offline-provider)": [
+    "security-audit-validate-coverage-ledger": [
       "architecture.md",
       "rules.md"
     ],
-    "utilities": [
+    "components-back-to-top": [
       "architecture.md",
       "rules.md"
     ],
-    "offline-(db)": [
+    "unclassified-app": [
       "architecture.md",
       "rules.md"
     ],
-    "test-(reputation)": [
+    "config": [
       "architecture.md",
       "rules.md"
     ],
-    "services-(iafd-service)": [
+    "unclassified-scripts": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "database": [
       "architecture.md",
       "rules.md"
     ]

@@ -86,7 +86,7 @@ export async function POST(request: Request) {
 
       const uploadResult = await cloudinary.uploader.upload(fileUri, {
         folder: MODELS_FOLDER,
-        transformation: [{ width: 468, height: 468, crop: 'fill', gravity: 'auto' }],
+        transformation: [{ width: 800, height: 800, crop: 'limit', quality: 'auto' }],
       })
       thumbnailUrl = uploadResult.secure_url
       thumbnailPublicId = uploadResult.public_id

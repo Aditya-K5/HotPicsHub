@@ -1,10 +1,11 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { X, UploadCloud, Loader2, User, Trash2, Database } from 'lucide-react'
+import { X, UploadCloud, Loader2, User, Trash2, Database, Crop, Sparkles } from 'lucide-react'
 import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 import { offlineSaveModel } from '@/lib/offline/actions'
 import { toast } from 'sonner'
+import { ThumbnailCropModal } from '@/components/thumbnail-crop-modal'
 // Slug generator
 function generateSlug(name: string): string {
   return name
@@ -43,6 +44,8 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(initial?.thumbnail_url || null)
   const [removeThumbnail, setRemoveThumbnail] = useState(false)
+  const [cropSource, setCropSource] = useState<File | string | null>(null)
+  const [showCropModal, setShowCropModal] = useState(false)
   const [saving, setSaving] = useState(false)
   const [fetchingIafd, setFetchingIafd] = useState(false)
   const [error, setError] = useState('')
@@ -127,8 +130,29 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
     if (!file.type.startsWith('image/')) { setError('Only image files allowed.'); return }
     if (file.size > 10 * 1024 * 1024) { setError('Max 10MB file size.'); return }
     setError('')
-    setThumbnailFile(file)
+    // Launch crop & zoom editor directly on selected file
+    setCropSource(file)
+    setShowCropModal(true)
+    e.target.value = ''
+  }
+
+  function handleCropComplete(croppedFile: File, previewUrl: string) {
+    setThumbnailFile(croppedFile)
+    setThumbnailPreview(previewUrl)
     setRemoveThumbnail(false)
+    setShowCropModal(false)
+    setCropSource(null)
+    toast.success('Thumbnail cropped and framed!')
+  }
+
+  function handleOpenCrop() {
+    if (thumbnailFile) {
+      setCropSource(thumbnailFile)
+      setShowCropModal(true)
+    } else if (currentThumbnail) {
+      setCropSource(currentThumbnail)
+      setShowCropModal(true)
+    }
   }
 
   function handleRemoveThumbnail() {
@@ -275,42 +299,81 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
 
           {/* Thumbnail */}
           <div className="flex flex-col gap-2 text-sm">
-            <span>
-              Thumbnail{' '}
-              <span className="text-muted-foreground font-normal">(Optional)</span>
-            </span>
+            <div className="flex items-center justify-between">
+              <span>
+                Thumbnail{' '}
+                <span className="text-muted-foreground font-normal">(Optional)</span>
+              </span>
+              <span className="text-[11px] text-pink-400 font-mono">
+                3:4 Portrait &amp; 1:1 Square
+              </span>
+            </div>
 
             {currentThumbnail ? (
-              <div className="flex items-center gap-4">
-                <img
-                  src={currentThumbnail}
-                  alt="Thumbnail preview"
-                  className="size-20 rounded-xl object-cover border border-border shrink-0"
-                />
-                <div className="flex flex-col gap-2">
-                  <label className="cursor-pointer rounded-lg border border-input bg-background px-3 py-2 text-xs text-center hover:bg-muted transition">
-                    <input type="file" accept="image/*" onChange={handleFileChange} className="sr-only" />
-                    Replace thumbnail
-                  </label>
-                  <button
-                    type="button"
-                    onClick={handleRemoveThumbnail}
-                    className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-destructive hover:bg-destructive/10 transition"
-                  >
-                    <Trash2 className="size-3" />
-                    Remove thumbnail
-                  </button>
+              <div className="flex items-start gap-4 p-3 rounded-xl border border-border/80 bg-muted/20">
+                {/* 3:4 Portrait Preview Frame matching Directory Cards */}
+                <div className="relative w-20 aspect-[3/4] rounded-xl overflow-hidden border border-border bg-muted shrink-0 shadow-sm group">
+                  <img
+                    src={currentThumbnail}
+                    alt="Thumbnail preview"
+                    className="size-full object-cover object-top"
+                  />
+                  <div className="absolute top-1 left-1 bg-black/75 px-1 py-0.5 rounded text-[8px] font-mono font-bold text-white">
+                    3:4
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2 flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handleOpenCrop}
+                      className="flex items-center gap-1.5 rounded-lg border border-pink-500/40 bg-pink-500/10 hover:bg-pink-500/20 text-pink-400 font-semibold px-2.5 py-1.5 text-xs transition shadow-sm"
+                      title="Adjust framing, zoom in/out, or rotate"
+                    >
+                      <Crop className="size-3.5" />
+                      Crop &amp; Zoom
+                    </button>
+
+                    <label className="cursor-pointer rounded-lg border border-input bg-background hover:bg-muted px-2.5 py-1.5 text-xs font-medium text-center transition">
+                      <input type="file" accept="image/*" onChange={handleFileChange} className="sr-only" />
+                      Replace
+                    </label>
+
+                    <button
+                      type="button"
+                      onClick={handleRemoveThumbnail}
+                      className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-destructive hover:bg-destructive/10 transition"
+                      title="Remove thumbnail"
+                    >
+                      <Trash2 className="size-3" />
+                      Remove
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    Framed for directory cards &amp; profile headshots. Click{' '}
+                    <strong className="text-foreground">Crop &amp; Zoom</strong> to adjust framing anytime.
+                  </p>
                 </div>
               </div>
             ) : (
-              <label className="group flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-border bg-muted/30 p-4 transition hover:border-foreground/30 hover:bg-muted/60">
+              <label className="group flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-border bg-muted/30 p-4 transition hover:border-pink-500/40 hover:bg-pink-500/5">
                 <input type="file" accept="image/*" onChange={handleFileChange} className="sr-only" />
-                <span className="grid size-14 place-items-center rounded-xl bg-background shrink-0">
-                  <UploadCloud className="size-6 text-muted-foreground" />
+                <span className="grid size-14 place-items-center rounded-xl bg-background border border-border group-hover:border-pink-500/30 group-hover:bg-pink-500/10 transition shrink-0">
+                  <UploadCloud className="size-6 text-muted-foreground group-hover:text-pink-500 transition" />
                 </span>
                 <div>
-                  <p className="text-sm font-medium">Upload thumbnail</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">Square image recommended, max 10MB</p>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-sm font-semibold group-hover:text-pink-400 transition">
+                      Upload thumbnail
+                    </p>
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-pink-500/10 text-pink-400 border border-pink-500/20">
+                      <Crop className="size-2.5" /> Crop &amp; Zoom
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    Click or drag photo • Opens interactive Crop &amp; Zoom editor (3:4 &amp; 1:1)
+                  </p>
                 </div>
               </label>
             )}
@@ -433,6 +496,25 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
           </div>
         </form>
       </div>
+
+      {/* Interactive Crop & Zoom Modal */}
+      {showCropModal && cropSource && (
+        <ThumbnailCropModal
+          imageSource={cropSource}
+          pornstarName={name.trim() || 'Pornstar'}
+          initialAspect="3:4"
+          onClose={() => {
+            // If user cancels a fresh upload, keep the file if they had no thumbnail yet
+            if (cropSource instanceof File && !thumbnailPreview && !initial?.thumbnail_url) {
+              setThumbnailFile(cropSource)
+              setRemoveThumbnail(false)
+            }
+            setShowCropModal(false)
+            setCropSource(null)
+          }}
+          onCropComplete={handleCropComplete}
+        />
+      )}
     </div>
   )
 }

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 18mm 25mm 18mm;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-left {
+      content: "Confidential";
+      font-size: 7pt;
+      color: #d6d3cc;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-right {
+      content: "hotpicshub.online Google SEO Report";
+      font-size: 8pt;
+      color: #cbd5e1;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  @page toc {
+    @bottom-center {
+      content: counter(page);
+      font-size: 9pt;
+      color: #6b7280;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Georgia, serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #1e293b;
+    background: white;
+  }
+
+  /* ─── Title Page (Clean White) ─── */
+  .title-page {
+    page: first;
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #1a1a2e;
+    position: relative;
+    padding: 50mm 30mm 40mm 30mm;
+    border-top: 6mm solid #1e3a5f;
+  }
+
+  .title-page .badge {
+    background: #f7f6f3;
+    border: 1px solid #d6d3cc;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 9pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15mm;
+    color: #1e3a5f;
+  }
+
+  .title-page h1 {
+    font-size: 28pt;
+    font-weight: bold;
+    margin-bottom: 5mm;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    color: #1a1a2e;
+  }
+
+  .title-page .subtitle {
+    font-size: 13pt;
+    color: #6b7280;
+    margin-bottom: 12mm;
+    font-weight: 300;
+  }
+
+  .title-page .url {
+    font-size: 12pt;
+    color: #1e3a5f;
+    margin-bottom: 15mm;
+    padding: 4mm 8mm;
+    border: 1px solid #d6d3cc;
+    border-radius: 6px;
+    background: #faf9f7;
+  }
+
+  .title-page .score-box {
+    background: #faf9f7;
+    border: 2px solid #d6d3cc;
+    border-radius: 12px;
+    padding: 6mm 12mm;
+    margin-bottom: 15mm;
+  }
+
+  .title-page .score-number {
+    font-size: 42pt;
+    font-weight: bold;
+    color: #1e3a5f;
+    line-height: 1;
+  }
+
+  .title-page .score-label {
+    font-size: 10pt;
+    color: #6b7280;
+    margin-top: 2mm;
+  }
+
+  .title-page .meta {
+    font-size: 9pt;
+    color: #6b7280;
+    margin-top: 8mm;
+    padding-top: 5mm;
+    border-top: 1px solid #d6d3cc;
+  }
+
+  .title-page .meta span {
+    margin: 0 8px;
+  }
+
+  /* ─── Table of Contents ─── */
+  .toc-page {
+    page: toc;
+    page-break-before: always;
+  }
+
+  .toc-page h2 {
+    font-size: 18pt;
+    color: #1e3a5f;
+    margin-bottom: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid #1e3a5f;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .toc-list li {
+    padding: 2mm 0;
+    border-bottom: 1px solid #f1f5f9;
+    overflow: hidden;
+  }
+
+  .toc-list li.toc-section {
+    font-weight: bold;
+    font-size: 11pt;
+    padding-top: 4mm;
+    color: #0f172a;
+  }
+
+  .toc-list li.toc-sub {
+    padding-left: 8mm;
+    font-size: 9.5pt;
+    color: #475569;
+  }
+
+  .toc-score {
+    display: inline-block;
+    float: right;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 9pt;
+    font-weight: bold;
+    color: white;
+  }
+
+  .score-good { background: #2d6a4f; }
+  .score-warn { background: #d4740e; }
+  .score-bad { background: #c53030; }
+
+  /* ─── Section Styles ─── */
+  div.section {
+    page-break-before: always;
+  }
+
+  .section-header {
+    background: #faf9f7;
+    border-left: 4px solid #1e3a5f;
+    padding: 5mm 6mm;
+    margin-bottom: 6mm;
+    page-break-after: avoid;
+  }
+
+  .section-header h2 {
+    font-size: 16pt;
+    color: #0f172a;
+    margin-bottom: 1mm;
+  }
+
+  .section-header .section-score {
+    font-size: 12pt;
+    font-weight: bold;
+    float: right;
+    margin-top: -6mm;
+  }
+
+  h3 {
+    font-size: 12pt;
+    color: #1e3a5f;
+    margin-top: 6mm;
+    margin-bottom: 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1px solid #d6d3cc;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 10.5pt;
+    color: #334155;
+    margin-top: 4mm;
+    margin-bottom: 2mm;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin-bottom: 3mm;
+    color: #334155;
+  }
+
+  .highlight {
+    background: #fef3c7;
+    border-left: 3px solid #d4740e;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  .critical-box {
+    background: #fef2f2;
+    border-left: 3px solid #c53030;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  .success-box {
+    background: #f0fdf4;
+    border-left: 3px solid #2d6a4f;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  /* ─── Tables ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0 6mm 0;
+    font-size: 9pt;
+  }
+
+  thead th {
+    background: #f7f6f3;
+    color: #0f172a;
+    font-weight: bold;
+    padding: 3mm 4mm;
+    text-align: left;
+    border-bottom: 2px solid #d6d3cc;
+    font-size: 9pt;
+  }
+
+  tbody td {
+    padding: 2.5mm 3mm;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #fdfcfa;
+  }
+
+  .status-pass {
+    color: #2d6a4f;
+    font-weight: bold;
+  }
+
+  .status-fail {
+    color: #c53030;
+    font-weight: bold;
+  }
+
+  .status-warn {
+    color: #d4740e;
+    font-weight: bold;
+  }
+
+  .status-partial {
+    color: #4a5568;
+    font-weight: bold;
+  }
+
+  /* ─── Charts ─── */
+  .chart-container {
+    text-align: center;
+    margin: 4mm 0;
+  }
+
+  .chart-container img {
+    max-width: 100%;
+    max-height: 120mm;
+    height: auto;
+  }
+
+  .chart-caption {
+    font-size: 8.5pt;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 2mm;
+    text-align: center;
+  }
+
+  .chart-half {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .chart-half img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ─── Two column layout ─── */
+  .two-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .two-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 2mm;
+  }
+
+  .four-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .four-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 1.5mm;
+  }
+
+  /* ─── Metric Cards ─── */
+  .metric-card {
+    background: #faf9f7;
+    border: 1px solid #d6d3cc;
+    border-radius: 6px;
+    padding: 2.5mm 3mm;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .metric-card .value {
+    font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  .metric-card .label {
+    font-size: 7.5pt;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1mm;
+  }
+
+  /* ─── Action Plan ─── */
+  .action-item {
+    background: #faf9f7;
+    border-radius: 4px;
+    padding: 3mm 4mm;
+    margin: 3mm 0;
+    border-left: 3px solid #cbd5e1;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  .action-item.critical {
+    border-left-color: #c53030;
+    background: #fdf2f2;
+  }
+
+  .action-item.high {
+    border-left-color: #d4740e;
+    background: #fdf8ef;
+  }
+
+  .action-item.medium {
+    border-left-color: #1e3a5f;
+    background: #f0f4f8;
+  }
+
+  .action-item.low {
+    border-left-color: #94a3b8;
+  }
+
+  .action-item h4 {
+    margin-top: 0;
+    margin-bottom: 1.5mm;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .action-item .effort {
+    font-size: 8.5pt;
+    color: #64748b;
+    float: right;
+  }
+
+  .priority-tag {
+    display: inline-block;
+    padding: 0.5mm 3mm;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: white;
+    margin-right: 2mm;
+    vertical-align: middle;
+  }
+
+  .priority-critical { background: #c53030; }
+  .priority-high { background: #d4740e; }
+  .priority-medium { background: #1e3a5f; }
+  .priority-low { background: #94a3b8; }
+
+  /* ─── Code blocks ─── */
+  .code-block {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 3mm 4mm;
+    border-radius: 4px;
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8pt;
+    line-height: 1.6;
+    margin: 3mm 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  /* ─── Divider ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid #d6d3cc;
+    margin: 5mm 0;
+  }
+
+  /* ─── Roadmap ─── */
+  .roadmap-phase {
+    background: #faf9f7;
+    border-radius: 6px;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+    border: 1px solid #d6d3cc;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  .roadmap-phase h4 {
+    margin-top: 0;
+    border-bottom: none;
+    color: #1e3a5f;
+  }
+
+  .roadmap-phase ul {
+    margin: 2mm 0 0 5mm;
+    padding: 0;
+  }
+
+  .roadmap-phase li {
+    margin-bottom: 1.5mm;
+    font-size: 9.5pt;
+    color: #334155;
+  }
+
+  /* ─── Lists ─── */
+  ul {
+    margin-left: 5mm;
+    margin-bottom: 3mm;
+  }
+
+  li {
+    margin-bottom: 1.5mm;
+  }
+
+  /* ─── Data freshness ─── */
+  .data-freshness {
+    font-size: 8pt;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 4mm;
+    padding-top: 2mm;
+    border-top: 1px solid #d6d3cc;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ======================================================= TITLE PAGE === -->
+<div class="title-page">
+  <div class="badge">Full SEO Audit Report</div>
+  <h1>hotpicshub.online</h1>
+  <div class="subtitle">Prepared by Claude SEO</div>
+  <div class="score-box">
+    <div class="score-number">84<span style="font-size: 20pt; color: #94a3b8;">/100</span></div>
+    <div class="score-label">SEO Health Score</div>
+  </div>
+  <div class="meta">
+    <span>October 31, 2026</span>
+    <span>Full Audit</span>
+  </div>
+</div>
+
+
+<!-- ======================================================= TABLE OF CONTENTS === -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+  <ul class="toc-list">
+    <li class="toc-section"><span>1. Executive Summary</span></li>
+    <li class="toc-sub"><span>Key Metrics, Critical Issues &amp; Quick Wins</span></li>
+    <li class="toc-section"><span>2. Audit Categories</span></li>
+    <li class="toc-sub"><span>What Works</span></li>
+    <li class="toc-sub"><span>Findings by Severity</span></li>
+    <li class="toc-section"><span>3. Action Plan</span></li>
+    <li class="toc-sub"><span>Phased Roadmap</span></li>
+    <li class="toc-section"><span>4. Data Sources &amp; Methodology</span></li>
+  </ul>
+</div>
+
+
+<!-- ======================================================= 1. EXECUTIVE SUMMARY === -->
+<div class="section">
+  <div class="section-header">
+    <h2>1. Executive Summary</h2>
+  </div>
+
+  <p>This report presents a comprehensive SEO audit of <strong>hotpicshub.online</strong> for a <strong>Adult Photo &amp; Celebrity Glamour Gallery (Publisher/Media)</strong> site, generated on October 31, 2026. Findings combine technical, content, schema, performance, visual, and search-readiness evidence as available.</p>
+
+  <div class="two-col">
+    <div class="col">
+      <div class="metric-card">
+        <div class="value" style="color: #d4740e;">84/100</div>
+        <div class="label">SEO Health Score</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="critical-box">
+    <strong>Critical Issues Found:</strong>
+    <ol>
+      <li>Missing fetchpriority=&#x27;high&#x27; on Largest Contentful Paint (LCP) hero image and lack of Speculation Rules API for navigation preloading.</li>
+      <li>Internal Next.js redirects (/celebrities -&gt; /celebrity, /creators -&gt; /creator) issue 307 Temporary Redirects instead of 308 Permanent Redirects.</li>
+      <li>Copywriting typo in H1 heading and meta descriptions: &#x27;1,000 of Free HD Adult Photos&#x27; instead of &#x27;1,000s of&#x27; or &#x27;Thousands of&#x27;.</li>
+      <li>Missing /llms.txt file and explicit AI bot crawling policy directives in robots.txt.</li>
+      <li>Image sitemaps mix Cloudinary CDN URLs with external third-party CDN assets.</li>
+    </ol>
+  </div>
+
+  <div class="success-box">
+    <strong>Quick Wins:</strong>
+    <ol>
+      <li>Fix typos in explore-app.tsx and page.tsx (&#x27;1,000 of&#x27; -&gt; &#x27;1,000s of&#x27;).</li>
+      <li>Add permanent: true redirects in next.config.mjs for /celebrities and /creators.</li>
+      <li>Add fetchpriority=&#x27;high&#x27; to the first gallery image in explore-app.tsx.</li>
+      <li>Publish an /llms.txt file to boost AI search engine citation and indexing.</li>
+      <li>Add twitter: metadata block in app/layout.tsx for robust social preview unfurling.</li>
+    </ol>
+  </div>
+
+</div>
+
+<!-- ======================================================= 2. AUDIT CATEGORIES === -->
+<div class="section">
+  <div class="section-header">
+    <h2>2. Audit Categories</h2>
+  </div>
+
+  <h3>2.1 Technical SEO</h3>
+  <p><strong>Score:</strong> <span class="status-pass">86/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Pre-rendered Next.js HTML served directly from Vercel edge CDN</li>
+    <li>HTTP 308 permanent redirect from apex hotpicshub.online to www.hotpicshub.online</li>
+    <li>Enterprise security headers (HSTS preload, nosniff, frame-ancestors, referrer-policy)</li>
+    <li>Dedicated robots.txt with custom Googlebot-Image directives and clear disallow rules</li>
+    <li>Dual XML sitemaps (standard sitemap.xml and enriched sitemap-images.xml) with lastmod timestamps</li>
+    <li>Preconnect and dns-prefetch hints for Cloudinary CDN</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>307 Temporary Redirects on Route Variations <span class="status-warn">High</span></h4>
+    <p>Visiting /celebrities and /creators triggers Next.js redirect() without permanent flag, emitting HTTP 307. This prevents search engines from consolidating backlink authority and canonicalizing indexation.</p>
+    <p><strong>Recommendation:</strong> Configure permanent: true redirects in next.config.mjs for /celebrities -&gt; /celebrity and /creators -&gt; /creator.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Cross-Domain CDN Image Attribution <span class="status-warn">Medium</span></h4>
+    <p>Image sitemaps list images from both Cloudinary and external domains like cdni.pornpics.com. Search Console requires verified CDN domain association for optimal image indexation.</p>
+    <p><strong>Recommendation:</strong> Ensure all published images are served through your primary Cloudinary CDN domain.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Meta Generator Exposing Build Engine <span class="status-warn">Low</span></h4>
+    <p>&lt;meta name=&#x27;generator&#x27; content=&#x27;v0.app&#x27;/&gt; is rendered in the global layout.</p>
+    <p><strong>Recommendation:</strong> Remove the generator metadata field from app/layout.tsx.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.2 Core Web Vitals &amp; Performance</h3>
+  <p><strong>Score:</strong> <span class="status-warn">78/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Cloudinary dynamic format and quality compression (f_auto, q_auto)</li>
+    <li>Native loading=&#x27;lazy&#x27; implemented for below-the-fold media cards</li>
+    <li>Tailored responsive srcset and image sizes attributes</li>
+    <li>Font display swap with subset preloading via next/font/google</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>Missing fetchpriority=&#x27;high&#x27; on LCP Hero Image <span class="status-warn">High</span></h4>
+    <p>The initial hero image loads eagerly but lacks fetchpriority=&#x27;high&#x27;. In Chrome/Edge, images without high fetchpriority are scheduled behind critical scripts and stylesheets.</p>
+    <p><strong>Recommendation:</strong> Apply priority={index === 0} or fetchpriority=&#x27;high&#x27; to the leading gallery items.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>No Speculation Rules API Configured <span class="status-warn">Medium</span></h4>
+    <p>Preload check scored 50/100 due to absence of Speculation Rules. Modern browsers support prefetching and prerendering next navigations instantly.</p>
+    <p><strong>Recommendation:</strong> Inject a &lt;script type=&#x27;speculationrules&#x27;&gt; in app/layout.tsx prefetching /celebrity, /pornstar, and top category routes.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.3 Structured Data &amp; Schema.org</h3>
+  <p><strong>Score:</strong> <span class="status-pass">90/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Valid @context https://schema.org with cohesive @graph architecture</li>
+    <li>WebSite schema with integrated SearchAction EntryPoint for site search</li>
+    <li>Organization schema with official logo and social sameAs links</li>
+    <li>ImageGallery schema on homepage containing individual ImageObject definitions</li>
+    <li>Person and Profile schema on individual model detail pages with measurements and bio</li>
+    <li>BreadcrumbList and FAQSection schema on category and model routes</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>Homepage ImageGallery Item Bounds <span class="status-warn">Low</span></h4>
+    <p>ImageGallery outputs the first 30 images. Ensure all thumbnail URLs are fully qualified HTTPS strings without dynamic transformations that break caching.</p>
+    <p><strong>Recommendation:</strong> Maintain standardized canonical image URLs in schema ImageObject definitions.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.4 Content Quality &amp; On-Page SEO</h3>
+  <p><strong>Score:</strong> <span class="status-pass">82/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Single clean semantic &lt;h1&gt; with primary brand keyword anchor</li>
+    <li>Semantic &lt;h2&gt; containing structured indexable description text</li>
+    <li>130 internal crawl links connecting homepage to categories, models, and stars</li>
+    <li>100% of analyzed images contain contextual alt text with model names</li>
+    <li>Algorithmic content quality score of 91/100 (zero synthetic fluff or generic filler)</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>Grammatical Typo in Primary H1 and Meta Description <span class="status-warn">Medium</span></h4>
+    <p>H1 heading in explore-app.tsx line 1605 and page.tsx lines 11/39 reads &#x27;1,000 of Free HD Adult Photos&#x27; instead of &#x27;1,000s of&#x27; or &#x27;Thousands of&#x27;.</p>
+    <p><strong>Recommendation:</strong> Update copy to &#x27;Hot Pics Hub — 1,000s of Free HD Adult Photos &amp; Sexy Celebrity Galleries&#x27;.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Missing Twitter Card Metadata in Root Layout <span class="status-warn">Medium</span></h4>
+    <p>app/layout.tsx declares OpenGraph but omits twitter: { card: &#x27;summary_large_image&#x27;, ... }, leading to inconsistent previews when shared on X/Twitter and social platforms.</p>
+    <p><strong>Recommendation:</strong> Add full twitter metadata configuration to export const metadata in app/layout.tsx.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.5 AI Search Readiness &amp; GEO</h3>
+  <p><strong>Score:</strong> <span class="status-warn">76/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Full server-rendered HTML payload (576 words of primary content and structured data pre-rendered)</li>
+    <li>Zero WAF blocking across all major AI agent user agents (GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot)</li>
+    <li>Clear site entity identity and taxonomy structure</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>Missing /llms.txt File <span class="status-warn">Medium</span></h4>
+    <p>HTTP 404 on /llms.txt. While not required for classic Google web indexation, llms.txt provides a clean summary and Markdown link manifest for AI crawlers like ChatGPT Search and Perplexity.</p>
+    <p><strong>Recommendation:</strong> Create public/llms.txt with an H1, summary, and links to /celebrity, /pornstar, and top categories.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Wildcard-Only AI Crawlers in robots.txt <span class="status-warn">Low</span></h4>
+    <p>AI crawlers currently fall through to the wildcard User-agent: * rule without explicit declarations.</p>
+    <p><strong>Recommendation:</strong> Add named User-agent blocks for OAI-SearchBot, Claude-SearchBot, and PerplexityBot if search citability is desired.</p>
+  </div>
+  <hr class="divider">
+</div>
+
+<!-- ======================================================= 3. ACTION PLAN === -->
+<div class="section">
+  <div class="section-header">
+    <h2>3. Action Plan</h2>
+  </div>
+
+  <div class="roadmap-phase">
+    <h4>Phase 1: Immediate Quick Wins (1-2 Hours) <span class="effort">Day 1</span></h4>
+    <ul>
+      <li>Fix typo &#x27;1,000 of&#x27; -&gt; &#x27;1,000s of&#x27; in components/explore-app.tsx and app/(public)/page.tsx</li>
+      <li>Add fetchpriority=&#x27;high&#x27; / priority to the first 2-4 gallery images in ExploreApp to improve LCP</li>
+      <li>Add permanent redirects in next.config.mjs for /celebrities -&gt; /celebrity and /creators -&gt; /creator</li>
+      <li>Add twitter: metadata block in app/layout.tsx and remove generator: &#x27;v0.app&#x27;</li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 2: Performance &amp; User Experience (Week 1) <span class="effort">Week 1</span></h4>
+    <ul>
+      <li>Implement Speculation Rules API script tag in app/layout.tsx for instant next-page rendering</li>
+      <li>Ensure cross-domain images in sitemaps are mirrored on your verified Cloudinary CDN</li>
+      <li>Audit lazy-loading threshold on mobile viewport</li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 3: AI Search &amp; Authority (Weeks 2-3) <span class="effort">Weeks 2-3</span></h4>
+    <ul>
+      <li>Deploy public/llms.txt and public/llms-full.txt with categorized platform overview</li>
+      <li>Configure explicit AI crawler directives in app/robots.ts</li>
+      <li>Enrich ImageGallery Schema.org with detailed keyword annotations</li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 4: Monitoring &amp; Ongoing Governance (Month 1+) <span class="effort">Ongoing</span></h4>
+    <ul>
+      <li>Monitor Google Search Console Image Search impressions and click-through rates</li>
+      <li>Track Core Web Vitals (INP, LCP, CLS) in Vercel Speed Insights</li>
+      <li>Review Bing Webmaster Tools IndexNow submissions for instant image discovery</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================================================= DATA SOURCES & METHODOLOGY === -->
+<div class="section" style="text-align: center; padding-top: 15mm;">
+  <hr class="divider">
+  <h3 style="text-align: left;">Data Sources &amp; Methodology</h3>
+  <table>
+    <thead>
+      <tr><th>Source</th><th>Description</th><th>Update Frequency</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PageSpeed Insights API</td>
+          <td>Lighthouse lab audit (mobile emulation, Moto G Power, slow 4G)</td>
+          <td>Real-time</td></tr>
+      <tr><td>Chrome UX Report (CrUX)</td>
+          <td>28-day rolling field data from real Chrome users</td>
+          <td>Daily ~04:00 UTC</td></tr>
+      <tr><td>CrUX History API</td>
+          <td>25-week p75 trend data per metric</td>
+          <td>Weekly</td></tr>
+      <tr><td>Google Search Console</td>
+          <td>Search Analytics (clicks, impressions, CTR, position)</td>
+          <td>2-3 day lag</td></tr>
+      <tr><td>URL Inspection API</td>
+          <td>Per-URL index status, coverage state, crawl info</td>
+          <td>Real-time (2,000/day)</td></tr>
+    </tbody>
+  </table>
+  <p style="color: #94a3b8; font-size: 9pt; margin-top: 5mm;">
+    Report generated by Claude SEO (Google SEO Intelligence Skill), October 31, 2026<br>
+    Methodology based on Google Web Vitals thresholds, Search Console documentation, and Lighthouse scoring algorithms.
+  </p>
+</div>
+
+</body>
+</html>

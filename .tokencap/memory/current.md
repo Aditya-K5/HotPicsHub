@@ -1,24 +1,24 @@
 # TokenCap Memory
 
-Generated: October 31, 2026 at 10:51 AM
+Generated: October 31, 2026 at 02:07 PM
 
 **Branch:** `main`
 
 ## Current Task
 
-Working on `main` with 73 uncommitted files:
-- .tokencap/graph/summary.md
-- .tokencap/savings.json
-- .tokencap/snapshot.md
-- .tokencap/stats.json
-- app/(public)/categories/[slug]/page.tsx
-- app/(public)/categories/page.tsx
-- app/(public)/celebrity/[slug]/page.tsx
-- app/(public)/celebrity/page.tsx
-- app/(public)/creator/[slug]/page.tsx
-- app/(public)/creator/page.tsx
-- app/(public)/leaderboard/page.tsx
-- app/(public)/models/[slug]/page.tsx
+Working on `main` with 47 uncommitted files:
+- app/(public)/celebrities/page.tsx
+- app/(public)/creators/page.tsx
+- app/(public)/page.tsx
+- app/layout.tsx
+- app/robots.ts
+- components/explore-app.tsx
+- components/gallery-card.tsx
+- components/image-skeleton.tsx
+- components/model-card.tsx
+- components/sidebar.tsx
+- components/ui/cld-image.tsx
+- next.config.mjs
 
 ## Developer Intent
 
@@ -26,18 +26,18 @@ Not inferred from local repository evidence.
 
 ## Known Issues
 
-- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:21:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:21:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:22:- .tokencap/memory/current.md:22:- .tokencap/memory/current.md:21:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:22:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:22:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:23:- .tokencap/memory/current.md:23:- .tokencap/memory/current.md:22:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:23:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:23:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:23:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
-- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:28:- .tokencap/snapshot.md:476:- .tokencap/memory/current.md:29 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:29:- .tokencap/snapshot.md:477:- .tokencap/memory/dev-notes.md:27 - No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:30:- .tokencap/snapshot.md:6618:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:31:- .tokencap/snapshot.md:6688:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:37:- .tokencap/memory/dev-notes.md:27:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:29:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:38:- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:25:- .tokencap/memory/dev-notes.md:27:- No failing test output or TODO/FIXME markers detected.
-- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:39:- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/current.md:26:- .tokencap/snapshot.md:47:| TODO notes | 2 |
-- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:40:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:40:- .tokencap/memory/dev-notes.md:30:- .tokencap/memory/current.md:27:- .tokencap/snapshot.md:474:## TODO / FIXME / HACK Notes
+- .agents/skills/security-audit/ATTACK-CLASSES.md:114:- Are there any TODO/FIXME/HACK/XXX comments that reference security? (`TODO: add auth`, `FIXME: validate input`, `HACK: skip permission check`)
+- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:21:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:21:-...
+- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:22:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:22:-...
+- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:23:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:23:-...
+- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:24:-...
+- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:25:-...
+- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:26:-...
+- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:27:-...
+- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:28:-...
+- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:29:-...
+- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:30:-...
+- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:31:-...
 
 ## Constraints
 
@@ -49,81 +49,53 @@ Not inferred from local repository evidence.
 
 ## Recent Changed Files
 
-- .tokencap/debug/notes.md
-- .tokencap/graph/summary.md
-- .tokencap/memory/dev-notes.md
-- .tokencap/savings.json
-- .tokencap/snapshot.md
-- .tokencap/stats.json
-- app/(public)/categories/[slug]/page.tsx
-- app/(public)/categories/page.tsx
-- app/(public)/celebrity/[slug]/page.tsx
-- app/(public)/celebrity/page.tsx
-- app/(public)/creator/[slug]/page.tsx
-- app/(public)/creator/page.tsx
-- app/(public)/leaderboard/page.tsx
-- app/(public)/models/[slug]/page.tsx
+- app/(public)/celebrities/page.tsx
+- app/(public)/creators/page.tsx
 - app/(public)/page.tsx
-- app/(public)/photo/[id]/page.tsx
-- app/(public)/pornstar/page.tsx
-- app/(public)/tags/[slug]/page.tsx
-- app/(public)/upload/page.tsx
-- app/(public)/videos/page.tsx
-- app/api/auth/login/route.ts
-- app/api/auth/logout/route.ts
-- app/api/auth/register/route.ts
-- app/api/cron/sync-pornhub-ranks/route.ts
-- app/api/pornpics/image-proxy/route.ts
-- app/auth/callback/route.ts
-- app/globals.css
 - app/layout.tsx
-- components/add-celebrity-modal.tsx
-- components/admin-categories.tsx
-- components/admin-iafd-sync-card.tsx
-- components/admin-images.tsx
-- components/admin-nav.tsx
-- components/admin-pornpics-import-page.tsx
-- components/admin-pornstar-rank-sync-card.tsx
-- components/admin-tags.tsx
-- components/admin-upload-chart.tsx
-- components/auth-form.tsx
-- components/bulk-uploader.tsx
-- components/celebrity-card.tsx
-- components/celebrity-form.tsx
-- components/celebrity-grid.tsx
-- components/celebrity-management.tsx
-- components/celebrity-selector.tsx
-- components/cloudinary-uploader.tsx
-- components/comments-panel.tsx
-- components/creator-management.tsx
+- app/robots.ts
 - components/explore-app.tsx
-- components/grid-size-selector.tsx
-- components/image-viewer-modal.tsx
-- components/matrix-coming-soon.tsx
-- components/model-form.tsx
-- components/model-grid.tsx
-- components/model-management.tsx
-- components/photo-owner-edit-button.tsx
-- components/seo/faq-section.tsx
-- components/seo/indexnow-admin-card.tsx
+- components/gallery-card.tsx
+- components/image-skeleton.tsx
+- components/model-card.tsx
 - components/sidebar.tsx
-- components/sponsor-cta.tsx
 - components/ui/cld-image.tsx
-- components/user-edit-image-modal.tsx
-- components/user-management.tsx
-- components/user-upload-modal.tsx
-- lib/actions/auth-actions.ts
-- lib/services/pornpics.ts
 - next.config.mjs
-- proxy.ts
-- scripts/migrations/user-profiles-and-uploads.sql
+- test/auth-flow.test.ts
 - tsconfig.tsbuildinfo
-- .agents/skills/
-- app/tokens.css
-- lib/auth-redirect.ts
-- lib/auth-security.ts
-- scripts/migrations/fix-profiles-rls.sql
-- skills-lock.json
+- hotpicshub.online-audit/ACTION-PLAN.md
+- hotpicshub.online-audit/FULL-AUDIT-REPORT.md
+- hotpicshub.online-audit/Google-SEO-Report-hotpicshub.online-full.html
+- hotpicshub.online-audit/audit-data.json
+- hotpicshub.online-audit/findings/content.md
+- hotpicshub.online-audit/findings/geo.md
+- hotpicshub.online-audit/findings/performance.md
+- hotpicshub.online-audit/findings/schema.md
+- hotpicshub.online-audit/findings/technical.md
+- hotpicshub.online-audit/html-analysis-updated.json
+- hotpicshub.online-audit/html-analysis.json
+- hotpicshub.online-audit/json-ld.json
+- hotpicshub.online-audit/pagespeed-mobile.json
+- hotpicshub.online-audit/render-meta.json
+- hotpicshub.online-audit/rendered-homepage.html
+- hotpicshub.online-audit/screenshots/www_hotpicshub_online_desktop.png
+- hotpicshub.online-audit/screenshots/www_hotpicshub_online_laptop.png
+- hotpicshub.online-audit/screenshots/www_hotpicshub_online_mobile.png
+- hotpicshub.online-audit/screenshots/www_hotpicshub_online_tablet.png
+- hotpicshub.online-audit/visual-analysis.json
+- public/llms-full.txt
+- public/llms.txt
+- scripts/inspect-h2-bottom.js
+- scripts/inspect-h2-full.js
+- scripts/inspect-h2-pos.js
+- scripts/inspect-model-h2.js
+- scripts/inspect-pornpics-css.js
+- scripts/inspect-pornpics-img-size.js
+- scripts/inspect-pornpics.js
+- scripts/inspect-tiles-img.js
+- scripts/inspect-tiles.js
+- scripts/list-all-model-thumbs.js
+- scripts/probe-angela.js
 
 ## Next Steps
 

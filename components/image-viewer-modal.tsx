@@ -21,6 +21,7 @@ import {
   Maximize2,
   Minimize2,
   ArrowLeft,
+  ImageOff,
 } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
 import { DotsRing } from '@/components/dots-ring'
@@ -260,6 +261,7 @@ export function ImageViewerModal({
   const totalCount = images.length
 
   const [imageLoaded, setImageLoaded] = useState(false)
+  const [hasError, setHasError] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [isFullView, setIsFullView] = useState(false)
@@ -442,6 +444,7 @@ export function ImageViewerModal({
   // Reset loaded and pinch state when image changes
   useEffect(() => {
     setImageLoaded(false)
+    setHasError(false)
     setShareOpen(false)
     setCopied(false)
     setTouchDeltaX(0)
@@ -969,15 +972,32 @@ export function ImageViewerModal({
             }}
             className="relative flex max-h-full max-w-full items-center justify-center will-change-transform"
           >
-            {/* Loading spinner */}
-            {!imageLoaded && (
+            {/* Error or Loading spinner */}
+            {hasError ? (
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 p-6 text-center text-white/80">
+                <div className="grid size-12 place-items-center rounded-full bg-rose-500/20 text-rose-400">
+                  <ImageOff className="size-6" />
+                </div>
+                <p className="text-sm font-medium">Unable to load photo</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHasError(false)
+                    setImageLoaded(false)
+                  }}
+                  className="rounded-lg bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : !imageLoaded ? (
               <span className="absolute inset-0 flex items-center justify-center">
                 <DotsRing className="size-16 text-white" />
               </span>
-            )}
+            ) : null}
 
             <CldImage
-              key={image.id}
+              key={`${image.id}-${hasError}`}
               src={image.src}
               alt={image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
               width={image.width || 1920}
@@ -991,7 +1011,14 @@ export function ImageViewerModal({
               } ${
                 imageLoaded ? 'opacity-100' : 'opacity-0'
               }`}
-              onLoad={() => setImageLoaded(true)}
+              onLoad={() => {
+                setImageLoaded(true)
+                setHasError(false)
+              }}
+              onError={() => {
+                setHasError(true)
+                setImageLoaded(false)
+              }}
             />
           </div>
 

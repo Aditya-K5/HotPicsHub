@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useRouter, usePathname } from 'next/navigation'
 import { Home, Grid3x3, User, Star, Video, X, Menu, Shield, LogIn, UserPlus, Trophy, MessageSquare } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
@@ -37,7 +38,7 @@ function NavItem({
   icon: React.ElementType
   label: string
   active?: boolean
-  onClick?: (e: React.MouseEvent) => void
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void
   isCollapsed?: boolean
   badge?: string
   badgeClassName?: string
@@ -110,9 +111,13 @@ export function Sidebar({
   isFavoritesActive,
   onFavoritesClick,
 }: SidebarProps) {
+  const router = useRouter()
+  const pathname = usePathname()
   const [isHovered, setIsHovered] = useState(false)
   const leaveTimerRef = useRef<NodeJS.Timeout | null>(null)
   const asideRef = useRef<HTMLElement>(null)
+
+  const currentPath = activePath || pathname
 
   const handleMouseEnter = () => {
     if (leaveTimerRef.current) {
@@ -131,7 +136,7 @@ export function Sidebar({
   // Collapse immediately upon route change
   useEffect(() => {
     setIsHovered(false)
-  }, [activePath])
+  }, [currentPath])
 
   // Click outside listener for safety
   useEffect(() => {
@@ -153,9 +158,27 @@ export function Sidebar({
 
   const effectiveCollapsed = isCollapsed && !isHovered
 
-  const handleItemClick = (e: React.MouseEvent, originalOnClick?: (e: React.MouseEvent) => void) => {
-    setIsHovered(false)
-    originalOnClick?.(e)
+  const handleItemNav = (href: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return
+    }
+
+    if (href === currentPath) {
+      e.preventDefault()
+      if (href === '/') {
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('hph-reset-home'))
+        }
+      }
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+      setIsHovered(false)
+      return
+    }
+
+    e.preventDefault()
+    router.push(href)
   }
 
   return (
@@ -181,57 +204,55 @@ export function Sidebar({
           href="/"
           icon={Home}
           label="Home"
-          active={activePath === '/'}
+          active={currentPath === '/'}
           isCollapsed={effectiveCollapsed}
-          onClick={(e) => handleItemClick(e)}
+          onClick={(e) => handleItemNav('/', e)}
         />
 
         <NavItem
           href="/categories"
           icon={Grid3x3}
           label="Categories"
-          active={activePath?.startsWith('/categories') ?? false}
+          active={currentPath?.startsWith('/categories') ?? false}
           isCollapsed={effectiveCollapsed}
-          onClick={(e) => handleItemClick(e)}
+          onClick={(e) => handleItemNav('/categories', e)}
         />
 
         <NavItem
           href="/pornstar"
           icon={User}
           label="Pornstars"
-          active={activePath?.startsWith('/pornstar') || activePath?.startsWith('/models') || false}
+          active={currentPath?.startsWith('/pornstar') || currentPath?.startsWith('/models') || false}
           isCollapsed={effectiveCollapsed}
-          onClick={(e) => handleItemClick(e)}
+          onClick={(e) => handleItemNav('/pornstar', e)}
         />
 
         <NavItem
           href="/celebrity"
           icon={Star}
           label="Celebrities"
-          active={activePath?.startsWith('/celebrity') || activePath?.startsWith('/celebrities') || false}
+          active={currentPath?.startsWith('/celebrity') || currentPath?.startsWith('/celebrities') || false}
           isCollapsed={effectiveCollapsed}
-          onClick={(e) => handleItemClick(e)}
+          onClick={(e) => handleItemNav('/celebrity', e)}
         />
 
         <NavItem
           href="/creator"
           icon={Video}
           label="Creators"
-          active={activePath?.startsWith('/creator') || activePath?.startsWith('/creators') || false}
+          active={currentPath?.startsWith('/creator') || currentPath?.startsWith('/creators') || false}
           isCollapsed={effectiveCollapsed}
-          onClick={(e) => handleItemClick(e)}
+          onClick={(e) => handleItemNav('/creator', e)}
         />
 
         <NavItem
           href="/leaderboard"
           icon={Trophy}
           label="Leaderboard"
-          active={activePath === '/leaderboard'}
+          active={currentPath === '/leaderboard'}
           isCollapsed={effectiveCollapsed}
-          onClick={(e) => handleItemClick(e)}
+          onClick={(e) => handleItemNav('/leaderboard', e)}
         />
-
-
       </div>
     </aside>
   )
@@ -258,7 +279,16 @@ export function MobileSidebarDrawer({
   isFavoritesActive?: boolean
   onFavoritesClick?: () => void
 }) {
+  const router = useRouter()
+  const pathname = usePathname()
   const drawerRef = useRef<HTMLDivElement>(null)
+
+  const currentPath = activePath || pathname
+
+  // Close on route change
+  useEffect(() => {
+    onClose()
+  }, [pathname, onClose])
 
   // Close on Escape key
   useEffect(() => {
@@ -277,6 +307,32 @@ export function MobileSidebarDrawer({
     document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = prev }
   }, [open])
+
+  const handleMobileNav = (href: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return
+    }
+
+    e.preventDefault()
+
+    if (href === currentPath) {
+      if (href === '/') {
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('hph-reset-home'))
+        }
+      }
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+      onClose()
+      return
+    }
+
+    // Programmatically push the new route FIRST
+    router.push(href)
+    // Then close the drawer
+    onClose()
+  }
 
   if (!open) return null
 
@@ -306,7 +362,7 @@ export function MobileSidebarDrawer({
             href="/"
             className="flex items-center text-base font-semibold tracking-tight uppercase whitespace-nowrap select-none"
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
-            onClick={onClose}
+            onClick={(e) => handleMobileNav('/', e)}
           >
             <span className="whitespace-nowrap leading-none">HotPicsHub</span>
             <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 leading-none">
@@ -329,48 +385,48 @@ export function MobileSidebarDrawer({
             href="/"
             icon={Home}
             label="Home"
-            active={activePath === '/'}
-            onClick={onClose}
+            active={currentPath === '/'}
+            onClick={(e) => handleMobileNav('/', e)}
           />
 
           <NavItem
             href="/categories"
             icon={Grid3x3}
             label="Categories"
-            active={activePath?.startsWith('/categories') ?? false}
-            onClick={onClose}
+            active={currentPath?.startsWith('/categories') ?? false}
+            onClick={(e) => handleMobileNav('/categories', e)}
           />
 
           <NavItem
             href="/pornstar"
             icon={User}
             label="Pornstars"
-            active={activePath?.startsWith('/pornstar') || activePath?.startsWith('/models') || false}
-            onClick={onClose}
+            active={currentPath?.startsWith('/pornstar') || currentPath?.startsWith('/models') || false}
+            onClick={(e) => handleMobileNav('/pornstar', e)}
           />
 
           <NavItem
             href="/celebrity"
             icon={Star}
             label="Celebrities"
-            active={activePath?.startsWith('/celebrity') || activePath?.startsWith('/celebrities') || false}
-            onClick={onClose}
+            active={currentPath?.startsWith('/celebrity') || currentPath?.startsWith('/celebrities') || false}
+            onClick={(e) => handleMobileNav('/celebrity', e)}
           />
 
           <NavItem
             href="/creator"
             icon={Video}
             label="Creators"
-            active={activePath?.startsWith('/creator') || activePath?.startsWith('/creators') || false}
-            onClick={onClose}
+            active={currentPath?.startsWith('/creator') || currentPath?.startsWith('/creators') || false}
+            onClick={(e) => handleMobileNav('/creator', e)}
           />
 
           <NavItem
             href="/leaderboard"
             icon={Trophy}
             label="Leaderboard"
-            active={activePath === '/leaderboard'}
-            onClick={onClose}
+            active={currentPath === '/leaderboard'}
+            onClick={(e) => handleMobileNav('/leaderboard', e)}
           />
 
           {isLoggedIn && (
@@ -378,8 +434,8 @@ export function MobileSidebarDrawer({
               href="/profile"
               icon={User}
               label="My Profile"
-              active={activePath === '/profile'}
-              onClick={onClose}
+              active={currentPath === '/profile'}
+              onClick={(e) => handleMobileNav('/profile', e)}
             />
           )}
 
@@ -389,20 +445,23 @@ export function MobileSidebarDrawer({
               <span className="px-4 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 Browse Categories
               </span>
-              {categories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/categories/${cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  onClick={onClose}
-                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
-                    activePath === `/categories/${cat.slug}`
-                      ? 'bg-muted text-foreground'
-                      : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                  }`}
-                >
-                  {cat.name}
-                </Link>
-              ))}
+              {categories.map((cat) => {
+                const catHref = `/categories/${cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')}`
+                return (
+                  <Link
+                    key={cat.id}
+                    href={catHref}
+                    onClick={(e) => handleMobileNav(catHref, e)}
+                    className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
+                      currentPath === `/categories/${cat.slug}`
+                        ? 'bg-muted text-foreground'
+                        : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                    }`}
+                  >
+                    {cat.name}
+                  </Link>
+                )
+              })}
             </div>
           )}
 
@@ -412,7 +471,8 @@ export function MobileSidebarDrawer({
               href="/admin"
               icon={Shield}
               label="Admin Dashboard"
-              onClick={onClose}
+              active={currentPath?.startsWith('/admin')}
+              onClick={(e) => handleMobileNav('/admin', e)}
             />
           )}
 
@@ -431,20 +491,22 @@ export function MobileSidebarDrawer({
             <span className="ml-3.5">Feedback &amp; Suggestions</span>
           </button>
 
-          {/* Auth links (mobile) — moved here from the removed header hamburger menu */}
+          {/* Auth links (mobile) */}
           {!isLoggedIn && (
             <div className="mt-2 flex flex-col gap-2 border-t border-border/60 pt-4">
               <NavItem
                 href="/login"
                 icon={LogIn}
                 label="Log in"
-                onClick={onClose}
+                active={currentPath === '/login'}
+                onClick={(e) => handleMobileNav('/login', e)}
               />
               <NavItem
                 href="/register"
                 icon={UserPlus}
                 label="Register"
-                onClick={onClose}
+                active={currentPath === '/register'}
+                onClick={(e) => handleMobileNav('/register', e)}
               />
             </div>
           )}

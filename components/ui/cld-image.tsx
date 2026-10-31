@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useRef, useEffect } from "react";
 import { CldImage as NextCldImage, type CldImageProps } from "next-cloudinary";
 
 export function CldImage({
@@ -18,20 +19,88 @@ export function CldImage({
     src.startsWith("http") &&
     !src.includes("res.cloudinary.com");
 
+  const [fallbackToProxy, setFallbackToProxy] = useState(false);
+  const prevSrcRef = useRef(src);
+  const hasTriggeredLoadRef = useRef(false);
+
+  useEffect(() => {
+    if (prevSrcRef.current !== src) {
+      prevSrcRef.current = src;
+      setFallbackToProxy(false);
+      hasTriggeredLoadRef.current = false;
+    }
+  }, [src]);
+
   if (isExternalUrl) {
-    const { className, alt, width, height, loading, priority, style } = props as any;
+    const {
+      className,
+      alt,
+      width,
+      height,
+      loading,
+      priority,
+      style,
+      fill,
+      sizes,
+      onLoad,
+      onError,
+      ...restProps
+    } = props as any;
+
+    const computedStyle: React.CSSProperties = fill
+      ? {
+          position: "absolute",
+          height: "100%",
+          width: "100%",
+          left: 0,
+          top: 0,
+          right: 0,
+          bottom: 0,
+          objectFit: style?.objectFit,
+          objectPosition: style?.objectPosition,
+          ...style,
+        }
+      : style;
+
+    const isPornpics = typeof src === "string" && (src.includes("pornpics.com") || src.includes("cdni."));
+    const finalSrc =
+      fallbackToProxy && isPornpics
+        ? `/api/pornpics/image-proxy?url=${encodeURIComponent(src)}`
+        : src;
+
+    const handleLoad = (e: any) => {
+      hasTriggeredLoadRef.current = true;
+      if (onLoad) onLoad(e);
+    };
+
     return (
       <img
-        src={src}
+        ref={(el) => {
+          if (el && el.complete && el.naturalWidth > 0 && !hasTriggeredLoadRef.current) {
+            hasTriggeredLoadRef.current = true;
+            if (onLoad) onLoad({ currentTarget: el, target: el } as any);
+          }
+        }}
+        src={finalSrc}
         alt={alt || ""}
-        width={width}
-        height={height}
+        width={fill ? undefined : width}
+        height={fill ? undefined : height}
         loading={priority ? "eager" : loading || "lazy"}
         fetchPriority={priority ? "high" : undefined}
         decoding={decoding}
         referrerPolicy="no-referrer"
+        sizes={sizes}
         className={className}
-        style={style}
+        style={computedStyle}
+        onLoad={handleLoad}
+        onError={(e) => {
+          if (!fallbackToProxy && isPornpics) {
+            setFallbackToProxy(true);
+          } else if (onError) {
+            onError(e);
+          }
+        }}
+        {...restProps}
       />
     );
   }

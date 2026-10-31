@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-10-31T05:21:07.465Z",
+  "generatedAt": "2026-10-31T08:37:38.702Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -37,23 +37,52 @@
   },
   "clusters": [
     {
-      "name": "Other",
+      "name": "Components (client)",
       "files": [
-        ".agents/skills/hallmark/agents/openai.yaml",
-        ".agents/skills/hallmark/scripts/fixtures/tailwind-fail/Hero.tsx",
-        ".agents/skills/hallmark/scripts/fixtures/tailwind-pass/Hero.tsx",
-        ".agents/skills/hallmark/scripts/imagegen.mjs",
-        ".agents/skills/hallmark/scripts/install-hook.mjs",
-        ".agents/skills/hallmark/scripts/install.mjs",
-        ".agents/skills/hallmark/scripts/lint-hook.mjs",
-        ".agents/skills/hallmark/scripts/picture.mjs",
-        ".agents/skills/hallmark/scripts/refcheck.mjs",
-        ".agents/skills/hallmark/scripts/sloplint.mjs",
-        ".agents/skills/hallmark/scripts/theme.mjs",
-        ".github/workflows/sync-pornhub-ranks.yml",
-        ".tokencap/constitution/api-contracts.yaml",
-        ".tokencap/constitution/constitution.yaml",
+        "app/(public)/2257/page.tsx",
+        "components/legal/legal-page-shell.tsx",
+        "app/(public)/contact/page.tsx",
+        "components/contact-form.tsx",
+        "app/(public)/dmca/page.tsx",
+        "app/(public)/photo/[id]/page.tsx",
+        "components/photo-owner-edit-button.tsx",
+        "components/footer.tsx",
+        "components/pinch-zoom-image.tsx",
+        "components/photo-share-button.tsx",
+        "components/photo-engagement-bar.tsx",
+        "components/comments-panel.tsx",
+        "components/sponsor-cta.tsx",
+        "components/model-grid.tsx",
+        "app/(public)/privacy/page.tsx",
+        "app/(public)/terms/page.tsx",
+        "components/user-upload-modal.tsx",
+        "lib/actions/comment-actions.ts",
+        "lib/supabase/client.ts",
+        "components/user-icon.tsx",
+        "lib/hooks/use-image-reactions.ts",
+        "components/user-edit-image-modal.tsx",
+        "test/comment-actions.test.ts",
+        "test/likes-dislikes-views.test.ts"
+      ],
+      "risk": "HIGH",
+      "centralFile": "lib/supabase/client.ts",
+      "dependsOn": [
+        "Components (public-gallery)",
+        "Components (auth-admin)",
+        "Lib (server)",
+        "Components (button)",
+        "Test (keys)"
+      ],
+      "usedBy": [
+        "Components (public-gallery)",
+        "Components (auth-admin)"
+      ]
+    },
+    {
+      "name": "(Public) (image-skeleton)",
+      "files": [
         "app/(public)/categories/[slug]/loading.tsx",
+        "components/image-skeleton.tsx",
         "app/(public)/categories/loading.tsx",
         "app/(public)/celebrity/[slug]/loading.tsx",
         "app/(public)/celebrity/loading.tsx",
@@ -65,194 +94,293 @@
         "app/(public)/models/loading.tsx",
         "app/(public)/pornstar/loading.tsx",
         "app/(public)/tags/[slug]/loading.tsx",
-        "app/(public)/tags/loading.tsx",
-        "app/manifest.ts",
-        "app/not-found.tsx",
-        "app/robots.ts",
-        "app/sitemap.ts",
-        "proxy.ts",
-        "scripts/cron-weekly-sync.ts",
-        "scripts/diagnose-masonry.ts",
-        "scripts/diagnose-mobile-scroll.ts",
-        "scripts/indexnow-submit.mjs"
+        "app/(public)/tags/loading.tsx"
       ],
       "risk": "HIGH",
-      "centralFile": ".agents/skills/hallmark/agents/openai.yaml",
-      "dependsOn": [],
-      "usedBy": []
+      "centralFile": "components/image-skeleton.tsx",
+      "dependsOn": [
+        "Components (public-gallery)"
+      ],
+      "usedBy": [
+        "Components (public-gallery)"
+      ]
+    },
+    {
+      "name": "Components (public-gallery)",
+      "files": [
+        "app/(public)/categories/[slug]/page.tsx",
+        "components/explore-app.tsx",
+        "components/seo/json-ld.tsx",
+        "components/seo/breadcrumbs.tsx",
+        "components/seo/faq-section.tsx",
+        "lib/data/public-gallery.ts",
+        "app/(public)/categories/page.tsx",
+        "components/ui/cld-image.tsx",
+        "app/(public)/celebrity/[slug]/page.tsx",
+        "components/model-card.tsx",
+        "lib/utils/parse-profile-description.ts",
+        "components/profile-about-card.tsx",
+        "components/celebrity-similar-nav.tsx",
+        "app/(public)/celebrity/page.tsx",
+        "components/celebrity-grid.tsx",
+        "app/(public)/creator/[slug]/page.tsx",
+        "components/creator-similar-nav.tsx",
+        "app/(public)/creator/page.tsx",
+        "components/creator-grid.tsx",
+        "app/(public)/models/[slug]/page.tsx",
+        "components/model-similar-nav.tsx",
+        "app/(public)/page.tsx",
+        "lib/utils.ts",
+        "lib/seo/image-seo.ts",
+        "app/(public)/pornstar/page.tsx",
+        "app/(public)/tags/[slug]/page.tsx",
+        "app/(public)/tags/page.tsx",
+        "app/(public)/upload/page.tsx",
+        "app/feed.xml/route.ts",
+        "app/sitemap-images.xml/route.ts",
+        "app/sitemap.ts",
+        "components/celebrity-card.tsx",
+        "components/creator-card.tsx",
+        "components/dots-ring.tsx",
+        "components/image-viewer-modal.tsx",
+        "components/favorite-count-badge.tsx",
+        "lib/hooks/use-favorite-counts.ts",
+        "components/sidebar.tsx",
+        "lib/search-history.ts",
+        "components/gallery-card.tsx",
+        "lib/hooks/use-column-count.ts",
+        "components/grid-size-selector.tsx",
+        "components/model-gallery.tsx",
+        "test/gallery-sort-randomization.test.ts",
+        "test/lcp-image-optimization.test.ts"
+      ],
+      "risk": "HIGH",
+      "centralFile": "lib/data/public-gallery.ts",
+      "dependsOn": [
+        "Components (client)",
+        "Lib (server)",
+        "Components (auth-admin)",
+        "Components (button)",
+        "(Public) (image-skeleton)",
+        "Queries (normalize)",
+        "Components (back-to-top)",
+        "Test (keys)"
+      ],
+      "usedBy": [
+        "Components (auth-admin)",
+        "Components (client)",
+        "Components (button)",
+        "Test (keys)",
+        "(Public) (image-skeleton)",
+        "Lib (server)"
+      ]
     },
     {
       "name": "Frontend",
       "files": [
-        "app/(public)/2257/page.tsx",
-        "app/(public)/categories/[slug]/page.tsx",
-        "app/(public)/categories/page.tsx",
         "app/(public)/celebrities/page.tsx",
-        "app/(public)/celebrity/[slug]/page.tsx",
-        "app/(public)/celebrity/page.tsx",
-        "app/(public)/contact/page.tsx",
-        "app/(public)/creator/[slug]/page.tsx",
-        "app/(public)/creator/page.tsx",
         "app/(public)/creators/page.tsx",
-        "app/(public)/dmca/page.tsx",
-        "app/(public)/favorites/page.tsx",
-        "app/(public)/leaderboard/page.tsx",
-        "app/(public)/models/[slug]/page.tsx",
         "app/(public)/models/page.tsx",
-        "app/(public)/page.tsx",
-        "app/(public)/photo/[id]/page.tsx",
-        "app/(public)/pornstar/page.tsx",
-        "app/(public)/privacy/page.tsx",
+        "app/admin/accounts/page.tsx"
+      ],
+      "risk": "HIGH",
+      "centralFile": "app/(public)/celebrities/page.tsx",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
+      "name": "Components (auth-admin)",
+      "files": [
+        "app/(public)/favorites/page.tsx",
+        "lib/auth-admin.ts",
+        "app/(public)/leaderboard/page.tsx",
+        "components/user-rank-badge.tsx",
+        "lib/actions/profile-actions.ts",
+        "lib/reputation.ts",
+        "app/(public)/login/page.tsx",
+        "components/auth-form.tsx",
         "app/(public)/profile/page.tsx",
+        "components/profile-view.tsx",
         "app/(public)/register/page.tsx",
-        "app/(public)/tags/[slug]/page.tsx",
-        "app/(public)/tags/page.tsx",
-        "app/(public)/terms/page.tsx",
-        "app/(public)/upload/page.tsx",
         "app/(public)/user/[id]/page.tsx",
-        "app/admin/accounts/page.tsx",
-        "app/admin/bulk-upload/page.tsx",
-        "app/admin/categories/page.tsx",
         "app/admin/celebrities/page.tsx",
         "app/admin/creators/page.tsx",
-        "app/admin/images/page.tsx",
-        "app/admin/layout.tsx",
         "app/admin/models/page.tsx",
-        "app/admin/page.tsx",
-        "app/admin/pornpics/page.tsx",
         "app/admin/pornstars/page.tsx",
+        "app/admin/users/page.tsx",
+        "components/user-management.tsx",
+        "lib/actions/user-actions.ts",
+        "app/auth/callback/route.ts",
+        "lib/auth-redirect.ts",
+        "lib/actions/auth-actions.ts",
+        "lib/data/avatar-styles.ts",
+        "proxy.ts",
+        "test/auth-flow.test.ts",
+        "test/leaderboard.test.ts"
+      ],
+      "risk": "HIGH",
+      "centralFile": "lib/auth-admin.ts",
+      "dependsOn": [
+        "Components (public-gallery)",
+        "Lib (server)",
+        "Components (button)",
+        "Components (client)",
+        "Test (keys)"
+      ],
+      "usedBy": [
+        "Components (client)",
+        "Components (public-gallery)",
+        "Components (button)",
+        "Lib (server)",
+        "Test (keys)"
+      ]
+    },
+    {
+      "name": "Lib (server)",
+      "files": [
+        "lib/supabase/server.ts",
         "app/admin/tags/page.tsx",
         "app/admin/upload/page.tsx",
-        "app/admin/users/page.tsx",
-        "app/layout.tsx",
-        "components/add-celebrity-modal.tsx",
-        "components/add-creator-modal.tsx",
-        "components/admin-categories.tsx",
-        "components/admin-iafd-sync-card.tsx",
-        "components/admin-images.tsx",
-        "components/admin-nav.tsx",
-        "components/admin-pornpics-import-page.tsx",
-        "components/admin-pornstar-rank-sync-card.tsx",
-        "components/admin-tags.tsx",
-        "components/age-gate.tsx",
-        "components/back-to-top.tsx",
-        "components/bulk-uploader.tsx",
-        "components/celebrity-card.tsx",
-        "components/celebrity-form.tsx",
-        "components/celebrity-grid.tsx",
-        "components/celebrity-management.tsx",
-        "components/celebrity-selector.tsx",
-        "components/celebrity-similar-nav.tsx",
-        "components/cloudinary-uploader.tsx",
-        "components/comments-panel.tsx",
-        "components/contact-form.tsx",
-        "components/creator-card.tsx",
-        "components/creator-form.tsx",
-        "components/creator-grid.tsx",
-        "components/creator-management.tsx",
-        "components/creator-selector.tsx",
-        "components/creator-similar-nav.tsx",
-        "components/dots-ring.tsx",
-        "components/feedback-panel.tsx",
-        "components/footer.tsx",
-        "components/gallery-card.tsx",
-        "components/grid-size-selector.tsx",
-        "components/image-skeleton.tsx",
-        "components/image-viewer-modal.tsx",
-        "components/legal/legal-page-shell.tsx",
-        "components/photo-engagement-bar.tsx",
-        "components/photo-owner-edit-button.tsx",
-        "components/photo-share-button.tsx",
-        "components/pinch-zoom-image.tsx",
-        "components/profile-about-card.tsx",
-        "components/profile-view.tsx",
-        "components/providers/query-provider.tsx",
-        "components/seo/breadcrumbs.tsx",
-        "components/seo/faq-section.tsx",
-        "components/seo/indexnow-admin-card.tsx",
-        "components/seo/json-ld.tsx",
-        "components/sidebar.tsx",
-        "components/sponsor-cta.tsx",
-        "components/tag-combobox.tsx",
-        "components/user-edit-image-modal.tsx",
-        "components/user-icon.tsx",
-        "components/user-management.tsx",
-        "components/user-rank-badge.tsx",
-        "components/user-upload-modal.tsx"
-      ],
-      "risk": "HIGH",
-      "centralFile": "app/(public)/2257/page.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Authentication",
-      "files": [
-        "app/(public)/login/page.tsx",
-        "app/api/auth/login/route.ts",
-        "app/api/auth/logout/route.ts",
-        "app/api/auth/register/route.ts",
-        "app/auth/callback/route.ts",
-        "components/auth-form.tsx",
-        "lib/auth-admin.ts",
-        "lib/auth-redirect.ts",
-        "lib/auth-security.ts"
-      ],
-      "risk": "HIGH",
-      "centralFile": "app/(public)/login/page.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "API",
-      "files": [
         "app/api/admin/celebrities/[id]/route.ts",
+        "lib/cloudinary.ts",
+        "lib/admin-guard.ts",
+        "lib/cache/invalidate.ts",
         "app/api/admin/celebrities/route.ts",
         "app/api/admin/creators/[id]/route.ts",
         "app/api/admin/creators/route.ts",
         "app/api/admin/indexnow/route.ts",
+        "lib/seo/indexnow.ts",
         "app/api/admin/models/[id]/route.ts",
         "app/api/admin/models/iafd/route.ts",
+        "lib/services/iafd-service.ts",
         "app/api/admin/models/iafd/sync-all/route.ts",
         "app/api/admin/models/route.ts",
         "app/api/admin/models/sync-ranks/route.ts",
+        "lib/services/pornhub-rank-sync.ts",
         "app/api/admin/pornpics/import-channel/route.ts",
+        "lib/services/pornpics.ts",
         "app/api/admin/pornpics/import/route.ts",
         "app/api/admin/upload/route.ts",
-        "app/api/contact/route.ts",
+        "app/api/auth/login/route.ts",
+        "lib/auth-security.ts",
+        "app/api/auth/logout/route.ts",
+        "app/api/auth/register/route.ts",
         "app/api/cron/sync-pornhub-ranks/route.ts",
-        "app/api/events/route.ts",
-        "app/api/feedback/route.ts",
-        "app/api/health/route.ts",
-        "app/api/images/related/route.ts",
-        "app/api/images/route.ts",
-        "app/api/models/[slug]/route.ts",
-        "app/api/models/route.ts",
         "app/api/pornpics/gallery/route.ts",
-        "app/api/pornpics/image-proxy/route.ts",
         "app/api/pornpics/pornstar/route.ts",
         "app/api/pornpics/pornstars/route.ts",
-        "app/api/pornpics/route.ts",
         "app/api/pornpics/search/route.ts",
-        "app/api/recommendations/route.ts",
-        "app/api/search/suggestions/route.ts",
         "app/api/upload/route.ts",
-        "app/feed.xml/route.ts",
-        "app/sitemap-images.xml/route.ts"
+        "lib/supabase/unwrap.ts",
+        "lib/actions/image-actions.ts",
+        "lib/actions/taxonomy-actions.ts",
+        "lib/actions/model-actions.ts",
+        "scripts/sync-iafd-data.ts",
+        "scripts/sync-pornhub-ranks.ts",
+        "test/iafd-parsing.test.ts"
       ],
       "risk": "HIGH",
-      "centralFile": "app/api/admin/celebrities/[id]/route.ts",
-      "dependsOn": [],
-      "usedBy": []
+      "centralFile": "lib/supabase/server.ts",
+      "dependsOn": [
+        "Components (button)",
+        "Components (auth-admin)",
+        "Test (keys)",
+        "Components (public-gallery)"
+      ],
+      "usedBy": [
+        "Components (auth-admin)",
+        "Components (public-gallery)",
+        "Components (button)",
+        "Test (keys)",
+        "Components (client)"
+      ]
     },
     {
-      "name": "Test (env)",
+      "name": "Components (button)",
       "files": [
-        "components/favorite-count-badge.tsx",
-        "lib/actions/comment-actions.ts",
-        "lib/actions/profile-actions.ts",
-        "lib/hooks/use-image-reactions.ts",
-        "lib/reputation.ts",
+        "components/ui/button.tsx",
+        "app/admin/bulk-upload/page.tsx",
+        "components/bulk-uploader.tsx",
+        "app/admin/categories/page.tsx",
+        "components/admin-categories.tsx",
+        "components/celebrity-management.tsx",
+        "components/creator-management.tsx",
+        "app/admin/images/page.tsx",
+        "components/admin-images.tsx",
+        "app/admin/layout.tsx",
+        "components/providers/offline-provider.tsx",
+        "components/offline-banner.tsx",
+        "components/offline-sync-indicator.tsx",
+        "components/model-management.tsx",
+        "app/admin/page.tsx",
+        "components/seo/indexnow-admin-card.tsx",
+        "components/admin-pornstar-rank-sync-card.tsx",
+        "components/admin-iafd-sync-card.tsx",
+        "components/admin-upload-chart.tsx",
+        "app/admin/pornpics/page.tsx",
+        "components/admin-pornpics-import-page.tsx",
+        "components/admin-tags.tsx",
+        "components/cloudinary-uploader.tsx",
+        "components/add-celebrity-modal.tsx",
+        "lib/constants/admin-templates.ts",
+        "components/celebrity-selector.tsx",
+        "components/add-creator-modal.tsx",
+        "components/creator-selector.tsx",
+        "components/add-model-modal.tsx",
+        "components/model-selector.tsx",
+        "lib/offline/actions.ts",
+        "lib/offline/cache-store.ts",
+        "components/admin-nav.tsx",
+        "components/tag-combobox.tsx",
+        "components/age-gate.tsx",
+        "components/celebrity-form.tsx",
+        "components/creator-form.tsx",
+        "components/model-form.tsx",
+        "lib/offline/network-status.ts",
+        "lib/offline/db.ts",
+        "lib/offline/sync-engine.ts",
+        "lib/offline/types.ts"
+      ],
+      "risk": "HIGH",
+      "centralFile": "components/ui/button.tsx",
+      "dependsOn": [
+        "Lib (server)",
+        "Components (auth-admin)",
+        "Components (public-gallery)"
+      ],
+      "usedBy": [
+        "Components (public-gallery)",
+        "Components (auth-admin)",
+        "Lib (server)",
+        "Components (back-to-top)",
+        "Components (client)"
+      ]
+    },
+    {
+      "name": "Test (keys)",
+      "files": [
+        "lib/cache/index.ts",
+        "app/api/contact/route.ts",
+        "app/api/feedback/route.ts",
+        "app/api/images/related/route.ts",
+        "lib/cache/http.ts",
+        "lib/recommendation/types.ts",
+        "app/api/images/route.ts",
+        "lib/cache/keys.ts",
+        "lib/cache/policy.ts",
+        "lib/services/search-personalization.ts",
+        "app/api/models/[slug]/route.ts",
+        "app/api/models/route.ts",
+        "app/api/recommendations/route.ts",
+        "app/api/search/suggestions/route.ts",
+        "lib/cache/counters.ts",
+        "lib/cache/logger.ts",
+        "lib/cache/redis.ts",
+        "lib/cache/store.ts",
+        "lib/cache/rate-limit.ts",
+        "lib/event-buffer.ts",
+        "lib/recommendation/diversity.ts",
+        "lib/recommendation/personalized-feed.ts",
         "test/admin-invalidation-wiring.test.ts",
         "test/env.ts",
         "test/cache-invalidation.test.ts",
@@ -260,54 +388,103 @@
         "test/cache-policy.test.ts",
         "test/cache-store.test.ts",
         "test/fake-redis.ts",
-        "test/comment-actions.test.ts",
-        "test/leaderboard.test.ts",
-        "test/likes-dislikes-views.test.ts",
         "test/profile-activity.test.ts",
         "test/rate-limit-and-counters.test.ts",
-        "test/react-query.test.ts",
         "test/redis-failure-observability.test.ts",
-        "test/reputation-ranking.test.ts",
-        "test/search-ranking.test.ts"
+        "test/reputation-ranking.test.ts"
       ],
       "risk": "HIGH",
-      "centralFile": "test/env.ts",
+      "centralFile": "lib/cache/keys.ts",
+      "dependsOn": [
+        "Lib (server)",
+        "Components (public-gallery)",
+        "Queries (normalize)",
+        "Components (auth-admin)"
+      ],
+      "usedBy": [
+        "Lib (server)",
+        "Queries (normalize)",
+        "Components (auth-admin)",
+        "Components (public-gallery)",
+        "Components (client)"
+      ]
+    },
+    {
+      "name": "API",
+      "files": [
+        "app/api/events/route.ts",
+        "app/api/pornpics/image-proxy/route.ts",
+        "app/api/pornpics/route.ts"
+      ],
+      "risk": "HIGH",
+      "centralFile": "app/api/events/route.ts",
       "dependsOn": [],
       "usedBy": []
     },
     {
-      "name": "Cache (logger)",
+      "name": "Queries (normalize)",
       "files": [
-        "lib/cache/counters.ts",
-        "lib/cache/keys.ts",
-        "lib/cache/logger.ts",
-        "lib/cache/redis.ts",
-        "lib/cache/http.ts",
-        "lib/cache/policy.ts",
-        "lib/cache/index.ts",
-        "lib/cache/store.ts",
-        "lib/cache/rate-limit.ts",
-        "lib/cache/invalidate.ts"
-      ],
-      "risk": "HIGH",
-      "centralFile": "lib/cache/logger.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Queries (keys)",
-      "files": [
+        "app/api/health/route.ts",
+        "lib/supabase/public.ts",
+        "lib/queries/index.ts",
+        "lib/data/gallery-queries.ts",
+        "lib/normalize.ts",
+        "lib/services/search-ranking.ts",
         "lib/queries/categories.ts",
         "lib/queries/keys.ts",
         "lib/queries/images.ts",
-        "lib/queries/index.ts",
         "lib/queries/related-images.ts",
         "lib/queries/search.ts",
         "lib/queries/models.ts",
-        "lib/queries/recommendations.ts"
+        "lib/queries/recommendations.ts",
+        "test/react-query.test.ts",
+        "test/search-ranking.test.ts"
       ],
       "risk": "HIGH",
-      "centralFile": "lib/queries/keys.ts",
+      "centralFile": "lib/normalize.ts",
+      "dependsOn": [
+        "Test (keys)"
+      ],
+      "usedBy": [
+        "Components (public-gallery)",
+        "Test (keys)"
+      ]
+    },
+    {
+      "name": "Other",
+      "files": [
+        ".agents/skills/hallmark/agents/openai.yaml",
+        ".agents/skills/hallmark/scripts/fixtures/tailwind-fail/Feature.vue",
+        ".agents/skills/hallmark/scripts/fixtures/tailwind-fail/Hero.tsx",
+        ".agents/skills/hallmark/scripts/fixtures/tailwind-pass/Hero.tsx",
+        ".agents/skills/hallmark/scripts/imagegen.mjs",
+        ".agents/skills/hallmark/scripts/install-hook.mjs",
+        ".agents/skills/hallmark/scripts/install.mjs",
+        ".agents/skills/hallmark/scripts/lint-hook.mjs",
+        ".agents/skills/hallmark/scripts/picture.mjs",
+        ".agents/skills/hallmark/scripts/refcheck.mjs",
+        ".agents/skills/hallmark/scripts/sloplint.mjs",
+        ".agents/skills/hallmark/scripts/theme.mjs",
+        ".github/workflows/sync-pornhub-ranks.yml",
+        "app/manifest.ts",
+        "app/not-found.tsx",
+        "app/robots.ts",
+        "scripts/cron-weekly-sync.ts",
+        "scripts/diagnose-masonry.ts",
+        "scripts/diagnose-mobile-scroll.ts",
+        "scripts/indexnow-submit.mjs",
+        "scripts/inspect-h2-bottom.js",
+        "scripts/inspect-h2-full.js",
+        "scripts/inspect-h2-pos.js",
+        "scripts/inspect-pornpics-css.js",
+        "scripts/inspect-pornpics-img-size.js",
+        "scripts/inspect-pornpics.js",
+        "scripts/inspect-tiles-img.js",
+        "scripts/inspect-tiles.js",
+        "scripts/probe-angela.js"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": ".agents/skills/hallmark/agents/openai.yaml",
       "dependsOn": [],
       "usedBy": []
     },
@@ -325,156 +502,43 @@
       "usedBy": []
     },
     {
-      "name": "Database",
+      "name": "Components (back-to-top)",
       "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx",
-        "components/model-grid.tsx",
-        "components/model-management.tsx",
-        "components/model-selector.tsx",
-        "components/model-similar-nav.tsx",
-        "lib/actions/model-actions.ts",
-        "scripts/test-tools/recommendation-sql-test.mjs"
+        "app/layout.tsx",
+        "components/feedback-panel.tsx",
+        "components/back-to-top.tsx",
+        "components/providers/query-provider.tsx"
       ],
       "risk": "MEDIUM",
-      "centralFile": ".tokencap/constitution/schema-invariants.yaml",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Dashboard",
-      "files": [
-        "components/admin-upload-chart.tsx"
+      "centralFile": "components/back-to-top.tsx",
+      "dependsOn": [
+        "Components (button)"
       ],
-      "risk": "MEDIUM",
-      "centralFile": "components/admin-upload-chart.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Components (explore-app)",
-      "files": [
-        "components/explore-app.tsx",
-        "lib/utils.ts",
-        "test/gallery-sort-randomization.test.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "components/explore-app.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Components (offline-provider)",
-      "files": [
-        "components/offline-banner.tsx",
-        "components/providers/offline-provider.tsx",
-        "components/offline-sync-indicator.tsx",
-        "components/ui/button.tsx"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "components/providers/offline-provider.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Ui (cld-image)",
-      "files": [
-        "components/ui/cld-image.tsx",
-        "test/lcp-image-optimization.test.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "components/ui/cld-image.tsx",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Actions (auth-actions)",
-      "files": [
-        "lib/actions/auth-actions.ts",
-        "test/auth-flow.test.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/actions/auth-actions.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Utilities",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/actions/user-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts",
-        "lib/data/avatar-styles.ts",
-        "lib/data/gallery-queries.ts",
-        "lib/data/public-gallery.ts",
-        "lib/event-buffer.ts",
-        "lib/hooks/use-column-count.ts",
-        "lib/hooks/use-dwell-tracker.ts",
-        "lib/hooks/use-favorite-counts.ts",
-        "lib/normalize.ts",
-        "lib/offline/network-status.ts",
-        "lib/recommendation/diversity.ts",
-        "lib/recommendation/feed-merge.ts",
-        "lib/recommendation/personalized-feed.ts",
-        "lib/recommendation/types.ts",
-        "lib/search-history.ts",
-        "lib/seo/image-seo.ts",
-        "lib/seo/indexnow.ts",
-        "lib/services/pornpics.ts",
-        "lib/services/search-personalization.ts",
-        "lib/services/search-ranking.ts",
-        "lib/supabase/client.ts",
-        "lib/supabase/public.ts",
-        "lib/supabase/server.ts",
-        "lib/supabase/unwrap.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/actions/image-actions.ts",
-      "dependsOn": [],
-      "usedBy": []
+      "usedBy": [
+        "Components (public-gallery)"
+      ]
     },
     {
       "name": "Config",
       "files": [
-        "lib/constants/admin-templates.ts",
         "next-env.d.ts",
         "next.config.mjs",
         "postcss.config.mjs"
       ],
       "risk": "MEDIUM",
-      "centralFile": "lib/constants/admin-templates.ts",
+      "centralFile": "next-env.d.ts",
       "dependsOn": [],
       "usedBy": []
     },
     {
-      "name": "Offline (db)",
+      "name": "Database",
       "files": [
-        "lib/offline/actions.ts",
-        "lib/offline/db.ts",
-        "lib/offline/types.ts",
-        "lib/offline/cache-store.ts",
-        "lib/offline/sync-engine.ts"
+        "scripts/inspect-model-h2.js",
+        "scripts/list-all-model-thumbs.js",
+        "scripts/test-tools/recommendation-sql-test.mjs"
       ],
       "risk": "MEDIUM",
-      "centralFile": "lib/offline/db.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Services (iafd-service)",
-      "files": [
-        "lib/services/iafd-service.ts",
-        "lib/utils/parse-profile-description.ts",
-        "scripts/sync-iafd-data.ts",
-        "test/iafd-parsing.test.ts"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "lib/services/iafd-service.ts",
+      "centralFile": "scripts/inspect-model-h2.js",
       "dependsOn": [],
       "usedBy": []
     },
@@ -494,8 +558,6 @@
       "name": "Testing",
       "files": [
         ".agents/skills/hallmark/scripts/theme.test.mjs",
-        "scratch/test-curl-exec.ts",
-        "scratch/test-sequence.ts",
         "scripts/test-all-scrolling.ts",
         "scripts/test-alt-text.ts",
         "scripts/test-pinch-zoom.ts",
@@ -512,6 +574,17 @@
       "usedBy": []
     },
     {
+      "name": "Utilities",
+      "files": [
+        "lib/hooks/use-dwell-tracker.ts",
+        "lib/recommendation/feed-merge.ts"
+      ],
+      "risk": "LOW",
+      "centralFile": "lib/hooks/use-dwell-tracker.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
       "name": "Recommendation (guest-profile)",
       "files": [
         "lib/recommendation/guest-profile.ts",
@@ -521,119 +594,155 @@
       "centralFile": "lib/recommendation/guest-profile.ts",
       "dependsOn": [],
       "usedBy": []
-    },
-    {
-      "name": "Services (pornhub-rank-sync)",
-      "files": [
-        "lib/services/pornhub-rank-sync.ts",
-        "scripts/sync-pornhub-ranks.ts"
-      ],
-      "risk": "LOW",
-      "centralFile": "lib/services/pornhub-rank-sync.ts",
-      "dependsOn": [],
-      "usedBy": []
     }
   ],
   "criticalFiles": [
-    "test/env.ts",
-    "lib/queries/keys.ts",
-    "lib/cache/logger.ts",
+    "lib/supabase/server.ts",
+    "lib/data/public-gallery.ts",
+    "components/explore-app.tsx",
+    "components/ui/cld-image.tsx",
+    "lib/auth-admin.ts",
+    "components/ui/button.tsx",
+    "components/seo/breadcrumbs.tsx",
+    "lib/admin-guard.ts",
+    "components/image-skeleton.tsx",
+    "lib/cloudinary.ts",
+    "lib/cache/invalidate.ts",
+    "components/seo/json-ld.tsx",
     "lib/cache/keys.ts",
-    "lib/offline/types.ts",
-    ".agents/skills/hallmark/agents/openai.yaml",
-    ".github/workflows/sync-pornhub-ranks.yml",
-    ".tokencap/constitution/api-contracts.yaml",
-    ".tokencap/constitution/constitution.yaml",
-    ".tokencap/constitution/schema-invariants.yaml",
-    "app/(public)/models/[slug]/loading.tsx",
-    "app/(public)/models/[slug]/page.tsx",
-    "app/(public)/models/loading.tsx",
-    "app/(public)/models/page.tsx",
-    "app/admin/models/page.tsx"
+    "test/env.ts",
+    "lib/cache/index.ts"
   ],
   "architecture": {
-    "style": "Modular",
+    "style": "Component Layer -> Service Layer",
     "layers": [
-      "Modular"
+      "Component Layer",
+      "Service Layer"
     ],
-    "criticalChains": []
+    "criticalChains": [
+      "page.tsx -> legal-page-shell.tsx -> footer.tsx",
+      "page.tsx -> explore-app.tsx -> image-viewer-modal.tsx -> json-ld.tsx",
+      "page.tsx -> explore-app.tsx -> image-viewer-modal.tsx -> cld-image.tsx"
+    ]
   },
   "riskAreas": [
+    {
+      "cluster": "Components (client)",
+      "level": "HIGH",
+      "files": [
+        "lib/supabase/client.ts",
+        "components/legal/legal-page-shell.tsx"
+      ],
+      "reason": "Components (client) contains 24 modules with elevated risk. Most-connected file: client.ts (10 importers)."
+    },
+    {
+      "cluster": "(Public) (image-skeleton)",
+      "level": "HIGH",
+      "files": [
+        "components/image-skeleton.tsx",
+        "app/(public)/models/[slug]/loading.tsx",
+        "app/(public)/models/loading.tsx"
+      ],
+      "reason": "(Public) (image-skeleton) contains 14 modules with elevated risk. Most-connected file: image-skeleton.tsx (15 importers)."
+    },
+    {
+      "cluster": "Components (public-gallery)",
+      "level": "HIGH",
+      "files": [
+        "lib/data/public-gallery.ts",
+        "components/explore-app.tsx",
+        "components/ui/cld-image.tsx",
+        "components/seo/breadcrumbs.tsx",
+        "components/seo/json-ld.tsx",
+        "lib/utils.ts",
+        "components/model-card.tsx",
+        "components/seo/faq-section.tsx"
+      ],
+      "reason": "Components (public-gallery) contains 45 modules with elevated risk. Most-connected file: public-gallery.ts (25 importers)."
+    },
     {
       "cluster": "Frontend",
       "level": "HIGH",
       "files": [
-        "app/(public)/models/[slug]/page.tsx",
-        "app/(public)/models/page.tsx",
+        "app/(public)/models/page.tsx"
+      ],
+      "reason": "Frontend contains 4 modules with elevated risk."
+    },
+    {
+      "cluster": "Components (auth-admin)",
+      "level": "HIGH",
+      "files": [
+        "lib/auth-admin.ts",
+        "components/user-rank-badge.tsx",
+        "lib/actions/profile-actions.ts",
+        "lib/reputation.ts",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 95 modules with elevated risk."
+      "reason": "Components (auth-admin) contains 26 modules with elevated risk. Most-connected file: auth-admin.ts (17 importers)."
     },
     {
-      "cluster": "Authentication",
+      "cluster": "Lib (server)",
       "level": "HIGH",
       "files": [
-        "app/api/auth/login/route.ts",
-        "app/api/auth/logout/route.ts",
-        "app/api/auth/register/route.ts"
+        "lib/supabase/server.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/cache/invalidate.ts",
+        "lib/actions/image-actions.ts",
+        "lib/services/pornpics.ts",
+        "lib/seo/indexnow.ts",
+        "app/api/admin/celebrities/[id]/route.ts"
       ],
-      "reason": "Authentication controls access to the entire application. Bugs here cause security breaches."
+      "reason": "Lib (server) contains 40 modules with elevated risk. Most-connected file: server.ts (44 importers)."
     },
     {
-      "cluster": "Unclassified: app/(public)/models/[slug]",
+      "cluster": "Components (button)",
       "level": "HIGH",
       "files": [
-        "app/(public)/models/[slug]/loading.tsx"
+        "components/ui/button.tsx",
+        "components/admin-nav.tsx",
+        "lib/offline/actions.ts",
+        "lib/offline/cache-store.ts",
+        "components/offline-sync-indicator.tsx",
+        "lib/constants/admin-templates.ts",
+        "components/providers/offline-provider.tsx"
       ],
-      "reason": "Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk."
+      "reason": "Components (button) contains 42 modules with elevated risk. Most-connected file: button.tsx (17 importers)."
     },
     {
-      "cluster": "Unclassified: app/(public)/models",
+      "cluster": "Test (keys)",
       "level": "HIGH",
       "files": [
-        "app/(public)/models/loading.tsx"
+        "lib/cache/keys.ts",
+        "test/env.ts",
+        "lib/cache/index.ts",
+        "lib/cache/policy.ts",
+        "lib/recommendation/types.ts",
+        "lib/cache/logger.ts",
+        "lib/cache/http.ts",
+        "lib/cache/redis.ts"
       ],
-      "reason": "Unclassified: app/(public)/models contains 1 modules with elevated risk."
+      "reason": "Test (keys) contains 33 modules with elevated risk. Most-connected file: keys.ts (13 importers)."
     },
     {
       "cluster": "API",
       "level": "HIGH",
       "files": [
-        "app/api/admin/celebrities/[id]/route.ts",
-        "app/api/admin/celebrities/route.ts",
-        "app/api/admin/creators/[id]/route.ts",
-        "app/api/admin/creators/route.ts",
-        "app/api/admin/indexnow/route.ts",
-        "app/api/admin/models/[id]/route.ts",
-        "app/api/admin/models/iafd/route.ts",
-        "app/api/admin/models/iafd/sync-all/route.ts"
+        "app/api/events/route.ts",
+        "app/api/pornpics/image-proxy/route.ts",
+        "app/api/pornpics/route.ts"
       ],
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
     {
-      "cluster": "Test (env)",
+      "cluster": "Queries (normalize)",
       "level": "HIGH",
       "files": [
-        "test/env.ts"
+        "lib/normalize.ts",
+        "lib/queries/keys.ts",
+        "app/api/health/route.ts"
       ],
-      "reason": "Test (env) contains 21 modules with elevated risk. Most-connected file: env.ts (13 importers)."
-    },
-    {
-      "cluster": "Cache (logger)",
-      "level": "HIGH",
-      "files": [
-        "lib/cache/logger.ts",
-        "lib/cache/keys.ts"
-      ],
-      "reason": "Cache (logger) contains 10 modules with elevated risk. Most-connected file: logger.ts (6 importers)."
-    },
-    {
-      "cluster": "Queries (keys)",
-      "level": "HIGH",
-      "files": [
-        "lib/queries/keys.ts"
-      ],
-      "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
+      "reason": "Queries (normalize) contains 15 modules with elevated risk. Most-connected file: normalize.ts (8 importers)."
     },
     {
       "cluster": "Security Audit (validate-coverage-ledger)",
@@ -647,81 +756,30 @@
       "reason": "Security Audit (validate-coverage-ledger) contains 4 modules with elevated risk. Most-connected file: validate-coverage-ledger.cjs (2 importers)."
     },
     {
-      "cluster": "Database",
+      "cluster": "Components (back-to-top)",
       "level": "MEDIUM",
       "files": [
-        ".tokencap/constitution/schema-invariants.yaml",
-        "components/add-model-modal.tsx",
-        "components/model-card.tsx",
-        "components/model-form.tsx",
-        "components/model-gallery.tsx"
+        "app/layout.tsx",
+        "components/feedback-panel.tsx",
+        "components/back-to-top.tsx",
+        "components/providers/query-provider.tsx"
       ],
-      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
+      "reason": "Components (back-to-top) contains 4 modules with elevated risk. Most-connected file: back-to-top.tsx (2 importers)."
     },
     {
-      "cluster": "Dashboard",
+      "cluster": "Unclassified: app",
       "level": "MEDIUM",
       "files": [
-        "components/admin-upload-chart.tsx"
+        "app/manifest.ts",
+        "app/not-found.tsx",
+        "app/robots.ts"
       ],
-      "reason": "Dashboard contains 1 modules with elevated risk."
-    },
-    {
-      "cluster": "Components (explore-app)",
-      "level": "MEDIUM",
-      "files": [
-        "components/explore-app.tsx",
-        "lib/utils.ts",
-        "test/gallery-sort-randomization.test.ts"
-      ],
-      "reason": "Components (explore-app) contains 3 modules with elevated risk. Most-connected file: explore-app.tsx (1 importers)."
-    },
-    {
-      "cluster": "Components (offline-provider)",
-      "level": "MEDIUM",
-      "files": [
-        "components/offline-banner.tsx",
-        "components/providers/offline-provider.tsx",
-        "components/offline-sync-indicator.tsx",
-        "components/ui/button.tsx"
-      ],
-      "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
-    },
-    {
-      "cluster": "Ui (cld-image)",
-      "level": "MEDIUM",
-      "files": [
-        "components/ui/cld-image.tsx",
-        "test/lcp-image-optimization.test.ts"
-      ],
-      "reason": "Ui (cld-image) contains 2 modules with elevated risk. Most-connected file: cld-image.tsx (1 importers)."
-    },
-    {
-      "cluster": "Actions (auth-actions)",
-      "level": "MEDIUM",
-      "files": [
-        "lib/actions/auth-actions.ts",
-        "test/auth-flow.test.ts"
-      ],
-      "reason": "Actions (auth-actions) contains 2 modules with elevated risk. Most-connected file: auth-actions.ts (1 importers)."
-    },
-    {
-      "cluster": "Utilities",
-      "level": "MEDIUM",
-      "files": [
-        "lib/actions/image-actions.ts",
-        "lib/actions/taxonomy-actions.ts",
-        "lib/actions/user-actions.ts",
-        "lib/admin-guard.ts",
-        "lib/cloudinary.ts"
-      ],
-      "reason": "Utilities contains 28 modules with elevated risk."
+      "reason": "Unclassified: app contains 3 modules with elevated risk."
     },
     {
       "cluster": "Config",
       "level": "MEDIUM",
       "files": [
-        "lib/constants/admin-templates.ts",
         "next-env.d.ts",
         "next.config.mjs",
         "postcss.config.mjs"
@@ -729,200 +787,239 @@
       "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
     },
     {
-      "cluster": "Offline (db)",
+      "cluster": "Unclassified: scripts",
       "level": "MEDIUM",
       "files": [
-        "lib/offline/actions.ts",
-        "lib/offline/db.ts",
-        "lib/offline/types.ts",
-        "lib/offline/cache-store.ts",
-        "lib/offline/sync-engine.ts"
+        "scripts/cron-weekly-sync.ts",
+        "scripts/diagnose-masonry.ts",
+        "scripts/diagnose-mobile-scroll.ts",
+        "scripts/indexnow-submit.mjs",
+        "scripts/inspect-h2-bottom.js"
       ],
-      "reason": "Offline (db) contains 5 modules with elevated risk. Most-connected file: db.ts (3 importers)."
+      "reason": "Unclassified: scripts contains 13 modules with elevated risk."
     },
     {
-      "cluster": "Services (iafd-service)",
+      "cluster": "Database",
       "level": "MEDIUM",
       "files": [
-        "lib/services/iafd-service.ts",
-        "lib/utils/parse-profile-description.ts",
-        "scripts/sync-iafd-data.ts",
-        "test/iafd-parsing.test.ts"
+        "scripts/inspect-model-h2.js",
+        "scripts/list-all-model-thumbs.js",
+        "scripts/test-tools/recommendation-sql-test.mjs"
       ],
-      "reason": "Services (iafd-service) contains 4 modules with elevated risk. Most-connected file: iafd-service.ts (2 importers)."
-    },
-    {
-      "cluster": "Unclassified: .",
-      "level": "MEDIUM",
-      "files": [
-        "proxy.ts"
-      ],
-      "reason": "Unclassified: . contains 1 modules with elevated risk."
+      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
     }
   ],
   "reviewGroups": [
     {
+      "name": "Components (client) Review Group",
+      "files": [
+        "lib/supabase/client.ts",
+        "components/legal/legal-page-shell.tsx",
+        "components/footer.tsx",
+        "lib/hooks/use-image-reactions.ts",
+        "components/user-edit-image-modal.tsx",
+        "components/comments-panel.tsx",
+        "lib/actions/comment-actions.ts",
+        "components/contact-form.tsx",
+        "components/photo-owner-edit-button.tsx",
+        "components/pinch-zoom-image.tsx",
+        "components/seo/breadcrumbs.tsx",
+        "lib/data/public-gallery.ts",
+        "components/seo/json-ld.tsx",
+        "components/ui/cld-image.tsx"
+      ],
+      "reason": "Shared dependency chain (24 files). Central file: client.ts with 10 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "(Public) (image-skeleton) Review Group",
+      "files": [
+        "components/image-skeleton.tsx",
+        "app/(public)/categories/[slug]/loading.tsx",
+        "app/(public)/categories/loading.tsx",
+        "app/(public)/celebrity/[slug]/loading.tsx",
+        "app/(public)/celebrity/loading.tsx",
+        "app/(public)/creator/[slug]/loading.tsx",
+        "app/(public)/creator/loading.tsx",
+        "app/(public)/favorites/loading.tsx",
+        "app/(public)/loading.tsx",
+        "app/(public)/models/[slug]/loading.tsx",
+        "components/explore-app.tsx",
+        "lib/hooks/use-column-count.ts",
+        "components/model-gallery.tsx"
+      ],
+      "reason": "Shared dependency chain (14 files). Central file: image-skeleton.tsx with 15 importers. Changes here affect 3 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Components (public-gallery) Review Group",
+      "files": [
+        "lib/data/public-gallery.ts",
+        "components/explore-app.tsx",
+        "components/ui/cld-image.tsx",
+        "components/seo/breadcrumbs.tsx",
+        "components/seo/json-ld.tsx",
+        "lib/utils.ts",
+        "components/model-card.tsx",
+        "components/seo/faq-section.tsx",
+        "lib/seo/image-seo.ts",
+        "components/favorite-count-badge.tsx",
+        "app/(public)/favorites/page.tsx",
+        "app/(public)/leaderboard/page.tsx",
+        "app/(public)/profile/page.tsx",
+        "app/(public)/user/[id]/page.tsx"
+      ],
+      "reason": "Shared dependency chain (45 files). Central file: public-gallery.ts with 25 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
       "name": "Frontend Review Group",
       "files": [
-        "app/(public)/2257/page.tsx",
-        "app/(public)/categories/[slug]/page.tsx",
-        "app/(public)/categories/page.tsx",
         "app/(public)/celebrities/page.tsx",
-        "app/(public)/celebrity/[slug]/page.tsx",
-        "app/(public)/celebrity/page.tsx",
-        "app/(public)/contact/page.tsx",
-        "app/(public)/creator/[slug]/page.tsx",
-        "app/(public)/creator/page.tsx",
-        "app/(public)/creators/page.tsx"
+        "app/(public)/creators/page.tsx",
+        "app/(public)/models/page.tsx",
+        "app/admin/accounts/page.tsx"
       ],
-      "reason": "Shared dependency chain (95 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (4 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
-      "name": "Authentication Review Group",
+      "name": "Components (auth-admin) Review Group",
       "files": [
-        "app/(public)/login/page.tsx",
-        "app/api/auth/login/route.ts",
-        "app/api/auth/logout/route.ts",
-        "app/api/auth/register/route.ts",
-        "app/auth/callback/route.ts",
-        "components/auth-form.tsx",
         "lib/auth-admin.ts",
+        "components/user-rank-badge.tsx",
+        "lib/actions/profile-actions.ts",
+        "lib/reputation.ts",
         "lib/auth-redirect.ts",
-        "lib/auth-security.ts"
+        "components/auth-form.tsx",
+        "components/profile-view.tsx",
+        "lib/actions/user-actions.ts",
+        "lib/actions/auth-actions.ts",
+        "app/admin/models/page.tsx",
+        "components/explore-app.tsx",
+        "lib/supabase/server.ts",
+        "app/(public)/upload/page.tsx",
+        "app/admin/layout.tsx"
       ],
-      "reason": "Shared dependency chain (9 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (26 files). Central file: auth-admin.ts with 17 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
-      "name": "Unclassified: app/(public)/models/[slug] Review Group",
+      "name": "Lib (server) Review Group",
       "files": [
-        "app/(public)/models/[slug]/loading.tsx"
+        "lib/supabase/server.ts",
+        "lib/admin-guard.ts",
+        "lib/cloudinary.ts",
+        "lib/cache/invalidate.ts",
+        "lib/actions/image-actions.ts",
+        "lib/services/pornpics.ts",
+        "lib/seo/indexnow.ts",
+        "lib/services/iafd-service.ts",
+        "lib/auth-security.ts",
+        "lib/services/pornhub-rank-sync.ts",
+        "app/(public)/favorites/page.tsx",
+        "app/(public)/leaderboard/page.tsx",
+        "app/(public)/profile/page.tsx",
+        "app/(public)/upload/page.tsx"
       ],
-      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (40 files). Central file: server.ts with 44 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
-      "name": "Unclassified: app/(public)/models Review Group",
+      "name": "Components (button) Review Group",
       "files": [
-        "app/(public)/models/loading.tsx"
+        "components/ui/button.tsx",
+        "components/admin-nav.tsx",
+        "lib/offline/actions.ts",
+        "lib/offline/cache-store.ts",
+        "components/offline-sync-indicator.tsx",
+        "lib/constants/admin-templates.ts",
+        "components/providers/offline-provider.tsx",
+        "components/celebrity-selector.tsx",
+        "components/creator-selector.tsx",
+        "components/model-selector.tsx",
+        "app/(public)/upload/page.tsx",
+        "components/auth-form.tsx",
+        "components/feedback-panel.tsx",
+        "components/profile-view.tsx"
       ],
-      "reason": "Shared dependency chain (1 files). Central file: loading.tsx with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (42 files). Central file: button.tsx with 17 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Test (keys) Review Group",
+      "files": [
+        "lib/cache/keys.ts",
+        "test/env.ts",
+        "lib/cache/index.ts",
+        "lib/cache/policy.ts",
+        "lib/recommendation/types.ts",
+        "lib/cache/logger.ts",
+        "lib/cache/http.ts",
+        "lib/cache/redis.ts",
+        "lib/cache/store.ts",
+        "test/fake-redis.ts",
+        "app/api/auth/login/route.ts",
+        "app/api/auth/register/route.ts",
+        "app/api/health/route.ts",
+        "lib/actions/auth-actions.ts"
+      ],
+      "reason": "Shared dependency chain (33 files). Central file: keys.ts with 13 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
       "name": "API Review Group",
       "files": [
-        "app/api/admin/celebrities/[id]/route.ts",
-        "app/api/admin/celebrities/route.ts",
-        "app/api/admin/creators/[id]/route.ts",
-        "app/api/admin/creators/route.ts",
-        "app/api/admin/indexnow/route.ts",
-        "app/api/admin/models/[id]/route.ts",
-        "app/api/admin/models/iafd/route.ts",
-        "app/api/admin/models/iafd/sync-all/route.ts",
-        "app/api/admin/models/route.ts",
-        "app/api/admin/models/sync-ranks/route.ts"
+        "app/api/events/route.ts",
+        "app/api/pornpics/image-proxy/route.ts",
+        "app/api/pornpics/route.ts"
       ],
-      "reason": "Shared dependency chain (33 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (3 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
-      "name": "Test (env) Review Group",
+      "name": "Queries (normalize) Review Group",
       "files": [
-        "test/env.ts",
-        "lib/reputation.ts",
-        "test/fake-redis.ts",
-        "components/favorite-count-badge.tsx",
-        "lib/actions/comment-actions.ts",
-        "lib/actions/profile-actions.ts",
-        "lib/hooks/use-image-reactions.ts",
-        "test/admin-invalidation-wiring.test.ts",
-        "test/cache-invalidation.test.ts",
-        "test/cache-keys.test.ts"
-      ],
-      "reason": "Shared dependency chain (21 files). Central file: env.ts with 13 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Cache (logger) Review Group",
-      "files": [
-        "lib/cache/logger.ts",
-        "lib/cache/keys.ts",
-        "lib/cache/redis.ts",
-        "lib/cache/policy.ts",
-        "lib/cache/store.ts",
-        "lib/cache/counters.ts",
-        "lib/cache/index.ts",
-        "lib/cache/rate-limit.ts",
-        "lib/cache/http.ts",
-        "lib/cache/invalidate.ts"
-      ],
-      "reason": "Shared dependency chain (10 files). Central file: logger.ts with 6 importers. Changes in this group carry HIGH risk — review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Queries (keys) Review Group",
-      "files": [
+        "lib/normalize.ts",
         "lib/queries/keys.ts",
+        "lib/supabase/public.ts",
+        "lib/queries/index.ts",
+        "lib/services/search-ranking.ts",
+        "lib/data/gallery-queries.ts",
         "lib/queries/categories.ts",
         "lib/queries/images.ts",
         "lib/queries/related-images.ts",
         "lib/queries/search.ts",
-        "lib/queries/models.ts",
-        "lib/queries/recommendations.ts",
-        "lib/queries/index.ts"
+        "lib/cache/index.ts",
+        "components/explore-app.tsx",
+        "components/image-viewer-modal.tsx",
+        "lib/recommendation/types.ts"
       ],
-      "reason": "Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (15 files). Central file: normalize.ts with 8 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     }
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 95,
+    "filesChanged": 47,
     "riskLevel": "CRITICAL",
     "featuresAdded": [
-      "Authentication System: Constitution 2026 10 31",
-      "Authentication System: Tokens",
-      "Authentication System: Lib",
-      "Application Logic: Skills"
+      "Documentation: Hotpicshub.Online Audit",
+      "Documentation",
+      "Application Logic",
+      "Application Logic",
+      "Application Logic: Public",
+      "Application Logic"
     ],
     "featuresModified": [
-      "Authentication System",
-      "Authentication System",
-      "Authentication System: Notes",
-      "Authentication System: Summary",
-      "Authentication System: Memory",
-      "Authentication System",
-      "Authentication System: Route",
-      "Authentication System: Route",
-      "Authentication System: Route",
-      "Authentication System: Route",
-      "Authentication System: Auth Form",
-      "Authentication System: Auth Actions",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
       "Frontend Layer: Page",
       "Frontend Layer: Page",
       "Frontend Layer: Page",
       "Frontend Layer: App",
       "Frontend Layer",
-      "Frontend Layer: Seo",
       "Frontend Layer: Cld Image",
-      "Database Layer: Page",
-      "Database Layer: Migrations",
-      "API Layer: Route",
-      "API Layer: Route",
-      "Application Logic: Pornpics",
-      "Application Logic: Proxy.Ts",
-      "Configuration: Next.Config.Mjs"
+      "Configuration: Next.Config.Mjs",
+      "Authentication System: Auth Flow.Test"
     ]
   },
   "rules": [
@@ -930,8 +1027,12 @@
     "Data models are defined in models/ — do not write SQL/ORM queries elsewhere",
     "Custom React hooks live in hooks/ — prefix with 'use'",
     "Shared utilities live in utils/ — keep them pure and side-effect free",
+    "Core library code lives in lib/ — keep it framework-agnostic",
+    "UI components live in components/ — keep them presentational",
+    "App Router entry points live in app/ — follow Next.js file conventions",
     "API route handlers live in api/ — keep them thin, delegate to services",
     "Magic strings and numbers are defined in constants/",
+    "Tests live in test/ — co-locate unit tests near the file under test",
     "Follow Next.js App Router conventions: page.tsx, layout.tsx, route.ts",
     "Use Server Components by default; add 'use client' only when necessary",
     "API routes live in app/api/ as route.ts files",

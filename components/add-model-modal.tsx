@@ -1,9 +1,10 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { X, UploadCloud, Loader2, User } from 'lucide-react'
+import { X, UploadCloud, Loader2, User, Crop } from 'lucide-react'
 import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 import type { ModelOption } from '@/components/model-selector'
+import { ThumbnailCropModal } from '@/components/thumbnail-crop-modal'
 
 interface AddModelModalProps {
   onClose: () => void
@@ -15,6 +16,8 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
   const [description, setDescription] = useState(DEFAULT_ABOUT_TEMPLATE)
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null)
+  const [cropSource, setCropSource] = useState<File | string | null>(null)
+  const [showCropModal, setShowCropModal] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const nameRef = useRef<HTMLInputElement>(null)
@@ -60,7 +63,16 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
       return
     }
     setError('')
-    setThumbnailFile(file)
+    setCropSource(file)
+    setShowCropModal(true)
+    e.target.value = ''
+  }
+
+  function handleCropComplete(croppedFile: File, previewUrl: string) {
+    setThumbnailFile(croppedFile)
+    setThumbnailPreview(previewUrl)
+    setShowCropModal(false)
+    setCropSource(null)
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -158,33 +170,72 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
               Thumbnail{' '}
               <span className="text-muted-foreground font-normal">(Optional)</span>
             </span>
-            <label className="group flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-border bg-muted/30 p-4 transition hover:border-foreground/30 hover:bg-muted/60">
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="sr-only"
-              />
-              {thumbnailPreview ? (
+
+            {thumbnailPreview ? (
+              <div className="flex items-center gap-4 rounded-xl border border-border bg-muted/30 p-3">
                 <img
                   src={thumbnailPreview}
                   alt="Thumbnail preview"
-                  className="size-16 rounded-lg object-cover shrink-0"
+                  className="size-16 rounded-lg object-cover shrink-0 border border-border"
                 />
-              ) : (
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium truncate">
+                    {thumbnailFile ? thumbnailFile.name : 'Thumbnail'}
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (thumbnailFile) {
+                          setCropSource(thumbnailFile)
+                          setShowCropModal(true)
+                        }
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium hover:bg-muted transition"
+                    >
+                      <Crop className="size-3.5" /> Crop & Zoom
+                    </button>
+                    <label className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium hover:bg-muted transition cursor-pointer">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                        className="sr-only"
+                      />
+                      Replace
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setThumbnailFile(null)
+                        setThumbnailPreview(null)
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-destructive hover:bg-destructive/10 transition"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <label className="group flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-border bg-muted/30 p-4 transition hover:border-foreground/30 hover:bg-muted/60">
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  className="sr-only"
+                />
                 <span className="grid size-16 place-items-center rounded-lg bg-background shrink-0">
                   <User className="size-7 text-muted-foreground" />
                 </span>
-              )}
-              <div>
-                <p className="text-sm font-medium">
-                  {thumbnailFile ? thumbnailFile.name : 'Upload thumbnail'}
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {thumbnailFile ? 'Click to replace' : 'Recommended: square image, max 10MB'}
-                </p>
-              </div>
-            </label>
+                <div>
+                  <p className="text-sm font-medium">Upload thumbnail</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    Interactive crop & zoom enabled (max 10MB)
+                  </p>
+                </div>
+              </label>
+            )}
           </div>
 
           {/* Description */}
@@ -242,6 +293,23 @@ export function AddModelModal({ onClose, onCreated }: AddModelModalProps) {
           </div>
         </form>
       </div>
+
+      {/* Interactive Crop & Zoom Modal */}
+      {showCropModal && cropSource && (
+        <ThumbnailCropModal
+          imageSource={cropSource}
+          pornstarName={name.trim() || 'Pornstar'}
+          initialAspect="3:4"
+          onClose={() => {
+            if (cropSource instanceof File && !thumbnailPreview) {
+              setThumbnailFile(cropSource)
+            }
+            setShowCropModal(false)
+            setCropSource(null)
+          }}
+          onCropComplete={handleCropComplete}
+        />
+      )}
     </div>
   )
 }

@@ -2,7 +2,7 @@
 
 > TokenCap Constitution Engine
 
-## 🔴 CONST-SEC-001 — CRITICAL
+## 🔴 CONST-SEC-E58E40 — CRITICAL
 
 **Encryption implementation must remain algorithm-compatible.**
 
@@ -12,7 +12,7 @@
 
 *Files:* `.agents/skills/hallmark/scripts/sloplint.mjs`
 
-## 🔴 CONST-SEC-002 — CRITICAL
+## 🔴 CONST-SEC-C1EDC7 — CRITICAL
 
 **Environment secrets must never be hardcoded in source files.**
 
@@ -22,7 +22,7 @@
 
 *Files:* `.agents/skills/hallmark/scripts/capture.mjs`, `.agents/skills/hallmark/scripts/imagegen.mjs`, `.agents/skills/hallmark/scripts/picture.mjs`, `.agents/skills/hallmark/scripts/sloplint-render.mjs`
 
-## 🟠 CONST-SEC-003 — HIGH
+## 🟠 CONST-SEC-4B0E09 — HIGH
 
 **Security middleware (helmet, CORS, CSRF) must remain enabled.**
 
@@ -32,7 +32,7 @@
 
 *Files:* `lib/auth-security.ts`
 
-## 🟠 CONST-SEC-004 — HIGH
+## 🟠 CONST-SEC-248EB8 — HIGH
 
 **Rate limiting must not be removed from public endpoints.**
 
@@ -42,7 +42,7 @@
 
 *Files:* `app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`, `app/api/contact/route.ts`, `app/api/feedback/route.ts`
 
-## 🔴 CONST-SEC-005 — CRITICAL
+## 🔴 CONST-SEC-A2EA57 — CRITICAL
 
 **Environment variable files (.env) must never be committed to version control.**
 

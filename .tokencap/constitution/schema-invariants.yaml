@@ -1,17 +1,17 @@
 # Schema Invariants
 # TokenCap Constitution Engine
 
-CONST-SCHEMA-001: UNIQUE constraint on (user_id, image_id) must not be removed without data audit.
+CONST-SCHEMA-CDF268: UNIQUE constraint on (user_id, image_id) must not be removed without data audit.
   severity:   HIGH
   confidence: 0.85
   derivedFrom: scripts/migrations/likes-dislikes-views-migration.sql
 
-CONST-SCHEMA-002: UNIQUE constraint on (user_id, event_key) must not be removed without data audit.
+CONST-SCHEMA-F16F01: UNIQUE constraint on (user_id, event_key) must not be removed without data audit.
   severity:   HIGH
   confidence: 0.85
   derivedFrom: scripts/migrations/recommendation-migration.sql
 
-CONST-SCHEMA-003: public(image_id, tag_id) primary key must not change type or be removed.
+CONST-SCHEMA-39FE4B: public(image_id, tag_id) primary key must not change type or be removed.
   severity:   IMMUTABLE
   confidence: 0.95
   derivedFrom: scripts/migrations/supabase-schema.sql

@@ -1,11 +1,11 @@
 # TokenCap Constitution Engine
-# Generated: 2026-10-31T05:21:06.014Z
+# Generated: 2026-10-31T08:37:35.936Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-10-31T05:21:06.014Z"
-  rule_count: 54
+  generated_at: "2026-10-31T08:37:35.936Z"
+  rule_count: 53
 
   score:
     total:            96
@@ -16,7 +16,7 @@ constitution:
     compliance:       100
 
   rules:
-    - id: "CONST-SCHEMA-003"
+    - id: "CONST-SCHEMA-39FE4B"
       category: "Schema"
       severity: "IMMUTABLE"
       confidence: 0.95
@@ -31,7 +31,7 @@ constitution:
       derived_from:
         - "scripts/migrations/supabase-schema.sql"
 
-    - id: "CONST-SEC-001"
+    - id: "CONST-SEC-E58E40"
       category: "Security"
       severity: "CRITICAL"
       confidence: 0.95
@@ -46,7 +46,7 @@ constitution:
       derived_from:
         - ".agents/skills/hallmark/scripts/sloplint.mjs"
 
-    - id: "CONST-SEC-002"
+    - id: "CONST-SEC-C1EDC7"
       category: "Security"
       severity: "CRITICAL"
       confidence: 0.90
@@ -64,7 +64,7 @@ constitution:
         - ".agents/skills/hallmark/scripts/picture.mjs"
         - ".agents/skills/hallmark/scripts/sloplint-render.mjs"
 
-    - id: "CONST-SEC-005"
+    - id: "CONST-SEC-A2EA57"
       category: "Security"
       severity: "CRITICAL"
       confidence: 0.99
@@ -79,7 +79,7 @@ constitution:
       derived_from:
         - ".env.local"
 
-    - id: "CONST-COMP-001"
+    - id: "CONST-COMP-1A246E"
       category: "Compliance"
       severity: "CRITICAL"
       confidence: 0.90
@@ -97,7 +97,7 @@ constitution:
         - ".agents/skills/hallmark/references/gates.md"
         - ".agents/skills/hallmark/references/imagery.md"
 
-    - id: "CONST-COMP-002"
+    - id: "CONST-COMP-9F837A"
       category: "Compliance"
       severity: "CRITICAL"
       confidence: 0.80
@@ -113,9 +113,9 @@ constitution:
         - ".agents/skills/hallmark/references/redesign.md"
         - ".agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md"
         - ".agents/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md"
-        - ".tokencap/constitution/compliance-rules.md"
+        - "PRD.md"
 
-    - id: "CONST-COMP-003"
+    - id: "CONST-COMP-B625B2"
       category: "Compliance"
       severity: "CRITICAL"
       confidence: 0.75
@@ -130,24 +130,7 @@ constitution:
       derived_from:
         - ".agents/skills/hallmark/references/themes/dose.md"
 
-    - id: "CONST-COMP-004"
-      category: "Compliance"
-      severity: "CRITICAL"
-      confidence: 0.85
-      source: "heuristic"
-      manual: false
-      description: |-
-        Audit logging must always be written and never removed.
-      reason: |-
-        Audit logs provide the immutable record required for compliance, forensic investigation, and regulatory review.
-      what_breaks: |-
-        Compliance audit failures. Inability to investigate security incidents. Regulatory violations.
-      derived_from:
-        - ".tokencap/constitution/compliance-rules.md"
-        - ".tokencap/constitution/constitution.md"
-        - ".tokencap/constitution/constitution.yaml"
-
-    - id: "CONST-FLOW-001"
+    - id: "CONST-FLOW-88E4F2"
       category: "CriticalFlow"
       severity: "CRITICAL"
       confidence: 0.95
@@ -166,13 +149,13 @@ constitution:
         - "app/api/auth/register/route.ts"
         - "app/auth/callback/route.ts"
       relationships:
-        - "dependsOn:CONST-SEC-001"
-        - "dependsOn:CONST-SEC-002"
-        - "dependsOn:CONST-SEC-005"
-        - "dependsOn:CONST-API-014"
-        - "dependsOn:CONST-API-015"
+        - "dependsOn:CONST-SEC-E58E40"
+        - "dependsOn:CONST-SEC-C1EDC7"
+        - "dependsOn:CONST-SEC-A2EA57"
+        - "dependsOn:CONST-API-D69E37"
+        - "dependsOn:CONST-API-27F992"
 
-    - id: "CONST-FLOW-002"
+    - id: "CONST-FLOW-FEB65F"
       category: "CriticalFlow"
       severity: "CRITICAL"
       confidence: 0.92
@@ -188,26 +171,11 @@ constitution:
         - "app/(public)/register/page.tsx"
         - "app/api/auth/register/route.ts"
       relationships:
-        - "dependsOn:CONST-SEC-001"
-        - "dependsOn:CONST-SEC-002"
-        - "dependsOn:CONST-SEC-005"
+        - "dependsOn:CONST-SEC-E58E40"
+        - "dependsOn:CONST-SEC-C1EDC7"
+        - "dependsOn:CONST-SEC-A2EA57"
 
-    - id: "CONST-API-001"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/admin/celebrities public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/admin/celebrities/route.ts"
-
-    - id: "CONST-API-002"
+    - id: "CONST-API-82D879"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -222,22 +190,22 @@ constitution:
       derived_from:
         - "app/api/admin/celebrities/[id]/route.ts"
 
-    - id: "CONST-API-003"
+    - id: "CONST-API-92890C"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
       source: "nextjs"
       manual: false
       description: |-
-        /api/admin/creators public response structure must remain backward compatible.
+        /api/admin/celebrities public response structure must remain backward compatible.
       reason: |-
         Public API endpoints form the contract between this service and its consumers.
       what_breaks: |-
         External integrations, mobile apps, or SDKs break if response shape changes.
       derived_from:
-        - "app/api/admin/creators/route.ts"
+        - "app/api/admin/celebrities/route.ts"
 
-    - id: "CONST-API-004"
+    - id: "CONST-API-D65239"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -252,7 +220,22 @@ constitution:
       derived_from:
         - "app/api/admin/creators/[id]/route.ts"
 
-    - id: "CONST-API-005"
+    - id: "CONST-API-9F9C9C"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/creators public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/creators/route.ts"
+
+    - id: "CONST-API-E52837"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -267,67 +250,7 @@ constitution:
       derived_from:
         - "app/api/admin/indexnow/route.ts"
 
-    - id: "CONST-API-006"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/admin/models/iafd public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/admin/models/iafd/route.ts"
-
-    - id: "CONST-API-007"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/admin/models/iafd/sync-all public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/admin/models/iafd/sync-all/route.ts"
-
-    - id: "CONST-API-008"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/admin/models public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/admin/models/route.ts"
-
-    - id: "CONST-API-009"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/admin/models/sync-ranks public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/admin/models/sync-ranks/route.ts"
-
-    - id: "CONST-API-010"
+    - id: "CONST-API-34FA4A"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -342,22 +265,67 @@ constitution:
       derived_from:
         - "app/api/admin/models/[id]/route.ts"
 
-    - id: "CONST-API-011"
+    - id: "CONST-API-CB250F"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
       source: "nextjs"
       manual: false
       description: |-
-        /api/admin/pornpics/import public response structure must remain backward compatible.
+        /api/admin/models/iafd public response structure must remain backward compatible.
       reason: |-
         Public API endpoints form the contract between this service and its consumers.
       what_breaks: |-
         External integrations, mobile apps, or SDKs break if response shape changes.
       derived_from:
-        - "app/api/admin/pornpics/import/route.ts"
+        - "app/api/admin/models/iafd/route.ts"
 
-    - id: "CONST-API-012"
+    - id: "CONST-API-842EB8"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/models/iafd/sync-all public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/models/iafd/sync-all/route.ts"
+
+    - id: "CONST-API-7A6D9B"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/models public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/models/route.ts"
+
+    - id: "CONST-API-D32C47"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/models/sync-ranks public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/models/sync-ranks/route.ts"
+
+    - id: "CONST-API-40837A"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -372,7 +340,22 @@ constitution:
       derived_from:
         - "app/api/admin/pornpics/import-channel/route.ts"
 
-    - id: "CONST-API-013"
+    - id: "CONST-API-5FFAE5"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/pornpics/import public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/pornpics/import/route.ts"
+
+    - id: "CONST-API-72A9F6"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -387,7 +370,7 @@ constitution:
       derived_from:
         - "app/api/admin/upload/route.ts"
 
-    - id: "CONST-API-014"
+    - id: "CONST-API-D69E37"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -402,7 +385,7 @@ constitution:
       derived_from:
         - "app/api/auth/login/route.ts"
 
-    - id: "CONST-API-015"
+    - id: "CONST-API-27F992"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -417,7 +400,7 @@ constitution:
       derived_from:
         - "app/api/auth/logout/route.ts"
 
-    - id: "CONST-API-016"
+    - id: "CONST-API-C44153"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -432,7 +415,7 @@ constitution:
       derived_from:
         - "app/api/auth/register/route.ts"
 
-    - id: "CONST-API-017"
+    - id: "CONST-API-BEC661"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -447,7 +430,7 @@ constitution:
       derived_from:
         - "app/api/contact/route.ts"
 
-    - id: "CONST-API-018"
+    - id: "CONST-API-FAF5CA"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -462,7 +445,7 @@ constitution:
       derived_from:
         - "app/api/cron/sync-pornhub-ranks/route.ts"
 
-    - id: "CONST-API-019"
+    - id: "CONST-API-B31A73"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -477,7 +460,7 @@ constitution:
       derived_from:
         - "app/api/events/route.ts"
 
-    - id: "CONST-API-020"
+    - id: "CONST-API-A629D8"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -492,7 +475,7 @@ constitution:
       derived_from:
         - "app/api/feedback/route.ts"
 
-    - id: "CONST-API-021"
+    - id: "CONST-API-C6D48A"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -507,7 +490,7 @@ constitution:
       derived_from:
         - "app/api/health/route.ts"
 
-    - id: "CONST-API-022"
+    - id: "CONST-API-178CE4"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -522,7 +505,7 @@ constitution:
       derived_from:
         - "app/api/images/related/route.ts"
 
-    - id: "CONST-API-023"
+    - id: "CONST-API-9E788A"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -537,22 +520,7 @@ constitution:
       derived_from:
         - "app/api/images/route.ts"
 
-    - id: "CONST-API-024"
-      category: "API"
-      severity: "HIGH"
-      confidence: 0.72
-      source: "nextjs"
-      manual: false
-      description: |-
-        /api/models public response structure must remain backward compatible.
-      reason: |-
-        Public API endpoints form the contract between this service and its consumers.
-      what_breaks: |-
-        External integrations, mobile apps, or SDKs break if response shape changes.
-      derived_from:
-        - "app/api/models/route.ts"
-
-    - id: "CONST-API-025"
+    - id: "CONST-API-7232A5"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -567,7 +535,22 @@ constitution:
       derived_from:
         - "app/api/models/[slug]/route.ts"
 
-    - id: "CONST-API-026"
+    - id: "CONST-API-E7D262"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/models public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/models/route.ts"
+
+    - id: "CONST-API-584B17"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -582,7 +565,7 @@ constitution:
       derived_from:
         - "app/api/pornpics/gallery/route.ts"
 
-    - id: "CONST-API-027"
+    - id: "CONST-API-1112B7"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -597,7 +580,7 @@ constitution:
       derived_from:
         - "app/api/pornpics/image-proxy/route.ts"
 
-    - id: "CONST-API-028"
+    - id: "CONST-API-5558E9"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -612,7 +595,7 @@ constitution:
       derived_from:
         - "app/api/pornpics/pornstar/route.ts"
 
-    - id: "CONST-API-029"
+    - id: "CONST-API-E7CFC3"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -627,7 +610,7 @@ constitution:
       derived_from:
         - "app/api/pornpics/pornstars/route.ts"
 
-    - id: "CONST-API-030"
+    - id: "CONST-API-C4607E"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -642,7 +625,7 @@ constitution:
       derived_from:
         - "app/api/pornpics/route.ts"
 
-    - id: "CONST-API-031"
+    - id: "CONST-API-38620B"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -657,7 +640,7 @@ constitution:
       derived_from:
         - "app/api/pornpics/search/route.ts"
 
-    - id: "CONST-API-032"
+    - id: "CONST-API-FA8814"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -672,7 +655,7 @@ constitution:
       derived_from:
         - "app/api/recommendations/route.ts"
 
-    - id: "CONST-API-033"
+    - id: "CONST-API-076232"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -687,7 +670,7 @@ constitution:
       derived_from:
         - "app/api/search/suggestions/route.ts"
 
-    - id: "CONST-API-034"
+    - id: "CONST-API-14A5A6"
       category: "API"
       severity: "HIGH"
       confidence: 0.72
@@ -702,7 +685,7 @@ constitution:
       derived_from:
         - "app/api/upload/route.ts"
 
-    - id: "CONST-SCHEMA-001"
+    - id: "CONST-SCHEMA-CDF268"
       category: "Schema"
       severity: "HIGH"
       confidence: 0.85
@@ -717,7 +700,7 @@ constitution:
       derived_from:
         - "scripts/migrations/likes-dislikes-views-migration.sql"
 
-    - id: "CONST-SCHEMA-002"
+    - id: "CONST-SCHEMA-F16F01"
       category: "Schema"
       severity: "HIGH"
       confidence: 0.85
@@ -732,7 +715,7 @@ constitution:
       derived_from:
         - "scripts/migrations/recommendation-migration.sql"
 
-    - id: "CONST-ARCH-001"
+    - id: "CONST-ARCH-BD3B55"
       category: "Architecture"
       severity: "HIGH"
       confidence: 0.72
@@ -745,7 +728,7 @@ constitution:
       what_breaks: |-
         Server-side services gain browser-only dependencies. Unit tests for services fail. SSR breaks.
 
-    - id: "CONST-ARCH-002"
+    - id: "CONST-ARCH-C8FC0E"
       category: "Architecture"
       severity: "HIGH"
       confidence: 0.72
@@ -758,7 +741,7 @@ constitution:
       what_breaks: |-
         Business logic leaks into controllers. Database coupling makes refactoring expensive.
 
-    - id: "CONST-ARCH-003"
+    - id: "CONST-ARCH-AB5D67"
       category: "Architecture"
       severity: "HIGH"
       confidence: 0.72
@@ -771,7 +754,7 @@ constitution:
       what_breaks: |-
         Business logic scattered across route files. Impossible to test in isolation.
 
-    - id: "CONST-ARCH-004"
+    - id: "CONST-ARCH-5A618E"
       category: "Architecture"
       severity: "HIGH"
       confidence: 0.72
@@ -784,20 +767,20 @@ constitution:
       what_breaks: |-
         Build errors in browser environments. Potential secret exposure.
 
-    - id: "CONST-ARCH-005"
+    - id: "CONST-ARCH-84091E"
       category: "Architecture"
       severity: "HIGH"
       confidence: 0.80
       source: "heuristic"
       manual: false
       description: |-
-        High-impact clusters (Other, Database, Frontend) must not gain new circular dependencies.
+        High-impact clusters (Other, Components (client), (Public) (image-skeleton)) must not gain new circular dependencies.
       reason: |-
         High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.
       what_breaks: |-
         Module resolution fails. Build tools (webpack, esbuild) may hang or produce incorrect output.
 
-    - id: "CONST-SEC-003"
+    - id: "CONST-SEC-4B0E09"
       category: "Security"
       severity: "HIGH"
       confidence: 0.88
@@ -812,7 +795,7 @@ constitution:
       derived_from:
         - "lib/auth-security.ts"
 
-    - id: "CONST-SEC-004"
+    - id: "CONST-SEC-248EB8"
       category: "Security"
       severity: "HIGH"
       confidence: 0.82
@@ -830,7 +813,7 @@ constitution:
         - "app/api/contact/route.ts"
         - "app/api/feedback/route.ts"
 
-    - id: "CONST-COMP-005"
+    - id: "CONST-COMP-31B2CF"
       category: "Compliance"
       severity: "HIGH"
       confidence: 0.70
@@ -843,7 +826,4 @@ constitution:
       what_breaks: |-
         SOC 2 audit failure. Enterprise customer contracts voided.
       derived_from:
-        - ".tokencap/constitution/compliance-rules.md"
-        - ".tokencap/constitution/constitution.md"
-        - ".tokencap/constitution/constitution.yaml"
         - "app/(public)/privacy/page.tsx"

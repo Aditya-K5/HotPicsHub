@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { sanitizeRedirect } from '../lib/actions/auth-actions'
+import { sanitizeRedirectUrl as sanitizeRedirect } from '../lib/auth-redirect'
 
 test('Authentication Flow - Redirection Security & Sanitization', async (t) => {
   await t.test('allows valid relative internal paths', async () => {

@@ -419,6 +419,35 @@ export function ExploreApp({
 
   const displayedRef = useRef<GalleryImage[]>([])
 
+  const resetToHomeFeed = useCallback(() => {
+    setQuery('')
+    setInput('')
+    setCategory('')
+    setShowFavorites(false)
+    setSearchResults(null)
+    setSortBy('default')
+    setMobileSearchOpen(false)
+    setSearchOpen(false)
+    if (typeof window !== 'undefined') {
+      if (window.location.search) {
+        window.history.pushState(null, '', '/')
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleResetHome = () => {
+      resetToHomeFeed()
+    }
+    window.addEventListener('hph-reset-home', handleResetHome)
+    return () => window.removeEventListener('hph-reset-home', handleResetHome)
+  }, [resetToHomeFeed])
+
+  useEffect(() => {
+    setMobileSidebar(false)
+  }, [pathname])
+
   // ------------------------------------------------------------------
   // On mount: read ?q= from URL + listen for popstate (back/forward)
   // ------------------------------------------------------------------
@@ -1250,6 +1279,7 @@ export function ExploreApp({
         categories={initialCategories}
         isLoggedIn={isLoggedIn}
         isAdmin={isAdmin}
+        activePath={pathname}
         open={mobileSidebar}
         onClose={() => setMobileSidebar(false)}
         isFavoritesActive={showFavorites}
@@ -1275,6 +1305,12 @@ export function ExploreApp({
               title="HotPicsHub home"
               className="flex shrink-0 items-center justify-center whitespace-nowrap select-none"
               aria-label="HotPicsHub home"
+              onClick={(e) => {
+                if (pathname === '/') {
+                  e.preventDefault()
+                  resetToHomeFeed()
+                }
+              }}
             >
               <span
                 className="text-base sm:text-lg font-bold tracking-tight uppercase whitespace-nowrap leading-none transition-[filter,color] duration-300 hover:brightness-125"

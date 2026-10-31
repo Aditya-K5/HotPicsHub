@@ -1,205 +1,205 @@
 # API Contracts
 # TokenCap Constitution Engine
 
-CONST-API-001: /api/admin/celebrities public response structure must remain backward compatible.
-  severity:   HIGH
-  confidence: 0.72
-  source:     nextjs
-  derivedFrom: app/api/admin/celebrities/route.ts
-
-CONST-API-002: /api/admin/celebrities/[id] public response structure must remain backward compatible.
+CONST-API-82D879: /api/admin/celebrities/[id] public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/admin/celebrities/[id]/route.ts
 
-CONST-API-003: /api/admin/creators public response structure must remain backward compatible.
+CONST-API-92890C: /api/admin/celebrities public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
-  derivedFrom: app/api/admin/creators/route.ts
+  derivedFrom: app/api/admin/celebrities/route.ts
 
-CONST-API-004: /api/admin/creators/[id] public response structure must remain backward compatible.
+CONST-API-D65239: /api/admin/creators/[id] public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/admin/creators/[id]/route.ts
 
-CONST-API-005: /api/admin/indexnow public response structure must remain backward compatible.
+CONST-API-9F9C9C: /api/admin/creators public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/creators/route.ts
+
+CONST-API-E52837: /api/admin/indexnow public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/admin/indexnow/route.ts
 
-CONST-API-006: /api/admin/models/iafd public response structure must remain backward compatible.
-  severity:   HIGH
-  confidence: 0.72
-  source:     nextjs
-  derivedFrom: app/api/admin/models/iafd/route.ts
-
-CONST-API-007: /api/admin/models/iafd/sync-all public response structure must remain backward compatible.
-  severity:   HIGH
-  confidence: 0.72
-  source:     nextjs
-  derivedFrom: app/api/admin/models/iafd/sync-all/route.ts
-
-CONST-API-008: /api/admin/models public response structure must remain backward compatible.
-  severity:   HIGH
-  confidence: 0.72
-  source:     nextjs
-  derivedFrom: app/api/admin/models/route.ts
-
-CONST-API-009: /api/admin/models/sync-ranks public response structure must remain backward compatible.
-  severity:   HIGH
-  confidence: 0.72
-  source:     nextjs
-  derivedFrom: app/api/admin/models/sync-ranks/route.ts
-
-CONST-API-010: /api/admin/models/[id] public response structure must remain backward compatible.
+CONST-API-34FA4A: /api/admin/models/[id] public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/admin/models/[id]/route.ts
 
-CONST-API-011: /api/admin/pornpics/import public response structure must remain backward compatible.
+CONST-API-CB250F: /api/admin/models/iafd public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
-  derivedFrom: app/api/admin/pornpics/import/route.ts
+  derivedFrom: app/api/admin/models/iafd/route.ts
 
-CONST-API-012: /api/admin/pornpics/import-channel public response structure must remain backward compatible.
+CONST-API-842EB8: /api/admin/models/iafd/sync-all public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/iafd/sync-all/route.ts
+
+CONST-API-7A6D9B: /api/admin/models public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/route.ts
+
+CONST-API-D32C47: /api/admin/models/sync-ranks public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/models/sync-ranks/route.ts
+
+CONST-API-40837A: /api/admin/pornpics/import-channel public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/admin/pornpics/import-channel/route.ts
 
-CONST-API-013: /api/admin/upload public response structure must remain backward compatible.
+CONST-API-5FFAE5: /api/admin/pornpics/import public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/admin/pornpics/import/route.ts
+
+CONST-API-72A9F6: /api/admin/upload public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/admin/upload/route.ts
 
-CONST-API-014: /api/auth/login public response structure must remain backward compatible.
+CONST-API-D69E37: /api/auth/login public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/auth/login/route.ts
 
-CONST-API-015: /api/auth/logout public response structure must remain backward compatible.
+CONST-API-27F992: /api/auth/logout public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/auth/logout/route.ts
 
-CONST-API-016: /api/auth/register public response structure must remain backward compatible.
+CONST-API-C44153: /api/auth/register public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/auth/register/route.ts
 
-CONST-API-017: /api/contact public response structure must remain backward compatible.
+CONST-API-BEC661: /api/contact public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/contact/route.ts
 
-CONST-API-018: /api/cron/sync-pornhub-ranks public response structure must remain backward compatible.
+CONST-API-FAF5CA: /api/cron/sync-pornhub-ranks public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/cron/sync-pornhub-ranks/route.ts
 
-CONST-API-019: /api/events public response structure must remain backward compatible.
+CONST-API-B31A73: /api/events public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/events/route.ts
 
-CONST-API-020: /api/feedback public response structure must remain backward compatible.
+CONST-API-A629D8: /api/feedback public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/feedback/route.ts
 
-CONST-API-021: /api/health public response structure must remain backward compatible.
+CONST-API-C6D48A: /api/health public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/health/route.ts
 
-CONST-API-022: /api/images/related public response structure must remain backward compatible.
+CONST-API-178CE4: /api/images/related public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/images/related/route.ts
 
-CONST-API-023: /api/images public response structure must remain backward compatible.
+CONST-API-9E788A: /api/images public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/images/route.ts
 
-CONST-API-024: /api/models public response structure must remain backward compatible.
-  severity:   HIGH
-  confidence: 0.72
-  source:     nextjs
-  derivedFrom: app/api/models/route.ts
-
-CONST-API-025: /api/models/[slug] public response structure must remain backward compatible.
+CONST-API-7232A5: /api/models/[slug] public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/models/[slug]/route.ts
 
-CONST-API-026: /api/pornpics/gallery public response structure must remain backward compatible.
+CONST-API-E7D262: /api/models public response structure must remain backward compatible.
+  severity:   HIGH
+  confidence: 0.72
+  source:     nextjs
+  derivedFrom: app/api/models/route.ts
+
+CONST-API-584B17: /api/pornpics/gallery public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/pornpics/gallery/route.ts
 
-CONST-API-027: /api/pornpics/image-proxy public response structure must remain backward compatible.
+CONST-API-1112B7: /api/pornpics/image-proxy public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/pornpics/image-proxy/route.ts
 
-CONST-API-028: /api/pornpics/pornstar public response structure must remain backward compatible.
+CONST-API-5558E9: /api/pornpics/pornstar public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/pornpics/pornstar/route.ts
 
-CONST-API-029: /api/pornpics/pornstars public response structure must remain backward compatible.
+CONST-API-E7CFC3: /api/pornpics/pornstars public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/pornpics/pornstars/route.ts
 
-CONST-API-030: /api/pornpics public response structure must remain backward compatible.
+CONST-API-C4607E: /api/pornpics public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/pornpics/route.ts
 
-CONST-API-031: /api/pornpics/search public response structure must remain backward compatible.
+CONST-API-38620B: /api/pornpics/search public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/pornpics/search/route.ts
 
-CONST-API-032: /api/recommendations public response structure must remain backward compatible.
+CONST-API-FA8814: /api/recommendations public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/recommendations/route.ts
 
-CONST-API-033: /api/search/suggestions public response structure must remain backward compatible.
+CONST-API-076232: /api/search/suggestions public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs
   derivedFrom: app/api/search/suggestions/route.ts
 
-CONST-API-034: /api/upload public response structure must remain backward compatible.
+CONST-API-14A5A6: /api/upload public response structure must remain backward compatible.
   severity:   HIGH
   confidence: 0.72
   source:     nextjs

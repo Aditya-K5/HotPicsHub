@@ -2,7 +2,7 @@
 
 > TokenCap Constitution Engine
 
-## 🟠 CONST-ARCH-001 — HIGH
+## 🟠 CONST-ARCH-BD3B55 — HIGH
 
 **Services cannot import UI components.**
 
@@ -10,7 +10,7 @@
 
 > **What breaks:** Server-side services gain browser-only dependencies. Unit tests for services fail. SSR breaks.
 
-## 🟠 CONST-ARCH-002 — HIGH
+## 🟠 CONST-ARCH-C8FC0E — HIGH
 
 **Controllers cannot access the database directly.**
 
@@ -18,7 +18,7 @@
 
 > **What breaks:** Business logic leaks into controllers. Database coupling makes refactoring expensive.
 
-## 🟠 CONST-ARCH-003 — HIGH
+## 🟠 CONST-ARCH-AB5D67 — HIGH
 
 **Route handlers cannot access the database directly.**
 
@@ -26,7 +26,7 @@
 
 > **What breaks:** Business logic scattered across route files. Impossible to test in isolation.
 
-## 🟠 CONST-ARCH-004 — HIGH
+## 🟠 CONST-ARCH-5A618E — HIGH
 
 **UI components cannot import server-only modules.**
 
@@ -34,9 +34,9 @@
 
 > **What breaks:** Build errors in browser environments. Potential secret exposure.
 
-## 🟠 CONST-ARCH-005 — HIGH
+## 🟠 CONST-ARCH-84091E — HIGH
 
-**High-impact clusters (Other, Database, Frontend) must not gain new circular dependencies.**
+**High-impact clusters (Other, Components (client), (Public) (image-skeleton)) must not gain new circular dependencies.**
 
 > **Why:** High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.
 
