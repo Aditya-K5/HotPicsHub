@@ -1349,232 +1349,6 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                 </div>
               )}
 
-              {/* Search Gallery Inspector & Photo Selector */}
-              {selectedGallery && (
-                <div className="mt-6 rounded-2xl border border-pink-500/30 bg-card p-6 shadow-xl space-y-4">
-                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-border pb-4">
-                    <div>
-                      <span className="text-xs font-semibold text-pink-400 uppercase tracking-wider">
-                        Gallery Photo Selector
-                      </span>
-                      <h3 className="text-lg font-semibold text-foreground mt-1">{selectedGallery.title}</h3>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        Total Photos: <strong className="text-foreground">{selectedGallery.imageCount}</strong>
-                        {selectedGallery.models?.length > 0 && (
-                          <> &bull; Models: {selectedGallery.models.map((m: any) => m.name).join(', ')}</>
-                        )}
-                        {selectedGallery.channel && <> &bull; Creator: {selectedGallery.channel.name}</>}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      {/* Grid view selector in modal */}
-                      <div className="flex items-center gap-1 bg-muted/60 p-1 rounded-lg border border-border/60">
-                        <button
-                          type="button"
-                          onClick={() => handleCardSizeChange('large')}
-                          className={`flex items-center gap-1 px-2 py-1 text-xs rounded-md font-medium transition-all ${
-                            cardSize === 'large'
-                              ? 'bg-pink-600 text-white shadow-sm'
-                              : 'text-muted-foreground hover:text-foreground'
-                          }`}
-                          title="Large View"
-                        >
-                          <Square className="size-3" />
-                          Large
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleCardSizeChange('standard')}
-                          className={`flex items-center gap-1 px-2 py-1 text-xs rounded-md font-medium transition-all ${
-                            cardSize === 'standard'
-                              ? 'bg-pink-600 text-white shadow-sm'
-                              : 'text-muted-foreground hover:text-foreground'
-                          }`}
-                          title="Standard Grid"
-                        >
-                          <Grid2X2 className="size-3" />
-                          Standard
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleCardSizeChange('compact')}
-                          className={`flex items-center gap-1 px-2 py-1 text-xs rounded-md font-medium transition-all ${
-                            cardSize === 'compact'
-                              ? 'bg-pink-600 text-white shadow-sm'
-                              : 'text-muted-foreground hover:text-foreground'
-                          }`}
-                          title="Compact Grid"
-                        >
-                          <Grid3X3 className="size-3" />
-                          Compact
-                        </button>
-                      </div>
-
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() =>
-                          setSearchSelectedPhotoIds(
-                            new Set<string>(selectedGallery.images.map((img: any) => String(img.id)))
-                          )
-                        }
-                        className="text-xs h-8"
-                      >
-                        Select All
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          const ids = selectedGallery.images
-                            .filter((img: any) => (img.width && img.height ? img.width > img.height : false))
-                            .map((img: any) => String(img.id));
-                          setSearchSelectedPhotoIds(new Set(ids));
-                          toast.info(`Selected ${ids.length} landscape photos`);
-                        }}
-                        className="text-xs h-8 text-blue-400 hover:text-blue-300 border-blue-500/30 hover:bg-blue-500/10"
-                      >
-                        Pick Landscapes
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          const ids = selectedGallery.images
-                            .filter((img: any) => (img.width && img.height ? img.height >= img.width : true))
-                            .map((img: any) => String(img.id));
-                          setSearchSelectedPhotoIds(new Set(ids));
-                          toast.info(`Selected ${ids.length} portrait photos`);
-                        }}
-                        className="text-xs h-8 text-emerald-400 hover:text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/10"
-                      >
-                        Pick Portraits
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setSearchSelectedPhotoIds(new Set())}
-                        className="text-xs h-8 text-muted-foreground hover:text-foreground"
-                      >
-                        Clear
-                      </Button>
-                      <Button
-                        type="button"
-                        onClick={handleImportSearchSelected}
-                        disabled={searchImporting || searchSelectedPhotoIds.size === 0}
-                        className="bg-pink-600 hover:bg-pink-700 text-white text-xs h-8 shadow-sm"
-                      >
-                        {searchImporting ? (
-                          <Loader2 className="size-3.5 animate-spin mr-1" />
-                        ) : (
-                          <DownloadCloud className="size-3.5 mr-1" />
-                        )}
-                        Import Selected ({searchSelectedPhotoIds.size})
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setSelectedGallery(null)}
-                        className="text-xs h-8"
-                      >
-                        Close
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Photo picker grid (Orientation & Aspect Ratio Aware) */}
-                  <div
-                    className={
-                      cardSize === 'large'
-                        ? 'columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-4 max-h-[600px] overflow-y-auto p-2 border border-border/40 rounded-xl bg-muted/20'
-                        : cardSize === 'compact'
-                          ? 'columns-2 sm:columns-3 md:columns-5 lg:columns-6 xl:columns-8 gap-2 max-h-[600px] overflow-y-auto p-2 border border-border/40 rounded-xl bg-muted/20'
-                          : 'columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-3 max-h-[600px] overflow-y-auto p-2 border border-border/40 rounded-xl bg-muted/20'
-                    }
-                  >
-                    {selectedGallery.images.map((img: any, idx: number) => {
-                      const isSelected = searchSelectedPhotoIds.has(img.id);
-                      const isLandscape =
-                        img.width && img.height ? img.width > img.height : false;
-                      const aspect =
-                        img.width && img.height && img.width > 0 && img.height > 0
-                          ? `${img.width} / ${img.height}`
-                          : isLandscape
-                            ? '16 / 10'
-                            : '3 / 4';
-
-                      return (
-                        <div
-                          key={img.id}
-                          onClick={() => {
-                            setSearchSelectedPhotoIds((prev) => {
-                              const next = new Set(prev);
-                              if (next.has(img.id)) next.delete(img.id);
-                              else next.add(img.id);
-                              return next;
-                            });
-                          }}
-                          className={`group relative mb-3.5 break-inside-avoid rounded-2xl overflow-hidden border transition-all cursor-pointer select-none bg-muted/40 shadow-sm hover:shadow-lg ${
-                            isSelected
-                              ? 'border-pink-500 ring-4 ring-pink-500/30 shadow-pink-500/10'
-                              : 'border-border/60 opacity-75 hover:opacity-100'
-                          }`}
-                          style={{ aspectRatio: aspect }}
-                        >
-                          <img
-                            src={img.thumbnailUrl}
-                            alt={img.alt}
-                            loading="lazy"
-                            referrerPolicy="no-referrer"
-                            className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-
-                          {/* Checkbox badge */}
-                          <div
-                            className={`absolute top-2 left-2 size-6 rounded-lg grid place-items-center transition-all ${
-                              isSelected
-                                ? 'bg-pink-600 text-white shadow-md ring-1 ring-white/30'
-                                : 'bg-black/60 text-white/80 border border-white/20'
-                            }`}
-                          >
-                            {isSelected ? <Check className="size-3.5 stroke-[3]" /> : idx + 1}
-                          </div>
-
-                          {/* Full-res Zoom Lightbox Trigger */}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setLightboxImage(img);
-                            }}
-                            title="Inspect full resolution"
-                            className="absolute top-2 right-2 size-6 rounded-lg grid place-items-center bg-black/60 hover:bg-black/90 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition-all backdrop-blur-sm shadow-md"
-                          >
-                            <ZoomIn className="size-3.5" />
-                          </button>
-
-                          {/* Orientation & Resolution badge */}
-                          <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-black/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[9px] text-white/90 font-mono pointer-events-none">
-                            <span
-                              className={`w-1 h-1 rounded-full ${
-                                isLandscape ? 'bg-blue-400' : 'bg-emerald-400'
-                              }`}
-                            />
-                            <span>{isLandscape ? 'Landscape' : 'Portrait'}</span>
-                            {img.width ? <span className="text-white/60">• {img.width}x{img.height}</span> : null}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
             </div>
           )}
 
@@ -1604,10 +1378,374 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
               </div>
             </div>
           )}
+          {/* ================= FLOATING GALLERY INSPECTOR MODAL ================= */}
+          {(selectedGallery || galleryDetailsLoading) && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-hidden animate-in fade-in duration-200"
+              onClick={() => {
+                if (!searchImporting) {
+                  setSelectedGallery(null);
+                  setGalleryDetailsLoading(false);
+                }
+              }}
+            >
+              <div
+                className="relative w-full max-w-6xl max-h-[92vh] flex flex-col rounded-2xl border border-pink-500/40 bg-card text-card-foreground shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {galleryDetailsLoading && !selectedGallery ? (
+                  <div className="flex flex-col h-full min-h-[380px]">
+                    {/* Loading Modal Header */}
+                    <div className="flex items-center justify-between border-b border-border px-6 py-4 bg-muted/20">
+                      <div className="flex items-center gap-3">
+                        <div className="grid size-9 place-items-center rounded-xl bg-pink-500/10 text-pink-500 border border-pink-500/20">
+                          <DownloadCloud className="size-5 animate-pulse" />
+                        </div>
+                        <div>
+                          <span className="text-[11px] font-semibold text-pink-400 uppercase tracking-wider">
+                            Loading Gallery Photos
+                          </span>
+                          <h3 className="text-base font-semibold text-foreground line-clamp-1">
+                            {loadingGalleryTitle || 'Pornpics Gallery'}
+                          </h3>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGalleryDetailsLoading(false);
+                          setSelectedGallery(null);
+                        }}
+                        className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                        aria-label="Close"
+                      >
+                        <X className="size-5" />
+                      </button>
+                    </div>
+
+                    {/* Loading Modal Body */}
+                    <div className="flex-1 flex flex-col items-center justify-center p-10 text-center">
+                      <div className="relative mb-4">
+                        <div className="size-16 rounded-2xl bg-pink-500/10 border border-pink-500/30 grid place-items-center animate-pulse">
+                          <Loader2 className="size-8 text-pink-500 animate-spin" />
+                        </div>
+                      </div>
+                      <h4 className="text-base font-medium text-foreground">
+                        Fetching High-Resolution Photos...
+                      </h4>
+                      <p className="mt-1 text-xs text-muted-foreground max-w-sm">
+                        Retrieving gallery images, performer tags, orientation data, and high-resolution sources from Pornpics.
+                      </p>
+                      <div className="mt-6 flex items-center gap-2 text-xs font-mono text-pink-400/80 bg-pink-500/5 px-3 py-1.5 rounded-lg border border-pink-500/10">
+                        <span className="size-1.5 rounded-full bg-pink-500 animate-ping" />
+                        Connecting to Pornpics...
+                      </div>
+                    </div>
+                  </div>
+                ) : selectedGallery ? (
+                  <div className="flex flex-col h-full max-h-[92vh]">
+                    {/* Modal Header */}
+                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-border px-6 py-4 bg-muted/20 shrink-0">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-semibold text-pink-400 uppercase tracking-wider">
+                            Gallery Photo Selector
+                          </span>
+                          <span className="rounded-full bg-pink-500/10 px-2 py-0.5 text-[11px] font-medium text-pink-400 border border-pink-500/20">
+                            {selectedGallery.imageCount || selectedGallery.images?.length || 0} Photos
+                          </span>
+                          {selectedGallery.channel && (
+                            <span className="text-xs text-muted-foreground hidden sm:inline">
+                              &bull; Channel: <strong className="text-foreground">{selectedGallery.channel.name}</strong>
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="text-lg font-semibold text-foreground mt-1 line-clamp-1 leading-snug">
+                          {selectedGallery.title}
+                        </h3>
+                        {selectedGallery.models?.length > 0 && (
+                          <p className="text-xs text-muted-foreground mt-0.5 truncate">
+                            Models:{' '}
+                            <span className="text-pink-400 font-medium">
+                              {selectedGallery.models.map((m: any) => m.name).join(', ')}
+                            </span>
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        {/* Grid view selector in modal */}
+                        <div className="flex items-center gap-1 bg-muted/60 p-1 rounded-lg border border-border/60">
+                          <button
+                            type="button"
+                            onClick={() => handleCardSizeChange('large')}
+                            className={`flex items-center gap-1 px-2 py-1 text-xs rounded-md font-medium transition-all ${
+                              cardSize === 'large'
+                                ? 'bg-pink-600 text-white shadow-sm'
+                                : 'text-muted-foreground hover:text-foreground'
+                            }`}
+                            title="Large View"
+                          >
+                            <Square className="size-3" />
+                            Large
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleCardSizeChange('standard')}
+                            className={`flex items-center gap-1 px-2 py-1 text-xs rounded-md font-medium transition-all ${
+                              cardSize === 'standard'
+                                ? 'bg-pink-600 text-white shadow-sm'
+                                : 'text-muted-foreground hover:text-foreground'
+                            }`}
+                            title="Standard Grid"
+                          >
+                            <Grid2X2 className="size-3" />
+                            Standard
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleCardSizeChange('compact')}
+                            className={`flex items-center gap-1 px-2 py-1 text-xs rounded-md font-medium transition-all ${
+                              cardSize === 'compact'
+                                ? 'bg-pink-600 text-white shadow-sm'
+                                : 'text-muted-foreground hover:text-foreground'
+                            }`}
+                            title="Compact Grid"
+                          >
+                            <Grid3X3 className="size-3" />
+                            Compact
+                          </button>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedGallery(null)}
+                          disabled={searchImporting}
+                          className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors disabled:opacity-50"
+                          aria-label="Close modal"
+                        >
+                          <X className="size-5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Quick Selection Toolbar */}
+                    <div className="flex flex-wrap items-center justify-between gap-2.5 px-6 py-2.5 bg-muted/40 border-b border-border/60 shrink-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() =>
+                            setSearchSelectedPhotoIds(
+                              new Set<string>(selectedGallery.images.map((img: any) => String(img.id)))
+                            )
+                          }
+                          className="text-xs h-7 px-2.5"
+                        >
+                          Select All ({selectedGallery.images?.length || 0})
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            const ids = selectedGallery.images
+                              .slice(0, 10)
+                              .map((img: any) => String(img.id));
+                            setSearchSelectedPhotoIds(new Set(ids));
+                          }}
+                          className="text-xs h-7 px-2.5"
+                        >
+                          Pick 10
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            const ids = selectedGallery.images
+                              .filter((img: any) => (img.width && img.height ? img.width > img.height : false))
+                              .map((img: any) => String(img.id));
+                            setSearchSelectedPhotoIds(new Set(ids));
+                            toast.info(`Selected ${ids.length} landscape photos`);
+                          }}
+                          className="text-xs h-7 px-2.5 text-blue-400 hover:text-blue-300 border-blue-500/30 hover:bg-blue-500/10"
+                        >
+                          Pick Landscapes
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            const ids = selectedGallery.images
+                              .filter((img: any) => (img.width && img.height ? img.height >= img.width : true))
+                              .map((img: any) => String(img.id));
+                            setSearchSelectedPhotoIds(new Set(ids));
+                            toast.info(`Selected ${ids.length} portrait photos`);
+                          }}
+                          className="text-xs h-7 px-2.5 text-emerald-400 hover:text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/10"
+                        >
+                          Pick Portraits
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setSearchSelectedPhotoIds(new Set())}
+                          className="text-xs h-7 px-2.5 text-muted-foreground hover:text-foreground"
+                        >
+                          Clear
+                        </Button>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-mono text-muted-foreground">
+                          Selected: <strong className="text-pink-400">{searchSelectedPhotoIds.size}</strong> of {selectedGallery.images?.length || 0}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Photo picker grid (Orientation & Aspect Ratio Aware) */}
+                    <div className="flex-1 overflow-y-auto p-4 sm:p-6 min-h-[300px]">
+                      <div
+                        className={
+                          cardSize === 'large'
+                            ? 'columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-4'
+                            : cardSize === 'compact'
+                              ? 'columns-2 sm:columns-3 md:columns-5 lg:columns-6 xl:columns-8 gap-2.5'
+                              : 'columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-3.5'
+                        }
+                      >
+                        {selectedGallery.images.map((img: any, idx: number) => {
+                          const isSelected = searchSelectedPhotoIds.has(String(img.id));
+                          const isLandscape =
+                            img.width && img.height ? img.width > img.height : false;
+                          const aspect =
+                            img.width && img.height && img.width > 0 && img.height > 0
+                              ? `${img.width} / ${img.height}`
+                              : isLandscape
+                                ? '16 / 10'
+                                : '3 / 4';
+
+                          return (
+                            <div
+                              key={img.id}
+                              onClick={() => {
+                                const idStr = String(img.id);
+                                setSearchSelectedPhotoIds((prev) => {
+                                  const next = new Set(prev);
+                                  if (next.has(idStr)) next.delete(idStr);
+                                  else next.add(idStr);
+                                  return next;
+                                });
+                              }}
+                              className={`group relative mb-3.5 break-inside-avoid rounded-2xl overflow-hidden border transition-all cursor-pointer select-none bg-muted/40 shadow-sm hover:shadow-lg ${
+                                isSelected
+                                  ? 'border-pink-500 ring-4 ring-pink-500/30 shadow-pink-500/10'
+                                  : 'border-border/60 opacity-80 hover:opacity-100'
+                              }`}
+                              style={{ aspectRatio: aspect }}
+                            >
+                              <img
+                                src={img.thumbnailUrl}
+                                alt={img.alt}
+                                loading="lazy"
+                                referrerPolicy="no-referrer"
+                                className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+
+                              {/* Checkbox badge */}
+                              <div
+                                className={`absolute top-2 left-2 size-6 rounded-lg grid place-items-center transition-all ${
+                                  isSelected
+                                    ? 'bg-pink-600 text-white shadow-md ring-1 ring-white/30'
+                                    : 'bg-black/60 text-white/80 border border-white/20'
+                                }`}
+                              >
+                                {isSelected ? <Check className="size-3.5 stroke-[3]" /> : idx + 1}
+                              </div>
+
+                              {/* Full-res Zoom Lightbox Trigger */}
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setLightboxImage(img);
+                                }}
+                                title="Inspect full resolution"
+                                className="absolute top-2 right-2 size-6 rounded-lg grid place-items-center bg-black/60 hover:bg-black/90 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition-all backdrop-blur-sm shadow-md"
+                              >
+                                <ZoomIn className="size-3.5" />
+                              </button>
+
+                              {/* Orientation & Resolution badge */}
+                              <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-black/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[9px] text-white/90 font-mono pointer-events-none">
+                                <span
+                                  className={`w-1 h-1 rounded-full ${
+                                    isLandscape ? 'bg-blue-400' : 'bg-emerald-400'
+                                  }`}
+                                />
+                                <span>{isLandscape ? 'Landscape' : 'Portrait'}</span>
+                                {img.width ? <span className="text-white/60">&bull; {img.width}x{img.height}</span> : null}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Modal Sticky Footer */}
+                    <div className="flex items-center justify-between gap-4 border-t border-border px-6 py-3.5 bg-card/95 backdrop-blur-sm shrink-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-muted-foreground">
+                          Ready to import <strong className="text-foreground">{searchSelectedPhotoIds.size}</strong> photos
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setSelectedGallery(null)}
+                          disabled={searchImporting}
+                          className="text-xs h-9 px-4 rounded-xl"
+                        >
+                          Close
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={handleImportSearchSelected}
+                          disabled={searchSelectedPhotoIds.size === 0 || searchImporting}
+                          className="bg-pink-600 hover:bg-pink-700 text-white text-xs h-9 px-5 rounded-xl shadow-md font-medium"
+                        >
+                          {searchImporting ? (
+                            <>
+                              <Loader2 className="size-3.5 animate-spin mr-1.5" />
+                              Importing...
+                            </>
+                          ) : (
+                            <>
+                              <DownloadCloud className="size-3.5 mr-1.5" />
+                              Import Selected ({searchSelectedPhotoIds.size})
+                            </>
+                          )}
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          )}
+
           {/* ================= FULL RESOLUTION LIGHTBOX MODAL ================= */}
           {lightboxImage && (
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in"
+              className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in"
               onClick={() => setLightboxImage(null)}
             >
               <div
