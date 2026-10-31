@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse, type NextRequest } from 'next/server'
+import { sanitizeRedirectUrl } from '@/lib/auth-redirect'
 
 /**
  * Supabase Auth Callback Route
@@ -12,8 +13,8 @@ export async function GET(request: NextRequest) {
   const code = requestUrl.searchParams.get('code')
   const rawNext = requestUrl.searchParams.get('next') ?? '/'
 
-  // Prevent open redirect vulnerabilities: next must be a relative path
-  const next = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/'
+  // Prevent open redirect vulnerabilities: next must be a validated relative path
+  const next = sanitizeRedirectUrl(rawNext)
 
   if (code) {
     const supabase = await createClient()

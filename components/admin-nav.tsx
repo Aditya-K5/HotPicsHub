@@ -10,7 +10,7 @@ import {
   Grid3x3,
   Tags,
   User,
-  Sparkles,
+  Star,
   Video,
   Users,
   ExternalLink,
@@ -33,7 +33,7 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },
   { href: '/admin/tags', label: 'Search Tags', icon: Tags },
   { href: '/admin/pornstars', label: 'Pornstars', icon: User },
-  { href: '/admin/celebrities', label: 'Celebrities', icon: Sparkles },
+  { href: '/admin/celebrities', label: 'Celebrities', icon: Star },
   { href: '/admin/creators', label: 'Creators', icon: Video },
 ]
 
@@ -55,7 +55,7 @@ export function AdminSidebar({ active }: { active?: string }) {
   const effectivePath = active || currentPath
 
   return (
-    <aside className="hidden md:flex sticky top-0 h-screen w-64 shrink-0 flex-col border-r border-border/80 bg-background/95 md:bg-[#0c0c0e]/95 backdrop-blur-md p-5 z-30 overflow-y-auto scrollbar-none select-none">
+    <aside className="hidden md:flex sticky top-0 h-screen w-64 shrink-0 flex-col border-r border-border/80 bg-background/95 md:bg-sidebar/95 backdrop-blur-md p-5 z-30 overflow-y-auto scrollbar-none select-none">
       {/* Brand Header */}
       <Link
         href="/admin"
@@ -67,7 +67,7 @@ export function AdminSidebar({ active }: { active?: string }) {
         </div>
         <div className="flex flex-col leading-tight">
           <span className="text-base font-bold tracking-tight text-white">HotPicsHub</span>
-          <span className="text-sm font-semibold tracking-wider text-white/90">Studio</span>
+          <span className="text-sm font-medium text-white/90">Studio</span>
         </div>
       </Link>
 
@@ -80,9 +80,9 @@ export function AdminSidebar({ active }: { active?: string }) {
             <Link
               key={link.href}
               href={link.href}
-              className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 transition-all duration-150 ${
+              className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 transition-colors duration-150 ${
                 isActive
-                  ? 'bg-white/15 text-white font-semibold shadow-sm backdrop-blur-sm'
+                  ? 'bg-white/15 text-white font-semibold shadow-sm'
                   : 'text-zinc-400 hover:bg-white/5 hover:text-white'
               }`}
             >

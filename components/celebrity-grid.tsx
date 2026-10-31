@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { CelebrityCard, type CelebrityCardData } from '@/components/celebrity-card'
-import { Sparkles, Search, X, ArrowDownAZ, Image as ImageIcon, RotateCcw } from 'lucide-react'
+import { Star, Search, X, ArrowDownAZ, Image as ImageIcon, RotateCcw } from 'lucide-react'
 
 type SortOption = 'popular' | 'alphabetical'
 
@@ -243,7 +243,7 @@ export function CelebrityGrid({
       ) : (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/80 bg-muted/20 py-16 px-4 text-center">
           <div className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground mb-3">
-            <Sparkles className="size-6" />
+            <Star className="size-6" />
           </div>
           <h3 className="text-base font-semibold">No celebrities found</h3>
           <p className="mt-1 max-w-sm text-xs text-muted-foreground">

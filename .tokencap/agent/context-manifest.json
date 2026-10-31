@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-29T21:02:12.846Z",
+  "generatedAt": "2026-10-31T05:21:03.116Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -186,6 +186,7 @@
       "app/api/pornpics/gallery/route*",
       "app/api/pornpics/image-proxy/route*",
       "app/api/pornpics/pornstar/route*",
+      "app/api/pornpics/pornstars/route*",
       "app/api/pornpics/route*",
       "app/api/pornpics/search/route*",
       "app/api/recommendations/route*",

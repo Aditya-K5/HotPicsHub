@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Trophy, CheckCircle2, AlertCircle, Loader2, RefreshCw, Sparkles, Clock, Globe } from 'lucide-react'
+import { Trophy, CheckCircle2, AlertCircle, Loader2, RefreshCw, Clock, Globe } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 interface PerformerUpdate {
@@ -57,13 +57,13 @@ export function PornstarRankSyncCard() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-semibold text-foreground">Pornhub Rankings Sync</h3>
+              <h3 className="font-semibold text-foreground text-balance">Pornhub Leaderboard Sync</h3>
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-500 border border-amber-500/20">
-                <Sparkles className="size-3" /> Auto Sync
+                <RefreshCw className="size-3" /> Auto Sync
               </span>
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Syncs pornstar rankings and total view counts directly with Pornhub with automatic benchmark fallback.
+              Weekly automated scraping of top-100 star rankings, trending velocity, and aggregate view counts.
             </p>
           </div>
         </div>
@@ -71,11 +71,11 @@ export function PornstarRankSyncCard() {
         <Button
           onClick={handleSync}
           disabled={loading}
-          className="shrink-0 gap-2 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-md transition"
+          className="shrink-0 gap-2 bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none shadow-sm transition-colors"
         >
           {loading ? (
             <>
-              <Loader2 className="size-4 animate-spin" /> Syncing with Pornhub...
+              <Loader2 className="size-4 animate-spin motion-reduce:animate-none" /> Syncing with Pornhub…
             </>
           ) : (
             <>
@@ -96,7 +96,7 @@ export function PornstarRankSyncCard() {
           <span className="text-muted-foreground flex items-center gap-1.5">
             <Globe className="size-3.5 text-muted-foreground/70" /> Leaderboard Engine
           </span>
-          <span className="text-muted-foreground font-mono text-[11px]">
+          <span className="text-muted-foreground text-xs">
             Live Scraping + Top-100 Snapshot
           </span>
         </div>

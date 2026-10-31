@@ -128,8 +128,8 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
         <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
           <div className="max-w-7xl w-full mx-auto">
           <div className="mb-8">
-            <h1 className="text-3xl font-semibold tracking-tight">Upload a new image</h1>
-            <p className="mt-2 text-sm text-muted-foreground">Cloudinary delivery — images appear in the gallery once published.</p>
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Single Photo Ingest</h1>
+            <p className="mt-1 text-sm text-muted-foreground">Direct high-resolution media ingest to Cloudinary CDN with immediate categorization.</p>
           </div>
           <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="rounded-3xl border border-border bg-card p-6">

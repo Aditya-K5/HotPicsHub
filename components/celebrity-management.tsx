@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { offlineDeleteCelebrity } from '@/lib/offline/actions'
 import { cacheCelebrities, getCachedCelebrities } from '@/lib/offline/cache-store'
 import { EntitySyncBadge } from '@/components/offline-sync-indicator'
-import { Plus, Pencil, Trash2, Loader2, Search, Sparkles, ExternalLink, User } from 'lucide-react'
+import { Plus, Pencil, Trash2, Loader2, Search, Star, ExternalLink, User } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { Upload, Images, Tags, Layers, Grid3x3 } from 'lucide-react'
 import { CelebrityForm, type CelebrityFormData } from '@/components/celebrity-form'
@@ -115,9 +115,9 @@ export function CelebrityManagement({ initialCelebrities = [] }: { initialCelebr
           <div className="max-w-7xl w-full mx-auto">
           <div className="mb-8 flex items-center justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight">Celebrities</h1>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Create and manage celebrities for your image gallery.
+              <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Celebrity Profiles</h1>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Public figures, mainstream spotlights, and trending celebrity photo archives.
               </p>
             </div>
             <button
@@ -143,7 +143,7 @@ export function CelebrityManagement({ initialCelebrities = [] }: { initialCelebr
           {/* Celebrities table */}
           {filtered.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border py-16 text-center">
-              <Sparkles className="mx-auto size-10 text-muted-foreground/40" />
+              <Star className="mx-auto size-10 text-muted-foreground/40" />
               <p className="mt-4 font-medium">
                 {searchQuery ? 'No celebrities match your search.' : 'No celebrities yet.'}
               </p>
@@ -180,7 +180,7 @@ export function CelebrityManagement({ initialCelebrities = [] }: { initialCelebr
                             />
                           ) : (
                             <span className="grid size-10 place-items-center rounded-lg bg-muted shrink-0">
-                              <Sparkles className="size-5 text-muted-foreground" />
+                              <Star className="size-5 text-muted-foreground" />
                             </span>
                           )}
                           <div className="min-w-0">

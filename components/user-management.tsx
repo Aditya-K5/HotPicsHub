@@ -27,7 +27,6 @@ import {
   UserX,
   Mail,
   Calendar,
-  Sparkles,
 } from 'lucide-react'
 import Link from 'next/link'
 import { Toaster, toast } from 'sonner'
@@ -279,15 +278,14 @@ export function UserManagement({ initialUsers, currentAdminId }: UserManagementP
           {/* Header */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs uppercase tracking-wider font-semibold text-primary">Member Accounts</span>
-                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
-                  {totalCount} Total
+              <div className="flex items-center gap-3">
+                <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">User Accounts</h1>
+                <span className="rounded-full bg-muted border border-border/60 px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                  {totalCount.toLocaleString()} total
                 </span>
               </div>
-              <h1 className="mt-1 text-2xl md:text-3xl font-semibold tracking-tight">User Accounts</h1>
               <p className="mt-1 text-sm text-muted-foreground">
-                Inspect registered member accounts, sign-up history, and platform activity.
+                Registered profiles, authentication roles, activity timelines, and security permissions.
               </p>
             </div>
 

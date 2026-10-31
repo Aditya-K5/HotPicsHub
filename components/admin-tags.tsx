@@ -1,6 +1,6 @@
 'use client'
 
-import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, Grid3x3, Search, ArrowRight } from 'lucide-react'
+import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Grid3x3, Search, ArrowRight } from 'lucide-react'
 import { useState, useMemo, useRef, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
@@ -196,8 +196,8 @@ export function AdminTags({
         <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
           <div className="max-w-7xl w-full mx-auto">
           <div className="mb-8">
-            <h1 className="text-3xl font-semibold tracking-tight">Search Tags & Categories</h1>
-            <p className="mt-2 text-sm text-muted-foreground">Manage internal search tags and quick category taxomony.</p>
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Search Tags &amp; Taxonomy</h1>
+            <p className="mt-1 text-sm text-muted-foreground">Manage internal search keywords, discoverability tags, and semantic categorization.</p>
           </div>
 
           <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">

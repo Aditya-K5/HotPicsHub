@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-29T21:02:12.843Z",
+  "generatedAt": "2026-10-31T05:21:03.112Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -35,9 +35,15 @@
     "clusters": [
       {
         "name": "Frontend",
-        "size": 97,
+        "size": 95,
         "risk": "HIGH",
         "centralFile": "page.tsx"
+      },
+      {
+        "name": "Unclassified",
+        "size": 36,
+        "risk": "HIGH",
+        "centralFile": "openai.yaml"
       },
       {
         "name": "API",
@@ -52,28 +58,22 @@
         "centralFile": "image-actions.ts"
       },
       {
-        "name": "Unclassified",
-        "size": 25,
-        "risk": "HIGH",
-        "centralFile": "sync-pornhub-ranks.yml"
-      },
-      {
         "name": "Test (env)",
-        "size": 18,
+        "size": 21,
         "risk": "HIGH",
         "centralFile": "env.ts"
       },
       {
-        "name": "Database",
-        "size": 11,
+        "name": "Testing",
+        "size": 12,
         "risk": "LOW",
-        "centralFile": "schema-invariants.yaml"
+        "centralFile": "theme.test.mjs"
       },
       {
-        "name": "Testing",
+        "name": "Database",
         "size": 11,
-        "risk": "LOW",
-        "centralFile": "test-curl-exec.ts"
+        "risk": "MEDIUM",
+        "centralFile": "schema-invariants.yaml"
       },
       {
         "name": "Cache (logger)",
@@ -82,22 +82,28 @@
         "centralFile": "logger.ts"
       },
       {
+        "name": "Authentication",
+        "size": 9,
+        "risk": "HIGH",
+        "centralFile": "page.tsx"
+      },
+      {
         "name": "Queries (keys)",
         "size": 8,
         "risk": "HIGH",
         "centralFile": "keys.ts"
       },
       {
-        "name": "Authentication",
-        "size": 7,
-        "risk": "HIGH",
-        "centralFile": "page.tsx"
-      },
-      {
         "name": "Offline (db)",
         "size": 5,
         "risk": "MEDIUM",
         "centralFile": "db.ts"
+      },
+      {
+        "name": "Security Audit (validate-coverage-ledger)",
+        "size": 4,
+        "risk": "MEDIUM",
+        "centralFile": "validate-coverage-ledger.cjs"
       },
       {
         "name": "Components (offline-provider)",
@@ -108,7 +114,7 @@
       {
         "name": "Config",
         "size": 4,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "admin-templates.ts"
       },
       {
@@ -118,27 +124,27 @@
         "centralFile": "iafd-service.ts"
       },
       {
-        "name": "Components (explore-app)",
+        "name": "Services",
         "size": 3,
         "risk": "LOW",
-        "centralFile": "explore-app.tsx"
+        "centralFile": "capture.mjs"
       },
       {
-        "name": "Test (reputation)",
+        "name": "Components (explore-app)",
         "size": 3,
         "risk": "MEDIUM",
-        "centralFile": "reputation.ts"
+        "centralFile": "explore-app.tsx"
       },
       {
         "name": "Ui (cld-image)",
         "size": 2,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "cld-image.tsx"
       },
       {
         "name": "Actions (auth-actions)",
         "size": 2,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "auth-actions.ts"
       },
       {
@@ -156,14 +162,8 @@
       {
         "name": "Dashboard",
         "size": 1,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "admin-upload-chart.tsx"
-      },
-      {
-        "name": "Services",
-        "size": 1,
-        "risk": "LOW",
-        "centralFile": "generate-favicons.mjs"
       }
     ],
     "criticalChains": [],
@@ -175,11 +175,11 @@
     "lib/cache/logger.ts",
     "lib/cache/keys.ts",
     "lib/offline/types.ts",
+    ".agents/skills/hallmark/agents/openai.yaml",
     ".github/workflows/sync-pornhub-ranks.yml",
     ".tokencap/constitution/api-contracts.yaml",
     ".tokencap/constitution/constitution.yaml",
-    ".tokencap/constitution/schema-invariants.yaml",
-    "app/(public)/models/[slug]/loading.tsx"
+    ".tokencap/constitution/schema-invariants.yaml"
   ],
   "riskAreas": [
     {
@@ -190,7 +190,7 @@
         "app/(public)/models/page.tsx",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Frontend contains 97 modules with elevated risk."
+      "reason": "Frontend contains 95 modules with elevated risk."
     },
     {
       "cluster": "Authentication",
@@ -239,7 +239,7 @@
       "files": [
         "test/env.ts"
       ],
-      "reason": "Test (env) contains 18 modules with elevated risk. Most-connected file: env.ts (13 importers)."
+      "reason": "Test (env) contains 21 modules with elevated risk. Most-connected file: env.ts (13 importers)."
     },
     {
       "cluster": "Cache (logger)",
@@ -259,6 +259,47 @@
       "reason": "Queries (keys) contains 8 modules with elevated risk. Most-connected file: keys.ts (7 importers)."
     },
     {
+      "cluster": "Security Audit (validate-coverage-ledger)",
+      "level": "MEDIUM",
+      "files": [
+        ".agents/skills/security-audit/validate-coverage-ledger.cjs",
+        ".agents/skills/security-audit/validate-coverage-ledger.test.cjs",
+        ".agents/skills/security-audit/validate-findings.cjs",
+        ".agents/skills/security-audit/validate-findings.test.cjs"
+      ],
+      "reason": "Security Audit (validate-coverage-ledger) contains 4 modules with elevated risk. Most-connected file: validate-coverage-ledger.cjs (2 importers)."
+    },
+    {
+      "cluster": "Database",
+      "level": "MEDIUM",
+      "files": [
+        ".tokencap/constitution/schema-invariants.yaml",
+        "components/add-model-modal.tsx",
+        "components/model-card.tsx",
+        "components/model-form.tsx",
+        "components/model-gallery.tsx"
+      ],
+      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
+    },
+    {
+      "cluster": "Dashboard",
+      "level": "MEDIUM",
+      "files": [
+        "components/admin-upload-chart.tsx"
+      ],
+      "reason": "Dashboard contains 1 modules with elevated risk."
+    },
+    {
+      "cluster": "Components (explore-app)",
+      "level": "MEDIUM",
+      "files": [
+        "components/explore-app.tsx",
+        "lib/utils.ts",
+        "test/gallery-sort-randomization.test.ts"
+      ],
+      "reason": "Components (explore-app) contains 3 modules with elevated risk. Most-connected file: explore-app.tsx (1 importers)."
+    },
+    {
       "cluster": "Components (offline-provider)",
       "level": "MEDIUM",
       "files": [
@@ -268,6 +309,24 @@
         "components/ui/button.tsx"
       ],
       "reason": "Components (offline-provider) contains 4 modules with elevated risk. Most-connected file: offline-provider.tsx (2 importers)."
+    },
+    {
+      "cluster": "Ui (cld-image)",
+      "level": "MEDIUM",
+      "files": [
+        "components/ui/cld-image.tsx",
+        "test/lcp-image-optimization.test.ts"
+      ],
+      "reason": "Ui (cld-image) contains 2 modules with elevated risk. Most-connected file: cld-image.tsx (1 importers)."
+    },
+    {
+      "cluster": "Actions (auth-actions)",
+      "level": "MEDIUM",
+      "files": [
+        "lib/actions/auth-actions.ts",
+        "test/auth-flow.test.ts"
+      ],
+      "reason": "Actions (auth-actions) contains 2 modules with elevated risk. Most-connected file: auth-actions.ts (1 importers)."
     },
     {
       "cluster": "Utilities",
@@ -282,6 +341,17 @@
       "reason": "Utilities contains 28 modules with elevated risk."
     },
     {
+      "cluster": "Config",
+      "level": "MEDIUM",
+      "files": [
+        "lib/constants/admin-templates.ts",
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
+    },
+    {
       "cluster": "Offline (db)",
       "level": "MEDIUM",
       "files": [
@@ -294,16 +364,6 @@
       "reason": "Offline (db) contains 5 modules with elevated risk. Most-connected file: db.ts (3 importers)."
     },
     {
-      "cluster": "Test (reputation)",
-      "level": "MEDIUM",
-      "files": [
-        "lib/reputation.ts",
-        "test/leaderboard.test.ts",
-        "test/reputation-ranking.test.ts"
-      ],
-      "reason": "Test (reputation) contains 3 modules with elevated risk. Most-connected file: reputation.ts (2 importers)."
-    },
-    {
       "cluster": "Services (iafd-service)",
       "level": "MEDIUM",
       "files": [
@@ -313,6 +373,14 @@
         "test/iafd-parsing.test.ts"
       ],
       "reason": "Services (iafd-service) contains 4 modules with elevated risk. Most-connected file: iafd-service.ts (2 importers)."
+    },
+    {
+      "cluster": "Unclassified: .",
+      "level": "MEDIUM",
+      "files": [
+        "proxy.ts"
+      ],
+      "reason": "Unclassified: . contains 1 modules with elevated risk."
     }
   ],
   "reviewGroups": [
@@ -330,7 +398,7 @@
         "app/(public)/creator/page.tsx",
         "app/(public)/creators/page.tsx"
       ],
-      "reason": "Shared dependency chain (97 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (95 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -342,9 +410,11 @@
         "app/api/auth/register/route.ts",
         "app/auth/callback/route.ts",
         "components/auth-form.tsx",
-        "lib/auth-admin.ts"
+        "lib/auth-admin.ts",
+        "lib/auth-redirect.ts",
+        "lib/auth-security.ts"
       ],
-      "reason": "Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (9 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -384,6 +454,7 @@
       "name": "Test (env) Review Group",
       "files": [
         "test/env.ts",
+        "lib/reputation.ts",
         "test/fake-redis.ts",
         "components/favorite-count-badge.tsx",
         "lib/actions/comment-actions.ts",
@@ -391,11 +462,9 @@
         "lib/hooks/use-image-reactions.ts",
         "test/admin-invalidation-wiring.test.ts",
         "test/cache-invalidation.test.ts",
-        "test/cache-keys.test.ts",
-        "test/cache-policy.test.ts",
-        "test/reputation-ranking.test.ts"
+        "test/cache-keys.test.ts"
       ],
-      "reason": "Shared dependency chain (18 files). Central file: env.ts with 13 importers. Changes here affect 1 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (21 files). Central file: env.ts with 13 importers. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -451,8 +520,8 @@
     "Test (env)",
     "Database",
     "Cache (logger)",
-    "Queries (keys)",
     "Authentication",
+    "Queries (keys)",
     "Offline (db)"
   ],
   "agentInjectHooks": {}

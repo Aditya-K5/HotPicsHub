@@ -1,8 +1,6 @@
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
 import { Flame } from 'lucide-react'
 import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { CldImage } from '@/components/ui/cld-image'
 import { getCategoriesWithCounts } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
@@ -41,18 +39,7 @@ export const revalidate = 3600
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 
 export default async function CategoriesPage() {
-  const supabase = await createClient()
-  
-  const [
-    { data: userResp },
-    allCategories,
-  ] = await Promise.all([
-    supabase.auth.getUser(),
-    getCategoriesWithCounts(),
-  ])
-
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
+  const allCategories = await getCategoriesWithCounts()
   const topCategories = allCategories.filter(c => c.is_top_category)
 
   const jsonLd = {
@@ -94,8 +81,6 @@ export default async function CategoriesPage() {
       <JsonLd data={jsonLd} />
       <ExploreApp
         initialCategories={allCategories}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
       >
         <div className="w-full max-w-7xl mx-auto p-4 md:p-8 flex flex-col gap-10">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Categories' }]} />

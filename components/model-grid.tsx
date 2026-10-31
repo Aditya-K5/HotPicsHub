@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { ModelCard, type ModelCardData } from '@/components/model-card'
 import { createClient } from '@/lib/supabase/client'
-import { User, Search, X, SlidersHorizontal, Flame, Sparkles, ArrowDownAZ, Image as ImageIcon, RotateCcw } from 'lucide-react'
+import { User, Search, X, SlidersHorizontal, Flame, TrendingUp, ArrowDownAZ, Image as ImageIcon, RotateCcw } from 'lucide-react'
 
 type SortOption = 'popular' | 'trending' | 'photos' | 'alphabetical'
 
@@ -203,7 +203,7 @@ export function ModelGrid({
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
-              <Sparkles className="size-3.5" />
+              <TrendingUp className="size-3.5" />
               <span>Trending</span>
             </button>
 
@@ -230,7 +230,7 @@ export function ModelGrid({
               }`}
             >
               <ArrowDownAZ className="size-3.5" />
-              <span>A–Z</span>
+              <span>A to Z</span>
             </button>
           </div>
 
@@ -262,7 +262,7 @@ export function ModelGrid({
           className="flex items-center gap-1 overflow-x-auto border-t border-border/40 pt-2 pb-0.5 scrollbar-none touch-pan-x"
           style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}
         >
-          <span className="text-[11px] font-semibold uppercase text-muted-foreground/70 shrink-0 mr-1 hidden sm:inline">
+          <span className="text-xs font-medium text-muted-foreground shrink-0 mr-1 hidden sm:inline">
             Name:
           </span>
           {ALPHABET.map((letter) => {
@@ -287,19 +287,19 @@ export function ModelGrid({
 
       {/* ── Active Filter Bar & Results Count ─────────────────────────── */}
       <div className="flex items-center justify-between text-xs text-muted-foreground px-0.5">
-        <div>
-          Showing <span className="font-semibold text-foreground">{filteredModels.length}</span> of{' '}
-          <span className="font-semibold text-foreground">{initialModels.length}</span> pornstars
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span>
+            Showing <strong className="font-semibold text-foreground">{filteredModels.length}</strong> of{' '}
+            <strong className="font-semibold text-foreground">{initialModels.length}</strong> pornstars
+          </span>
           {selectedLetter !== 'ALL' && (
-            <span>
-              {' '}
-              • Starting with <span className="font-bold text-foreground">"{selectedLetter}"</span>
+            <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-foreground">
+              Letter {selectedLetter}
             </span>
           )}
           {searchTerm.trim() && (
-            <span>
-              {' '}
-              • Matching <span className="font-bold text-foreground">"{searchTerm}"</span>
+            <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-foreground">
+              &quot;{searchTerm}&quot;
             </span>
           )}
         </div>
@@ -342,7 +342,7 @@ export function ModelGrid({
       ) : (
         /* ── Models Grid (2-col mobile, 3-4 col tablet, 4-5 col desktop) ─ */
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3.5 md:gap-4 touch-pan-y">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-3.5 md:gap-4 touch-pan-y">
             {renderedModels.map((model, idx) => (
               <ModelCard 
                 key={model.id} 

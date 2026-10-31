@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-10-29T21:02:15.237Z",
+  "generatedAt": "2026-10-31T05:21:06.014Z",
   "rules": [
     {
       "id": "CONST-API-001",
@@ -752,25 +752,61 @@
       "id": "CONST-SEC-001",
       "category": "Security",
       "severity": "CRITICAL",
-      "confidence": 0.9,
+      "confidence": 0.95,
       "source": "heuristic",
-      "description": "Environment secrets must never be hardcoded in source files.",
-      "reason": "Secrets committed to source are exposed via version control history and repository access.",
-      "whatBreaks": "Security breach. API keys, database credentials, and tokens compromised.",
+      "description": "Encryption implementation must remain algorithm-compatible.",
+      "reason": "Changing the encryption algorithm or key derivation method makes all existing encrypted data unreadable.",
+      "whatBreaks": "Encrypted data (tokens, at-rest fields, backups) cannot be decrypted.",
       "examples": [
-        "Found in: app/api/admin/celebrities/route.ts, app/api/admin/celebrities/[id]/route.ts"
+        "Found in: .agents/skills/hallmark/scripts/sloplint.mjs"
       ],
       "derivedFrom": [
-        "app/api/admin/celebrities/route.ts",
-        "app/api/admin/celebrities/[id]/route.ts",
-        "app/api/admin/creators/route.ts",
-        "app/api/admin/creators/[id]/route.ts"
+        ".agents/skills/hallmark/scripts/sloplint.mjs"
       ],
       "relationships": [],
       "manual": false
     },
     {
       "id": "CONST-SEC-002",
+      "category": "Security",
+      "severity": "CRITICAL",
+      "confidence": 0.9,
+      "source": "heuristic",
+      "description": "Environment secrets must never be hardcoded in source files.",
+      "reason": "Secrets committed to source are exposed via version control history and repository access.",
+      "whatBreaks": "Security breach. API keys, database credentials, and tokens compromised.",
+      "examples": [
+        "Found in: .agents/skills/hallmark/scripts/capture.mjs, .agents/skills/hallmark/scripts/imagegen.mjs"
+      ],
+      "derivedFrom": [
+        ".agents/skills/hallmark/scripts/capture.mjs",
+        ".agents/skills/hallmark/scripts/imagegen.mjs",
+        ".agents/skills/hallmark/scripts/picture.mjs",
+        ".agents/skills/hallmark/scripts/sloplint-render.mjs"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-SEC-003",
+      "category": "Security",
+      "severity": "HIGH",
+      "confidence": 0.88,
+      "source": "heuristic",
+      "description": "Security middleware (helmet, CORS, CSRF) must remain enabled.",
+      "reason": "These middleware prevent common web security vulnerabilities (XSS, CSRF, clickjacking).",
+      "whatBreaks": "Applications become vulnerable to XSS, clickjacking, and CSRF attacks.",
+      "examples": [
+        "Found in: lib/auth-security.ts"
+      ],
+      "derivedFrom": [
+        "lib/auth-security.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-SEC-004",
       "category": "Security",
       "severity": "HIGH",
       "confidence": 0.82,
@@ -791,7 +827,7 @@
       "manual": false
     },
     {
-      "id": "CONST-SEC-003",
+      "id": "CONST-SEC-005",
       "category": "Security",
       "severity": "CRITICAL",
       "confidence": 0.99,
@@ -820,13 +856,13 @@
       "whatBreaks": "PCI compliance violation. Payment processor account suspension. Legal liability.",
       "examples": [
         "Always review PCI-related code before merging.",
-        "Found in: .tokencap/constitution/compliance-rules.md, .tokencap/constitution/constitution.md"
+        "Found in: .agents/skills/hallmark/references/brand-truth.md, .agents/skills/hallmark/references/flow.md"
       ],
       "derivedFrom": [
-        ".tokencap/constitution/compliance-rules.md",
-        ".tokencap/constitution/constitution.md",
-        ".tokencap/constitution/constitution.yaml",
-        ".tokencap/snapshot.md"
+        ".agents/skills/hallmark/references/brand-truth.md",
+        ".agents/skills/hallmark/references/flow.md",
+        ".agents/skills/hallmark/references/gates.md",
+        ".agents/skills/hallmark/references/imagery.md"
       ],
       "relationships": [],
       "manual": false
@@ -842,19 +878,38 @@
       "whatBreaks": "GDPR violation. Regulatory fines. User data rights cannot be exercised.",
       "examples": [
         "Always review GDPR-related code before merging.",
-        "Found in: .tokencap/constitution/compliance-rules.md, .tokencap/constitution/constitution.md"
+        "Found in: .agents/skills/hallmark/references/redesign.md, .agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md"
       ],
       "derivedFrom": [
-        ".tokencap/constitution/compliance-rules.md",
-        ".tokencap/constitution/constitution.md",
-        ".tokencap/constitution/constitution.yaml",
-        "app/(public)/dmca/page.tsx"
+        ".agents/skills/hallmark/references/redesign.md",
+        ".agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+        ".agents/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+        ".tokencap/constitution/compliance-rules.md"
       ],
       "relationships": [],
       "manual": false
     },
     {
       "id": "CONST-COMP-003",
+      "category": "Compliance",
+      "severity": "CRITICAL",
+      "confidence": 0.75,
+      "source": "heuristic",
+      "description": "HIPAA compliance — protected health information (PHI) handling must remain compliant.",
+      "reason": "HIPAA requires strict access control, audit logging, and encryption for all PHI. Removing protections is illegal.",
+      "whatBreaks": "HIPAA violation. Criminal liability. Patient data exposed.",
+      "examples": [
+        "Always review HIPAA-related code before merging.",
+        "Found in: .agents/skills/hallmark/references/themes/dose.md"
+      ],
+      "derivedFrom": [
+        ".agents/skills/hallmark/references/themes/dose.md"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-COMP-004",
       "category": "Compliance",
       "severity": "CRITICAL",
       "confidence": 0.85,
@@ -875,7 +930,7 @@
       "manual": false
     },
     {
-      "id": "CONST-COMP-004",
+      "id": "CONST-COMP-005",
       "category": "Compliance",
       "severity": "HIGH",
       "confidence": 0.7,
@@ -918,10 +973,10 @@
       ],
       "relationships": [
         "dependsOn:CONST-SEC-001",
-        "dependsOn:CONST-SEC-003",
+        "dependsOn:CONST-SEC-002",
+        "dependsOn:CONST-SEC-005",
         "dependsOn:CONST-API-014",
-        "dependsOn:CONST-API-015",
-        "dependsOn:CONST-API-016"
+        "dependsOn:CONST-API-015"
       ],
       "manual": false
     },
@@ -944,7 +999,8 @@
       ],
       "relationships": [
         "dependsOn:CONST-SEC-001",
-        "dependsOn:CONST-SEC-003"
+        "dependsOn:CONST-SEC-002",
+        "dependsOn:CONST-SEC-005"
       ],
       "manual": false
     }

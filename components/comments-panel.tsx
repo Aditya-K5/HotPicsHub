@@ -9,7 +9,7 @@ import {
   Loader2,
   LogIn,
   AlertCircle,
-  Sparkles,
+  Star,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import {
@@ -19,6 +19,7 @@ import {
   type PhotoComment,
 } from '@/lib/actions/comment-actions'
 import { UserRankBadge } from '@/components/user-rank-badge'
+import { createClient } from '@/lib/supabase/client'
 
 interface CommentsPanelProps {
   imageId: string
@@ -58,6 +59,26 @@ export function CommentsPanel({
   onCommentCountChange,
   className = '',
 }: CommentsPanelProps) {
+  const [userLoggedIn, setUserLoggedIn] = useState(isLoggedIn)
+
+  useEffect(() => {
+    let isMounted = true
+    const supabase = createClient()
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (isMounted && session?.user) {
+        setUserLoggedIn(true)
+      }
+    })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (isMounted) {
+        setUserLoggedIn(Boolean(session?.user))
+      }
+    })
+    return () => {
+      isMounted = false
+      subscription.unsubscribe()
+    }
+  }, [])
   const [comments, setComments] = useState<PhotoComment[]>(initialComments)
   const [loading, setLoading] = useState(initialComments.length === 0)
   const [submitting, setSubmitting] = useState(false)
@@ -93,7 +114,7 @@ export function CommentsPanel({
     const trimmed = content.trim()
     if (!trimmed) return
 
-    if (!isLoggedIn) {
+    if (!userLoggedIn) {
       toast.error('Please log in to leave a comment')
       return
     }
@@ -181,14 +202,14 @@ export function CommentsPanel({
           </span>
         </div>
         <span className="text-[10px] text-muted-foreground/80 flex items-center gap-1">
-          <Sparkles className="size-2.5 text-amber-400" />
+          <Star className="size-2.5 text-amber-400" />
           Earn points by commenting
         </span>
       </div>
 
       {/* Comment Input Form */}
       <div className="border-b border-border/60 p-3 sm:p-4 shrink-0 bg-muted/10">
-        {isLoggedIn ? (
+        {userLoggedIn ? (
           <form onSubmit={handlePost} className="flex flex-col gap-2">
             <div className="relative">
               <textarea

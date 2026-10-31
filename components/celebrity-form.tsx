@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { X, UploadCloud, Loader2, Sparkles, Trash2 } from 'lucide-react'
+import { X, UploadCloud, Loader2, Trash2 } from 'lucide-react'
 import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 import { offlineSaveCelebrity } from '@/lib/offline/actions'
 import { toast } from 'sonner'

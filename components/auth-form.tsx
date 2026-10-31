@@ -19,10 +19,12 @@ import {
   Zap,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { sanitizeRedirectUrl } from '@/lib/auth-redirect'
 import {
   login,
   signup,
   resetPassword,
+  updatePassword,
   sendMagicLink,
   resendConfirmationEmail,
 } from '@/lib/actions/auth-actions'
@@ -32,7 +34,13 @@ interface AuthFormProps {
   register?: boolean
 }
 
-type AuthMode = 'login' | 'register' | 'magic_link' | 'forgot_password' | 'email_sent'
+type AuthMode =
+  | 'login'
+  | 'register'
+  | 'magic_link'
+  | 'forgot_password'
+  | 'email_sent'
+  | 'update_password'
 
 const brandFont = { fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }
 const STORAGE_EMAIL_KEY = 'hotpicshub_auth_email'
@@ -44,8 +52,11 @@ function AuthFormContent({ register = false }: AuthFormProps) {
   const rawRedirect = searchParams.get('redirectTo') || searchParams.get('next') || ''
   const urlError = searchParams.get('error')
   const urlVerified = searchParams.get('verified') === 'true'
+  const urlMode = searchParams.get('mode')
 
-  const [mode, setMode] = useState<AuthMode>(register ? 'register' : 'login')
+  const [mode, setMode] = useState<AuthMode>(
+    urlMode === 'update_password' ? 'update_password' : register ? 'register' : 'login'
+  )
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [displayName, setDisplayName] = useState('')
@@ -111,7 +122,7 @@ function AuthFormContent({ register = false }: AuthFormProps) {
         localStorage.setItem(STORAGE_EMAIL_KEY, email.trim().toLowerCase())
       } catch {}
     }
-    const destination = targetRedirect || rawRedirect || '/'
+    const destination = sanitizeRedirectUrl(targetRedirect || rawRedirect || '/')
     // Full window redirect ensures Supabase SSR cookies take full effect across components
     window.location.href = destination
   }
@@ -252,6 +263,26 @@ function AuthFormContent({ register = false }: AuthFormProps) {
     })
   }
 
+  async function handleUpdatePasswordSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    resetFeedback()
+
+    if (!password || password.length < 8) {
+      setError('Password must be at least 8 characters long.')
+      return
+    }
+
+    startTransition(async () => {
+      const res = await updatePassword({ password })
+      if (res.error) {
+        setError(res.error)
+      } else {
+        toast.success('Password updated successfully!')
+        handleSuccessfulAuth(res.redirectTo || '/')
+      }
+    })
+  }
+
   return (
     <div className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 text-foreground selection:bg-primary selection:text-primary-foreground">
       {/* Ambient background glows */}
@@ -285,7 +316,7 @@ function AuthFormContent({ register = false }: AuthFormProps) {
         {/* Main Card */}
         <div className="mt-7 rounded-3xl border border-border/80 bg-card/80 p-6 shadow-2xl backdrop-blur-xl sm:p-8 dark:border-white/10 dark:bg-card/90">
           {/* Segmented Mode Toggle (Log In vs Create Account) */}
-          {mode !== 'email_sent' && (
+          {mode !== 'email_sent' && mode !== 'update_password' && (
             <div className="mb-6 grid grid-cols-2 rounded-2xl bg-muted/70 p-1 text-sm font-medium">
               <button
                 type="button"
@@ -320,6 +351,7 @@ function AuthFormContent({ register = false }: AuthFormProps) {
               {mode === 'login' && 'Welcome back'}
               {mode === 'magic_link' && 'Log in with Magic Link'}
               {mode === 'forgot_password' && 'Reset your password'}
+              {mode === 'update_password' && 'Set new password'}
             </h2>
             <p className="mt-1.5 text-sm text-muted-foreground">
               {mode === 'email_sent' &&
@@ -332,6 +364,8 @@ function AuthFormContent({ register = false }: AuthFormProps) {
                 "Enter your email and we'll send you an instant log-in link — no password needed."}
               {mode === 'forgot_password' &&
                 "Enter your email address and we'll send you a link to reset your password."}
+              {mode === 'update_password' &&
+                'Choose a new password (at least 8 characters) to secure your account.'}
             </p>
           </div>
 
@@ -542,6 +576,75 @@ function AuthFormContent({ register = false }: AuthFormProps) {
                 Remembered your password? Back to log in
               </button>
             </form>
+          ) : mode === 'update_password' ? (
+            /* ============================================================ */
+            /* VIEW: UPDATE PASSWORD (RECOVERY COMPLETION) */
+            /* ============================================================ */
+            <form onSubmit={handleUpdatePasswordSubmit} className="flex flex-col gap-4">
+              <label className="flex flex-col gap-1.5 text-sm">
+                <span className="font-medium text-foreground">New password</span>
+                <div className="relative">
+                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    ref={passwordInputRef}
+                    type={showPassword ? 'text' : 'password'}
+                    name="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="h-11 w-full rounded-2xl border border-input bg-background/80 pl-10 pr-11 text-sm outline-none transition focus:border-ring focus:ring-4 focus:ring-ring/15"
+                    placeholder="At least 8 characters"
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    disabled={isPending}
+                    autoFocus
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted-foreground hover:text-foreground focus:outline-none"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                  </button>
+                </div>
+
+                <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <span
+                    className={`inline-flex items-center gap-1 transition-colors ${
+                      password.length >= 8
+                        ? 'text-emerald-600 dark:text-emerald-400 font-medium'
+                        : 'text-muted-foreground'
+                    }`}
+                  >
+                    <CheckCircle2
+                      className={`size-3.5 ${
+                        password.length >= 8 ? 'opacity-100' : 'opacity-40'
+                      }`}
+                    />
+                    At least 8 characters
+                  </span>
+                </div>
+              </label>
+
+              <Button
+                type="submit"
+                className="mt-2 h-11 w-full rounded-2xl text-sm font-semibold shadow-lg shadow-primary/20 transition-all active:scale-[0.99]"
+                disabled={isPending}
+              >
+                {isPending ? (
+                  <>
+                    <Loader2 className="mr-2 size-4 animate-spin" />
+                    Updating password...
+                  </>
+                ) : (
+                  <>
+                    Set New Password &amp; Log In
+                    <ArrowRight className="ml-2 size-4" />
+                  </>
+                )}
+              </Button>
+            </form>
           ) : (
             /* ============================================================ */
             /* VIEW: STANDARD LOG IN & REGISTER FORMS */
@@ -634,17 +737,17 @@ function AuthFormContent({ register = false }: AuthFormProps) {
                   <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
                     <span
                       className={`inline-flex items-center gap-1 transition-colors ${
-                        password.length >= 6
+                        password.length >= 8
                           ? 'text-emerald-600 dark:text-emerald-400 font-medium'
                           : 'text-muted-foreground'
                       }`}
                     >
                       <CheckCircle2
                         className={`size-3.5 ${
-                          password.length >= 6 ? 'opacity-100' : 'opacity-40'
+                          password.length >= 8 ? 'opacity-100' : 'opacity-40'
                         }`}
                       />
-                      At least 6 characters
+                      At least 8 characters
                     </span>
                   </div>
                 )}
@@ -717,7 +820,7 @@ function AuthFormContent({ register = false }: AuthFormProps) {
           )}
 
           {/* Footer toggle */}
-          {mode !== 'email_sent' && (
+          {mode !== 'email_sent' && mode !== 'update_password' && (
             <p className="mt-6 text-center text-xs text-muted-foreground">
               {mode === 'register' ? (
                 <>

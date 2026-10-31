@@ -130,10 +130,32 @@ function getProxyDispatcher(): ProxyAgent | undefined {
 }
 
 /**
+ * Validates that an external URL strictly targets the official Pornpics domain
+ * and uses the https protocol to prevent SSRF and internal network probing.
+ */
+export function validatePornpicsUrl(rawUrl: string): string {
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl.trim());
+  } catch {
+    throw new Error('Invalid Pornpics URL');
+  }
+
+  const hostname = parsed.hostname.toLowerCase();
+  const isAllowedHost = hostname === 'pornpics.com' || hostname.endsWith('.pornpics.com');
+  if (!isAllowedHost || parsed.protocol !== 'https:') {
+    throw new Error('Forbidden host: requests must strictly target https://*.pornpics.com');
+  }
+
+  return parsed.toString();
+}
+
+/**
  * Resilient fetch helper using modern undici/fetch with rotating headers,
  * proxy support, and auto-retry.
  */
 export async function fetchPornpicsText(url: string, retries = 2): Promise<string> {
+  const safeUrl = validatePornpicsUrl(url);
   await waitForPoliteInterval();
 
   const userAgent = ROTATING_USER_AGENTS[Math.floor(Math.random() * ROTATING_USER_AGENTS.length)];
@@ -152,7 +174,7 @@ export async function fetchPornpicsText(url: string, retries = 2): Promise<strin
         'Referer': 'https://www.pornpics.com/',
         'Cache-Control': 'no-cache',
       },
-      redirect: 'follow',
+      redirect: 'manual',
       signal: controller.signal,
     };
 
@@ -160,7 +182,18 @@ export async function fetchPornpicsText(url: string, retries = 2): Promise<strin
       fetchOptions.dispatcher = dispatcher;
     }
 
-    const res = await fetch(url, fetchOptions);
+    let res = await fetch(safeUrl, fetchOptions);
+
+    // Handle safe redirects within Pornpics domain only
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get('location');
+      if (location) {
+        const nextUrl = new URL(location, safeUrl).toString();
+        const safeNextUrl = validatePornpicsUrl(nextUrl);
+        res = await fetch(safeNextUrl, fetchOptions);
+      }
+    }
+
     clearTimeout(timeoutId);
 
     if (!res.ok) {
@@ -177,7 +210,7 @@ export async function fetchPornpicsText(url: string, retries = 2): Promise<strin
       const stdout = await new Promise<string>((resolve, reject) => {
         execFile(
           'curl.exe',
-          ['-s', '--compressed', '-H', 'Referer: https://www.pornpics.com/', url],
+          ['-s', '--compressed', '-H', 'Referer: https://www.pornpics.com/', safeUrl],
           { maxBuffer: 25 * 1024 * 1024, timeout: 15000 },
           (cErr, cOut) => {
             if (cErr) reject(cErr);
@@ -268,6 +301,8 @@ export async function getPornpicsGallery(galleryUrlOrSlug: string): Promise<Porn
   if (!targetUrl.startsWith('http')) {
     const cleanSlug = targetUrl.replace(/^\/+|\/+$/g, '');
     targetUrl = `https://www.pornpics.com/galleries/${cleanSlug}/`;
+  } else {
+    targetUrl = validatePornpicsUrl(targetUrl);
   }
 
   const cacheKey = `gallery:${targetUrl}`;
@@ -503,6 +538,7 @@ export async function getPornpicsChannel(
   let cleanSlug = '';
 
   if (targetUrl.startsWith('http')) {
+    targetUrl = validatePornpicsUrl(targetUrl);
     const slugMatch = targetUrl.match(/\/channels\/([^/]+)/);
     cleanSlug = slugMatch ? slugMatch[1] : '';
   } else {

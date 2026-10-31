@@ -1,8 +1,6 @@
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { FAQSection, type FAQItem } from '@/components/seo/faq-section'
@@ -16,6 +14,11 @@ import { Hash } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const revalidate = 3600
+
+export async function generateStaticParams() {
+  const tags = await getTagsWithCounts()
+  return tags.slice(0, 30).map((t: any) => ({ slug: t.slug }))
+}
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -66,16 +69,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TagDetailPage({ params }: Props) {
   const { slug } = await params
-  const supabase = await createClient()
-
-  // Parallel fetch: auth, tag info, all tags (for related tags), categories (sidebar)
+  // Parallel fetch: tag info, all tags (for related tags), categories (sidebar)
   const [
-    { data: userResp },
     tag,
     allTags,
     categories,
   ] = await Promise.all([
-    supabase.auth.getUser(),
     getTagBySlug(slug),
     getTagsWithCounts(),
     getCategoryList(),
@@ -83,25 +82,8 @@ export default async function TagDetailPage({ params }: Props) {
 
   if (!tag) notFound()
 
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
-
   // Fetch images for this tag
   const images = await getTagImages(tag.id, slug)
-
-  // User favorites
-  let initialFavorites: string[] = []
-  if (user) {
-    const imageIds = images.map((img) => img.id)
-    if (imageIds.length > 0) {
-      const { data: favData } = await supabase
-        .from('favorites')
-        .select('image_id')
-        .eq('user_id', user.id)
-        .in('image_id', imageIds)
-      initialFavorites = (favData || []).map((f) => f.image_id)
-    }
-  }
 
   const formattedImages = images.map((img) => {
     const cat = Array.isArray(img.category) ? img.category[0] : img.category
@@ -282,10 +264,7 @@ export default async function TagDetailPage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <ExploreApp
         initialImages={formattedImages}
-        initialFavorites={initialFavorites}
         initialCategories={categories || []}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
         headerContent={tagHeader}
         footerContent={tagFooter}
         compactHeader

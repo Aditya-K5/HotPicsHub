@@ -5,7 +5,7 @@ import { isUserAdmin } from '@/lib/auth-admin'
 import { ExploreApp } from '@/components/explore-app'
 import { UserUploadForm } from '@/components/user-upload-modal'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
-import { Upload, LogIn, UserPlus, Sparkles, ShieldCheck } from 'lucide-react'
+import { Upload, LogIn, UserPlus, ShieldCheck } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import type { Metadata } from 'next'
 
@@ -45,7 +45,7 @@ export default async function UploadPage() {
 
         <div className="flex flex-col gap-2">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
-            <Sparkles className="size-3.5" />
+            <Upload className="size-3.5" />
             <span>Community Uploads</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">

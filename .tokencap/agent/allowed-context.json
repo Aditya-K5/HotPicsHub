@@ -73,6 +73,7 @@
     "app/api/pornpics/gallery/route*",
     "app/api/pornpics/image-proxy/route*",
     "app/api/pornpics/pornstar/route*",
+    "app/api/pornpics/pornstars/route*",
     "app/api/pornpics/route*",
     "app/api/pornpics/search/route*",
     "app/api/recommendations/route*",

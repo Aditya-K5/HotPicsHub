@@ -10,7 +10,7 @@
 
 > **What breaks:** PCI compliance violation. Payment processor account suspension. Legal liability.
 
-*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `.tokencap/snapshot.md`
+*Files:* `.agents/skills/hallmark/references/brand-truth.md`, `.agents/skills/hallmark/references/flow.md`, `.agents/skills/hallmark/references/gates.md`, `.agents/skills/hallmark/references/imagery.md`
 
 ## 🔴 CONST-COMP-002 — CRITICAL
 
@@ -20,9 +20,19 @@
 
 > **What breaks:** GDPR violation. Regulatory fines. User data rights cannot be exercised.
 
-*Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`, `app/(public)/dmca/page.tsx`
+*Files:* `.agents/skills/hallmark/references/redesign.md`, `.agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md`, `.agents/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md`, `.tokencap/constitution/compliance-rules.md`
 
 ## 🔴 CONST-COMP-003 — CRITICAL
+
+**HIPAA compliance — protected health information (PHI) handling must remain compliant.**
+
+> **Why:** HIPAA requires strict access control, audit logging, and encryption for all PHI. Removing protections is illegal.
+
+> **What breaks:** HIPAA violation. Criminal liability. Patient data exposed.
+
+*Files:* `.agents/skills/hallmark/references/themes/dose.md`
+
+## 🔴 CONST-COMP-004 — CRITICAL
 
 **Audit logging must always be written and never removed.**
 
@@ -32,7 +42,7 @@
 
 *Files:* `.tokencap/constitution/compliance-rules.md`, `.tokencap/constitution/constitution.md`, `.tokencap/constitution/constitution.yaml`
 
-## 🟠 CONST-COMP-004 — HIGH
+## 🟠 CONST-COMP-005 — HIGH
 
 **SOC 2 — security event logging and access controls must remain intact.**
 

@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-10-29T21:02:12.842Z
+**Generated:** 2026-10-31T05:21:03.111Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -25,7 +25,7 @@
 Modular
 ```
 
-No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, API, Utilities, Unclassified, Test (env).
+No end-to-end layered dependency chain was verified from the import graph; treat this repository as modular until a concrete flow is established. **Frontend** is the largest detected subsystem by file count. Detected subsystems: Frontend, Unclassified, API, Utilities, Test (env).
 
 ---
 
@@ -53,22 +53,22 @@ No end-to-end layered dependency chain was verified from the import graph; treat
 - `lib/cache/logger.ts`
 - `lib/cache/keys.ts`
 - `lib/offline/types.ts`
+- `.agents/skills/hallmark/agents/openai.yaml`
 - `.github/workflows/sync-pornhub-ranks.yml`
 - `.tokencap/constitution/api-contracts.yaml`
 - `.tokencap/constitution/constitution.yaml`
 - `.tokencap/constitution/schema-invariants.yaml`
-- `app/(public)/models/[slug]/loading.tsx`
 
 ---
 
 ## 5. High-Risk Areas
 
-- [HIGH] **Frontend** - HIGH: Frontend contains 97 modules with elevated risk.
+- [HIGH] **Frontend** - HIGH: Frontend contains 95 modules with elevated risk.
 - [HIGH] **Authentication** - HIGH: Authentication controls access to the entire application. Bugs here cause security breaches.
 - [HIGH] **Unclassified: app/(public)/models/[slug]** - HIGH: Unclassified: app/(public)/models/[slug] contains 1 modules with elevated risk.
 - [HIGH] **Unclassified: app/(public)/models** - HIGH: Unclassified: app/(public)/models contains 1 modules with elevated risk.
 - [HIGH] **API** - HIGH: API layer is the public contract. Breaking changes here break all consumers.
-- [HIGH] **Test (env)** - HIGH: Test (env) contains 18 modules with elevated risk. Most-connected file: env.ts (13 importers).
+- [HIGH] **Test (env)** - HIGH: Test (env) contains 21 modules with elevated risk. Most-connected file: env.ts (13 importers).
 
 ---
 
@@ -78,7 +78,7 @@ When any of these files change, review ALL files in the group together:
 
 ### [HIGH] Frontend Review Group
 
-Shared dependency chain (97 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (95 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/(public)/2257/page.tsx`
 - `app/(public)/categories/[slug]/page.tsx`
@@ -91,7 +91,7 @@ Shared dependency chain (97 files). Central file: page.tsx with 0 importers. Cha
 
 ### [HIGH] Authentication Review Group
 
-Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (9 files). Central file: page.tsx with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `app/(public)/login/page.tsx`
 - `app/api/auth/login/route.ts`
@@ -100,6 +100,7 @@ Shared dependency chain (7 files). Central file: page.tsx with 0 importers. Chan
 - `app/auth/callback/route.ts`
 - `components/auth-form.tsx`
 - `lib/auth-admin.ts`
+- `lib/auth-redirect.ts`
 
 ### [HIGH] Unclassified: app/(public)/models/[slug] Review Group
 
@@ -128,16 +129,16 @@ Shared dependency chain (33 files). Central file: route.ts with 0 importers. Cha
 
 ### [HIGH] Test (env) Review Group
 
-Shared dependency chain (18 files). Central file: env.ts with 13 importers. Changes here affect 1 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (21 files). Central file: env.ts with 13 importers. Changes in this group carry HIGH risk - review all listed files together.
 
 - `test/env.ts`
+- `lib/reputation.ts`
 - `test/fake-redis.ts`
 - `components/favorite-count-badge.tsx`
 - `lib/actions/comment-actions.ts`
 - `lib/actions/profile-actions.ts`
 - `lib/hooks/use-image-reactions.ts`
 - `test/admin-invalidation-wiring.test.ts`
-- `test/cache-invalidation.test.ts`
 
 ### [HIGH] Cache (logger) Review Group
 
@@ -174,8 +175,8 @@ Shared dependency chain (8 files). Central file: keys.ts with 7 importers. Chang
 - Test (env)
 - Database
 - Cache (logger)
-- Queries (keys)
 - Authentication
+- Queries (keys)
 - Offline (db)
 
 ---

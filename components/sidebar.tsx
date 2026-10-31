@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Home, Grid3x3, User, Sparkles, Video, X, Menu, Shield, LogIn, UserPlus, Film, Trophy, MessageSquare } from 'lucide-react'
+import { Home, Grid3x3, User, Star, Video, X, Menu, Shield, LogIn, UserPlus, Trophy, MessageSquare } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -187,17 +187,6 @@ export function Sidebar({
         />
 
         <NavItem
-          href="/videos"
-          icon={Film}
-          label="HD Videos"
-          badge="SOON"
-          badgeClassName="bg-amber-500/20 text-amber-400 border border-amber-500/40"
-          active={activePath === '/videos'}
-          isCollapsed={effectiveCollapsed}
-          onClick={(e) => handleItemClick(e)}
-        />
-
-        <NavItem
           href="/categories"
           icon={Grid3x3}
           label="Categories"
@@ -217,7 +206,7 @@ export function Sidebar({
 
         <NavItem
           href="/celebrity"
-          icon={Sparkles}
+          icon={Star}
           label="Celebrities"
           active={activePath?.startsWith('/celebrity') || activePath?.startsWith('/celebrities') || false}
           isCollapsed={effectiveCollapsed}
@@ -345,16 +334,6 @@ export function MobileSidebarDrawer({
           />
 
           <NavItem
-            href="/videos"
-            icon={Film}
-            label="HD Videos"
-            badge="SOON"
-            badgeClassName="bg-amber-500/20 text-amber-400 border border-amber-500/40"
-            active={activePath === '/videos'}
-            onClick={onClose}
-          />
-
-          <NavItem
             href="/categories"
             icon={Grid3x3}
             label="Categories"
@@ -372,7 +351,7 @@ export function MobileSidebarDrawer({
 
           <NavItem
             href="/celebrity"
-            icon={Sparkles}
+            icon={Star}
             label="Celebrities"
             active={activePath?.startsWith('/celebrity') || activePath?.startsWith('/celebrities') || false}
             onClick={onClose}

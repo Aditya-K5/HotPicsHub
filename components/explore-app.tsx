@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Bookmark, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Sparkles, Video, ArrowUpDown, ChevronDown, Check, Eye, Film, ThumbsUp, Users } from 'lucide-react'
+import { Search, Bookmark, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, Star, CheckCircle2, Video, ArrowUpDown, ChevronDown, Check, Eye, Film, ThumbsUp, Users } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -19,11 +19,8 @@ import {
   getSearchHistory,
   deleteSearchHistoryItem,
 } from '@/lib/actions/image-actions'
-import {
-  readLocalSearchHistory,
-  addLocalSearchHistory,
-  removeLocalSearchHistory,
-} from '@/lib/search-history'
+import { readLocalSearchHistory, addLocalSearchHistory, removeLocalSearchHistory } from '@/lib/search-history'
+import { createClient } from '@/lib/supabase/client'
 import { CldImage } from '@/components/ui/cld-image'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
@@ -186,8 +183,8 @@ export function ExploreApp({
   initialCategories = EMPTY_CATEGORIES,
   initialFavorites = EMPTY_FAVORITES,
   initialShowFavorites = false,
-  isLoggedIn = false,
-  isAdmin = false,
+  isLoggedIn: initialIsLoggedIn = false,
+  isAdmin: initialIsAdmin = false,
   headerContent,
   footerContent,
   compactHeader = false,
@@ -224,6 +221,8 @@ export function ExploreApp({
   // ------------------------------------------------------------------
   // State
   // ------------------------------------------------------------------
+  const [isLoggedIn, setIsLoggedIn] = useState(initialIsLoggedIn)
+  const [isAdmin, setIsAdmin] = useState(initialIsAdmin)
   const [query, setQuery] = useState('')           // committed search term
   const [input, setInput] = useState('')           // live input value
   const [category, setCategory] = useState('')
@@ -232,6 +231,58 @@ export function ExploreApp({
   const [sortBy, setSortBy] = useState<SortOption>('default')
   const [sortOpen, setSortOpen] = useState(false)
   const sortDropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let isMounted = true
+    const supabase = createClient()
+
+    async function syncAuth() {
+      try {
+        const { data: { session } } = await supabase.auth.getSession()
+        if (!isMounted || !session?.user) return
+        setIsLoggedIn(true)
+        const role = session.user.user_metadata?.role || session.user.app_metadata?.role
+        if (role === 'admin') {
+          setIsAdmin(true)
+        } else {
+          const { data } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', session.user.id)
+            .single()
+          if (isMounted && data?.role === 'admin') {
+            setIsAdmin(true)
+          }
+        }
+
+        if (initialFavorites.length === 0) {
+          const { data } = await supabase
+            .from('favorites')
+            .select('image_id')
+            .eq('user_id', session.user.id)
+          if (isMounted && data) {
+            setFavorites(data.map((f: any) => f.image_id))
+          }
+        }
+      } catch {}
+    }
+
+    syncAuth()
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!isMounted) return
+      setIsLoggedIn(Boolean(session?.user))
+      if (!session?.user) {
+        setIsAdmin(false)
+        setFavorites([])
+      }
+    })
+
+    return () => {
+      isMounted = false
+      subscription.unsubscribe()
+    }
+  }, [initialFavorites.length])
 
   // Effective gallery images: initialized from initialImages.
   // On landing page ('/'), restores saved session order so back/forward or browsing across pages
@@ -1226,13 +1277,13 @@ export function ExploreApp({
               aria-label="HotPicsHub home"
             >
               <span
-                className="text-base sm:text-lg font-bold tracking-tight uppercase whitespace-nowrap leading-none transition-all duration-300 hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.9)] hover:brightness-125"
+                className="text-base sm:text-lg font-bold tracking-tight uppercase whitespace-nowrap leading-none transition-[filter,color] duration-300 hover:brightness-125"
                 style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
               >
                 Hot Pics Hub
               </span>
-              <span className="inline-flex items-center rounded border border-white/20 bg-white/10 px-1.5 py-[2px] text-[8px] font-bold tracking-wider uppercase text-white select-none font-sans ml-1.5 leading-none">
-                BETA
+              <span className="inline-flex items-center rounded border border-border/60 bg-muted/60 px-1.5 py-[2px] text-[10px] font-medium text-muted-foreground select-none font-sans ml-1.5 leading-none">
+                Beta
               </span>
             </Link>
           </div>
@@ -1293,7 +1344,7 @@ export function ExploreApp({
                   setActiveIdx(-1)
                 }}
                 onKeyDown={handleSearchKeyDown}
-                placeholder="Search images..."
+                placeholder="Search by models or keywords (e.g. Eva Elfie, blonde)..."
                 className="h-10 w-full rounded-lg border border-border bg-muted/50 pl-10 pr-10 sm:pr-16 text-sm outline-none transition placeholder:text-muted-foreground/70 hover:border-foreground/15 focus:border-foreground/25 focus:bg-background focus:ring-4 focus:ring-ring/10"
               />
 
@@ -1330,7 +1381,7 @@ export function ExploreApp({
                   /* Recent searches — previous 8 queries */
                   <>
                     <div className="px-4 pb-1 pt-2.5">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      <span className="text-xs font-medium text-muted-foreground">
                         Recent searches
                       </span>
                     </div>
@@ -1422,11 +1473,11 @@ export function ExploreApp({
               <>
                 <Link
                   href="/upload"
-                  className="flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/60 hover:bg-muted text-foreground px-3 py-1.5 text-xs font-semibold transition hover:border-foreground/30 shadow-sm"
+                  className="hidden md:flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/60 hover:bg-muted text-foreground px-3 py-1.5 text-xs font-semibold transition hover:border-foreground/30 shadow-sm"
                   title="Upload image"
                 >
                   <Upload className="size-3.5 text-primary" />
-                  <span className="hidden sm:inline">Upload</span>
+                  <span>Upload</span>
                 </Link>
                 {isAdmin && (
                   <a
@@ -1442,7 +1493,7 @@ export function ExploreApp({
               <>
                 <Link
                   href="/upload"
-                  className="hidden sm:flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/40 hover:bg-muted text-foreground px-3 py-1.5 text-xs font-semibold transition hover:border-foreground/30"
+                  className="hidden md:flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/40 hover:bg-muted text-foreground px-3 py-1.5 text-xs font-semibold transition hover:border-foreground/30"
                   title="Upload image"
                 >
                   <Upload className="size-3.5 text-muted-foreground" />
@@ -1508,13 +1559,8 @@ export function ExploreApp({
                 }>
                   {(query || category || showFavorites) ? (
                     <div>
-                      {query && (
-                        <p className="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                          Search results for
-                        </p>
-                      )}
                       <h1 className="text-3xl font-semibold tracking-tight md:text-4xl leading-tight">
-                        {showFavorites ? 'Your Favorites' : query ? `"${query}"` : category}
+                        {showFavorites ? 'Your Favorites' : query ? `Search: "${query}"` : category}
                       </h1>
                     </div>
                   ) : !headerContent ? (
@@ -1578,7 +1624,7 @@ export function ExploreApp({
                               aria-selected={sortBy === 'newest'}
                             >
                               <div className="flex items-center gap-2">
-                                <Sparkles className="size-3.5 text-amber-400" />
+                                <Clock className="size-3.5 text-muted-foreground" />
                                 <span>Newest</span>
                               </div>
                               {sortBy === 'newest' && <Check className="size-3.5 text-foreground" />}
@@ -1733,7 +1779,7 @@ export function ExploreApp({
                     {loadingMore && (
                       <div className="flex items-center gap-2.5 rounded-full border border-border/60 bg-muted/90 md:bg-muted/70 md:backdrop-blur-md px-4 py-2 text-xs font-medium text-muted-foreground shadow-sm animate-in fade-in duration-200">
                         <div className="size-3.5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                        <span>Loading more photos...</span>
+                        <span>Loading more photos…</span>
                       </div>
                     )}
                   </div>
@@ -1742,8 +1788,8 @@ export function ExploreApp({
                 {/* ── End of Gallery Notice ─────── */}
                 {!hasMoreImages && displayed.length > 0 && !searching && (
                   <div className="w-full py-12 flex flex-col items-center justify-center gap-2 text-center text-muted-foreground animate-in fade-in duration-300">
-                    <div className="flex items-center gap-2 text-xs font-medium tracking-wide uppercase text-foreground/80">
-                      <Sparkles className="size-3.5 text-amber-500" />
+                    <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
+                      <CheckCircle2 className="size-3.5 text-emerald-500" />
                       <span>You&apos;re all caught up</span>
                     </div>
                     <p className="text-xs text-muted-foreground/70">
@@ -1893,8 +1939,8 @@ export function AdminDashboard({
           <div className="max-w-7xl w-full mx-auto">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wider font-semibold text-primary">Creator workspace</p>
-              <h1 className="mt-1 text-2xl md:text-3xl font-semibold tracking-tight">Studio Dashboard</h1>
+              <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Studio Dashboard</h1>
+              <p className="mt-1 text-sm text-muted-foreground">Platform health, live library counts, and automated ingestion pipelines.</p>
             </div>
             <div className="flex items-center gap-2">
               <a href="/admin/upload" className={uploadButtonClass}>
@@ -1942,7 +1988,7 @@ export function AdminDashboard({
             <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="text-xs font-medium">Celebrities</span>
-                <Sparkles className="size-4 text-amber-400" />
+                <Star className="size-4 text-amber-400" />
               </div>
               <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.celebrities ?? 0).toLocaleString()}</p>
               <p className="mt-1 text-[11px] text-muted-foreground">Star profiles</p>

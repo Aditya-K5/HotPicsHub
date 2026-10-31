@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Upload, X, CheckCircle2, AlertCircle, Loader2, Image as ImageIcon, Sparkles, Plus, Pencil } from 'lucide-react'
+import { Upload, X, CheckCircle2, AlertCircle, Loader2, Image as ImageIcon, Plus, Pencil } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
@@ -318,8 +318,8 @@ export function UserUploadForm({
       {/* Success View */}
       {uploadedImage ? (
         <div className="flex flex-col items-center justify-center p-8 text-center bg-card rounded-2xl border border-border">
-          <div className="size-16 rounded-full bg-gradient-to-tr from-rose-500/20 to-amber-500/20 text-rose-500 grid place-items-center mb-4 border border-rose-500/30 shadow-lg shadow-rose-500/10">
-            <Sparkles className="size-8 text-rose-500 animate-pulse" />
+          <div className="size-16 rounded-full bg-emerald-500/10 text-emerald-500 grid place-items-center mb-4 border border-emerald-500/20 shadow-sm">
+            <CheckCircle2 className="size-8 text-emerald-500" />
           </div>
           <h2 className="text-xl font-bold tracking-tight mb-2">Shared with the Community!</h2>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-xs font-semibold mb-3">

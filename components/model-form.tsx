@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { X, UploadCloud, Loader2, User, Trash2, Sparkles } from 'lucide-react'
+import { X, UploadCloud, Loader2, User, Trash2, Database } from 'lucide-react'
 import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 import { offlineSaveModel } from '@/lib/offline/actions'
 import { toast } from 'sonner'
@@ -243,7 +243,7 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
                 {fetchingIafd ? (
                   <Loader2 className="size-3 animate-spin" />
                 ) : (
-                  <Sparkles className="size-3 text-purple-400" />
+                  <Database className="size-3 text-purple-400" />
                 )}
                 <span>Autofill from IAFD</span>
               </button>
@@ -330,7 +330,7 @@ export function ModelForm({ initial, onClose, onSaved }: ModelFormProps) {
                   disabled={fetchingIafd || !name.trim()}
                   className="inline-flex items-center gap-1 text-[11px] text-purple-400 hover:text-purple-300 font-medium transition disabled:opacity-40"
                 >
-                  <Sparkles className="size-2.5" />
+                  <Database className="size-2.5" />
                   IAFD Bio
                 </button>
                 <span className="text-border">•</span>

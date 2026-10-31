@@ -1,11 +1,11 @@
 # TokenCap Constitution Engine
-# Generated: 2026-10-29T21:02:15.237Z
+# Generated: 2026-10-31T05:21:06.014Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-10-29T21:02:15.237Z"
-  rule_count: 51
+  generated_at: "2026-10-31T05:21:06.014Z"
+  rule_count: 54
 
   score:
     total:            96
@@ -34,6 +34,21 @@ constitution:
     - id: "CONST-SEC-001"
       category: "Security"
       severity: "CRITICAL"
+      confidence: 0.95
+      source: "heuristic"
+      manual: false
+      description: |-
+        Encryption implementation must remain algorithm-compatible.
+      reason: |-
+        Changing the encryption algorithm or key derivation method makes all existing encrypted data unreadable.
+      what_breaks: |-
+        Encrypted data (tokens, at-rest fields, backups) cannot be decrypted.
+      derived_from:
+        - ".agents/skills/hallmark/scripts/sloplint.mjs"
+
+    - id: "CONST-SEC-002"
+      category: "Security"
+      severity: "CRITICAL"
       confidence: 0.90
       source: "heuristic"
       manual: false
@@ -44,12 +59,12 @@ constitution:
       what_breaks: |-
         Security breach. API keys, database credentials, and tokens compromised.
       derived_from:
-        - "app/api/admin/celebrities/route.ts"
-        - "app/api/admin/celebrities/[id]/route.ts"
-        - "app/api/admin/creators/route.ts"
-        - "app/api/admin/creators/[id]/route.ts"
+        - ".agents/skills/hallmark/scripts/capture.mjs"
+        - ".agents/skills/hallmark/scripts/imagegen.mjs"
+        - ".agents/skills/hallmark/scripts/picture.mjs"
+        - ".agents/skills/hallmark/scripts/sloplint-render.mjs"
 
-    - id: "CONST-SEC-003"
+    - id: "CONST-SEC-005"
       category: "Security"
       severity: "CRITICAL"
       confidence: 0.99
@@ -77,10 +92,10 @@ constitution:
       what_breaks: |-
         PCI compliance violation. Payment processor account suspension. Legal liability.
       derived_from:
-        - ".tokencap/constitution/compliance-rules.md"
-        - ".tokencap/constitution/constitution.md"
-        - ".tokencap/constitution/constitution.yaml"
-        - ".tokencap/snapshot.md"
+        - ".agents/skills/hallmark/references/brand-truth.md"
+        - ".agents/skills/hallmark/references/flow.md"
+        - ".agents/skills/hallmark/references/gates.md"
+        - ".agents/skills/hallmark/references/imagery.md"
 
     - id: "CONST-COMP-002"
       category: "Compliance"
@@ -95,12 +110,27 @@ constitution:
       what_breaks: |-
         GDPR violation. Regulatory fines. User data rights cannot be exercised.
       derived_from:
+        - ".agents/skills/hallmark/references/redesign.md"
+        - ".agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md"
+        - ".agents/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md"
         - ".tokencap/constitution/compliance-rules.md"
-        - ".tokencap/constitution/constitution.md"
-        - ".tokencap/constitution/constitution.yaml"
-        - "app/(public)/dmca/page.tsx"
 
     - id: "CONST-COMP-003"
+      category: "Compliance"
+      severity: "CRITICAL"
+      confidence: 0.75
+      source: "heuristic"
+      manual: false
+      description: |-
+        HIPAA compliance — protected health information (PHI) handling must remain compliant.
+      reason: |-
+        HIPAA requires strict access control, audit logging, and encryption for all PHI. Removing protections is illegal.
+      what_breaks: |-
+        HIPAA violation. Criminal liability. Patient data exposed.
+      derived_from:
+        - ".agents/skills/hallmark/references/themes/dose.md"
+
+    - id: "CONST-COMP-004"
       category: "Compliance"
       severity: "CRITICAL"
       confidence: 0.85
@@ -137,10 +167,10 @@ constitution:
         - "app/auth/callback/route.ts"
       relationships:
         - "dependsOn:CONST-SEC-001"
-        - "dependsOn:CONST-SEC-003"
+        - "dependsOn:CONST-SEC-002"
+        - "dependsOn:CONST-SEC-005"
         - "dependsOn:CONST-API-014"
         - "dependsOn:CONST-API-015"
-        - "dependsOn:CONST-API-016"
 
     - id: "CONST-FLOW-002"
       category: "CriticalFlow"
@@ -159,7 +189,8 @@ constitution:
         - "app/api/auth/register/route.ts"
       relationships:
         - "dependsOn:CONST-SEC-001"
-        - "dependsOn:CONST-SEC-003"
+        - "dependsOn:CONST-SEC-002"
+        - "dependsOn:CONST-SEC-005"
 
     - id: "CONST-API-001"
       category: "API"
@@ -766,7 +797,22 @@ constitution:
       what_breaks: |-
         Module resolution fails. Build tools (webpack, esbuild) may hang or produce incorrect output.
 
-    - id: "CONST-SEC-002"
+    - id: "CONST-SEC-003"
+      category: "Security"
+      severity: "HIGH"
+      confidence: 0.88
+      source: "heuristic"
+      manual: false
+      description: |-
+        Security middleware (helmet, CORS, CSRF) must remain enabled.
+      reason: |-
+        These middleware prevent common web security vulnerabilities (XSS, CSRF, clickjacking).
+      what_breaks: |-
+        Applications become vulnerable to XSS, clickjacking, and CSRF attacks.
+      derived_from:
+        - "lib/auth-security.ts"
+
+    - id: "CONST-SEC-004"
       category: "Security"
       severity: "HIGH"
       confidence: 0.82
@@ -784,7 +830,7 @@ constitution:
         - "app/api/contact/route.ts"
         - "app/api/feedback/route.ts"
 
-    - id: "CONST-COMP-004"
+    - id: "CONST-COMP-005"
       category: "Compliance"
       severity: "HIGH"
       confidence: 0.70

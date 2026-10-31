@@ -1,8 +1,6 @@
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
 import {
   getCreatorDetail,
   getGalleryImages,
@@ -89,16 +87,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CreatorProfilePage({ params }: Props) {
   const { slug } = await params
-  const supabase = await createClient()
-
-  // Parallel fetches: user auth, categories, creator details, and all creators from cache
+  // Parallel fetches: categories, creator details, and all creators from cache
   const [
-    { data: userResp },
     categories,
     creator,
     allCreators,
   ] = await Promise.all([
-    supabase.auth.getUser(),
     getCategoryList(),
     getCreatorDetail(slug),
     getCreatorsWithCounts(),
@@ -106,26 +100,10 @@ export default async function CreatorProfilePage({ params }: Props) {
 
   if (!creator) notFound()
 
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
   const { stats, text } = parseDescription(creator.description || '')
 
   // Load published images for this creator from cache
   const images = await getGalleryImages({ creatorId: creator.id, creatorSlug: slug })
-
-  // Pre-load the user's existing favorites for this creator's images
-  let initialFavorites: string[] = []
-  if (user) {
-    const imageIds = images.map((img) => img.id)
-    if (imageIds.length > 0) {
-      const { data: favData } = await supabase
-        .from('favorites')
-        .select('image_id')
-        .eq('user_id', user.id)
-        .in('image_id', imageIds)
-      initialFavorites = (favData || []).map((f) => f.image_id)
-    }
-  }
 
   const formattedImages = images.map(mapToGalleryImage)
 
@@ -352,10 +330,7 @@ export default async function CreatorProfilePage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <ExploreApp
         initialImages={formattedImages}
-        initialFavorites={initialFavorites}
         initialCategories={categories || []}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
         headerContent={creatorHeader}
         footerContent={creatorFooter}
       />

@@ -20,7 +20,6 @@ import {
   X,
   XCircle,
   User,
-  Sparkles,
   Video,
   Grid3x3,
 } from 'lucide-react'
@@ -508,9 +507,9 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
         <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
           <div className="max-w-7xl w-full mx-auto">
           <div className="mb-8">
-            <h1 className="text-3xl font-semibold tracking-tight">Bulk upload</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Upload many images at once — drag &amp; drop a folder, apply shared metadata, and track every file&apos;s progress.
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Bulk Photo Ingest</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Batch upload ZIP archives and image queues with unified tagging, automated deduplication, and progress tracking.
             </p>
           </div>
 

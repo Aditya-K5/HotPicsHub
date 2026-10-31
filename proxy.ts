@@ -37,7 +37,9 @@ export async function proxy(request: NextRequest) {
     'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
   )
 
-  const isAdminRoute = request.nextUrl.pathname.startsWith('/admin')
+  const isAdminPageRoute = request.nextUrl.pathname.startsWith('/admin')
+  const isAdminApiRoute = request.nextUrl.pathname.startsWith('/api/admin')
+  const isAdminRoute = isAdminPageRoute || isAdminApiRoute
   const hasAuthCookies = request.cookies.getAll().some(
     (c) => c.name.startsWith('sb-') && c.name.includes('-auth-token')
   )
@@ -84,8 +86,15 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // Protect /admin routes
-  if (isAdminRoute) {
+  // Protect /api/admin endpoints with JSON 401 error
+  if (isAdminApiRoute) {
+    if (!user || !isUserAdmin(user)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+  }
+
+  // Protect /admin UI pages with login redirects
+  if (isAdminPageRoute) {
     if (!user) {
       const url = request.nextUrl.clone()
       url.pathname = '/login'

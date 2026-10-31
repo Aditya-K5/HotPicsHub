@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/30/2026, 2:32:12 AM
+Generated: 10/31/2026, 10:51:00 AM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,11 +8,75 @@ Generated: 10/30/2026, 2:32:12 AM
 
 ## Changed Files
 
+- app/(public)/categories/[slug]/page.tsx
+- app/(public)/categories/page.tsx
+- app/(public)/celebrity/[slug]/page.tsx
+- app/(public)/celebrity/page.tsx
+- app/(public)/creator/[slug]/page.tsx
+- app/(public)/creator/page.tsx
+- app/(public)/leaderboard/page.tsx
+- app/(public)/models/[slug]/page.tsx
+- app/(public)/page.tsx
+- app/(public)/photo/[id]/page.tsx
+- app/(public)/pornstar/page.tsx
+- app/(public)/tags/[slug]/page.tsx
+- app/(public)/upload/page.tsx
+- app/api/auth/login/route.ts
+- app/api/auth/logout/route.ts
+- app/api/auth/register/route.ts
+- app/api/cron/sync-pornhub-ranks/route.ts
+- app/api/pornpics/image-proxy/route.ts
+- app/auth/callback/route.ts
+- app/layout.tsx
+- components/add-celebrity-modal.tsx
+- components/admin-categories.tsx
+- components/admin-iafd-sync-card.tsx
 - components/admin-images.tsx
+- components/admin-nav.tsx
 - components/admin-pornpics-import-page.tsx
+- components/admin-pornstar-rank-sync-card.tsx
+- components/admin-tags.tsx
+- components/admin-upload-chart.tsx
+- components/auth-form.tsx
+- components/bulk-uploader.tsx
+- components/celebrity-card.tsx
+- components/celebrity-form.tsx
+- components/celebrity-grid.tsx
+- components/celebrity-management.tsx
+- components/celebrity-selector.tsx
+- components/cloudinary-uploader.tsx
+- components/comments-panel.tsx
+- components/creator-management.tsx
+- components/explore-app.tsx
+- components/grid-size-selector.tsx
+- components/image-viewer-modal.tsx
+- components/model-form.tsx
+- components/model-grid.tsx
+- components/model-management.tsx
+- components/photo-owner-edit-button.tsx
+- components/seo/faq-section.tsx
+- components/seo/indexnow-admin-card.tsx
+- components/sidebar.tsx
+- components/sponsor-cta.tsx
+- components/ui/cld-image.tsx
+- components/user-edit-image-modal.tsx
+- components/user-management.tsx
+- components/user-upload-modal.tsx
+- lib/actions/auth-actions.ts
+- lib/auth-redirect.ts
+- lib/auth-security.ts
 - lib/services/pornpics.ts
+- next.config.mjs
+- proxy.ts
 
 ## File Relationships
+
+.agents/skills/security-audit/validate-coverage-ledger.test.cjs
+→ .agents/skills/security-audit/validate-coverage-ledger.cjs
+
+.agents/skills/security-audit/validate-findings.test.cjs
+→ .agents/skills/security-audit/validate-findings.cjs
+→ .agents/skills/security-audit/validate-coverage-ledger.cjs
 
 components/offline-banner.tsx
 → components/providers/offline-provider.tsx
@@ -175,6 +239,9 @@ test/search-ranking.test.ts
 
 ## Important Nodes
 
+- .agents/skills/hallmark/scripts/theme.test.mjs — test
+- .agents/skills/security-audit/validate-coverage-ledger.test.cjs — test
+- .agents/skills/security-audit/validate-findings.test.cjs — test
 - lib/hooks/use-column-count.ts — hook
 - lib/hooks/use-dwell-tracker.ts — hook
 - lib/hooks/use-favorite-counts.ts — hook
@@ -200,31 +267,30 @@ test/search-ranking.test.ts
 - test/reputation-ranking.test.ts — test
 - test/search-ranking.test.ts — test
 - app/(public)/2257/page.tsx — route
-- app/(public)/categories/[slug]/page.tsx — route
-- app/(public)/categories/page.tsx — route
+- app/(public)/categories/[slug]/page.tsx — route *(changed)*
+- app/(public)/categories/page.tsx — route *(changed)*
 - app/(public)/celebrities/page.tsx — route
-- app/(public)/celebrity/[slug]/page.tsx — route
-- app/(public)/celebrity/page.tsx — route
+- app/(public)/celebrity/[slug]/page.tsx — route *(changed)*
+- app/(public)/celebrity/page.tsx — route *(changed)*
 - app/(public)/contact/page.tsx — route
-- app/(public)/creator/[slug]/page.tsx — route
-- app/(public)/creator/page.tsx — route
+- app/(public)/creator/[slug]/page.tsx — route *(changed)*
+- app/(public)/creator/page.tsx — route *(changed)*
 - app/(public)/creators/page.tsx — route
 - app/(public)/dmca/page.tsx — route
 - app/(public)/favorites/page.tsx — route
-- app/(public)/leaderboard/page.tsx — route
+- app/(public)/leaderboard/page.tsx — route *(changed)*
 - app/(public)/login/page.tsx — route
-- app/(public)/page.tsx — route
-- app/(public)/photo/[id]/page.tsx — route
-- app/(public)/pornstar/page.tsx — route
+- app/(public)/page.tsx — route *(changed)*
+- app/(public)/photo/[id]/page.tsx — route *(changed)*
+- app/(public)/pornstar/page.tsx — route *(changed)*
 - app/(public)/privacy/page.tsx — route
 - app/(public)/profile/page.tsx — route
 - app/(public)/register/page.tsx — route
-- app/(public)/tags/[slug]/page.tsx — route
+- app/(public)/tags/[slug]/page.tsx — route *(changed)*
 - app/(public)/tags/page.tsx — route
 - app/(public)/terms/page.tsx — route
-- app/(public)/upload/page.tsx — route
+- app/(public)/upload/page.tsx — route *(changed)*
 - app/(public)/user/[id]/page.tsx — route
-- app/(public)/videos/page.tsx — route
 - app/admin/accounts/page.tsx — route
 - app/admin/bulk-upload/page.tsx — route
 - app/admin/categories/page.tsx — route
@@ -238,9 +304,9 @@ test/search-ranking.test.ts
 - app/admin/tags/page.tsx — route
 - app/admin/upload/page.tsx — route
 - app/admin/users/page.tsx — route
-- app/auth/callback/route.ts — route
+- app/auth/callback/route.ts — route *(changed)*
 - app/feed.xml/route.ts — route
-- app/layout.tsx — route
+- app/layout.tsx — route *(changed)*
 - app/sitemap-images.xml/route.ts — route
 - app/api/admin/celebrities/[id]/route.ts — api
 - app/api/admin/celebrities/route.ts — api
@@ -250,18 +316,18 @@ test/search-ranking.test.ts
 - app/api/admin/pornpics/import-channel/route.ts — api
 - app/api/admin/pornpics/import/route.ts — api
 - app/api/admin/upload/route.ts — api
-- app/api/auth/login/route.ts — api
-- app/api/auth/logout/route.ts — api
-- app/api/auth/register/route.ts — api
+- app/api/auth/login/route.ts — api *(changed)*
+- app/api/auth/logout/route.ts — api *(changed)*
+- app/api/auth/register/route.ts — api *(changed)*
 - app/api/contact/route.ts — api
-- app/api/cron/sync-pornhub-ranks/route.ts — api
+- app/api/cron/sync-pornhub-ranks/route.ts — api *(changed)*
 - app/api/events/route.ts — api
 - app/api/feedback/route.ts — api
 - app/api/health/route.ts — api
 - app/api/images/related/route.ts — api
 - app/api/images/route.ts — api
 - app/api/pornpics/gallery/route.ts — api
-- app/api/pornpics/image-proxy/route.ts — api
+- app/api/pornpics/image-proxy/route.ts — api *(changed)*
 - app/api/pornpics/pornstar/route.ts — api
 - app/api/pornpics/pornstars/route.ts — api
 - app/api/pornpics/route.ts — api
@@ -269,6 +335,8 @@ test/search-ranking.test.ts
 - app/api/recommendations/route.ts — api
 - app/api/search/suggestions/route.ts — api
 - app/api/upload/route.ts — api
+- .agents/skills/hallmark/scripts/fixtures/tailwind-fail/Hero.tsx — component
+- .agents/skills/hallmark/scripts/fixtures/tailwind-pass/Hero.tsx — component
 - app/(public)/categories/[slug]/loading.tsx — component
 - app/(public)/categories/loading.tsx — component
 - app/(public)/celebrity/[slug]/loading.tsx — component
@@ -281,58 +349,57 @@ test/search-ranking.test.ts
 - app/(public)/tags/[slug]/loading.tsx — component
 - app/(public)/tags/loading.tsx — component
 - app/not-found.tsx — component
-- components/add-celebrity-modal.tsx — component
+- components/add-celebrity-modal.tsx — component *(changed)*
 - components/add-creator-modal.tsx — component
 - components/add-model-modal.tsx — component
-- components/admin-categories.tsx — component
-- components/admin-iafd-sync-card.tsx — component
+- components/admin-categories.tsx — component *(changed)*
+- components/admin-iafd-sync-card.tsx — component *(changed)*
 - components/admin-images.tsx — component *(changed)*
-- components/admin-nav.tsx — component
+- components/admin-nav.tsx — component *(changed)*
 - components/admin-pornpics-import-page.tsx — component *(changed)*
-- components/admin-pornstar-rank-sync-card.tsx — component
-- components/admin-tags.tsx — component
-- components/admin-upload-chart.tsx — component
+- components/admin-pornstar-rank-sync-card.tsx — component *(changed)*
+- components/admin-tags.tsx — component *(changed)*
+- components/admin-upload-chart.tsx — component *(changed)*
 - components/age-gate.tsx — component
-- components/auth-form.tsx — component
+- components/auth-form.tsx — component *(changed)*
 - components/back-to-top.tsx — component
-- components/bulk-uploader.tsx — component
-- components/celebrity-card.tsx — component
-- components/celebrity-form.tsx — component
-- components/celebrity-grid.tsx — component
-- components/celebrity-management.tsx — component
-- components/celebrity-selector.tsx — component
+- components/bulk-uploader.tsx — component *(changed)*
+- components/celebrity-card.tsx — component *(changed)*
+- components/celebrity-form.tsx — component *(changed)*
+- components/celebrity-grid.tsx — component *(changed)*
+- components/celebrity-management.tsx — component *(changed)*
+- components/celebrity-selector.tsx — component *(changed)*
 - components/celebrity-similar-nav.tsx — component
-- components/cloudinary-uploader.tsx — component
-- components/comments-panel.tsx — component
+- components/cloudinary-uploader.tsx — component *(changed)*
+- components/comments-panel.tsx — component *(changed)*
 - components/contact-form.tsx — component
 - components/creator-card.tsx — component
 - components/creator-form.tsx — component
 - components/creator-grid.tsx — component
-- components/creator-management.tsx — component
+- components/creator-management.tsx — component *(changed)*
 - components/creator-selector.tsx — component
 - components/creator-similar-nav.tsx — component
 - components/dots-ring.tsx — component
-- components/explore-app.tsx — component
+- components/explore-app.tsx — component *(changed)*
 - components/favorite-count-badge.tsx — component
 - components/feedback-panel.tsx — component
 - components/footer.tsx — component
 - components/gallery-card.tsx — component
-- components/grid-size-selector.tsx — component
+- components/grid-size-selector.tsx — component *(changed)*
 - components/image-skeleton.tsx — component
-- components/image-viewer-modal.tsx — component
+- components/image-viewer-modal.tsx — component *(changed)*
 - components/legal/legal-page-shell.tsx — component
-- components/matrix-coming-soon.tsx — component
 - components/model-card.tsx — component
-- components/model-form.tsx — component
+- components/model-form.tsx — component *(changed)*
 - components/model-gallery.tsx — component
-- components/model-grid.tsx — component
-- components/model-management.tsx — component
+- components/model-grid.tsx — component *(changed)*
+- components/model-management.tsx — component *(changed)*
 - components/model-selector.tsx — component
 - components/model-similar-nav.tsx — component
 - components/offline-banner.tsx — component
 - components/offline-sync-indicator.tsx — component
 - components/photo-engagement-bar.tsx — component
-- components/photo-owner-edit-button.tsx — component
+- components/photo-owner-edit-button.tsx — component *(changed)*
 - components/photo-share-button.tsx — component
 - components/pinch-zoom-image.tsx — component
 - components/profile-about-card.tsx — component
@@ -340,26 +407,26 @@ test/search-ranking.test.ts
 - components/providers/offline-provider.tsx — component
 - components/providers/query-provider.tsx — component
 - components/seo/breadcrumbs.tsx — component
-- components/seo/faq-section.tsx — component
-- components/seo/indexnow-admin-card.tsx — component
+- components/seo/faq-section.tsx — component *(changed)*
+- components/seo/indexnow-admin-card.tsx — component *(changed)*
 - components/seo/json-ld.tsx — component
-- components/sidebar.tsx — component
-- components/sponsor-cta.tsx — component
+- components/sidebar.tsx — component *(changed)*
+- components/sponsor-cta.tsx — component *(changed)*
 - components/tag-combobox.tsx — component
 - components/ui/button.tsx — component
-- components/ui/cld-image.tsx — component
-- components/user-edit-image-modal.tsx — component
+- components/ui/cld-image.tsx — component *(changed)*
+- components/user-edit-image-modal.tsx — component *(changed)*
 - components/user-icon.tsx — component
-- components/user-management.tsx — component
+- components/user-management.tsx — component *(changed)*
 - components/user-rank-badge.tsx — component
-- components/user-upload-modal.tsx — component
+- components/user-upload-modal.tsx — component *(changed)*
 - lib/services/iafd-service.ts — service
 - lib/services/pornhub-rank-sync.ts — service
 - lib/services/pornpics.ts — service *(changed)*
 - lib/services/search-personalization.ts — service
 - lib/services/search-ranking.ts — service
 - app/(public)/models/[slug]/loading.tsx — database
-- app/(public)/models/[slug]/page.tsx — database
+- app/(public)/models/[slug]/page.tsx — database *(changed)*
 - app/(public)/models/loading.tsx — database
 - app/(public)/models/page.tsx — database
 - app/admin/models/page.tsx — database
@@ -370,41 +437,40 @@ test/search-ranking.test.ts
 - app/api/admin/models/sync-ranks/route.ts — database
 - app/api/models/[slug]/route.ts — database
 - app/api/models/route.ts — database
-- next.config.mjs — config
+- next.config.mjs — config *(changed)*
 - postcss.config.mjs — config
 
 ## All Scanned Files
 
-Total: 281 JS/TS files scanned.
+Total: 299 JS/TS files scanned.
 
-### 🛣️ Route (43)
+### 🛣️ Route (42)
 
 - app/(public)/2257/page.tsx
-- app/(public)/categories/[slug]/page.tsx
-- app/(public)/categories/page.tsx
+- app/(public)/categories/[slug]/page.tsx *(changed)*
+- app/(public)/categories/page.tsx *(changed)*
 - app/(public)/celebrities/page.tsx
-- app/(public)/celebrity/[slug]/page.tsx
-- app/(public)/celebrity/page.tsx
+- app/(public)/celebrity/[slug]/page.tsx *(changed)*
+- app/(public)/celebrity/page.tsx *(changed)*
 - app/(public)/contact/page.tsx
-- app/(public)/creator/[slug]/page.tsx
-- app/(public)/creator/page.tsx
+- app/(public)/creator/[slug]/page.tsx *(changed)*
+- app/(public)/creator/page.tsx *(changed)*
 - app/(public)/creators/page.tsx
 - app/(public)/dmca/page.tsx
 - app/(public)/favorites/page.tsx
-- app/(public)/leaderboard/page.tsx
+- app/(public)/leaderboard/page.tsx *(changed)*
 - app/(public)/login/page.tsx
-- app/(public)/page.tsx
-- app/(public)/photo/[id]/page.tsx
-- app/(public)/pornstar/page.tsx
+- app/(public)/page.tsx *(changed)*
+- app/(public)/photo/[id]/page.tsx *(changed)*
+- app/(public)/pornstar/page.tsx *(changed)*
 - app/(public)/privacy/page.tsx
 - app/(public)/profile/page.tsx
 - app/(public)/register/page.tsx
-- app/(public)/tags/[slug]/page.tsx
+- app/(public)/tags/[slug]/page.tsx *(changed)*
 - app/(public)/tags/page.tsx
 - app/(public)/terms/page.tsx
-- app/(public)/upload/page.tsx
+- app/(public)/upload/page.tsx *(changed)*
 - app/(public)/user/[id]/page.tsx
-- app/(public)/videos/page.tsx
 - app/admin/accounts/page.tsx
 - app/admin/bulk-upload/page.tsx
 - app/admin/categories/page.tsx
@@ -418,9 +484,9 @@ Total: 281 JS/TS files scanned.
 - app/admin/tags/page.tsx
 - app/admin/upload/page.tsx
 - app/admin/users/page.tsx
-- app/auth/callback/route.ts
+- app/auth/callback/route.ts *(changed)*
 - app/feed.xml/route.ts
-- app/layout.tsx
+- app/layout.tsx *(changed)*
 - app/sitemap-images.xml/route.ts
 
 ### 🔌 Api (27)
@@ -433,18 +499,18 @@ Total: 281 JS/TS files scanned.
 - app/api/admin/pornpics/import-channel/route.ts
 - app/api/admin/pornpics/import/route.ts
 - app/api/admin/upload/route.ts
-- app/api/auth/login/route.ts
-- app/api/auth/logout/route.ts
-- app/api/auth/register/route.ts
+- app/api/auth/login/route.ts *(changed)*
+- app/api/auth/logout/route.ts *(changed)*
+- app/api/auth/register/route.ts *(changed)*
 - app/api/contact/route.ts
-- app/api/cron/sync-pornhub-ranks/route.ts
+- app/api/cron/sync-pornhub-ranks/route.ts *(changed)*
 - app/api/events/route.ts
 - app/api/feedback/route.ts
 - app/api/health/route.ts
 - app/api/images/related/route.ts
 - app/api/images/route.ts
 - app/api/pornpics/gallery/route.ts
-- app/api/pornpics/image-proxy/route.ts
+- app/api/pornpics/image-proxy/route.ts *(changed)*
 - app/api/pornpics/pornstar/route.ts
 - app/api/pornpics/pornstars/route.ts
 - app/api/pornpics/route.ts
@@ -453,8 +519,10 @@ Total: 281 JS/TS files scanned.
 - app/api/search/suggestions/route.ts
 - app/api/upload/route.ts
 
-### 🧩 Component (84)
+### 🧩 Component (85)
 
+- .agents/skills/hallmark/scripts/fixtures/tailwind-fail/Hero.tsx
+- .agents/skills/hallmark/scripts/fixtures/tailwind-pass/Hero.tsx
 - app/(public)/categories/[slug]/loading.tsx
 - app/(public)/categories/loading.tsx
 - app/(public)/celebrity/[slug]/loading.tsx
@@ -467,58 +535,57 @@ Total: 281 JS/TS files scanned.
 - app/(public)/tags/[slug]/loading.tsx
 - app/(public)/tags/loading.tsx
 - app/not-found.tsx
-- components/add-celebrity-modal.tsx
+- components/add-celebrity-modal.tsx *(changed)*
 - components/add-creator-modal.tsx
 - components/add-model-modal.tsx
-- components/admin-categories.tsx
-- components/admin-iafd-sync-card.tsx
+- components/admin-categories.tsx *(changed)*
+- components/admin-iafd-sync-card.tsx *(changed)*
 - components/admin-images.tsx *(changed)*
-- components/admin-nav.tsx
+- components/admin-nav.tsx *(changed)*
 - components/admin-pornpics-import-page.tsx *(changed)*
-- components/admin-pornstar-rank-sync-card.tsx
-- components/admin-tags.tsx
-- components/admin-upload-chart.tsx
+- components/admin-pornstar-rank-sync-card.tsx *(changed)*
+- components/admin-tags.tsx *(changed)*
+- components/admin-upload-chart.tsx *(changed)*
 - components/age-gate.tsx
-- components/auth-form.tsx
+- components/auth-form.tsx *(changed)*
 - components/back-to-top.tsx
-- components/bulk-uploader.tsx
-- components/celebrity-card.tsx
-- components/celebrity-form.tsx
-- components/celebrity-grid.tsx
-- components/celebrity-management.tsx
-- components/celebrity-selector.tsx
+- components/bulk-uploader.tsx *(changed)*
+- components/celebrity-card.tsx *(changed)*
+- components/celebrity-form.tsx *(changed)*
+- components/celebrity-grid.tsx *(changed)*
+- components/celebrity-management.tsx *(changed)*
+- components/celebrity-selector.tsx *(changed)*
 - components/celebrity-similar-nav.tsx
-- components/cloudinary-uploader.tsx
-- components/comments-panel.tsx
+- components/cloudinary-uploader.tsx *(changed)*
+- components/comments-panel.tsx *(changed)*
 - components/contact-form.tsx
 - components/creator-card.tsx
 - components/creator-form.tsx
 - components/creator-grid.tsx
-- components/creator-management.tsx
+- components/creator-management.tsx *(changed)*
 - components/creator-selector.tsx
 - components/creator-similar-nav.tsx
 - components/dots-ring.tsx
-- components/explore-app.tsx
+- components/explore-app.tsx *(changed)*
 - components/favorite-count-badge.tsx
 - components/feedback-panel.tsx
 - components/footer.tsx
 - components/gallery-card.tsx
-- components/grid-size-selector.tsx
+- components/grid-size-selector.tsx *(changed)*
 - components/image-skeleton.tsx
-- components/image-viewer-modal.tsx
+- components/image-viewer-modal.tsx *(changed)*
 - components/legal/legal-page-shell.tsx
-- components/matrix-coming-soon.tsx
 - components/model-card.tsx
-- components/model-form.tsx
+- components/model-form.tsx *(changed)*
 - components/model-gallery.tsx
-- components/model-grid.tsx
-- components/model-management.tsx
+- components/model-grid.tsx *(changed)*
+- components/model-management.tsx *(changed)*
 - components/model-selector.tsx
 - components/model-similar-nav.tsx
 - components/offline-banner.tsx
 - components/offline-sync-indicator.tsx
 - components/photo-engagement-bar.tsx
-- components/photo-owner-edit-button.tsx
+- components/photo-owner-edit-button.tsx *(changed)*
 - components/photo-share-button.tsx
 - components/pinch-zoom-image.tsx
 - components/profile-about-card.tsx
@@ -526,19 +593,19 @@ Total: 281 JS/TS files scanned.
 - components/providers/offline-provider.tsx
 - components/providers/query-provider.tsx
 - components/seo/breadcrumbs.tsx
-- components/seo/faq-section.tsx
-- components/seo/indexnow-admin-card.tsx
+- components/seo/faq-section.tsx *(changed)*
+- components/seo/indexnow-admin-card.tsx *(changed)*
 - components/seo/json-ld.tsx
-- components/sidebar.tsx
-- components/sponsor-cta.tsx
+- components/sidebar.tsx *(changed)*
+- components/sponsor-cta.tsx *(changed)*
 - components/tag-combobox.tsx
 - components/ui/button.tsx
-- components/ui/cld-image.tsx
-- components/user-edit-image-modal.tsx
+- components/ui/cld-image.tsx *(changed)*
+- components/user-edit-image-modal.tsx *(changed)*
 - components/user-icon.tsx
-- components/user-management.tsx
+- components/user-management.tsx *(changed)*
 - components/user-rank-badge.tsx
-- components/user-upload-modal.tsx
+- components/user-upload-modal.tsx *(changed)*
 
 ### ⚙️ Service (5)
 
@@ -551,7 +618,7 @@ Total: 281 JS/TS files scanned.
 ### 🗄️ Database (12)
 
 - app/(public)/models/[slug]/loading.tsx
-- app/(public)/models/[slug]/page.tsx
+- app/(public)/models/[slug]/page.tsx *(changed)*
 - app/(public)/models/loading.tsx
 - app/(public)/models/page.tsx
 - app/admin/models/page.tsx
@@ -565,11 +632,24 @@ Total: 281 JS/TS files scanned.
 
 ### 🔧 Config (2)
 
-- next.config.mjs
+- next.config.mjs *(changed)*
 - postcss.config.mjs
 
-### 📄 Unknown (84)
+### 📄 Unknown (99)
 
+- .agents/skills/hallmark/agents/openai.yaml
+- .agents/skills/hallmark/scripts/capture.mjs
+- .agents/skills/hallmark/scripts/imagegen.mjs
+- .agents/skills/hallmark/scripts/install-hook.mjs
+- .agents/skills/hallmark/scripts/install.mjs
+- .agents/skills/hallmark/scripts/lint-hook.mjs
+- .agents/skills/hallmark/scripts/picture.mjs
+- .agents/skills/hallmark/scripts/refcheck.mjs
+- .agents/skills/hallmark/scripts/sloplint-render.mjs
+- .agents/skills/hallmark/scripts/sloplint.mjs
+- .agents/skills/hallmark/scripts/theme.mjs
+- .agents/skills/security-audit/validate-coverage-ledger.cjs
+- .agents/skills/security-audit/validate-findings.cjs
 - .github/workflows/sync-pornhub-ranks.yml
 - .tokencap/constitution/api-contracts.yaml
 - .tokencap/constitution/constitution.yaml
@@ -577,7 +657,7 @@ Total: 281 JS/TS files scanned.
 - app/manifest.ts
 - app/robots.ts
 - app/sitemap.ts
-- lib/actions/auth-actions.ts
+- lib/actions/auth-actions.ts *(changed)*
 - lib/actions/comment-actions.ts
 - lib/actions/image-actions.ts
 - lib/actions/model-actions.ts
@@ -586,6 +666,8 @@ Total: 281 JS/TS files scanned.
 - lib/actions/user-actions.ts
 - lib/admin-guard.ts
 - lib/auth-admin.ts
+- lib/auth-redirect.ts *(changed)*
+- lib/auth-security.ts *(changed)*
 - lib/cache/counters.ts
 - lib/cache/http.ts
 - lib/cache/index.ts
@@ -632,7 +714,7 @@ Total: 281 JS/TS files scanned.
 - lib/supabase/unwrap.ts
 - lib/utils.ts
 - next-env.d.ts
-- proxy.ts
+- proxy.ts *(changed)*
 - scratch/test-curl-exec.ts
 - scratch/test-sequence.ts
 - scripts/cron-weekly-sync.ts

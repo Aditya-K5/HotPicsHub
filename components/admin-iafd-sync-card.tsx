@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Sparkles, CheckCircle2, AlertCircle, Loader2, RefreshCw, Terminal, Database } from 'lucide-react'
+import { CheckCircle2, AlertCircle, Loader2, RefreshCw, Terminal, Database } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 interface ModelUpdate {
@@ -54,17 +54,17 @@ export function IafdSyncCard() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
-            <Sparkles className="size-5" />
+            <Database className="size-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-semibold text-foreground">IAFD Performer Metadata Sync</h3>
+              <h3 className="font-semibold text-foreground text-balance">IAFD Metadata Engine</h3>
               <span className="inline-flex items-center gap-1 rounded-full bg-purple-500/10 px-2 py-0.5 text-xs font-medium text-purple-400 border border-purple-500/20">
                 <Database className="size-3" /> www.iafd.com
               </span>
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Syncs pornstar aliases, birthdays, height, weight, hair color, tattoos, breast size, breast type, and nationality from the Internet Adult Film Database.
+              Synchronize performer aliases, birthdays, measurements, tattoos, and nationality from the Internet Adult Film Database.
             </p>
           </div>
         </div>
@@ -72,11 +72,11 @@ export function IafdSyncCard() {
         <Button
           onClick={handleSyncAll}
           disabled={loading}
-          className="shrink-0 gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-md transition"
+          className="shrink-0 gap-2 bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none shadow-sm transition-colors"
         >
           {loading ? (
             <>
-              <Loader2 className="size-4 animate-spin" /> Syncing with IAFD...
+              <Loader2 className="size-4 animate-spin motion-reduce:animate-none" /> Syncing with IAFD…
             </>
           ) : (
             <>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { X, UploadCloud, Loader2, Sparkles } from 'lucide-react'
+import { X, UploadCloud, Loader2, Star } from 'lucide-react'
 import { DEFAULT_ABOUT_TEMPLATE } from '@/lib/constants/admin-templates'
 import type { CelebrityOption } from '@/components/celebrity-selector'
 
@@ -173,7 +173,7 @@ export function AddCelebrityModal({ onClose, onCreated }: AddCelebrityModalProps
                 />
               ) : (
                 <span className="grid size-16 place-items-center rounded-lg bg-background shrink-0">
-                  <Sparkles className="size-7 text-muted-foreground" />
+                  <Star className="size-7 text-muted-foreground" />
                 </span>
               )}
               <div>

@@ -1,7 +1,5 @@
 import { ModelGrid } from '@/components/model-grid'
-import { createClient } from '@/lib/supabase/server'
 import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { getModelsWithCounts, getCategoryList } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -42,24 +40,16 @@ export const metadata: Metadata = {
 export const revalidate = 3600
 
 export default async function PornstarDirectoryPage() {
-  const supabase = await createClient()
-
-  // Parallel fetch: user auth, categories for sidebar, and models with counts from Redis/DB
   const [
-    { data: userResp },
     categories,
     models,
   ] = await Promise.all([
-    supabase.auth.getUser(),
     getCategoryList(),
     getModelsWithCounts(),
   ])
 
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
-
   // Map to the shape expected by ModelGrid
-  const enrichedModels = models.map((m) => ({
+  const enrichedModels = models.map((m: any) => ({
     id: m.id,
     name: m.name,
     slug: m.slug,
@@ -109,9 +99,7 @@ export default async function PornstarDirectoryPage() {
     <>
       <JsonLd data={jsonLd} />
       <ExploreApp 
-        initialCategories={categories || []} 
-        isLoggedIn={!!user} 
-        isAdmin={isAdmin}
+        initialCategories={categories || []}
       >
         <main className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-6 sm:py-3.5 md:px-8 md:py-4">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Pornstars' }]} className="mb-2 sm:mb-2.5" />
@@ -130,7 +118,7 @@ export default async function PornstarDirectoryPage() {
               </p>
             </div>
           </div>
-          <ModelGrid models={enrichedModels} isAdmin={isAdmin} />
+          <ModelGrid models={enrichedModels} />
 
           {/* SEO Content Section / Page Footer */}
           <section className="mt-6 sm:mt-8 rounded-xl sm:rounded-2xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 md:p-5 text-foreground" aria-label="About Pornstars on HotPicsHub">

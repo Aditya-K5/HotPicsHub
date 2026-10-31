@@ -16,7 +16,6 @@ import {
   ChevronRight,
   Loader2,
   ExternalLink,
-  Sparkles,
   Video,
   MessageSquare,
   Maximize2,

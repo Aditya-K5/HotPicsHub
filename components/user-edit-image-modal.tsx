@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import { X, Loader2, Sparkles, Plus, Image as ImageIcon, Check, Pencil } from 'lucide-react'
+import { X, Loader2, Plus, Image as ImageIcon, Check, Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { updateUserImage, type UserUploadItem } from '@/lib/actions/profile-actions'
 import { createClient } from '@/lib/supabase/client'

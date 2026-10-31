@@ -27,7 +27,6 @@ import {
   ChevronDown,
   Users,
   ArrowLeft,
-  Sparkles,
   Tag,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -528,8 +527,9 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                 <div className="grid size-9 place-items-center rounded-xl bg-pink-500/10 text-pink-500 border border-pink-500/20">
                   <DownloadCloud className="size-5" />
                 </div>
-                <h1 className="text-3xl font-semibold tracking-tight">Pornpics Importer</h1>
+                <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Pornpics Remote Importer</h1>
               </div>
+              <p className="mt-1 text-sm text-muted-foreground">Automated gallery scraping, channel feeds, and remote asset ingestion.</p>
               <p className="mt-2 text-sm text-muted-foreground">
                 Paste any gallery link to inspect all photos, choose exactly which ones to import, or search & browse galleries.
               </p>

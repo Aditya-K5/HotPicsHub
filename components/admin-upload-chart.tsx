@@ -175,14 +175,17 @@ export function AdminUploadChart({
 
   return (
     <div
-      className={`rounded-2xl border border-border/80 bg-card/60 p-5 md:p-6 shadow-sm backdrop-blur-sm transition-all ${className}`}
+      className={`rounded-2xl border border-border/80 bg-card/60 p-5 md:p-6 shadow-sm backdrop-blur-sm transition-colors ${className}`}
     >
       {/* ── Header & Time Range Controls ───────────────────────────── */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold tracking-tight text-foreground md:text-xl">
-            Upload Activity
+          <h2 className="text-lg font-bold tracking-tight text-foreground md:text-xl text-balance">
+            Publishing Velocity
           </h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Daily photo ingest volume and throughput distribution across the selected horizon.
+          </p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -229,8 +232,8 @@ export function AdminUploadChart({
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {/* Total Uploads */}
         <div className="rounded-xl border border-border/60 bg-muted/30 p-3">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            Total Uploads
+          <span className="text-xs font-medium text-muted-foreground">
+            Total uploads
           </span>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
@@ -242,8 +245,8 @@ export function AdminUploadChart({
 
         {/* Daily Average */}
         <div className="rounded-xl border border-border/60 bg-muted/30 p-3">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            Daily Average
+          <span className="text-xs font-medium text-muted-foreground">
+            Daily average
           </span>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
@@ -255,8 +258,8 @@ export function AdminUploadChart({
 
         {/* Peak Volume Day */}
         <div className="rounded-xl border border-border/60 bg-muted/30 p-3">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            Peak Volume Day
+          <span className="text-xs font-medium text-muted-foreground">
+            Peak volume day
           </span>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-xl font-bold tracking-tight text-emerald-400 md:text-2xl">
@@ -270,8 +273,8 @@ export function AdminUploadChart({
 
         {/* Momentum / Velocity */}
         <div className="rounded-xl border border-border/60 bg-muted/30 p-3">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            Period Velocity
+          <span className="text-xs font-medium text-muted-foreground">
+            Period velocity
           </span>
           <div className="mt-1 flex items-center gap-1.5">
             {trendPercent >= 0 ? (
@@ -362,6 +365,8 @@ export function AdminUploadChart({
             className="h-full w-full overflow-visible"
             viewBox="0 0 1000 200"
             preserveAspectRatio="none"
+            role="img"
+            aria-label="30-day upload activity chart"
           >
             <defs>
               <linearGradient id="uploadAreaGradient" x1="0" y1="0" x2="0" y2="1">
@@ -381,7 +386,7 @@ export function AdminUploadChart({
               <path
                 d={areaPath}
                 fill="url(#uploadAreaGradient)"
-                className="transition-all duration-300"
+                className="transition-opacity duration-300"
               />
             )}
 
@@ -408,7 +413,7 @@ export function AdminUploadChart({
                 strokeWidth="3.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="transition-all duration-300 filter drop-shadow-[0_2px_8px_rgba(139,92,246,0.35)]"
+                className="transition-opacity duration-300 filter drop-shadow-sm"
               />
             )}
 
@@ -454,7 +459,7 @@ export function AdminUploadChart({
                     fill={isPeak ? '#10b981' : isHovered ? '#ffffff' : '#8b5cf6'}
                     stroke={isHovered ? '#8b5cf6' : '#1e1b4b'}
                     strokeWidth={isHovered ? 2.5 : 1.5}
-                    className="transition-all duration-150"
+                    className="transition-transform duration-150"
                   />
                 </g>
               )

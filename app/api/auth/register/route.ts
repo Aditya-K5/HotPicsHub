@@ -1,10 +1,15 @@
 import { createClient } from '@/lib/supabase/server'
 import { checkRateLimit } from '@/lib/cache'
+import { getClientIp, verifySameOrigin } from '@/lib/auth-security'
 import { NextResponse } from 'next/server'
 
 export async function POST(request: Request) {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
-  const rateCheck = await checkRateLimit(`auth:register:${ip}`, {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+
+  const ip = getClientIp(request.headers)
+  const rateCheck = await checkRateLimit(`auth:register:ip:${ip}`, {
     limit: 5,
     windowSeconds: 60,
   })
@@ -17,15 +22,15 @@ export async function POST(request: Request) {
   }
 
   const supabase = await createClient()
-  const { email: rawEmail, password, display_name } = await request.json()
+  const { email: rawEmail, password, display_name } = await request.json().catch(() => ({}))
   const email = (rawEmail || '').trim().toLowerCase()
 
   if (!email || !password) {
     return NextResponse.json({ error: 'Email and password are required' }, { status: 400 })
   }
 
-  if (password.length < 6) {
-    return NextResponse.json({ error: 'Password must be at least 6 characters' }, { status: 400 })
+  if (password.length < 8) {
+    return NextResponse.json({ error: 'Password must be at least 8 characters' }, { status: 400 })
   }
 
   const { data, error } = await supabase.auth.signUp({
@@ -47,8 +52,11 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json({ 
-    user: data.user, 
-    session: data.session,
+    user: {
+      id: data.user?.id,
+      email: data.user?.email,
+      displayName: data.user?.user_metadata?.display_name,
+    },
     needsEmailConfirmation: !data.session,
   })
 }

@@ -1,6 +1,4 @@
 import { ExploreApp, type GalleryImage } from '@/components/explore-app'
-import { createClient } from '@/lib/supabase/server'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { getGalleryImages, getCategoryList, mapToGalleryImage } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 
@@ -47,32 +45,17 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { seededShuffleArray } from '@/lib/utils'
 
 export default async function Page() {
-  const supabase = await createClient()
-
   const gallerySeed = 'landing-feed'
 
-  const [{ data: userResp }, images, categories] = await Promise.all([
-    supabase.auth.getUser(),
+  const [images, categories] = await Promise.all([
     getGalleryImages(),
     getCategoryList(),
   ])
-
-  let favorites: string[] = []
-  if (userResp?.user) {
-    const { data } = await supabase
-      .from('favorites')
-      .select('image_id')
-      .eq('user_id', userResp.user.id)
-    if (data) favorites = data.map((f) => f.image_id)
-  }
 
   // Format images for the frontend (with complete uploader attribution and community comments)
   const baseImages: GalleryImage[] = images.map(mapToGalleryImage)
 
   const formattedImages: GalleryImage[] = seededShuffleArray(baseImages, gallerySeed)
-
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
 
   const websiteJsonLd = {
     '@context': 'https://schema.org',
@@ -132,9 +115,6 @@ export default async function Page() {
         initialImages={formattedImages.slice(0, 24)} 
         totalCount={formattedImages.length}
         gallerySeed={gallerySeed}
-        initialFavorites={favorites}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
         initialCategories={categories || []}
         footerContent={
           <section

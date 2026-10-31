@@ -5,35 +5,23 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { isUserAdmin } from '@/lib/auth-admin'
+import { sanitizeRedirectUrl } from '@/lib/auth-redirect'
+import { checkRateLimit } from '@/lib/cache'
+import { getClientIp, getTrustedSiteOrigin } from '@/lib/auth-security'
 
 /**
  * Validates and sanitizes internal redirect URLs to prevent open redirect vulnerabilities.
  */
 export async function sanitizeRedirect(url?: string | null): Promise<string> {
-  if (!url) return '/'
-  const trimmed = url.trim()
-  if (!trimmed.startsWith('/') || trimmed.startsWith('//')) {
-    return '/'
-  }
-  return trimmed
+  return sanitizeRedirectUrl(url)
 }
 
 /**
- * Derives the canonical site origin for auth callbacks.
+ * Derives the canonical site origin for auth callbacks with Host Header validation.
  */
 async function getSiteOrigin(): Promise<string> {
-  if (process.env.NEXT_PUBLIC_SITE_URL) {
-    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
-  }
-  try {
-    const headerList = await headers()
-    const host = headerList.get('host')
-    const proto = headerList.get('x-forwarded-proto') || 'https'
-    if (host) {
-      return `${proto}://${host}`
-    }
-  } catch {}
-  return 'http://localhost:3000'
+  const headerList = await headers().catch(() => null)
+  return getTrustedSiteOrigin(headerList)
 }
 
 export type AuthActionResult = {
@@ -49,6 +37,21 @@ export type AuthActionResult = {
 export async function login(
   formDataOrObj: FormData | { email: string; password: string; redirectTo?: string }
 ): Promise<AuthActionResult> {
+  const headerList = await headers().catch(() => null)
+  const clientIp = headerList ? getClientIp(headerList) : 'unknown'
+
+  // Rate limit by IP (10 requests per minute)
+  const ipCheck = await checkRateLimit(`auth:login:ip:${clientIp}`, {
+    limit: 10,
+    windowSeconds: 60,
+  })
+  if (!ipCheck.success) {
+    return {
+      error: 'Too many login attempts. Please wait a minute before trying again.',
+      code: 'rate_limited',
+    }
+  }
+
   let email = ''
   let password = ''
   let rawRedirect: string | undefined
@@ -67,6 +70,18 @@ export async function login(
 
   if (!email || !password) {
     return { error: 'Please enter both email and password.' }
+  }
+
+  // Rate limit by targeted email account (10 attempts per minute to prevent distributed brute force)
+  const accountCheck = await checkRateLimit(`auth:login:acc:${email}`, {
+    limit: 10,
+    windowSeconds: 60,
+  })
+  if (!accountCheck.success) {
+    return {
+      error: 'Too many attempts for this account. Please wait a minute or reset your password.',
+      code: 'rate_limited',
+    }
   }
 
   const supabase = await createClient()
@@ -113,6 +128,21 @@ export async function signup(
     redirectTo?: string
   }
 ): Promise<AuthActionResult> {
+  const headerList = await headers().catch(() => null)
+  const clientIp = headerList ? getClientIp(headerList) : 'unknown'
+
+  // Rate limit registrations by IP (5 attempts per minute)
+  const ipCheck = await checkRateLimit(`auth:signup:ip:${clientIp}`, {
+    limit: 5,
+    windowSeconds: 60,
+  })
+  if (!ipCheck.success) {
+    return {
+      error: 'Too many registration attempts. Please wait a minute before trying again.',
+      code: 'rate_limited',
+    }
+  }
+
   let email = ''
   let password = ''
   let displayName = ''
@@ -137,9 +167,9 @@ export async function signup(
     return { error: 'Email and password are required.' }
   }
 
-  if (password.length < 6) {
+  if (password.length < 8) {
     return {
-      error: 'Password must be at least 6 characters long.',
+      error: 'Password must be at least 8 characters long.',
       code: 'weak_password',
     }
   }
@@ -172,7 +202,7 @@ export async function signup(
     }
     if (msg.includes('password should be at least')) {
       return {
-        error: 'Password must be at least 6 characters long.',
+        error: 'Password must be at least 8 characters long.',
         code: 'weak_password',
       }
     }
@@ -213,9 +243,29 @@ export async function resendConfirmationEmail(
   email: string,
   redirectTo?: string
 ): Promise<AuthActionResult> {
+  const headerList = await headers().catch(() => null)
+  const clientIp = headerList ? getClientIp(headerList) : 'unknown'
   const cleanEmail = email.trim().toLowerCase()
+
   if (!cleanEmail) {
     return { error: 'Email address is required.' }
+  }
+
+  // Rate limit resend attempts (5 per 5 minutes by IP, 3 per 5 minutes by email)
+  const ipCheck = await checkRateLimit(`auth:resend:ip:${clientIp}`, {
+    limit: 5,
+    windowSeconds: 300,
+  })
+  const emailCheck = await checkRateLimit(`auth:resend:email:${cleanEmail}`, {
+    limit: 3,
+    windowSeconds: 300,
+  })
+
+  if (!ipCheck.success || !emailCheck.success) {
+    return {
+      error: 'Too many verification email requests. Please check your inbox or wait a few minutes.',
+      code: 'rate_limited',
+    }
   }
 
   const origin = await getSiteOrigin()
@@ -242,6 +292,9 @@ export async function resendConfirmationEmail(
 export async function sendMagicLink(
   formDataOrObj: FormData | { email: string; redirectTo?: string }
 ): Promise<AuthActionResult> {
+  const headerList = await headers().catch(() => null)
+  const clientIp = headerList ? getClientIp(headerList) : 'unknown'
+
   let email = ''
   let rawRedirect: string | undefined
 
@@ -256,6 +309,23 @@ export async function sendMagicLink(
   email = email.trim().toLowerCase()
   if (!email) {
     return { error: 'Please enter your email address.' }
+  }
+
+  // Rate limit magic link requests (5 per 5 minutes by IP, 3 per 5 minutes by email)
+  const ipCheck = await checkRateLimit(`auth:magic:ip:${clientIp}`, {
+    limit: 5,
+    windowSeconds: 300,
+  })
+  const emailCheck = await checkRateLimit(`auth:magic:email:${email}`, {
+    limit: 3,
+    windowSeconds: 300,
+  })
+
+  if (!ipCheck.success || !emailCheck.success) {
+    return {
+      error: 'Too many magic link requests. Please wait a few minutes before trying again.',
+      code: 'rate_limited',
+    }
   }
 
   const origin = await getSiteOrigin()
@@ -289,6 +359,9 @@ export async function logout() {
 export async function resetPassword(
   formDataOrObj: FormData | { email: string; redirectTo?: string }
 ): Promise<AuthActionResult> {
+  const headerList = await headers().catch(() => null)
+  const clientIp = headerList ? getClientIp(headerList) : 'unknown'
+
   let email = ''
   let rawRedirect: string | undefined
 
@@ -305,9 +378,27 @@ export async function resetPassword(
     return { error: 'Email is required.' }
   }
 
+  // Rate limit password resets (5 per 5 minutes by IP, 3 per 5 minutes by email)
+  const ipCheck = await checkRateLimit(`auth:reset:ip:${clientIp}`, {
+    limit: 5,
+    windowSeconds: 300,
+  })
+  const emailCheck = await checkRateLimit(`auth:reset:email:${email}`, {
+    limit: 3,
+    windowSeconds: 300,
+  })
+
+  if (!ipCheck.success || !emailCheck.success) {
+    return {
+      error: 'Too many password reset requests. Please wait a few minutes before trying again.',
+      code: 'rate_limited',
+    }
+  }
+
   const origin = await getSiteOrigin()
-  const safeRedirect = await sanitizeRedirect(rawRedirect || '/')
-  const callbackUrl = `${origin}/auth/callback?next=${encodeURIComponent(safeRedirect)}`
+  // Explicitly direct recovery links to the password update flow
+  const recoveryNext = rawRedirect ? await sanitizeRedirect(rawRedirect) : '/login?mode=update_password'
+  const callbackUrl = `${origin}/auth/callback?next=${encodeURIComponent(recoveryNext)}`
 
   const supabase = await createClient()
 
@@ -320,6 +411,45 @@ export async function resetPassword(
   }
 
   return { success: true, email }
+}
+
+/**
+ * Updates user password during an authenticated recovery session or from profile settings.
+ */
+export async function updatePassword(
+  formDataOrObj: FormData | { password: string }
+): Promise<AuthActionResult> {
+  let password = ''
+  if (formDataOrObj instanceof FormData) {
+    password = (formDataOrObj.get('password') as string) || ''
+  } else {
+    password = formDataOrObj.password || ''
+  }
+
+  if (!password || password.length < 8) {
+    return {
+      error: 'Password must be at least 8 characters long.',
+      code: 'weak_password',
+    }
+  }
+
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    return {
+      error: 'Your password reset session has expired or is invalid. Please request a new reset link.',
+      code: 'session_expired',
+    }
+  }
+
+  const { error } = await supabase.auth.updateUser({ password })
+  if (error) {
+    return { error: error.message }
+  }
+
+  revalidatePath('/', 'layout')
+  return { success: true, redirectTo: '/' }
 }
 
 export async function updateDisplayName(formData: FormData): Promise<AuthActionResult> {

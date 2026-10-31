@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Sparkles, User } from 'lucide-react'
+import { Star, User } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
 import { VerifiedBadge } from '@/components/model-card'
 
@@ -40,7 +40,7 @@ export function CelebrityCard({
           className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] tracking-tight bg-black/90 md:bg-amber-500/20 md:backdrop-blur-md text-amber-300 border border-amber-500/40 font-semibold shadow-md"
           title="Celebrity Profile"
         >
-          <Sparkles className="size-3 text-amber-400" />
+          <Star className="size-3 text-amber-400" />
           <span>Celebrity</span>
         </div>
       </div>

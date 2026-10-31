@@ -1,7 +1,5 @@
 import { CreatorGrid } from '@/components/creator-grid'
-import { createClient } from '@/lib/supabase/server'
 import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { getCreatorsWithCounts, getCategoryList } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -38,21 +36,14 @@ export const metadata: Metadata = {
 export const revalidate = 3600
 
 export default async function CreatorDirectoryPage() {
-  const supabase = await createClient()
-
-  // Parallel fetch: user auth, categories for sidebar, and creators with counts
+  // Parallel fetch: categories for sidebar, and creators with counts
   const [
-    { data: userResp },
     categories,
     creators,
   ] = await Promise.all([
-    supabase.auth.getUser(),
     getCategoryList(),
     getCreatorsWithCounts(),
   ])
-
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
 
   const enrichedCreators = creators.map((c) => ({
     id: c.id,
@@ -101,9 +92,7 @@ export default async function CreatorDirectoryPage() {
     <>
       <JsonLd data={jsonLd} />
       <ExploreApp 
-        initialCategories={categories || []} 
-        isLoggedIn={!!user} 
-        isAdmin={isAdmin}
+        initialCategories={categories || []}
       >
         <main className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-6 sm:py-3.5 md:px-8 md:py-4">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Creators' }]} className="mb-2 sm:mb-2.5" />

@@ -41,9 +41,10 @@ CREATE POLICY "Users can delete their own images"
     ON public.images FOR DELETE
     USING (auth.uid() = creator_id);
 
--- Authenticated users can update their own profile name and bio (non-admin fields)
+-- Security Hardening: Never allow direct client UPDATE on public.profiles via RLS.
+-- Because PostgreSQL RLS applies row-wide, a blanket UPDATE policy allows any
+-- authenticated user to set `role = 'admin'` via the Supabase REST API.
+-- Profile edits (name, bio, avatar) must go through the trusted server action
+-- `updateUserProfile` which validates input and updates fields safely.
 DROP POLICY IF EXISTS "Users can update their own profile fields" ON public.profiles;
-CREATE POLICY "Users can update their own profile fields"
-    ON public.profiles FOR UPDATE
-    USING (auth.uid() = id)
-    WITH CHECK (auth.uid() = id);
+DROP POLICY IF EXISTS "Users can update their own profile" ON public.profiles;

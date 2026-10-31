@@ -1,6 +1,6 @@
 'use client'
 
-import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, Sparkles, ImagePlus, CheckCircle2, Grid3x3 } from 'lucide-react'
+import { Upload, Images, Tags, Layers, Plus, Trash2, Loader2, User, ImagePlus, CheckCircle2, Grid3x3 } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Toaster, toast } from 'sonner'
@@ -315,8 +315,8 @@ export function AdminCategories({
       <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
         <div className="max-w-7xl w-full mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-semibold tracking-tight">Categories</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Manage categories and their thumbnails.</p>
+          <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Category Taxonomy</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Curate genres, assign primary cover art, and optimize SEO metadata for public discovery.</p>
         </div>
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
@@ -553,7 +553,7 @@ export function AdminCategories({
           {/* List Section */}
           <section>
             <div className="rounded-3xl border border-border bg-card p-6">
-              <h2 className="font-semibold text-lg mb-4">All Categories</h2>
+              <h2 className="font-semibold text-lg mb-4 text-balance">Indexed Categories</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {categories.map(category => (

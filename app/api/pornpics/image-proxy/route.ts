@@ -46,9 +46,11 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Invalid URL' }, { status: 400 });
   }
 
-  // Security check: Only allow *.pornpics.com
-  if (!parsed.hostname.endsWith('pornpics.com')) {
-    return NextResponse.json({ error: 'Forbidden host' }, { status: 403 });
+  // Security check: Strictly allow *.pornpics.com or pornpics.com via HTTPS only
+  const hostname = parsed.hostname.toLowerCase();
+  const isAllowedHost = hostname === 'pornpics.com' || hostname.endsWith('.pornpics.com');
+  if (!isAllowedHost || parsed.protocol !== 'https:') {
+    return NextResponse.json({ error: 'Forbidden host: must target https://*.pornpics.com' }, { status: 403 });
   }
 
   const dispatcher = getProxyDispatcher();
@@ -64,7 +66,7 @@ export async function GET(request: Request) {
         'Referer': 'https://www.pornpics.com/',
         'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
       },
-      redirect: 'follow',
+      redirect: 'manual',
       signal: controller.signal,
     };
 
@@ -72,7 +74,26 @@ export async function GET(request: Request) {
       fetchOptions.dispatcher = dispatcher;
     }
 
-    const res = await fetch(imageUrl, fetchOptions);
+    let res = await fetch(imageUrl, fetchOptions);
+
+    // If redirected, strictly ensure the new target remains within *.pornpics.com over HTTPS
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get('location');
+      if (!location) {
+        clearTimeout(timeoutId);
+        return NextResponse.json({ error: 'Invalid upstream redirect' }, { status: 502 });
+      }
+
+      const redirectedUrl = new URL(location, imageUrl);
+      const redHostname = redirectedUrl.hostname.toLowerCase();
+      const isRedAllowed = redHostname === 'pornpics.com' || redHostname.endsWith('.pornpics.com');
+      if (!isRedAllowed || redirectedUrl.protocol !== 'https:') {
+        clearTimeout(timeoutId);
+        return NextResponse.json({ error: 'Redirected to forbidden host' }, { status: 403 });
+      }
+
+      res = await fetch(redirectedUrl.toString(), fetchOptions);
+    }
     clearTimeout(timeoutId);
 
     if (!res.ok) {

@@ -1,8 +1,6 @@
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { getCelebrityDetail, getGalleryImages, getCategoryList, getCelebritiesWithCounts, mapToGalleryImage } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
@@ -10,12 +8,17 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { FAQSection, type FAQItem } from '@/components/seo/faq-section'
 import { VerifiedBadge } from '@/components/model-card'
-import { Sparkles } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { parseDescription } from '@/lib/utils/parse-profile-description'
 import { ProfileAboutCard } from '@/components/profile-about-card'
 import { CelebritySimilarNav } from '@/components/celebrity-similar-nav'
 
 export const revalidate = 3600
+
+export async function generateStaticParams() {
+  const celebrities = await getCelebritiesWithCounts()
+  return celebrities.slice(0, 30).map((c: any) => ({ slug: c.slug }))
+}
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -92,16 +95,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CelebrityProfilePage({ params }: Props) {
   const { slug } = await params
-  const supabase = await createClient()
-
-  // Parallel fetches: user auth, categories, celebrity details, and all celebrities from cache
+  // Parallel fetches: categories, celebrity details, and all celebrities from cache
   const [
-    { data: userResp },
     categories,
     celebrity,
     allCelebrities,
   ] = await Promise.all([
-    supabase.auth.getUser(),
     getCategoryList(),
     getCelebrityDetail(slug),
     getCelebritiesWithCounts(),
@@ -109,26 +108,10 @@ export default async function CelebrityProfilePage({ params }: Props) {
 
   if (!celebrity) notFound()
 
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
   const { stats, text } = parseDescription(celebrity.description || '')
 
   // Load published images for this celebrity from cache
   const images = await getGalleryImages({ celebrityId: celebrity.id, celebritySlug: slug })
-
-  // Pre-load the user's existing favorites for this celebrity's images
-  let initialFavorites: string[] = []
-  if (user) {
-    const imageIds = images.map((img) => img.id)
-    if (imageIds.length > 0) {
-      const { data: favData } = await supabase
-        .from('favorites')
-        .select('image_id')
-        .eq('user_id', user.id)
-        .in('image_id', imageIds)
-      initialFavorites = (favData || []).map((f) => f.image_id)
-    }
-  }
 
   const formattedImages = images.map(mapToGalleryImage)
 
@@ -247,7 +230,7 @@ export default async function CelebrityProfilePage({ params }: Props) {
                 </h1>
                 <VerifiedBadge className="size-4 sm:size-5" />
                 <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 px-2 py-0.5 text-xs text-amber-300 border border-amber-500/30 font-medium">
-                  <Sparkles className="size-3 text-amber-400" />
+                  <Star className="size-3 text-amber-400" />
                   Celebrity
                 </span>
               </div>
@@ -355,10 +338,7 @@ export default async function CelebrityProfilePage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <ExploreApp
         initialImages={formattedImages}
-        initialFavorites={initialFavorites}
         initialCategories={categories || []}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
         headerContent={celebrityHeader}
         footerContent={celebrityFooter}
       />

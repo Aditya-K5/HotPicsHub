@@ -1,5 +1,5 @@
 import React from 'react'
-import { Sparkles, ExternalLink, Flame, PlayCircle } from 'lucide-react'
+import { BadgeCheck, ExternalLink, Flame, PlayCircle } from 'lucide-react'
 
 export interface SponsorCtaProps {
   label?: string
@@ -45,7 +45,7 @@ export function SponsorCta({
       >
         <div className="flex items-center justify-between mb-2.5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 border border-rose-500/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-300">
-            <Sparkles className="size-3 text-amber-300" /> 4K Sponsor
+            <BadgeCheck className="size-3 text-amber-300" /> 4K Sponsor
           </span>
           <span className="text-[11px] font-semibold text-muted-foreground group-hover:text-foreground transition-colors flex items-center gap-1">
             VIP Pass <ExternalLink className="size-3" />

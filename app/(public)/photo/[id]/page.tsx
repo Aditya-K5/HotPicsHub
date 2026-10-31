@@ -1,14 +1,12 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getImageDetail, getGalleryImages, getCategoryList } from '@/lib/data/public-gallery'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { PhotoOwnerEditButton } from '@/components/photo-owner-edit-button'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Footer } from '@/components/footer'
 import { CldImage } from '@/components/ui/cld-image'
 import { PinchZoomImage } from '@/components/pinch-zoom-image'
-import { createClient } from '@/lib/supabase/server'
 import {
   ChevronLeft,
   ChevronRight,
@@ -152,15 +150,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PhotoDetailPage({ params }: Props) {
   const { id } = await params
-  const supabase = await createClient()
-  const [{ data: userResp }, image, categories] = await Promise.all([
-    supabase.auth.getUser(),
+  const [image, categories] = await Promise.all([
     getImageDetail(id),
     getCategoryList(),
   ])
-  const currentUser = userResp?.user
-  const isAdmin = isUserAdmin(currentUser)
-  const isOwner = Boolean(currentUser && (currentUser.id === image?.creator_id || isAdmin))
 
   if (!image) notFound()
 
@@ -391,19 +384,18 @@ export default async function PhotoDetailPage({ params }: Props) {
                   Photo ID: <span className="font-mono text-foreground/80">{image.id.slice(0, 8)}</span>
                 </span>
                 <div className="flex items-center gap-2 flex-wrap">
-                  {isOwner && (
-                    <PhotoOwnerEditButton
-                      image={{
-                        id: image.id,
-                        title: image.title || '',
-                        image_url: image.image_url,
-                        category_id: image.category_id,
-                        category: image.category,
-                        tags: image.tags,
-                      }}
-                      categories={categories}
-                    />
-                  )}
+                  <PhotoOwnerEditButton
+                    image={{
+                      id: image.id,
+                      title: image.title || '',
+                      image_url: image.image_url,
+                      category_id: image.category_id,
+                      category: image.category,
+                      tags: image.tags,
+                    }}
+                    categories={categories}
+                    creatorId={image.creator_id}
+                  />
                   <PhotoShareButton
                     photoId={image.id}
                     imageUrl={image.image_url}
@@ -449,7 +441,6 @@ export default async function PhotoDetailPage({ params }: Props) {
               {/* Photo Comments Section */}
               <CommentsPanel
                 imageId={image.id}
-                isLoggedIn={!!currentUser}
                 className="w-full mt-6 rounded-2xl border border-border/80 overflow-hidden shadow-md"
               />
             </div>

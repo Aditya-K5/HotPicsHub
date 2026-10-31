@@ -1,5 +1,16 @@
 {
   "other": [
+    ".agents/skills/hallmark/agents/openai.yaml",
+    ".agents/skills/hallmark/scripts/fixtures/tailwind-fail/Hero.tsx",
+    ".agents/skills/hallmark/scripts/fixtures/tailwind-pass/Hero.tsx",
+    ".agents/skills/hallmark/scripts/imagegen.mjs",
+    ".agents/skills/hallmark/scripts/install-hook.mjs",
+    ".agents/skills/hallmark/scripts/install.mjs",
+    ".agents/skills/hallmark/scripts/lint-hook.mjs",
+    ".agents/skills/hallmark/scripts/picture.mjs",
+    ".agents/skills/hallmark/scripts/refcheck.mjs",
+    ".agents/skills/hallmark/scripts/sloplint.mjs",
+    ".agents/skills/hallmark/scripts/theme.mjs",
     ".github/workflows/sync-pornhub-ranks.yml",
     ".tokencap/constitution/api-contracts.yaml",
     ".tokencap/constitution/constitution.yaml",
@@ -53,7 +64,6 @@
     "app/(public)/terms/page.tsx",
     "app/(public)/upload/page.tsx",
     "app/(public)/user/[id]/page.tsx",
-    "app/(public)/videos/page.tsx",
     "app/admin/accounts/page.tsx",
     "app/admin/bulk-upload/page.tsx",
     "app/admin/categories/page.tsx",
@@ -104,7 +114,6 @@
     "components/image-skeleton.tsx",
     "components/image-viewer-modal.tsx",
     "components/legal/legal-page-shell.tsx",
-    "components/matrix-coming-soon.tsx",
     "components/photo-engagement-bar.tsx",
     "components/photo-owner-edit-button.tsx",
     "components/photo-share-button.tsx",
@@ -132,7 +141,9 @@
     "app/api/auth/register/route.ts",
     "app/auth/callback/route.ts",
     "components/auth-form.tsx",
-    "lib/auth-admin.ts"
+    "lib/auth-admin.ts",
+    "lib/auth-redirect.ts",
+    "lib/auth-security.ts"
   ],
   "api": [
     "app/api/admin/celebrities/[id]/route.ts",
@@ -174,6 +185,7 @@
     "lib/actions/comment-actions.ts",
     "lib/actions/profile-actions.ts",
     "lib/hooks/use-image-reactions.ts",
+    "lib/reputation.ts",
     "test/admin-invalidation-wiring.test.ts",
     "test/env.ts",
     "test/cache-invalidation.test.ts",
@@ -182,11 +194,13 @@
     "test/cache-store.test.ts",
     "test/fake-redis.ts",
     "test/comment-actions.test.ts",
+    "test/leaderboard.test.ts",
     "test/likes-dislikes-views.test.ts",
     "test/profile-activity.test.ts",
     "test/rate-limit-and-counters.test.ts",
     "test/react-query.test.ts",
     "test/redis-failure-observability.test.ts",
+    "test/reputation-ranking.test.ts",
     "test/search-ranking.test.ts"
   ],
   "cache (logger)": [
@@ -211,11 +225,46 @@
     "lib/queries/models.ts",
     "lib/queries/recommendations.ts"
   ],
+  "security audit (validate-coverage-ledger)": [
+    ".agents/skills/security-audit/validate-coverage-ledger.cjs",
+    ".agents/skills/security-audit/validate-coverage-ledger.test.cjs",
+    ".agents/skills/security-audit/validate-findings.cjs",
+    ".agents/skills/security-audit/validate-findings.test.cjs"
+  ],
+  "database": [
+    ".tokencap/constitution/schema-invariants.yaml",
+    "components/add-model-modal.tsx",
+    "components/model-card.tsx",
+    "components/model-form.tsx",
+    "components/model-gallery.tsx",
+    "components/model-grid.tsx",
+    "components/model-management.tsx",
+    "components/model-selector.tsx",
+    "components/model-similar-nav.tsx",
+    "lib/actions/model-actions.ts",
+    "scripts/test-tools/recommendation-sql-test.mjs"
+  ],
+  "dashboard": [
+    "components/admin-upload-chart.tsx"
+  ],
+  "components (explore-app)": [
+    "components/explore-app.tsx",
+    "lib/utils.ts",
+    "test/gallery-sort-randomization.test.ts"
+  ],
   "components (offline-provider)": [
     "components/offline-banner.tsx",
     "components/providers/offline-provider.tsx",
     "components/offline-sync-indicator.tsx",
     "components/ui/button.tsx"
+  ],
+  "ui (cld-image)": [
+    "components/ui/cld-image.tsx",
+    "test/lcp-image-optimization.test.ts"
+  ],
+  "actions (auth-actions)": [
+    "lib/actions/auth-actions.ts",
+    "test/auth-flow.test.ts"
   ],
   "utilities": [
     "lib/actions/image-actions.ts",
@@ -247,6 +296,12 @@
     "lib/supabase/server.ts",
     "lib/supabase/unwrap.ts"
   ],
+  "config": [
+    "lib/constants/admin-templates.ts",
+    "next-env.d.ts",
+    "next.config.mjs",
+    "postcss.config.mjs"
+  ],
   "offline (db)": [
     "lib/offline/actions.ts",
     "lib/offline/db.ts",
@@ -254,61 +309,19 @@
     "lib/offline/cache-store.ts",
     "lib/offline/sync-engine.ts"
   ],
-  "test (reputation)": [
-    "lib/reputation.ts",
-    "test/leaderboard.test.ts",
-    "test/reputation-ranking.test.ts"
-  ],
   "services (iafd-service)": [
     "lib/services/iafd-service.ts",
     "lib/utils/parse-profile-description.ts",
     "scripts/sync-iafd-data.ts",
     "test/iafd-parsing.test.ts"
   ],
-  "database": [
-    ".tokencap/constitution/schema-invariants.yaml",
-    "components/add-model-modal.tsx",
-    "components/model-card.tsx",
-    "components/model-form.tsx",
-    "components/model-gallery.tsx",
-    "components/model-grid.tsx",
-    "components/model-management.tsx",
-    "components/model-selector.tsx",
-    "components/model-similar-nav.tsx",
-    "lib/actions/model-actions.ts",
-    "scripts/test-tools/recommendation-sql-test.mjs"
-  ],
-  "dashboard": [
-    "components/admin-upload-chart.tsx"
-  ],
-  "components (explore-app)": [
-    "components/explore-app.tsx",
-    "lib/utils.ts",
-    "test/gallery-sort-randomization.test.ts"
-  ],
-  "ui (cld-image)": [
-    "components/ui/cld-image.tsx",
-    "test/lcp-image-optimization.test.ts"
-  ],
-  "actions (auth-actions)": [
-    "lib/actions/auth-actions.ts",
-    "test/auth-flow.test.ts"
-  ],
-  "config": [
-    "lib/constants/admin-templates.ts",
-    "next-env.d.ts",
-    "next.config.mjs",
-    "postcss.config.mjs"
-  ],
-  "recommendation (guest-profile)": [
-    "lib/recommendation/guest-profile.ts",
-    "test/guest-viewer-modal.test.ts"
-  ],
-  "services (pornhub-rank-sync)": [
-    "lib/services/pornhub-rank-sync.ts",
-    "scripts/sync-pornhub-ranks.ts"
+  "services": [
+    ".agents/skills/hallmark/scripts/capture.mjs",
+    ".agents/skills/hallmark/scripts/sloplint-render.mjs",
+    "scripts/generate-favicons.mjs"
   ],
   "testing": [
+    ".agents/skills/hallmark/scripts/theme.test.mjs",
     "scratch/test-curl-exec.ts",
     "scratch/test-sequence.ts",
     "scripts/test-all-scrolling.ts",
@@ -321,7 +334,12 @@
     "scripts/test-tools/search-logic-test.mjs",
     "scripts/test-tools/verify-fix.cjs"
   ],
-  "services": [
-    "scripts/generate-favicons.mjs"
+  "recommendation (guest-profile)": [
+    "lib/recommendation/guest-profile.ts",
+    "test/guest-viewer-modal.test.ts"
+  ],
+  "services (pornhub-rank-sync)": [
+    "lib/services/pornhub-rank-sync.ts",
+    "scripts/sync-pornhub-ranks.ts"
   ]
 }

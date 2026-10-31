@@ -1,8 +1,6 @@
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { FAQSection, type FAQItem } from '@/components/seo/faq-section'
@@ -12,10 +10,16 @@ import {
   getCategoryList,
   getGalleryImages,
   mapToGalleryImage,
+  getCategoriesWithCounts,
 } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 
 export const revalidate = 3600
+
+export async function generateStaticParams() {
+  const categories = await getCategoriesWithCounts()
+  return categories.slice(0, 30).map((c: any) => ({ slug: c.slug }))
+}
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -69,40 +73,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params
-  const supabase = await createClient()
-
-  // Parallel: user auth + category detail + sidebar categories
+  // Parallel: category detail + sidebar categories
   const [
-    { data: userResp },
     category,
     allCategoriesData,
   ] = await Promise.all([
-    supabase.auth.getUser(),
     getCategoryBySlug(slug),
     getCategoryList(),
   ])
 
   if (!category) notFound()
 
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
-
   // Fetch published images for this category from cache
   const images = await getGalleryImages({ categoryId: category.id, categorySlug: slug })
-
-  // Pre-load favorites for the logged-in user
-  let initialFavorites: string[] = []
-  if (user) {
-    const imageIds = images.map((img) => img.id)
-    if (imageIds.length > 0) {
-      const { data: favData } = await supabase
-        .from('favorites')
-        .select('image_id')
-        .eq('user_id', user.id)
-        .in('image_id', imageIds)
-      initialFavorites = (favData || []).map((f) => f.image_id)
-    }
-  }
 
   const formattedImages = images.map(mapToGalleryImage)
 
@@ -282,10 +265,7 @@ export default async function CategoryPage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <ExploreApp
         initialImages={formattedImages}
-        initialFavorites={initialFavorites}
         initialCategories={allCategoriesData || []}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
         headerContent={categoryHeader}
         footerContent={categoryFooter}
         compactHeader

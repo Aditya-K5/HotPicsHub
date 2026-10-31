@@ -1,6 +1,6 @@
 'use client'
 
-import { Upload, Images, Tags, Layers, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Sparkles, Video, Grid3x3, Search, ArrowUpDown, Filter, ExternalLink, ShieldCheck, ShieldAlert, LayoutGrid, Grid2X2, Square } from 'lucide-react'
+import { Upload, Images, Tags, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Video, Grid3x3, Search, ArrowUpDown, Filter, ExternalLink, ShieldCheck, ShieldAlert, Grid2X2, Square } from 'lucide-react'
 import { useState, useEffect, useMemo } from 'react'
 import { Toaster, toast } from 'sonner'
 import {
@@ -118,25 +118,17 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   const [filterStatus, setFilterStatus] = useState<'all' | 'published' | 'taken_down'>('all')
   const [filterSpecificUploaderId, setFilterSpecificUploaderId] = useState<string | null>(null)
 
-  // View mode & grid density state
-  const [viewMode, setViewMode] = useState<'cards' | 'grid'>('cards')
+  // Grid density state
   const [gridDensity, setGridDensity] = useState<'compact' | 'normal' | 'large'>('normal')
 
   useEffect(() => {
     try {
-      const savedView = localStorage.getItem('hph_admin_images_view')
-      if (savedView === 'cards' || savedView === 'grid') setViewMode(savedView)
       const savedDensity = localStorage.getItem('hph_admin_images_grid_density')
-      if (savedDensity === 'compact' || savedDensity === 'normal' || savedDensity === 'large') setGridDensity(savedDensity)
+      if (savedDensity === 'compact' || savedDensity === 'normal' || savedDensity === 'large') {
+        setGridDensity(savedDensity)
+      }
     } catch {}
   }, [])
-
-  const handleViewModeChange = (mode: 'cards' | 'grid') => {
-    setViewMode(mode)
-    try {
-      localStorage.setItem('hph_admin_images_view', mode)
-    } catch {}
-  }
 
   const handleGridDensityChange = (density: 'compact' | 'normal' | 'large') => {
     setGridDensity(density)
@@ -443,9 +435,9 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
         <div className="max-w-7xl w-full mx-auto">
         <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight">Image library & moderation</h1>
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Image Library &amp; Content Moderation</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Review and moderate community uploads, take down offending content, or restore images.
+              Review published media, manage DMCA takedowns, inspect uploader attribution, and restore assets.
             </p>
           </div>
           <a
@@ -639,81 +631,52 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
               </button>
             )}
 
-            {/* View Mode & Grid Density Switcher */}
-            <div className="flex items-center gap-1.5 sm:ml-auto">
-              {/* Cards vs Grid View Mode */}
+            {/* Grid Density Switcher */}
+            <div className="flex items-center gap-2 sm:ml-auto">
+              <span className="text-xs text-muted-foreground hidden md:inline">Grid:</span>
               <div className="flex items-center bg-muted/60 p-1 rounded-xl border border-border/60">
                 <button
                   type="button"
-                  onClick={() => handleViewModeChange('cards')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-medium transition-all ${
-                    viewMode === 'cards'
-                      ? 'bg-background text-foreground shadow-sm'
+                  onClick={() => handleGridDensityChange('large')}
+                  className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
+                    gridDensity === 'large'
+                      ? 'bg-pink-600 text-white shadow-sm'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
-                  title="Detailed Cards View"
+                  title="Large Grid (3-4 cols)"
                 >
-                  <Layers className="size-3.5" />
-                  Cards
+                  <Square className="size-3.5" />
+                  <span className="hidden sm:inline">Large</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleViewModeChange('grid')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-medium transition-all ${
-                    viewMode === 'grid'
-                      ? 'bg-background text-foreground shadow-sm'
+                  onClick={() => handleGridDensityChange('normal')}
+                  className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
+                    gridDensity === 'normal'
+                      ? 'bg-pink-600 text-white shadow-sm'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
-                  title="Compact Grid View"
+                  title="Normal Grid (4-5 cols)"
                 >
-                  <LayoutGrid className="size-3.5" />
-                  Grid
+                  <Grid2X2 className="size-3.5" />
+                  <span className="hidden sm:inline">Normal</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleGridDensityChange('compact')}
+                  className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
+                    gridDensity === 'compact'
+                      ? 'bg-pink-600 text-white shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                  title="Compact Grid (5-7 cols)"
+                >
+                  <Grid3x3 className="size-3.5" />
+                  <span className="hidden sm:inline">Compact</span>
                 </button>
               </div>
 
-              {/* Grid Density (when in grid view) */}
-              {viewMode === 'grid' && (
-                <div className="flex items-center bg-muted/60 p-1 rounded-xl border border-border/60">
-                  <button
-                    type="button"
-                    onClick={() => handleGridDensityChange('large')}
-                    className={`p-1.5 rounded-lg transition-all ${
-                      gridDensity === 'large'
-                        ? 'bg-pink-600 text-white shadow-sm'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                    title="Large Grid (3-4 cols)"
-                  >
-                    <Square className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleGridDensityChange('normal')}
-                    className={`p-1.5 rounded-lg transition-all ${
-                      gridDensity === 'normal'
-                        ? 'bg-pink-600 text-white shadow-sm'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                    title="Normal Grid (4-5 cols)"
-                  >
-                    <Grid2X2 className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleGridDensityChange('compact')}
-                    className={`p-1.5 rounded-lg transition-all ${
-                      gridDensity === 'compact'
-                        ? 'bg-pink-600 text-white shadow-sm'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                    title="Compact Grid (5-7 cols)"
-                  >
-                    <Grid3x3 className="size-3.5" />
-                  </button>
-                </div>
-              )}
-
-              <span className="text-xs text-muted-foreground ml-2 hidden sm:inline">
+              <span className="text-xs text-muted-foreground ml-1.5 hidden sm:inline">
                 {filteredImages.length} of {images.length}
               </span>
             </div>
@@ -721,283 +684,138 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
         </div>
 
         {/* ================= VIEW: GRID VIEW ================= */}
-        {viewMode === 'grid' ? (
-          <div
-            className={
-              gridDensity === 'large'
-                ? 'grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
-                : gridDensity === 'compact'
-                  ? 'grid gap-2.5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7'
-                  : 'grid gap-3.5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
-            }
-          >
-            {filteredImages.map((image) => (
+        <div
+          className={
+            gridDensity === 'large'
+              ? 'grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
+              : gridDensity === 'compact'
+                ? 'grid gap-2.5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7'
+                : 'grid gap-3.5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
+          }
+        >
+          {filteredImages.map((image) => (
+            <div
+              key={image.id}
+              className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl hover:border-pink-500/50 transition-all flex flex-col justify-between"
+            >
+              {/* Media Container */}
               <div
-                key={image.id}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl hover:border-pink-500/50 transition-all flex flex-col justify-between"
+                className="aspect-[3/4] bg-muted relative overflow-hidden cursor-pointer"
+                onClick={() => openEdit(image)}
               >
-                {/* Media Container */}
-                <div
-                  className="aspect-[3/4] bg-muted relative overflow-hidden cursor-pointer"
-                  onClick={() => openEdit(image)}
-                >
-                  <CldImage
-                    src={image.image_url}
-                    alt={displayTitle(image)}
-                    fill
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
+                <CldImage
+                  src={image.image_url}
+                  alt={displayTitle(image)}
+                  fill
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
 
-                  {/* Gradient Overlay for contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-60 group-hover:opacity-90 transition-opacity" />
+                {/* Gradient Overlay for contrast */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-60 group-hover:opacity-90 transition-opacity" />
 
-                  {/* Top Badges */}
-                  <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between pointer-events-none">
-                    <div className="flex items-center gap-1">
-                      <EntitySyncBadge entityId={image.id} />
-                      {image.alt_text && (
-                        <span className="rounded bg-black/75 px-1 py-0.5 text-[9px] font-semibold text-white tracking-wider uppercase border border-white/20">
-                          ALT
-                        </span>
-                      )}
-                    </div>
-                    {image.is_published ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 backdrop-blur-sm px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm border border-emerald-400/40">
-                        <span className="size-1 rounded-full bg-white animate-pulse" /> LIVE
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-rose-600/90 backdrop-blur-sm px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm border border-rose-400/40">
-                        <span className="size-1 rounded-full bg-white" /> TAKEN DOWN
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Bottom Text Label */}
-                  <div className="absolute bottom-2 left-2 right-2 z-10 pointer-events-none">
-                    <p className="text-xs font-semibold text-white truncate drop-shadow-md">
-                      {displayTitle(image)}
-                    </p>
-                    {(image.model?.name || image.creator?.name || image.celebrity?.name) && (
-                      <p className="text-[10px] text-pink-300 font-medium truncate drop-shadow-sm">
-                        {image.model?.name || image.creator?.name || image.celebrity?.name}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Quick Action Footer */}
-                <div className="p-2 border-t border-border/60 bg-muted/30 flex items-center justify-between gap-1">
+                {/* Top Badges */}
+                <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between pointer-events-none">
                   <div className="flex items-center gap-1">
-                    {image.is_published ? (
-                      <button
-                        type="button"
-                        disabled={loading[image.id]}
-                        onClick={() => handleTakeDown(image)}
-                        className="p-1.5 rounded-lg border border-amber-500/30 text-amber-500 hover:bg-amber-500/10 text-xs transition disabled:opacity-50"
-                        title="Take down image"
-                      >
-                        {loading[image.id] ? <Loader2 className="size-3 animate-spin" /> : <EyeOff className="size-3" />}
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled={loading[image.id]}
-                        onClick={() => handleRestore(image)}
-                        className="p-1.5 rounded-lg border border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/10 text-xs transition disabled:opacity-50"
-                        title="Restore image to live"
-                      >
-                        {loading[image.id] ? <Loader2 className="size-3 animate-spin" /> : <Eye className="size-3" />}
-                      </button>
-                    )}
-                    <a
-                      href={`/photo/${image.id}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition text-xs"
-                      title="View on site"
-                    >
-                      <ExternalLink className="size-3" />
-                    </a>
-                  </div>
-
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      disabled={loading[image.id]}
-                      onClick={() => openEdit(image)}
-                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition text-xs disabled:opacity-50"
-                      title="Edit metadata"
-                    >
-                      <Pencil className="size-3" />
-                    </button>
-                    <button
-                      type="button"
-                      disabled={loading[image.id]}
-                      onClick={() => handleDelete(image)}
-                      className="p-1.5 rounded-lg text-destructive hover:bg-destructive/10 transition text-xs disabled:opacity-50"
-                      title="Permanently delete image"
-                    >
-                      {loading[image.id] ? <Loader2 className="size-3 animate-spin" /> : <Trash2 className="size-3" />}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-            {filteredImages.length === 0 && (
-              <div className="col-span-full py-12 text-center text-muted-foreground">
-                {hasActiveFilters ? (
-                  <>
-                    No images match your filters.{' '}
-                    <button type="button" onClick={resetFilters} className="underline">
-                      Clear filters
-                    </button>
-                    .
-                  </>
-                ) : (
-                  <>
-                    No images found. <a href="/admin/upload" className="underline">Upload one now</a>.
-                  </>
-                )}
-              </div>
-            )}
-          </div>
-        ) : (
-          /* ================= VIEW: CARDS VIEW ================= */
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredImages.map(image => (
-            <div key={image.id} className="overflow-hidden rounded-xl border border-border bg-card flex flex-col justify-between">
-              <div>
-                <div className="aspect-square bg-muted relative">
-                  <CldImage src={image.image_url} alt={displayTitle(image)} fill className="h-full w-full object-cover" />
-                  
-                  {/* Top badges */}
-                  <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between pointer-events-none">
-                    <div className="flex items-center gap-1.5">
-                      <EntitySyncBadge entityId={image.id} />
-                      {image.alt_text && (
-                        <span className="rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-white tracking-wider uppercase border border-white/20">
-                          ALT
-                        </span>
-                      )}
-                    </div>
-                    {image.is_published ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 backdrop-blur-sm px-2 py-0.5 text-[10px] font-bold text-white shadow-sm border border-emerald-400/40">
-                        <span className="size-1.5 rounded-full bg-white animate-pulse" /> LIVE
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-rose-600/90 backdrop-blur-sm px-2 py-0.5 text-[10px] font-bold text-white shadow-sm border border-rose-400/40">
-                        <span className="size-1.5 rounded-full bg-white" /> TAKEN DOWN
+                    <EntitySyncBadge entityId={image.id} />
+                    {image.alt_text && (
+                      <span className="rounded bg-black/75 px-1 py-0.5 text-[9px] font-semibold text-white tracking-wider uppercase border border-white/20">
+                        ALT
                       </span>
                     )}
                   </div>
+                  {image.is_published ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 backdrop-blur-sm px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm border border-emerald-400/40">
+                      <span className="size-1 rounded-full bg-white animate-pulse" /> LIVE
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-600/90 backdrop-blur-sm px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm border border-rose-400/40">
+                      <span className="size-1 rounded-full bg-white" /> TAKEN DOWN
+                    </span>
+                  )}
                 </div>
 
-                <div className="p-4">
-                  <h3 className="font-semibold truncate">{displayTitle(image)}</h3>
-                  {image.alt_text && (
-                    <p className="mt-1 text-xs text-muted-foreground truncate" title={image.alt_text}>
-                      <span className="text-primary font-medium">Alt:</span> {image.alt_text}
+                {/* Bottom Text Label */}
+                <div className="absolute bottom-2 left-2 right-2 z-10 pointer-events-none">
+                  <p className="text-xs font-semibold text-white truncate drop-shadow-md">
+                    {displayTitle(image)}
+                  </p>
+                  {(image.model?.name || image.creator?.name || image.celebrity?.name) && (
+                    <p className="text-[10px] text-pink-300 font-medium truncate drop-shadow-sm">
+                      {image.model?.name || image.creator?.name || image.celebrity?.name}
                     </p>
                   )}
                   {image.category && (
-                    <p className="mt-1 text-xs text-muted-foreground truncate">Category: {image.category.name}</p>
-                  )}
-                  {image.model && (
-                    <p className="mt-0.5 text-xs text-muted-foreground truncate">Pornstar: {image.model.name}</p>
-                  )}
-                  {image.celebrity && (
-                    <p className="mt-0.5 text-xs text-muted-foreground truncate">Celebrity: {image.celebrity.name}</p>
-                  )}
-                  {image.creator && (
-                    <p className="mt-0.5 text-xs text-muted-foreground truncate">Creator: {image.creator.name}</p>
-                  )}
-
-                  {/* Uploader identification pill */}
-                  {image.uploader && image.uploader.role !== 'admin' ? (
-                    <div className="mt-3 flex items-center justify-between rounded-lg bg-blue-500/10 px-2.5 py-1.5 border border-blue-500/20 text-xs">
-                      <div className="flex items-center gap-1.5 truncate">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400">User:</span>
-                        <a
-                          href={`/user/${image.uploader.id}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="truncate font-semibold text-foreground hover:text-blue-400 hover:underline flex items-center gap-1"
-                          title={`View ${image.uploader.name || image.uploader.email}'s public profile`}
-                        >
-                          {image.uploader.name || image.uploader.email.split('@')[0]}
-                          <ExternalLink className="size-3 shrink-0 text-muted-foreground" />
-                        </a>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setFilterSpecificUploaderId(image.uploader?.id || null)}
-                        className="shrink-0 text-[10px] text-blue-400 hover:text-blue-300 underline ml-2 cursor-pointer"
-                        title="Filter images uploaded by this user"
-                      >
-                        All from user
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="mt-3 flex items-center justify-between rounded-lg bg-muted/60 px-2.5 py-1 text-xs text-muted-foreground">
-                      <span className="text-[11px]">Staff / Direct Upload</span>
-                      <span className="text-[10px] uppercase font-bold text-purple-400">Admin</span>
-                    </div>
+                    <p className="text-[9px] text-white/70 truncate drop-shadow-sm">
+                      {image.category.name}
+                    </p>
                   )}
                 </div>
               </div>
 
-              {/* Moderation Controls Footer */}
-              <div className="p-4 pt-0">
-                <div className="flex items-center justify-between border-t border-border pt-3">
-                  <div className="flex items-center gap-1.5">
-                    {image.is_published ? (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={loading[image.id]}
-                        onClick={() => handleTakeDown(image)}
-                        className="h-8 gap-1.5 border-amber-500/30 text-amber-500 hover:bg-amber-500/10 hover:text-amber-400 text-xs font-semibold px-2.5"
-                        title="Take down this image immediately from public gallery"
-                      >
-                        {loading[image.id] ? <Loader2 className="size-3.5 animate-spin" /> : <EyeOff className="size-3.5" />}
-                        Take Down
-                      </Button>
-                    ) : (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={loading[image.id]}
-                        onClick={() => handleRestore(image)}
-                        className="h-8 gap-1.5 border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/10 hover:text-emerald-400 text-xs font-semibold px-2.5"
-                        title="Restore this image to live public gallery"
-                      >
-                        {loading[image.id] ? <Loader2 className="size-3.5 animate-spin" /> : <Eye className="size-3.5" />}
-                        Restore
-                      </Button>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
+              {/* Quick Action Footer */}
+              <div className="p-2 border-t border-border/60 bg-muted/30 flex items-center justify-between gap-1">
+                <div className="flex items-center gap-1">
+                  {image.is_published ? (
                     <button
+                      type="button"
                       disabled={loading[image.id]}
-                      onClick={() => openEdit(image)}
-                      aria-label={`Edit ${displayTitle(image)}`}
-                      className="grid size-8 place-items-center rounded-lg bg-muted text-foreground transition hover:bg-accent disabled:opacity-50"
-                      title="Edit metadata"
+                      onClick={() => handleTakeDown(image)}
+                      className="p-1.5 rounded-lg border border-amber-500/30 text-amber-500 hover:bg-amber-500/10 text-xs transition disabled:opacity-50"
+                      title="Take down image"
                     >
-                      <Pencil className="size-3.5" />
+                      {loading[image.id] ? <Loader2 className="size-3 animate-spin" /> : <EyeOff className="size-3" />}
                     </button>
-
+                  ) : (
                     <button
+                      type="button"
                       disabled={loading[image.id]}
-                      onClick={() => handleDelete(image)}
-                      aria-label={`Delete ${displayTitle(image)}`}
-                      className="grid size-8 place-items-center rounded-lg bg-destructive/10 text-destructive transition hover:bg-destructive/20 disabled:opacity-50"
-                      title="Permanently delete image"
+                      onClick={() => handleRestore(image)}
+                      className="p-1.5 rounded-lg border border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/10 text-xs transition disabled:opacity-50"
+                      title="Restore image to live"
                     >
-                      {loading[image.id] ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}
+                      {loading[image.id] ? <Loader2 className="size-3 animate-spin" /> : <Eye className="size-3" />}
                     </button>
-                  </div>
+                  )}
+                  <a
+                    href={`/photo/${image.id}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition text-xs"
+                    title="View on site"
+                  >
+                    <ExternalLink className="size-3" />
+                  </a>
+                </div>
+
+                <div className="flex items-center gap-1">
+                  {image.uploader && image.uploader.role !== 'admin' && (
+                    <button
+                      type="button"
+                      onClick={() => setFilterSpecificUploaderId(image.uploader?.id || null)}
+                      className="p-1.5 rounded-lg text-blue-400 hover:bg-blue-500/10 transition text-xs"
+                      title={`Filter all images by ${image.uploader.name || image.uploader.email}`}
+                    >
+                      <User className="size-3" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    disabled={loading[image.id]}
+                    onClick={() => openEdit(image)}
+                    className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition text-xs disabled:opacity-50"
+                    title="Edit metadata"
+                  >
+                    <Pencil className="size-3" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={loading[image.id]}
+                    onClick={() => handleDelete(image)}
+                    className="p-1.5 rounded-lg text-destructive hover:bg-destructive/10 transition text-xs disabled:opacity-50"
+                    title="Permanently delete image"
+                  >
+                    {loading[image.id] ? <Loader2 className="size-3 animate-spin" /> : <Trash2 className="size-3" />}
+                  </button>
                 </div>
               </div>
             </div>
@@ -1020,7 +838,6 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
             </div>
           )}
         </div>
-        )}
         </div>
       </main>
 

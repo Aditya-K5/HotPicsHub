@@ -1,8 +1,6 @@
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ExploreApp } from '@/components/explore-app'
-import { isUserAdmin } from '@/lib/auth-admin'
 import { getModelDetail, getGalleryImages, getCategoryList, getModelsWithCounts, mapToGalleryImage } from '@/lib/data/public-gallery'
 import type { Metadata } from 'next'
 import { CldImage } from '@/components/ui/cld-image'
@@ -13,9 +11,13 @@ import { VerifiedBadge } from '@/components/model-card'
 import { ModelSimilarNav } from '@/components/model-similar-nav'
 import { parseDescription } from '@/lib/utils/parse-profile-description'
 import { ProfileAboutCard } from '@/components/profile-about-card'
-import { SponsorCta } from '@/components/sponsor-cta'
 
 export const revalidate = 3600
+
+export async function generateStaticParams() {
+  const models = await getModelsWithCounts()
+  return models.slice(0, 30).map((m: any) => ({ slug: m.slug }))
+}
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -133,16 +135,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ModelPage({ params }: Props) {
   const { slug } = await params
-  const supabase = await createClient()
-
-  // Parallel fetches: user auth, categories, model details, and top models list from cache
+  // Parallel fetches: categories, model details, and top models list from cache
   const [
-    { data: userResp },
     categories,
     model,
     allModels,
   ] = await Promise.all([
-    supabase.auth.getUser(),
     getCategoryList(),
     getModelDetail(slug),
     getModelsWithCounts(),
@@ -150,26 +148,10 @@ export default async function ModelPage({ params }: Props) {
 
   if (!model) notFound()
 
-  const user = userResp?.user
-  const isAdmin = isUserAdmin(user)
   const { stats, text } = parseDescription(model.description || '')
 
   // Load published images for this model from cache
   const images = await getGalleryImages({ modelId: model.id, modelSlug: slug })
-
-  // Pre-load the user's existing favorites for this model's images
-  let initialFavorites: string[] = []
-  if (user) {
-    const imageIds = images.map((img) => img.id)
-    if (imageIds.length > 0) {
-      const { data: favData } = await supabase
-        .from('favorites')
-        .select('image_id')
-        .eq('user_id', user.id)
-        .in('image_id', imageIds)
-      initialFavorites = (favData || []).map((f) => f.image_id)
-    }
-  }
 
   const formattedImages = images.map(mapToGalleryImage)
 
@@ -309,14 +291,6 @@ export default async function ModelPage({ params }: Props) {
                   </>
                 )}
               </div>
-              <div className="mt-1.5 sm:mt-2">
-                <SponsorCta
-                  label={`Watch ${model.name} in 4K`}
-                  source={`model_hdr_${slug}`}
-                  targetSite="vip4k"
-                  variant="compact"
-                />
-              </div>
             </div>
           </div>
 
@@ -387,15 +361,6 @@ export default async function ModelPage({ params }: Props) {
 
   const modelFooter = (
     <div className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
-      {/* 4K Model Sponsor Banner */}
-      <SponsorCta
-        label={`Unlock Full 4K Sets & Videos of ${model.name}`}
-        sublabel={`Watch uninterrupted 4K scenes and full uncensored galleries featuring ${model.name}.`}
-        source={`model_ftr_${slug}`}
-        targetSite="vip4k"
-        variant="banner"
-      />
-
       {/* 150-300 word Long-Tail Model SEO Section */}
       <section className="rounded-xl sm:rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 md:p-6">
         <h2 className="text-base sm:text-lg font-bold tracking-tight text-foreground md:text-xl mb-2.5 sm:mb-3">
@@ -438,10 +403,7 @@ export default async function ModelPage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <ExploreApp
         initialImages={formattedImages}
-        initialFavorites={initialFavorites}
         initialCategories={categories || []}
-        isLoggedIn={!!user}
-        isAdmin={isAdmin}
         headerContent={modelHeader}
         footerContent={modelFooter}
       />

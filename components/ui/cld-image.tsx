@@ -27,6 +27,7 @@ export function CldImage({
         width={width}
         height={height}
         loading={priority ? "eager" : loading || "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         decoding={decoding}
         referrerPolicy="no-referrer"
         className={className}

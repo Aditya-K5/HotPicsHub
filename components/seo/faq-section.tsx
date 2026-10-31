@@ -43,7 +43,9 @@ export function FAQSection({
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+        }}
       />
       <div className="flex items-center gap-2 text-foreground">
         <HelpCircle className="size-4 sm:size-5 text-muted-foreground" />

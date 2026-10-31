@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { offlineDeleteCreator } from '@/lib/offline/actions'
 import { cacheCreators, getCachedCreators } from '@/lib/offline/cache-store'
 import { EntitySyncBadge } from '@/components/offline-sync-indicator'
-import { Plus, Pencil, Trash2, Loader2, Search, Video, ExternalLink, User, Sparkles } from 'lucide-react'
+import { Plus, Pencil, Trash2, Loader2, Search, Video, ExternalLink, User } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { Upload, Images, Tags, Layers, Grid3x3 } from 'lucide-react'
 import { CreatorForm, type CreatorFormData } from '@/components/creator-form'
@@ -115,9 +115,9 @@ export function CreatorManagement({ initialCreators = [] }: { initialCreators: C
           <div className="max-w-7xl w-full mx-auto">
           <div className="mb-8 flex items-center justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight">Creators</h1>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Create and manage creators for your image gallery.
+              <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Content Creators</h1>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Independent models, studio channels, and verified platform uploader accounts.
               </p>
             </div>
             <button

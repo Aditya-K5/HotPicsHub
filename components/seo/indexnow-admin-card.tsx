@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Globe, CheckCircle2, AlertCircle, Loader2, Send, ExternalLink, ShieldCheck } from 'lucide-react'
+import { Globe, CheckCircle2, AlertCircle, Loader2, Send, ExternalLink, ShieldCheck, Info } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 interface SubmissionResult {
@@ -55,15 +55,15 @@ export function IndexNowAdminCard() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-semibold text-foreground">IndexNow Instant Indexing</h3>
+              <h3 className="font-semibold text-foreground text-balance">IndexNow Search Protocol</h3>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-400 border border-emerald-500/20">
                 <ShieldCheck className="size-3" /> Active
               </span>
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Direct protocol notifying <span className="text-foreground/90 font-medium">Bing</span>,{' '}
+              Instant URL broadcast pinging <span className="text-foreground/90 font-medium">Bing</span>,{' '}
               <span className="text-foreground/90 font-medium">Yandex</span>, and{' '}
-              <span className="text-foreground/90 font-medium">Seznam</span> whenever URLs are updated or created.
+              <span className="text-foreground/90 font-medium">Seznam</span> immediately upon content publishing.
             </p>
           </div>
         </div>
@@ -71,11 +71,11 @@ export function IndexNowAdminCard() {
         <Button
           onClick={handleSyncAll}
           disabled={loading}
-          className="shrink-0 gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-md transition"
+          className="shrink-0 gap-2 bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none shadow-sm transition-colors"
         >
           {loading ? (
             <>
-              <Loader2 className="size-4 animate-spin" /> Submitting URLs...
+              <Loader2 className="size-4 animate-spin motion-reduce:animate-none" /> Submitting URLs…
             </>
           ) : (
             <>
@@ -88,7 +88,7 @@ export function IndexNowAdminCard() {
       <div className="mt-4 grid gap-3 sm:grid-cols-2 text-xs border-t border-border/60 pt-4">
         <div className="flex items-center justify-between rounded-lg bg-muted/40 p-2.5">
           <span className="text-muted-foreground">API Key</span>
-          <span className="font-mono text-foreground/80">3e25a933...0ff6f2</span>
+          <span className="font-mono text-foreground/80">3e25a933…0ff6f2</span>
         </div>
         <div className="flex items-center justify-between rounded-lg bg-muted/40 p-2.5">
           <span className="text-muted-foreground">Verification File</span>
@@ -98,7 +98,7 @@ export function IndexNowAdminCard() {
             rel="noopener noreferrer"
             className="flex items-center gap-1 text-cyan-400 hover:underline"
           >
-            /3e25a933...txt <ExternalLink className="size-3" />
+            /3e25a933…txt <ExternalLink className="size-3" />
           </a>
         </div>
       </div>
@@ -129,8 +129,9 @@ export function IndexNowAdminCard() {
                 </p>
               )}
               {result.status === 403 && (
-                <p className="text-muted-foreground mt-1 text-[11px]">
-                  💡 Once the latest build is deployed to Vercel production, search engines will automatically read the verification file and complete domain activation.
+                <p className="text-muted-foreground mt-1 text-[11px] flex items-center gap-1.5">
+                  <Info className="size-3.5 text-cyan-400 shrink-0" />
+                  <span>Once the latest build is deployed to Vercel production, search engines will automatically read the verification file and complete domain activation.</span>
                 </p>
               )}
             </div>

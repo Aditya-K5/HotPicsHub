@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect } from 'react'
 import { offlineDeleteModel } from '@/lib/offline/actions'
 import { cacheModels, getCachedModels } from '@/lib/offline/cache-store'
 import { EntitySyncBadge } from '@/components/offline-sync-indicator'
-import { Plus, Pencil, Trash2, User, Loader2, Search, Sparkles, RefreshCw, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react'
+import { Plus, Pencil, Trash2, User, Loader2, Search, Database, RefreshCw, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import { Upload, Images, Tags, Layers } from 'lucide-react'
 import { ModelForm, type ModelFormData } from '@/components/model-form'
@@ -272,9 +272,9 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
           <div className="max-w-7xl w-full mx-auto">
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight">Pornstars</h1>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Create and manage pornstars for your image gallery.
+              <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Pornstar Directory</h1>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Verified performer profiles, photo collections, aliases, and external database references.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -287,7 +287,7 @@ export function ModelManagement({ initialModels = [] }: { initialModels: Model[]
                 {isIafdSyncing ? (
                   <Loader2 className="size-4 animate-spin text-purple-400" />
                 ) : (
-                  <Sparkles className="size-4 text-purple-400" />
+                  <Database className="size-4 text-purple-400" />
                 )}
                 {isIafdSyncing ? 'Syncing IAFD...' : 'Sync IAFD (All)'}
               </button>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Search, X, ChevronDown, Plus, Sparkles, Loader2 } from 'lucide-react'
+import { Search, X, ChevronDown, Plus, Star, Loader2 } from 'lucide-react'
 import { AddCelebrityModal } from '@/components/add-celebrity-modal'
 
 export type CelebrityOption = {
@@ -119,14 +119,14 @@ export function CelebritySelector({
                 />
               ) : (
                 <span className="grid size-6 place-items-center rounded-full bg-muted shrink-0">
-                  <Sparkles className="size-3.5 text-muted-foreground" />
+                  <Star className="size-3.5 text-muted-foreground" />
                 </span>
               )}
               <span className="flex-1 text-left font-medium truncate">{value.name}</span>
             </>
           ) : (
             <>
-              <Sparkles className="size-4 shrink-0 text-muted-foreground" />
+              <Star className="size-4 shrink-0 text-muted-foreground" />
               <span className="flex-1 text-left text-muted-foreground truncate">{placeholder}</span>
             </>
           )}
@@ -195,7 +195,7 @@ export function CelebritySelector({
                       />
                     ) : (
                       <span className="grid size-8 place-items-center rounded-full bg-muted shrink-0">
-                        <Sparkles className="size-4 text-muted-foreground" />
+                        <Star className="size-4 text-muted-foreground" />
                       </span>
                     )}
                     <span className="truncate">{celebrity.name}</span>

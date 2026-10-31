@@ -122,43 +122,6 @@ export default function RootLayout({
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="alternate" type="application/rss+xml" title="HotPicsHub RSS Feed" href="/feed.xml" />
-        <script
-          id="strip-extension-attributes"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                if (typeof window === 'undefined') return;
-                try {
-                  var origSetAttr = Element.prototype.setAttribute;
-                  Element.prototype.setAttribute = function(name, value) {
-                    if (name === 'bis_skin_checked' || name === 'bis_register' || name === 'cz-shortcut-listen') {
-                      return;
-                    }
-                    return origSetAttr.apply(this, arguments);
-                  };
-                } catch (e) {}
-
-                try {
-                  var observer = new MutationObserver(function(mutations) {
-                    for (var i = 0; i < mutations.length; i++) {
-                      var m = mutations[i];
-                      if (m.type === 'attributes' && m.attributeName) {
-                        if (m.attributeName === 'bis_skin_checked' || m.attributeName === 'bis_register' || m.attributeName === 'cz-shortcut-listen') {
-                          m.target.removeAttribute(m.attributeName);
-                        }
-                      }
-                    }
-                  });
-                  observer.observe(document.documentElement, {
-                    subtree: true,
-                    attributes: true,
-                    attributeFilter: ['bis_skin_checked', 'bis_register', 'cz-shortcut-listen']
-                  });
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
       </head>
       <body className={`antialiased ${bankGothicFallback.variable}`} suppressHydrationWarning>
         <QueryProvider>

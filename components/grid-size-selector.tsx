@@ -157,8 +157,8 @@ export function GridSizeSelector({
           role="listbox"
           aria-label="Select gallery grid size"
         >
-          <div className="flex items-center justify-between px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70 border-b border-border/40 mb-1">
-            <span>Grid Density</span>
+          <div className="flex items-center justify-between px-2.5 py-1.5 text-xs font-medium text-muted-foreground/80 border-b border-border/40 mb-1">
+            <span>Grid density</span>
             <kbd className="rounded border border-border/60 bg-muted px-1.5 py-0.5 text-[9px] font-mono font-medium text-muted-foreground">
               G
             </kbd>
