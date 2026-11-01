@@ -587,7 +587,7 @@ function validate(files) {
       if (!['restrained', 'committed', 'full-palette', 'drenched'].includes(e.posture)) problems.push(`posture ${e.posture}`);
       if (e.keywords.length < 8) problems.push(`only ${e.keywords.length} keywords`);
       if (/[\u2014\u2013]/.test(src)) problems.push('contains an em or en dash');
-      if (Buffer.byteLength(src) > 8000) problems.push(`${Buffer.byteLength(src)} bytes, over 8,000`);
+      const byteLen = Buffer.byteLength(src.replace(/\r\n/g, "\n")); if (byteLen > 8000) problems.push(`${byteLen} bytes, over 8,000`);
       for (const sec of ['Tokens', 'Type', 'Surfaces', 'Range', 'Controls', 'Motion', 'Voice', 'Do-nots', 'Build hint']) if (!new RegExp(`^## ${sec}\\b`, 'm').test(src)) problems.push(`missing the ${sec} section`);
       if (!/^photo:/m.test(src)) problems.push('no photo: line in the header (natural, warm, muted, mono, duotone <dark> <light> or tint <token>, imagery.md § 5)');
       else { const t = treatmentOf(/^photo:\s*(.*)$/m.exec(src)[1], tokensOf(src, f)); if (t.bad.length) problems.push(`photo: ${t.bad.join('; ')}`); }
