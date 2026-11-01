@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
-import { Home, Grid3x3, User, Star, Video, X, Menu, Shield, LogIn, UserPlus, Trophy, MessageSquare } from 'lucide-react'
+import { Home, Grid3x3, User, Star, Video, X, Menu, Shield, LogIn, UserPlus, Trophy, MessageSquare, Bookmark } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -69,7 +69,7 @@ function NavItem({
     </>
   )
 
-  const className = `group relative flex items-center rounded-xl h-11 text-[15px] font-medium transition-colors duration-150 overflow-hidden w-full px-3.5 select-none ${
+  const className = `group relative flex items-center rounded-xl h-11 text-[15px] font-medium transition-colors duration-150 overflow-hidden w-full px-3.5 select-none touch-manipulation ${
     active
       ? 'bg-muted text-foreground font-semibold'
       : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
@@ -253,6 +253,15 @@ export function Sidebar({
           isCollapsed={effectiveCollapsed}
           onClick={(e) => handleItemNav('/leaderboard', e)}
         />
+
+        <NavItem
+          href="/favorites"
+          icon={Bookmark}
+          label="Favorites"
+          active={currentPath === '/favorites'}
+          isCollapsed={effectiveCollapsed}
+          onClick={(e) => handleItemNav('/favorites', e)}
+        />
       </div>
     </aside>
   )
@@ -285,9 +294,13 @@ export function MobileSidebarDrawer({
 
   const currentPath = activePath || pathname
 
-  // Close on route change
+  // Only close on route change when pathname actually changes (not on initial mount)
+  const prevPathRef = useRef(pathname)
   useEffect(() => {
-    onClose()
+    if (prevPathRef.current !== pathname) {
+      prevPathRef.current = pathname
+      onClose()
+    }
   }, [pathname, onClose])
 
   // Close on Escape key
@@ -305,7 +318,9 @@ export function MobileSidebarDrawer({
     if (!open) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = prev }
+    return () => {
+      document.body.style.overflow = prev
+    }
   }, [open])
 
   const handleMobileNav = (href: string, e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -338,29 +353,30 @@ export function MobileSidebarDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 md:hidden"
+      className="fixed inset-0 z-[70] md:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Navigation menu"
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/75 md:bg-black/50 md:backdrop-blur-sm"
+        className="absolute inset-0 bg-black/75 md:bg-black/50 md:backdrop-blur-sm cursor-pointer touch-manipulation"
         onClick={onClose}
         aria-hidden="true"
+        style={{ animation: 'fadeIn 200ms ease-out' }}
       />
 
       {/* Drawer */}
       <div
         ref={drawerRef}
-        className="absolute left-0 top-0 bottom-0 w-72 bg-[#181818] border-r border-white/10 shadow-2xl flex flex-col"
+        className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#181818] border-r border-white/10 shadow-2xl flex flex-col z-10 overscroll-contain"
         style={{ animation: 'slideInLeft 200ms ease-out' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-border/60 px-4 py-4">
+        <div className="flex items-center justify-between border-b border-border/60 px-4 py-4 shrink-0">
           <Link
             href="/"
-            className="flex items-center text-base font-semibold tracking-tight uppercase whitespace-nowrap select-none"
+            className="flex items-center text-base font-semibold tracking-tight uppercase whitespace-nowrap select-none touch-manipulation"
             style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
             onClick={(e) => handleMobileNav('/', e)}
           >
@@ -372,15 +388,15 @@ export function MobileSidebarDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition"
+            className="grid size-10 min-h-[44px] min-w-[44px] place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition touch-manipulation cursor-pointer active:scale-95"
             aria-label="Close navigation menu"
           >
-            <X className="size-4" />
+            <X className="size-5" />
           </button>
         </div>
 
         {/* Nav */}
-        <nav className="flex flex-col gap-1 overflow-y-auto p-4">
+        <nav className="flex flex-col gap-1 overflow-y-auto overscroll-contain p-4 pb-16 touch-pan-y">
           <NavItem
             href="/"
             icon={Home}
@@ -429,6 +445,14 @@ export function MobileSidebarDrawer({
             onClick={(e) => handleMobileNav('/leaderboard', e)}
           />
 
+          <NavItem
+            href="/favorites"
+            icon={Bookmark}
+            label="Favorites"
+            active={currentPath === '/favorites'}
+            onClick={(e) => handleMobileNav('/favorites', e)}
+          />
+
           {isLoggedIn && (
             <NavItem
               href="/profile"
@@ -452,7 +476,7 @@ export function MobileSidebarDrawer({
                     key={cat.id}
                     href={catHref}
                     onClick={(e) => handleMobileNav(catHref, e)}
-                    className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
+                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors touch-manipulation ${
                       currentPath === `/categories/${cat.slug}`
                         ? 'bg-muted text-foreground'
                         : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
@@ -485,7 +509,7 @@ export function MobileSidebarDrawer({
                 window.dispatchEvent(new CustomEvent('open-feedback'))
               }
             }}
-            className="flex items-center rounded-xl py-3 px-4 text-[15px] font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors duration-200"
+            className="flex items-center rounded-xl py-3 px-4 text-[15px] font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors duration-200 touch-manipulation cursor-pointer"
           >
             <MessageSquare className="size-[18px] shrink-0" />
             <span className="ml-3.5">Feedback &amp; Suggestions</span>
@@ -518,6 +542,10 @@ export function MobileSidebarDrawer({
           from { transform: translateX(-100%); }
           to { transform: translateX(0); }
         }
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
       `}</style>
     </div>
   )
@@ -538,9 +566,9 @@ export function HamburgerButton({
       type="button"
       onClick={onClick}
       aria-label="Open navigation menu"
-      className={`grid size-9 place-items-center rounded-full border border-border text-muted-foreground transition hover:bg-muted hover:text-foreground md:hidden ${className ?? ''}`}
+      className={`grid size-10 min-h-[44px] min-w-[44px] place-items-center rounded-full border border-border text-muted-foreground transition hover:bg-muted hover:text-foreground active:scale-95 md:hidden touch-manipulation cursor-pointer ${className ?? ''}`}
     >
-      <Menu className="size-4" />
+      <Menu className="size-5" />
     </button>
   )
 }

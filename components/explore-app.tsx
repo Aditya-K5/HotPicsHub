@@ -400,6 +400,9 @@ export function ExploreApp({
 
 
   const [mobileSidebar, setMobileSidebar] = useState(false)
+  const handleCloseMobileDrawer = useCallback(() => {
+    setMobileSidebar(false)
+  }, [])
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [kbdHint, setKbdHint] = useState('⌘K')
 
@@ -1281,7 +1284,7 @@ export function ExploreApp({
         isAdmin={isAdmin}
         activePath={pathname}
         open={mobileSidebar}
-        onClose={() => setMobileSidebar(false)}
+        onClose={handleCloseMobileDrawer}
         isFavoritesActive={showFavorites}
         onFavoritesClick={() => setShowFavorites(!showFavorites)}
       />
@@ -1500,7 +1503,7 @@ export function ExploreApp({
                 setSearchOpen(true)
               }}
               aria-label="Search"
-              className="grid size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground md:hidden"
+              className="grid size-10 min-h-[44px] min-w-[44px] place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground active:scale-95 md:hidden touch-manipulation cursor-pointer"
             >
               <Search className="size-5" />
             </button>
@@ -1537,7 +1540,7 @@ export function ExploreApp({
                 </Link>
                 <Link
                   href="/login"
-                  className="grid size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground md:hidden"
+                  className="grid size-10 min-h-[44px] min-w-[44px] place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground active:scale-95 md:hidden touch-manipulation cursor-pointer"
                   aria-label="Log in"
                 >
                   <User className="size-5" />
