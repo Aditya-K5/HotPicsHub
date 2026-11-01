@@ -1295,7 +1295,7 @@ export function ExploreApp({
       <header className="sticky top-0 z-40 border-b border-border bg-background md:bg-background/95 md:backdrop-blur-xl">
         <div className="relative flex h-14 w-full items-center justify-between px-4 md:justify-start md:gap-6 md:px-6">
           {/* Hamburger for mobile sidebar */}
-          <div className={`flex shrink-0 items-center mr-1.5 md:mr-0 ${mobileSearchOpen ? 'hidden md:hidden' : ''}`}>
+          <div className={`flex shrink-0 items-center mr-2.5 sm:mr-3 ${mobileSearchOpen ? 'hidden md:hidden' : ''}`}>
             <HamburgerButton
               onClick={() => setMobileSidebar(true)}
             />

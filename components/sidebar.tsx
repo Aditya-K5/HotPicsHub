@@ -71,13 +71,11 @@ function NavItem({
     </>
   )
 
-  const sizeClasses = customClassName || 'h-11 px-3.5 rounded-xl'
-
-  const className = `group relative flex items-center text-[15px] font-medium transition-colors duration-150 overflow-hidden w-full select-none touch-manipulation ${sizeClasses} ${
+  const className = `group relative flex items-center rounded-xl h-11 text-[15px] font-medium transition-colors duration-150 overflow-hidden w-full px-3.5 select-none touch-manipulation ${
     active
       ? 'bg-muted text-foreground font-semibold'
       : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-  }`
+  } ${customClassName ?? ''}`
 
   if (isExternal) {
     return (
@@ -373,11 +371,11 @@ export function MobileSidebarDrawer({
       {/* Drawer */}
       <div
         ref={drawerRef}
-        className="absolute left-0 top-0 bottom-0 w-[290px] max-w-[85vw] bg-[#181818] border-r border-white/10 shadow-2xl flex flex-col z-10 overscroll-contain"
+        className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#181818] border-r border-white/10 shadow-2xl flex flex-col z-10 overscroll-contain"
         style={{ animation: 'slideInLeft 200ms ease-out' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-border/60 px-5 py-4 shrink-0">
+        <div className="flex items-center justify-between border-b border-border/60 px-4 py-4 shrink-0">
           <Link
             href="/"
             className="flex items-center text-base font-semibold tracking-tight uppercase whitespace-nowrap select-none touch-manipulation"
@@ -399,15 +397,15 @@ export function MobileSidebarDrawer({
           </button>
         </div>
 
-        {/* Nav with comfortable spacing between buttons */}
-        <nav className="flex flex-col gap-2 overflow-y-auto overscroll-contain p-4 pb-20 touch-pan-y">
+        {/* Nav */}
+        <nav className="flex flex-col gap-1.5 overflow-y-auto overscroll-contain p-4 pb-16 touch-pan-y">
           <NavItem
             href="/"
             icon={Home}
             label="Home"
             active={currentPath === '/'}
+            className="my-0.5"
             onClick={(e) => handleMobileNav('/', e)}
-            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -415,8 +413,8 @@ export function MobileSidebarDrawer({
             icon={Grid3x3}
             label="Categories"
             active={currentPath?.startsWith('/categories') ?? false}
+            className="my-0.5"
             onClick={(e) => handleMobileNav('/categories', e)}
-            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -424,8 +422,8 @@ export function MobileSidebarDrawer({
             icon={User}
             label="Pornstars"
             active={currentPath?.startsWith('/pornstar') || currentPath?.startsWith('/models') || false}
+            className="my-0.5"
             onClick={(e) => handleMobileNav('/pornstar', e)}
-            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -433,8 +431,8 @@ export function MobileSidebarDrawer({
             icon={Star}
             label="Celebrities"
             active={currentPath?.startsWith('/celebrity') || currentPath?.startsWith('/celebrities') || false}
+            className="my-0.5"
             onClick={(e) => handleMobileNav('/celebrity', e)}
-            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -442,8 +440,8 @@ export function MobileSidebarDrawer({
             icon={Video}
             label="Creators"
             active={currentPath?.startsWith('/creator') || currentPath?.startsWith('/creators') || false}
+            className="my-0.5"
             onClick={(e) => handleMobileNav('/creator', e)}
-            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -451,8 +449,8 @@ export function MobileSidebarDrawer({
             icon={Trophy}
             label="Leaderboard"
             active={currentPath === '/leaderboard'}
+            className="my-0.5"
             onClick={(e) => handleMobileNav('/leaderboard', e)}
-            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -460,8 +458,8 @@ export function MobileSidebarDrawer({
             icon={Bookmark}
             label="Favorites"
             active={currentPath === '/favorites'}
+            className="my-0.5"
             onClick={(e) => handleMobileNav('/favorites', e)}
-            className="h-12 px-4 rounded-xl"
           />
 
           {isLoggedIn && (
@@ -470,88 +468,82 @@ export function MobileSidebarDrawer({
               icon={User}
               label="My Profile"
               active={currentPath === '/profile'}
+              className="my-0.5"
               onClick={(e) => handleMobileNav('/profile', e)}
-              className="h-12 px-4 rounded-xl"
             />
           )}
 
           {/* Category links for crawler and mobile discovery */}
           {categories.length > 0 && (
-            <div className="mt-4 flex flex-col gap-2 border-t border-border/60 pt-4">
-              <span className="px-4 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80">
+            <div className="mt-2.5 flex flex-col gap-1 border-t border-border/60 pt-3">
+              <span className="px-4 text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
                 Browse Categories
               </span>
-              <div className="flex flex-col gap-1.5">
-                {categories.map((cat) => {
-                  const catHref = `/categories/${cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')}`
-                  return (
-                    <Link
-                      key={cat.id}
-                      href={catHref}
-                      onClick={(e) => handleMobileNav(catHref, e)}
-                      className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors touch-manipulation flex items-center min-h-[44px] ${
-                        currentPath === `/categories/${cat.slug}`
-                          ? 'bg-muted text-foreground font-semibold'
-                          : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                      }`}
-                    >
-                      {cat.name}
-                    </Link>
-                  )
-                })}
-              </div>
+              {categories.map((cat) => {
+                const catHref = `/categories/${cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')}`
+                return (
+                  <Link
+                    key={cat.id}
+                    href={catHref}
+                    onClick={(e) => handleMobileNav(catHref, e)}
+                    className={`px-4 py-2.5 my-0.5 rounded-xl text-sm font-medium transition-colors touch-manipulation ${
+                      currentPath === `/categories/${cat.slug}`
+                        ? 'bg-muted text-foreground'
+                        : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                    }`}
+                  >
+                    {cat.name}
+                  </Link>
+                )
+              })}
             </div>
           )}
 
           {/* Admin dashboard (mobile) */}
           {isLoggedIn && isAdmin && (
-            <div className="mt-4 border-t border-border/60 pt-3">
-              <NavItem
-                href="/admin"
-                icon={Shield}
-                label="Admin Dashboard"
-                active={currentPath?.startsWith('/admin')}
-                onClick={(e) => handleMobileNav('/admin', e)}
-                className="h-12 px-4 rounded-xl"
-              />
-            </div>
+            <NavItem
+              href="/admin"
+              icon={Shield}
+              label="Admin Dashboard"
+              active={currentPath?.startsWith('/admin')}
+              className="my-0.5"
+              onClick={(e) => handleMobileNav('/admin', e)}
+            />
           )}
 
           {/* Feedback & Suggestions item in mobile drawer */}
-          <div className="mt-3 pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                onClose()
-                if (typeof window !== 'undefined') {
-                  window.dispatchEvent(new CustomEvent('open-feedback'))
-                }
-              }}
-              className="flex items-center w-full rounded-xl h-12 px-4 text-[15px] font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors duration-200 touch-manipulation cursor-pointer"
-            >
-              <MessageSquare className="size-5 shrink-0" />
-              <span className="ml-3.5">Feedback &amp; Suggestions</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onClose()
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('open-feedback'))
+              }
+            }}
+            className="flex items-center rounded-xl py-3 px-4 my-1 text-[15px] font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors duration-200 touch-manipulation cursor-pointer"
+          >
+            <MessageSquare className="size-[18px] shrink-0" />
+            <span className="ml-3.5">Feedback &amp; Suggestions</span>
+          </button>
 
           {/* Auth links (mobile) */}
           {!isLoggedIn && (
-            <div className="mt-4 flex flex-col gap-2.5 border-t border-border/60 pt-4">
+            <div className="mt-3 flex flex-col gap-2 border-t border-border/60 pt-4">
               <NavItem
                 href="/login"
                 icon={LogIn}
                 label="Log in"
                 active={currentPath === '/login'}
+                className="my-0.5"
                 onClick={(e) => handleMobileNav('/login', e)}
-                className="h-12 px-4 rounded-xl"
               />
               <NavItem
                 href="/register"
                 icon={UserPlus}
                 label="Register"
                 active={currentPath === '/register'}
+                className="my-0.5"
                 onClick={(e) => handleMobileNav('/register', e)}
-                className="h-12 px-4 rounded-xl"
               />
             </div>
           )}
