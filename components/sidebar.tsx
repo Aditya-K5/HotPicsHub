@@ -33,6 +33,7 @@ function NavItem({
   badge,
   badgeClassName,
   external,
+  className: customClassName,
 }: {
   href: string
   icon: React.ElementType
@@ -43,6 +44,7 @@ function NavItem({
   badge?: string
   badgeClassName?: string
   external?: boolean
+  className?: string
 }) {
   const isExternal = external || href.startsWith('http')
   const content = (
@@ -69,7 +71,9 @@ function NavItem({
     </>
   )
 
-  const className = `group relative flex items-center rounded-xl h-11 text-[15px] font-medium transition-colors duration-150 overflow-hidden w-full px-3.5 select-none touch-manipulation ${
+  const sizeClasses = customClassName || 'h-11 px-3.5 rounded-xl'
+
+  const className = `group relative flex items-center text-[15px] font-medium transition-colors duration-150 overflow-hidden w-full select-none touch-manipulation ${sizeClasses} ${
     active
       ? 'bg-muted text-foreground font-semibold'
       : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
@@ -369,11 +373,11 @@ export function MobileSidebarDrawer({
       {/* Drawer */}
       <div
         ref={drawerRef}
-        className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#181818] border-r border-white/10 shadow-2xl flex flex-col z-10 overscroll-contain"
+        className="absolute left-0 top-0 bottom-0 w-[290px] max-w-[85vw] bg-[#181818] border-r border-white/10 shadow-2xl flex flex-col z-10 overscroll-contain"
         style={{ animation: 'slideInLeft 200ms ease-out' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-border/60 px-4 py-4 shrink-0">
+        <div className="flex items-center justify-between border-b border-border/60 px-5 py-4 shrink-0">
           <Link
             href="/"
             className="flex items-center text-base font-semibold tracking-tight uppercase whitespace-nowrap select-none touch-manipulation"
@@ -395,14 +399,15 @@ export function MobileSidebarDrawer({
           </button>
         </div>
 
-        {/* Nav */}
-        <nav className="flex flex-col gap-1 overflow-y-auto overscroll-contain p-4 pb-16 touch-pan-y">
+        {/* Nav with comfortable spacing between buttons */}
+        <nav className="flex flex-col gap-2 overflow-y-auto overscroll-contain p-4 pb-20 touch-pan-y">
           <NavItem
             href="/"
             icon={Home}
             label="Home"
             active={currentPath === '/'}
             onClick={(e) => handleMobileNav('/', e)}
+            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -411,6 +416,7 @@ export function MobileSidebarDrawer({
             label="Categories"
             active={currentPath?.startsWith('/categories') ?? false}
             onClick={(e) => handleMobileNav('/categories', e)}
+            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -419,6 +425,7 @@ export function MobileSidebarDrawer({
             label="Pornstars"
             active={currentPath?.startsWith('/pornstar') || currentPath?.startsWith('/models') || false}
             onClick={(e) => handleMobileNav('/pornstar', e)}
+            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -427,6 +434,7 @@ export function MobileSidebarDrawer({
             label="Celebrities"
             active={currentPath?.startsWith('/celebrity') || currentPath?.startsWith('/celebrities') || false}
             onClick={(e) => handleMobileNav('/celebrity', e)}
+            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -435,6 +443,7 @@ export function MobileSidebarDrawer({
             label="Creators"
             active={currentPath?.startsWith('/creator') || currentPath?.startsWith('/creators') || false}
             onClick={(e) => handleMobileNav('/creator', e)}
+            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -443,6 +452,7 @@ export function MobileSidebarDrawer({
             label="Leaderboard"
             active={currentPath === '/leaderboard'}
             onClick={(e) => handleMobileNav('/leaderboard', e)}
+            className="h-12 px-4 rounded-xl"
           />
 
           <NavItem
@@ -451,6 +461,7 @@ export function MobileSidebarDrawer({
             label="Favorites"
             active={currentPath === '/favorites'}
             onClick={(e) => handleMobileNav('/favorites', e)}
+            className="h-12 px-4 rounded-xl"
           />
 
           {isLoggedIn && (
@@ -460,70 +471,79 @@ export function MobileSidebarDrawer({
               label="My Profile"
               active={currentPath === '/profile'}
               onClick={(e) => handleMobileNav('/profile', e)}
+              className="h-12 px-4 rounded-xl"
             />
           )}
 
           {/* Category links for crawler and mobile discovery */}
           {categories.length > 0 && (
-            <div className="mt-2 flex flex-col gap-1 border-t border-border/60 pt-3">
-              <span className="px-4 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            <div className="mt-4 flex flex-col gap-2 border-t border-border/60 pt-4">
+              <span className="px-4 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80">
                 Browse Categories
               </span>
-              {categories.map((cat) => {
-                const catHref = `/categories/${cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')}`
-                return (
-                  <Link
-                    key={cat.id}
-                    href={catHref}
-                    onClick={(e) => handleMobileNav(catHref, e)}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors touch-manipulation ${
-                      currentPath === `/categories/${cat.slug}`
-                        ? 'bg-muted text-foreground'
-                        : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                    }`}
-                  >
-                    {cat.name}
-                  </Link>
-                )
-              })}
+              <div className="flex flex-col gap-1.5">
+                {categories.map((cat) => {
+                  const catHref = `/categories/${cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-')}`
+                  return (
+                    <Link
+                      key={cat.id}
+                      href={catHref}
+                      onClick={(e) => handleMobileNav(catHref, e)}
+                      className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors touch-manipulation flex items-center min-h-[44px] ${
+                        currentPath === `/categories/${cat.slug}`
+                          ? 'bg-muted text-foreground font-semibold'
+                          : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                      }`}
+                    >
+                      {cat.name}
+                    </Link>
+                  )
+                })}
+              </div>
             </div>
           )}
 
           {/* Admin dashboard (mobile) */}
           {isLoggedIn && isAdmin && (
-            <NavItem
-              href="/admin"
-              icon={Shield}
-              label="Admin Dashboard"
-              active={currentPath?.startsWith('/admin')}
-              onClick={(e) => handleMobileNav('/admin', e)}
-            />
+            <div className="mt-4 border-t border-border/60 pt-3">
+              <NavItem
+                href="/admin"
+                icon={Shield}
+                label="Admin Dashboard"
+                active={currentPath?.startsWith('/admin')}
+                onClick={(e) => handleMobileNav('/admin', e)}
+                className="h-12 px-4 rounded-xl"
+              />
+            </div>
           )}
 
           {/* Feedback & Suggestions item in mobile drawer */}
-          <button
-            type="button"
-            onClick={() => {
-              onClose()
-              if (typeof window !== 'undefined') {
-                window.dispatchEvent(new CustomEvent('open-feedback'))
-              }
-            }}
-            className="flex items-center rounded-xl py-3 px-4 text-[15px] font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors duration-200 touch-manipulation cursor-pointer"
-          >
-            <MessageSquare className="size-[18px] shrink-0" />
-            <span className="ml-3.5">Feedback &amp; Suggestions</span>
-          </button>
+          <div className="mt-3 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                onClose()
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('open-feedback'))
+                }
+              }}
+              className="flex items-center w-full rounded-xl h-12 px-4 text-[15px] font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors duration-200 touch-manipulation cursor-pointer"
+            >
+              <MessageSquare className="size-5 shrink-0" />
+              <span className="ml-3.5">Feedback &amp; Suggestions</span>
+            </button>
+          </div>
 
           {/* Auth links (mobile) */}
           {!isLoggedIn && (
-            <div className="mt-2 flex flex-col gap-2 border-t border-border/60 pt-4">
+            <div className="mt-4 flex flex-col gap-2.5 border-t border-border/60 pt-4">
               <NavItem
                 href="/login"
                 icon={LogIn}
                 label="Log in"
                 active={currentPath === '/login'}
                 onClick={(e) => handleMobileNav('/login', e)}
+                className="h-12 px-4 rounded-xl"
               />
               <NavItem
                 href="/register"
@@ -531,6 +551,7 @@ export function MobileSidebarDrawer({
                 label="Register"
                 active={currentPath === '/register'}
                 onClick={(e) => handleMobileNav('/register', e)}
+                className="h-12 px-4 rounded-xl"
               />
             </div>
           )}
