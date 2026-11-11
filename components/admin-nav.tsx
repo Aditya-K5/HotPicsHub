@@ -15,6 +15,7 @@ import {
   Users,
   ExternalLink,
   DownloadCloud,
+  Camera,
 } from 'lucide-react'
 
 export interface AdminNavItem {
@@ -28,6 +29,7 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { href: '/admin/upload', label: 'Upload images', icon: Upload },
   { href: '/admin/bulk-upload', label: 'Bulk upload', icon: Layers },
   { href: '/admin/pornpics', label: 'Pornpics Import', icon: DownloadCloud },
+  { href: '/admin/instagram', label: 'Instagram Extension', icon: Camera },
   { href: '/admin/images', label: 'Image library', icon: Images },
   { href: '/admin/users', label: 'User accounts', icon: Users },
   { href: '/admin/categories', label: 'Categories', icon: Grid3x3 },

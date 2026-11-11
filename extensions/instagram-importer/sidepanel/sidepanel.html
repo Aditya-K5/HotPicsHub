@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>HotPicsHub IG Sync</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="" width="28" height="28" class="brand-logo">
+        <div class="brand-text">
+          <h1>HotPicsHub IG Sync</h1>
+          <button
+            type="button"
+            id="connection-pill"
+            class="connection-pill"
+            data-status="checking"
+            title="Check localhost connection"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="connection-label">Connecting...</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="open-studio-btn"
+          class="icon-btn"
+          title="Open HotPicsHub Localhost"
+          aria-label="Open HotPicsHub Studio on localhost"
+        >
+          ↗
+        </button>
+        <button
+          type="button"
+          id="open-settings-btn"
+          class="icon-btn"
+          title="Sync settings"
+          aria-label="Open sync settings"
+          aria-haspopup="dialog"
+        >
+          ⚙
+        </button>
+      </div>
+    </header>
+
+    <main class="panel-main">
+      <!-- Localhost Auth / Connectivity Banner -->
+      <section id="auth-banner" class="callout callout-warning" hidden aria-labelledby="auth-banner-title">
+        <h2 id="auth-banner-title">Connect Localhost Admin Session</h2>
+        <p id="auth-banner-text">
+          Sign in on your localhost HotPicsHub server so imported photos and profiles sync seamlessly.
+        </p>
+        <div class="callout-actions">
+          <button type="button" id="open-login-btn" class="btn btn-primary btn-sm">Sign In on Localhost</button>
+          <button type="button" id="retry-connect-btn" class="btn btn-secondary btn-sm">Retry Connection</button>
+        </div>
+      </section>
+
+      <!-- Non-Instagram Tab Callout -->
+      <section id="non-ig-banner" class="callout callout-info" hidden aria-labelledby="non-ig-title">
+        <h2 id="non-ig-title">Open Instagram to Collect Photos</h2>
+        <p>
+          Navigate to any Instagram profile, post, carousel, or saved collection, then rescan this tab.
+        </p>
+        <div class="callout-actions">
+          <button type="button" id="open-instagram-btn" class="btn btn-primary btn-sm">Open Instagram</button>
+          <button type="button" id="scan-tab-fallback-btn" class="btn btn-secondary btn-sm">Rescan Active Tab</button>
+        </div>
+      </section>
+
+      <!-- Section 1: Detected Instagram Profile -->
+      <section class="card" aria-labelledby="ig-profile-heading">
+        <div class="section-header">
+          <h2 id="ig-profile-heading">Instagram Source</h2>
+          <div class="inline-actions">
+            <button type="button" id="rescan-btn" class="btn btn-ghost btn-xs">Rescan</button>
+            <button
+              type="button"
+              id="autoscroll-btn"
+              class="btn btn-secondary btn-xs"
+              aria-pressed="false"
+            >
+              Auto-Scroll
+            </button>
+          </div>
+        </div>
+
+        <div class="ig-profile-row">
+          <div class="avatar-frame">
+            <img id="ig-avatar-img" alt="Instagram profile avatar" hidden>
+            <span id="ig-avatar-fallback" class="avatar-monogram" aria-hidden="true">IG</span>
+          </div>
+          <div class="ig-profile-meta">
+            <div class="ig-profile-title-line">
+              <strong id="ig-display-name">Waiting for Instagram tab...</strong>
+              <span id="ig-verified-badge" class="badge-verified" hidden title="Verified account">✓</span>
+            </div>
+            <p id="ig-handle-line" class="muted-line">No profile detected yet</p>
+            <p id="ig-bio-preview" class="bio-preview"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Model / Celebrity / Creator Target Sync -->
+      <section class="card" aria-labelledby="entity-sync-heading">
+        <div class="section-header">
+          <h2 id="entity-sync-heading">Model &amp; Profile Sync</h2>
+          <span id="entity-match-badge" class="pill-badge" data-tone="neutral">Auto-Match</span>
+        </div>
+
+        <fieldset class="target-fieldset">
+          <legend>Assign imported photos to</legend>
+          <div class="segmented-group">
+            <label class="seg-option">
+              <input type="radio" name="entityType" value="model" checked>
+              <span>Model</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="entityType" value="celebrity">
+              <span>Celebrity</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="entityType" value="creator">
+              <span>Creator</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="entityType" value="none">
+              <span>None</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="entity-controls-wrap" class="stack-sm">
+          <search class="search-field">
+            <label for="entity-search">Match Existing or Search</label>
+            <input
+              id="entity-search"
+              type="search"
+              placeholder="Filter existing profiles by name or slug..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+            >
+          </search>
+
+          <div class="field-group">
+            <label for="entity-select">Selected Target Profile</label>
+            <select id="entity-select">
+              <option value="__auto__">+ Auto-Create / Match from Instagram</option>
+            </select>
+          </div>
+
+          <div id="entity-details-box" class="entity-details-box stack-xs">
+            <div class="two-col">
+              <div class="field-group">
+                <label for="entity-name-input">Profile Name</label>
+                <input
+                  id="entity-name-input"
+                  type="text"
+                  placeholder="Model display name"
+                  autocomplete="off"
+                >
+              </div>
+              <div class="field-group">
+                <label for="entity-slug-input">URL Slug</label>
+                <input
+                  id="entity-slug-input"
+                  type="text"
+                  placeholder="model-slug"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                >
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="entity-bio-input">Profile Bio &amp; Social Link</label>
+              <textarea
+                id="entity-bio-input"
+                rows="2"
+                placeholder="Instagram bio (auto-links @handle in gallery)"
+              ></textarea>
+            </div>
+
+            <div class="checkbox-row">
+              <label class="check-label">
+                <input id="sync-avatar-check" type="checkbox" checked>
+                <span>Sync IG Avatar</span>
+              </label>
+              <label class="check-label">
+                <input id="sync-bio-check" type="checkbox" checked>
+                <span>Sync Bio &amp; @Handle</span>
+              </label>
+            </div>
+
+            <div class="entity-action-row">
+              <button type="button" id="sync-entity-now-btn" class="btn btn-secondary btn-sm">
+                Sync Profile to Localhost
+              </button>
+              <a
+                id="view-entity-link"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                class="text-link"
+                hidden
+              >
+                View Profile ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Taxonomy & Metadata Sync -->
+      <section class="card stack-sm" aria-labelledby="metadata-heading">
+        <div class="section-header">
+          <h2 id="metadata-heading">Category, Tags &amp; SEO</h2>
+          <button
+            type="button"
+            id="toggle-metadata-btn"
+            class="btn btn-ghost btn-xs"
+            aria-expanded="true"
+            aria-controls="metadata-body"
+          >
+            Collapse
+          </button>
+        </div>
+
+        <div id="metadata-body" class="stack-sm">
+          <div class="field-group">
+            <div class="label-row">
+              <label for="category-select">Category</label>
+              <button type="button" id="toggle-new-cat-btn" class="inline-text-btn">+ New Category</button>
+            </div>
+            <select id="category-select">
+              <option value="">Uncategorized</option>
+            </select>
+
+            <form id="new-category-form" class="inline-create-row" aria-label="Create category" hidden>
+              <label for="new-category-input" class="sr-only">New category name</label>
+              <input
+                id="new-category-input"
+                name="categoryName"
+                type="text"
+                placeholder="e.g. Streetwear, Fitness, Lingerie"
+                required
+              >
+              <button type="submit" id="create-cat-submit-btn" class="btn btn-primary btn-xs">Add</button>
+            </form>
+          </div>
+
+          <div class="field-group">
+            <label for="tag-input">Search Tags</label>
+            <form id="add-tag-form" class="inline-create-row" aria-label="Add search tag">
+              <input
+                id="tag-input"
+                name="tagName"
+                type="text"
+                list="existing-tags-datalist"
+                placeholder="Add search tag (press Enter)"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+              <datalist id="existing-tags-datalist"></datalist>
+              <button type="submit" class="btn btn-secondary btn-xs">Add</button>
+            </form>
+            <div id="selected-tags-chips" class="chips-wrap" aria-label="Selected search tags"></div>
+
+            <div class="checkbox-row">
+              <label class="check-label">
+                <input id="auto-hashtags-check" type="checkbox" checked>
+                <span>Extract #hashtags from IG captions</span>
+              </label>
+              <label class="check-label">
+                <input id="auto-model-tag-check" type="checkbox" checked>
+                <span>Tag with Model name</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="title-template-select">Photo Title Template</label>
+            <select id="title-template-select">
+              <option value="model-caption">Model — Clean Caption</option>
+              <option value="clean-caption">Clean Caption Only</option>
+              <option value="entity-numbered">Model (Shortcode)</option>
+              <option value="custom">Custom Template</option>
+              <option value="empty">Untitled (SEO Alt Only)</option>
+            </select>
+          </div>
+
+          <div id="custom-template-group" class="field-group" hidden>
+            <label for="custom-template-input">Custom Pattern</label>
+            <input
+              id="custom-template-input"
+              type="text"
+              placeholder="{model} (@{username}) - {caption}"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+            >
+          </div>
+
+          <div class="checkbox-grid">
+            <label class="check-label">
+              <input id="publish-check" type="checkbox" checked>
+              <span>Publish immediately</span>
+            </label>
+            <label class="check-label">
+              <input id="skip-dupes-check" type="checkbox" checked>
+              <span>Skip duplicates</span>
+            </label>
+            <label class="check-label">
+              <input id="include-video-covers-check" type="checkbox">
+              <span>Include Reel/Video covers</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Captured Photos Grid -->
+      <section class="card stack-sm" aria-labelledby="photos-heading">
+        <div class="section-header">
+          <h2 id="photos-heading">
+            Photos (<span id="visible-count">0</span>)
+          </h2>
+          <span id="selected-count-pill" class="pill-badge" data-tone="neutral">0 selected</span>
+        </div>
+
+        <div class="selection-toolbar" role="group" aria-label="Batch selection controls">
+          <label for="master-select-check" class="check-label master-select-wrap">
+            <input id="master-select-check" name="masterSelect" type="checkbox">
+            <span>Select All</span>
+          </label>
+          <div class="inline-actions">
+            <button type="button" id="select-new-btn" class="btn btn-ghost btn-xs">Select New</button>
+            <button type="button" id="invert-select-btn" class="btn btn-ghost btn-xs">Invert</button>
+            <button type="button" id="deselect-all-btn" class="btn btn-ghost btn-xs">Clear</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter captured photos">
+          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="new" aria-pressed="false">Not Synced</button>
+          <button type="button" class="filter-chip" data-filter="carousel" aria-pressed="false">Carousels</button>
+          <button type="button" class="filter-chip" data-filter="selected" aria-pressed="false">Selected</button>
+        </div>
+
+        <div class="auto-select-block">
+          <label for="auto-select-scan-check" class="check-label">
+            <input id="auto-select-scan-check" name="autoSelectOnScan" type="checkbox">
+            <span>Auto-select new photos on scan &amp; scroll</span>
+          </label>
+          <p class="selection-hint">
+            Tip: Select directly on Instagram tiles, or Shift+Click to select a range.
+          </p>
+        </div>
+
+        <div id="empty-photos-state" class="empty-state">
+          No still photos captured yet. Scroll the Instagram feed or open a post/profile, then click Rescan.
+        </div>
+
+        <div id="photo-grid" class="photo-grid" hidden></div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Import Queue Controls -->
+    <footer class="queue-footer">
+      <div id="live-status" class="live-status" role="status" aria-live="polite">
+        Ready to sync with HotPicsHub localhost.
+      </div>
+      <progress id="import-progress" value="0" max="100" hidden></progress>
+      <div class="footer-actions">
+        <button type="button" id="import-selected-btn" class="btn btn-primary btn-block">
+          Import 0 Photos to Localhost
+        </button>
+        <button type="button" id="cancel-import-btn" class="btn btn-danger btn-sm" hidden>
+          Stop
+        </button>
+        <button type="button" id="retry-failed-btn" class="btn btn-secondary btn-sm" hidden>
+          Retry Failed
+        </button>
+      </div>
+    </footer>
+
+    <!-- Settings Dialog -->
+    <dialog id="settings-dialog" class="studio-dialog" aria-labelledby="settings-dialog-title">
+      <form id="settings-form" method="dialog" class="stack-md" aria-labelledby="settings-dialog-title">
+        <div class="dialog-header">
+          <h2 id="settings-dialog-title">Sync Settings</h2>
+          <button type="button" id="close-settings-btn" class="icon-btn" aria-label="Close settings">✕</button>
+        </div>
+
+        <div class="field-group">
+          <label for="setting-localhost-url">Localhost Server URL</label>
+          <input
+            id="setting-localhost-url"
+            name="localhostUrl"
+            type="url"
+            required
+            placeholder="http://localhost:3000"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="setting-concurrency">Parallel Upload Workers (1–4)</label>
+          <input id="setting-concurrency" name="uploadConcurrency" type="number" min="1" max="4" value="2">
+        </div>
+
+        <div class="stack-xs">
+          <label class="check-label">
+            <input id="setting-overwrite-avatar" name="overwriteAvatar" type="checkbox">
+            <span>Overwrite existing model thumbnail when syncing IG avatar</span>
+          </label>
+          <label class="check-label">
+            <input id="setting-overwrite-bio" name="overwriteBio" type="checkbox">
+            <span>Overwrite existing model bio with IG bio</span>
+          </label>
+        </div>
+
+        <div class="dialog-footer">
+          <button type="button" id="cancel-settings-btn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save &amp; Reconnect</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Per-Photo Metadata Override Dialog -->
+    <dialog id="photo-editor-dialog" class="studio-dialog" aria-labelledby="photo-editor-title">
+      <form id="photo-editor-form" method="dialog" class="stack-md" aria-labelledby="photo-editor-title">
+        <div class="dialog-header">
+          <h2 id="photo-editor-title">Edit Photo Metadata</h2>
+          <button type="button" id="close-photo-editor-btn" class="icon-btn" aria-label="Close editor">✕</button>
+        </div>
+
+        <div class="editor-preview-row">
+          <img id="editor-preview-img" alt="Selected photo preview">
+          <div class="stack-xs">
+            <span id="editor-shortcode-badge" class="pill-badge">ig_post</span>
+            <span id="editor-resolution-text" class="muted-line"></span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="editor-title-input">Photo Title Override</label>
+          <input id="editor-title-input" name="customTitle" type="text" placeholder="Leave blank to use template">
+        </div>
+
+        <div class="field-group">
+          <label for="editor-alt-input">SEO Alt Text</label>
+          <input id="editor-alt-input" name="customAltText" type="text" placeholder="Leave blank for auto SEO alt text">
+        </div>
+
+        <div class="field-group">
+          <label for="editor-tags-input">Extra Tags (comma-separated)</label>
+          <input
+            id="editor-tags-input"
+            name="customTagNames"
+            type="text"
+            placeholder="streetwear, summer, photoshoot"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+        </div>
+
+        <div class="dialog-footer">
+          <button type="button" id="cancel-photo-editor-btn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Apply to Photo</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
