@@ -16,6 +16,10 @@ import {
   ExternalLink,
   X,
   Loader2,
+  Users,
+  Eye,
+  Sparkles,
+  ArrowUpDown,
 } from 'lucide-react'
 import type { CollectionSummary, CollectionVisibility } from '@/lib/data/collection-queries'
 import { createCollection } from '@/lib/actions/collection-actions'
@@ -26,13 +30,13 @@ const VISIBILITY_META: Record<
 > = {
   public: {
     label: 'Public',
-    description: 'Anyone can discover and view this collection.',
+    description: 'Featured in the Community Space for everyone to browse.',
     icon: Globe,
     badgeClass: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
   },
   unlisted: {
     label: 'Unlisted',
-    description: 'Hidden from browse, but anyone with the link can view.',
+    description: 'Hidden from the Community Space, but anyone with the link can view.',
     icon: Link2,
     badgeClass: 'border-amber-500/30 bg-amber-500/10 text-amber-400',
   },
@@ -42,6 +46,19 @@ const VISIBILITY_META: Record<
     icon: Lock,
     badgeClass: 'border-rose-500/30 bg-rose-500/10 text-rose-400',
   },
+}
+
+type SortKey = 'updated' | 'popular' | 'items' | 'newest'
+
+function formatRelativeDate(iso: string): string {
+  const diffMs = Date.now() - new Date(iso).getTime()
+  const mins = Math.floor(diffMs / 60000)
+  if (mins < 60) return mins <= 1 ? 'Just now' : `${mins}m ago`
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 24) return `${hrs}h ago`
+  const days = Math.floor(hrs / 24)
+  if (days < 30) return `${days}d ago`
+  return new Date(iso).toLocaleDateString()
 }
 
 export function CollectionsExplorer({
@@ -54,10 +71,9 @@ export function CollectionsExplorer({
   isLoggedIn: boolean
 }) {
   const router = useRouter()
-  const [tab, setTab] = useState<'public' | 'mine'>(
-    isLoggedIn && initialMyCollections.length > 0 ? 'mine' : 'public'
-  )
+  const [tab, setTab] = useState<'public' | 'mine'>('public')
   const [search, setSearch] = useState('')
+  const [sortBy, setSortBy] = useState<SortKey>('updated')
   const [myCollections, setMyCollections] = useState<CollectionSummary[]>(initialMyCollections)
   const [publicCollections, setPublicCollections] = useState<CollectionSummary[]>(initialPublicCollections)
   const [createOpen, setCreateOpen] = useState(false)
@@ -68,18 +84,37 @@ export function CollectionsExplorer({
   const [visibility, setVisibility] = useState<CollectionVisibility>('public')
   const [isPending, startTransition] = useTransition()
 
+  const communityStats = useMemo(() => {
+    const totalCollections = publicCollections.length
+    const totalItems = publicCollections.reduce((sum, c) => sum + (c.items_count || 0), 0)
+    const contributors = new Set(publicCollections.map((c) => c.user_id)).size
+    return { totalCollections, totalItems, contributors }
+  }, [publicCollections])
+
   const activeList = tab === 'mine' ? myCollections : publicCollections
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
-    if (!q) return activeList
-    return activeList.filter(
-      (c) =>
-        c.title.toLowerCase().includes(q) ||
-        (c.description && c.description.toLowerCase().includes(q)) ||
-        (c.owner?.name && c.owner.name.toLowerCase().includes(q))
-    )
-  }, [activeList, search])
+    const base = q
+      ? activeList.filter(
+          (c) =>
+            c.title.toLowerCase().includes(q) ||
+            (c.description && c.description.toLowerCase().includes(q)) ||
+            (c.owner?.name && c.owner.name.toLowerCase().includes(q))
+        )
+      : [...activeList]
+
+    base.sort((a, b) => {
+      if (sortBy === 'popular') return (b.views || 0) - (a.views || 0)
+      if (sortBy === 'items') return (b.items_count || 0) - (a.items_count || 0)
+      if (sortBy === 'newest') {
+        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      }
+      return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
+    })
+
+    return base
+  }, [activeList, search, sortBy])
 
   function handleCopyShareLink(e: React.MouseEvent, slug: string) {
     e.preventDefault()
@@ -126,44 +161,63 @@ export function CollectionsExplorer({
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <FolderHeart className="size-6 text-primary" />
+      {/* Community Space Hero Banner */}
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-primary/5 p-5 sm:p-7">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary mb-3">
+              <Sparkles className="size-3.5" />
+              <span>Community Space &middot; Links &amp; Photos Only</span>
+            </div>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Collections
+              Community Collections
             </h1>
-          </div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Store and share your collections of links and photos.
-          </p>
-        </div>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Explore collections shared by the community, or create your own space to store and share links and photos.
+            </p>
 
-        <div className="flex items-center gap-2.5">
-          {isLoggedIn ? (
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90 active:scale-95 cursor-pointer"
-            >
-              <Plus className="size-4" />
-              <span>New Collection</span>
-            </button>
-          ) : (
-            <Link
-              href="/login?redirectTo=/collections"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90"
-            >
-              <Plus className="size-4" />
-              <span>Log in to Create</span>
-            </Link>
-          )}
+            {/* Quick Community Stats */}
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <FolderHeart className="size-4 text-primary" />
+                <strong className="font-semibold text-foreground">{communityStats.totalCollections}</strong> public collections
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Images className="size-4 text-primary" />
+                <strong className="font-semibold text-foreground">{communityStats.totalItems}</strong> shared links &amp; photos
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Users className="size-4 text-primary" />
+                <strong className="font-semibold text-foreground">{communityStats.contributors}</strong> contributors
+              </span>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2.5">
+            {isLoggedIn ? (
+              <button
+                type="button"
+                onClick={() => setCreateOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90 active:scale-95 cursor-pointer"
+              >
+                <Plus className="size-4" />
+                <span>Share a Collection</span>
+              </button>
+            ) : (
+              <Link
+                href="/login?redirectTo=/collections"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90"
+              >
+                <Plus className="size-4" />
+                <span>Log in to Share</span>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Tabs + Search */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-4">
+      {/* Tabs + Sort + Search */}
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-border pb-4">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -174,7 +228,7 @@ export function CollectionsExplorer({
                 : 'bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground'
             }`}
           >
-            Public Collections ({publicCollections.length})
+            Community Feed ({publicCollections.length})
           </button>
           {isLoggedIn && (
             <button
@@ -191,15 +245,32 @@ export function CollectionsExplorer({
           )}
         </div>
 
-        <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter collections..."
-            className="w-full rounded-full border border-border bg-muted/40 py-2 pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none"
-          />
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="relative flex items-center">
+            <ArrowUpDown className="pointer-events-none absolute left-3 size-3.5 text-muted-foreground" />
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortKey)}
+              aria-label="Sort collections"
+              className="rounded-full border border-border bg-muted/40 py-2 pl-8 pr-4 text-xs font-medium text-foreground focus:border-foreground/40 focus:outline-none cursor-pointer"
+            >
+              <option value="updated">Recently Updated</option>
+              <option value="popular">Most Viewed</option>
+              <option value="items">Most Items</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+
+          <div className="relative w-full sm:w-64">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search collections or users..."
+              className="w-full rounded-full border border-border bg-muted/40 py-2 pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none"
+            />
+          </div>
         </div>
       </div>
 
@@ -212,12 +283,12 @@ export function CollectionsExplorer({
               ? 'No matching collections'
               : tab === 'mine'
               ? 'You have no collections yet'
-              : 'No public collections yet'}
+              : 'No community collections yet'}
           </h2>
           <p className="mt-1 max-w-md text-sm text-muted-foreground">
             {tab === 'mine'
               ? 'Create your first collection to store and share your favorite links and photos.'
-              : 'Be the first to publish a collection of links and photos.'}
+              : 'Be the first community member to share a collection of links and photos.'}
           </p>
           {isLoggedIn && (
             <button
@@ -226,7 +297,7 @@ export function CollectionsExplorer({
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90 cursor-pointer"
             >
               <Plus className="size-4" />
-              <span>Create Collection</span>
+              <span>Share a Collection</span>
             </button>
           )}
         </div>
@@ -235,15 +306,19 @@ export function CollectionsExplorer({
           {filtered.map((col) => {
             const vis = VISIBILITY_META[col.visibility] || VISIBILITY_META.public
             const VisIcon = vis.icon
+            const ownerName = col.owner?.name || 'Community Member'
+            const ownerInitial = ownerName.charAt(0).toUpperCase()
 
             return (
-              <Link
+              <div
                 key={col.id}
-                href={`/collections/${col.slug}`}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:border-foreground/25 hover:shadow-lg"
               >
                 {/* Cover */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted/50">
+                <Link
+                  href={`/collections/${col.slug}`}
+                  className="relative aspect-[16/9] w-full overflow-hidden bg-muted/50 block"
+                >
                   {col.cover_image_url ? (
                     <img
                       src={col.cover_image_url}
@@ -259,12 +334,14 @@ export function CollectionsExplorer({
                     </div>
                   )}
 
-                  <span
-                    className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-md ${vis.badgeClass}`}
-                  >
-                    <VisIcon className="size-3" />
-                    {vis.label}
-                  </span>
+                  {tab === 'mine' && (
+                    <span
+                      className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-md ${vis.badgeClass}`}
+                    >
+                      <VisIcon className="size-3" />
+                      {vis.label}
+                    </span>
+                  )}
 
                   {col.visibility !== 'private' && (
                     <button
@@ -277,11 +354,11 @@ export function CollectionsExplorer({
                       <Share2 className="size-3.5" />
                     </button>
                   )}
-                </div>
+                </Link>
 
                 {/* Body */}
                 <div className="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
+                  <Link href={`/collections/${col.slug}`} className="block">
                     <h3 className="line-clamp-1 text-base font-semibold text-foreground group-hover:text-primary transition-colors">
                       {col.title}
                     </h3>
@@ -290,18 +367,42 @@ export function CollectionsExplorer({
                         {col.description}
                       </p>
                     )}
-                  </div>
+                  </Link>
 
-                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border/60">
-                    <span className="truncate">
-                      by <strong className="font-medium text-foreground">{col.owner?.name || 'User'}</strong>
-                    </span>
-                    <span className="shrink-0 font-medium">
-                      {col.items_count} {col.items_count === 1 ? 'item' : 'items'}
-                    </span>
+                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground pt-2.5 border-t border-border/60">
+                    <Link
+                      href={`/user/${col.user_id}`}
+                      className="flex min-w-0 items-center gap-2 hover:text-foreground transition-colors"
+                    >
+                      {col.owner?.avatar_url ? (
+                        <img
+                          src={col.owner.avatar_url}
+                          alt={ownerName}
+                          className="size-5 shrink-0 rounded-full object-cover"
+                        />
+                      ) : (
+                        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary/15 text-[10px] font-bold text-primary">
+                          {ownerInitial}
+                        </span>
+                      )}
+                      <span className="truncate font-medium text-foreground/90">{ownerName}</span>
+                    </Link>
+
+                    <div className="flex shrink-0 items-center gap-2.5 text-[11px]">
+                      <span className="inline-flex items-center gap-1" title="Views">
+                        <Eye className="size-3" />
+                        {col.views}
+                      </span>
+                      <span className="font-medium text-foreground">
+                        {col.items_count} {col.items_count === 1 ? 'item' : 'items'}
+                      </span>
+                      <span className="hidden sm:inline text-muted-foreground/70">
+                        {formatRelativeDate(col.updated_at)}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </Link>
+              </div>
             )
           })}
         </div>
@@ -318,7 +419,7 @@ export function CollectionsExplorer({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold">Create Collection</h2>
+              <h2 className="text-lg font-bold">Share a Collection</h2>
               <button
                 type="button"
                 onClick={() => setCreateOpen(false)}

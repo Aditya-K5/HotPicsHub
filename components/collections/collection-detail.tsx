@@ -263,7 +263,7 @@ export function CollectionDetail({ initialData }: { initialData: CollectionDetai
           className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="size-4" />
-          <span>All Collections</span>
+          <span>Community Space</span>
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -328,8 +328,28 @@ export function CollectionDetail({ initialData }: { initialData: CollectionDetai
             {collection.description}
           </p>
         )}
-        <div className="mt-3 text-xs text-muted-foreground">
-          Created by <strong className="font-medium text-foreground">{collection.owner?.name || 'User'}</strong>
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+          <Link
+            href={`/user/${collection.user_id}`}
+            className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
+          >
+            {collection.owner?.avatar_url ? (
+              <img
+                src={collection.owner.avatar_url}
+                alt={collection.owner.name || 'User'}
+                className="size-5 rounded-full object-cover"
+              />
+            ) : (
+              <span className="grid size-5 place-items-center rounded-full bg-primary/15 text-[10px] font-bold text-primary">
+                {(collection.owner?.name || 'U').charAt(0).toUpperCase()}
+              </span>
+            )}
+            <span>
+              Shared by <strong className="font-medium text-foreground">{collection.owner?.name || 'User'}</strong>
+            </span>
+          </Link>
+          <span>&middot;</span>
+          <span>{collection.views} views</span>
         </div>
       </div>
 

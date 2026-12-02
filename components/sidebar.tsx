@@ -421,7 +421,7 @@ export function MobileSidebarDrawer({
           <NavItem
             href="/collections"
             icon={FolderHeart}
-            label="Collections"
+            label="Community"
             active={currentPath?.startsWith('/collections') ?? false}
             className="my-0.5"
             badge="NEW"
