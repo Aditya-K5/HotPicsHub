@@ -6,6 +6,8 @@ import { ExploreApp } from '@/components/explore-app'
 import { ProfileView } from '@/components/profile-view'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { getUserProfile, getUserUploads } from '@/lib/actions/profile-actions'
+import { getUserCollections } from '@/lib/data/collection-queries'
+import { getUserFollowStats } from '@/lib/actions/collection-actions'
 import type { Metadata } from 'next'
 
 type Props = { params: Promise<{ id: string }> }
@@ -46,9 +48,16 @@ export default async function PublicProfilePage({ params }: Props) {
     redirect('/profile')
   }
 
-  const [{ data: profile, error: profileErr }, { images: uploads }] = await Promise.all([
+  const [
+    { data: profile, error: profileErr },
+    { images: uploads },
+    { collections: publicCollections },
+    followStats,
+  ] = await Promise.all([
     getUserProfile(id),
     getUserUploads(id, 1, 60),
+    getUserCollections(id, false),
+    getUserFollowStats(id, currentUser?.id),
   ])
 
   if (!profile || profileErr) {
@@ -71,7 +80,14 @@ export default async function PublicProfilePage({ params }: Props) {
           ]}
         />
 
-        <ProfileView profile={profile} initialUploads={uploads} />
+        <ProfileView
+          profile={profile}
+          initialUploads={uploads}
+          initialCollections={publicCollections}
+          initialFollowerCount={followStats.followerCount}
+          initialIsFollowing={followStats.isFollowing}
+          isViewerLoggedIn={!!currentUser}
+        />
       </div>
     </ExploreApp>
   )

@@ -6,6 +6,8 @@ import { ExploreApp } from '@/components/explore-app'
 import { ProfileView } from '@/components/profile-view'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { getUserProfile, getUserUploads, getUserLikedImages, getUserSavedImages } from '@/lib/actions/profile-actions'
+import { getUserCollections } from '@/lib/data/collection-queries'
+import { getUserFollowStats } from '@/lib/actions/collection-actions'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -20,9 +22,12 @@ type ProfilePageProps = {
 
 export default async function ProfilePage({ searchParams }: ProfilePageProps) {
   const resolvedSearchParams = searchParams ? await searchParams : {}
-  const tab = resolvedSearchParams.tab === 'activity' || resolvedSearchParams.tab === 'settings' 
-    ? resolvedSearchParams.tab 
-    : 'uploads'
+  const tab =
+    resolvedSearchParams.tab === 'activity' ||
+    resolvedSearchParams.tab === 'settings' ||
+    resolvedSearchParams.tab === 'collections'
+      ? resolvedSearchParams.tab
+      : 'uploads'
   const sub = resolvedSearchParams.sub === 'saved' ? 'saved' : 'liked'
 
   const supabase = await createClient()
@@ -39,17 +44,21 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
 
   const isAdmin = isUserAdmin(user)
 
-  // Fetch current user's profile data, uploads, liked photos, and saved photos in parallel
+  // Fetch current user's profile data, uploads, liked photos, saved photos, collections, and follower count in parallel
   const [
     { data: profile, error: profileErr },
     { images: uploads },
     { images: likedImages },
     { images: savedImages },
+    { collections: userCollections },
+    followStats,
   ] = await Promise.all([
     getUserProfile(user.id),
     getUserUploads(user.id, 1, 60),
     getUserLikedImages(user.id, 1, 60),
     getUserSavedImages(user.id, 1, 60),
+    getUserCollections(user.id, true),
+    getUserFollowStats(user.id, user.id),
   ])
 
   if (!profile || profileErr) {
@@ -76,6 +85,8 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
           initialUploads={uploads}
           initialLikedImages={likedImages}
           initialSavedImages={savedImages}
+          initialCollections={userCollections}
+          initialFollowerCount={followStats.followerCount}
           initialTab={tab}
           initialSubTab={sub}
           categories={categories || []}

@@ -1,8 +1,10 @@
 import { createPublicClient } from '@/lib/supabase/public'
 import { createAdminClient } from '@/lib/supabase/server'
+import { parseRedgifsUrl } from '@/lib/utils/redgifs'
 
 export type CollectionVisibility = 'public' | 'unlisted' | 'private'
-export type CollectionItemType = 'link' | 'photo'
+export type CollectionPostType = 'collection' | 'text' | 'link' | 'photo' | 'redgif'
+export type CollectionItemType = 'link' | 'photo' | 'text' | 'redgif'
 
 export type CollectionOwner = {
   id: string
@@ -15,11 +17,18 @@ export type CollectionSummary = {
   user_id: string
   title: string
   description: string | null
+  body: string | null
+  post_type: CollectionPostType
+  primary_url: string | null
+  redgifs_id: string | null
   slug: string
   visibility: CollectionVisibility
   cover_image_url: string | null
   items_count: number
   views: number
+  likes_count: number
+  comments_count: number
+  tags: string[]
   created_at: string
   updated_at: string
   owner?: CollectionOwner | null
@@ -33,6 +42,9 @@ export type CollectionItem = {
   title: string | null
   note: string | null
   url: string | null
+  preview_image_url?: string | null
+  domain?: string | null
+  redgifs_id?: string | null
   image_id: string | null
   photo_url: string | null
   cloudinary_public_id: string | null
@@ -42,9 +54,22 @@ export type CollectionItem = {
   created_at: string
 }
 
+export type CollectionCommentItem = {
+  id: string
+  collection_id: string
+  user_id: string
+  content: string
+  created_at: string
+  author?: CollectionOwner | null
+}
+
 export type CollectionDetailData = CollectionSummary & {
   items: CollectionItem[]
+  comments: CollectionCommentItem[]
   isOwner: boolean
+  isLiked: boolean
+  isFollowingOwner: boolean
+  followerCount: number
 }
 
 function normalizeOwner(raw: unknown): CollectionOwner | null {
@@ -60,23 +85,67 @@ function normalizeOwner(raw: unknown): CollectionOwner | null {
   }
 }
 
+function mapCollectionSummary(row: Record<string, unknown>): CollectionSummary {
+  const primaryUrl = typeof row.primary_url === 'string' ? row.primary_url : null
+  const rawRedgifsId = typeof row.redgifs_id === 'string' ? row.redgifs_id : null
+  const parsedRedgif = rawRedgifsId ? { id: rawRedgifsId } : parseRedgifsUrl(primaryUrl)
+  const rawPostType = typeof row.post_type === 'string' ? row.post_type : null
+
+  let postType: CollectionPostType = 'collection'
+  if (
+    rawPostType === 'text' ||
+    rawPostType === 'link' ||
+    rawPostType === 'photo' ||
+    rawPostType === 'redgif' ||
+    rawPostType === 'collection'
+  ) {
+    postType = rawPostType
+  } else if (parsedRedgif) {
+    postType = 'redgif'
+  }
+
+  return {
+    id: String(row.id),
+    user_id: String(row.user_id),
+    title: String(row.title),
+    description: typeof row.description === 'string' ? row.description : null,
+    body: typeof row.body === 'string' ? row.body : null,
+    post_type: postType,
+    primary_url: primaryUrl,
+    redgifs_id: parsedRedgif?.id ?? null,
+    slug: String(row.slug),
+    visibility: (row.visibility as CollectionVisibility) || 'public',
+    cover_image_url: typeof row.cover_image_url === 'string' ? row.cover_image_url : null,
+    items_count: Number(row.items_count ?? 0),
+    views: Number(row.views ?? 0),
+    likes_count: Number(row.likes_count ?? 0),
+    comments_count: Number(row.comments_count ?? 0),
+    tags: Array.isArray(row.tags) ? row.tags.map(String) : [],
+    created_at: String(row.created_at),
+    updated_at: String(row.updated_at),
+    owner: normalizeOwner(row.owner),
+  }
+}
+
 /**
- * Fetch public collections for the /collections directory.
+ * Fetch public collections for the /collections Community Space with optional pagination & tag filter.
  */
 export async function getPublicCollections(options?: {
   query?: string
+  tag?: string
   limit?: number
   offset?: number
-}): Promise<{ collections: CollectionSummary[]; error?: string }> {
-  const limit = Math.min(Math.max(options?.limit ?? 40, 1), 100)
+}): Promise<{ collections: CollectionSummary[]; totalCount: number; error?: string }> {
+  const limit = Math.min(Math.max(options?.limit ?? 24, 1), 100)
   const offset = Math.max(options?.offset ?? 0, 0)
   const q = options?.query?.trim()
+  const tag = options?.tag?.trim().toLowerCase()
 
   try {
     const supabase = createPublicClient()
     let req = supabase
       .from('collections')
-      .select('id, user_id, title, description, slug, visibility, cover_image_url, items_count, views, created_at, updated_at, owner:profiles(id, name, avatar_url)')
+      .select('*, owner:profiles(id, name, avatar_url)', { count: 'exact' })
       .eq('visibility', 'public')
       .order('updated_at', { ascending: false })
       .range(offset, offset + limit - 1)
@@ -85,32 +154,80 @@ export async function getPublicCollections(options?: {
       req = req.or(`title.ilike.%${q}%,description.ilike.%${q}%`)
     }
 
-    const { data, error } = await req
-    if (error) {
-      return { collections: [], error: error.message }
+    if (tag) {
+      req = req.contains('tags', [tag])
     }
 
-    const collections: CollectionSummary[] = (data || []).map((row: Record<string, unknown>) => ({
-      id: String(row.id),
-      user_id: String(row.user_id),
-      title: String(row.title),
-      description: typeof row.description === 'string' ? row.description : null,
-      slug: String(row.slug),
-      visibility: (row.visibility as CollectionVisibility) || 'public',
-      cover_image_url: typeof row.cover_image_url === 'string' ? row.cover_image_url : null,
-      items_count: Number(row.items_count ?? 0),
-      views: Number(row.views ?? 0),
-      created_at: String(row.created_at),
-      updated_at: String(row.updated_at),
-      owner: normalizeOwner(row.owner),
-    }))
+    const { data, count, error } = await req
+    if (error) {
+      return { collections: [], totalCount: 0, error: error.message }
+    }
 
-    return { collections }
+    const collections = (data || []).map((row) => mapCollectionSummary(row as Record<string, unknown>))
+    return { collections, totalCount: count ?? collections.length }
   } catch (err) {
     return {
       collections: [],
+      totalCount: 0,
       error: err instanceof Error ? err.message : 'Failed to load collections',
     }
+  }
+}
+
+/**
+ * Fetch IDs of collections liked by a user (for highlighting upvotes on the feed).
+ */
+export async function getUserLikedCollectionIds(userId: string): Promise<string[]> {
+  try {
+    const supabaseAdmin = await createAdminClient()
+    const { data } = await supabaseAdmin
+      .from('collection_likes')
+      .select('collection_id')
+      .eq('user_id', userId)
+      .limit(500)
+    return (data || []).map((r) => String(r.collection_id))
+  } catch {
+    return []
+  }
+}
+
+/**
+ * Fetch public collections from creators the given user follows.
+ */
+export async function getFollowingCollections(
+  userId: string,
+  limit = 40
+): Promise<{ collections: CollectionSummary[]; followingIds: string[]; error?: string }> {
+  try {
+    const supabaseAdmin = await createAdminClient()
+    const { data: followRows, error: followErr } = await supabaseAdmin
+      .from('user_follows')
+      .select('following_id')
+      .eq('follower_id', userId)
+
+    if (followErr || !followRows || followRows.length === 0) {
+      return { collections: [], followingIds: [] }
+    }
+
+    const followingIds = followRows.map((r) => String(r.following_id))
+    const { data, error } = await supabaseAdmin
+      .from('collections')
+      .select('*, owner:profiles(id, name, avatar_url)')
+      .eq('visibility', 'public')
+      .in('user_id', followingIds)
+      .order('updated_at', { ascending: false })
+      .limit(limit)
+
+    if (error) {
+      return { collections: [], followingIds, error: error.message }
+    }
+
+    return {
+      collections: (data || []).map((row) => mapCollectionSummary(row as Record<string, unknown>)),
+      followingIds,
+    }
+  } catch {
+    return { collections: [], followingIds: [] }
   }
 }
 
@@ -125,7 +242,7 @@ export async function getUserCollections(
     const supabaseAdmin = await createAdminClient()
     let req = supabaseAdmin
       .from('collections')
-      .select('id, user_id, title, description, slug, visibility, cover_image_url, items_count, views, created_at, updated_at, owner:profiles(id, name, avatar_url)')
+      .select('*, owner:profiles(id, name, avatar_url)')
       .eq('user_id', userId)
       .order('updated_at', { ascending: false })
 
@@ -138,22 +255,9 @@ export async function getUserCollections(
       return { collections: [], error: error.message }
     }
 
-    const collections: CollectionSummary[] = (data || []).map((row: Record<string, unknown>) => ({
-      id: String(row.id),
-      user_id: String(row.user_id),
-      title: String(row.title),
-      description: typeof row.description === 'string' ? row.description : null,
-      slug: String(row.slug),
-      visibility: (row.visibility as CollectionVisibility) || 'public',
-      cover_image_url: typeof row.cover_image_url === 'string' ? row.cover_image_url : null,
-      items_count: Number(row.items_count ?? 0),
-      views: Number(row.views ?? 0),
-      created_at: String(row.created_at),
-      updated_at: String(row.updated_at),
-      owner: normalizeOwner(row.owner),
-    }))
-
-    return { collections }
+    return {
+      collections: (data || []).map((row) => mapCollectionSummary(row as Record<string, unknown>)),
+    }
   } catch (err) {
     return {
       collections: [],
@@ -163,9 +267,7 @@ export async function getUserCollections(
 }
 
 /**
- * Fetch a single collection by slug along with its link & photo items.
- * Enforces visibility: public & unlisted are readable by anyone with the link;
- * private is readable only by its owner.
+ * Fetch a single collection by slug along with its link, photo, text, and RedGIFs items, comments, and social state.
  */
 export async function getCollectionBySlug(
   slug: string,
@@ -176,7 +278,7 @@ export async function getCollectionBySlug(
 
     const { data: collection, error: colErr } = await supabaseAdmin
       .from('collections')
-      .select('id, user_id, title, description, slug, visibility, cover_image_url, items_count, views, created_at, updated_at, owner:profiles(id, name, avatar_url)')
+      .select('*, owner:profiles(id, name, avatar_url)')
       .eq('slug', slug)
       .maybeSingle()
 
@@ -200,34 +302,117 @@ export async function getCollectionBySlug(
       return { error: itemsErr.message }
     }
 
-    if (!isOwner) {
-      await supabaseAdmin
-        .from('collections')
-        .update({ views: Number(collection.views ?? 0) + 1 })
-        .eq('id', collection.id)
+    let comments: CollectionCommentItem[] = []
+    let isLiked = false
+    let isFollowingOwner = false
+    let followerCount = 0
+
+    try {
+      const { data: commentRows } = await supabaseAdmin
+        .from('collection_comments')
+        .select('id, collection_id, user_id, content, created_at, author:profiles(id, name, avatar_url)')
+        .eq('collection_id', collection.id)
+        .order('created_at', { ascending: false })
+        .limit(100)
+
+      if (commentRows) {
+        comments = commentRows.map((c: Record<string, unknown>) => ({
+          id: String(c.id),
+          collection_id: String(c.collection_id),
+          user_id: String(c.user_id),
+          content: String(c.content),
+          created_at: String(c.created_at),
+          author: normalizeOwner(c.author),
+        }))
+      }
+    } catch {}
+
+    try {
+      const { count } = await supabaseAdmin
+        .from('user_follows')
+        .select('*', { count: 'exact', head: true })
+        .eq('following_id', collection.user_id)
+      followerCount = count ?? 0
+    } catch {}
+
+    if (viewerUserId) {
+      try {
+        const [{ data: likeRow }, { data: followRow }] = await Promise.all([
+          supabaseAdmin
+            .from('collection_likes')
+            .select('collection_id')
+            .eq('collection_id', collection.id)
+            .eq('user_id', viewerUserId)
+            .maybeSingle(),
+          viewerUserId !== collection.user_id
+            ? supabaseAdmin
+                .from('user_follows')
+                .select('follower_id')
+                .eq('follower_id', viewerUserId)
+                .eq('following_id', collection.user_id)
+                .maybeSingle()
+            : Promise.resolve({ data: null }),
+        ])
+        isLiked = Boolean(likeRow)
+        isFollowingOwner = Boolean(followRow)
+      } catch {}
     }
+
+    const summary = mapCollectionSummary(collection as Record<string, unknown>)
+    const normalizedItems: CollectionItem[] = (items || []).map((it: Record<string, unknown>) => {
+      const url = typeof it.url === 'string' ? it.url : null
+      const parsedRedgif =
+        typeof it.redgifs_id === 'string'
+          ? { id: it.redgifs_id }
+          : parseRedgifsUrl(url)
+      return {
+        ...(it as CollectionItem),
+        redgifs_id: parsedRedgif?.id ?? null,
+        item_type: parsedRedgif && it.item_type === 'link' ? 'redgif' : (it.item_type as CollectionItemType),
+      }
+    })
 
     return {
       data: {
-        id: String(collection.id),
-        user_id: String(collection.user_id),
-        title: String(collection.title),
-        description: typeof collection.description === 'string' ? collection.description : null,
-        slug: String(collection.slug),
-        visibility: (collection.visibility as CollectionVisibility) || 'public',
-        cover_image_url: typeof collection.cover_image_url === 'string' ? collection.cover_image_url : null,
-        items_count: Number(collection.items_count ?? 0),
-        views: Number(collection.views ?? 0) + (isOwner ? 0 : 1),
-        created_at: String(collection.created_at),
-        updated_at: String(collection.updated_at),
-        owner: normalizeOwner(collection.owner),
-        items: (items || []) as CollectionItem[],
+        ...summary,
+        comments_count: summary.comments_count || comments.length,
+        items: normalizedItems,
+        comments,
         isOwner,
+        isLiked,
+        isFollowingOwner,
+        followerCount,
       },
     }
   } catch (err) {
     return {
       error: err instanceof Error ? err.message : 'Failed to load collection',
     }
+  }
+}
+
+/**
+ * Fetch public collections for sitemap generation.
+ */
+export async function getPublicCollectionsForSitemap(): Promise<
+  Array<{ slug: string; updated_at: string; cover_image_url: string | null }>
+> {
+  try {
+    const supabase = createPublicClient()
+    const { data, error } = await supabase
+      .from('collections')
+      .select('slug, updated_at, cover_image_url')
+      .eq('visibility', 'public')
+      .order('updated_at', { ascending: false })
+      .limit(500)
+
+    if (error || !data) return []
+    return data.map((row) => ({
+      slug: String(row.slug),
+      updated_at: String(row.updated_at),
+      cover_image_url: typeof row.cover_image_url === 'string' ? row.cover_image_url : null,
+    }))
+  } catch {
+    return []
   }
 }

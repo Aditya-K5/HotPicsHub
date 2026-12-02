@@ -1,14 +1,17 @@
 'use client'
 
 import { useState, useEffect, useCallback, useTransition } from 'react'
-import { ThumbsUp, ThumbsDown, Eye, Bookmark } from 'lucide-react'
+import { ThumbsUp, ThumbsDown, Eye, Bookmark, FolderPlus } from 'lucide-react'
 import { formatMetricCount } from '@/lib/hooks/use-image-reactions'
 import { toggleReaction, incrementViewCount, toggleFavorite } from '@/lib/actions/image-actions'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
+import { SaveToCollectionModal } from '@/components/collections/save-to-collection-modal'
 
 interface PhotoEngagementBarProps {
   imageId: string
+  photoUrl?: string
+  photoTitle?: string
   initialLikes?: number
   initialDislikes?: number
   initialViews?: number
@@ -48,6 +51,8 @@ function persistVote(id: string, vote: 'like' | 'dislike' | null) {
 
 export function PhotoEngagementBar({
   imageId,
+  photoUrl,
+  photoTitle,
   initialLikes = 0,
   initialDislikes = 0,
   initialViews = 0,
@@ -60,6 +65,7 @@ export function PhotoEngagementBar({
   const [dislikes, setDislikes] = useState(initialDislikes)
   const [views, setViews] = useState(initialViews)
   const [isSaved, setIsSaved] = useState(initialSaved)
+  const [collectOpen, setCollectOpen] = useState(false)
   const [userVote, setUserVote] = useState<'like' | 'dislike' | null>(null)
   const [isPending, startTransition] = useTransition()
 
@@ -360,6 +366,22 @@ export function PhotoEngagementBar({
           <Bookmark className={`size-4 ${isSaved ? 'fill-current text-white' : 'text-amber-500'}`} />
           <span className="hidden sm:inline font-normal opacity-80">{isSaved ? 'Saved' : 'Save'}</span>
         </button>
+
+        {photoUrl && (
+          <>
+            <div className="h-4 w-px bg-border/60 mx-0.5" />
+            <button
+              type="button"
+              onClick={() => setCollectOpen(true)}
+              aria-label="Add to collection"
+              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold text-foreground/80 hover:bg-muted hover:text-foreground transition-all duration-200 active:scale-95 cursor-pointer"
+              title="Add to Collection"
+            >
+              <FolderPlus className="size-4 text-primary" />
+              <span className="hidden sm:inline font-normal opacity-80">Collect</span>
+            </button>
+          </>
+        )}
       </div>
 
       {/* Right: Total Views pill */}
@@ -373,6 +395,16 @@ export function PhotoEngagementBar({
         </span>
         <span className="text-muted-foreground text-xs">views</span>
       </div>
+
+      {photoUrl && (
+        <SaveToCollectionModal
+          open={collectOpen}
+          onClose={() => setCollectOpen(false)}
+          photoUrl={photoUrl}
+          title={photoTitle}
+          imageId={imageId}
+        />
+      )}
     </div>
   )
 }

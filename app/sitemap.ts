@@ -6,6 +6,7 @@ import {
   getCreatorsWithCounts,
   getGalleryImages,
 } from '@/lib/data/public-gallery'
+import { getPublicCollectionsForSitemap } from '@/lib/data/collection-queries'
 
 export const revalidate = 3600 // Revalidate sitemap at most every hour
 
@@ -14,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date()
 
   // Fetch categories, models, celebrities, creators, and published images in parallel
-  const [categories, models, celebrities, creators, allImages] = await Promise.all([
+  const [categories, models, celebrities, creators, allImages, publicCollections] = await Promise.all([
     getCategoriesWithCounts().catch((err) => {
       console.error('Failed to fetch categories for sitemap:', err)
       return []
@@ -35,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       console.error('Failed to fetch images for sitemap:', err)
       return []
     }),
+    getPublicCollectionsForSitemap().catch(() => []),
   ])
 
   const imagesByCategoryId = new Map<string, string[]>()
@@ -133,7 +135,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .filter((url): url is string => Boolean(url))
         .slice(0, 50),
     },
+    {
+      url: `${baseUrl}/collections`,
+      lastModified: currentDate,
+      changeFrequency: 'daily',
+      priority: 0.8,
+    },
   ]
+
+  const collectionRoutes: MetadataRoute.Sitemap = (publicCollections || []).map((col) => ({
+    url: `${baseUrl}/collections/${col.slug}`,
+    lastModified: col.updated_at ? new Date(col.updated_at) : currentDate,
+    changeFrequency: 'weekly',
+    priority: 0.7,
+    images: col.cover_image_url ? [col.cover_image_url] : undefined,
+  }))
 
   const categoryRoutes: MetadataRoute.Sitemap = (categories || []).map((cat) => {
     const catImages = imagesByCategoryId.get(cat.id) || []
@@ -213,5 +229,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...modelRoutes,
     ...celebrityRoutes,
     ...creatorRoutes,
+    ...collectionRoutes,
   ]
 }

@@ -22,7 +22,9 @@ import {
   Minimize2,
   ArrowLeft,
   ImageOff,
+  FolderPlus,
 } from 'lucide-react'
+import { SaveToCollectionModal } from '@/components/collections/save-to-collection-modal'
 import { CldImage } from '@/components/ui/cld-image'
 import { DotsRing } from '@/components/dots-ring'
 import { formatFavoriteCount } from '@/components/favorite-count-badge'
@@ -175,6 +177,7 @@ export function ImageViewerModal({
   const [localDislikes, setLocalDislikes] = useState<Record<string, number>>({})
   const [localLikes, setLocalLikes] = useState<Record<string, number>>({})
   const [userVotes, setUserVotes] = useState<Record<string, 'like' | 'dislike'>>({})
+  const [collectModalOpen, setCollectModalOpen] = useState(false)
 
   useEffect(() => {
     try {
@@ -724,6 +727,19 @@ export function ImageViewerModal({
           <Bookmark
             className={`size-4.5 sm:size-5 transition-transform ${favorites.includes(image.id) ? 'fill-current text-amber-400 scale-105' : ''}`}
           />
+        </button>
+      </div>
+
+      {/* Add to Collection */}
+      <div className={`flex items-center ${rail ? 'flex-col' : 'gap-0.5'}`}>
+        <button
+          type="button"
+          onClick={() => setCollectModalOpen(true)}
+          className="grid size-9 sm:size-10 place-items-center rounded-full text-white/80 hover:bg-white/10 hover:text-white transition-all duration-200 active:scale-90 cursor-pointer"
+          aria-label="Add to collection"
+          title="Add to Collection"
+        >
+          <FolderPlus className="size-4.5 sm:size-5" />
         </button>
       </div>
 
@@ -1281,6 +1297,16 @@ export function ImageViewerModal({
           containerRefs={[scrollPaneRef, relatedPanelRef]}
           resetKey={image?.id || currentIndex}
           className="z-50 border-white/20 bg-black/80 text-white shadow-2xl hover:bg-black/95 hover:border-white/40 focus-visible:ring-white/50"
+        />
+      )}
+
+      {image && (
+        <SaveToCollectionModal
+          open={collectModalOpen}
+          onClose={() => setCollectModalOpen(false)}
+          photoUrl={image.src}
+          title={image.title}
+          imageId={image.id}
         />
       )}
     </div>

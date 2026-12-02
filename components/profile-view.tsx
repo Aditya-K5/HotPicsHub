@@ -25,6 +25,13 @@ import {
   Check,
   X,
   Pencil,
+  FolderHeart,
+  Globe,
+  Link2,
+  Lock,
+  UserPlus,
+  UserCheck,
+  Users,
 } from 'lucide-react'
 import { logout } from '@/lib/actions/auth-actions'
 import { UNIQUE_AVATAR_STYLES, SUPPORTED_DICEBEAR_STYLES } from '@/lib/data/avatar-styles'
@@ -41,13 +48,19 @@ import {
   type UserUploadItem,
   type UserActivityItem,
 } from '@/lib/actions/profile-actions'
+import type { CollectionSummary } from '@/lib/data/collection-queries'
+import { toggleFollowUser } from '@/lib/actions/collection-actions'
 
 interface ProfileViewProps {
   profile: UserProfileData
   initialUploads: UserUploadItem[]
   initialLikedImages?: UserActivityItem[]
   initialSavedImages?: UserActivityItem[]
-  initialTab?: 'uploads' | 'activity' | 'settings'
+  initialCollections?: CollectionSummary[]
+  initialFollowerCount?: number
+  initialIsFollowing?: boolean
+  isViewerLoggedIn?: boolean
+  initialTab?: 'uploads' | 'collections' | 'activity' | 'settings'
   initialSubTab?: 'liked' | 'saved'
   categories?: Array<{ id: string; name: string; slug?: string }>
 }
@@ -57,12 +70,19 @@ export function ProfileView({
   initialUploads,
   initialLikedImages = [],
   initialSavedImages = [],
+  initialCollections = [],
+  initialFollowerCount = 0,
+  initialIsFollowing = false,
+  isViewerLoggedIn = false,
   initialTab = 'uploads',
   initialSubTab = 'liked',
   categories = [],
 }: ProfileViewProps) {
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState<'uploads' | 'activity' | 'settings'>(initialTab)
+  const [activeTab, setActiveTab] = useState<'uploads' | 'collections' | 'activity' | 'settings'>(initialTab)
+  const [isFollowing, setIsFollowing] = useState(initialIsFollowing)
+  const [followerCount, setFollowerCount] = useState(initialFollowerCount)
+  const [followLoading, setFollowLoading] = useState(false)
   const [activitySubTab, setActivitySubTab] = useState<'liked' | 'saved'>(initialSubTab)
   const [uploads, setUploads] = useState<UserUploadItem[]>(initialUploads)
   const [likedImages, setLikedImages] = useState<UserActivityItem[]>(initialLikedImages)
@@ -383,12 +403,16 @@ export function ProfileView({
                     year: 'numeric',
                   })}
                 </span>
+                <span className="flex items-center gap-1.5">
+                  <Users className="size-3.5" />
+                  <strong className="text-foreground">{followerCount}</strong> followers
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Quick Create CTA (for owner) */}
-          {isOwner && (
+          {/* Quick Create CTA (for owner) or Follow button (for visitors) */}
+          {isOwner ? (
             <div className="flex items-center gap-2.5 w-full sm:w-auto shrink-0 pt-2 sm:pt-0">
               <Link
                 href="/upload"
@@ -400,52 +424,103 @@ export function ProfileView({
                 <Upload className="size-4 mr-2" /> Create
               </Link>
             </div>
+          ) : (
+            <div className="flex items-center gap-2.5 w-full sm:w-auto shrink-0 pt-2 sm:pt-0">
+              <button
+                type="button"
+                disabled={followLoading}
+                onClick={async () => {
+                  if (!isViewerLoggedIn) {
+                    toast.error('Please log in to follow contributors.')
+                    return
+                  }
+                  setFollowLoading(true)
+                  const prev = isFollowing
+                  setIsFollowing(!prev)
+                  setFollowerCount((c) => Math.max(0, c + (prev ? -1 : 1)))
+                  const res = await toggleFollowUser(profile.id)
+                  setFollowLoading(false)
+                  if (res.error) {
+                    setIsFollowing(prev)
+                    setFollowerCount((c) => Math.max(0, c + (prev ? 1 : -1)))
+                    toast.error(res.error)
+                    return
+                  }
+                  if (typeof res.followerCount === 'number') setFollowerCount(res.followerCount)
+                  toast.success(!prev ? 'Following contributor' : 'Unfollowed')
+                }}
+                className={`h-10 rounded-xl px-5 font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer ${
+                  isFollowing
+                    ? 'border border-border bg-muted text-foreground hover:bg-muted/80'
+                    : 'bg-primary text-primary-foreground hover:opacity-90'
+                }`}
+              >
+                {isFollowing ? <UserCheck className="size-4" /> : <UserPlus className="size-4" />}
+                <span>{isFollowing ? 'Following' : 'Follow'}</span>
+              </button>
+            </div>
           )}
 
         </div>
       </div>
 
-      {/* Navigation Tabs (Only for owner) */}
-      {isOwner && (
-        <div className="flex items-center gap-2 border-b border-border/60 pb-1 overflow-x-auto scrollbar-none">
-          <button
-            type="button"
-            onClick={() => setActiveTab('uploads')}
-            className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 ${
-              activeTab === 'uploads'
-                ? 'bg-muted text-foreground shadow-sm'
-                : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-            }`}
-          >
-            <Upload className="size-4" />
-            <span>My Posts ({uploads.length})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('activity')}
-            className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 ${
-              activeTab === 'activity'
-                ? 'bg-muted text-foreground shadow-sm'
-                : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-            }`}
-          >
-            <Activity className="size-4 text-primary" />
-            <span>My Activity ({likedImages.length + savedImages.length})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('settings')}
-            className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 ${
-              activeTab === 'settings'
-                ? 'bg-muted text-foreground shadow-sm'
-                : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-            }`}
-          >
-            <Edit3 className="size-4" />
-            <span>Profile Settings</span>
-          </button>
-        </div>
-      )}
+      {/* Navigation Tabs */}
+      <div className="flex items-center gap-2 border-b border-border/60 pb-1 overflow-x-auto scrollbar-none">
+        <button
+          type="button"
+          onClick={() => setActiveTab('uploads')}
+          className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 cursor-pointer ${
+            activeTab === 'uploads'
+              ? 'bg-muted text-foreground shadow-sm'
+              : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+          }`}
+        >
+          <Upload className="size-4" />
+          <span>{isOwner ? 'My Posts' : 'Posts'} ({uploads.length})</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('collections')}
+          className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 cursor-pointer ${
+            activeTab === 'collections'
+              ? 'bg-muted text-foreground shadow-sm'
+              : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+          }`}
+        >
+          <FolderHeart className="size-4 text-primary" />
+          <span>Collections ({initialCollections.length})</span>
+        </button>
+
+        {isOwner && (
+          <>
+            <button
+              type="button"
+              onClick={() => setActiveTab('activity')}
+              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 cursor-pointer ${
+                activeTab === 'activity'
+                  ? 'bg-muted text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+              }`}
+            >
+              <Activity className="size-4 text-primary" />
+              <span>My Activity ({likedImages.length + savedImages.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('settings')}
+              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 flex items-center gap-2 cursor-pointer ${
+                activeTab === 'settings'
+                  ? 'bg-muted text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+              }`}
+            >
+              <Edit3 className="size-4" />
+              <span>Profile Settings</span>
+            </button>
+          </>
+        )}
+      </div>
 
       {/* Tab: Uploads Grid */}
       {activeTab === 'uploads' && (
@@ -587,6 +662,103 @@ export function ProfileView({
                       </div>
                     </div>
                   </div>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Tab: Collections */}
+      {activeTab === 'collections' && (
+        <div className="flex flex-col gap-4">
+          {isOwner && (
+            <div className="flex justify-end">
+              <Link
+                href="/collections"
+                className={buttonVariants({
+                  variant: 'outline',
+                  className: 'rounded-xl h-9 text-xs font-semibold flex items-center gap-1.5',
+                })}
+              >
+                <FolderHeart className="size-3.5 text-primary" />
+                Manage in Community Space
+              </Link>
+            </div>
+          )}
+
+          {initialCollections.length === 0 ? (
+            <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-border bg-card">
+              <div className="size-14 rounded-2xl bg-muted grid place-items-center mb-3.5 text-muted-foreground">
+                <FolderHeart className="size-6" />
+              </div>
+              <h3 className="text-base font-bold tracking-tight text-foreground mb-1">
+                {isOwner ? 'No collections yet' : 'No public collections'}
+              </h3>
+              <p className="text-xs text-muted-foreground max-w-sm mb-5">
+                {isOwner
+                  ? 'Create a collection to store and share your favorite links and photos.'
+                  : 'This contributor has not shared any public collections yet.'}
+              </p>
+              {isOwner && (
+                <Link
+                  href="/collections"
+                  className={buttonVariants({
+                    variant: 'default',
+                    className: 'rounded-xl h-9 bg-primary text-primary-foreground font-semibold flex items-center justify-center',
+                  })}
+                >
+                  <FolderHeart className="size-4 mr-1.5" /> Open Community Space
+                </Link>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {initialCollections.map((col) => {
+                const VisIcon =
+                  col.visibility === 'private'
+                    ? Lock
+                    : col.visibility === 'unlisted'
+                    ? Link2
+                    : Globe
+                return (
+                  <Link
+                    key={col.id}
+                    href={`/collections/${col.slug}`}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:border-foreground/25 hover:shadow-md"
+                  >
+                    <div className="relative aspect-[16/9] w-full bg-muted/50 overflow-hidden">
+                      {col.cover_image_url ? (
+                        <img
+                          src={col.cover_image_url}
+                          alt={col.title}
+                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center text-muted-foreground/50">
+                          <FolderHeart className="size-8" />
+                        </div>
+                      )}
+                      {isOwner && (
+                        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+                          <VisIcon className="size-3" />
+                          {col.visibility}
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-4 flex flex-col gap-1">
+                      <h4 className="font-semibold text-sm text-foreground truncate group-hover:text-primary transition-colors">
+                        {col.title}
+                      </h4>
+                      {col.description && (
+                        <p className="text-xs text-muted-foreground line-clamp-2">{col.description}</p>
+                      )}
+                      <div className="mt-2 pt-2 border-t border-border/50 flex items-center justify-between text-[11px] text-muted-foreground">
+                        <span>{col.items_count} items</span>
+                        <span>{col.views} views</span>
+                      </div>
+                    </div>
+                  </Link>
                 )
               })}
             </div>

@@ -96,7 +96,7 @@ export default async function CollectionDetailPage({
           ]}
         />
 
-        <CollectionDetail initialData={data} />
+        <CollectionDetail initialData={data} isLoggedIn={isLoggedIn} />
       </div>
     </ExploreApp>
   )

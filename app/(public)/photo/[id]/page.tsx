@@ -412,6 +412,8 @@ export default async function PhotoDetailPage({ params }: Props) {
               {/* Interactive Engagement Bar: Views, Likes, Dislikes */}
               <PhotoEngagementBar
                 imageId={image.id}
+                photoUrl={image.image_url}
+                photoTitle={image.title || descriptiveAlt}
                 initialLikes={image.favorites_count ?? 0}
                 initialDislikes={image.dislikes_count ?? 0}
                 initialViews={image.views ?? 0}
