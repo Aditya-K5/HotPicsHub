@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
-import { Home, Grid3x3, User, Star, Video, X, Menu, Shield, LogIn, UserPlus, Trophy, MessageSquare, Bookmark } from 'lucide-react'
+import { Home, Grid3x3, User, Star, Video, X, Menu, Shield, LogIn, UserPlus, Trophy, MessageSquare, Bookmark, FolderHeart } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -221,6 +221,16 @@ export function Sidebar({
         />
 
         <NavItem
+          href="/collections"
+          icon={FolderHeart}
+          label="Collections"
+          active={currentPath?.startsWith('/collections') ?? false}
+          isCollapsed={effectiveCollapsed}
+          badge="NEW"
+          onClick={(e) => handleItemNav('/collections', e)}
+        />
+
+        <NavItem
           href="/pornstar"
           icon={User}
           label="Pornstars"
@@ -415,6 +425,16 @@ export function MobileSidebarDrawer({
             active={currentPath?.startsWith('/categories') ?? false}
             className="my-0.5"
             onClick={(e) => handleMobileNav('/categories', e)}
+          />
+
+          <NavItem
+            href="/collections"
+            icon={FolderHeart}
+            label="Collections"
+            active={currentPath?.startsWith('/collections') ?? false}
+            className="my-0.5"
+            badge="NEW"
+            onClick={(e) => handleMobileNav('/collections', e)}
           />
 
           <NavItem
