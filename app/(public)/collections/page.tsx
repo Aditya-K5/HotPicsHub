@@ -10,9 +10,9 @@ import type { Metadata } from 'next'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'User Collections — Links & Photos | HotPicsHub',
+  title: 'Community Space — Shared Collections of Links & Photos | HotPicsHub',
   description:
-    'Browse, store, and share curated collections of links and photos on HotPicsHub.',
+    'Explore the HotPicsHub community space to discover, store, and share curated collections of links and photos.',
 }
 
 export default async function CollectionsPage() {
@@ -42,7 +42,7 @@ export default async function CollectionsPage() {
         <Breadcrumbs
           items={[
             { name: 'Home', href: '/' },
-            { name: 'Collections' },
+            { name: 'Community Space' },
           ]}
         />
 

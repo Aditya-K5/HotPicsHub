@@ -200,6 +200,13 @@ export async function getCollectionBySlug(
       return { error: itemsErr.message }
     }
 
+    if (!isOwner) {
+      await supabaseAdmin
+        .from('collections')
+        .update({ views: Number(collection.views ?? 0) + 1 })
+        .eq('id', collection.id)
+    }
+
     return {
       data: {
         id: String(collection.id),
@@ -210,7 +217,7 @@ export async function getCollectionBySlug(
         visibility: (collection.visibility as CollectionVisibility) || 'public',
         cover_image_url: typeof collection.cover_image_url === 'string' ? collection.cover_image_url : null,
         items_count: Number(collection.items_count ?? 0),
-        views: Number(collection.views ?? 0),
+        views: Number(collection.views ?? 0) + (isOwner ? 0 : 1),
         created_at: String(collection.created_at),
         updated_at: String(collection.updated_at),
         owner: normalizeOwner(collection.owner),

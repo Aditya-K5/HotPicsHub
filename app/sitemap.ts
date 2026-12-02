@@ -133,12 +133,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .filter((url): url is string => Boolean(url))
         .slice(0, 50),
     },
-    {
-      url: `${baseUrl}/leaderboard`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
   ]
 
   const categoryRoutes: MetadataRoute.Sitemap = (categories || []).map((cat) => {

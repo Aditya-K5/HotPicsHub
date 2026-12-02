@@ -19,7 +19,6 @@ import {
   Eye,
   ThumbsUp,
   ThumbsDown,
-  Trophy,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 import { formatImageAltText } from '@/lib/seo/image-seo'
@@ -325,13 +324,6 @@ export default async function PhotoDetailPage({ params }: Props) {
                 className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
               >
                 Tags
-              </Link>
-              <Link
-                href="/leaderboard"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 transition ml-1"
-              >
-                <Trophy className="size-3" />
-                <span>Leaderboard</span>
               </Link>
             </div>
           </div>

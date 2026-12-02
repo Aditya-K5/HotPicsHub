@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
-import { Home, Grid3x3, User, Star, Video, X, Menu, Shield, LogIn, UserPlus, Trophy, MessageSquare, Bookmark, FolderHeart } from 'lucide-react'
+import { Home, Grid3x3, User, Star, Video, X, Menu, Shield, LogIn, UserPlus, MessageSquare, Bookmark, FolderHeart } from 'lucide-react'
 
 export type SidebarCategory = { id: string; name: string; slug?: string }
 
@@ -223,7 +223,7 @@ export function Sidebar({
         <NavItem
           href="/collections"
           icon={FolderHeart}
-          label="Collections"
+          label="Community"
           active={currentPath?.startsWith('/collections') ?? false}
           isCollapsed={effectiveCollapsed}
           badge="NEW"
@@ -255,15 +255,6 @@ export function Sidebar({
           active={currentPath?.startsWith('/creator') || currentPath?.startsWith('/creators') || false}
           isCollapsed={effectiveCollapsed}
           onClick={(e) => handleItemNav('/creator', e)}
-        />
-
-        <NavItem
-          href="/leaderboard"
-          icon={Trophy}
-          label="Leaderboard"
-          active={currentPath === '/leaderboard'}
-          isCollapsed={effectiveCollapsed}
-          onClick={(e) => handleItemNav('/leaderboard', e)}
         />
 
         <NavItem
@@ -462,15 +453,6 @@ export function MobileSidebarDrawer({
             active={currentPath?.startsWith('/creator') || currentPath?.startsWith('/creators') || false}
             className="my-0.5"
             onClick={(e) => handleMobileNav('/creator', e)}
-          />
-
-          <NavItem
-            href="/leaderboard"
-            icon={Trophy}
-            label="Leaderboard"
-            active={currentPath === '/leaderboard'}
-            className="my-0.5"
-            onClick={(e) => handleMobileNav('/leaderboard', e)}
           />
 
           <NavItem
