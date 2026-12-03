@@ -4,7 +4,7 @@ import { jsonNoStore, jsonPublic } from '@/lib/cache/http'
 import { CACHE_TTL, HTTP_CACHE } from '@/lib/cache/policy'
 import { getImageBrowsePage, getSearchImagePage, getGalleryImages } from '@/lib/data/public-gallery'
 import { loadSearchPersonalization } from '@/lib/services/search-personalization'
-import { createClient } from '@/lib/supabase/server'
+import { createClient, hasSupabaseAuthCookie } from '@/lib/supabase/server'
 import { seededShuffleArray } from '@/lib/utils'
 
 /** In-memory memoization for seeded feeds to make next-page pagination instantaneous (<5ms) */
@@ -92,11 +92,13 @@ export async function GET(request: Request) {
     // Both branches share the same cached accessors, so a search and a browse
     // request can never disagree about pagination or ordering.
     if (rawQuery.trim()) {
-      // Authentication is checked only for search. Anonymous results remain
-      // publicly cacheable; signed-in ranking is isolated by user in Redis and
-      // is never allowed into a shared browser/CDN cache.
-      const supabase = await createClient()
-      const { data: { user } } = await supabase.auth.getUser()
+      // Authentication is checked only when an auth cookie is present.
+      let user = null
+      if (await hasSupabaseAuthCookie()) {
+        const supabase = await createClient()
+        const { data } = await supabase.auth.getUser()
+        user = data.user
+      }
       const personalization = user ? await loadSearchPersonalization(user.id) : null
       const payload = await getSearchImagePage({
         page,

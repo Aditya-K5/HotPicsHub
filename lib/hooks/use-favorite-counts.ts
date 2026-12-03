@@ -1,22 +1,16 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
 
 /**
- * Realtime favorite counter.
+ * Client favorite counter.
  *
  * Keeps a map of image id -> favorites count, initialized from the
- * server-rendered image list and then kept live via a Supabase Realtime
- * subscription on `public.images` UPDATE events (the `favorites_count`
- * column is maintained by the `sync_favorites_count` trigger — see
- * favorites-counter-migration.sql). Because the realtime channel listens on
- * the `images` table, every visitor sees other users' favorite counts change
- * live, not just their own.
+ * server-rendered/cached image list. Optimistically updates on toggle (`applyDelta`)
+ * and reconciles with the authoritative value returned by the server (`setCount`).
  *
- * `applyDelta` is used for optimistic local updates when the current user
- * toggles a favorite; `setCount` reconciles with the authoritative value
- * returned by the server after the toggle completes.
+ * Deliberately avoids opening a global Postgres Realtime subscription on `public.images`
+ * so idle browsers and view-count updates do not flood Supabase Realtime log ingestion.
  */
 export function useFavoriteCounts(
   images: Array<{ id: string; favorites_count?: number }>
@@ -42,36 +36,6 @@ export function useFavoriteCounts(
       return changed ? next : prev
     })
   }, [images])
-
-  // Realtime subscription: favorites_count changes made by ANY user.
-  useEffect(() => {
-    const supabase = createClient()
-    const channel = supabase
-      .channel('favorite-counts')
-      .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'images' },
-        (payload) => {
-          const row = payload.new as { id?: string; favorites_count?: number } | null
-          if (
-            row &&
-            typeof row.id === 'string' &&
-            typeof row.favorites_count === 'number'
-          ) {
-            const id = row.id
-            const count = row.favorites_count
-            setCounts((prev) =>
-              prev[id] === count ? prev : { ...prev, [id]: count }
-            )
-          }
-        }
-      )
-      .subscribe()
-
-    return () => {
-      supabase.removeChannel(channel)
-    }
-  }, [])
 
   /** Optimistically add/subtract 1 for the current user's own toggle. */
   const applyDelta = useCallback((id: string, delta: number) => {

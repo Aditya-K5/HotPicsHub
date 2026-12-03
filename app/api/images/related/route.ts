@@ -1,4 +1,4 @@
-import { createAdminClient, createClient } from '@/lib/supabase/server'
+import { createAdminClient, createClient, hasSupabaseAuthCookie } from '@/lib/supabase/server'
 import { jsonNoStore } from '@/lib/cache/http'
 import { getRelatedImages } from '@/lib/data/public-gallery'
 import type {
@@ -54,10 +54,12 @@ export async function GET(request: Request) {
       return jsonNoStore({ error: 'imageId is required' }, { status: 400 })
     }
 
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
+    let user = null
+    if (await hasSupabaseAuthCookie()) {
+      const supabase = await createClient()
+      const { data } = await supabase.auth.getUser()
+      user = data.user
+    }
 
     const adminClient = await createAdminClient()
 

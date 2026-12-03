@@ -62,6 +62,10 @@ export function CommentsPanel({
   const [userLoggedIn, setUserLoggedIn] = useState(isLoggedIn)
 
   useEffect(() => {
+    if (isLoggedIn) {
+      setUserLoggedIn(true)
+      return
+    }
     let isMounted = true
     const supabase = createClient()
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -69,25 +73,25 @@ export function CommentsPanel({
         setUserLoggedIn(true)
       }
     })
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (isMounted) {
-        setUserLoggedIn(Boolean(session?.user))
-      }
-    })
     return () => {
       isMounted = false
-      subscription.unsubscribe()
     }
-  }, [])
+  }, [isLoggedIn])
   const [comments, setComments] = useState<PhotoComment[]>(initialComments)
   const [loading, setLoading] = useState(initialComments.length === 0)
   const [submitting, setSubmitting] = useState(false)
   const [content, setContent] = useState('')
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
+  const skipInitialFetchRef = useRef(initialComments.length > 0)
 
-  // Fetch comments on mount or imageId change
+  // Fetch comments on mount (only if SSR did not already provide them) or when imageId changes
   useEffect(() => {
+    if (skipInitialFetchRef.current) {
+      skipInitialFetchRef.current = false
+      setLoading(false)
+      return
+    }
     let isCancelled = false
 
     async function load() {

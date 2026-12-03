@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
 import { toggleReaction as serverToggleReaction } from '@/lib/actions/image-actions'
 
 export type ImageReactionType = 'like' | 'dislike' | null
@@ -55,7 +54,8 @@ export function formatMetricCount(count: number): string {
 }
 
 /**
- * Hook for managing likes, dislikes, total views, and user reactions with Realtime synchronization.
+ * Hook for managing likes, dislikes, and views with optimistic local updates
+ * and server-action reconciliation (without a global Postgres Realtime channel).
  */
 export function useImageReactions(
   initialImages: Array<{
@@ -101,50 +101,6 @@ export function useImageReactions(
       return changed ? next : prev
     })
   }, [initialImages])
-
-  // Realtime subscription for multi-client view & reaction updates
-  useEffect(() => {
-    const supabase = createClient()
-    const channel = supabase
-      .channel('image-metrics-sync')
-      .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'images' },
-        (payload) => {
-          const row = payload.new as any
-          if (row && typeof row.id === 'string') {
-            setStats((prev) => {
-              const current = prev[row.id] ?? { likes: 0, dislikes: 0, views: 0 }
-              const updatedLikes = typeof row.favorites_count === 'number' ? row.favorites_count : current.likes
-              const updatedDislikes = typeof row.dislikes_count === 'number' ? row.dislikes_count : current.dislikes
-              const updatedViews = typeof row.views === 'number' ? row.views : current.views
-
-              if (
-                current.likes === updatedLikes &&
-                current.dislikes === updatedDislikes &&
-                current.views === updatedViews
-              ) {
-                return prev
-              }
-
-              return {
-                ...prev,
-                [row.id]: {
-                  likes: updatedLikes,
-                  dislikes: updatedDislikes,
-                  views: updatedViews,
-                },
-              }
-            })
-          }
-        }
-      )
-      .subscribe()
-
-    return () => {
-      supabase.removeChannel(channel)
-    }
-  }, [])
 
   /**
    * Handle user voting (like or dislike) with immediate optimistic local UI update.

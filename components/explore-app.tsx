@@ -31,6 +31,7 @@ import { useColumnCount, useGalleryGridSize } from '@/lib/hooks/use-column-count
 import { GridSizeSelector } from '@/components/grid-size-selector'
 import { useSearchSuggestions } from '@/lib/queries'
 import type { ExtraImageItem } from '@/lib/utils/gallery-photos'
+import { scheduleImageViewCount } from '@/lib/utils/view-dedupe'
 
 export type GalleryImage = {
   id: string
@@ -245,35 +246,77 @@ export function ExploreApp({
   useEffect(() => {
     let isMounted = true
     const supabase = createClient()
+    const AUTH_CACHE_KEY = 'hph_auth_hydration_v1'
+    const AUTH_CACHE_TTL_MS = 5 * 60 * 1000
 
     async function syncAuth() {
       try {
         const { data: { session } } = await supabase.auth.getSession()
         if (!isMounted || !session?.user) return
         setIsLoggedIn(true)
-        const role = session.user.user_metadata?.role || session.user.app_metadata?.role
-        if (role === 'admin') {
+
+        const userId = session.user.id
+        const metaRole = session.user.user_metadata?.role || session.user.app_metadata?.role
+        if (metaRole === 'admin') {
           setIsAdmin(true)
-        } else {
+        }
+
+        // Reuse short-lived session cache so route navigation doesn't re-query `profiles` & `favorites`
+        let cached: { userId?: string; isAdmin?: boolean; favorites?: string[]; ts?: number } | null = null
+        try {
+          const raw = sessionStorage.getItem(AUTH_CACHE_KEY)
+          if (raw) {
+            const parsed = JSON.parse(raw)
+            if (parsed?.userId === userId && typeof parsed.ts === 'number' && Date.now() - parsed.ts < AUTH_CACHE_TTL_MS) {
+              cached = parsed
+            }
+          }
+        } catch {}
+
+        if (cached) {
+          if (cached.isAdmin) setIsAdmin(true)
+          if (initialFavorites.length === 0 && Array.isArray(cached.favorites)) {
+            setFavorites(cached.favorites)
+          }
+          return
+        }
+
+        let resolvedAdmin = metaRole === 'admin' || initialIsAdmin
+        if (!resolvedAdmin && !initialIsLoggedIn) {
           const { data } = await supabase
             .from('profiles')
             .select('role')
-            .eq('id', session.user.id)
-            .single()
+            .eq('id', userId)
+            .maybeSingle()
           if (isMounted && data?.role === 'admin') {
+            resolvedAdmin = true
             setIsAdmin(true)
           }
         }
 
+        let resolvedFavorites = initialFavorites
         if (initialFavorites.length === 0) {
           const { data } = await supabase
             .from('favorites')
             .select('image_id')
-            .eq('user_id', session.user.id)
+            .eq('user_id', userId)
           if (isMounted && data) {
-            setFavorites(data.map((f: any) => f.image_id))
+            resolvedFavorites = data.map((f: any) => f.image_id)
+            setFavorites(resolvedFavorites)
           }
         }
+
+        try {
+          sessionStorage.setItem(
+            AUTH_CACHE_KEY,
+            JSON.stringify({
+              userId,
+              isAdmin: resolvedAdmin,
+              favorites: resolvedFavorites,
+              ts: Date.now(),
+            })
+          )
+        } catch {}
       } catch {}
     }
 
@@ -285,6 +328,10 @@ export function ExploreApp({
       if (!session?.user) {
         setIsAdmin(false)
         setFavorites([])
+        try {
+          sessionStorage.removeItem(AUTH_CACHE_KEY)
+          sessionStorage.removeItem('hph_user_icon_v1')
+        } catch {}
       }
     })
 
@@ -1242,7 +1289,7 @@ export function ExploreApp({
       setVisualOrder(positions.map((p) => p.idx))
     }
 
-    await incrementViewCount(image.id)
+    scheduleImageViewCount(image.id, incrementViewCount)
   }
 
   async function handleSelectViewerImage(newImage: {
@@ -1278,7 +1325,7 @@ export function ExploreApp({
       setViewerIndex(existingIdx)
       setViewerImageId(newImage.id)
       pushImageUrl(newImage.id)
-      await incrementViewCount(newImage.id)
+      scheduleImageViewCount(newImage.id, incrementViewCount)
       return
     }
 
@@ -1314,7 +1361,7 @@ export function ExploreApp({
     setViewerIndex(currentIdx + 1)
     setViewerImageId(newImage.id)
     pushImageUrl(newImage.id)
-    await incrementViewCount(newImage.id)
+    scheduleImageViewCount(newImage.id, incrementViewCount)
   }
 
   async function handleToggleFavorite(id: string) {
@@ -1332,9 +1379,10 @@ export function ExploreApp({
     }
     // Optimistic UI
     const wasFavorited = favorites.includes(id)
-    setFavorites((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
-    )
+    const nextFavorites = wasFavorited
+      ? favorites.filter((item) => item !== id)
+      : [...favorites, id]
+    setFavorites(nextFavorites)
     // Optimistic counter (Instagram-style ±1)
     applyFavoriteDelta(id, wasFavorited ? -1 : 1)
 
@@ -1348,6 +1396,13 @@ export function ExploreApp({
       toast.error(res.error)
       return
     }
+    try {
+      const raw = sessionStorage.getItem('hph_auth_hydration_v1')
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        sessionStorage.setItem('hph_auth_hydration_v1', JSON.stringify({ ...parsed, favorites: nextFavorites }))
+      }
+    } catch {}
     // Reconcile with the authoritative count from the server
     if (typeof res.favoritesCount === 'number') {
       setFavoriteCount(id, res.favoritesCount)
@@ -2068,7 +2123,7 @@ export function ExploreApp({
               pushImageUrl(image.id)
             }
             if (!image) return
-            await incrementViewCount(image.id)
+            scheduleImageViewCount(image.id, incrementViewCount)
           }}
           onSelectImage={handleSelectViewerImage}
           onClose={closeViewer}

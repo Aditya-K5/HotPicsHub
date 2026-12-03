@@ -69,25 +69,47 @@ export function PhotoEngagementBar({
   const [userVote, setUserVote] = useState<'like' | 'dislike' | null>(null)
   const [isPending, startTransition] = useTransition()
 
-  // Hydrate local vote and save status on mount
+  // Hydrate local vote and save status on mount (reusing session caches to avoid Supabase Auth/DB spam)
   useEffect(() => {
     setUserVote(getSavedVote(imageId))
+    if (initialSaved) return
 
+    let active = true
     const supabase = createClient()
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) {
-        supabase
-          .from('favorites')
-          .select('image_id')
-          .eq('user_id', user.id)
-          .eq('image_id', imageId)
-          .maybeSingle()
-          .then(({ data }) => {
-            if (data) setIsSaved(true)
-          })
-      }
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      const user = session?.user
+      if (!user || !active) return
+
+      try {
+        const raw = sessionStorage.getItem('hph_auth_hydration_v1')
+        if (raw) {
+          const parsed = JSON.parse(raw)
+          if (
+            parsed?.userId === user.id &&
+            Array.isArray(parsed.favorites) &&
+            typeof parsed.ts === 'number' &&
+            Date.now() - parsed.ts < 5 * 60 * 1000
+          ) {
+            if (parsed.favorites.includes(imageId)) setIsSaved(true)
+            return
+          }
+        }
+      } catch {}
+
+      supabase
+        .from('favorites')
+        .select('image_id')
+        .eq('user_id', user.id)
+        .eq('image_id', imageId)
+        .maybeSingle()
+        .then(({ data }) => {
+          if (active && data) setIsSaved(true)
+        })
     })
-  }, [imageId])
+    return () => {
+      active = false
+    }
+  }, [imageId, initialSaved])
 
   // Sync if initial props change
   useEffect(() => {

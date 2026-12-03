@@ -7,6 +7,7 @@ import { useColumnCount, useGalleryGridSize } from '@/lib/hooks/use-column-count
 import { GridSizeSelector } from '@/components/grid-size-selector'
 import { toast } from 'sonner'
 import { toggleFavorite, incrementViewCount } from '@/lib/actions/image-actions'
+import { scheduleImageViewCount } from '@/lib/utils/view-dedupe'
 import { CldImage } from '@/components/ui/cld-image'
 import { ImageGridSkeleton } from '@/components/image-skeleton'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
@@ -104,6 +105,7 @@ export function ModelGallery({
         model_name: data.model?.name ?? undefined,
         model_slug: data.model?.slug ?? undefined,
         src: img.image_url,
+        extra_images: img.extra_images ?? [],
         ratio: img.ratio,
         description: img.description ?? '',
         width: img.width,
@@ -158,7 +160,7 @@ export function ModelGallery({
       setVisualOrder(positions.map((p) => p.idx))
     }
 
-    await incrementViewCount(image.id)
+    scheduleImageViewCount(image.id, incrementViewCount)
   }
 
   async function handleSelectViewerImage(newImage: {
@@ -192,7 +194,7 @@ export function ModelGallery({
     const existingIdx = list.findIndex((img) => img.id === newImage.id)
     if (existingIdx >= 0) {
       setViewerIndex(existingIdx)
-      await incrementViewCount(newImage.id)
+      scheduleImageViewCount(newImage.id, incrementViewCount)
       return
     }
 
@@ -221,7 +223,7 @@ export function ModelGallery({
     ]
     setViewerImages(nextList)
     setViewerIndex(currentIdx + 1)
-    await incrementViewCount(newImage.id)
+    scheduleImageViewCount(newImage.id, incrementViewCount)
   }
 
   async function handleToggleFavorite(id: string) {
@@ -417,7 +419,7 @@ export function ModelGallery({
             setViewerIndex(idx)
             const list = viewerImages.length > 0 ? viewerImages : renderedImages
             if (list[idx]?.id) {
-              await incrementViewCount(list[idx].id)
+              scheduleImageViewCount(list[idx].id, incrementViewCount)
             }
           }}
           onSelectImage={handleSelectViewerImage}
