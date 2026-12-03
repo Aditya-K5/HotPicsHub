@@ -116,11 +116,6 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
       setStatusType('error')
       return
     }
-    if (!categoryId) {
-      setStatus('Please select a category.')
-      setStatusType('error')
-      return
-    }
 
     setUploading(true)
     setStatus('')
@@ -412,21 +407,19 @@ export function CloudinaryUploader({ categories = [], allTags = [] }: { categori
                   </div>
 
                   <label className="flex flex-col gap-2 text-sm">
-                    <span>Category</span>
+                    <span>Category <span className="text-muted-foreground font-normal">(Optional)</span></span>
                     <select
                       value={categoryId}
                       onChange={(e) => setCategoryId(e.target.value)}
                       className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10"
-                      required
                     >
-                      <option value="" disabled>Select category</option>
+                      <option value="">No category</option>
                       {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                      {categories.length === 0 && <option value="" disabled>No categories yet — create one under “Categories & tags”</option>}
                     </select>
                   </label>
 
                   <div className="flex flex-col gap-2 text-sm">
-                    <span id="upload-tags-label">Search Tags <span className="text-muted-foreground font-normal">(Private — used only for search, never shown to visitors)</span></span>
+                    <span id="upload-tags-label">Search Tags <span className="text-muted-foreground font-normal">(Optional — private, used only for search, never shown to visitors)</span></span>
                     <TagCombobox
                       allTags={tagPool}
                       selected={selectedTags}
