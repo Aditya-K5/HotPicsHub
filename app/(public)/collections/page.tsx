@@ -4,20 +4,18 @@ import { isUserAdmin } from '@/lib/auth-admin'
 import {
   getPublicCollections,
   getUserCollections,
-  getFollowingCollections,
-  getUserLikedCollectionIds,
 } from '@/lib/data/collection-queries'
 import { ExploreApp } from '@/components/explore-app'
-import { CollectionsExplorer } from '@/components/collections/collections-explorer'
+import { CollectionsLibrary } from '@/components/collections/collections-library'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Community Space — Posts, Links, Photos & RedGIFs | HotPicsHub',
+  title: 'Collections — Store & Share Links and Photos | HotPicsHub',
   description:
-    'Reddit-style community feed to share text posts, RedGIFs, links, and photo collections on HotPicsHub.',
+    'Create, organize, and share collections of your favorite links and photos on HotPicsHub.',
 }
 
 export default async function CollectionsPage() {
@@ -26,24 +24,16 @@ export default async function CollectionsPage() {
     await Promise.all([
       supabase.auth.getUser(),
       getCategoryList(),
-      getPublicCollections({ limit: 24, offset: 0 }),
+      getPublicCollections({ scope: 'collections', limit: 24, offset: 0 }),
     ])
 
   const user = userResp?.user ?? null
   const isLoggedIn = Boolean(user)
   const isAdmin = user ? isUserAdmin(user) : false
 
-  const [
-    { collections: myCollections },
-    { collections: followingCollections },
-    likedIds,
-  ] = user
-    ? await Promise.all([
-        getUserCollections(user.id, true),
-        getFollowingCollections(user.id, 40),
-        getUserLikedCollectionIds(user.id),
-      ])
-    : [{ collections: [] }, { collections: [] }, []]
+  const { collections: myCollections } = user
+    ? await getUserCollections(user.id, true, 'collections')
+    : { collections: [] }
 
   return (
     <ExploreApp
@@ -52,20 +42,18 @@ export default async function CollectionsPage() {
       isAdmin={isAdmin}
       showFooter={false}
     >
-      <div className="mx-auto w-full max-w-5xl p-4 md:p-8 flex flex-col gap-6">
+      <div className="mx-auto w-full max-w-6xl p-4 md:p-8 flex flex-col gap-6">
         <Breadcrumbs
           items={[
             { name: 'Home', href: '/' },
-            { name: 'Community Space' },
+            { name: 'Collections' },
           ]}
         />
 
-        <CollectionsExplorer
+        <CollectionsLibrary
           initialPublicCollections={publicCollections}
           totalPublicCount={totalCount}
           initialMyCollections={myCollections}
-          initialFollowingCollections={followingCollections}
-          initialLikedIds={likedIds}
           isLoggedIn={isLoggedIn}
           currentUserId={user?.id ?? null}
         />

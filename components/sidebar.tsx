@@ -223,11 +223,20 @@ export function Sidebar({
         <NavItem
           href="/collections"
           icon={FolderHeart}
-          label="Community"
+          label="Collections"
           active={currentPath?.startsWith('/collections') ?? false}
           isCollapsed={effectiveCollapsed}
-          badge="NEW"
           onClick={(e) => handleItemNav('/collections', e)}
+        />
+
+        <NavItem
+          href="/community"
+          icon={MessageSquare}
+          label="Community"
+          active={currentPath?.startsWith('/community') ?? false}
+          isCollapsed={effectiveCollapsed}
+          badge="NEW"
+          onClick={(e) => handleItemNav('/community', e)}
         />
 
         <NavItem
@@ -421,11 +430,20 @@ export function MobileSidebarDrawer({
           <NavItem
             href="/collections"
             icon={FolderHeart}
-            label="Community"
+            label="Collections"
             active={currentPath?.startsWith('/collections') ?? false}
             className="my-0.5"
-            badge="NEW"
             onClick={(e) => handleMobileNav('/collections', e)}
+          />
+
+          <NavItem
+            href="/community"
+            icon={MessageSquare}
+            label="Community"
+            active={currentPath?.startsWith('/community') ?? false}
+            className="my-0.5"
+            badge="NEW"
+            onClick={(e) => handleMobileNav('/community', e)}
           />
 
           <NavItem

@@ -56,7 +56,7 @@ export default async function PublicProfilePage({ params }: Props) {
   ] = await Promise.all([
     getUserProfile(id),
     getUserUploads(id, 1, 60),
-    getUserCollections(id, false),
+    getUserCollections(id, false, 'collections'),
     getUserFollowStats(id, currentUser?.id),
   ])
 

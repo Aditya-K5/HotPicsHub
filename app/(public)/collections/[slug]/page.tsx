@@ -96,7 +96,12 @@ export default async function CollectionDetailPage({
           ]}
         />
 
-        <CollectionDetail initialData={data} isLoggedIn={isLoggedIn} />
+        <CollectionDetail
+          initialData={data}
+          isLoggedIn={isLoggedIn}
+          backHref="/collections"
+          backLabel="Collections"
+        />
       </div>
     </ExploreApp>
   )

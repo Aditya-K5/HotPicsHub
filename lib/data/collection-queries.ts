@@ -5,6 +5,9 @@ import { parseRedgifsUrl } from '@/lib/utils/redgifs'
 export type CollectionVisibility = 'public' | 'unlisted' | 'private'
 export type CollectionPostType = 'collection' | 'text' | 'link' | 'photo' | 'redgif'
 export type CollectionItemType = 'link' | 'photo' | 'text' | 'redgif'
+export type CollectionScope = 'collections' | 'community' | 'all'
+
+const COMMUNITY_POST_TYPES: CollectionPostType[] = ['text', 'link', 'photo', 'redgif']
 
 export type CollectionOwner = {
   id: string
@@ -164,14 +167,16 @@ async function attachPhotoUrls(collections: CollectionSummary[]): Promise<Collec
 }
 
 /**
- * Fetch public collections for the /collections Community Space with optional pagination & tag filter.
+ * Fetch public collections or community posts with optional scope, pagination & tag filter.
  */
 export async function getPublicCollections(options?: {
+  scope?: CollectionScope
   query?: string
   tag?: string
   limit?: number
   offset?: number
 }): Promise<{ collections: CollectionSummary[]; totalCount: number; error?: string }> {
+  const scope = options?.scope ?? 'all'
   const limit = Math.min(Math.max(options?.limit ?? 24, 1), 100)
   const offset = Math.max(options?.offset ?? 0, 0)
   const q = options?.query?.trim()
@@ -185,6 +190,12 @@ export async function getPublicCollections(options?: {
       .eq('visibility', 'public')
       .order('updated_at', { ascending: false })
       .range(offset, offset + limit - 1)
+
+    if (scope === 'collections') {
+      req = req.eq('post_type', 'collection')
+    } else if (scope === 'community') {
+      req = req.in('post_type', COMMUNITY_POST_TYPES)
+    }
 
     if (q) {
       req = req.or(`title.ilike.%${q}%,description.ilike.%${q}%`)
@@ -233,7 +244,8 @@ export async function getUserLikedCollectionIds(userId: string): Promise<string[
  */
 export async function getFollowingCollections(
   userId: string,
-  limit = 40
+  limit = 40,
+  scope: CollectionScope = 'all'
 ): Promise<{ collections: CollectionSummary[]; followingIds: string[]; error?: string }> {
   try {
     const supabaseAdmin = await createAdminClient()
@@ -247,13 +259,21 @@ export async function getFollowingCollections(
     }
 
     const followingIds = followRows.map((r) => String(r.following_id))
-    const { data, error } = await supabaseAdmin
+    let req = supabaseAdmin
       .from('collections')
       .select('*, owner:profiles!collections_user_id_fkey(id, name, avatar_url)')
       .eq('visibility', 'public')
       .in('user_id', followingIds)
       .order('updated_at', { ascending: false })
       .limit(limit)
+
+    if (scope === 'collections') {
+      req = req.eq('post_type', 'collection')
+    } else if (scope === 'community') {
+      req = req.in('post_type', COMMUNITY_POST_TYPES)
+    }
+
+    const { data, error } = await req
 
     if (error) {
       return { collections: [], followingIds, error: error.message }
@@ -275,7 +295,8 @@ export async function getFollowingCollections(
  */
 export async function getUserCollections(
   userId: string,
-  includePrivate = false
+  includePrivate = false,
+  scope: CollectionScope = 'all'
 ): Promise<{ collections: CollectionSummary[]; error?: string }> {
   try {
     const supabaseAdmin = await createAdminClient()
@@ -287,6 +308,12 @@ export async function getUserCollections(
 
     if (!includePrivate) {
       req = req.eq('visibility', 'public')
+    }
+
+    if (scope === 'collections') {
+      req = req.eq('post_type', 'collection')
+    } else if (scope === 'community') {
+      req = req.in('post_type', COMMUNITY_POST_TYPES)
     }
 
     const { data, error } = await req
@@ -433,16 +460,16 @@ export async function getCollectionBySlug(
 }
 
 /**
- * Fetch public collections for sitemap generation.
+ * Fetch public collections & community posts for sitemap generation.
  */
 export async function getPublicCollectionsForSitemap(): Promise<
-  Array<{ slug: string; updated_at: string; cover_image_url: string | null }>
+  Array<{ slug: string; post_type: CollectionPostType; updated_at: string; cover_image_url: string | null }>
 > {
   try {
     const supabase = createPublicClient()
     const { data, error } = await supabase
       .from('collections')
-      .select('slug, updated_at, cover_image_url')
+      .select('slug, post_type, updated_at, cover_image_url')
       .eq('visibility', 'public')
       .order('updated_at', { ascending: false })
       .limit(500)
@@ -450,6 +477,7 @@ export async function getPublicCollectionsForSitemap(): Promise<
     if (error || !data) return []
     return data.map((row) => ({
       slug: String(row.slug),
+      post_type: (row.post_type as CollectionPostType) || 'collection',
       updated_at: String(row.updated_at),
       cover_image_url: typeof row.cover_image_url === 'string' ? row.cover_image_url : null,
     }))

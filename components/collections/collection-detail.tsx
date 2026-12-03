@@ -93,9 +93,13 @@ function getHostname(url: string | null): string {
 export function CollectionDetail({
   initialData,
   isLoggedIn = false,
+  backHref = '/collections',
+  backLabel = 'Collections',
 }: {
   initialData: CollectionDetailData
   isLoggedIn?: boolean
+  backHref?: string
+  backLabel?: string
 }) {
   const router = useRouter()
   const [collection, setCollection] = useState(initialData)
@@ -183,7 +187,7 @@ export function CollectionDetail({
   const mainBody = collection.body || collection.description
 
   function handleCopyShareLink() {
-    const url = `${window.location.origin}/collections/${collection.slug}`
+    const url = `${window.location.origin}${backHref}/${collection.slug}`
     navigator.clipboard.writeText(url).then(
       () => toast.success('Share link copied to clipboard!'),
       () => toast.error('Could not copy link.')
@@ -459,7 +463,7 @@ export function CollectionDetail({
         return
       }
       toast.success('Deleted')
-      router.push('/collections')
+      router.push(backHref)
     })
   }
 
@@ -517,11 +521,11 @@ export function CollectionDetail({
       {/* Top Back + Actions */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
-          href="/collections"
+          href={backHref}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
         >
           <ArrowLeft className="size-4" />
-          <span>Community Space</span>
+          <span>{backLabel}</span>
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -1120,7 +1124,7 @@ export function CollectionDetail({
             </form>
           ) : (
             <p className="text-xs text-muted-foreground">
-              <Link href={`/login?redirectTo=/collections/${collection.slug}`} className="text-primary underline">
+              <Link href={`/login?redirectTo=${backHref}/${collection.slug}`} className="text-primary underline">
                 Log in
               </Link>{' '}
               to join the discussion.

@@ -57,7 +57,7 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
     getUserUploads(user.id, 1, 60),
     getUserLikedImages(user.id, 1, 60),
     getUserSavedImages(user.id, 1, 60),
-    getUserCollections(user.id, true),
+    getUserCollections(user.id, true, 'collections'),
     getUserFollowStats(user.id, user.id),
   ])
 

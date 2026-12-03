@@ -7,6 +7,7 @@ import crypto from 'node:crypto'
 import { parseRedgifsUrl } from '@/lib/utils/redgifs'
 import {
   getPublicCollections,
+  type CollectionScope,
   type CollectionVisibility,
   type CollectionPostType,
   type CollectionSummary,
@@ -293,6 +294,7 @@ export async function createCollection(input: {
   }
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   return {
     data: {
       ...(data as CollectionSummary),
@@ -378,6 +380,7 @@ export async function updateCollection(
   }
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   revalidatePath(`/collections/${existing.slug}`)
   return {
     data: {
@@ -442,6 +445,7 @@ export async function deleteCollection(collectionId: string): Promise<{ success?
   }
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   revalidatePath(`/collections/${existing.slug}`)
   return { success: true }
 }
@@ -535,6 +539,7 @@ export async function addLinkToCollection(input: {
   }
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   revalidatePath(`/collections/${collection.slug}`)
   return {
     data: {
@@ -589,6 +594,7 @@ export async function addTextToCollection(input: {
   }
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   revalidatePath(`/collections/${collection.slug}`)
   return { data: data as CollectionItem }
 }
@@ -642,6 +648,7 @@ export async function addPhotoUrlToCollection(input: {
   }
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   revalidatePath(`/collections/${collection.slug}`)
   return { data: data as CollectionItem }
 }
@@ -679,6 +686,7 @@ export async function deleteCollectionItem(itemId: string): Promise<{ success?: 
   const slug = colObj && typeof colObj === 'object' && 'slug' in colObj ? String(colObj.slug) : null
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   if (slug) revalidatePath(`/collections/${slug}`)
   return { success: true }
 }
@@ -782,6 +790,7 @@ export async function toggleCollectionLike(
     .maybeSingle()
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   if (col?.slug) revalidatePath(`/collections/${col.slug}`)
 
   return {
@@ -830,6 +839,7 @@ export async function addCollectionComment(
 
   const authorRaw = Array.isArray(data.author) ? data.author[0] : data.author
   revalidatePath('/collections')
+  revalidatePath('/community')
   revalidatePath(`/collections/${col.slug}`)
 
   return {
@@ -873,6 +883,7 @@ export async function deleteCollectionComment(commentId: string): Promise<{ succ
 
   if (error) return { error: error.message }
   revalidatePath('/collections')
+  revalidatePath('/community')
   return { success: true }
 }
 
@@ -912,6 +923,7 @@ export async function toggleFollowUser(
     .eq('following_id', targetUserId)
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   revalidatePath(`/user/${targetUserId}`)
   return { following: !existing, followerCount: count ?? 0 }
 }
@@ -1013,6 +1025,7 @@ export async function cloneCollection(
   }
 
   revalidatePath('/collections')
+  revalidatePath('/community')
   return { slug: created.slug }
 }
 
@@ -1058,6 +1071,7 @@ export async function getMyCollectionsForPicker(): Promise<{
     .from('collections')
     .select('id, title, slug, visibility, items_count')
     .eq('user_id', user.id)
+    .eq('post_type', 'collection')
     .order('updated_at', { ascending: false })
     .limit(50)
 
@@ -1077,6 +1091,7 @@ export async function getMyCollectionsForPicker(): Promise<{
 }
 
 export async function loadMorePublicCollections(options: {
+  scope?: CollectionScope
   offset: number
   limit?: number
   query?: string

@@ -141,15 +141,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/community`,
+      lastModified: currentDate,
+      changeFrequency: 'daily',
+      priority: 0.8,
+    },
   ]
 
-  const collectionRoutes: MetadataRoute.Sitemap = (publicCollections || []).map((col) => ({
-    url: `${baseUrl}/collections/${col.slug}`,
-    lastModified: col.updated_at ? new Date(col.updated_at) : currentDate,
-    changeFrequency: 'weekly',
-    priority: 0.7,
-    images: col.cover_image_url ? [col.cover_image_url] : undefined,
-  }))
+  const collectionRoutes: MetadataRoute.Sitemap = (publicCollections || []).map((col) => {
+    const prefix = col.post_type === 'collection' ? 'collections' : 'community'
+    return {
+      url: `${baseUrl}/${prefix}/${col.slug}`,
+      lastModified: col.updated_at ? new Date(col.updated_at) : currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      images: col.cover_image_url ? [col.cover_image_url] : undefined,
+    }
+  })
 
   const categoryRoutes: MetadataRoute.Sitemap = (categories || []).map((cat) => {
     const catImages = imagesByCategoryId.get(cat.id) || []

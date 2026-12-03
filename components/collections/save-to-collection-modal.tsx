@@ -93,6 +93,7 @@ export function SaveToCollectionModal({
     startTransition(async () => {
       const created = await createCollection({
         title: newTitle.trim(),
+        postType: 'collection',
         visibility: newVisibility,
       })
       if (created.error || !created.data) {

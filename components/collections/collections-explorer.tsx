@@ -240,7 +240,7 @@ export function CollectionsExplorer({
 
   function openComposer(mode: ComposerMode) {
     if (!isLoggedIn) {
-      router.push('/login?redirectTo=/collections')
+      router.push('/login?redirectTo=/community')
       return
     }
     setComposerMode(mode)
@@ -252,6 +252,7 @@ export function CollectionsExplorer({
     setLoadingMore(true)
     try {
       const res = await loadMorePublicCollections({
+        scope: 'community',
         offset: publicCollections.length,
         limit: 24,
       })
@@ -273,7 +274,7 @@ export function CollectionsExplorer({
   function handleCopyShareLink(e: React.MouseEvent, slug: string) {
     e.preventDefault()
     e.stopPropagation()
-    const url = `${window.location.origin}/collections/${slug}`
+    const url = `${window.location.origin}/community/${slug}`
     navigator.clipboard.writeText(url).then(
       () => toast.success('Post link copied!'),
       () => toast.error('Could not copy link')
@@ -428,8 +429,8 @@ export function CollectionsExplorer({
       setPhotoFiles([])
       setTagsInput('')
       setVisibility('public')
-      toast.success('Posted to Community Space!')
-      router.push(`/collections/${created.slug}`)
+      toast.success('Posted to Community!')
+      router.push(`/community/${created.slug}`)
     } catch {
       toast.error('Network error while publishing post.')
     } finally {
@@ -443,10 +444,10 @@ export function CollectionsExplorer({
       <header className="flex flex-col gap-4 border-b border-border pb-5 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl break-words">
-            Community Collections
+            Community
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Share text posts, RedGIFs embeds, links, and photo collections.
+            Discuss, share text posts, RedGIFs, links, and photos with the community.
           </p>
         </div>
 
@@ -507,7 +508,7 @@ export function CollectionsExplorer({
                   : 'bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
-              Community ({totalPublic})
+              Feed ({totalPublic})
             </button>
             {isLoggedIn && (
               <>
@@ -760,7 +761,7 @@ export function CollectionsExplorer({
 
                   {/* Title */}
                   <Link
-                    href={`/collections/${col.slug}`}
+                    href={`/community/${col.slug}`}
                     className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
                   >
                     <h2 className="text-base sm:text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-snug break-words">
@@ -770,7 +771,7 @@ export function CollectionsExplorer({
 
                   {/* Text Snippet */}
                   {displayBody && (
-                    <Link href={`/collections/${col.slug}`} className="block">
+                    <Link href={`/community/${col.slug}`} className="block">
                       <p className="text-sm text-foreground/80 whitespace-pre-line line-clamp-4 leading-relaxed">
                         {displayBody}
                       </p>
@@ -793,7 +794,7 @@ export function CollectionsExplorer({
                     <PhotoCarousel
                       photos={postPhotos}
                       title={col.title}
-                      href={`/collections/${col.slug}`}
+                      href={`/community/${col.slug}`}
                       className="max-w-xl"
                     />
                   )}
@@ -827,7 +828,7 @@ export function CollectionsExplorer({
                     </button>
 
                     <Link
-                      href={`/collections/${col.slug}`}
+                      href={`/community/${col.slug}`}
                       className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <MessageSquare className="size-3.5" />
@@ -846,7 +847,7 @@ export function CollectionsExplorer({
                     )}
 
                     <Link
-                      href={`/collections/${col.slug}`}
+                      href={`/community/${col.slug}`}
                       className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <FolderHeart className="size-3.5" />
@@ -891,7 +892,7 @@ export function CollectionsExplorer({
                 className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/30"
               >
                 <Link
-                  href={`/collections/${col.slug}`}
+                  href={`/community/${col.slug}`}
                   className="relative aspect-[16/9] w-full overflow-hidden bg-muted/50 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {col.cover_image_url ? (
@@ -924,7 +925,7 @@ export function CollectionsExplorer({
                 </Link>
 
                 <div className="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <Link href={`/collections/${col.slug}`} className="block">
+                  <Link href={`/community/${col.slug}`} className="block">
                     <h3 className="line-clamp-1 text-base font-semibold text-foreground group-hover:text-primary transition-colors">
                       {col.title}
                     </h3>
