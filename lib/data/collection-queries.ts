@@ -24,6 +24,7 @@ export type CollectionSummary = {
   slug: string
   visibility: CollectionVisibility
   cover_image_url: string | null
+  photo_urls?: string[]
   items_count: number
   views: number
   likes_count: number
@@ -127,6 +128,41 @@ function mapCollectionSummary(row: Record<string, unknown>): CollectionSummary {
   }
 }
 
+async function attachPhotoUrls(collections: CollectionSummary[]): Promise<CollectionSummary[]> {
+  if (collections.length === 0) return collections
+  try {
+    const supabase = createPublicClient()
+    const ids = collections.map((c) => c.id)
+    const { data } = await supabase
+      .from('collection_items')
+      .select('collection_id, photo_url')
+      .in('collection_id', ids)
+      .eq('item_type', 'photo')
+      .not('photo_url', 'is', null)
+      .order('position', { ascending: true })
+      .order('created_at', { ascending: false })
+
+    if (!data || data.length === 0) return collections
+
+    const map = new Map<string, string[]>()
+    for (const row of data) {
+      const cid = String(row.collection_id)
+      const url = typeof row.photo_url === 'string' ? row.photo_url : null
+      if (!url) continue
+      const arr = map.get(cid) || []
+      if (!arr.includes(url)) arr.push(url)
+      map.set(cid, arr)
+    }
+
+    return collections.map((c) => ({
+      ...c,
+      photo_urls: map.get(c.id) || (c.cover_image_url ? [c.cover_image_url] : []),
+    }))
+  } catch {
+    return collections
+  }
+}
+
 /**
  * Fetch public collections for the /collections Community Space with optional pagination & tag filter.
  */
@@ -145,7 +181,7 @@ export async function getPublicCollections(options?: {
     const supabase = createPublicClient()
     let req = supabase
       .from('collections')
-      .select('*, owner:profiles(id, name, avatar_url)', { count: 'exact' })
+      .select('*, owner:profiles!collections_user_id_fkey(id, name, avatar_url)', { count: 'exact' })
       .eq('visibility', 'public')
       .order('updated_at', { ascending: false })
       .range(offset, offset + limit - 1)
@@ -163,7 +199,8 @@ export async function getPublicCollections(options?: {
       return { collections: [], totalCount: 0, error: error.message }
     }
 
-    const collections = (data || []).map((row) => mapCollectionSummary(row as Record<string, unknown>))
+    const rawCollections = (data || []).map((row) => mapCollectionSummary(row as Record<string, unknown>))
+    const collections = await attachPhotoUrls(rawCollections)
     return { collections, totalCount: count ?? collections.length }
   } catch (err) {
     return {
@@ -212,7 +249,7 @@ export async function getFollowingCollections(
     const followingIds = followRows.map((r) => String(r.following_id))
     const { data, error } = await supabaseAdmin
       .from('collections')
-      .select('*, owner:profiles(id, name, avatar_url)')
+      .select('*, owner:profiles!collections_user_id_fkey(id, name, avatar_url)')
       .eq('visibility', 'public')
       .in('user_id', followingIds)
       .order('updated_at', { ascending: false })
@@ -222,8 +259,10 @@ export async function getFollowingCollections(
       return { collections: [], followingIds, error: error.message }
     }
 
+    const rawCollections = (data || []).map((row) => mapCollectionSummary(row as Record<string, unknown>))
+    const collections = await attachPhotoUrls(rawCollections)
     return {
-      collections: (data || []).map((row) => mapCollectionSummary(row as Record<string, unknown>)),
+      collections,
       followingIds,
     }
   } catch {
@@ -242,7 +281,7 @@ export async function getUserCollections(
     const supabaseAdmin = await createAdminClient()
     let req = supabaseAdmin
       .from('collections')
-      .select('*, owner:profiles(id, name, avatar_url)')
+      .select('*, owner:profiles!collections_user_id_fkey(id, name, avatar_url)')
       .eq('user_id', userId)
       .order('updated_at', { ascending: false })
 
@@ -255,8 +294,10 @@ export async function getUserCollections(
       return { collections: [], error: error.message }
     }
 
+    const rawCollections = (data || []).map((row) => mapCollectionSummary(row as Record<string, unknown>))
+    const collections = await attachPhotoUrls(rawCollections)
     return {
-      collections: (data || []).map((row) => mapCollectionSummary(row as Record<string, unknown>)),
+      collections,
     }
   } catch (err) {
     return {
@@ -278,7 +319,7 @@ export async function getCollectionBySlug(
 
     const { data: collection, error: colErr } = await supabaseAdmin
       .from('collections')
-      .select('*, owner:profiles(id, name, avatar_url)')
+      .select('*, owner:profiles!collections_user_id_fkey(id, name, avatar_url)')
       .eq('slug', slug)
       .maybeSingle()
 

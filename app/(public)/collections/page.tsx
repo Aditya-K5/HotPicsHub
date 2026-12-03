@@ -67,6 +67,7 @@ export default async function CollectionsPage() {
           initialFollowingCollections={followingCollections}
           initialLikedIds={likedIds}
           isLoggedIn={isLoggedIn}
+          currentUserId={user?.id ?? null}
         />
       </div>
     </ExploreApp>

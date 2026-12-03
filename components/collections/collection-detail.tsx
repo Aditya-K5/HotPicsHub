@@ -10,6 +10,8 @@ import {
   ArrowLeft,
   ArrowUp,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   ExternalLink,
   FileText,
@@ -606,6 +608,16 @@ export function CollectionDetail({
               >
                 <Settings className="size-4" />
               </button>
+              <button
+                type="button"
+                onClick={handleDeleteCollection}
+                disabled={isPending}
+                aria-label="Delete post"
+                title="Delete post"
+                className="grid size-9 place-items-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+              >
+                <Trash2 className="size-4" />
+              </button>
             </>
           )}
         </div>
@@ -1169,37 +1181,76 @@ export function CollectionDetail({
       )}
 
       {/* Lightbox for Photo */}
-      {lightboxPhoto && lightboxPhoto.photo_url && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-          onClick={() => setLightboxPhoto(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxPhoto(null)}
-            aria-label="Close"
-            className="absolute right-4 top-4 rounded-lg bg-card p-2 text-foreground hover:bg-muted active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-          >
-            <X className="size-5" />
-          </button>
+      {lightboxPhoto && lightboxPhoto.photo_url && (() => {
+        const photoItems = items.filter((i) => i.item_type === 'photo' && Boolean(i.photo_url))
+        const curIdx = photoItems.findIndex((i) => i.id === lightboxPhoto.id)
+        const hasMultiple = photoItems.length > 1
+
+        return (
           <div
-            className="max-h-[90vh] max-w-5xl flex flex-col items-center gap-3"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+            onClick={() => setLightboxPhoto(null)}
           >
-            <img
-              src={lightboxPhoto.photo_url}
-              alt={lightboxPhoto.title || 'Photo'}
-              className="max-h-[80vh] max-w-full rounded-xl object-contain"
-            />
-            {(lightboxPhoto.title || lightboxPhoto.note) && (
-              <div className="text-center text-foreground">
-                {lightboxPhoto.title && <p className="text-sm font-semibold">{lightboxPhoto.title}</p>}
-                {lightboxPhoto.note && <p className="text-xs text-muted-foreground mt-0.5">{lightboxPhoto.note}</p>}
-              </div>
+            <button
+              type="button"
+              onClick={() => setLightboxPhoto(null)}
+              aria-label="Close"
+              className="absolute right-4 top-4 rounded-lg bg-card p-2 text-foreground hover:bg-muted active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            >
+              <X className="size-5" />
+            </button>
+
+            {hasMultiple && curIdx !== -1 && (
+              <>
+                <span className="absolute left-4 top-4 rounded-lg bg-card px-2.5 py-1 text-xs font-semibold text-foreground tabular-nums">
+                  {curIdx + 1} / {photoItems.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    const prevIdx = curIdx <= 0 ? photoItems.length - 1 : curIdx - 1
+                    setLightboxPhoto(photoItems[prevIdx])
+                  }}
+                  aria-label="Previous photo"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-card text-foreground hover:bg-muted active:translate-y-[calc(-50%+1px)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                >
+                  <ChevronLeft className="size-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    const nextIdx = curIdx >= photoItems.length - 1 ? 0 : curIdx + 1
+                    setLightboxPhoto(photoItems[nextIdx])
+                  }}
+                  aria-label="Next photo"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-card text-foreground hover:bg-muted active:translate-y-[calc(-50%+1px)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                >
+                  <ChevronRight className="size-5" />
+                </button>
+              </>
             )}
+
+            <div
+              className="max-h-[90vh] max-w-5xl flex flex-col items-center gap-3"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={lightboxPhoto.photo_url}
+                alt={lightboxPhoto.title || 'Photo'}
+                className="max-h-[80vh] max-w-full rounded-xl object-contain"
+              />
+              {(lightboxPhoto.title || lightboxPhoto.note) && (
+                <div className="text-center text-foreground">
+                  {lightboxPhoto.title && <p className="text-sm font-semibold">{lightboxPhoto.title}</p>}
+                  {lightboxPhoto.note && <p className="text-xs text-muted-foreground mt-0.5">{lightboxPhoto.note}</p>}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        )
+      })()}
 
       {/* Add Link / RedGIFs Modal */}
       {addLinkOpen && (

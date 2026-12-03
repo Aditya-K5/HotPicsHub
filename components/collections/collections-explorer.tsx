@@ -29,6 +29,7 @@ import {
   Trophy,
   Upload,
   CheckCircle2,
+  Trash2,
 } from 'lucide-react'
 import type {
   CollectionPostType,
@@ -37,11 +38,13 @@ import type {
 } from '@/lib/data/collection-queries'
 import {
   createCollection,
+  deleteCollection,
   loadMorePublicCollections,
   toggleCollectionLike,
 } from '@/lib/actions/collection-actions'
 import { parseRedgifsUrl } from '@/lib/utils/redgifs'
 import { RedgifsEmbed } from '@/components/collections/redgifs-embed'
+import { PhotoCarousel } from '@/components/collections/photo-carousel'
 
 const VISIBILITY_META: Record<
   CollectionVisibility,
@@ -134,6 +137,7 @@ export function CollectionsExplorer({
   initialFollowingCollections = [],
   initialLikedIds = [],
   isLoggedIn,
+  currentUserId = null,
 }: {
   initialPublicCollections: CollectionSummary[]
   totalPublicCount?: number
@@ -141,6 +145,7 @@ export function CollectionsExplorer({
   initialFollowingCollections?: CollectionSummary[]
   initialLikedIds?: string[]
   isLoggedIn: boolean
+  currentUserId?: string | null
 }) {
   const router = useRouter()
   const [tab, setTab] = useState<'public' | 'following' | 'mine'>('public')
@@ -273,6 +278,25 @@ export function CollectionsExplorer({
       () => toast.success('Post link copied!'),
       () => toast.error('Could not copy link')
     )
+  }
+
+  function handleDeletePost(e: React.MouseEvent, colId: string) {
+    e.preventDefault()
+    e.stopPropagation()
+    if (!confirm('Delete this post and all its saved links & photos?')) return
+
+    startTransition(async () => {
+      const res = await deleteCollection(colId)
+      if (res.error) {
+        toast.error(res.error)
+        return
+      }
+      setPublicCollections((prev) => prev.filter((c) => c.id !== colId))
+      setMyCollections((prev) => prev.filter((c) => c.id !== colId))
+      setFollowingCollections((prev) => prev.filter((c) => c.id !== colId))
+      setTotalPublic((prev) => Math.max(0, prev - 1))
+      toast.success('Post deleted')
+    })
   }
 
   function handleFeedUpvote(e: React.MouseEvent, colId: string) {
@@ -646,6 +670,13 @@ export function CollectionsExplorer({
             const VisIcon = vis.icon
             const displayBody = col.body || col.description
             const redgifsId = col.redgifs_id || parseRedgifsUrl(col.primary_url)?.id || null
+            const postPhotos =
+              col.photo_urls && col.photo_urls.length > 0
+                ? col.photo_urls
+                : col.cover_image_url
+                ? [col.cover_image_url]
+                : []
+            const isOwner = Boolean(currentUserId && col.user_id === currentUserId)
 
             return (
               <article
@@ -757,19 +788,14 @@ export function CollectionsExplorer({
                     />
                   )}
 
-                  {/* Inline Photo / Link Preview */}
-                  {!redgifsId && col.cover_image_url && (
-                    <Link
+                  {/* Inline Photo / Carousel Preview */}
+                  {!redgifsId && postPhotos.length > 0 && (
+                    <PhotoCarousel
+                      photos={postPhotos}
+                      title={col.title}
                       href={`/collections/${col.slug}`}
-                      className="block overflow-hidden rounded-lg border border-border bg-background max-w-xl"
-                    >
-                      <img
-                        src={col.cover_image_url}
-                        alt={col.title}
-                        loading="lazy"
-                        className="max-h-[420px] w-full object-contain mx-auto"
-                      />
-                    </Link>
+                      className="max-w-xl"
+                    />
                   )}
 
                   {/* External Link Pill */}
@@ -826,6 +852,17 @@ export function CollectionsExplorer({
                       <FolderHeart className="size-3.5" />
                       <span className="tabular-nums">{col.items_count} items</span>
                     </Link>
+
+                    {isOwner && (
+                      <button
+                        type="button"
+                        onClick={(e) => handleDeletePost(e, col.id)}
+                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-destructive hover:bg-destructive/10 active:translate-y-px transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                      >
+                        <Trash2 className="size-3.5" />
+                        <span>Delete</span>
+                      </button>
+                    )}
 
                     <span className="inline-flex items-center gap-1 ml-auto text-xs tabular-nums">
                       <Eye className="size-3.5" />
