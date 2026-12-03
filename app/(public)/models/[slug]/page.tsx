@@ -124,12 +124,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     other: {
       ...(lastUploaded ? { 'article:modified_time': lastUploaded, 'og:updated_time': lastUploaded } : {}),
     },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [imageUrl],
-    },
   }
 }
 

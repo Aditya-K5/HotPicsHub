@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-12-03T17:23:46.345Z",
+  "generatedAt": "2026-12-03T17:39:43.915Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -41,8 +41,8 @@
         "centralFile": "explore-app.tsx"
       },
       {
-        "name": "Services (server)",
-        "size": 54,
+        "name": "Lib (server)",
+        "size": 52,
         "risk": "HIGH",
         "centralFile": "server.ts"
       },
@@ -60,7 +60,7 @@
       },
       {
         "name": "Collections (auth-admin)",
-        "size": 35,
+        "size": 32,
         "risk": "HIGH",
         "centralFile": "auth-admin.ts"
       },
@@ -93,6 +93,12 @@
         "size": 7,
         "risk": "HIGH",
         "centralFile": "legal-page-shell.tsx"
+      },
+      {
+        "name": "Iafd (iafd-service)",
+        "size": 5,
+        "risk": "HIGH",
+        "centralFile": "iafd-service.ts"
       },
       {
         "name": "Test (reputation)",
@@ -139,7 +145,7 @@
       {
         "name": "Config",
         "size": 3,
-        "risk": "LOW",
+        "risk": "MEDIUM",
         "centralFile": "next-env.d.ts"
       },
       {
@@ -251,10 +257,10 @@
         "lib/actions/profile-actions.ts",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Collections (auth-admin) contains 35 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers)."
+      "reason": "Collections (auth-admin) contains 32 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers)."
     },
     {
-      "cluster": "Services (server)",
+      "cluster": "Lib (server)",
       "level": "HIGH",
       "files": [
         "lib/supabase/server.ts",
@@ -266,7 +272,7 @@
         "lib/seo/indexnow.ts",
         "lib/services/pornpics.ts"
       ],
-      "reason": "Services (server) contains 54 modules with elevated risk. Most-connected file: server.ts (51 importers)."
+      "reason": "Lib (server) contains 52 modules with elevated risk. Most-connected file: server.ts (51 importers)."
     },
     {
       "cluster": "Components (button)",
@@ -281,6 +287,15 @@
         "components/providers/offline-provider.tsx"
       ],
       "reason": "Components (button) contains 41 modules with elevated risk. Most-connected file: button.tsx (19 importers)."
+    },
+    {
+      "cluster": "Iafd (iafd-service)",
+      "level": "HIGH",
+      "files": [
+        "app/api/admin/models/iafd/route.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts"
+      ],
+      "reason": "Iafd (iafd-service) contains 5 modules with elevated risk. Most-connected file: iafd-service.ts (4 importers)."
     },
     {
       "cluster": "API",
@@ -341,6 +356,16 @@
         "test/instagram-sync.test.ts"
       ],
       "reason": "Background (sync-helpers) contains 4 modules with elevated risk. Most-connected file: sync-helpers.js (3 importers)."
+    },
+    {
+      "cluster": "Config",
+      "level": "MEDIUM",
+      "files": [
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
     }
   ],
   "reviewGroups": [
@@ -445,17 +470,17 @@
         "components/collections/collection-detail.tsx",
         "components/auth-form.tsx",
         "components/profile-view.tsx",
-        "lib/actions/user-actions.ts",
+        "lib/actions/auth-actions.ts",
         "lib/supabase/server.ts",
         "lib/data/public-gallery.ts",
         "components/explore-app.tsx",
         "components/seo/breadcrumbs.tsx"
       ],
-      "reason": "Shared dependency chain (35 files). Central file: auth-admin.ts with 20 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (32 files). Central file: auth-admin.ts with 20 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
-      "name": "Services (server) Review Group",
+      "name": "Lib (server) Review Group",
       "files": [
         "lib/supabase/server.ts",
         "lib/admin-guard.ts",
@@ -465,14 +490,14 @@
         "lib/services/instagram-sync.ts",
         "lib/seo/indexnow.ts",
         "lib/services/pornpics.ts",
-        "lib/services/iafd-service.ts",
+        "lib/cloudinary-batch.ts",
         "lib/auth-security.ts",
         "app/(public)/collections/[slug]/page.tsx",
         "app/(public)/collections/page.tsx",
         "app/(public)/community/[slug]/page.tsx",
         "app/(public)/community/page.tsx"
       ],
-      "reason": "Shared dependency chain (54 files). Central file: server.ts with 51 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (52 files). Central file: server.ts with 51 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -494,6 +519,20 @@
         "components/feedback-panel.tsx"
       ],
       "reason": "Shared dependency chain (41 files). Central file: button.tsx with 19 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Iafd (iafd-service) Review Group",
+      "files": [
+        "lib/services/iafd-service.ts",
+        "app/api/admin/models/iafd/route.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts",
+        "scripts/sync-iafd-data.ts",
+        "test/iafd-parsing.test.ts",
+        "lib/admin-guard.ts",
+        "lib/utils/parse-profile-description.ts"
+      ],
+      "reason": "Shared dependency chain (5 files). Central file: iafd-service.ts with 4 importers. Changes here affect 2 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -564,7 +603,7 @@
   ],
   "coreFeatures": [
     "Components (explore-app)",
-    "Services (server)",
+    "Lib (server)",
     "Test (public-gallery)",
     "Components (button)",
     "Collections (auth-admin)",

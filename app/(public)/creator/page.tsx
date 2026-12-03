@@ -25,12 +25,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Content Creators - Hot & sexy Photos | HotPicsHub',
-    description: 'Browse full profiles, high-resolution sexy photos, leaked sex pics, and verified galleries of popular content creators in full HD on HotPicsHub.',
-    images: ['/og-image.png'],
-  },
 }
 
 export const revalidate = 3600

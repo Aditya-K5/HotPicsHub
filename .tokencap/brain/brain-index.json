@@ -157,9 +157,6 @@
     "app/admin/creators/page.tsx",
     "app/admin/models/page.tsx",
     "app/admin/pornstars/page.tsx",
-    "app/admin/users/page.tsx",
-    "components/user-management.tsx",
-    "lib/actions/user-actions.ts",
     "app/auth/callback/route.ts",
     "lib/auth-redirect.ts",
     "lib/actions/auth-actions.ts",
@@ -171,7 +168,7 @@
     "proxy.ts",
     "test/auth-flow.test.ts"
   ],
-  "services (server)": [
+  "lib (server)": [
     "lib/supabase/server.ts",
     "app/admin/bulk-upload/page.tsx",
     "app/admin/categories/page.tsx",
@@ -182,6 +179,9 @@
     "components/admin-instagram-sync-page.tsx",
     "app/admin/pornpics/page.tsx",
     "app/admin/tags/page.tsx",
+    "app/admin/users/page.tsx",
+    "components/user-management.tsx",
+    "lib/actions/user-actions.ts",
     "app/api/admin/celebrities/[id]/route.ts",
     "lib/cloudinary.ts",
     "lib/cache/invalidate.ts",
@@ -196,9 +196,6 @@
     "app/api/admin/instagram/sync-entity/route.ts",
     "lib/services/instagram-sync-utils.ts",
     "app/api/admin/models/[id]/route.ts",
-    "app/api/admin/models/iafd/route.ts",
-    "lib/services/iafd-service.ts",
-    "app/api/admin/models/iafd/sync-all/route.ts",
     "app/api/admin/models/proxy-image/route.ts",
     "app/api/admin/models/route.ts",
     "app/api/admin/models/sync-ranks/route.ts",
@@ -206,8 +203,8 @@
     "app/api/admin/pornpics/import-channel/route.ts",
     "lib/services/pornpics.ts",
     "app/api/admin/pornpics/import/route.ts",
-    "app/api/admin/upload/route.ts",
     "lib/cloudinary-batch.ts",
+    "app/api/admin/upload/route.ts",
     "app/api/auth/login/route.ts",
     "lib/auth-security.ts",
     "app/api/auth/logout/route.ts",
@@ -223,9 +220,7 @@
     "lib/actions/image-actions.ts",
     "lib/actions/taxonomy-actions.ts",
     "lib/actions/model-actions.ts",
-    "scripts/sync-iafd-data.ts",
-    "scripts/sync-pornhub-ranks.ts",
-    "test/iafd-parsing.test.ts"
+    "scripts/sync-pornhub-ranks.ts"
   ],
   "components (button)": [
     "components/ui/button.tsx",
@@ -270,6 +265,13 @@
     "lib/offline/sync-engine.ts",
     "lib/offline/types.ts"
   ],
+  "iafd (iafd-service)": [
+    "app/api/admin/models/iafd/route.ts",
+    "lib/services/iafd-service.ts",
+    "app/api/admin/models/iafd/sync-all/route.ts",
+    "scripts/sync-iafd-data.ts",
+    "test/iafd-parsing.test.ts"
+  ],
   "api": [
     "app/api/events/route.ts",
     "app/api/pornpics/image-proxy/route.ts",
@@ -311,6 +313,11 @@
     "extensions/instagram-importer/shared/sync-helpers.js",
     "extensions/instagram-importer/sidepanel/sidepanel.js",
     "test/instagram-sync.test.ts"
+  ],
+  "config": [
+    "next-env.d.ts",
+    "next.config.mjs",
+    "postcss.config.mjs"
   ],
   "other": [
     ".agents/skills/hallmark/agents/openai.yaml",
@@ -360,11 +367,6 @@
   "recommendation (guest-profile)": [
     "lib/recommendation/guest-profile.ts",
     "test/guest-viewer-modal.test.ts"
-  ],
-  "config": [
-    "next-env.d.ts",
-    "next.config.mjs",
-    "postcss.config.mjs"
   ],
   "database": [
     "scripts/test-tools/recommendation-sql-test.mjs"

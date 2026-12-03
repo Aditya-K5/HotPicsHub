@@ -34,13 +34,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Top Porn Tags & NSFW Image Themes | HotPicsHub',
-    description:
-      'Browse all adult image tags, themes, and niches on HotPicsHub. Explore thousands of high-resolution sex photos and galleries sorted by tag.',
-    images: ['/og-image.png'],
-  },
 }
 
 export default async function TagsPage() {

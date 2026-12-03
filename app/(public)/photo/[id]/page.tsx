@@ -138,14 +138,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'article:modified_time': image.created_at,
       'og:updated_time': image.created_at,
     },
-    twitter: {
-      card: 'summary_large_image',
-      site: '@Aditya475737905',
-      creator: '@Aditya475737905',
-      title: fullTitle,
-      description,
-      images: [image.image_url],
-    },
   }
 }
 

@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-12-03T17:23:51.285Z",
+  "generatedAt": "2026-12-03T17:39:54.535Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -148,7 +148,7 @@
       "centralFile": "components/explore-app.tsx",
       "dependsOn": [
         "Test (public-gallery)",
-        "Services (server)",
+        "Lib (server)",
         "Collections (auth-admin)",
         "Components (button)",
         "Test (reputation)",
@@ -162,7 +162,7 @@
         "Test (public-gallery)",
         "(Public) (image-skeleton)",
         "2257 (legal-page-shell)",
-        "Services (server)",
+        "Iafd (iafd-service)",
         "Background (sync-helpers)"
       ]
     },
@@ -214,7 +214,7 @@
       "risk": "HIGH",
       "centralFile": "lib/data/public-gallery.ts",
       "dependsOn": [
-        "Services (server)",
+        "Lib (server)",
         "Components (explore-app)",
         "Collections (auth-admin)",
         "Queries (normalize)"
@@ -222,7 +222,7 @@
       "usedBy": [
         "Components (explore-app)",
         "Collections (auth-admin)",
-        "Services (server)",
+        "Lib (server)",
         "Test (reputation)",
         "Background (sync-helpers)",
         "Queries (normalize)"
@@ -266,9 +266,6 @@
         "app/admin/creators/page.tsx",
         "app/admin/models/page.tsx",
         "app/admin/pornstars/page.tsx",
-        "app/admin/users/page.tsx",
-        "components/user-management.tsx",
-        "lib/actions/user-actions.ts",
         "app/auth/callback/route.ts",
         "lib/auth-redirect.ts",
         "lib/actions/auth-actions.ts",
@@ -283,7 +280,7 @@
       "risk": "HIGH",
       "centralFile": "lib/auth-admin.ts",
       "dependsOn": [
-        "Services (server)",
+        "Lib (server)",
         "Test (public-gallery)",
         "Components (explore-app)",
         "Components (button)",
@@ -292,12 +289,12 @@
       "usedBy": [
         "Components (explore-app)",
         "Components (button)",
-        "Services (server)",
+        "Lib (server)",
         "Test (public-gallery)"
       ]
     },
     {
-      "name": "Services (server)",
+      "name": "Lib (server)",
       "files": [
         "lib/supabase/server.ts",
         "app/admin/bulk-upload/page.tsx",
@@ -309,6 +306,9 @@
         "components/admin-instagram-sync-page.tsx",
         "app/admin/pornpics/page.tsx",
         "app/admin/tags/page.tsx",
+        "app/admin/users/page.tsx",
+        "components/user-management.tsx",
+        "lib/actions/user-actions.ts",
         "app/api/admin/celebrities/[id]/route.ts",
         "lib/cloudinary.ts",
         "lib/cache/invalidate.ts",
@@ -323,9 +323,6 @@
         "app/api/admin/instagram/sync-entity/route.ts",
         "lib/services/instagram-sync-utils.ts",
         "app/api/admin/models/[id]/route.ts",
-        "app/api/admin/models/iafd/route.ts",
-        "lib/services/iafd-service.ts",
-        "app/api/admin/models/iafd/sync-all/route.ts",
         "app/api/admin/models/proxy-image/route.ts",
         "app/api/admin/models/route.ts",
         "app/api/admin/models/sync-ranks/route.ts",
@@ -333,8 +330,8 @@
         "app/api/admin/pornpics/import-channel/route.ts",
         "lib/services/pornpics.ts",
         "app/api/admin/pornpics/import/route.ts",
-        "app/api/admin/upload/route.ts",
         "lib/cloudinary-batch.ts",
+        "app/api/admin/upload/route.ts",
         "app/api/auth/login/route.ts",
         "lib/auth-security.ts",
         "app/api/auth/logout/route.ts",
@@ -350,22 +347,20 @@
         "lib/actions/image-actions.ts",
         "lib/actions/taxonomy-actions.ts",
         "lib/actions/model-actions.ts",
-        "scripts/sync-iafd-data.ts",
-        "scripts/sync-pornhub-ranks.ts",
-        "test/iafd-parsing.test.ts"
+        "scripts/sync-pornhub-ranks.ts"
       ],
       "risk": "HIGH",
       "centralFile": "lib/supabase/server.ts",
       "dependsOn": [
         "Components (button)",
         "Collections (auth-admin)",
-        "Test (public-gallery)",
-        "Components (explore-app)"
+        "Test (public-gallery)"
       ],
       "usedBy": [
         "Collections (auth-admin)",
         "Components (explore-app)",
         "Components (button)",
+        "Iafd (iafd-service)",
         "Test (public-gallery)",
         "Test (reputation)",
         "Background (sync-helpers)"
@@ -419,16 +414,33 @@
       "risk": "HIGH",
       "centralFile": "components/ui/button.tsx",
       "dependsOn": [
-        "Services (server)",
+        "Lib (server)",
         "Collections (auth-admin)",
         "Components (explore-app)"
       ],
       "usedBy": [
         "Components (explore-app)",
-        "Services (server)",
+        "Lib (server)",
         "Collections (auth-admin)",
         "Components (back-to-top)"
       ]
+    },
+    {
+      "name": "Iafd (iafd-service)",
+      "files": [
+        "app/api/admin/models/iafd/route.ts",
+        "lib/services/iafd-service.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts",
+        "scripts/sync-iafd-data.ts",
+        "test/iafd-parsing.test.ts"
+      ],
+      "risk": "HIGH",
+      "centralFile": "lib/services/iafd-service.ts",
+      "dependsOn": [
+        "Lib (server)",
+        "Components (explore-app)"
+      ],
+      "usedBy": []
     },
     {
       "name": "API",
@@ -454,7 +466,7 @@
       "risk": "HIGH",
       "centralFile": "lib/reputation.ts",
       "dependsOn": [
-        "Services (server)",
+        "Lib (server)",
         "Test (public-gallery)"
       ],
       "usedBy": [
@@ -528,9 +540,21 @@
       "centralFile": "extensions/instagram-importer/shared/sync-helpers.js",
       "dependsOn": [
         "Test (public-gallery)",
-        "Services (server)",
+        "Lib (server)",
         "Components (explore-app)"
       ],
+      "usedBy": []
+    },
+    {
+      "name": "Config",
+      "files": [
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "risk": "MEDIUM",
+      "centralFile": "next-env.d.ts",
+      "dependsOn": [],
       "usedBy": []
     },
     {
@@ -614,18 +638,6 @@
       ],
       "risk": "LOW",
       "centralFile": "lib/recommendation/guest-profile.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
-      "name": "Config",
-      "files": [
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "risk": "LOW",
-      "centralFile": "next-env.d.ts",
       "dependsOn": [],
       "usedBy": []
     },
@@ -736,10 +748,10 @@
         "lib/actions/profile-actions.ts",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Collections (auth-admin) contains 35 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers)."
+      "reason": "Collections (auth-admin) contains 32 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers)."
     },
     {
-      "cluster": "Services (server)",
+      "cluster": "Lib (server)",
       "level": "HIGH",
       "files": [
         "lib/supabase/server.ts",
@@ -751,7 +763,7 @@
         "lib/seo/indexnow.ts",
         "lib/services/pornpics.ts"
       ],
-      "reason": "Services (server) contains 54 modules with elevated risk. Most-connected file: server.ts (51 importers)."
+      "reason": "Lib (server) contains 52 modules with elevated risk. Most-connected file: server.ts (51 importers)."
     },
     {
       "cluster": "Components (button)",
@@ -766,6 +778,15 @@
         "components/providers/offline-provider.tsx"
       ],
       "reason": "Components (button) contains 41 modules with elevated risk. Most-connected file: button.tsx (19 importers)."
+    },
+    {
+      "cluster": "Iafd (iafd-service)",
+      "level": "HIGH",
+      "files": [
+        "app/api/admin/models/iafd/route.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts"
+      ],
+      "reason": "Iafd (iafd-service) contains 5 modules with elevated risk. Most-connected file: iafd-service.ts (4 importers)."
     },
     {
       "cluster": "API",
@@ -826,6 +847,16 @@
         "test/instagram-sync.test.ts"
       ],
       "reason": "Background (sync-helpers) contains 4 modules with elevated risk. Most-connected file: sync-helpers.js (3 importers)."
+    },
+    {
+      "cluster": "Config",
+      "level": "MEDIUM",
+      "files": [
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
     }
   ],
   "reviewGroups": [
@@ -930,17 +961,17 @@
         "components/collections/collection-detail.tsx",
         "components/auth-form.tsx",
         "components/profile-view.tsx",
-        "lib/actions/user-actions.ts",
+        "lib/actions/auth-actions.ts",
         "lib/supabase/server.ts",
         "lib/data/public-gallery.ts",
         "components/explore-app.tsx",
         "components/seo/breadcrumbs.tsx"
       ],
-      "reason": "Shared dependency chain (35 files). Central file: auth-admin.ts with 20 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (32 files). Central file: auth-admin.ts with 20 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
-      "name": "Services (server) Review Group",
+      "name": "Lib (server) Review Group",
       "files": [
         "lib/supabase/server.ts",
         "lib/admin-guard.ts",
@@ -950,14 +981,14 @@
         "lib/services/instagram-sync.ts",
         "lib/seo/indexnow.ts",
         "lib/services/pornpics.ts",
-        "lib/services/iafd-service.ts",
+        "lib/cloudinary-batch.ts",
         "lib/auth-security.ts",
         "app/(public)/collections/[slug]/page.tsx",
         "app/(public)/collections/page.tsx",
         "app/(public)/community/[slug]/page.tsx",
         "app/(public)/community/page.tsx"
       ],
-      "reason": "Shared dependency chain (54 files). Central file: server.ts with 51 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (52 files). Central file: server.ts with 51 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -979,6 +1010,20 @@
         "components/feedback-panel.tsx"
       ],
       "reason": "Shared dependency chain (41 files). Central file: button.tsx with 19 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Iafd (iafd-service) Review Group",
+      "files": [
+        "lib/services/iafd-service.ts",
+        "app/api/admin/models/iafd/route.ts",
+        "app/api/admin/models/iafd/sync-all/route.ts",
+        "scripts/sync-iafd-data.ts",
+        "test/iafd-parsing.test.ts",
+        "lib/admin-guard.ts",
+        "lib/utils/parse-profile-description.ts"
+      ],
+      "reason": "Shared dependency chain (5 files). Central file: iafd-service.ts with 4 importers. Changes here affect 2 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -1031,11 +1076,27 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 1,
-    "riskLevel": "HIGH",
+    "filesChanged": 19,
+    "riskLevel": "CRITICAL",
     "featuresAdded": [],
     "featuresModified": [
-      "Frontend Layer: Page"
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer: Page",
+      "Frontend Layer",
+      "Database Layer: Page",
+      "API Layer: Route",
+      "Application Logic: Profile Actions",
+      "Application Logic: Next Env.D",
+      "Configuration: Tsconfig"
     ]
   },
   "rules": [

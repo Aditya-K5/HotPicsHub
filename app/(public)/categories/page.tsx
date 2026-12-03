@@ -26,12 +26,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Top Porn Categories & Nude Image Galleries | HotPicsHub',
-    description: 'Explore all adult image categories on HotPicsHub. Browse high-resolution sex photos and galleries sorted by niche, body type, and model.',
-    images: ['/og-image.png'],
-  },
 }
 
 export const revalidate = 3600

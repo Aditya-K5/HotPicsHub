@@ -131,7 +131,26 @@ export async function getUserProfile(targetUserId?: string): Promise<{ data?: Us
       commentsGiven: totalComments,
     })
 
-    const displayName = profile.name || currentUser?.user_metadata?.display_name || profile.email.split('@')[0]
+    let displayName: string | null = profile.name?.trim() || null
+    if (!displayName) {
+      if (isOwner) {
+        displayName =
+          currentUser?.user_metadata?.display_name ||
+          currentUser?.user_metadata?.full_name ||
+          null
+      } else {
+        try {
+          const { data: targetAuth } = await supabaseAdmin.auth.admin.getUserById(resolvedUserId)
+          displayName =
+            targetAuth?.user?.user_metadata?.display_name ||
+            targetAuth?.user?.user_metadata?.full_name ||
+            null
+        } catch {
+          // Ignore auth metadata lookup failure
+        }
+      }
+    }
+    displayName = displayName || profile.email?.split('@')[0] || 'Member'
 
     return {
       data: {

@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-12-03T17:23:46.342Z
+**Generated:** 2026-12-03T17:39:43.903Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -25,7 +25,7 @@
 Component Layer -> Service Layer
 ```
 
-The import graph supports a **Component Layer -> Service Layer** flow. Observed imports: explore-app.tsx -> image-actions.ts; explore-app.tsx -> search-history.ts; explore-app.tsx -> client.ts. **Components (explore-app)** is the largest detected subsystem by file count. Detected subsystems: Components (explore-app), Services (server), Test (public-gallery), Components (button), Collections (auth-admin).
+The import graph supports a **Component Layer -> Service Layer** flow. Observed imports: explore-app.tsx -> image-actions.ts; explore-app.tsx -> search-history.ts; explore-app.tsx -> client.ts. **Components (explore-app)** is the largest detected subsystem by file count. Detected subsystems: Components (explore-app), Lib (server), Test (public-gallery), Components (button), Collections (auth-admin).
 
 **Key dependency chains:**
 
@@ -78,7 +78,7 @@ The import graph supports a **Component Layer -> Service Layer** flow. Observed 
 - [HIGH] **Components (explore-app)** - HIGH: Components (explore-app) contains 59 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers).
 - [HIGH] **Test (public-gallery)** - HIGH: Test (public-gallery) contains 41 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
 - [HIGH] **Frontend** - HIGH: Frontend contains 4 modules with elevated risk.
-- [HIGH] **Collections (auth-admin)** - HIGH: Collections (auth-admin) contains 35 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers).
+- [HIGH] **Collections (auth-admin)** - HIGH: Collections (auth-admin) contains 32 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers).
 
 ---
 
@@ -149,7 +149,7 @@ Shared dependency chain (4 files). Central file: page.tsx with 0 importers. Chan
 
 ### [HIGH] Collections (auth-admin) Review Group
 
-Shared dependency chain (35 files). Central file: auth-admin.ts with 20 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (32 files). Central file: auth-admin.ts with 20 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
 
 - `lib/auth-admin.ts`
 - `lib/data/collection-queries.ts`
@@ -160,9 +160,9 @@ Shared dependency chain (35 files). Central file: auth-admin.ts with 20 importer
 - `components/collections/collection-detail.tsx`
 - `components/auth-form.tsx`
 
-### [HIGH] Services (server) Review Group
+### [HIGH] Lib (server) Review Group
 
-Shared dependency chain (54 files). Central file: server.ts with 51 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (52 files). Central file: server.ts with 51 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
 
 - `lib/supabase/server.ts`
 - `lib/admin-guard.ts`
@@ -185,6 +185,18 @@ Shared dependency chain (41 files). Central file: button.tsx with 19 importers. 
 - `lib/constants/admin-templates.ts`
 - `components/providers/offline-provider.tsx`
 - `components/celebrity-selector.tsx`
+
+### [HIGH] Iafd (iafd-service) Review Group
+
+Shared dependency chain (5 files). Central file: iafd-service.ts with 4 importers. Changes here affect 2 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+
+- `lib/services/iafd-service.ts`
+- `app/api/admin/models/iafd/route.ts`
+- `app/api/admin/models/iafd/sync-all/route.ts`
+- `scripts/sync-iafd-data.ts`
+- `test/iafd-parsing.test.ts`
+- `lib/admin-guard.ts`
+- `lib/utils/parse-profile-description.ts`
 
 ### [HIGH] API Review Group
 
@@ -225,7 +237,7 @@ Shared dependency chain (10 files). Central file: normalize.ts with 8 importers.
 ## 7. Core Features
 
 - Components (explore-app)
-- Services (server)
+- Lib (server)
 - Test (public-gallery)
 - Components (button)
 - Collections (auth-admin)

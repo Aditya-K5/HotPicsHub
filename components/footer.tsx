@@ -176,19 +176,6 @@ export function Footer() {
                   Image Sitemap (XML)
                 </a>
               </li>
-              <li>
-                <a
-                  href="https://x.com/Aditya475737905"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <svg className="size-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                  </svg>
-                  <span>Follow on X (@Aditya475737905)</span>
-                </a>
-              </li>
             </ul>
             <div className="mt-4 rounded-lg border border-red-500/20 bg-red-950/15 p-2.5 text-[11px] text-muted-foreground leading-relaxed">
               <span className="font-semibold text-red-300 block mb-0.5">Strict Zero Tolerance</span>
@@ -223,18 +210,6 @@ export function Footer() {
         <div className="mt-8 border-t border-border/60 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <div className="flex flex-wrap items-center gap-3">
             <p>© {new Date().getFullYear()} HotPicsHub. Free HD Adult Photos &amp; Actresses Pics. All rights reserved.</p>
-            <a
-              href="https://x.com/Aditya475737905"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
-              title="Official X Profile"
-            >
-              <svg className="size-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-              <span>@Aditya475737905</span>
-            </a>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">

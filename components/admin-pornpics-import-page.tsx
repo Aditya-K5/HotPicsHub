@@ -139,6 +139,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   const [cardSize, setCardSize] = useState<'compact' | 'standard' | 'large'>('standard');
   const [lightboxImage, setLightboxImage] = useState<any | null>(null);
   const [uploadToCloudinary, setUploadToCloudinary] = useState(false);
+  const [importAsCarousel, setImportAsCarousel] = useState(false);
 
   useEffect(() => {
     try {
@@ -349,13 +350,18 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
           categoryId: selectedCategoryId || undefined,
           modelId: selectedModelId || undefined,
           uploadToCloudinary,
+          importAsCarousel,
         }),
       });
 
       const data = await res.json();
       if (!res.ok || data.error) throw new Error(data.error || 'Import failed');
 
-      toast.success(`Successfully imported ${data.importedCount} photos!`);
+      toast.success(
+        data.importAsCarousel
+          ? `Imported carousel post with ${data.photosCount || selectedPhotoIds.size} photos!`
+          : `Successfully imported ${data.importedCount} photos!`
+      );
       setImportHistory((prev) => [data, ...prev]);
     } catch (err: any) {
       toast.error(err.message || 'Failed to import selected photos');
@@ -538,12 +544,17 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
           galleryData: selectedGallery,
           selectedPhotoIds: Array.from(searchSelectedPhotoIds),
           uploadToCloudinary,
+          importAsCarousel,
         }),
       });
       const data = await res.json();
       if (!res.ok || data.error) throw new Error(data.error || 'Import failed');
 
-      toast.success(`Imported ${data.importedCount} photos from "${data.galleryTitle}"!`);
+      toast.success(
+        data.importAsCarousel
+          ? `Imported carousel post (${data.photosCount || searchSelectedPhotoIds.size} photos) from "${data.galleryTitle}"!`
+          : `Imported ${data.importedCount} photos from "${data.galleryTitle}"!`
+      );
       setImportHistory((prev) => [data, ...prev]);
       setSelectedGallery(null);
     } catch (err: any) {
@@ -968,7 +979,22 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       </Button>
                     </div>
 
-                    <div className="sm:col-span-2 md:col-span-3 flex items-center justify-between pt-2 border-t border-border/40">
+                    <div className="sm:col-span-2 md:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border/40">
+                      <label className="flex items-center gap-2 text-xs font-medium cursor-pointer text-foreground select-none">
+                        <input
+                          type="checkbox"
+                          checked={importAsCarousel}
+                          onChange={(e) => setImportAsCarousel(e.target.checked)}
+                          className="rounded border-input text-pink-600 focus:ring-pink-500 size-4 cursor-pointer"
+                        />
+                        <span>
+                          Import as Carousel{' '}
+                          <span className="text-muted-foreground font-normal">
+                            (Group selected photos into 1 multi-photo carousel post)
+                          </span>
+                        </span>
+                      </label>
+
                       <label className="flex items-center gap-2 text-xs font-medium cursor-pointer text-foreground select-none">
                         <input
                           type="checkbox"
@@ -979,7 +1005,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         <span>
                           Upload to Cloudinary{' '}
                           <span className="text-muted-foreground font-normal">
-                            (Unchecked = Direct Pornpics CDN mode: 100% free, instant 0.1s import, zero Cloudinary quota used)
+                            (Unchecked = Direct CDN mode, instant 0.1s import)
                           </span>
                         </span>
                       </label>
@@ -1889,11 +1915,29 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                     </div>
 
                     {/* Modal Sticky Footer */}
-                    <div className="flex items-center justify-between gap-4 border-t border-border px-6 py-3.5 bg-card/95 backdrop-blur-sm shrink-0">
-                      <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-3.5 bg-card/95 backdrop-blur-sm shrink-0">
+                      <div className="flex flex-wrap items-center gap-4">
                         <span className="text-xs text-muted-foreground">
                           Ready to import <strong className="text-foreground">{searchSelectedPhotoIds.size}</strong> photos
                         </span>
+                        <label className="flex items-center gap-1.5 text-xs font-medium cursor-pointer text-foreground select-none">
+                          <input
+                            type="checkbox"
+                            checked={importAsCarousel}
+                            onChange={(e) => setImportAsCarousel(e.target.checked)}
+                            className="rounded border-input text-pink-600 focus:ring-pink-500 size-3.5 cursor-pointer"
+                          />
+                          <span>Import as Carousel</span>
+                        </label>
+                        <label className="flex items-center gap-1.5 text-xs font-medium cursor-pointer text-foreground select-none">
+                          <input
+                            type="checkbox"
+                            checked={uploadToCloudinary}
+                            onChange={(e) => setUploadToCloudinary(e.target.checked)}
+                            className="rounded border-input text-pink-600 focus:ring-pink-500 size-3.5 cursor-pointer"
+                          />
+                          <span>Upload to Cloudinary</span>
+                        </label>
                       </div>
 
                       <div className="flex items-center gap-2">

@@ -31,14 +31,6 @@ export const metadata: Metadata = {
     url: 'https://www.hotpicshub.online/',
     siteName: 'HotPicsHub',
   },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@Aditya475737905',
-    creator: '@Aditya475737905',
-    title: 'HotPicsHub (Hot Pics Hub) — Free Hot & Sexy Celebrity Photos & Pornstar Pics',
-    description: 'HotPicsHub (Hot Pics Hub) is the premier platform for free HD adult photos, celebrity pics, and nude model galleries. Explore 1000 of high-resolution photos of your favorite models, pornstars, and celebrities updated daily.',
-    images: ['/og-image.png'],
-  },
 }
 
 import { JsonLd } from '@/components/seo/json-ld'
@@ -84,9 +76,6 @@ export default async function Page() {
         alternateName: ['Hot Pics Hub', 'hotpicshub', 'hotpicshub.online', 'HotPicsHub Online'],
         url: 'https://www.hotpicshub.online/',
         logo: 'https://www.hotpicshub.online/icon.png',
-        sameAs: [
-          'https://x.com/Aditya475737905',
-        ],
       },
       {
         '@type': 'ImageGallery',

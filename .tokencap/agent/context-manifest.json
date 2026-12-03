@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-03T17:23:51.293Z",
+  "generatedAt": "2026-12-03T17:39:54.544Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -14,20 +14,21 @@
     "test-public-gallery",
     "frontend",
     "collections-auth-admin",
-    "services-server",
+    "lib-server",
     "components-button",
+    "iafd-iafd-service",
     "api",
     "test-reputation",
     "queries-normalize",
     "security-audit-validate-coverage-ledger",
     "components-back-to-top",
     "background-sync-helpers",
+    "config",
     "other",
     "services",
     "testing",
     "utilities",
     "recommendation-guest-profile",
-    "config",
     "database"
   ],
   "criticalFiles": [
@@ -68,7 +69,7 @@
       "level": "HIGH"
     },
     {
-      "cluster": "services-server",
+      "cluster": "lib-server",
       "level": "HIGH"
     },
     {
@@ -102,7 +103,7 @@
       "fileCount": 14
     },
     {
-      "name": "Services (server) Review Group",
+      "name": "Lib (server) Review Group",
       "fileCount": 14
     },
     {
@@ -197,20 +198,20 @@
       "app/admin/creators/page*",
       "app/admin/models/page*",
       "app/admin/pornstars/page*",
-      "app/admin/users/page*",
       "app/auth/callback/route*",
       "proxy*",
       "test/auth-flow.test*"
     ],
-    "services-server": [
+    "lib-server": [
       "app/admin/bulk-upload/page*",
       "app/admin/categories/page*",
       "app/admin/images/page*",
       "app/admin/instagram/page*",
       "lib/**",
-      "components/admin-instagram-sync-page*",
+      "components/**",
       "app/admin/pornpics/page*",
       "app/admin/tags/page*",
+      "app/admin/users/page*",
       "app/api/admin/celebrities/[id]/route*",
       "app/api/admin/celebrities/route*",
       "app/api/admin/creators/[id]/route*",
@@ -221,8 +222,6 @@
       "app/api/admin/instagram/import-photo/route*",
       "app/api/admin/instagram/sync-entity/route*",
       "app/api/admin/models/[id]/route*",
-      "app/api/admin/models/iafd/route*",
-      "app/api/admin/models/iafd/sync-all/route*",
       "app/api/admin/models/proxy-image/route*",
       "app/api/admin/models/route*",
       "app/api/admin/models/sync-ranks/route*",
@@ -239,8 +238,7 @@
       "app/api/pornpics/pornstars/route*",
       "app/api/pornpics/search/route*",
       "app/api/upload/route*",
-      "scripts/**",
-      "test/iafd-parsing.test*"
+      "scripts/sync-pornhub-ranks*"
     ],
     "components-button": [
       "components/**",
@@ -248,6 +246,13 @@
       "lib/constants/admin-templates*",
       "lib/offline/**",
       "lib/utils/image-optimize*"
+    ],
+    "iafd-iafd-service": [
+      "app/api/admin/models/iafd/route*",
+      "lib/services/iafd-service*",
+      "app/api/admin/models/iafd/sync-all/route*",
+      "scripts/sync-iafd-data*",
+      "test/iafd-parsing.test*"
     ],
     "api": [
       "app/api/events/route*",
@@ -277,6 +282,11 @@
       "extensions/instagram-importer/sidepanel/sidepanel*",
       "test/instagram-sync.test*"
     ],
+    "config": [
+      "next-env.d*",
+      "next.config*",
+      "postcss.config*"
+    ],
     "other": [
       ".agents/skills/hallmark/agents/openai*",
       ".agents/skills/hallmark/scripts/**",
@@ -300,11 +310,6 @@
     "recommendation-guest-profile": [
       "lib/recommendation/guest-profile*",
       "test/guest-viewer-modal.test*"
-    ],
-    "config": [
-      "next-env.d*",
-      "next.config*",
-      "postcss.config*"
     ],
     "database": [
       "scripts/test-tools/recommendation-sql-test*"
@@ -347,13 +352,19 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "services-server": [
+    "lib-server": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
       "review-rules.md"
     ],
     "components-button": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "iafd-iafd-service": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
@@ -386,6 +397,10 @@
       "rules.md"
     ],
     "background-sync-helpers": [
+      "architecture.md",
+      "rules.md"
+    ],
+    "config": [
       "architecture.md",
       "rules.md"
     ]

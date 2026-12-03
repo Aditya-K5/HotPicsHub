@@ -10,6 +10,7 @@ import {
   PornpicsGalleryImage,
 } from '@/lib/services/pornpics';
 import { invalidateAfterImageChange, invalidateAfterModelChange } from '@/lib/cache/invalidate';
+import { destroyCloudinaryAssets } from '@/lib/cloudinary-batch';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // Allow full 60 seconds on Vercel/serverless
@@ -52,6 +53,7 @@ export async function POST(request: Request) {
       customTags = [],
       selectedPhotoIds,
       uploadToCloudinary = false, // Default: Direct CDN mode (Instant, 100% Free)
+      importAsCarousel = false,
     } = body;
 
     // Verify Cloudinary configuration ONLY if Cloudinary upload was explicitly requested
@@ -181,8 +183,18 @@ export async function POST(request: Request) {
 
     const uploadFolder = (process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls') + '/Pornpics';
 
-    // Helper: Process single photo (Direct CDN URL or Cloudinary upload)
-    const processPhoto = async (photo: PornpicsGalleryImage, idx: number) => {
+    type ProcessedPornpicsPhoto = {
+      url: string;
+      public_id: string | null;
+      width: number;
+      height: number;
+      alt: string | null;
+    };
+
+    const resolvePhotoAsset = async (
+      photo: PornpicsGalleryImage,
+      idx: number
+    ): Promise<ProcessedPornpicsPhoto | null> => {
       let finalImageUrl = photo.highResUrl;
       let finalPublicId: string | null = null;
       let imgWidth = photo.width || 1280;
@@ -191,13 +203,11 @@ export async function POST(request: Request) {
       if (uploadToCloudinary) {
         let uploadResult: any = null;
         try {
-          // Direct URL ingest on Cloudinary
           uploadResult = await cloudinary.uploader.upload(photo.highResUrl, {
             folder: uploadFolder,
             resource_type: 'image',
           });
         } catch {
-          // Fallback: download buffer
           try {
             const imageBuffer = await downloadPornpicsImage(photo.highResUrl);
             const dataUri = `data:image/jpeg;base64,${imageBuffer.toString('base64')}`;
@@ -219,70 +229,186 @@ export async function POST(request: Request) {
         }
       }
 
-      // Insert into Supabase images table
-      const photoTitle = `${gallery.title} - Photo ${idx + 1}`;
-      const { data: dbImage, error: dbError } = await supabaseAdmin
-        .from('images')
-        .insert({
-          title: photoTitle,
-          alt_text: photo.alt || photoTitle,
-          image_url: finalImageUrl,
-          cloudinary_public_id: finalPublicId,
-          width: imgWidth,
-          height: imgHeight,
+      return {
+        url: finalImageUrl,
+        public_id: finalPublicId,
+        width: imgWidth,
+        height: imgHeight,
+        alt: photo.alt || null,
+      };
+    };
+
+    const attachTags = async (imageId: string) => {
+      if (resolvedTagIds.length === 0) return;
+      const tagRecords = resolvedTagIds.map((tagId) => ({
+        image_id: imageId,
+        tag_id: tagId,
+      }));
+      try {
+        await supabaseAdmin.from('image_tags').insert(tagRecords);
+      } catch {
+        // Non-critical tag link error
+      }
+    };
+
+    const importedImages: Array<{ id: string; title: string; url: string }> = [];
+    let totalPhotosSaved = 0;
+
+    if (importAsCarousel) {
+      // Resolve all selected photos first (parallel for direct CDN, concurrency 3 for Cloudinary)
+      const processed: ProcessedPornpicsPhoto[] = [];
+      if (!uploadToCloudinary) {
+        const results = await Promise.all(
+          photosToImport.map((photo, idx) => resolvePhotoAsset(photo, idx))
+        );
+        for (const res of results) {
+          if (res) processed.push(res);
+        }
+      } else {
+        const CONCURRENCY = 3;
+        for (let i = 0; i < photosToImport.length; i += CONCURRENCY) {
+          const slice = photosToImport.slice(i, i + CONCURRENCY);
+          const batchResults = await Promise.all(
+            slice.map((photo, offset) => resolvePhotoAsset(photo, i + offset))
+          );
+          for (const res of batchResults) {
+            if (res) processed.push(res);
+          }
+        }
+      }
+
+      // Group into carousel posts of up to 20 photos each
+      const CAROUSEL_CHUNK_SIZE = 20;
+      const chunks: ProcessedPornpicsPhoto[][] = [];
+      for (let i = 0; i < processed.length; i += CAROUSEL_CHUNK_SIZE) {
+        chunks.push(processed.slice(i, i + CAROUSEL_CHUNK_SIZE));
+      }
+
+      for (let cIdx = 0; cIdx < chunks.length; cIdx++) {
+        const chunk = chunks[cIdx];
+        const primary = chunk[0];
+        const extraImages = chunk.slice(1).map((p) => ({
+          url: p.url,
+          public_id: p.public_id,
+          width: p.width,
+          height: p.height,
+        }));
+        const postTitle =
+          chunks.length > 1 ? `${gallery.title} (Part ${cIdx + 1})` : gallery.title;
+
+        const basePayload = {
+          title: postTitle,
+          alt_text: primary.alt || postTitle,
+          image_url: primary.url,
+          cloudinary_public_id: primary.public_id,
+          width: primary.width,
+          height: primary.height,
           category_id: categoryId || null,
           model_id: resolvedModelId,
           creator_id: user.id,
           is_published: isPublished,
-        })
-        .select('id, title, image_url')
-        .single();
+        };
 
-      if (dbError) {
-        console.error('[Pornpics Import] DB Insert error:', dbError);
-        return null;
-      }
+        let { data: dbImage, error: dbError } = await supabaseAdmin
+          .from('images')
+          .insert({
+            ...basePayload,
+            ...(extraImages.length > 0 ? { extra_images: extraImages } : {}),
+          })
+          .select('id, title, image_url')
+          .single();
 
-      // Attach tags
-      if (resolvedTagIds.length > 0) {
-        const tagRecords = resolvedTagIds.map((tagId) => ({
-          image_id: dbImage.id,
-          tag_id: tagId,
-        }));
-        try {
-          await supabaseAdmin.from('image_tags').insert(tagRecords);
-        } catch {
-          // Non-critical tag link error
+        if (dbError && dbError.message?.includes('extra_images')) {
+          const retry = await supabaseAdmin
+            .from('images')
+            .insert(basePayload)
+            .select('id, title, image_url')
+            .single();
+          dbImage = retry.data;
+          dbError = retry.error;
+          if (!dbError && extraImages.length > 0) {
+            await destroyCloudinaryAssets(extraImages.map((item) => item.public_id));
+          }
         }
-      }
 
-      return {
-        id: dbImage.id,
-        title: dbImage.title,
-        url: dbImage.image_url,
-      };
-    };
+        if (dbError || !dbImage) {
+          console.error('[Pornpics Import] Carousel DB Insert error:', dbError);
+          await destroyCloudinaryAssets(chunk.map((item) => item.public_id));
+          continue;
+        }
 
-    // If direct CDN mode: run all inserts in parallel for lightning-fast completion (<0.2s)
-    // If Cloudinary upload mode: run in concurrent batches of 3
-    const importedImages: Array<{ id: string; title: string; url: string }> = [];
-
-    if (!uploadToCloudinary) {
-      const results = await Promise.all(
-        photosToImport.map((photo, idx) => processPhoto(photo, idx))
-      );
-      for (const res of results) {
-        if (res) importedImages.push(res);
+        await attachTags(dbImage.id);
+        importedImages.push({
+          id: dbImage.id,
+          title: dbImage.title,
+          url: dbImage.image_url,
+        });
+        totalPhotosSaved += chunk.length;
       }
     } else {
-      const CONCURRENCY = 3;
-      for (let i = 0; i < photosToImport.length; i += CONCURRENCY) {
-        const slice = photosToImport.slice(i, i + CONCURRENCY);
-        const batchResults = await Promise.all(
-          slice.map((photo, offset) => processPhoto(photo, i + offset))
+      // Helper: Process single photo as an individual image row
+      const processPhoto = async (photo: PornpicsGalleryImage, idx: number) => {
+        const asset = await resolvePhotoAsset(photo, idx);
+        if (!asset) return null;
+
+        const photoTitle = `${gallery.title} - Photo ${idx + 1}`;
+        const { data: dbImage, error: dbError } = await supabaseAdmin
+          .from('images')
+          .insert({
+            title: photoTitle,
+            alt_text: asset.alt || photoTitle,
+            image_url: asset.url,
+            cloudinary_public_id: asset.public_id,
+            width: asset.width,
+            height: asset.height,
+            category_id: categoryId || null,
+            model_id: resolvedModelId,
+            creator_id: user.id,
+            is_published: isPublished,
+          })
+          .select('id, title, image_url')
+          .single();
+
+        if (dbError || !dbImage) {
+          console.error('[Pornpics Import] DB Insert error:', dbError);
+          if (asset.public_id) await destroyCloudinaryAssets([asset.public_id]);
+          return null;
+        }
+
+        await attachTags(dbImage.id);
+
+        return {
+          id: dbImage.id,
+          title: dbImage.title,
+          url: dbImage.image_url,
+        };
+      };
+
+      // If direct CDN mode: run all inserts in parallel for lightning-fast completion (<0.2s)
+      // If Cloudinary upload mode: run in concurrent batches of 3
+      if (!uploadToCloudinary) {
+        const results = await Promise.all(
+          photosToImport.map((photo, idx) => processPhoto(photo, idx))
         );
-        for (const res of batchResults) {
-          if (res) importedImages.push(res);
+        for (const res of results) {
+          if (res) {
+            importedImages.push(res);
+            totalPhotosSaved += 1;
+          }
+        }
+      } else {
+        const CONCURRENCY = 3;
+        for (let i = 0; i < photosToImport.length; i += CONCURRENCY) {
+          const slice = photosToImport.slice(i, i + CONCURRENCY);
+          const batchResults = await Promise.all(
+            slice.map((photo, offset) => processPhoto(photo, i + offset))
+          );
+          for (const res of batchResults) {
+            if (res) {
+              importedImages.push(res);
+              totalPhotosSaved += 1;
+            }
+          }
         }
       }
     }
@@ -301,9 +427,11 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       mode: uploadToCloudinary ? 'cloudinary' : 'direct-cdn',
+      importAsCarousel: Boolean(importAsCarousel),
       galleryTitle: gallery.title,
       totalInGallery: gallery.imageCount,
       importedCount: importedImages.length,
+      photosCount: totalPhotosSaved,
       modelLinked: resolvedModelName,
       images: importedImages,
     });
