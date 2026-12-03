@@ -52,7 +52,7 @@ export default async function CommunityPage() {
       isAdmin={isAdmin}
       showFooter={false}
     >
-      <div className="mx-auto w-full max-w-5xl p-4 md:p-8 flex flex-col gap-6">
+      <div className="mx-auto w-full max-w-6xl p-4 md:p-8 flex flex-col gap-5">
         <Breadcrumbs
           items={[
             { name: 'Home', href: '/' },

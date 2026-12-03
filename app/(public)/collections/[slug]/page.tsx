@@ -99,6 +99,7 @@ export default async function CollectionDetailPage({
         <CollectionDetail
           initialData={data}
           isLoggedIn={isLoggedIn}
+          currentUserId={user?.id ?? null}
           backHref="/collections"
           backLabel="Collections"
         />

@@ -99,6 +99,7 @@ export default async function CommunityPostPage({
         <CollectionDetail
           initialData={data}
           isLoggedIn={isLoggedIn}
+          currentUserId={user?.id ?? null}
           backHref="/community"
           backLabel="Community"
         />

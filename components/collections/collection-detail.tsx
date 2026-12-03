@@ -90,14 +90,27 @@ function getHostname(url: string | null): string {
   }
 }
 
+function formatRelativeDate(iso: string): string {
+  const diffMs = Date.now() - new Date(iso).getTime()
+  const mins = Math.floor(diffMs / 60000)
+  if (mins < 60) return mins <= 1 ? 'Just now' : `${mins}m ago`
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 24) return `${hrs}h ago`
+  const days = Math.floor(hrs / 24)
+  if (days < 30) return `${days}d ago`
+  return new Date(iso).toLocaleDateString()
+}
+
 export function CollectionDetail({
   initialData,
   isLoggedIn = false,
+  currentUserId = null,
   backHref = '/collections',
   backLabel = 'Collections',
 }: {
   initialData: CollectionDetailData
   isLoggedIn?: boolean
+  currentUserId?: string | null
   backHref?: string
   backLabel?: string
 }) {
@@ -146,6 +159,18 @@ export function CollectionDetail({
   const [reportDetails, setReportDetails] = useState('')
 
   const [commentText, setCommentText] = useState('')
+  const [commentSort, setCommentSort] = useState<'newest' | 'oldest'>('newest')
+
+  const isCommunityView = backHref === '/community'
+  const sortedComments = useMemo(() => {
+    const list = [...comments]
+    if (commentSort === 'oldest') {
+      list.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+    } else {
+      list.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    }
+    return list
+  }, [comments, commentSort])
 
   const [isPending, startTransition] = useTransition()
 
@@ -628,16 +653,26 @@ export function CollectionDetail({
       </div>
 
       {/* Post Header + Body */}
-      <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-3 mb-2.5 text-xs text-muted-foreground">
-          <span className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-medium ${vis.className}`}>
+      <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+        <div className="flex flex-wrap items-center gap-2 mb-2.5 text-xs text-muted-foreground">
+          {isCommunityView && (
+            <span className="inline-flex items-center rounded-md bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-rose-400">
+              18+ NSFW
+            </span>
+          )}
+          <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-medium ${vis.className}`}>
             <VisIcon className="size-3" />
             {vis.label}
           </span>
-          <span className="tabular-nums">{photoCount} photos</span>
-          <span className="tabular-nums">{redgifCount} RedGIFs</span>
-          <span className="tabular-nums">{linkCount} links</span>
-          <span className="tabular-nums">{textCount} notes</span>
+          <span>{formatRelativeDate(collection.created_at)}</span>
+          {!isCommunityView && (
+            <>
+              <span className="tabular-nums">{photoCount} photos</span>
+              <span className="tabular-nums">{redgifCount} RedGIFs</span>
+              <span className="tabular-nums">{linkCount} links</span>
+              <span className="tabular-nums">{textCount} notes</span>
+            </>
+          )}
         </div>
 
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl break-words min-w-0">
@@ -1095,48 +1130,79 @@ export function CollectionDetail({
 
       {/* Community Discussion / Comments */}
       {collection.visibility !== 'private' && (
-        <section id="comments" className="rounded-xl border border-border bg-card p-5 sm:p-6 flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <MessageSquare className="size-5 text-primary" />
-            <h2 className="text-base font-bold">
-              Comments ({comments.length})
-            </h2>
+        <section id="comments" className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <MessageSquare className="size-5 text-primary" />
+              <h2 className="text-base font-bold">
+                Conversation ({comments.length})
+              </h2>
+            </div>
+
+            {comments.length > 1 && (
+              <div className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setCommentSort('newest')}
+                  className={`rounded-full px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                    commentSort === 'newest' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  Newest
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCommentSort('oldest')}
+                  className={`rounded-full px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                    commentSort === 'oldest' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  Oldest
+                </button>
+              </div>
+            )}
           </div>
 
           {isLoggedIn ? (
-            <form onSubmit={handlePostComment} className="flex flex-col sm:flex-row gap-2">
-              <input
-                type="text"
+            <form onSubmit={handlePostComment} className="flex flex-col gap-2">
+              <textarea
+                rows={2}
                 maxLength={500}
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
-                placeholder="Write a comment…"
-                className="flex-1 rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                placeholder="Join the conversation…"
+                className="w-full resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
-              <button
-                type="submit"
-                disabled={isPending || !commentText.trim()}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground active:translate-y-px disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-              >
-                <Send className="size-3.5" />
-                <span>Comment</span>
-              </button>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] text-muted-foreground tabular-nums">
+                  {commentText.length}/500
+                </span>
+                <button
+                  type="submit"
+                  disabled={isPending || !commentText.trim()}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground active:translate-y-px disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                >
+                  <Send className="size-3.5" />
+                  <span>Comment</span>
+                </button>
+              </div>
             </form>
           ) : (
-            <p className="text-xs text-muted-foreground">
-              <Link href={`/login?redirectTo=${backHref}/${collection.slug}`} className="text-primary underline">
+            <p className="text-xs text-muted-foreground rounded-xl border border-border bg-muted/20 px-4 py-3">
+              <Link href={`/login?redirectTo=${backHref}/${collection.slug}`} className="font-semibold text-primary hover:underline">
                 Log in
               </Link>{' '}
-              to join the discussion.
+              to share your thoughts in this thread.
             </p>
           )}
 
-          {comments.length > 0 && (
-            <div className="flex flex-col gap-3 pt-2 border-t border-border">
-              {comments.map((c) => {
+          {sortedComments.length > 0 && (
+            <div className="flex flex-col gap-4 pt-3 border-t border-border">
+              {sortedComments.map((c) => {
                 const authorName = c.author?.name || 'Member'
+                const canDeleteComment = Boolean(currentUserId && c.user_id === currentUserId)
                 return (
-                  <div key={c.id} className="flex items-start justify-between gap-3 text-sm">
+                  <div key={c.id} className="flex items-start justify-between gap-3 text-sm border-l-2 border-border pl-3.5 hover:border-primary/40 transition-colors">
                     <div className="flex items-start gap-2.5 min-w-0">
                       <Link href={`/user/${c.user_id}`} className="shrink-0 mt-0.5">
                         {c.author?.avatar_url ? (
@@ -1152,25 +1218,26 @@ export function CollectionDetail({
                         )}
                       </Link>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-xs">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
                           <Link
                             href={`/user/${c.user_id}`}
                             className="font-semibold text-foreground hover:text-primary"
                           >
                             u/{authorName}
                           </Link>
+                          <span className="text-muted-foreground">•</span>
                           <span className="text-muted-foreground">
-                            {new Date(c.created_at).toLocaleDateString()}
+                            {formatRelativeDate(c.created_at)}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-sm text-foreground/90 break-words">{c.content}</p>
+                        <p className="mt-1 text-sm text-foreground/90 whitespace-pre-line break-words leading-relaxed">{c.content}</p>
                       </div>
                     </div>
-                    {collection.isOwner && (
+                    {canDeleteComment && (
                       <button
                         type="button"
                         onClick={() => handleDeleteComment(c.id)}
-                        className="rounded-lg p-1 text-muted-foreground hover:text-destructive active:translate-y-px cursor-pointer"
+                        className="rounded-lg p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive active:translate-y-px cursor-pointer"
                         aria-label="Delete comment"
                       >
                         <Trash2 className="size-3.5" />
