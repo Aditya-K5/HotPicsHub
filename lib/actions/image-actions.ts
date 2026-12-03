@@ -354,6 +354,505 @@ export async function updateImageMetadata(imageId: string, data: UpdateImageMeta
   }
 }
 
+export interface BulkUpdateImagesInput {
+  imageIds: string[]
+  title?: string
+  altText?: string | null
+  categoryId?: string | null
+  modelId?: string | null
+  celebrityId?: string | null
+  creatorId?: string | null
+  isPublished?: boolean
+  tagMode?: 'keep' | 'add' | 'replace' | 'clear'
+  tagIds?: string[]
+}
+
+/**
+ * Bulk-update metadata, status, and tag relationships for multiple selected images.
+ * Only fields explicitly defined (`!== undefined`) are updated on the selected rows.
+ */
+export async function bulkUpdateImagesMetadata(input: BulkUpdateImagesInput) {
+  try {
+    await checkAdmin()
+    const supabaseAdmin = await createAdminClient()
+
+    const uniqueImageIds = Array.from(new Set((input.imageIds || []).filter(Boolean)))
+    if (uniqueImageIds.length === 0) {
+      throw new Error('Select at least one image to update')
+    }
+
+    // Fetch existing relations so we can invalidate both old and new cache keys
+    const { data: existingImages, error: fetchExistingErr } = await supabaseAdmin
+      .from('images')
+      .select('id, category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
+      .in('id', uniqueImageIds)
+
+    if (fetchExistingErr) throw new Error(fetchExistingErr.message)
+
+    const catSlugs = new Set<string>()
+    const modelSlugs = new Set<string>()
+    const celebSlugs = new Set<string>()
+    const creatorSlugs = new Set<string>()
+
+    for (const row of existingImages || []) {
+      const cSlug = (unwrapJoin(row.category) as any)?.slug
+      const mSlug = (unwrapJoin(row.model) as any)?.slug
+      const cbSlug = (unwrapJoin(row.celebrity) as any)?.slug
+      const crSlug = (unwrapJoin(row.creator) as any)?.slug
+      if (cSlug) catSlugs.add(cSlug)
+      if (mSlug) modelSlugs.add(mSlug)
+      if (cbSlug) celebSlugs.add(cbSlug)
+      if (crSlug) creatorSlugs.add(crSlug)
+    }
+
+    const updates: Record<string, unknown> = {}
+    if (input.title !== undefined) updates.title = input.title.trim()
+    if (input.altText !== undefined) updates.alt_text = input.altText?.trim() || null
+    if (input.categoryId !== undefined) updates.category_id = input.categoryId || null
+    if (input.modelId !== undefined) updates.model_id = input.modelId || null
+    if (input.celebrityId !== undefined) updates.celebrity_id = input.celebrityId || null
+    if (input.creatorId !== undefined) updates.content_creator_id = input.creatorId || null
+    if (input.isPublished !== undefined) updates.is_published = input.isPublished
+
+    if (Object.keys(updates).length > 0) {
+      const { error: updateErr } = await supabaseAdmin
+        .from('images')
+        .update(updates)
+        .in('id', uniqueImageIds)
+      if (updateErr) throw new Error(updateErr.message)
+    }
+
+    const tagMode = input.tagMode || 'keep'
+    const uniqueTagIds = Array.from(new Set((input.tagIds || []).filter(Boolean)))
+    let resolvedTags: { id: string; name: string; slug: string }[] | undefined
+
+    if (tagMode === 'clear') {
+      const { error: clearErr } = await supabaseAdmin
+        .from('image_tags')
+        .delete()
+        .in('image_id', uniqueImageIds)
+      if (clearErr) throw new Error(`Failed to clear tags: ${clearErr.message}`)
+      resolvedTags = []
+    } else if (tagMode === 'replace') {
+      const { error: delErr } = await supabaseAdmin
+        .from('image_tags')
+        .delete()
+        .in('image_id', uniqueImageIds)
+      if (delErr) throw new Error(`Failed to replace tags: ${delErr.message}`)
+
+      if (uniqueTagIds.length > 0) {
+        const rowsToInsert = uniqueImageIds.flatMap((image_id) =>
+          uniqueTagIds.map((tag_id) => ({ image_id, tag_id }))
+        )
+        const { error: insErr } = await supabaseAdmin
+          .from('image_tags')
+          .insert(rowsToInsert)
+        if (insErr) throw new Error(`Failed to assign replacement tags: ${insErr.message}`)
+      }
+    } else if (tagMode === 'add' && uniqueTagIds.length > 0) {
+      const rowsToUpsert = uniqueImageIds.flatMap((image_id) =>
+        uniqueTagIds.map((tag_id) => ({ image_id, tag_id }))
+      )
+      const { error: upsertErr } = await supabaseAdmin
+        .from('image_tags')
+        .upsert(rowsToUpsert, { onConflict: 'image_id,tag_id', ignoreDuplicates: true })
+      if (upsertErr) throw new Error(`Failed to add tags: ${upsertErr.message}`)
+    }
+
+    if ((tagMode === 'add' || tagMode === 'replace') && uniqueTagIds.length > 0) {
+      const { data: tagRows } = await supabaseAdmin
+        .from('tags')
+        .select('id, name, slug')
+        .in('id', uniqueTagIds)
+      resolvedTags = tagRows || []
+    } else if (tagMode === 'replace' && uniqueTagIds.length === 0) {
+      resolvedTags = []
+    }
+
+    // Also include newly assigned relation slugs in cache invalidation
+    if (input.categoryId) {
+      const { data: cat } = await supabaseAdmin.from('categories').select('slug').eq('id', input.categoryId).maybeSingle()
+      if (cat?.slug) catSlugs.add(cat.slug)
+    }
+    if (input.modelId) {
+      const { data: mdl } = await supabaseAdmin.from('models').select('slug').eq('id', input.modelId).maybeSingle()
+      if (mdl?.slug) modelSlugs.add(mdl.slug)
+    }
+    if (input.celebrityId) {
+      const { data: celeb } = await supabaseAdmin.from('celebrities').select('slug').eq('id', input.celebrityId).maybeSingle()
+      if (celeb?.slug) celebSlugs.add(celeb.slug)
+    }
+    if (input.creatorId) {
+      const { data: crt } = await supabaseAdmin.from('creators').select('slug').eq('id', input.creatorId).maybeSingle()
+      if (crt?.slug) creatorSlugs.add(crt.slug)
+    }
+
+    revalidatePath('/')
+    revalidatePath('/admin/images')
+    revalidatePath('/models')
+    revalidatePath('/models/[slug]', 'page')
+    revalidatePath('/pornstar')
+    revalidatePath('/celebrity')
+    revalidatePath('/celebrity/[slug]', 'page')
+    revalidatePath('/creator')
+    revalidatePath('/creator/[slug]', 'page')
+    revalidatePath('/creators')
+
+    await invalidateAfterImageChange({
+      categorySlugs: Array.from(catSlugs),
+      modelSlugs: Array.from(modelSlugs),
+      celebritySlugs: Array.from(celebSlugs),
+      creatorSlugs: Array.from(creatorSlugs),
+      relatedChanged: true,
+      searchChanged: input.title !== undefined || tagMode !== 'keep' || input.isPublished !== undefined,
+    })
+
+    return { success: true, updatedCount: uniqueImageIds.length, tags: resolvedTags }
+  } catch (error: any) {
+    console.error('Bulk update image metadata error:', error)
+    return { error: error.message }
+  }
+}
+
+/**
+ * Bulk delete multiple selected images and clean up all linked Cloudinary assets.
+ */
+export async function bulkDeleteImages(imageIds: string[]) {
+  try {
+    await checkAdmin()
+    const supabaseAdmin = await createAdminClient()
+
+    const uniqueImageIds = Array.from(new Set((imageIds || []).filter(Boolean)))
+    if (uniqueImageIds.length === 0) {
+      throw new Error('Select at least one image to delete')
+    }
+
+    let currentImages: any[] | null = null
+    const firstQuery = await supabaseAdmin
+      .from('images')
+      .select('id, cloudinary_public_id, extra_images, category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
+      .in('id', uniqueImageIds)
+
+    if (firstQuery.error && firstQuery.error.message?.includes('extra_images')) {
+      const fallback = await supabaseAdmin
+        .from('images')
+        .select('id, cloudinary_public_id, category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
+        .in('id', uniqueImageIds)
+      currentImages = fallback.data
+    } else {
+      currentImages = firstQuery.data
+    }
+
+    const publicIdsToDestroy: Array<string | null | undefined> = []
+    const catSlugs = new Set<string>()
+    const modelSlugs = new Set<string>()
+    const celebSlugs = new Set<string>()
+    const creatorSlugs = new Set<string>()
+
+    for (const row of currentImages || []) {
+      if (row.cloudinary_public_id) publicIdsToDestroy.push(row.cloudinary_public_id)
+      if (Array.isArray(row.extra_images)) {
+        for (const extra of row.extra_images as Array<{ public_id?: string | null }>) {
+          if (extra?.public_id) publicIdsToDestroy.push(extra.public_id)
+        }
+      }
+      const cSlug = (unwrapJoin(row.category) as any)?.slug
+      const mSlug = (unwrapJoin(row.model) as any)?.slug
+      const cbSlug = (unwrapJoin(row.celebrity) as any)?.slug
+      const crSlug = (unwrapJoin(row.creator) as any)?.slug
+      if (cSlug) catSlugs.add(cSlug)
+      if (mSlug) modelSlugs.add(mSlug)
+      if (cbSlug) celebSlugs.add(cbSlug)
+      if (crSlug) creatorSlugs.add(crSlug)
+    }
+
+    await destroyCloudinaryAssets(publicIdsToDestroy)
+
+    const { error } = await supabaseAdmin.from('images').delete().in('id', uniqueImageIds)
+    if (error) throw new Error(error.message)
+
+    revalidatePath('/')
+    revalidatePath('/admin/images')
+    revalidatePath('/models')
+    revalidatePath('/models/[slug]', 'page')
+    revalidatePath('/celebrity')
+    revalidatePath('/celebrity/[slug]', 'page')
+    revalidatePath('/creator')
+    revalidatePath('/creator/[slug]', 'page')
+    revalidatePath('/creators')
+
+    await invalidateAfterImageChange({
+      categorySlugs: Array.from(catSlugs),
+      modelSlugs: Array.from(modelSlugs),
+      celebritySlugs: Array.from(celebSlugs),
+      creatorSlugs: Array.from(creatorSlugs),
+      relatedChanged: true,
+      searchChanged: true,
+    })
+
+    return { success: true, deletedCount: uniqueImageIds.length }
+  } catch (error: any) {
+    console.error('Bulk delete images error:', error)
+    return { error: error.message }
+  }
+}
+
+export interface MergeImagesIntoCarouselInput {
+  imageIds: string[]
+  coverImageId?: string
+  title?: string
+  altText?: string | null
+  keepOriginals?: boolean
+}
+
+/**
+ * Merge 2+ existing gallery images into a single multi-photo carousel post.
+ * Can be invoked directly from the main website gallery (for admins) or /admin/images.
+ */
+export async function mergeImagesIntoCarousel(input: MergeImagesIntoCarouselInput) {
+  try {
+    const adminUserId = await checkAdmin()
+    const supabaseAdmin = await createAdminClient()
+
+    const rawIds = Array.from(new Set((input.imageIds || []).filter(Boolean)))
+    if (rawIds.length < 2) {
+      throw new Error('Select at least 2 images to build a carousel')
+    }
+
+    const orderedIds =
+      input.coverImageId && rawIds.includes(input.coverImageId)
+        ? [input.coverImageId, ...rawIds.filter((id) => id !== input.coverImageId)]
+        : rawIds
+
+    const { data: rows, error: fetchErr } = await supabaseAdmin
+      .from('images')
+      .select(
+        'id, title, alt_text, description, image_url, cloudinary_public_id, extra_images, width, height, category_id, model_id, celebrity_id, content_creator_id, is_published, category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)'
+      )
+      .in('id', orderedIds)
+
+    if (fetchErr) {
+      if (fetchErr.message?.includes('extra_images')) {
+        throw new Error('Run scripts/migrations/images-carousel-migration.sql in Supabase first to enable carousels.')
+      }
+      throw new Error(fetchErr.message)
+    }
+
+    const byId = new Map((rows || []).map((r: any) => [String(r.id), r]))
+    const orderedRows = orderedIds.map((id) => byId.get(id)).filter(Boolean) as any[]
+
+    if (orderedRows.length < 2) {
+      throw new Error('Could not find at least 2 of the selected images')
+    }
+
+    type SlideItem = {
+      url: string
+      public_id: string | null
+      width: number | null
+      height: number | null
+    }
+
+    const slides: SlideItem[] = []
+    const seenUrls = new Set<string>()
+    const addSlide = (slide: SlideItem) => {
+      if (!slide.url || seenUrls.has(slide.url)) return
+      if (slides.length >= 20) return
+      seenUrls.add(slide.url)
+      slides.push(slide)
+    }
+
+    for (const row of orderedRows) {
+      addSlide({
+        url: String(row.image_url),
+        public_id: row.cloudinary_public_id ?? null,
+        width: typeof row.width === 'number' ? row.width : null,
+        height: typeof row.height === 'number' ? row.height : null,
+      })
+      if (Array.isArray(row.extra_images)) {
+        for (const extra of row.extra_images) {
+          if (extra && typeof extra.url === 'string') {
+            addSlide({
+              url: extra.url,
+              public_id: typeof extra.public_id === 'string' ? extra.public_id : null,
+              width: typeof extra.width === 'number' ? extra.width : null,
+              height: typeof extra.height === 'number' ? extra.height : null,
+            })
+          }
+        }
+      }
+    }
+
+    if (slides.length < 2) {
+      throw new Error('Need at least 2 unique photos to create a carousel')
+    }
+
+    const coverRow = orderedRows[0]
+    const primarySlide = slides[0]
+    const extraImages = slides.slice(1).map((s) => ({
+      url: s.url,
+      public_id: s.public_id,
+      width: s.width,
+      height: s.height,
+    }))
+
+    const resolvedTitle =
+      input.title !== undefined ? input.title.trim() : (coverRow.title || '').trim()
+    const resolvedAltText =
+      input.altText !== undefined
+        ? input.altText?.trim() || null
+        : coverRow.alt_text || null
+
+    // Inherit first non-null relations across selected photos if cover lacks one
+    const resolvedCategoryId =
+      coverRow.category_id || orderedRows.find((r) => r.category_id)?.category_id || null
+    const resolvedModelId =
+      coverRow.model_id || orderedRows.find((r) => r.model_id)?.model_id || null
+    const resolvedCelebrityId =
+      coverRow.celebrity_id || orderedRows.find((r) => r.celebrity_id)?.celebrity_id || null
+    const resolvedCreatorId =
+      coverRow.content_creator_id ||
+      orderedRows.find((r) => r.content_creator_id)?.content_creator_id ||
+      null
+
+    // Gather union of tags across all selected images
+    const { data: tagRows } = await supabaseAdmin
+      .from('image_tags')
+      .select('tag_id')
+      .in('image_id', orderedIds)
+    const unionTagIds = Array.from(new Set((tagRows || []).map((t) => String(t.tag_id))))
+
+    let targetImageId = String(coverRow.id)
+    const keepOriginals = Boolean(input.keepOriginals)
+
+    if (keepOriginals) {
+      const { data: inserted, error: insErr } = await supabaseAdmin
+        .from('images')
+        .insert({
+          title: resolvedTitle,
+          alt_text: resolvedAltText,
+          description: coverRow.description || null,
+          image_url: primarySlide.url,
+          cloudinary_public_id: primarySlide.public_id,
+          width: primarySlide.width,
+          height: primarySlide.height,
+          extra_images: extraImages,
+          category_id: resolvedCategoryId,
+          model_id: resolvedModelId,
+          celebrity_id: resolvedCelebrityId,
+          content_creator_id: resolvedCreatorId,
+          creator_id: adminUserId,
+          is_published: true,
+        })
+        .select('id')
+        .single()
+
+      if (insErr || !inserted) {
+        throw new Error(insErr?.message || 'Failed to create carousel image')
+      }
+      targetImageId = String(inserted.id)
+
+      if (unionTagIds.length > 0) {
+        await supabaseAdmin
+          .from('image_tags')
+          .upsert(
+            unionTagIds.map((tag_id) => ({ image_id: targetImageId, tag_id })),
+            { onConflict: 'image_id,tag_id', ignoreDuplicates: true }
+          )
+      }
+    } else {
+      const { error: updErr } = await supabaseAdmin
+        .from('images')
+        .update({
+          title: resolvedTitle,
+          alt_text: resolvedAltText,
+          image_url: primarySlide.url,
+          cloudinary_public_id: primarySlide.public_id,
+          width: primarySlide.width,
+          height: primarySlide.height,
+          extra_images: extraImages,
+          category_id: resolvedCategoryId,
+          model_id: resolvedModelId,
+          celebrity_id: resolvedCelebrityId,
+          content_creator_id: resolvedCreatorId,
+        })
+        .eq('id', targetImageId)
+
+      if (updErr) throw new Error(updErr.message)
+
+      if (unionTagIds.length > 0) {
+        await supabaseAdmin
+          .from('image_tags')
+          .upsert(
+            unionTagIds.map((tag_id) => ({ image_id: targetImageId, tag_id })),
+            { onConflict: 'image_id,tag_id', ignoreDuplicates: true }
+          )
+      }
+
+      const redundantIds = orderedIds.filter((id) => id !== targetImageId)
+      if (redundantIds.length > 0) {
+        // Delete redundant DB rows ONLY — do NOT destroy their Cloudinary assets because coverRow.extra_images now owns them
+        const { error: delErr } = await supabaseAdmin
+          .from('images')
+          .delete()
+          .in('id', redundantIds)
+        if (delErr) throw new Error(delErr.message)
+      }
+    }
+
+    const catSlugs = new Set<string>()
+    const modelSlugs = new Set<string>()
+    const celebSlugs = new Set<string>()
+    const creatorSlugs = new Set<string>()
+    for (const row of orderedRows) {
+      const cSlug = (unwrapJoin(row.category) as any)?.slug
+      const mSlug = (unwrapJoin(row.model) as any)?.slug
+      const cbSlug = (unwrapJoin(row.celebrity) as any)?.slug
+      const crSlug = (unwrapJoin(row.creator) as any)?.slug
+      if (cSlug) catSlugs.add(cSlug)
+      if (mSlug) modelSlugs.add(mSlug)
+      if (cbSlug) celebSlugs.add(cbSlug)
+      if (crSlug) creatorSlugs.add(crSlug)
+    }
+
+    revalidatePath('/')
+    revalidatePath('/admin/images')
+    revalidatePath('/models')
+    revalidatePath('/models/[slug]', 'page')
+    revalidatePath('/pornstar')
+    revalidatePath('/celebrity')
+    revalidatePath('/celebrity/[slug]', 'page')
+    revalidatePath('/creator')
+    revalidatePath('/creator/[slug]', 'page')
+    revalidatePath('/creators')
+    revalidatePath(`/photo/${targetImageId}`)
+
+    await invalidateAfterImageChange({
+      categorySlugs: Array.from(catSlugs),
+      modelSlugs: Array.from(modelSlugs),
+      celebritySlugs: Array.from(celebSlugs),
+      creatorSlugs: Array.from(creatorSlugs),
+      relatedChanged: true,
+      searchChanged: true,
+    })
+
+    return {
+      success: true,
+      imageId: targetImageId,
+      coverImageId: coverRow.id,
+      slidesCount: slides.length,
+      primarySlide,
+      extraImages,
+      title: resolvedTitle,
+      altText: resolvedAltText,
+      keptOriginals: keepOriginals,
+      removedIds: keepOriginals ? [] : orderedIds.filter((id) => id !== targetImageId),
+    }
+  } catch (error: any) {
+    console.error('Merge images into carousel error:', error)
+    return { error: error.message || 'Failed to merge images into carousel' }
+  }
+}
+
 export async function deleteImage(imageId: string, cloudinaryPublicId: string) {
   try {
     await checkAdmin()

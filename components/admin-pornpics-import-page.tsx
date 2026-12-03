@@ -34,6 +34,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav';
+import { ModelSelector, type ModelOption as SelectorModelOption } from '@/components/model-selector';
 import { Toaster, toast } from 'sonner';
 
 const TOP_PORN_CATEGORIES = [
@@ -98,7 +99,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   // --- DIRECT URL TAB STATE ---
   const [directUrl, setDirectUrl] = useState('');
   const [selectedCategoryId, setSelectedCategoryId] = useState('');
-  const [selectedModelId, setSelectedModelId] = useState('');
+  const [selectedModel, setSelectedModel] = useState<SelectorModelOption | null>(null);
   const [urlPreview, setUrlPreview] = useState<any | null>(null);
   const [urlPreviewLoading, setUrlPreviewLoading] = useState(false);
   const [selectedPhotoIds, setSelectedPhotoIds] = useState<Set<string>>(new Set());
@@ -119,6 +120,8 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
   const [galleryDetailsLoading, setGalleryDetailsLoading] = useState(false);
   const [loadingGalleryTitle, setLoadingGalleryTitle] = useState<string>('');
   const [searchSelectedPhotoIds, setSearchSelectedPhotoIds] = useState<Set<string>>(new Set());
+  const [searchModel, setSearchModel] = useState<SelectorModelOption | null>(null);
+  const [searchCategoryId, setSearchCategoryId] = useState('');
   const [searchImporting, setSearchImporting] = useState(false);
 
   // --- PORNSTARS DIRECTORY STATE (https://www.pornpics.com/pornstars/) ---
@@ -348,7 +351,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
           galleryData: urlPreview,
           selectedPhotoIds: Array.from(selectedPhotoIds),
           categoryId: selectedCategoryId || undefined,
-          modelId: selectedModelId || undefined,
+          modelId: selectedModel?.id || undefined,
           uploadToCloudinary,
           importAsCarousel,
         }),
@@ -543,6 +546,8 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
           galleryUrl: selectedGallery.url,
           galleryData: selectedGallery,
           selectedPhotoIds: Array.from(searchSelectedPhotoIds),
+          categoryId: searchCategoryId || undefined,
+          modelId: searchModel?.id || undefined,
           uploadToCloudinary,
           importAsCarousel,
         }),
@@ -934,7 +939,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       <select
                         value={selectedCategoryId}
                         onChange={(e) => setSelectedCategoryId(e.target.value)}
-                        className="w-full h-9 px-2.5 rounded-lg border border-input bg-background text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="w-full h-11 px-3 rounded-xl border border-input bg-background text-sm text-foreground focus:outline-none focus:ring-4 focus:ring-ring/10"
                       >
                         <option value="">Auto / Default Category</option>
                         {categories.map((c) => (
@@ -947,20 +952,13 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
 
                     <div>
                       <label className="text-xs font-medium text-muted-foreground block mb-1">
-                        Link to Model
+                        Show Under Pornstar <span className="font-normal opacity-75">(Optional — auto-matches if empty)</span>
                       </label>
-                      <select
-                        value={selectedModelId}
-                        onChange={(e) => setSelectedModelId(e.target.value)}
-                        className="w-full h-9 px-2.5 rounded-lg border border-input bg-background text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                      >
-                        <option value="">Auto-match performer name</option>
-                        {models.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.name}
-                          </option>
-                        ))}
-                      </select>
+                      <ModelSelector
+                        value={selectedModel}
+                        onChange={setSelectedModel}
+                        placeholder="Auto-match or select pornstar..."
+                      />
                     </div>
 
                     <div className="flex items-end">
@@ -1822,6 +1820,37 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                         <span className="text-xs font-mono text-muted-foreground">
                           Selected: <strong className="text-pink-400">{searchSelectedPhotoIds.size}</strong> of {selectedGallery.images?.length || 0}
                         </span>
+                      </div>
+                    </div>
+
+                    {/* Destination Pornstar & Category Bar */}
+                    <div className="relative z-20 grid grid-cols-1 sm:grid-cols-2 gap-3 px-6 py-3 bg-muted/25 border-b border-border/60 shrink-0">
+                      <div>
+                        <label className="text-xs font-medium text-muted-foreground block mb-1">
+                          Show Under Pornstar <span className="font-normal opacity-75">(Optional — auto-matches if empty)</span>
+                        </label>
+                        <ModelSelector
+                          value={searchModel}
+                          onChange={setSearchModel}
+                          placeholder="Auto-match performer or select pornstar..."
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-medium text-muted-foreground block mb-1">
+                          Target Category <span className="font-normal opacity-75">(Optional)</span>
+                        </label>
+                        <select
+                          value={searchCategoryId}
+                          onChange={(e) => setSearchCategoryId(e.target.value)}
+                          className="w-full h-11 px-3 rounded-xl border border-input bg-background text-sm text-foreground focus:outline-none focus:ring-4 focus:ring-ring/10"
+                        >
+                          <option value="">Auto / Default Category</option>
+                          {categories.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.name}
+                            </option>
+                          ))}
+                        </select>
                       </div>
                     </div>
 

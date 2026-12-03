@@ -1,6 +1,6 @@
 'use client'
 
-import { Upload, Images, Tags, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Video, Grid3x3, Search, ArrowUpDown, Filter, ExternalLink, ShieldCheck, ShieldAlert, Grid2X2, Square } from 'lucide-react'
+import { Upload, Images, Tags, Trash2, Eye, EyeOff, Loader2, Pencil, X, User, Video, Grid3x3, Search, ArrowUpDown, Filter, ExternalLink, ShieldCheck, ShieldAlert, Grid2X2, Square, Check, CheckSquare } from 'lucide-react'
 import { useState, useEffect, useMemo } from 'react'
 import { Toaster, toast } from 'sonner'
 import {
@@ -10,6 +10,7 @@ import {
   offlineTakeDownImage,
   offlineRestoreImage,
 } from '@/lib/offline/actions'
+import { bulkDeleteImages, bulkUpdateImagesMetadata, mergeImagesIntoCarousel, type BulkUpdateImagesInput } from '@/lib/actions/image-actions'
 import { cacheImages, getCachedImages, cacheCategories } from '@/lib/offline/cache-store'
 import { EntitySyncBadge } from '@/components/offline-sync-indicator'
 import { TagCombobox, type TagItem } from '@/components/tag-combobox'
@@ -149,6 +150,28 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   const [allTags, setAllTags] = useState<Tag[]>([])
   const [saving, setSaving] = useState(false)
 
+  // Bulk selection & bulk edit state
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set())
+  const [selectionMode, setSelectionMode] = useState(false)
+  const [lastClickedId, setLastClickedId] = useState<string | null>(null)
+  const [bulkEditOpen, setBulkEditOpen] = useState(false)
+  const [bulkSaving, setBulkSaving] = useState(false)
+
+  const [bulkApplyTitle, setBulkApplyTitle] = useState(false)
+  const [bulkTitle, setBulkTitle] = useState('')
+  const [bulkApplyAltText, setBulkApplyAltText] = useState(false)
+  const [bulkAltText, setBulkAltText] = useState('')
+  const [bulkCategoryValue, setBulkCategoryValue] = useState<string>('__keep__')
+  const [bulkModelAction, setBulkModelAction] = useState<'keep' | 'set' | 'clear'>('keep')
+  const [bulkModel, setBulkModel] = useState<ModelOption | null>(null)
+  const [bulkCelebrityAction, setBulkCelebrityAction] = useState<'keep' | 'set' | 'clear'>('keep')
+  const [bulkCelebrity, setBulkCelebrity] = useState<CelebrityOption | null>(null)
+  const [bulkCreatorAction, setBulkCreatorAction] = useState<'keep' | 'set' | 'clear'>('keep')
+  const [bulkCreator, setBulkCreator] = useState<CreatorOption | null>(null)
+  const [bulkStatusAction, setBulkStatusAction] = useState<'keep' | 'publish' | 'takedown'>('keep')
+  const [bulkTagMode, setBulkTagMode] = useState<'keep' | 'add' | 'replace' | 'clear'>('keep')
+  const [bulkTags, setBulkTags] = useState<Tag[]>([])
+
   // Quick stats
   const stats = useMemo(() => {
     const total = images.length
@@ -247,13 +270,16 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
   }
 
 
-  // Lock page scroll while the edit modal is open
+  // Lock page scroll while the edit or bulk edit modal is open
   useEffect(() => {
-    if (!editing) return
+    if (!editing && !bulkEditOpen) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeEdit()
+      if (event.key === 'Escape') {
+        if (bulkEditOpen) closeBulkEdit()
+        else closeEdit()
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
@@ -261,7 +287,321 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
       window.removeEventListener('keydown', onKeyDown)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [editing])
+  }, [editing, bulkEditOpen])
+
+  function seedTagPool(): Tag[] {
+    const pool = new Map<string, Tag>()
+    for (const img of images) {
+      for (const row of img.image_tags || []) {
+        if (row.tag) pool.set(row.tag.id, row.tag)
+      }
+    }
+    return Array.from(pool.values())
+  }
+
+  function toggleSelectImage(imageId: string, shiftKey = false) {
+    setSelectedIds(prev => {
+      const next = new Set(prev)
+      if (shiftKey && lastClickedId) {
+        const idxA = filteredImages.findIndex(img => img.id === lastClickedId)
+        const idxB = filteredImages.findIndex(img => img.id === imageId)
+        if (idxA !== -1 && idxB !== -1) {
+          const [start, end] = idxA < idxB ? [idxA, idxB] : [idxB, idxA]
+          for (let i = start; i <= end; i++) {
+            next.add(filteredImages[i].id)
+          }
+          return next
+        }
+      }
+      if (next.has(imageId)) next.delete(imageId)
+      else next.add(imageId)
+      return next
+    })
+    setLastClickedId(imageId)
+  }
+
+  function selectAllFiltered() {
+    setSelectedIds(new Set(filteredImages.map(img => img.id)))
+    setSelectionMode(true)
+  }
+
+  function clearSelection() {
+    setSelectedIds(new Set())
+    setSelectionMode(false)
+    setLastClickedId(null)
+  }
+
+  function openBulkEdit() {
+    if (selectedIds.size === 0) return
+    setBulkApplyTitle(false)
+    setBulkTitle('')
+    setBulkApplyAltText(false)
+    setBulkAltText('')
+    setBulkCategoryValue('__keep__')
+    setBulkModelAction('keep')
+    setBulkModel(null)
+    setBulkCelebrityAction('keep')
+    setBulkCelebrity(null)
+    setBulkCreatorAction('keep')
+    setBulkCreator(null)
+    setBulkStatusAction('keep')
+    setBulkTagMode('keep')
+    setBulkTags([])
+    setAllTags(seedTagPool())
+    setBulkEditOpen(true)
+  }
+
+  function closeBulkEdit() {
+    if (bulkSaving) return
+    setBulkEditOpen(false)
+  }
+
+  async function handleSaveBulkEdit() {
+    if (bulkSaving || selectedIds.size === 0) return
+
+    const ids = Array.from(selectedIds)
+    const payload: BulkUpdateImagesInput = { imageIds: ids }
+    let hasChanges = false
+
+    if (bulkApplyTitle) {
+      payload.title = bulkTitle
+      hasChanges = true
+    }
+    if (bulkApplyAltText) {
+      payload.altText = bulkAltText
+      hasChanges = true
+    }
+    if (bulkCategoryValue === '__clear__') {
+      payload.categoryId = null
+      hasChanges = true
+    } else if (bulkCategoryValue !== '__keep__') {
+      payload.categoryId = bulkCategoryValue
+      hasChanges = true
+    }
+
+    if (bulkModelAction === 'clear') {
+      payload.modelId = null
+      hasChanges = true
+    } else if (bulkModelAction === 'set') {
+      if (!bulkModel) {
+        toast.error('Please pick a pornstar or switch Pornstar action to "Keep existing" / "Clear".')
+        return
+      }
+      payload.modelId = bulkModel.id
+      hasChanges = true
+    }
+
+    if (bulkCelebrityAction === 'clear') {
+      payload.celebrityId = null
+      hasChanges = true
+    } else if (bulkCelebrityAction === 'set') {
+      if (!bulkCelebrity) {
+        toast.error('Please pick a celebrity or switch Celebrity action to "Keep existing" / "Clear".')
+        return
+      }
+      payload.celebrityId = bulkCelebrity.id
+      hasChanges = true
+    }
+
+    if (bulkCreatorAction === 'clear') {
+      payload.creatorId = null
+      hasChanges = true
+    } else if (bulkCreatorAction === 'set') {
+      if (!bulkCreator) {
+        toast.error('Please pick a creator or switch Creator action to "Keep existing" / "Clear".')
+        return
+      }
+      payload.creatorId = bulkCreator.id
+      hasChanges = true
+    }
+
+    if (bulkStatusAction === 'publish') {
+      payload.isPublished = true
+      hasChanges = true
+    } else if (bulkStatusAction === 'takedown') {
+      payload.isPublished = false
+      hasChanges = true
+    }
+
+    if (bulkTagMode !== 'keep') {
+      if (bulkTagMode === 'add' && bulkTags.length === 0) {
+        toast.error('Select at least one tag to add, or set Search Tags to "Keep existing".')
+        return
+      }
+      payload.tagMode = bulkTagMode
+      payload.tagIds = bulkTags.map(t => t.id)
+      hasChanges = true
+    }
+
+    if (!hasChanges) {
+      toast.error('Select at least one field to update across the chosen images.')
+      return
+    }
+
+    setBulkSaving(true)
+    const res = await bulkUpdateImagesMetadata(payload)
+    setBulkSaving(false)
+
+    if (res.error) {
+      toast.error(res.error)
+      return
+    }
+
+    const idSet = new Set(ids)
+    const resolvedCategory =
+      bulkCategoryValue === '__clear__'
+        ? null
+        : bulkCategoryValue !== '__keep__'
+          ? categories.find(c => c.id === bulkCategoryValue) || null
+          : undefined
+
+    const resolvedTagsForState: Tag[] = res.tags ?? bulkTags
+
+    setImages(current =>
+      current.map(img => {
+        if (!idSet.has(img.id)) return img
+
+        let nextTags = img.image_tags
+        if (bulkTagMode === 'clear') {
+          nextTags = []
+        } else if (bulkTagMode === 'replace') {
+          nextTags = resolvedTagsForState.map(t => ({ tag: t }))
+        } else if (bulkTagMode === 'add') {
+          const map = new Map<string, Tag>()
+          for (const row of img.image_tags || []) {
+            if (row.tag) map.set(row.tag.id, row.tag)
+          }
+          for (const t of resolvedTagsForState) map.set(t.id, t)
+          nextTags = Array.from(map.values()).map(t => ({ tag: t }))
+        }
+
+        return {
+          ...img,
+          ...(bulkApplyTitle ? { title: bulkTitle.trim() } : {}),
+          ...(bulkApplyAltText ? { alt_text: bulkAltText.trim() || null } : {}),
+          ...(resolvedCategory !== undefined
+            ? { category_id: resolvedCategory?.id ?? null, category: resolvedCategory }
+            : {}),
+          ...(bulkModelAction === 'clear'
+            ? { model_id: null, model: null }
+            : bulkModelAction === 'set' && bulkModel
+              ? {
+                  model_id: bulkModel.id,
+                  model: {
+                    id: bulkModel.id,
+                    name: bulkModel.name,
+                    slug: bulkModel.slug,
+                    thumbnail_url: bulkModel.thumbnail_url,
+                  },
+                }
+              : {}),
+          ...(bulkCelebrityAction === 'clear'
+            ? { celebrity_id: null, celebrity: null }
+            : bulkCelebrityAction === 'set' && bulkCelebrity
+              ? {
+                  celebrity_id: bulkCelebrity.id,
+                  celebrity: {
+                    id: bulkCelebrity.id,
+                    name: bulkCelebrity.name,
+                    slug: bulkCelebrity.slug,
+                    thumbnail_url: bulkCelebrity.thumbnail_url,
+                  },
+                }
+              : {}),
+          ...(bulkCreatorAction === 'clear'
+            ? { content_creator_id: null, creator: null }
+            : bulkCreatorAction === 'set' && bulkCreator
+              ? {
+                  content_creator_id: bulkCreator.id,
+                  creator: {
+                    id: bulkCreator.id,
+                    name: bulkCreator.name,
+                    slug: bulkCreator.slug,
+                    thumbnail_url: bulkCreator.thumbnail_url,
+                  },
+                }
+              : {}),
+          ...(bulkStatusAction === 'publish'
+            ? { is_published: true }
+            : bulkStatusAction === 'takedown'
+              ? { is_published: false }
+              : {}),
+          image_tags: nextTags,
+        }
+      })
+    )
+
+    if (resolvedTagsForState.length > 0) {
+      setAllTags(prev => {
+        const pool = new Map(prev.map(t => [t.id, t]))
+        for (const t of resolvedTagsForState) pool.set(t.id, t)
+        return Array.from(pool.values())
+      })
+    }
+
+    toast.success(`Updated ${ids.length} image${ids.length === 1 ? '' : 's'}!`)
+    setBulkEditOpen(false)
+    clearSelection()
+  }
+
+  async function handleQuickBulkStatus(publish: boolean) {
+    if (bulkSaving || selectedIds.size === 0) return
+    const ids = Array.from(selectedIds)
+    setBulkSaving(true)
+    const res = await bulkUpdateImagesMetadata({ imageIds: ids, isPublished: publish })
+    setBulkSaving(false)
+    if (res.error) {
+      toast.error(res.error)
+      return
+    }
+    const idSet = new Set(ids)
+    setImages(current =>
+      current.map(img => (idSet.has(img.id) ? { ...img, is_published: publish } : img))
+    )
+    toast.success(
+      publish
+        ? `Published ${ids.length} image${ids.length === 1 ? '' : 's'}`
+        : `Took down ${ids.length} image${ids.length === 1 ? '' : 's'}`
+    )
+    clearSelection()
+  }
+
+  async function handleQuickBulkDelete() {
+    if (bulkSaving || selectedIds.size === 0) return
+    const ids = Array.from(selectedIds)
+    if (!confirm(`Permanently delete ${ids.length} selected image${ids.length === 1 ? '' : 's'}? This cannot be undone.`)) {
+      return
+    }
+    setBulkSaving(true)
+    const res = await bulkDeleteImages(ids)
+    setBulkSaving(false)
+    if (res.error) {
+      toast.error(res.error)
+      return
+    }
+    const idSet = new Set(ids)
+    setImages(current => current.filter(img => !idSet.has(img.id)))
+    toast.success(`Deleted ${ids.length} image${ids.length === 1 ? '' : 's'}`)
+    clearSelection()
+  }
+
+  async function handleMergeSelectedIntoCarousel() {
+    if (bulkSaving || selectedIds.size < 2) return
+    const ids = filteredImages.filter(img => selectedIds.has(img.id)).map(img => img.id)
+    if (ids.length < 2) return
+    if (!confirm(`Merge these ${ids.length} images into 1 carousel post?`)) return
+    setBulkSaving(true)
+    const res = await mergeImagesIntoCarousel({ imageIds: ids, coverImageId: ids[0] })
+    setBulkSaving(false)
+    if (res.error || !res.success) {
+      toast.error(res.error || 'Failed to merge into carousel')
+      return
+    }
+    const removedSet = new Set(res.removedIds || [])
+    setImages(current => current.filter(img => !removedSet.has(img.id)))
+    toast.success(`Merged into 1 carousel post (${res.slidesCount} slides)!`)
+    clearSelection()
+  }
 
   function openEdit(image: AdminImage) {
     setEditing(image)
@@ -288,13 +628,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
     } : null)
     setEditTags((image.image_tags || []).map(row => row.tag).filter((t): t is Tag => Boolean(t)))
     // Seed the tag pool with every tag already known across the library
-    const pool = new Map<string, Tag>()
-    for (const img of images) {
-      for (const row of img.image_tags || []) {
-        if (row.tag) pool.set(row.tag.id, row.tag)
-      }
-    }
-    setAllTags(Array.from(pool.values()))
+    setAllTags(seedTagPool())
   }
 
   function closeEdit() {
@@ -631,8 +965,43 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
               </button>
             )}
 
-            {/* Grid Density Switcher */}
-            <div className="flex items-center gap-2 sm:ml-auto">
+            {/* Grid Density & Bulk Select Controls */}
+            <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  if (selectionMode || selectedIds.size > 0) {
+                    clearSelection()
+                  } else {
+                    setSelectionMode(true)
+                  }
+                }}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition ${
+                  selectionMode || selectedIds.size > 0
+                    ? 'border-pink-500/60 bg-pink-600 text-white shadow-sm'
+                    : 'border-input bg-background text-foreground hover:bg-muted'
+                }`}
+              >
+                <CheckSquare className="size-3.5" />
+                <span>
+                  {selectedIds.size > 0
+                    ? `Selected (${selectedIds.size})`
+                    : selectionMode
+                      ? 'Selecting (Done)'
+                      : 'Bulk Select'}
+                </span>
+              </button>
+
+              {(selectionMode || selectedIds.size > 0) && filteredImages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={selectAllFiltered}
+                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-input bg-background px-3 text-xs font-medium text-foreground hover:bg-muted transition"
+                >
+                  Select All ({filteredImages.length})
+                </button>
+              )}
+
               <span className="text-xs text-muted-foreground hidden md:inline">Grid:</span>
               <div className="flex items-center bg-muted/60 p-1 rounded-xl border border-border/60">
                 <button
@@ -693,15 +1062,27 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                 : 'grid gap-3.5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
           }
         >
-          {filteredImages.map((image) => (
+          {filteredImages.map((image) => {
+            const isSelected = selectedIds.has(image.id)
+            return (
             <div
               key={image.id}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl hover:border-pink-500/50 transition-all flex flex-col justify-between"
+              className={`group relative overflow-hidden rounded-2xl border bg-card shadow-sm transition-all flex flex-col justify-between ${
+                isSelected
+                  ? 'border-pink-500 ring-2 ring-pink-500/70 shadow-lg'
+                  : 'border-border hover:shadow-xl hover:border-pink-500/50'
+              }`}
             >
               {/* Media Container */}
               <div
                 className="aspect-[3/4] bg-muted relative overflow-hidden cursor-pointer"
-                onClick={() => openEdit(image)}
+                onClick={e => {
+                  if (selectionMode || selectedIds.size > 0 || e.shiftKey || e.ctrlKey || e.metaKey) {
+                    toggleSelectImage(image.id, e.shiftKey)
+                  } else {
+                    openEdit(image)
+                  }
+                }}
               >
                 <CldImage
                   src={image.image_url}
@@ -713,25 +1094,46 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                 {/* Gradient Overlay for contrast */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-60 group-hover:opacity-90 transition-opacity" />
 
-                {/* Top Badges */}
-                <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between pointer-events-none">
-                  <div className="flex items-center gap-1">
-                    <EntitySyncBadge entityId={image.id} />
-                    {image.alt_text && (
-                      <span className="rounded bg-black/75 px-1 py-0.5 text-[9px] font-semibold text-white tracking-wider uppercase border border-white/20">
-                        ALT
+                {/* Top Badges + Selection Checkbox */}
+                <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between gap-1">
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={e => {
+                        e.stopPropagation()
+                        toggleSelectImage(image.id, e.shiftKey)
+                      }}
+                      aria-label={isSelected ? `Deselect ${displayTitle(image)}` : `Select ${displayTitle(image)}`}
+                      className={`grid size-6 place-items-center rounded-lg border transition ${
+                        isSelected
+                          ? 'border-pink-500 bg-pink-600 text-white shadow-sm opacity-100'
+                          : selectionMode || selectedIds.size > 0
+                            ? 'border-white/70 bg-black/60 text-white hover:bg-black/80 opacity-100'
+                            : 'border-white/60 bg-black/50 text-white opacity-0 group-hover:opacity-100 hover:bg-black/80'
+                      }`}
+                    >
+                      {isSelected && <Check className="size-3.5 stroke-[3]" />}
+                    </button>
+                    <span className="pointer-events-none flex items-center gap-1">
+                      <EntitySyncBadge entityId={image.id} />
+                      {image.alt_text && (
+                        <span className="rounded bg-black/75 px-1 py-0.5 text-[9px] font-semibold text-white tracking-wider uppercase border border-white/20">
+                          ALT
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                  <span className="pointer-events-none">
+                    {image.is_published ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 backdrop-blur-sm px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm border border-emerald-400/40">
+                        <span className="size-1 rounded-full bg-white animate-pulse" /> LIVE
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-rose-600/90 backdrop-blur-sm px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm border border-rose-400/40">
+                        <span className="size-1 rounded-full bg-white" /> TAKEN DOWN
                       </span>
                     )}
-                  </div>
-                  {image.is_published ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 backdrop-blur-sm px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm border border-emerald-400/40">
-                      <span className="size-1 rounded-full bg-white animate-pulse" /> LIVE
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-600/90 backdrop-blur-sm px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm border border-rose-400/40">
-                      <span className="size-1 rounded-full bg-white" /> TAKEN DOWN
-                    </span>
-                  )}
+                  </span>
                 </div>
 
                 {/* Bottom Text Label */}
@@ -819,7 +1221,7 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
                 </div>
               </div>
             </div>
-          ))}
+          )})}
           {filteredImages.length === 0 && (
             <div className="col-span-full py-12 text-center text-muted-foreground">
               {hasActiveFilters ? (
@@ -839,7 +1241,314 @@ export function AdminImagesLibrary({ initialImages = [], categories = [] }: { in
           )}
         </div>
         </div>
+
+        {/* Sticky Floating Bulk Action Bar */}
+        {selectedIds.size > 0 && (
+          <div className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-pink-500/40 bg-card/95 p-3 shadow-2xl backdrop-blur-md">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-xl bg-pink-600 px-3 py-1.5 text-xs font-bold text-white">
+                  {selectedIds.size} selected
+                </span>
+                {selectedIds.size < filteredImages.length && (
+                  <button
+                    type="button"
+                    onClick={selectAllFiltered}
+                    className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
+                  >
+                    Select all {filteredImages.length}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={clearSelection}
+                  className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
+                >
+                  Clear
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {selectedIds.size >= 2 && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={handleMergeSelectedIntoCarousel}
+                    disabled={bulkSaving}
+                    className="h-9 rounded-xl border-primary/50 text-primary hover:bg-primary/10 text-xs font-semibold"
+                  >
+                    <Images className="size-3.5 mr-1.5" />
+                    Make Carousel
+                  </Button>
+                )}
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={openBulkEdit}
+                  disabled={bulkSaving}
+                  className="h-9 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold"
+                >
+                  <Pencil className="size-3.5 mr-1.5" />
+                  Bulk Edit
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => handleQuickBulkStatus(true)}
+                  disabled={bulkSaving}
+                  className="h-9 rounded-xl border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 text-xs"
+                >
+                  <Eye className="size-3.5 mr-1.5" />
+                  Publish
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => handleQuickBulkStatus(false)}
+                  disabled={bulkSaving}
+                  className="h-9 rounded-xl border-amber-500/40 text-amber-400 hover:bg-amber-500/10 text-xs"
+                >
+                  <EyeOff className="size-3.5 mr-1.5" />
+                  Take Down
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={handleQuickBulkDelete}
+                  disabled={bulkSaving}
+                  className="h-9 rounded-xl border-destructive/40 text-destructive hover:bg-destructive/10 text-xs"
+                >
+                  {bulkSaving ? <Loader2 className="size-3.5 animate-spin mr-1.5" /> : <Trash2 className="size-3.5 mr-1.5" />}
+                  Delete
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
       </main>
+
+      {/* Bulk Edit Modal */}
+      {bulkEditOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-4"
+          onClick={closeBulkEdit}
+          role="presentation"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Bulk edit ${selectedIds.size} images`}
+            className="max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl border border-border bg-card p-5 shadow-2xl sm:max-w-xl sm:rounded-2xl sm:p-6"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-start justify-between gap-4 border-b border-border/60 pb-4">
+              <div>
+                <h2 className="text-lg font-semibold">Bulk Edit {selectedIds.size} Image{selectedIds.size === 1 ? '' : 's'}</h2>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Only fields you explicitly change will be updated; all other fields stay untouched.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeBulkEdit}
+                aria-label="Close bulk edit dialog"
+                className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted transition hover:bg-accent"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              {/* Bulk Title */}
+              <div className="rounded-xl border border-border/70 bg-muted/20 p-3.5">
+                <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={bulkApplyTitle}
+                    onChange={e => setBulkApplyTitle(e.target.checked)}
+                    className="rounded border-input text-pink-600 focus:ring-pink-500"
+                  />
+                  <span>Update Title</span>
+                </label>
+                {bulkApplyTitle && (
+                  <input
+                    value={bulkTitle}
+                    onChange={e => setBulkTitle(e.target.value)}
+                    placeholder="Set same title for all selected (leave empty to clear)"
+                    className="mt-2.5 h-10 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10"
+                  />
+                )}
+              </div>
+
+              {/* Bulk Alt Text */}
+              <div className="rounded-xl border border-border/70 bg-muted/20 p-3.5">
+                <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={bulkApplyAltText}
+                    onChange={e => setBulkApplyAltText(e.target.checked)}
+                    className="rounded border-input text-pink-600 focus:ring-pink-500"
+                  />
+                  <span>Update Alt Text <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">SEO</span></span>
+                </label>
+                {bulkApplyAltText && (
+                  <input
+                    value={bulkAltText}
+                    onChange={e => setBulkAltText(e.target.value)}
+                    placeholder="Set alt text for all selected (leave empty to clear)"
+                    className="mt-2.5 h-10 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10"
+                  />
+                )}
+              </div>
+
+              {/* Category + Status */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label className="flex flex-col gap-1.5 text-sm">
+                  <span className="font-medium">Category</span>
+                  <select
+                    value={bulkCategoryValue}
+                    onChange={e => setBulkCategoryValue(e.target.value)}
+                    className="h-10 rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10"
+                  >
+                    <option value="__keep__">— Keep existing —</option>
+                    <option value="__clear__">Clear category (None)</option>
+                    {categories.map(c => (
+                      <option key={c.id} value={c.id}>{c.name}</option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1.5 text-sm">
+                  <span className="font-medium">Visibility Status</span>
+                  <select
+                    value={bulkStatusAction}
+                    onChange={e => setBulkStatusAction(e.target.value as any)}
+                    className="h-10 rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10"
+                  >
+                    <option value="keep">— Keep existing —</option>
+                    <option value="publish">Publish (Live)</option>
+                    <option value="takedown">Take Down (Hidden)</option>
+                  </select>
+                </label>
+              </div>
+
+              {/* Pornstar / Model */}
+              <div className="rounded-xl border border-border/70 bg-muted/20 p-3.5 flex flex-col gap-2 text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium">Pornstar</span>
+                  <select
+                    value={bulkModelAction}
+                    onChange={e => setBulkModelAction(e.target.value as any)}
+                    className="h-8 rounded-lg border border-input bg-background px-2 text-xs outline-none"
+                  >
+                    <option value="keep">Keep existing</option>
+                    <option value="set">Set pornstar</option>
+                    <option value="clear">Clear pornstar</option>
+                  </select>
+                </div>
+                {bulkModelAction === 'set' && (
+                  <ModelSelector
+                    value={bulkModel}
+                    onChange={setBulkModel}
+                    placeholder="Select pornstar..."
+                  />
+                )}
+              </div>
+
+              {/* Celebrity */}
+              <div className="rounded-xl border border-border/70 bg-muted/20 p-3.5 flex flex-col gap-2 text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium">Celebrity</span>
+                  <select
+                    value={bulkCelebrityAction}
+                    onChange={e => setBulkCelebrityAction(e.target.value as any)}
+                    className="h-8 rounded-lg border border-input bg-background px-2 text-xs outline-none"
+                  >
+                    <option value="keep">Keep existing</option>
+                    <option value="set">Set celebrity</option>
+                    <option value="clear">Clear celebrity</option>
+                  </select>
+                </div>
+                {bulkCelebrityAction === 'set' && (
+                  <CelebritySelector
+                    value={bulkCelebrity}
+                    onChange={setBulkCelebrity}
+                    placeholder="Select celebrity..."
+                  />
+                )}
+              </div>
+
+              {/* Creator */}
+              <div className="rounded-xl border border-border/70 bg-muted/20 p-3.5 flex flex-col gap-2 text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium">Creator</span>
+                  <select
+                    value={bulkCreatorAction}
+                    onChange={e => setBulkCreatorAction(e.target.value as any)}
+                    className="h-8 rounded-lg border border-input bg-background px-2 text-xs outline-none"
+                  >
+                    <option value="keep">Keep existing</option>
+                    <option value="set">Set creator</option>
+                    <option value="clear">Clear creator</option>
+                  </select>
+                </div>
+                {bulkCreatorAction === 'set' && (
+                  <CreatorSelector
+                    value={bulkCreator}
+                    onChange={setBulkCreator}
+                    placeholder="Select creator..."
+                  />
+                )}
+              </div>
+
+              {/* Search Tags */}
+              <div className="rounded-xl border border-border/70 bg-muted/20 p-3.5 flex flex-col gap-2.5 text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium">Search Tags</span>
+                  <select
+                    value={bulkTagMode}
+                    onChange={e => setBulkTagMode(e.target.value as any)}
+                    className="h-8 rounded-lg border border-input bg-background px-2 text-xs outline-none"
+                  >
+                    <option value="keep">Keep existing</option>
+                    <option value="add">Add tags to selected</option>
+                    <option value="replace">Replace all tags</option>
+                    <option value="clear">Clear all tags</option>
+                  </select>
+                </div>
+                {(bulkTagMode === 'add' || bulkTagMode === 'replace') && (
+                  <TagCombobox
+                    allTags={allTags}
+                    selected={bulkTags}
+                    onChange={setBulkTags}
+                    onTagCreated={tag =>
+                      setAllTags(prev => (prev.some(t => t.id === tag.id) ? prev : [...prev, tag]))
+                    }
+                    placeholder="Select tags..."
+                  />
+                )}
+              </div>
+
+              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end pt-2 border-t border-border/60">
+                <Button type="button" variant="outline" onClick={closeBulkEdit} disabled={bulkSaving} className="h-11 rounded-xl">
+                  Cancel
+                </Button>
+                <Button type="button" onClick={handleSaveBulkEdit} disabled={bulkSaving} className="h-11 rounded-xl bg-pink-600 hover:bg-pink-700 text-white">
+                  {bulkSaving ? (
+                    <><Loader2 className="mr-2 size-4 animate-spin" /> Applying to {selectedIds.size}...</>
+                  ) : (
+                    `Apply to ${selectedIds.size} Image${selectedIds.size === 1 ? '' : 's'}`
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Edit image modal */}
       {editing && (

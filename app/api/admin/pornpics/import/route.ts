@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getAdminUser } from '@/lib/admin-guard';
 import { createAdminClient } from '@/lib/supabase/server';
 import { cloudinary } from '@/lib/cloudinary';
@@ -95,22 +96,37 @@ export async function POST(request: Request) {
 
     const supabaseAdmin = await createAdminClient();
 
-    // 2. Resolve Model (auto-match if not provided)
+    // 2. Resolve Model (look up slug/name when provided, or auto-match/create if omitted)
     let resolvedModelId: string | null = modelId || null;
     let resolvedModelName: string | null = null;
+    let resolvedModelSlug: string | null = null;
+
+    if (resolvedModelId) {
+      const { data: chosenModel } = await supabaseAdmin
+        .from('models')
+        .select('id, name, slug')
+        .eq('id', resolvedModelId)
+        .maybeSingle();
+      if (chosenModel?.id) {
+        resolvedModelId = chosenModel.id;
+        resolvedModelName = chosenModel.name;
+        resolvedModelSlug = chosenModel.slug;
+      }
+    }
 
     if (!resolvedModelId && gallery.models.length > 0) {
       for (const m of gallery.models) {
         const cleanModelSlug = m.slug || m.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
         const { data: matchedModel } = await supabaseAdmin
           .from('models')
-          .select('id, name')
+          .select('id, name, slug')
           .or(`slug.eq.${cleanModelSlug},name.ilike.%${m.name}%`)
           .maybeSingle();
 
         if (matchedModel?.id) {
           resolvedModelId = matchedModel.id;
           resolvedModelName = matchedModel.name;
+          resolvedModelSlug = matchedModel.slug;
           break;
         } else {
           // Auto-create model in models table so photos are linked to this pornstar
@@ -123,12 +139,13 @@ export async function POST(request: Request) {
               thumbnail_url: previewThumb,
               description: `Official photo gallery and profile for ${m.name}.`,
             })
-            .select('id, name')
+            .select('id, name, slug')
             .maybeSingle();
 
           if (newModel?.id) {
             resolvedModelId = newModel.id;
             resolvedModelName = newModel.name;
+            resolvedModelSlug = newModel.slug;
             await invalidateAfterModelChange([cleanModelSlug]).catch(() => {});
             break;
           }
@@ -413,11 +430,37 @@ export async function POST(request: Request) {
       }
     }
 
-    // Invalidate cache
+    // Revalidate Next.js routes & Redis cache
+    let categorySlug: string | undefined;
+    if (categoryId) {
+      const { data: cat } = await supabaseAdmin
+        .from('categories')
+        .select('slug')
+        .eq('id', categoryId)
+        .maybeSingle();
+      categorySlug = cat?.slug;
+    }
+
+    revalidatePath('/');
+    revalidatePath('/admin/images');
+    if (resolvedModelId) {
+      revalidatePath('/models');
+      revalidatePath('/models/[slug]', 'page');
+      revalidatePath('/pornstar');
+    }
+    if (categorySlug) {
+      revalidatePath('/categories');
+      revalidatePath('/categories/[slug]', 'page');
+    }
+
     try {
       await invalidateAfterImageChange({
-        modelSlugs: resolvedModelName ? [resolvedModelName.toLowerCase().replace(/\s+/g, '-')] : [],
-        categorySlugs: [],
+        modelSlugs: resolvedModelSlug
+          ? [resolvedModelSlug]
+          : resolvedModelName
+            ? [resolvedModelName.toLowerCase().replace(/\s+/g, '-')]
+            : [],
+        categorySlugs: categorySlug ? [categorySlug] : [],
         searchChanged: true,
       });
     } catch {

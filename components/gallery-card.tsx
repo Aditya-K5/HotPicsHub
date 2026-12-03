@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { Bookmark, ChevronLeft, ChevronRight, Images } from 'lucide-react'
+import { Bookmark, Check, ChevronLeft, ChevronRight, Images } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { UserRankBadge } from '@/components/user-rank-badge'
@@ -19,6 +19,10 @@ export interface GalleryCardProps {
   favoriteCount: number
   onOpenImage: (image: GalleryImage) => void
   onToggleFavorite: (id: string) => void
+  adminSelectMode?: boolean
+  isSelected?: boolean
+  selectionOrder?: number | null
+  onToggleSelect?: (image: GalleryImage) => void
 }
 
 export const GalleryCard = React.memo(function GalleryCard({
@@ -30,6 +34,10 @@ export const GalleryCard = React.memo(function GalleryCard({
   favoriteCount,
   onOpenImage,
   onToggleFavorite,
+  adminSelectMode = false,
+  isSelected = false,
+  selectionOrder = null,
+  onToggleSelect,
 }: GalleryCardProps) {
   const photos = getGalleryPhotoList(image.src, image.extra_images, image.width, image.height)
   const [slideIdx, setSlideIdx] = useState(0)
@@ -75,9 +83,11 @@ export const GalleryCard = React.memo(function GalleryCard({
     <article
       data-idx={idx}
       data-image-id={image.id}
-      className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border border-border/60 [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 [@media(hover:hover)]:hover:border-foreground/15 md:mb-4 ${
-        !isAboveTheFold ? 'gallery-card-deferred' : ''
-      }`}
+      className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 md:mb-4 ${
+        isSelected
+          ? 'border-primary ring-2 ring-primary/80 shadow-lg'
+          : 'border-border/60 [@media(hover:hover)]:hover:border-foreground/15'
+      } ${!isAboveTheFold ? 'gallery-card-deferred' : ''}`}
       style={{
         contain: 'paint layout',
       }}
@@ -85,13 +95,18 @@ export const GalleryCard = React.memo(function GalleryCard({
       <Link
         href={`/photo/${image.id}`}
         onClick={(event) => {
+          if (adminSelectMode && onToggleSelect) {
+            event.preventDefault()
+            onToggleSelect(image)
+            return
+          }
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
             return
           }
           event.preventDefault()
           onOpenImage(image)
         }}
-        aria-label={`View ${descriptiveAlt}`}
+        aria-label={adminSelectMode ? `Select ${descriptiveAlt}` : `View ${descriptiveAlt}`}
         title={descriptiveAlt}
         className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
         style={{ aspectRatio: itemAspectRatio }}
@@ -168,8 +183,35 @@ export const GalleryCard = React.memo(function GalleryCard({
         </>
       )}
 
+      {/* Admin Carousel Select Overlay Pill (only visible in admin carousel mode) */}
+      {adminSelectMode && onToggleSelect && (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.preventDefault()
+            event.stopPropagation()
+            onToggleSelect(image)
+          }}
+          aria-label={isSelected ? `Remove ${descriptiveAlt} from carousel` : `Add ${descriptiveAlt} to carousel`}
+          className={`absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold shadow-md transition cursor-pointer ${
+            isSelected
+              ? 'border-primary bg-primary text-primary-foreground'
+              : 'border-white/50 bg-black/75 text-white hover:bg-black/95'
+          }`}
+        >
+          {isSelected ? (
+            <>
+              <Check className="size-3.5 stroke-[3]" />
+              <span>{selectionOrder === 1 ? '#1 Cover' : `#${selectionOrder}`}</span>
+            </>
+          ) : (
+            <span>+ Select</span>
+          )}
+        </button>
+      )}
+
       {/* Community Uploader attribution pill */}
-      {image.uploader_id && image.uploader_name && (
+      {!adminSelectMode && image.uploader_id && image.uploader_name && (
         <Link
           href={`/user/${image.uploader_id}`}
           onClick={(e) => e.stopPropagation()}
