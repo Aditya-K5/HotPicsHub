@@ -23,6 +23,7 @@ import {
   ArrowLeft,
   ImageOff,
   FolderPlus,
+  Images,
 } from 'lucide-react'
 import { SaveToCollectionModal } from '@/components/collections/save-to-collection-modal'
 import { CldImage } from '@/components/ui/cld-image'
@@ -35,12 +36,14 @@ import { useRelatedImages } from '@/lib/queries'
 import { BackToTop } from '@/components/back-to-top'
 import { CommentsPanel } from '@/components/comments-panel'
 import { UserRankBadge } from '@/components/user-rank-badge'
+import { getGalleryPhotoList, type ExtraImageItem } from '@/lib/utils/gallery-photos'
 
 export type ViewerImage = {
   id: string
   title: string
   category: string
   src: string
+  extra_images?: ExtraImageItem[] | null
   ratio: string
   alt_text?: string | null
   width?: number
@@ -178,6 +181,14 @@ export function ImageViewerModal({
   const [localLikes, setLocalLikes] = useState<Record<string, number>>({})
   const [userVotes, setUserVotes] = useState<Record<string, 'like' | 'dislike'>>({})
   const [collectModalOpen, setCollectModalOpen] = useState(false)
+  const [slideIdx, setSlideIdx] = useState(0)
+
+  const postPhotos = image
+    ? getGalleryPhotoList(image.src, image.extra_images, image.width, image.height)
+    : []
+  const safeSlideIdx = Math.min(slideIdx, Math.max(0, postPhotos.length - 1))
+  const activeSlide = postPhotos[safeSlideIdx] || (image ? { url: image.src, width: image.width, height: image.height } : null)
+  const hasCarousel = postPhotos.length > 1
 
   useEffect(() => {
     try {
@@ -448,6 +459,7 @@ export function ImageViewerModal({
   useEffect(() => {
     setImageLoaded(false)
     setHasError(false)
+    setSlideIdx(0)
     setShareOpen(false)
     setCopied(false)
     setTouchDeltaX(0)
@@ -482,10 +494,13 @@ export function ImageViewerModal({
   // Navigation helpers
   // ---------------------------------------------------------------------------
   // When visualOrder is provided, navigate by visual position; otherwise by array index.
-  const hasPrev = visualOrder && visualIndexInOrder !== -1 ? visualIndexInOrder > 0 : currentIndex > 0
-  const hasNext = visualOrder && visualIndexInOrder !== -1
+  const canGoPrevPost = visualOrder && visualIndexInOrder !== -1 ? visualIndexInOrder > 0 : currentIndex > 0
+  const canGoNextPost = visualOrder && visualIndexInOrder !== -1
     ? visualIndexInOrder < visualOrder.length - 1
     : currentIndex < images.length - 1
+
+  const hasPrev = safeSlideIdx > 0 || canGoPrevPost
+  const hasNext = safeSlideIdx < postPhotos.length - 1 || canGoNextPost
 
   const goTo = useCallback(
     (index: number) => {
@@ -496,22 +511,34 @@ export function ImageViewerModal({
   )
 
   const goPrev = useCallback(() => {
+    if (safeSlideIdx > 0) {
+      setImageLoaded(false)
+      setHasError(false)
+      setSlideIdx(safeSlideIdx - 1)
+      return
+    }
     if (visualOrder && visualIndexInOrder !== -1) {
       const prevPos = visualIndexInOrder - 1
       if (prevPos >= 0) goTo(visualOrder[prevPos])
     } else {
       goTo(currentIndex - 1)
     }
-  }, [currentIndex, visualIndexInOrder, visualOrder, goTo])
+  }, [safeSlideIdx, currentIndex, visualIndexInOrder, visualOrder, goTo])
 
   const goNext = useCallback(() => {
+    if (safeSlideIdx < postPhotos.length - 1) {
+      setImageLoaded(false)
+      setHasError(false)
+      setSlideIdx(safeSlideIdx + 1)
+      return
+    }
     if (visualOrder && visualIndexInOrder !== -1) {
       const nextPos = visualIndexInOrder + 1
       if (nextPos < visualOrder.length) goTo(visualOrder[nextPos])
     } else {
       goTo(currentIndex + 1)
     }
-  }, [currentIndex, visualIndexInOrder, visualOrder, goTo])
+  }, [safeSlideIdx, postPhotos.length, currentIndex, visualIndexInOrder, visualOrder, goTo])
 
   const isClosingViaPopstate = useRef(false)
   const hasPushedModalState = useRef(false)
@@ -802,7 +829,7 @@ export function ImageViewerModal({
 
       {/* Download */}
       <button
-        onClick={() => onDownload(image)}
+        onClick={() => onDownload({ ...image, src: activeSlide?.url || image.src })}
         className="grid size-9 sm:size-10 place-items-center rounded-full text-white/80 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-90"
         aria-label="Download"
       >
@@ -1013,11 +1040,11 @@ export function ImageViewerModal({
             ) : null}
 
             <CldImage
-              key={`${image.id}-${hasError}`}
-              src={image.src}
+              key={`${image.id}-${safeSlideIdx}-${hasError}`}
+              src={activeSlide?.url || image.src}
               alt={image.alt_text || image.title || `${image.model_name ? `${image.model_name} ` : ''}${image.category || 'Adult'} Sex Photo & HD Nude Pic`}
-              width={image.width || 1920}
-              height={image.height || 1080}
+              width={activeSlide?.width || image.width || 1920}
+              height={activeSlide?.height || image.height || 1080}
               sizes={isFullView ? '100vw' : '(max-width: 768px) 100vw, 46vw'}
               priority
               className={`block select-none rounded-lg object-contain shadow-2xl transition-[max-height,max-width] duration-300 ${
@@ -1037,6 +1064,39 @@ export function ImageViewerModal({
               }}
             />
           </div>
+
+          {/* Multi-photo set counter + selector dots */}
+          {hasCarousel && !isPinching && (
+            <>
+              <div className="absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/75 px-2.5 py-1 text-xs font-semibold text-white tabular-nums">
+                <Images className="size-3.5" />
+                <span>
+                  {safeSlideIdx + 1} / {postPhotos.length}
+                </span>
+              </div>
+
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="absolute bottom-14 left-1/2 z-20 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-black/75 border border-white/15 px-3 py-1.5"
+              >
+                {postPhotos.slice(0, 12).map((p, i) => (
+                  <button
+                    key={p.url}
+                    type="button"
+                    aria-label={`View photo ${i + 1} of ${postPhotos.length}`}
+                    onClick={() => {
+                      setImageLoaded(false)
+                      setHasError(false)
+                      setSlideIdx(i)
+                    }}
+                    className={`size-2 rounded-full transition cursor-pointer ${
+                      i === safeSlideIdx ? 'bg-white scale-110' : 'bg-white/40 hover:bg-white/75'
+                    }`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
 
           {/* Next button (hidden on mobile touch screens, desktop cursor only) */}
           <button
@@ -1304,7 +1364,7 @@ export function ImageViewerModal({
         <SaveToCollectionModal
           open={collectModalOpen}
           onClose={() => setCollectModalOpen(false)}
-          photoUrl={image.src}
+          photoUrl={activeSlide?.url || image.src}
           title={image.title}
           imageId={image.id}
         />

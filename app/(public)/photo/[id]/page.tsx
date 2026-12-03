@@ -7,6 +7,8 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { Footer } from '@/components/footer'
 import { CldImage } from '@/components/ui/cld-image'
 import { PinchZoomImage } from '@/components/pinch-zoom-image'
+import { PhotoSetViewer } from '@/components/photo-set-viewer'
+import { getGalleryPhotoList } from '@/lib/utils/gallery-photos'
 import {
   ChevronLeft,
   ChevronRight,
@@ -336,36 +338,32 @@ export default async function PhotoDetailPage({ params }: Props) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left: Image Viewer Display */}
             <div className="lg:col-span-8 flex flex-col items-center">
-              <div className="relative w-full rounded-2xl overflow-hidden border border-border/80 bg-black/60 shadow-2xl flex items-center justify-center min-h-[420px] max-h-[85vh]">
-                <PinchZoomImage className="w-full flex items-center justify-center">
-                  <CldImage
-                    src={image.image_url}
-                    alt={descriptiveAlt}
-                    width={image.width || 1200}
-                    height={image.height || 1600}
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    className="max-h-[85vh] w-auto h-auto object-contain mx-auto"
-                    priority
-                  />
-                </PinchZoomImage>
+              <div className="relative w-full">
+                <PhotoSetViewer
+                  photos={getGalleryPhotoList(
+                    image.image_url,
+                    image.extra_images,
+                    image.width,
+                    image.height
+                  )}
+                  alt={descriptiveAlt}
+                />
 
-                {/* Adjacent photo navigation arrows for crawlability & user browsing */}
+                {/* Adjacent photo-post navigation links for crawlability */}
                 {image.prevImageId && (
                   <Link
                     href={`/photo/${image.prevImageId}`}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-black/85 md:bg-black/60 md:backdrop-blur border border-white/20 text-white transition hover:bg-black/90 hover:scale-105"
-                    aria-label="Previous photo"
+                    className="sr-only"
                   >
-                    <ChevronLeft className="size-6" />
+                    Previous photo post
                   </Link>
                 )}
                 {image.nextImageId && (
                   <Link
                     href={`/photo/${image.nextImageId}`}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-black/85 md:bg-black/60 md:backdrop-blur border border-white/20 text-white transition hover:bg-black/90 hover:scale-105"
-                    aria-label="Next photo"
+                    className="sr-only"
                   >
-                    <ChevronRight className="size-6" />
+                    Next photo post
                   </Link>
                 )}
               </div>

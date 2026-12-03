@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-10-31T08:37:34.607Z",
+  "generatedAt": "2026-12-03T07:45:33.947Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -35,52 +35,40 @@
     ],
     "clusters": [
       {
-        "name": "Components (public-gallery)",
-        "size": 45,
+        "name": "Components (explore-app)",
+        "size": 59,
+        "risk": "HIGH",
+        "centralFile": "explore-app.tsx"
+      },
+      {
+        "name": "Services (server)",
+        "size": 54,
+        "risk": "HIGH",
+        "centralFile": "server.ts"
+      },
+      {
+        "name": "Test (public-gallery)",
+        "size": 41,
         "risk": "HIGH",
         "centralFile": "public-gallery.ts"
       },
       {
         "name": "Components (button)",
-        "size": 42,
+        "size": 41,
         "risk": "HIGH",
         "centralFile": "button.tsx"
       },
       {
-        "name": "Lib (server)",
-        "size": 40,
-        "risk": "HIGH",
-        "centralFile": "server.ts"
-      },
-      {
-        "name": "Test (keys)",
-        "size": 33,
-        "risk": "HIGH",
-        "centralFile": "keys.ts"
-      },
-      {
-        "name": "Unclassified",
-        "size": 29,
-        "risk": "MEDIUM",
-        "centralFile": "openai.yaml"
-      },
-      {
-        "name": "Components (auth-admin)",
-        "size": 26,
+        "name": "Collections (auth-admin)",
+        "size": 35,
         "risk": "HIGH",
         "centralFile": "auth-admin.ts"
       },
       {
-        "name": "Components (client)",
-        "size": 24,
-        "risk": "HIGH",
-        "centralFile": "client.ts"
-      },
-      {
-        "name": "Queries (normalize)",
-        "size": 15,
-        "risk": "HIGH",
-        "centralFile": "normalize.ts"
+        "name": "Unclassified",
+        "size": 22,
+        "risk": "LOW",
+        "centralFile": "openai.yaml"
       },
       {
         "name": "(Public) (image-skeleton)",
@@ -93,6 +81,24 @@
         "size": 10,
         "risk": "LOW",
         "centralFile": "theme.test.mjs"
+      },
+      {
+        "name": "Queries (normalize)",
+        "size": 10,
+        "risk": "HIGH",
+        "centralFile": "normalize.ts"
+      },
+      {
+        "name": "2257 (legal-page-shell)",
+        "size": 7,
+        "risk": "HIGH",
+        "centralFile": "legal-page-shell.tsx"
+      },
+      {
+        "name": "Test (reputation)",
+        "size": 5,
+        "risk": "HIGH",
+        "centralFile": "reputation.ts"
       },
       {
         "name": "Security Audit (validate-coverage-ledger)",
@@ -113,6 +119,12 @@
         "centralFile": "back-to-top.tsx"
       },
       {
+        "name": "Background (sync-helpers)",
+        "size": 4,
+        "risk": "MEDIUM",
+        "centralFile": "sync-helpers.js"
+      },
+      {
         "name": "Services",
         "size": 3,
         "risk": "LOW",
@@ -127,14 +139,8 @@
       {
         "name": "Config",
         "size": 3,
-        "risk": "MEDIUM",
+        "risk": "LOW",
         "centralFile": "next-env.d.ts"
-      },
-      {
-        "name": "Database",
-        "size": 3,
-        "risk": "MEDIUM",
-        "centralFile": "inspect-model-h2.js"
       },
       {
         "name": "Utilities",
@@ -147,6 +153,12 @@
         "size": 2,
         "risk": "LOW",
         "centralFile": "guest-profile.ts"
+      },
+      {
+        "name": "Database",
+        "size": 1,
+        "risk": "LOW",
+        "centralFile": "recommendation-sql-test.mjs"
       }
     ],
     "criticalChains": [
@@ -164,23 +176,22 @@
     "lib/supabase/server.ts",
     "lib/data/public-gallery.ts",
     "components/explore-app.tsx",
-    "components/ui/cld-image.tsx",
-    "lib/auth-admin.ts",
-    "components/ui/button.tsx",
-    "components/seo/breadcrumbs.tsx",
     "lib/admin-guard.ts",
-    "components/image-skeleton.tsx",
-    "lib/cloudinary.ts"
+    "lib/auth-admin.ts",
+    "components/seo/breadcrumbs.tsx",
+    "components/ui/cld-image.tsx",
+    "components/ui/button.tsx",
+    "lib/cloudinary.ts",
+    "components/image-skeleton.tsx"
   ],
   "riskAreas": [
     {
-      "cluster": "Components (client)",
+      "cluster": "2257 (legal-page-shell)",
       "level": "HIGH",
       "files": [
-        "lib/supabase/client.ts",
         "components/legal/legal-page-shell.tsx"
       ],
-      "reason": "Components (client) contains 24 modules with elevated risk. Most-connected file: client.ts (10 importers)."
+      "reason": "2257 (legal-page-shell) contains 7 modules with elevated risk. Most-connected file: legal-page-shell.tsx (5 importers)."
     },
     {
       "cluster": "(Public) (image-skeleton)",
@@ -193,19 +204,34 @@
       "reason": "(Public) (image-skeleton) contains 14 modules with elevated risk. Most-connected file: image-skeleton.tsx (15 importers)."
     },
     {
-      "cluster": "Components (public-gallery)",
+      "cluster": "Components (explore-app)",
+      "level": "HIGH",
+      "files": [
+        "components/explore-app.tsx",
+        "components/seo/breadcrumbs.tsx",
+        "components/ui/cld-image.tsx",
+        "components/seo/json-ld.tsx",
+        "lib/supabase/client.ts",
+        "lib/utils.ts",
+        "components/model-card.tsx",
+        "lib/utils/gallery-photos.ts"
+      ],
+      "reason": "Components (explore-app) contains 59 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers)."
+    },
+    {
+      "cluster": "Test (public-gallery)",
       "level": "HIGH",
       "files": [
         "lib/data/public-gallery.ts",
-        "components/explore-app.tsx",
-        "components/ui/cld-image.tsx",
-        "components/seo/breadcrumbs.tsx",
-        "components/seo/json-ld.tsx",
-        "lib/utils.ts",
-        "components/model-card.tsx",
-        "components/seo/faq-section.tsx"
+        "test/env.ts",
+        "lib/cache/keys.ts",
+        "lib/cache/index.ts",
+        "lib/cache/policy.ts",
+        "lib/recommendation/types.ts",
+        "lib/cache/logger.ts",
+        "lib/cache/http.ts"
       ],
-      "reason": "Components (public-gallery) contains 45 modules with elevated risk. Most-connected file: public-gallery.ts (25 importers)."
+      "reason": "Test (public-gallery) contains 41 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers)."
     },
     {
       "cluster": "Frontend",
@@ -216,19 +242,19 @@
       "reason": "Frontend contains 4 modules with elevated risk."
     },
     {
-      "cluster": "Components (auth-admin)",
+      "cluster": "Collections (auth-admin)",
       "level": "HIGH",
       "files": [
         "lib/auth-admin.ts",
-        "components/user-rank-badge.tsx",
+        "lib/data/collection-queries.ts",
+        "lib/actions/collection-actions.ts",
         "lib/actions/profile-actions.ts",
-        "lib/reputation.ts",
         "app/admin/models/page.tsx"
       ],
-      "reason": "Components (auth-admin) contains 26 modules with elevated risk. Most-connected file: auth-admin.ts (17 importers)."
+      "reason": "Collections (auth-admin) contains 35 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers)."
     },
     {
-      "cluster": "Lib (server)",
+      "cluster": "Services (server)",
       "level": "HIGH",
       "files": [
         "lib/supabase/server.ts",
@@ -236,11 +262,11 @@
         "lib/cloudinary.ts",
         "lib/cache/invalidate.ts",
         "lib/actions/image-actions.ts",
-        "lib/services/pornpics.ts",
+        "lib/services/instagram-sync.ts",
         "lib/seo/indexnow.ts",
-        "app/api/admin/celebrities/[id]/route.ts"
+        "lib/services/pornpics.ts"
       ],
-      "reason": "Lib (server) contains 40 modules with elevated risk. Most-connected file: server.ts (44 importers)."
+      "reason": "Services (server) contains 54 modules with elevated risk. Most-connected file: server.ts (51 importers)."
     },
     {
       "cluster": "Components (button)",
@@ -254,22 +280,7 @@
         "lib/constants/admin-templates.ts",
         "components/providers/offline-provider.tsx"
       ],
-      "reason": "Components (button) contains 42 modules with elevated risk. Most-connected file: button.tsx (17 importers)."
-    },
-    {
-      "cluster": "Test (keys)",
-      "level": "HIGH",
-      "files": [
-        "lib/cache/keys.ts",
-        "test/env.ts",
-        "lib/cache/index.ts",
-        "lib/cache/policy.ts",
-        "lib/recommendation/types.ts",
-        "lib/cache/logger.ts",
-        "lib/cache/http.ts",
-        "lib/cache/redis.ts"
-      ],
-      "reason": "Test (keys) contains 33 modules with elevated risk. Most-connected file: keys.ts (13 importers)."
+      "reason": "Components (button) contains 41 modules with elevated risk. Most-connected file: button.tsx (19 importers)."
     },
     {
       "cluster": "API",
@@ -282,14 +293,21 @@
       "reason": "API layer is the public contract. Breaking changes here break all consumers."
     },
     {
+      "cluster": "Test (reputation)",
+      "level": "HIGH",
+      "files": [
+        "lib/reputation.ts"
+      ],
+      "reason": "Test (reputation) contains 5 modules with elevated risk. Most-connected file: reputation.ts (5 importers)."
+    },
+    {
       "cluster": "Queries (normalize)",
       "level": "HIGH",
       "files": [
         "lib/normalize.ts",
-        "lib/queries/keys.ts",
-        "app/api/health/route.ts"
+        "lib/queries/keys.ts"
       ],
-      "reason": "Queries (normalize) contains 15 modules with elevated risk. Most-connected file: normalize.ts (8 importers)."
+      "reason": "Queries (normalize) contains 10 modules with elevated risk. Most-connected file: normalize.ts (8 importers)."
     },
     {
       "cluster": "Security Audit (validate-coverage-ledger)",
@@ -314,68 +332,32 @@
       "reason": "Components (back-to-top) contains 4 modules with elevated risk. Most-connected file: back-to-top.tsx (2 importers)."
     },
     {
-      "cluster": "Unclassified: app",
+      "cluster": "Background (sync-helpers)",
       "level": "MEDIUM",
       "files": [
-        "app/manifest.ts",
-        "app/not-found.tsx",
-        "app/robots.ts"
+        "extensions/instagram-importer/background/service-worker.js",
+        "extensions/instagram-importer/shared/sync-helpers.js",
+        "extensions/instagram-importer/sidepanel/sidepanel.js",
+        "test/instagram-sync.test.ts"
       ],
-      "reason": "Unclassified: app contains 3 modules with elevated risk."
-    },
-    {
-      "cluster": "Config",
-      "level": "MEDIUM",
-      "files": [
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
-    },
-    {
-      "cluster": "Unclassified: scripts",
-      "level": "MEDIUM",
-      "files": [
-        "scripts/cron-weekly-sync.ts",
-        "scripts/diagnose-masonry.ts",
-        "scripts/diagnose-mobile-scroll.ts",
-        "scripts/indexnow-submit.mjs",
-        "scripts/inspect-h2-bottom.js"
-      ],
-      "reason": "Unclassified: scripts contains 13 modules with elevated risk."
-    },
-    {
-      "cluster": "Database",
-      "level": "MEDIUM",
-      "files": [
-        "scripts/inspect-model-h2.js",
-        "scripts/list-all-model-thumbs.js",
-        "scripts/test-tools/recommendation-sql-test.mjs"
-      ],
-      "reason": "Database layer holds all persistent state. Schema changes can corrupt or lose data."
+      "reason": "Background (sync-helpers) contains 4 modules with elevated risk. Most-connected file: sync-helpers.js (3 importers)."
     }
   ],
   "reviewGroups": [
     {
-      "name": "Components (client) Review Group",
+      "name": "2257 (legal-page-shell) Review Group",
       "files": [
-        "lib/supabase/client.ts",
         "components/legal/legal-page-shell.tsx",
-        "components/footer.tsx",
-        "lib/hooks/use-image-reactions.ts",
-        "components/user-edit-image-modal.tsx",
-        "components/comments-panel.tsx",
-        "lib/actions/comment-actions.ts",
         "components/contact-form.tsx",
-        "components/photo-owner-edit-button.tsx",
-        "components/pinch-zoom-image.tsx",
-        "components/seo/breadcrumbs.tsx",
-        "lib/data/public-gallery.ts",
-        "components/seo/json-ld.tsx",
-        "components/ui/cld-image.tsx"
+        "app/(public)/2257/page.tsx",
+        "app/(public)/contact/page.tsx",
+        "app/(public)/dmca/page.tsx",
+        "app/(public)/privacy/page.tsx",
+        "app/(public)/terms/page.tsx",
+        "components/footer.tsx",
+        "components/seo/breadcrumbs.tsx"
       ],
-      "reason": "Shared dependency chain (24 files). Central file: client.ts with 10 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (7 files). Central file: legal-page-shell.tsx with 5 importers. Changes here affect 2 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -399,24 +381,45 @@
       "risk": "HIGH"
     },
     {
-      "name": "Components (public-gallery) Review Group",
+      "name": "Components (explore-app) Review Group",
       "files": [
-        "lib/data/public-gallery.ts",
         "components/explore-app.tsx",
-        "components/ui/cld-image.tsx",
         "components/seo/breadcrumbs.tsx",
+        "components/ui/cld-image.tsx",
         "components/seo/json-ld.tsx",
+        "lib/supabase/client.ts",
         "lib/utils.ts",
         "components/model-card.tsx",
+        "lib/utils/gallery-photos.ts",
         "components/seo/faq-section.tsx",
-        "lib/seo/image-seo.ts",
-        "components/favorite-count-badge.tsx",
-        "app/(public)/favorites/page.tsx",
-        "app/(public)/leaderboard/page.tsx",
-        "app/(public)/profile/page.tsx",
-        "app/(public)/user/[id]/page.tsx"
+        "lib/utils/parse-profile-description.ts",
+        "lib/data/public-gallery.ts",
+        "app/(public)/collections/[slug]/page.tsx",
+        "app/(public)/collections/page.tsx",
+        "app/(public)/community/[slug]/page.tsx"
       ],
-      "reason": "Shared dependency chain (45 files). Central file: public-gallery.ts with 25 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (59 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
+      "name": "Test (public-gallery) Review Group",
+      "files": [
+        "lib/data/public-gallery.ts",
+        "test/env.ts",
+        "lib/cache/keys.ts",
+        "lib/cache/index.ts",
+        "lib/cache/policy.ts",
+        "lib/recommendation/types.ts",
+        "lib/cache/logger.ts",
+        "lib/cache/http.ts",
+        "lib/cache/redis.ts",
+        "lib/cache/store.ts",
+        "app/(public)/categories/[slug]/page.tsx",
+        "app/(public)/categories/page.tsx",
+        "app/(public)/celebrity/[slug]/page.tsx",
+        "app/(public)/celebrity/page.tsx"
+      ],
+      "reason": "Shared dependency chain (41 files). Central file: public-gallery.ts with 28 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -431,45 +434,45 @@
       "risk": "HIGH"
     },
     {
-      "name": "Components (auth-admin) Review Group",
+      "name": "Collections (auth-admin) Review Group",
       "files": [
         "lib/auth-admin.ts",
-        "components/user-rank-badge.tsx",
+        "lib/data/collection-queries.ts",
+        "lib/actions/collection-actions.ts",
         "lib/actions/profile-actions.ts",
-        "lib/reputation.ts",
         "lib/auth-redirect.ts",
+        "lib/utils/redgifs.ts",
+        "components/collections/collection-detail.tsx",
         "components/auth-form.tsx",
         "components/profile-view.tsx",
         "lib/actions/user-actions.ts",
-        "lib/actions/auth-actions.ts",
-        "app/admin/models/page.tsx",
-        "components/explore-app.tsx",
         "lib/supabase/server.ts",
-        "app/(public)/upload/page.tsx",
-        "app/admin/layout.tsx"
+        "lib/data/public-gallery.ts",
+        "components/explore-app.tsx",
+        "components/seo/breadcrumbs.tsx"
       ],
-      "reason": "Shared dependency chain (26 files). Central file: auth-admin.ts with 17 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (35 files). Central file: auth-admin.ts with 20 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
-      "name": "Lib (server) Review Group",
+      "name": "Services (server) Review Group",
       "files": [
         "lib/supabase/server.ts",
         "lib/admin-guard.ts",
         "lib/cloudinary.ts",
         "lib/cache/invalidate.ts",
         "lib/actions/image-actions.ts",
-        "lib/services/pornpics.ts",
+        "lib/services/instagram-sync.ts",
         "lib/seo/indexnow.ts",
+        "lib/services/pornpics.ts",
         "lib/services/iafd-service.ts",
         "lib/auth-security.ts",
-        "lib/services/pornhub-rank-sync.ts",
-        "app/(public)/favorites/page.tsx",
-        "app/(public)/leaderboard/page.tsx",
-        "app/(public)/profile/page.tsx",
-        "app/(public)/upload/page.tsx"
+        "app/(public)/collections/[slug]/page.tsx",
+        "app/(public)/collections/page.tsx",
+        "app/(public)/community/[slug]/page.tsx",
+        "app/(public)/community/page.tsx"
       ],
-      "reason": "Shared dependency chain (40 files). Central file: server.ts with 44 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (54 files). Central file: server.ts with 51 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -486,32 +489,11 @@
         "components/creator-selector.tsx",
         "components/model-selector.tsx",
         "app/(public)/upload/page.tsx",
+        "components/admin-instagram-sync-page.tsx",
         "components/auth-form.tsx",
-        "components/feedback-panel.tsx",
-        "components/profile-view.tsx"
+        "components/feedback-panel.tsx"
       ],
-      "reason": "Shared dependency chain (42 files). Central file: button.tsx with 17 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
-      "risk": "HIGH"
-    },
-    {
-      "name": "Test (keys) Review Group",
-      "files": [
-        "lib/cache/keys.ts",
-        "test/env.ts",
-        "lib/cache/index.ts",
-        "lib/cache/policy.ts",
-        "lib/recommendation/types.ts",
-        "lib/cache/logger.ts",
-        "lib/cache/http.ts",
-        "lib/cache/redis.ts",
-        "lib/cache/store.ts",
-        "test/fake-redis.ts",
-        "app/api/auth/login/route.ts",
-        "app/api/auth/register/route.ts",
-        "app/api/health/route.ts",
-        "lib/actions/auth-actions.ts"
-      ],
-      "reason": "Shared dependency chain (33 files). Central file: keys.ts with 13 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (41 files). Central file: button.tsx with 19 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -525,24 +507,40 @@
       "risk": "HIGH"
     },
     {
+      "name": "Test (reputation) Review Group",
+      "files": [
+        "lib/reputation.ts",
+        "lib/actions/comment-actions.ts",
+        "test/comment-actions.test.ts",
+        "test/leaderboard.test.ts",
+        "test/reputation-ranking.test.ts",
+        "components/comments-panel.tsx",
+        "lib/supabase/server.ts",
+        "components/user-rank-badge.tsx",
+        "lib/actions/profile-actions.ts"
+      ],
+      "reason": "Shared dependency chain (5 files). Central file: reputation.ts with 5 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "risk": "HIGH"
+    },
+    {
       "name": "Queries (normalize) Review Group",
       "files": [
         "lib/normalize.ts",
         "lib/queries/keys.ts",
-        "lib/supabase/public.ts",
         "lib/queries/index.ts",
-        "lib/services/search-ranking.ts",
-        "lib/data/gallery-queries.ts",
         "lib/queries/categories.ts",
         "lib/queries/images.ts",
         "lib/queries/related-images.ts",
         "lib/queries/search.ts",
-        "lib/cache/index.ts",
+        "lib/queries/models.ts",
+        "lib/queries/recommendations.ts",
+        "test/react-query.test.ts",
         "components/explore-app.tsx",
         "components/image-viewer-modal.tsx",
-        "lib/recommendation/types.ts"
+        "lib/data/gallery-queries.ts",
+        "lib/data/public-gallery.ts"
       ],
-      "reason": "Shared dependency chain (15 files). Central file: normalize.ts with 8 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (10 files). Central file: normalize.ts with 8 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     }
   ],
@@ -565,14 +563,14 @@
     "Write tests for all service-layer functions"
   ],
   "coreFeatures": [
-    "Components (public-gallery)",
+    "Components (explore-app)",
+    "Services (server)",
+    "Test (public-gallery)",
     "Components (button)",
-    "Lib (server)",
-    "Test (keys)",
-    "Components (auth-admin)",
-    "Components (client)",
+    "Collections (auth-admin)",
+    "(Public) (image-skeleton)",
     "Queries (normalize)",
-    "(Public) (image-skeleton)"
+    "2257 (legal-page-shell)"
   ],
   "agentInjectHooks": {}
 }

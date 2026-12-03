@@ -10,12 +10,24 @@ import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
 import { randomUUID } from 'node:crypto'
 import { invalidateTags } from '@/lib/cache'
 import { CACHE_TAG } from '@/lib/cache/keys'
+import { uploadPhotosToCloudinary, destroyCloudinaryAssets } from '@/lib/cloudinary-batch'
 
 export async function uploadImage(formData: FormData) {
+  let uploadedPublicIds: string[] = []
   try {
     const adminUserId = await checkAdmin()
-    
-    const file = formData.get('file') as File
+
+    const rawFiles = formData
+      .getAll('files')
+      .filter((entry): entry is File => entry instanceof File && entry.size > 0)
+    const singleFile = formData.get('file')
+    const files =
+      rawFiles.length > 0
+        ? rawFiles
+        : singleFile instanceof File && singleFile.size > 0
+          ? [singleFile]
+          : []
+
     const title = (formData.get('title') as string | null) ?? ''
     const altText = (formData.get('altText') as string | null) ?? ''
     const categoryId = formData.get('categoryId') as string
@@ -25,49 +37,67 @@ export async function uploadImage(formData: FormData) {
     const tags = formData.getAll('tags') as string[] // array of tag UUIDs
     const isPublished = formData.get('isPublished') === 'true'
 
-    // Title is optional — the schema requires a non-null value, so an
-    // untitled upload is stored as an empty string (no fake titles).
-    if (!file) throw new Error('File is required')
+    if (files.length === 0) throw new Error('File is required')
+    if (files.length > 20) throw new Error('Maximum 20 photos allowed per upload')
 
-    // Convert file to base64 for Cloudinary upload
-    const arrayBuffer = await file.arrayBuffer()
-    const buffer = Buffer.from(arrayBuffer)
-    const base64Data = buffer.toString('base64')
-    const fileUri = `data:${file.type};base64,${base64Data}`
-
-    // Upload to Cloudinary
+    // Upload concurrently (max 3 at a time) to Cloudinary
     const uploadFolder = process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls'
-    const uploadResult = await cloudinary.uploader.upload(fileUri, {
-      folder: uploadFolder,
-    })
+    const uploadedPhotos = await uploadPhotosToCloudinary(files, uploadFolder, 3)
+    uploadedPublicIds = uploadedPhotos.map((p) => p.public_id)
+
+    const primary = uploadedPhotos[0]
+    const extraImages = uploadedPhotos.slice(1).map((p) => ({
+      url: p.secure_url,
+      public_id: p.public_id,
+      width: p.width,
+      height: p.height,
+    }))
 
     const supabaseAdmin = await createAdminClient()
 
-    // Insert image record
-    const { data: image, error: imageError } = await supabaseAdmin
+    const basePayload = {
+      title: title.trim(),
+      alt_text: altText.trim() || null,
+      description: null,
+      image_url: primary.secure_url,
+      cloudinary_public_id: primary.public_id,
+      width: primary.width,
+      height: primary.height,
+      category_id: categoryId || null,
+      model_id: modelId || null,
+      celebrity_id: celebrityId || null,
+      content_creator_id: creatorId || null,
+      creator_id: adminUserId,
+      is_published: isPublished,
+    }
+
+    // Insert image record (fallback cleanly if extra_images migration is not applied yet)
+    let { data: image, error: imageError } = await supabaseAdmin
       .from('images')
       .insert({
-        title: title.trim(),
-        alt_text: altText.trim() || null,
-        description: null,
-        image_url: uploadResult.secure_url,
-        cloudinary_public_id: uploadResult.public_id,
-        width: uploadResult.width,
-        height: uploadResult.height,
-        category_id: categoryId || null,
-        model_id: modelId || null,
-        celebrity_id: celebrityId || null,
-        content_creator_id: creatorId || null,
-        creator_id: adminUserId,
-        is_published: isPublished,
+        ...basePayload,
+        ...(extraImages.length > 0 ? { extra_images: extraImages } : {}),
       })
       .select()
       .single()
 
-    if (imageError) {
+    if (imageError && imageError.message?.includes('extra_images')) {
+      const retry = await supabaseAdmin
+        .from('images')
+        .insert(basePayload)
+        .select()
+        .single()
+      image = retry.data
+      imageError = retry.error
+      if (!imageError && extraImages.length > 0) {
+        await destroyCloudinaryAssets(extraImages.map((item) => item.public_id))
+      }
+    }
+
+    if (imageError || !image) {
       // Cleanup Cloudinary if DB insert fails
-      await cloudinary.uploader.destroy(uploadResult.public_id)
-      throw new Error(`Database error: ${imageError.message}`)
+      await destroyCloudinaryAssets(uploadedPublicIds)
+      throw new Error(`Database error: ${imageError?.message || 'Insert failed'}`)
     }
 
     // Insert tags
@@ -81,7 +111,7 @@ export async function uploadImage(formData: FormData) {
         console.error('Failed to insert tags:', tagsError)
         // Cleanup on tag association failure to maintain consistency
         await supabaseAdmin.from('images').delete().eq('id', image.id)
-        await cloudinary.uploader.destroy(uploadResult.public_id)
+        await destroyCloudinaryAssets(uploadedPublicIds)
         throw new Error(`Failed to associate tags: ${tagsError.message}`)
       }
     }
@@ -331,7 +361,7 @@ export async function deleteImage(imageId: string, cloudinaryPublicId: string) {
 
     const { data: currentImage } = await supabaseAdmin
       .from('images')
-      .select('category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
+      .select('extra_images, category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
       .eq('id', imageId)
       .maybeSingle()
     const catSlug = (unwrapJoin(currentImage?.category) as any)?.slug
@@ -339,8 +369,16 @@ export async function deleteImage(imageId: string, cloudinaryPublicId: string) {
     const celebSlug = (unwrapJoin(currentImage?.celebrity) as any)?.slug
     const creatorSlug = (unwrapJoin(currentImage?.creator) as any)?.slug
 
-    // Delete from Cloudinary
-    await cloudinary.uploader.destroy(cloudinaryPublicId)
+    // Delete from Cloudinary (primary + any extra carousel photos)
+    const extraPublicIds: string[] = Array.isArray((currentImage as any)?.extra_images)
+      ? ((currentImage as any).extra_images as Array<{ public_id?: string | null }>)
+          .map((e) => e?.public_id)
+          .filter((id): id is string => Boolean(id))
+      : []
+    await Promise.allSettled([
+      cloudinary.uploader.destroy(cloudinaryPublicId),
+      ...extraPublicIds.map((pid) => cloudinary.uploader.destroy(pid)),
+    ])
 
     // Delete from Supabase (cascade will handle related records)
     const { error } = await supabaseAdmin.from('images').delete().eq('id', imageId)

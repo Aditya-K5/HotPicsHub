@@ -40,6 +40,7 @@ async function getCachedSeededImages(seed: string, categorySlug?: string | null)
       creator_slug: cre?.slug || undefined,
       image_url: img.image_url,
       src: img.image_url,
+      extra_images: (img as any).extra_images || undefined,
       ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       favorites_count: img.favorites_count ?? 0,
       dislikes_count: (img as any).dislikes_count ?? 0,

@@ -52,6 +52,46 @@
 
 *Files:* `app/api/admin/indexnow/route.ts`
 
+## 🟠 CONST-API-B38B96 — HIGH
+
+**/api/admin/instagram/bootstrap public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/instagram/bootstrap/route.ts`
+
+## 🟠 CONST-API-B22EE8 — HIGH
+
+**/api/admin/instagram/categories public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/instagram/categories/route.ts`
+
+## 🟠 CONST-API-6AFCA1 — HIGH
+
+**/api/admin/instagram/import-photo public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/instagram/import-photo/route.ts`
+
+## 🟠 CONST-API-28A1E5 — HIGH
+
+**/api/admin/instagram/sync-entity public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/instagram/sync-entity/route.ts`
+
 ## 🟠 CONST-API-34FA4A — HIGH
 
 **/api/admin/models/[id] public response structure must remain backward compatible.**
@@ -81,6 +121,16 @@
 > **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
 *Files:* `app/api/admin/models/iafd/sync-all/route.ts`
+
+## 🟠 CONST-API-B7D942 — HIGH
+
+**/api/admin/models/proxy-image public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/admin/models/proxy-image/route.ts`
 
 ## 🟠 CONST-API-7A6D9B — HIGH
 
@@ -161,6 +211,16 @@
 > **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
 
 *Files:* `app/api/auth/register/route.ts`
+
+## 🟠 CONST-API-49E9D3 — HIGH
+
+**/api/collections/upload public response structure must remain backward compatible.**
+
+> **Why:** Public API endpoints form the contract between this service and its consumers.
+
+> **What breaks:** External integrations, mobile apps, or SDKs break if response shape changes.
+
+*Files:* `app/api/collections/upload/route.ts`
 
 ## 🟠 CONST-API-BEC661 — HIGH
 

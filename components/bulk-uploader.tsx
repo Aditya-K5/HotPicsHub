@@ -29,6 +29,7 @@ import { TagCombobox, type TagItem } from '@/components/tag-combobox'
 import { ModelSelector, type ModelOption } from '@/components/model-selector'
 import { CelebritySelector, type CelebrityOption } from '@/components/celebrity-selector'
 import { CreatorSelector, type CreatorOption } from '@/components/creator-selector'
+import { optimizeImageFileForUpload, optimizeImageFilesForUpload } from '@/lib/utils/image-optimize'
 
 type Category = { id: string; name: string }
 type Tag = TagItem
@@ -179,6 +180,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   const [applyAltText, setApplyAltText] = useState(true)
   const [applyTags, setApplyTags] = useState(true)
   const [isPublished, setIsPublished] = useState(true)
+  const [uploadAsCarousel, setUploadAsCarousel] = useState(false)
 
   // Tag pool shared by the bulk field and the per-item edit modal
   const [tagPool, setTagPool] = useState<Tag[]>(allTags)
@@ -306,6 +308,15 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
     if (editingId === id) setEditingId(null)
   }
 
+  const moveItem = (fromIndex: number, toIndex: number) => {
+    if (isRunning) return
+    const next = [...itemsRef.current]
+    if (toIndex < 0 || toIndex >= next.length) return
+    const [moved] = next.splice(fromIndex, 1)
+    next.splice(toIndex, 0, moved)
+    commit(next)
+  }
+
   const clearAll = () => {
     if (isRunning) return
     for (const item of itemsRef.current) if (item.thumbUrl) URL.revokeObjectURL(item.thumbUrl)
@@ -314,32 +325,45 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
   }
 
   // ── Upload engine ───────────────────────────────────────────────────────
-  const uploadOne = (id: string): Promise<void> =>
-    new Promise(resolve => {
-      const item = itemsRef.current.find(i => i.id === id)
-      if (!item) {
+  const patchItems = (ids: string[], patch: Partial<QueueItem>) => {
+    const idSet = new Set(ids)
+    commit(itemsRef.current.map(item => (idSet.has(item.id) ? { ...item, ...patch } : item)))
+  }
+
+  const uploadOne = async (id: string): Promise<void> => {
+    const item = itemsRef.current.find(i => i.id === id)
+    if (!item) return
+
+    patchItem(id, { status: 'uploading', progress: 0, error: undefined })
+    const optimizedFile = await optimizeImageFileForUpload(item.file)
+    if (cancelRef.current) {
+      patchItem(id, { status: 'failed', error: 'Upload cancelled' })
+      return
+    }
+
+    await new Promise<void>(resolve => {
+      const freshItem = itemsRef.current.find(i => i.id === id)
+      if (!freshItem) {
         resolve()
         return
       }
       const meta = metaRef.current
 
       // Effective metadata: bulk "apply to all" fields combined with per-item overrides
-      const baseName = item.file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim()
-      const title = (meta.applyTitle ? meta.titlePrefix : item.titleOverride).replace(/\s+/g, ' ').trim()
-      const altText = (meta.applyAltText ? meta.bulkAltText : item.altTextOverride).replace(/\s+/g, ' ').trim()
-      const categoryId = item.categoryId || meta.bulkCategoryId
-      const modelId = item.model?.id || meta.bulkModel?.id || ''
-      const celebrityId = item.celebrity?.id || meta.bulkCelebrity?.id || ''
-      const creatorId = item.creator?.id || meta.bulkCreator?.id || ''
+      const title = (meta.applyTitle ? meta.titlePrefix : freshItem.titleOverride).replace(/\s+/g, ' ').trim()
+      const altText = (meta.applyAltText ? meta.bulkAltText : freshItem.altTextOverride).replace(/\s+/g, ' ').trim()
+      const categoryId = freshItem.categoryId || meta.bulkCategoryId
+      const modelId = freshItem.model?.id || meta.bulkModel?.id || ''
+      const celebrityId = freshItem.celebrity?.id || meta.bulkCelebrity?.id || ''
+      const creatorId = freshItem.creator?.id || meta.bulkCreator?.id || ''
 
-      // Tags: bulk tags (when "apply to all") merged with per-item tags —
-      // union by id, so an admin can still add content-specific tags per image
+      // Tags: bulk tags (when "apply to all") merged with per-item tags
       const tagMap = new Map<string, Tag>()
       if (meta.applyTags) meta.bulkTags.forEach(t => tagMap.set(t.id, t))
-      item.tags.forEach(t => tagMap.set(t.id, t))
+      freshItem.tags.forEach(t => tagMap.set(t.id, t))
 
       const form = new FormData()
-      form.append('file', item.file)
+      form.append('file', optimizedFile)
       form.append('title', title)
       form.append('altText', altText)
       form.append('categoryId', categoryId)
@@ -348,8 +372,6 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       form.append('creatorId', creatorId)
       form.append('isPublished', String(meta.isPublished))
       tagMap.forEach(t => form.append('tags', t.id))
-
-      patchItem(id, { status: 'uploading', progress: 0, error: undefined })
 
       const xhr = new XMLHttpRequest()
       xhrRef.current.set(id, xhr)
@@ -394,6 +416,88 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       xhr.open('POST', '/api/admin/upload')
       xhr.send(form)
     })
+  }
+
+  const uploadCarouselBatch = async (batchIds: string[]): Promise<void> => {
+    const batchItems = batchIds
+      .map(id => itemsRef.current.find(i => i.id === id))
+      .filter((item): item is QueueItem => Boolean(item))
+    if (batchItems.length === 0) return
+
+    patchItems(batchIds, { status: 'uploading', progress: 0, error: undefined })
+    const optimizedFiles = await optimizeImageFilesForUpload(batchItems.map(i => i.file))
+    if (cancelRef.current) {
+      patchItems(batchIds, { status: 'failed', error: 'Upload cancelled' })
+      return
+    }
+
+    const lead = batchItems[0]
+    const meta = metaRef.current
+    const title = (meta.applyTitle ? meta.titlePrefix : lead.titleOverride).replace(/\s+/g, ' ').trim()
+    const altText = (meta.applyAltText ? meta.bulkAltText : lead.altTextOverride).replace(/\s+/g, ' ').trim()
+    const categoryId = lead.categoryId || meta.bulkCategoryId
+    const modelId = lead.model?.id || meta.bulkModel?.id || ''
+    const celebrityId = lead.celebrity?.id || meta.bulkCelebrity?.id || ''
+    const creatorId = lead.creator?.id || meta.bulkCreator?.id || ''
+
+    const tagMap = new Map<string, Tag>()
+    if (meta.applyTags) meta.bulkTags.forEach(t => tagMap.set(t.id, t))
+    batchItems.forEach(it => it.tags.forEach(t => tagMap.set(t.id, t)))
+
+    const form = new FormData()
+    optimizedFiles.forEach(file => form.append('files', file))
+    form.append('title', title)
+    form.append('altText', altText)
+    form.append('categoryId', categoryId)
+    form.append('modelId', modelId)
+    form.append('celebrityId', celebrityId)
+    form.append('creatorId', creatorId)
+    form.append('isPublished', String(meta.isPublished))
+    tagMap.forEach(t => form.append('tags', t.id))
+
+    const xhrKey = `carousel-${batchIds[0]}`
+    await new Promise<void>(resolve => {
+      const xhr = new XMLHttpRequest()
+      xhrRef.current.set(xhrKey, xhr)
+      let lastPaint = 0
+
+      const finish = (patch: Partial<QueueItem>) => {
+        xhrRef.current.delete(xhrKey)
+        patchItems(batchIds, patch)
+        resolve()
+      }
+
+      xhr.upload.onprogress = event => {
+        if (!event.lengthComputable) return
+        const progress = Math.min(99, Math.round((event.loaded / event.total) * 100))
+        const now = Date.now()
+        if (now - lastPaint >= 120) {
+          lastPaint = now
+          patchItems(batchIds, { progress })
+        }
+      }
+      xhr.upload.onload = () => patchItems(batchIds, { progress: 100, status: 'processing' })
+
+      xhr.onload = () => {
+        try {
+          const res = JSON.parse(xhr.responseText)
+          if (xhr.status >= 200 && xhr.status < 300 && res.success) {
+            finish({ status: 'uploaded', progress: 100, error: undefined })
+          } else {
+            finish({ status: 'failed', error: res.error || `Upload failed (HTTP ${xhr.status})` })
+          }
+        } catch {
+          finish({ status: 'failed', error: 'Unexpected server response' })
+        }
+      }
+      xhr.onerror = () => finish({ status: 'failed', error: 'Network error — check your connection and retry' })
+      xhr.onabort = () => finish({ status: 'failed', error: 'Upload cancelled' })
+      xhr.ontimeout = () => finish({ status: 'failed', error: 'Upload timed out' })
+
+      xhr.open('POST', '/api/admin/upload')
+      xhr.send(form)
+    })
+  }
 
   const startUpload = async () => {
     if (isRunning) return
@@ -418,19 +522,35 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
       return
     }
 
-    // 2. Run the upload queue with limited concurrency — one failing file
-    //    never stops the rest of the batch
+    // 2. Run the upload queue
     cancelRef.current = false
     setShowSummary(false)
     setIsRunning(true)
-    const pending = [...queue]
-    const worker = async () => {
-      while (pending.length > 0 && !cancelRef.current) {
-        const id = pending.shift()!
-        await uploadOne(id)
+
+    if (uploadAsCarousel && queue.length > 1) {
+      const chunks: string[][] = []
+      for (let i = 0; i < queue.length; i += 20) {
+        chunks.push(queue.slice(i, i + 20))
       }
+      const pendingChunks = [...chunks]
+      const batchWorker = async () => {
+        while (pendingChunks.length > 0 && !cancelRef.current) {
+          const chunk = pendingChunks.shift()!
+          await uploadCarouselBatch(chunk)
+        }
+      }
+      await Promise.all(Array.from({ length: Math.min(MAX_CONCURRENT_UPLOADS, chunks.length) }, batchWorker))
+    } else {
+      const pending = [...queue]
+      const worker = async () => {
+        while (pending.length > 0 && !cancelRef.current) {
+          const id = pending.shift()!
+          await uploadOne(id)
+        }
+      }
+      await Promise.all(Array.from({ length: Math.min(MAX_CONCURRENT_UPLOADS, queue.length) }, worker))
     }
-    await Promise.all(Array.from({ length: Math.min(MAX_CONCURRENT_UPLOADS, queue.length) }, worker))
+
     setIsRunning(false)
     setShowSummary(true)
 
@@ -696,6 +816,16 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                   />
                   Apply tags to all
                 </label>
+                <label className="flex items-center gap-2 text-sm cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={uploadAsCarousel}
+                    onChange={event => setUploadAsCarousel(event.target.checked)}
+                    disabled={isRunning}
+                    className="rounded border-input text-primary focus:ring-primary"
+                  />
+                  <span>Group as multi-photo carousel <span className="text-xs text-muted-foreground">(up to 20/post)</span></span>
+                </label>
                 <label className="flex items-center gap-2 text-sm cursor-pointer md:ml-auto">
                   <input
                     type="checkbox"
@@ -729,7 +859,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
               </div>
 
               <ul className="divide-y divide-border">
-                {items.map(item => (
+                {items.map((item, idx) => (
                   <li key={item.id} className="flex items-center gap-4 p-4 transition-colors hover:bg-muted/30">
                     <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
                       {item.thumbUrl ? (
@@ -743,6 +873,11 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        {uploadAsCarousel && (
+                          <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+                            {idx % 20 === 0 ? 'Cover' : `#${(idx % 20) + 1}`}
+                          </span>
+                        )}
                         <p className="truncate font-medium" title={item.name}>{item.name}</p>
                         <span className="shrink-0 text-xs text-muted-foreground">{formatBytes(item.size)}</span>
                         {statusBadge(item)}
@@ -769,6 +904,30 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                     </div>
 
                     <div className="flex shrink-0 items-center gap-1">
+                      {uploadAsCarousel && !isRunning && item.status === 'ready' && idx > 0 && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="rounded-xl text-xs"
+                          onClick={() => moveItem(idx, idx - 1)}
+                          title="Move earlier in carousel"
+                        >
+                          ↑
+                        </Button>
+                      )}
+                      {uploadAsCarousel && !isRunning && item.status === 'ready' && idx < items.length - 1 && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="rounded-xl text-xs"
+                          onClick={() => moveItem(idx, idx + 1)}
+                          title="Move later in carousel"
+                        >
+                          ↓
+                        </Button>
+                      )}
                       {item.status === 'failed' && !isRunning && (
                         <Button
                           type="button"
@@ -824,7 +983,7 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
                     {stats.ready === 0 ? (
                       'All images processed'
                     ) : (
-                      <><UploadCloud className="mr-2 size-4" /> Start Upload ({stats.ready})</>
+                      <><UploadCloud className="mr-2 size-4" /> {uploadAsCarousel && stats.ready > 1 ? `Upload Carousel (${stats.ready})` : `Start Upload (${stats.ready})`}</>
                     )}
                   </Button>
                 )}

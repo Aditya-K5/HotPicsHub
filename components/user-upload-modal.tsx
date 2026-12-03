@@ -3,11 +3,12 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Upload, X, CheckCircle2, AlertCircle, Loader2, Image as ImageIcon, Plus, Pencil } from 'lucide-react'
+import { Upload, X, CheckCircle2, AlertCircle, Loader2, Image as ImageIcon, Plus, Pencil, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
 import { UserEditImageModal, type EditableImage } from '@/components/user-edit-image-modal'
+import { optimizeImageFilesForUpload } from '@/lib/utils/image-optimize'
 
 export type UploadCategory = {
   id: string
@@ -47,8 +48,7 @@ export function UserUploadForm({
   isStandalone = false,
 }: UserUploadModalProps) {
   const router = useRouter()
-  const [file, setFile] = useState<File | null>(null)
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [selectedPhotos, setSelectedPhotos] = useState<Array<{ file: File; previewUrl: string }>>([])
   const [title, setTitle] = useState('')
   const [categoryId, setCategoryId] = useState('')
 
@@ -174,37 +174,63 @@ export function UserUploadForm({
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const handleFileSelect = useCallback((selectedFile: File) => {
+  const handleFilesSelect = useCallback((incoming: FileList | File[]) => {
     setError(null)
+    const list = Array.from(incoming)
+    const valid: Array<{ file: File; previewUrl: string }> = []
 
-    if (!ACCEPTED_TYPES.includes(selectedFile.type)) {
-      setError('Please select a JPG, PNG, WEBP, or GIF image.')
-      return
+    for (const selectedFile of list) {
+      if (!ACCEPTED_TYPES.includes(selectedFile.type)) {
+        setError('Please select JPG, PNG, WEBP, or GIF images only.')
+        continue
+      }
+      if (selectedFile.size > MAX_BYTES) {
+        setError(`"${selectedFile.name}" is too large. Maximum size is ${MAX_SIZE_MB}MB.`)
+        continue
+      }
+      valid.push({ file: selectedFile, previewUrl: URL.createObjectURL(selectedFile) })
     }
 
-    if (selectedFile.size > MAX_BYTES) {
-      setError(`File is too large. Maximum size is ${MAX_SIZE_MB}MB.`)
-      return
-    }
+    if (valid.length === 0) return
 
-    setFile(selectedFile)
-    const objectUrl = URL.createObjectURL(selectedFile)
-    setPreviewUrl(objectUrl)
+    setSelectedPhotos((prev) => {
+      const combined = [...prev, ...valid].slice(0, 20)
+      if (!title && combined[0]?.file.name) {
+        const cleanName = combined[0].file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim()
+        setTitle(cleanName)
+      }
+      return combined
+    })
+  }, [title])
 
-    // Suggest title from filename
-    const cleanName = selectedFile.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim()
-    setTitle(cleanName)
-  }, [])
+  const removePhotoAt = (idx: number) => {
+    setSelectedPhotos((prev) => {
+      const target = prev[idx]
+      if (target) URL.revokeObjectURL(target.previewUrl)
+      return prev.filter((_, i) => i !== idx)
+    })
+  }
+
+  const movePhoto = (idx: number, dir: -1 | 1) => {
+    setSelectedPhotos((prev) => {
+      const nextIdx = idx + dir
+      if (nextIdx < 0 || nextIdx >= prev.length) return prev
+      const copy = [...prev]
+      const [item] = copy.splice(idx, 1)
+      copy.splice(nextIdx, 0, item)
+      return copy
+    })
+  }
 
   const handleDrop = useCallback(
     (e: React.DragEvent<HTMLDivElement>) => {
       e.preventDefault()
       setIsDragging(false)
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        handleFileSelect(e.dataTransfer.files[0])
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        handleFilesSelect(e.dataTransfer.files)
       }
     },
-    [handleFileSelect]
+    [handleFilesSelect]
   )
 
   const handleDragOver = useCallback((e: React.DragEvent<HTMLDivElement>) => {
@@ -218,9 +244,8 @@ export function UserUploadForm({
   }, [])
 
   const resetForm = () => {
-    if (previewUrl) URL.revokeObjectURL(previewUrl)
-    setFile(null)
-    setPreviewUrl(null)
+    selectedPhotos.forEach((p) => URL.revokeObjectURL(p.previewUrl))
+    setSelectedPhotos([])
     setTitle('')
     setCategoryId('')
     setTags([])
@@ -236,8 +261,8 @@ export function UserUploadForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!file) {
-      setError('Please select an image.')
+    if (selectedPhotos.length === 0) {
+      setError('Please select at least one image.')
       return
     }
 
@@ -245,8 +270,9 @@ export function UserUploadForm({
     setProgress(5)
     setError(null)
 
+    const optimizedFiles = await optimizeImageFilesForUpload(selectedPhotos.map((p) => p.file))
     const formData = new FormData()
-    formData.append('file', file)
+    optimizedFiles.forEach((f) => formData.append('files', f))
     formData.append('title', title.trim())
     if (categoryId) formData.append('categoryId', categoryId)
 
@@ -395,8 +421,22 @@ export function UserUploadForm({
             </div>
           )}
 
-          {/* Drag & Drop Upload Box */}
-          {!previewUrl ? (
+          {/* Drag & Drop Multi-Photo Upload Box */}
+          <input
+            ref={fileInputRef}
+            type="file"
+            multiple
+            accept={ACCEPTED_TYPES.join(',')}
+            className="hidden"
+            onChange={(e) => {
+              if (e.target.files && e.target.files.length > 0) {
+                handleFilesSelect(e.target.files)
+                e.target.value = ''
+              }
+            }}
+          />
+
+          {selectedPhotos.length === 0 ? (
             <div
               onDrop={handleDrop}
               onDragOver={handleDragOver}
@@ -408,53 +448,97 @@ export function UserUploadForm({
                   : 'border-border/80 bg-muted/20 hover:bg-muted/40 hover:border-foreground/20'
               }`}
             >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept={ACCEPTED_TYPES.join(',')}
-                className="hidden"
-                onChange={(e) => {
-                  if (e.target.files && e.target.files[0]) {
-                    handleFileSelect(e.target.files[0])
-                  }
-                }}
-              />
               <div className="size-14 rounded-2xl bg-primary/10 text-primary grid place-items-center mb-3.5 border border-primary/20">
                 <Upload className="size-6" />
               </div>
               <p className="text-sm font-semibold text-foreground mb-1">
-                Choose an image or drag & drop here
+                Choose images or drag &amp; drop here
               </p>
               <p className="text-xs text-muted-foreground">
-                JPG, PNG, WEBP, GIF up to {MAX_SIZE_MB}MB
+                Select 1 or up to 20 photos for a carousel post &middot; JPG, PNG, WEBP, GIF (max {MAX_SIZE_MB}MB each)
               </p>
             </div>
           ) : (
-            /* Selected File Preview */
-            <div className="relative rounded-2xl overflow-hidden border border-border bg-black/60 p-3 flex flex-col sm:flex-row items-center gap-4">
-              <div className="relative size-32 shrink-0 rounded-xl overflow-hidden bg-muted border border-border">
-                <img
-                  src={previewUrl}
-                  alt="Preview"
-                  className="w-full h-full object-cover"
-                />
+            /* Selected Multi-Photo Carousel Preview Grid */
+            <div
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              className="rounded-2xl border border-border bg-muted/20 p-3.5 flex flex-col gap-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-foreground">
+                  {selectedPhotos.length} {selectedPhotos.length === 1 ? 'photo' : 'photos (carousel)'} selected
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-semibold hover:bg-muted cursor-pointer"
+                  >
+                    <Plus className="size-3.5" /> Add More
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      selectedPhotos.forEach((p) => URL.revokeObjectURL(p.previewUrl))
+                      setSelectedPhotos([])
+                    }}
+                    className="text-xs text-destructive hover:underline font-medium cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                </div>
               </div>
-              <div className="flex-1 min-w-0 w-full">
-                <p className="text-sm font-semibold text-foreground truncate">{file?.name}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {file ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : ''}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (previewUrl) URL.revokeObjectURL(previewUrl)
-                    setFile(null)
-                    setPreviewUrl(null)
-                  }}
-                  className="mt-3 text-xs text-destructive hover:underline font-medium inline-flex items-center gap-1"
-                >
-                  <X className="size-3" /> Change image
-                </button>
+
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                {selectedPhotos.map((item, idx) => (
+                  <div
+                    key={item.previewUrl}
+                    className="group relative aspect-square rounded-xl overflow-hidden bg-black border border-border"
+                  >
+                    <img
+                      src={item.previewUrl}
+                      alt={`Upload preview ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                    {idx === 0 && (
+                      <span className="absolute left-1.5 top-1.5 rounded bg-primary px-1.5 py-0.5 text-[9px] font-bold text-primary-foreground">
+                        Cover
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => removePhotoAt(idx)}
+                      aria-label="Remove photo"
+                      className="absolute right-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-black/80 text-white hover:bg-destructive cursor-pointer"
+                    >
+                      <X className="size-3.5" />
+                    </button>
+                    {selectedPhotos.length > 1 && (
+                      <div className="absolute inset-x-1.5 bottom-1.5 flex items-center justify-between gap-1">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => movePhoto(idx, -1)}
+                          aria-label="Move left"
+                          className="grid size-6 place-items-center rounded-full bg-black/80 text-white disabled:opacity-30 cursor-pointer"
+                        >
+                          <ChevronLeft className="size-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === selectedPhotos.length - 1}
+                          onClick={() => movePhoto(idx, 1)}
+                          aria-label="Move right"
+                          className="grid size-6 place-items-center rounded-full bg-black/80 text-white disabled:opacity-30 cursor-pointer"
+                        >
+                          <ChevronRight className="size-3.5" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
           )}
@@ -628,8 +712,8 @@ export function UserUploadForm({
             )}
             <Button
               type="submit"
-              disabled={!file || uploading}
-              className="h-10 rounded-xl bg-primary text-primary-foreground font-semibold px-6 min-w-[120px]"
+              disabled={selectedPhotos.length === 0 || uploading}
+              className="h-10 rounded-xl bg-primary text-primary-foreground font-semibold px-6 min-w-[140px]"
             >
               {uploading ? (
                 <>
@@ -639,7 +723,9 @@ export function UserUploadForm({
               ) : (
                 <>
                   <Upload className="size-4 mr-1.5" />
-                  Upload Image
+                  {selectedPhotos.length > 1
+                    ? `Upload ${selectedPhotos.length} Photos`
+                    : 'Upload Image'}
                 </>
               )}
             </Button>

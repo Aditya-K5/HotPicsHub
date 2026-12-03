@@ -1,12 +1,13 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
-import { Bookmark } from 'lucide-react'
+import { Bookmark, ChevronLeft, ChevronRight, Images } from 'lucide-react'
 import { CldImage } from '@/components/ui/cld-image'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { UserRankBadge } from '@/components/user-rank-badge'
 import { formatImageAltText } from '@/lib/seo/image-seo'
+import { getGalleryPhotoList } from '@/lib/utils/gallery-photos'
 import type { GalleryImage } from '@/components/explore-app'
 
 export interface GalleryCardProps {
@@ -30,9 +31,22 @@ export const GalleryCard = React.memo(function GalleryCard({
   onOpenImage,
   onToggleFavorite,
 }: GalleryCardProps) {
+  const photos = getGalleryPhotoList(image.src, image.extra_images, image.width, image.height)
+  const [slideIdx, setSlideIdx] = useState(0)
+  const safeSlideIdx = Math.min(slideIdx, Math.max(0, photos.length - 1))
+  const currentPhoto = photos[safeSlideIdx] || {
+    url: image.src,
+    width: image.width,
+    height: image.height,
+  }
+  const hasCarousel = photos.length > 1
+
+  const activeW = currentPhoto.width || image.width
+  const activeH = currentPhoto.height || image.height
+
   const itemAspectRatio =
-    image.width && image.height && image.width > 0 && image.height > 0
-      ? `${image.width} / ${image.height}`
+    activeW && activeH && activeW > 0 && activeH > 0
+      ? `${activeW} / ${activeH}`
       : image.ratio === 'aspect-[4/3]'
         ? '4 / 3'
         : '3 / 4'
@@ -49,10 +63,10 @@ export const GalleryCard = React.memo(function GalleryCard({
 
   // Cap thumbnail dimension for gallery masonry cards (~175px mobile, max ~320px desktop).
   // Even at 2x DPR, 600px width delivers razor-sharp HD while preventing multi-megabyte payloads.
-  const thumbWidth = Math.min(image.width || 600, 600)
+  const thumbWidth = Math.min(activeW || 600, 600)
   const thumbHeight =
-    image.width && image.height
-      ? Math.round(thumbWidth * (image.height / image.width))
+    activeW && activeH
+      ? Math.round(thumbWidth * (activeH / activeW))
       : image.ratio === 'aspect-[4/3]'
         ? Math.round(thumbWidth * 0.75)
         : Math.round(thumbWidth * 1.33)
@@ -83,19 +97,77 @@ export const GalleryCard = React.memo(function GalleryCard({
         style={{ aspectRatio: itemAspectRatio }}
       >
         <CldImage
-          src={image.src}
-          alt={descriptiveAlt}
+          src={currentPhoto.url}
+          alt={hasCarousel ? `${descriptiveAlt} (${safeSlideIdx + 1} of ${photos.length})` : descriptiveAlt}
           width={thumbWidth}
           height={thumbHeight}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
           className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-          priority={isLcp}
-          loading={isAboveTheFold ? 'eager' : 'lazy'}
+          priority={isLcp && safeSlideIdx === 0}
+          loading={isAboveTheFold && safeSlideIdx === 0 ? 'eager' : 'lazy'}
           decoding="async"
           format="auto"
           quality="auto"
         />
       </Link>
+
+      {/* Multi-photo carousel controls (when post has 2+ photos) */}
+      {hasCarousel && (
+        <>
+          <span
+            className="pointer-events-none absolute right-13 top-3 z-10 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/80 px-2 py-1 text-[10px] font-semibold text-white tabular-nums"
+            aria-label={`Photo ${safeSlideIdx + 1} of ${photos.length}`}
+          >
+            <Images className="size-3" />
+            {safeSlideIdx + 1}/{photos.length}
+          </span>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              setSlideIdx((prev) => (prev <= 0 ? photos.length - 1 : prev - 1))
+            }}
+            aria-label="Previous photo in set"
+            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 grid size-7 sm:size-8 place-items-center rounded-full bg-black/75 text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-black/95 transition cursor-pointer"
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              setSlideIdx((prev) => (prev >= photos.length - 1 ? 0 : prev + 1))
+            }}
+            aria-label="Next photo in set"
+            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 grid size-7 sm:size-8 place-items-center rounded-full bg-black/75 text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-black/95 transition cursor-pointer"
+          >
+            <ChevronRight className="size-4" />
+          </button>
+
+          <div className="pointer-events-auto absolute bottom-11 left-1/2 z-10 -translate-x-1/2 flex items-center gap-1 rounded-full bg-black/65 px-2 py-1">
+            {photos.slice(0, 8).map((_, dotIdx) => (
+              <button
+                key={dotIdx}
+                type="button"
+                aria-label={`Show photo ${dotIdx + 1}`}
+                onClick={(event) => {
+                  event.preventDefault()
+                  event.stopPropagation()
+                  setSlideIdx(dotIdx)
+                }}
+                className={`size-1.5 rounded-full transition cursor-pointer ${
+                  dotIdx === safeSlideIdx ? 'bg-white' : 'bg-white/40 hover:bg-white/75'
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+
       {/* Community Uploader attribution pill */}
       {image.uploader_id && image.uploader_name && (
         <Link
@@ -190,20 +262,5 @@ export const GalleryCard = React.memo(function GalleryCard({
         )}
       </div>
     </article>
-  )
-}, (prev, next) => {
-  return (
-    prev.image.id === next.image.id &&
-    prev.isFavorite === next.isFavorite &&
-    prev.favoriteCount === next.favoriteCount &&
-    prev.image.views === next.image.views &&
-    prev.image.dislikes_count === next.image.dislikes_count &&
-    prev.image.comments_count === next.image.comments_count &&
-    prev.image.uploader_id === next.image.uploader_id &&
-    prev.idx === next.idx &&
-    prev.isAboveTheFold === next.isAboveTheFold &&
-    prev.isLcp === next.isLcp &&
-    prev.onOpenImage === next.onOpenImage &&
-    prev.onToggleFavorite === next.onToggleFavorite
   )
 })

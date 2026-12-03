@@ -34,9 +34,11 @@
 
 > **What breaks:** Build errors in browser environments. Potential secret exposure.
 
-## 🟠 CONST-ARCH-84091E — HIGH
+*Files:* `components/admin-instagram-sync-page.tsx`, `lib/services/instagram-sync.ts`
 
-**High-impact clusters (Other, Components (client), (Public) (image-skeleton)) must not gain new circular dependencies.**
+## 🟠 CONST-ARCH-8CD455 — HIGH
+
+**High-impact clusters (Other, 2257 (legal-page-shell), (Public) (image-skeleton)) must not gain new circular dependencies.**
 
 > **Why:** High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.
 

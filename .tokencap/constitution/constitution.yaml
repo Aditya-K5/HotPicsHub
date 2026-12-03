@@ -1,11 +1,11 @@
 # TokenCap Constitution Engine
-# Generated: 2026-10-31T08:37:35.936Z
+# Generated: 2026-12-03T07:45:38.169Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-10-31T08:37:35.936Z"
-  rule_count: 53
+  generated_at: "2026-12-03T07:45:38.169Z"
+  rule_count: 61
 
   score:
     total:            96
@@ -16,6 +16,36 @@ constitution:
     compliance:       100
 
   rules:
+    - id: "CONST-SCHEMA-BE7A28"
+      category: "Schema"
+      severity: "IMMUTABLE"
+      confidence: 0.95
+      source: "sql"
+      manual: false
+      description: |-
+        public(collection_id, user_id) primary key must not change type or be removed.
+      reason: |-
+        SQL PRIMARY KEY. Changing it requires full table migration and breaks all foreign keys.
+      what_breaks: |-
+        All tables with FOREIGN KEY referencing public(collection_id, user_id) break.
+      derived_from:
+        - "scripts/migrations/collections-community-migration.sql"
+
+    - id: "CONST-SCHEMA-B2B9B6"
+      category: "Schema"
+      severity: "IMMUTABLE"
+      confidence: 0.95
+      source: "sql"
+      manual: false
+      description: |-
+        public(follower_id, following_id) primary key must not change type or be removed.
+      reason: |-
+        SQL PRIMARY KEY. Changing it requires full table migration and breaks all foreign keys.
+      what_breaks: |-
+        All tables with FOREIGN KEY referencing public(follower_id, following_id) break.
+      derived_from:
+        - "scripts/migrations/collections-community-migration.sql"
+
     - id: "CONST-SCHEMA-39FE4B"
       category: "Schema"
       severity: "IMMUTABLE"
@@ -250,6 +280,66 @@ constitution:
       derived_from:
         - "app/api/admin/indexnow/route.ts"
 
+    - id: "CONST-API-B38B96"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/instagram/bootstrap public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/instagram/bootstrap/route.ts"
+
+    - id: "CONST-API-B22EE8"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/instagram/categories public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/instagram/categories/route.ts"
+
+    - id: "CONST-API-6AFCA1"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/instagram/import-photo public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/instagram/import-photo/route.ts"
+
+    - id: "CONST-API-28A1E5"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/instagram/sync-entity public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/instagram/sync-entity/route.ts"
+
     - id: "CONST-API-34FA4A"
       category: "API"
       severity: "HIGH"
@@ -294,6 +384,21 @@ constitution:
         External integrations, mobile apps, or SDKs break if response shape changes.
       derived_from:
         - "app/api/admin/models/iafd/sync-all/route.ts"
+
+    - id: "CONST-API-B7D942"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/admin/models/proxy-image public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/admin/models/proxy-image/route.ts"
 
     - id: "CONST-API-7A6D9B"
       category: "API"
@@ -414,6 +519,21 @@ constitution:
         External integrations, mobile apps, or SDKs break if response shape changes.
       derived_from:
         - "app/api/auth/register/route.ts"
+
+    - id: "CONST-API-49E9D3"
+      category: "API"
+      severity: "HIGH"
+      confidence: 0.72
+      source: "nextjs"
+      manual: false
+      description: |-
+        /api/collections/upload public response structure must remain backward compatible.
+      reason: |-
+        Public API endpoints form the contract between this service and its consumers.
+      what_breaks: |-
+        External integrations, mobile apps, or SDKs break if response shape changes.
+      derived_from:
+        - "app/api/collections/upload/route.ts"
 
     - id: "CONST-API-BEC661"
       category: "API"
@@ -757,7 +877,7 @@ constitution:
     - id: "CONST-ARCH-5A618E"
       category: "Architecture"
       severity: "HIGH"
-      confidence: 0.72
+      confidence: 0.88
       source: "heuristic"
       manual: false
       description: |-
@@ -766,15 +886,18 @@ constitution:
         Server-only modules may contain secrets or Node.js-only APIs that crash in the browser.
       what_breaks: |-
         Build errors in browser environments. Potential secret exposure.
+      derived_from:
+        - "components/admin-instagram-sync-page.tsx"
+        - "lib/services/instagram-sync.ts"
 
-    - id: "CONST-ARCH-84091E"
+    - id: "CONST-ARCH-8CD455"
       category: "Architecture"
       severity: "HIGH"
       confidence: 0.80
       source: "heuristic"
       manual: false
       description: |-
-        High-impact clusters (Other, Components (client), (Public) (image-skeleton)) must not gain new circular dependencies.
+        High-impact clusters (Other, 2257 (legal-page-shell), (Public) (image-skeleton)) must not gain new circular dependencies.
       reason: |-
         High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.
       what_breaks: |-
@@ -793,6 +916,7 @@ constitution:
       what_breaks: |-
         Applications become vulnerable to XSS, clickjacking, and CSRF attacks.
       derived_from:
+        - "extensions/instagram-importer/content/ig-content.js"
         - "lib/auth-security.ts"
 
     - id: "CONST-SEC-248EB8"

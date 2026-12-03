@@ -514,7 +514,7 @@ export async function deleteUserImage(imageId: string): Promise<{ success?: bool
     // Verify ownership
     const { data: image, error: fetchErr } = await supabaseAdmin
       .from('images')
-      .select('id, creator_id, cloudinary_public_id, category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
+      .select('id, creator_id, cloudinary_public_id, extra_images, category:categories(slug), model:models(slug), celebrity:celebrities(slug), creator:creators(slug)')
       .eq('id', imageId)
       .maybeSingle()
 
@@ -526,10 +526,16 @@ export async function deleteUserImage(imageId: string): Promise<{ success?: bool
       return { error: 'You do not have permission to delete this image.' }
     }
 
-    // 1. Delete from Cloudinary
-    if (image.cloudinary_public_id) {
+    // 1. Delete from Cloudinary (primary + any extra carousel photos)
+    const extraPublicIds: string[] = Array.isArray((image as any).extra_images)
+      ? ((image as any).extra_images as Array<{ public_id?: string | null }>)
+          .map((e) => e?.public_id)
+          .filter((id): id is string => Boolean(id))
+      : []
+    const allPublicIds = [image.cloudinary_public_id, ...extraPublicIds].filter((id): id is string => Boolean(id))
+    if (allPublicIds.length > 0) {
       try {
-        await cloudinary.uploader.destroy(image.cloudinary_public_id)
+        await Promise.allSettled(allPublicIds.map((pid) => cloudinary.uploader.destroy(pid)))
       } catch (cloudErr) {
         console.warn('[deleteUserImage] Cloudinary deletion warning:', cloudErr)
       }

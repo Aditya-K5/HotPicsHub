@@ -1,16 +1,12 @@
 {
-  "components-client": [
+  "2257-legal-page-shell": [
     "app/(public)/2257/page*",
+    "components/legal/legal-page-shell*",
     "app/(public)/contact/page*",
-    "components/**",
+    "components/contact-form*",
     "app/(public)/dmca/page*",
-    "app/(public)/photo/[id]/page*",
     "app/(public)/privacy/page*",
-    "app/(public)/terms/page*",
-    "lib/actions/comment-actions*",
-    "lib/supabase/client*",
-    "lib/hooks/use-image-reactions*",
-    "test/**"
+    "app/(public)/terms/page*"
   ],
   "public-image-skeleton": [
     "app/(public)/categories/[slug]/loading*",
@@ -28,7 +24,7 @@
     "app/(public)/tags/[slug]/loading*",
     "app/(public)/tags/loading*"
   ],
-  "components-public-gallery": [
+  "components-explore-app": [
     "app/(public)/categories/[slug]/page*",
     "components/**",
     "app/(public)/categories/page*",
@@ -39,13 +35,32 @@
     "app/(public)/models/[slug]/page*",
     "app/(public)/page*",
     "lib/**",
+    "app/(public)/photo/[id]/page*",
     "app/(public)/pornstar/page*",
     "app/(public)/tags/[slug]/page*",
     "app/(public)/tags/page*",
     "app/(public)/upload/page*",
+    "test/**"
+  ],
+  "test-public-gallery": [
+    "lib/data/**",
+    "lib/cache/**",
+    "app/api/contact/route*",
+    "app/api/feedback/route*",
+    "app/api/health/route*",
+    "lib/supabase/public*",
+    "app/api/images/related/route*",
+    "lib/recommendation/**",
+    "app/api/images/route*",
+    "lib/services/**",
+    "app/api/models/[slug]/route*",
+    "app/api/models/route*",
+    "app/api/recommendations/route*",
+    "app/api/search/suggestions/route*",
     "app/feed.xml/route*",
     "app/sitemap-images.xml/route*",
     "app/sitemap*",
+    "lib/event-buffer*",
     "test/**"
   ],
   "frontend": [
@@ -54,12 +69,15 @@
     "app/(public)/models/page*",
     "app/admin/accounts/page*"
   ],
-  "components-auth-admin": [
-    "app/(public)/favorites/page*",
+  "collections-auth-admin": [
+    "app/(public)/collections/[slug]/page*",
     "lib/**",
-    "app/(public)/leaderboard/page*",
-    "components/**",
+    "app/(public)/collections/page*",
+    "app/(public)/community/[slug]/page*",
+    "app/(public)/community/page*",
+    "app/(public)/favorites/page*",
     "app/(public)/login/page*",
+    "components/**",
     "app/(public)/profile/page*",
     "app/(public)/register/page*",
     "app/(public)/user/[id]/page*",
@@ -70,20 +88,30 @@
     "app/admin/users/page*",
     "app/auth/callback/route*",
     "proxy*",
-    "test/**"
+    "test/auth-flow.test*"
   ],
-  "lib-server": [
-    "app/admin/tags/page*",
-    "app/admin/upload/page*",
-    "app/api/admin/celebrities/[id]/route*",
+  "services-server": [
+    "app/admin/bulk-upload/page*",
+    "app/admin/categories/page*",
+    "app/admin/images/page*",
+    "app/admin/instagram/page*",
     "lib/**",
+    "components/admin-instagram-sync-page*",
+    "app/admin/pornpics/page*",
+    "app/admin/tags/page*",
+    "app/api/admin/celebrities/[id]/route*",
     "app/api/admin/celebrities/route*",
     "app/api/admin/creators/[id]/route*",
     "app/api/admin/creators/route*",
     "app/api/admin/indexnow/route*",
+    "app/api/admin/instagram/bootstrap/route*",
+    "app/api/admin/instagram/categories/route*",
+    "app/api/admin/instagram/import-photo/route*",
+    "app/api/admin/instagram/sync-entity/route*",
     "app/api/admin/models/[id]/route*",
     "app/api/admin/models/iafd/route*",
     "app/api/admin/models/iafd/sync-all/route*",
+    "app/api/admin/models/proxy-image/route*",
     "app/api/admin/models/route*",
     "app/api/admin/models/sync-ranks/route*",
     "app/api/admin/pornpics/import-channel/route*",
@@ -92,6 +120,7 @@
     "app/api/auth/login/route*",
     "app/api/auth/logout/route*",
     "app/api/auth/register/route*",
+    "app/api/collections/upload/route*",
     "app/api/cron/sync-pornhub-ranks/route*",
     "app/api/pornpics/gallery/route*",
     "app/api/pornpics/pornstar/route*",
@@ -105,43 +134,23 @@
     "components/**",
     "app/admin/**",
     "lib/constants/admin-templates*",
-    "lib/offline/**"
-  ],
-  "test-keys": [
-    "lib/cache/**",
-    "app/api/contact/route*",
-    "app/api/feedback/route*",
-    "app/api/images/related/route*",
-    "lib/recommendation/**",
-    "app/api/images/route*",
-    "lib/services/search-personalization*",
-    "app/api/models/[slug]/route*",
-    "app/api/models/route*",
-    "app/api/recommendations/route*",
-    "app/api/search/suggestions/route*",
-    "lib/event-buffer*",
-    "test/**"
+    "lib/offline/**",
+    "lib/utils/image-optimize*"
   ],
   "api": [
     "app/api/events/route*",
     "app/api/pornpics/image-proxy/route*",
     "app/api/pornpics/route*"
   ],
-  "queries-normalize": [
-    "app/api/health/route*",
-    "lib/supabase/public*",
-    "lib/queries/**",
-    "lib/data/gallery-queries*",
-    "lib/normalize*",
-    "lib/services/search-ranking*",
+  "test-reputation": [
+    "lib/actions/comment-actions*",
+    "lib/reputation*",
     "test/**"
   ],
-  "other": [
-    ".agents/skills/hallmark/agents/openai*",
-    ".agents/skills/hallmark/scripts/**",
-    ".github/workflows/sync-pornhub-ranks*",
-    "app/**",
-    "scripts/**"
+  "queries-normalize": [
+    "lib/queries/**",
+    "lib/normalize*",
+    "test/react-query.test*"
   ],
   "security-audit-validate-coverage-ledger": [
     ".agents/skills/security-audit/**"
@@ -150,12 +159,18 @@
     "app/layout*",
     "components/**"
   ],
-  "config": [
-    "next-env.d*",
-    "next.config*",
-    "postcss.config*"
+  "background-sync-helpers": [
+    "extensions/instagram-importer/background/service-worker*",
+    "extensions/instagram-importer/shared/sync-helpers*",
+    "extensions/instagram-importer/sidepanel/sidepanel*",
+    "test/instagram-sync.test*"
   ],
-  "database": [
+  "other": [
+    ".agents/skills/hallmark/agents/openai*",
+    ".agents/skills/hallmark/scripts/**",
+    ".github/workflows/sync-pornhub-ranks*",
+    "app/**",
+    "extensions/instagram-importer/content/**",
     "scripts/**"
   ],
   "services": [
@@ -173,5 +188,13 @@
   "recommendation-guest-profile": [
     "lib/recommendation/guest-profile*",
     "test/guest-viewer-modal.test*"
+  ],
+  "config": [
+    "next-env.d*",
+    "next.config*",
+    "postcss.config*"
+  ],
+  "database": [
+    "scripts/test-tools/recommendation-sql-test*"
   ]
 }

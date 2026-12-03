@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 10/31/2026, 2:07:32 PM
+Generated: 12/3/2026, 1:15:32 PM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,30 +8,24 @@ Generated: 10/31/2026, 2:07:32 PM
 
 ## Changed Files
 
-- components/image-skeleton.tsx
 - components/explore-app.tsx
-- components/ui/cld-image.tsx
-- app/(public)/celebrities/page.tsx
-- components/model-card.tsx
-- app/(public)/creators/page.tsx
-- app/(public)/page.tsx
-- app/layout.tsx
-- app/robots.ts
-- components/sidebar.tsx
+- lib/data/public-gallery.ts
+- app/(public)/photo/[id]/page.tsx
+- components/photo-set-viewer.tsx
+- lib/utils/gallery-photos.ts
+- lib/actions/profile-actions.ts
+- components/user-upload-modal.tsx
+- components/bulk-uploader.tsx
+- components/cloudinary-uploader.tsx
+- app/api/admin/upload/route.ts
+- lib/cloudinary-batch.ts
+- app/api/images/route.ts
+- app/api/upload/route.ts
+- lib/utils/image-optimize.ts
+- lib/actions/image-actions.ts
+- components/image-viewer-modal.tsx
 - components/gallery-card.tsx
-- next.config.mjs
-- scripts/inspect-h2-bottom.js
-- scripts/inspect-h2-full.js
-- scripts/inspect-h2-pos.js
-- scripts/inspect-model-h2.js
-- scripts/inspect-pornpics-css.js
-- scripts/inspect-pornpics-img-size.js
-- scripts/inspect-pornpics.js
-- scripts/inspect-tiles-img.js
-- scripts/inspect-tiles.js
-- scripts/list-all-model-thumbs.js
-- scripts/probe-angela.js
-- test/auth-flow.test.ts
+- lib/data/gallery-queries.ts
 
 ## File Relationships
 
@@ -90,6 +84,42 @@ app/(public)/celebrity/page.tsx
 → components/seo/json-ld.tsx
 → components/seo/breadcrumbs.tsx
 
+app/(public)/collections/[slug]/page.tsx
+→ lib/supabase/server.ts
+→ lib/data/public-gallery.ts
+→ lib/auth-admin.ts
+→ lib/data/collection-queries.ts
+→ components/explore-app.tsx
+→ components/collections/collection-detail.tsx
+→ components/seo/breadcrumbs.tsx
+
+app/(public)/collections/page.tsx
+→ lib/supabase/server.ts
+→ lib/data/public-gallery.ts
+→ lib/auth-admin.ts
+→ lib/data/collection-queries.ts
+→ components/explore-app.tsx
+→ components/collections/collections-library.tsx
+→ components/seo/breadcrumbs.tsx
+
+app/(public)/community/[slug]/page.tsx
+→ lib/supabase/server.ts
+→ lib/data/public-gallery.ts
+→ lib/auth-admin.ts
+→ lib/data/collection-queries.ts
+→ components/explore-app.tsx
+→ components/collections/collection-detail.tsx
+→ components/seo/breadcrumbs.tsx
+
+app/(public)/community/page.tsx
+→ lib/supabase/server.ts
+→ lib/data/public-gallery.ts
+→ lib/auth-admin.ts
+→ lib/data/collection-queries.ts
+→ components/explore-app.tsx
+→ components/collections/collections-explorer.tsx
+→ components/seo/breadcrumbs.tsx
+
 app/(public)/contact/page.tsx
 → components/legal/legal-page-shell.tsx
 → components/contact-form.tsx
@@ -130,17 +160,6 @@ app/(public)/favorites/page.tsx
 → lib/supabase/server.ts
 → lib/auth-admin.ts
 
-app/(public)/leaderboard/page.tsx
-→ lib/supabase/server.ts
-→ lib/auth-admin.ts
-→ lib/data/public-gallery.ts
-→ components/explore-app.tsx
-→ components/seo/breadcrumbs.tsx
-→ components/seo/json-ld.tsx
-→ components/user-rank-badge.tsx
-→ lib/actions/profile-actions.ts
-→ lib/reputation.ts
-
 app/(public)/loading.tsx
 → components/image-skeleton.tsx
 
@@ -179,6 +198,8 @@ app/(public)/photo/[id]/page.tsx
 → components/footer.tsx
 → components/ui/cld-image.tsx
 → components/pinch-zoom-image.tsx
+→ components/photo-set-viewer.tsx
+→ lib/utils/gallery-photos.ts
 → lib/seo/image-seo.ts
 → components/photo-share-button.tsx
 → components/photo-engagement-bar.tsx
@@ -207,6 +228,8 @@ app/(public)/profile/page.tsx
 → components/profile-view.tsx
 → components/seo/breadcrumbs.tsx
 → lib/actions/profile-actions.ts
+→ lib/data/collection-queries.ts
+→ lib/actions/collection-actions.ts
 
 app/(public)/register/page.tsx
 → components/auth-form.tsx
@@ -250,6 +273,8 @@ app/(public)/user/[id]/page.tsx
 → components/profile-view.tsx
 → components/seo/breadcrumbs.tsx
 → lib/actions/profile-actions.ts
+→ lib/data/collection-queries.ts
+→ lib/actions/collection-actions.ts
 
 app/admin/bulk-upload/page.tsx
 → components/bulk-uploader.tsx
@@ -272,6 +297,11 @@ app/admin/creators/page.tsx
 app/admin/images/page.tsx
 → components/admin-images.tsx
 → lib/supabase/server.ts
+
+app/admin/instagram/page.tsx
+→ lib/admin-guard.ts
+→ lib/services/instagram-sync.ts
+→ components/admin-instagram-sync-page.tsx
 
 app/admin/layout.tsx
 → lib/supabase/server.ts
@@ -343,6 +373,23 @@ app/api/admin/indexnow/route.ts
 → lib/auth-admin.ts
 → lib/seo/indexnow.ts
 
+app/api/admin/instagram/bootstrap/route.ts
+→ lib/admin-guard.ts
+→ lib/services/instagram-sync.ts
+
+app/api/admin/instagram/categories/route.ts
+→ lib/admin-guard.ts
+→ lib/services/instagram-sync.ts
+
+app/api/admin/instagram/import-photo/route.ts
+→ lib/admin-guard.ts
+→ lib/services/instagram-sync.ts
+
+app/api/admin/instagram/sync-entity/route.ts
+→ lib/admin-guard.ts
+→ lib/services/instagram-sync.ts
+→ lib/services/instagram-sync-utils.ts
+
 app/api/admin/models/[id]/route.ts
 → lib/supabase/server.ts
 → lib/cloudinary.ts
@@ -356,6 +403,9 @@ app/api/admin/models/iafd/route.ts
 app/api/admin/models/iafd/sync-all/route.ts
 → lib/admin-guard.ts
 → lib/services/iafd-service.ts
+
+app/api/admin/models/proxy-image/route.ts
+→ lib/admin-guard.ts
 
 app/api/admin/models/route.ts
 → lib/supabase/server.ts
@@ -387,6 +437,7 @@ app/api/admin/upload/route.ts
 → lib/admin-guard.ts
 → lib/cache/invalidate.ts
 → lib/seo/indexnow.ts
+→ lib/cloudinary-batch.ts
 
 app/api/auth/login/route.ts
 → lib/supabase/server.ts
@@ -401,6 +452,10 @@ app/api/auth/register/route.ts
 → lib/supabase/server.ts
 → lib/cache/index.ts
 → lib/auth-security.ts
+
+app/api/collections/upload/route.ts
+→ lib/supabase/server.ts
+→ lib/cloudinary.ts
 
 app/api/contact/route.ts
 → lib/cache/index.ts
@@ -465,7 +520,7 @@ app/api/search/suggestions/route.ts
 
 app/api/upload/route.ts
 → lib/supabase/server.ts
-→ lib/cloudinary.ts
+→ lib/cloudinary-batch.ts
 → lib/cache/invalidate.ts
 → lib/supabase/unwrap.ts
 
@@ -488,6 +543,7 @@ app/sitemap-images.xml/route.ts
 
 app/sitemap.ts
 → lib/data/public-gallery.ts
+→ lib/data/collection-queries.ts
 
 components/add-celebrity-modal.tsx
 → lib/constants/admin-templates.ts
@@ -500,6 +556,7 @@ components/add-creator-modal.tsx
 components/add-model-modal.tsx
 → lib/constants/admin-templates.ts
 → components/model-selector.tsx
+→ components/thumbnail-crop-modal.tsx
 
 components/admin-categories.tsx
 → components/ui/button.tsx
@@ -523,6 +580,11 @@ components/admin-images.tsx
 → components/creator-selector.tsx
 → components/ui/cld-image.tsx
 → components/admin-nav.tsx
+
+components/admin-instagram-sync-page.tsx
+→ components/admin-nav.tsx
+→ components/ui/button.tsx
+→ lib/services/instagram-sync.ts
 
 components/admin-pornpics-import-page.tsx
 → components/ui/button.tsx
@@ -553,6 +615,7 @@ components/bulk-uploader.tsx
 → components/model-selector.tsx
 → components/celebrity-selector.tsx
 → components/creator-selector.tsx
+→ lib/utils/image-optimize.ts
 → components/admin-nav.tsx
 
 components/celebrity-card.tsx
@@ -588,6 +651,28 @@ components/cloudinary-uploader.tsx
 → components/celebrity-selector.tsx
 → components/creator-selector.tsx
 → components/admin-nav.tsx
+→ lib/utils/image-optimize.ts
+
+components/collections/collection-detail.tsx
+→ lib/data/collection-queries.ts
+→ lib/actions/collection-actions.ts
+→ lib/utils/redgifs.ts
+→ components/collections/redgifs-embed.tsx
+
+components/collections/collections-explorer.tsx
+→ lib/data/collection-queries.ts
+→ lib/actions/collection-actions.ts
+→ lib/utils/redgifs.ts
+→ components/collections/redgifs-embed.tsx
+→ components/collections/photo-carousel.tsx
+
+components/collections/collections-library.tsx
+→ lib/data/collection-queries.ts
+→ lib/actions/collection-actions.ts
+
+components/collections/save-to-collection-modal.tsx
+→ lib/actions/collection-actions.ts
+→ lib/data/collection-queries.ts
 
 components/comments-panel.tsx
 → lib/actions/comment-actions.ts
@@ -639,6 +724,7 @@ components/explore-app.tsx
 → lib/hooks/use-column-count.ts
 → components/grid-size-selector.tsx
 → lib/queries/index.ts
+→ lib/utils/gallery-photos.ts
 → components/admin-nav.tsx
 → components/admin-upload-chart.tsx
 
@@ -650,6 +736,7 @@ components/gallery-card.tsx
 → components/favorite-count-badge.tsx
 → components/user-rank-badge.tsx
 → lib/seo/image-seo.ts
+→ lib/utils/gallery-photos.ts
 → components/explore-app.tsx
 
 components/grid-size-selector.tsx
@@ -659,6 +746,7 @@ components/image-skeleton.tsx
 → lib/hooks/use-column-count.ts
 
 components/image-viewer-modal.tsx
+→ components/collections/save-to-collection-modal.tsx
 → components/ui/cld-image.tsx
 → components/dots-ring.tsx
 → components/favorite-count-badge.tsx
@@ -668,6 +756,7 @@ components/image-viewer-modal.tsx
 → components/back-to-top.tsx
 → components/comments-panel.tsx
 → components/user-rank-badge.tsx
+→ lib/utils/gallery-photos.ts
 
 components/legal/legal-page-shell.tsx
 → components/footer.tsx
@@ -679,6 +768,7 @@ components/model-card.tsx
 components/model-form.tsx
 → lib/constants/admin-templates.ts
 → lib/offline/actions.ts
+→ components/thumbnail-crop-modal.tsx
 
 components/model-gallery.tsx
 → lib/utils.ts
@@ -719,10 +809,16 @@ components/photo-engagement-bar.tsx
 → lib/hooks/use-image-reactions.ts
 → lib/actions/image-actions.ts
 → lib/supabase/client.ts
+→ components/collections/save-to-collection-modal.tsx
 
 components/photo-owner-edit-button.tsx
 → components/user-edit-image-modal.tsx
 → lib/supabase/client.ts
+
+components/photo-set-viewer.tsx
+→ components/ui/cld-image.tsx
+→ components/pinch-zoom-image.tsx
+→ lib/utils/gallery-photos.ts
 
 components/profile-view.tsx
 → lib/actions/auth-actions.ts
@@ -732,6 +828,8 @@ components/profile-view.tsx
 → components/user-rank-badge.tsx
 → components/user-edit-image-modal.tsx
 → lib/actions/profile-actions.ts
+→ lib/data/collection-queries.ts
+→ lib/actions/collection-actions.ts
 
 components/providers/offline-provider.tsx
 → lib/offline/network-status.ts
@@ -744,6 +842,9 @@ components/seo/indexnow-admin-card.tsx
 
 components/tag-combobox.tsx
 → lib/actions/taxonomy-actions.ts
+
+components/thumbnail-crop-modal.tsx
+→ components/ui/button.tsx
 
 components/ui/button.tsx
 → lib/utils.ts
@@ -767,6 +868,13 @@ components/user-upload-modal.tsx
 → components/ui/button.tsx
 → lib/supabase/client.ts
 → components/user-edit-image-modal.tsx
+→ lib/utils/image-optimize.ts
+
+extensions/instagram-importer/background/service-worker.js
+→ extensions/instagram-importer/shared/sync-helpers.js
+
+extensions/instagram-importer/sidepanel/sidepanel.js
+→ extensions/instagram-importer/shared/sync-helpers.js
 
 lib/actions/auth-actions.ts
 → lib/supabase/server.ts
@@ -774,6 +882,12 @@ lib/actions/auth-actions.ts
 → lib/auth-redirect.ts
 → lib/cache/index.ts
 → lib/auth-security.ts
+
+lib/actions/collection-actions.ts
+→ lib/supabase/server.ts
+→ lib/cloudinary.ts
+→ lib/utils/redgifs.ts
+→ lib/data/collection-queries.ts
 
 lib/actions/comment-actions.ts
 → lib/supabase/server.ts
@@ -788,6 +902,7 @@ lib/actions/image-actions.ts
 → lib/seo/indexnow.ts
 → lib/cache/index.ts
 → lib/cache/keys.ts
+→ lib/cloudinary-batch.ts
 
 lib/actions/model-actions.ts
 → lib/supabase/server.ts
@@ -857,11 +972,20 @@ lib/cache/store.ts
 → lib/cache/logger.ts
 → lib/cache/policy.ts
 
+lib/cloudinary-batch.ts
+→ lib/cloudinary.ts
+
+lib/data/collection-queries.ts
+→ lib/supabase/public.ts
+→ lib/supabase/server.ts
+→ lib/utils/redgifs.ts
+
 lib/data/gallery-queries.ts
 → lib/normalize.ts
 → lib/services/search-ranking.ts
 → lib/recommendation/types.ts
 → lib/supabase/public.ts
+→ lib/utils/gallery-photos.ts
 
 lib/data/public-gallery.ts
 → lib/cache/index.ts
@@ -948,6 +1072,13 @@ lib/recommendation/personalized-feed.ts
 lib/seo/indexnow.ts
 → lib/data/public-gallery.ts
 
+lib/services/instagram-sync.ts
+→ lib/cloudinary.ts
+→ lib/supabase/server.ts
+→ lib/cache/invalidate.ts
+→ lib/seo/indexnow.ts
+→ lib/services/instagram-sync-utils.ts
+
 lib/services/search-personalization.ts
 → lib/recommendation/types.ts
 
@@ -1011,6 +1142,12 @@ test/iafd-parsing.test.ts
 → lib/services/iafd-service.ts
 → lib/utils/parse-profile-description.ts
 
+test/instagram-sync.test.ts
+→ test/env.ts
+→ lib/services/instagram-sync-utils.ts
+→ lib/utils/parse-profile-description.ts
+→ extensions/instagram-importer/shared/sync-helpers.js
+
 test/lcp-image-optimization.test.ts
 → components/ui/cld-image.tsx
 
@@ -1056,13 +1193,17 @@ test/search-ranking.test.ts
 - .agents/skills/hallmark/scripts/theme.test.mjs — test
 - .agents/skills/security-audit/validate-coverage-ledger.test.cjs — test
 - .agents/skills/security-audit/validate-findings.test.cjs — test
+- extensions/instagram-importer/shared/sync-helpers.js — utility
 - lib/hooks/use-column-count.ts — hook
 - lib/hooks/use-dwell-tracker.ts — hook
 - lib/hooks/use-favorite-counts.ts — hook
 - lib/hooks/use-image-reactions.ts — hook
+- lib/utils/gallery-photos.ts — utility *(changed)*
+- lib/utils/image-optimize.ts — utility *(changed)*
 - lib/utils/parse-profile-description.ts — utility
+- lib/utils/redgifs.ts — utility
 - test/admin-invalidation-wiring.test.ts — test
-- test/auth-flow.test.ts — test *(changed)*
+- test/auth-flow.test.ts — test
 - test/cache-invalidation.test.ts — test
 - test/cache-keys.test.ts — test
 - test/cache-policy.test.ts — test
@@ -1071,6 +1212,7 @@ test/search-ranking.test.ts
 - test/gallery-sort-randomization.test.ts — test
 - test/guest-viewer-modal.test.ts — test
 - test/iafd-parsing.test.ts — test
+- test/instagram-sync.test.ts — test
 - test/lcp-image-optimization.test.ts — test
 - test/leaderboard.test.ts — test
 - test/likes-dislikes-views.test.ts — test
@@ -1083,19 +1225,22 @@ test/search-ranking.test.ts
 - app/(public)/2257/page.tsx — route
 - app/(public)/categories/[slug]/page.tsx — route
 - app/(public)/categories/page.tsx — route
-- app/(public)/celebrities/page.tsx — route *(changed)*
+- app/(public)/celebrities/page.tsx — route
 - app/(public)/celebrity/[slug]/page.tsx — route
 - app/(public)/celebrity/page.tsx — route
+- app/(public)/collections/[slug]/page.tsx — route
+- app/(public)/collections/page.tsx — route
+- app/(public)/community/[slug]/page.tsx — route
+- app/(public)/community/page.tsx — route
 - app/(public)/contact/page.tsx — route
 - app/(public)/creator/[slug]/page.tsx — route
 - app/(public)/creator/page.tsx — route
-- app/(public)/creators/page.tsx — route *(changed)*
+- app/(public)/creators/page.tsx — route
 - app/(public)/dmca/page.tsx — route
 - app/(public)/favorites/page.tsx — route
-- app/(public)/leaderboard/page.tsx — route
 - app/(public)/login/page.tsx — route
-- app/(public)/page.tsx — route *(changed)*
-- app/(public)/photo/[id]/page.tsx — route
+- app/(public)/page.tsx — route
+- app/(public)/photo/[id]/page.tsx — route *(changed)*
 - app/(public)/pornstar/page.tsx — route
 - app/(public)/privacy/page.tsx — route
 - app/(public)/profile/page.tsx — route
@@ -1111,6 +1256,7 @@ test/search-ranking.test.ts
 - app/admin/celebrities/page.tsx — route
 - app/admin/creators/page.tsx — route
 - app/admin/images/page.tsx — route
+- app/admin/instagram/page.tsx — route
 - app/admin/layout.tsx — route
 - app/admin/page.tsx — route
 - app/admin/pornpics/page.tsx — route
@@ -1120,26 +1266,31 @@ test/search-ranking.test.ts
 - app/admin/users/page.tsx — route
 - app/auth/callback/route.ts — route
 - app/feed.xml/route.ts — route
-- app/layout.tsx — route *(changed)*
+- app/layout.tsx — route
 - app/sitemap-images.xml/route.ts — route
 - app/api/admin/celebrities/[id]/route.ts — api
 - app/api/admin/celebrities/route.ts — api
 - app/api/admin/creators/[id]/route.ts — api
 - app/api/admin/creators/route.ts — api
 - app/api/admin/indexnow/route.ts — api
+- app/api/admin/instagram/bootstrap/route.ts — api
+- app/api/admin/instagram/categories/route.ts — api
+- app/api/admin/instagram/import-photo/route.ts — api
+- app/api/admin/instagram/sync-entity/route.ts — api
 - app/api/admin/pornpics/import-channel/route.ts — api
 - app/api/admin/pornpics/import/route.ts — api
-- app/api/admin/upload/route.ts — api
+- app/api/admin/upload/route.ts — api *(changed)*
 - app/api/auth/login/route.ts — api
 - app/api/auth/logout/route.ts — api
 - app/api/auth/register/route.ts — api
+- app/api/collections/upload/route.ts — api
 - app/api/contact/route.ts — api
 - app/api/cron/sync-pornhub-ranks/route.ts — api
 - app/api/events/route.ts — api
 - app/api/feedback/route.ts — api
 - app/api/health/route.ts — api
 - app/api/images/related/route.ts — api
-- app/api/images/route.ts — api
+- app/api/images/route.ts — api *(changed)*
 - app/api/pornpics/gallery/route.ts — api
 - app/api/pornpics/image-proxy/route.ts — api
 - app/api/pornpics/pornstar/route.ts — api
@@ -1148,7 +1299,7 @@ test/search-ranking.test.ts
 - app/api/pornpics/search/route.ts — api
 - app/api/recommendations/route.ts — api
 - app/api/search/suggestions/route.ts — api
-- app/api/upload/route.ts — api
+- app/api/upload/route.ts — api *(changed)*
 - .agents/skills/hallmark/scripts/fixtures/tailwind-fail/Feature.vue — component
 - .agents/skills/hallmark/scripts/fixtures/tailwind-fail/Hero.tsx — component
 - .agents/skills/hallmark/scripts/fixtures/tailwind-pass/Hero.tsx — component
@@ -1170,6 +1321,7 @@ test/search-ranking.test.ts
 - components/admin-categories.tsx — component
 - components/admin-iafd-sync-card.tsx — component
 - components/admin-images.tsx — component
+- components/admin-instagram-sync-page.tsx — component
 - components/admin-nav.tsx — component
 - components/admin-pornpics-import-page.tsx — component
 - components/admin-pornstar-rank-sync-card.tsx — component
@@ -1178,14 +1330,20 @@ test/search-ranking.test.ts
 - components/age-gate.tsx — component
 - components/auth-form.tsx — component
 - components/back-to-top.tsx — component
-- components/bulk-uploader.tsx — component
+- components/bulk-uploader.tsx — component *(changed)*
 - components/celebrity-card.tsx — component
 - components/celebrity-form.tsx — component
 - components/celebrity-grid.tsx — component
 - components/celebrity-management.tsx — component
 - components/celebrity-selector.tsx — component
 - components/celebrity-similar-nav.tsx — component
-- components/cloudinary-uploader.tsx — component
+- components/cloudinary-uploader.tsx — component *(changed)*
+- components/collections/collection-detail.tsx — component
+- components/collections/collections-explorer.tsx — component
+- components/collections/collections-library.tsx — component
+- components/collections/photo-carousel.tsx — component
+- components/collections/redgifs-embed.tsx — component
+- components/collections/save-to-collection-modal.tsx — component
 - components/comments-panel.tsx — component
 - components/contact-form.tsx — component
 - components/creator-card.tsx — component
@@ -1201,10 +1359,10 @@ test/search-ranking.test.ts
 - components/footer.tsx — component
 - components/gallery-card.tsx — component *(changed)*
 - components/grid-size-selector.tsx — component
-- components/image-skeleton.tsx — component *(changed)*
-- components/image-viewer-modal.tsx — component
+- components/image-skeleton.tsx — component
+- components/image-viewer-modal.tsx — component *(changed)*
 - components/legal/legal-page-shell.tsx — component
-- components/model-card.tsx — component *(changed)*
+- components/model-card.tsx — component
 - components/model-form.tsx — component
 - components/model-gallery.tsx — component
 - components/model-grid.tsx — component
@@ -1215,6 +1373,7 @@ test/search-ranking.test.ts
 - components/offline-sync-indicator.tsx — component
 - components/photo-engagement-bar.tsx — component
 - components/photo-owner-edit-button.tsx — component
+- components/photo-set-viewer.tsx — component *(changed)*
 - components/photo-share-button.tsx — component
 - components/pinch-zoom-image.tsx — component
 - components/profile-about-card.tsx — component
@@ -1225,17 +1384,20 @@ test/search-ranking.test.ts
 - components/seo/faq-section.tsx — component
 - components/seo/indexnow-admin-card.tsx — component
 - components/seo/json-ld.tsx — component
-- components/sidebar.tsx — component *(changed)*
+- components/sidebar.tsx — component
 - components/sponsor-cta.tsx — component
 - components/tag-combobox.tsx — component
+- components/thumbnail-crop-modal.tsx — component
 - components/ui/button.tsx — component
-- components/ui/cld-image.tsx — component *(changed)*
+- components/ui/cld-image.tsx — component
 - components/user-edit-image-modal.tsx — component
 - components/user-icon.tsx — component
 - components/user-management.tsx — component
 - components/user-rank-badge.tsx — component
-- components/user-upload-modal.tsx — component
+- components/user-upload-modal.tsx — component *(changed)*
 - lib/services/iafd-service.ts — service
+- lib/services/instagram-sync-utils.ts — service
+- lib/services/instagram-sync.ts — service
 - lib/services/pornhub-rank-sync.ts — service
 - lib/services/pornpics.ts — service
 - lib/services/search-personalization.ts — service
@@ -1248,35 +1410,39 @@ test/search-ranking.test.ts
 - app/api/admin/models/[id]/route.ts — database
 - app/api/admin/models/iafd/route.ts — database
 - app/api/admin/models/iafd/sync-all/route.ts — database
+- app/api/admin/models/proxy-image/route.ts — database
 - app/api/admin/models/route.ts — database
 - app/api/admin/models/sync-ranks/route.ts — database
 - app/api/models/[slug]/route.ts — database
 - app/api/models/route.ts — database
-- next.config.mjs — config *(changed)*
+- next.config.mjs — config
 - postcss.config.mjs — config
 
 ## All Scanned Files
 
-Total: 306 JS/TS files scanned.
+Total: 328 JS/TS files scanned.
 
-### 🛣️ Route (42)
+### 🛣️ Route (46)
 
 - app/(public)/2257/page.tsx
 - app/(public)/categories/[slug]/page.tsx
 - app/(public)/categories/page.tsx
-- app/(public)/celebrities/page.tsx *(changed)*
+- app/(public)/celebrities/page.tsx
 - app/(public)/celebrity/[slug]/page.tsx
 - app/(public)/celebrity/page.tsx
+- app/(public)/collections/[slug]/page.tsx
+- app/(public)/collections/page.tsx
+- app/(public)/community/[slug]/page.tsx
+- app/(public)/community/page.tsx
 - app/(public)/contact/page.tsx
 - app/(public)/creator/[slug]/page.tsx
 - app/(public)/creator/page.tsx
-- app/(public)/creators/page.tsx *(changed)*
+- app/(public)/creators/page.tsx
 - app/(public)/dmca/page.tsx
 - app/(public)/favorites/page.tsx
-- app/(public)/leaderboard/page.tsx
 - app/(public)/login/page.tsx
-- app/(public)/page.tsx *(changed)*
-- app/(public)/photo/[id]/page.tsx
+- app/(public)/page.tsx
+- app/(public)/photo/[id]/page.tsx *(changed)*
 - app/(public)/pornstar/page.tsx
 - app/(public)/privacy/page.tsx
 - app/(public)/profile/page.tsx
@@ -1292,6 +1458,7 @@ Total: 306 JS/TS files scanned.
 - app/admin/celebrities/page.tsx
 - app/admin/creators/page.tsx
 - app/admin/images/page.tsx
+- app/admin/instagram/page.tsx
 - app/admin/layout.tsx
 - app/admin/page.tsx
 - app/admin/pornpics/page.tsx
@@ -1301,29 +1468,34 @@ Total: 306 JS/TS files scanned.
 - app/admin/users/page.tsx
 - app/auth/callback/route.ts
 - app/feed.xml/route.ts
-- app/layout.tsx *(changed)*
+- app/layout.tsx
 - app/sitemap-images.xml/route.ts
 
-### 🔌 Api (27)
+### 🔌 Api (32)
 
 - app/api/admin/celebrities/[id]/route.ts
 - app/api/admin/celebrities/route.ts
 - app/api/admin/creators/[id]/route.ts
 - app/api/admin/creators/route.ts
 - app/api/admin/indexnow/route.ts
+- app/api/admin/instagram/bootstrap/route.ts
+- app/api/admin/instagram/categories/route.ts
+- app/api/admin/instagram/import-photo/route.ts
+- app/api/admin/instagram/sync-entity/route.ts
 - app/api/admin/pornpics/import-channel/route.ts
 - app/api/admin/pornpics/import/route.ts
-- app/api/admin/upload/route.ts
+- app/api/admin/upload/route.ts *(changed)*
 - app/api/auth/login/route.ts
 - app/api/auth/logout/route.ts
 - app/api/auth/register/route.ts
+- app/api/collections/upload/route.ts
 - app/api/contact/route.ts
 - app/api/cron/sync-pornhub-ranks/route.ts
 - app/api/events/route.ts
 - app/api/feedback/route.ts
 - app/api/health/route.ts
 - app/api/images/related/route.ts
-- app/api/images/route.ts
+- app/api/images/route.ts *(changed)*
 - app/api/pornpics/gallery/route.ts
 - app/api/pornpics/image-proxy/route.ts
 - app/api/pornpics/pornstar/route.ts
@@ -1332,9 +1504,9 @@ Total: 306 JS/TS files scanned.
 - app/api/pornpics/search/route.ts
 - app/api/recommendations/route.ts
 - app/api/search/suggestions/route.ts
-- app/api/upload/route.ts
+- app/api/upload/route.ts *(changed)*
 
-### 🧩 Component (86)
+### 🧩 Component (95)
 
 - .agents/skills/hallmark/scripts/fixtures/tailwind-fail/Feature.vue
 - .agents/skills/hallmark/scripts/fixtures/tailwind-fail/Hero.tsx
@@ -1357,6 +1529,7 @@ Total: 306 JS/TS files scanned.
 - components/admin-categories.tsx
 - components/admin-iafd-sync-card.tsx
 - components/admin-images.tsx
+- components/admin-instagram-sync-page.tsx
 - components/admin-nav.tsx
 - components/admin-pornpics-import-page.tsx
 - components/admin-pornstar-rank-sync-card.tsx
@@ -1365,14 +1538,20 @@ Total: 306 JS/TS files scanned.
 - components/age-gate.tsx
 - components/auth-form.tsx
 - components/back-to-top.tsx
-- components/bulk-uploader.tsx
+- components/bulk-uploader.tsx *(changed)*
 - components/celebrity-card.tsx
 - components/celebrity-form.tsx
 - components/celebrity-grid.tsx
 - components/celebrity-management.tsx
 - components/celebrity-selector.tsx
 - components/celebrity-similar-nav.tsx
-- components/cloudinary-uploader.tsx
+- components/cloudinary-uploader.tsx *(changed)*
+- components/collections/collection-detail.tsx
+- components/collections/collections-explorer.tsx
+- components/collections/collections-library.tsx
+- components/collections/photo-carousel.tsx
+- components/collections/redgifs-embed.tsx
+- components/collections/save-to-collection-modal.tsx
 - components/comments-panel.tsx
 - components/contact-form.tsx
 - components/creator-card.tsx
@@ -1388,10 +1567,10 @@ Total: 306 JS/TS files scanned.
 - components/footer.tsx
 - components/gallery-card.tsx *(changed)*
 - components/grid-size-selector.tsx
-- components/image-skeleton.tsx *(changed)*
-- components/image-viewer-modal.tsx
+- components/image-skeleton.tsx
+- components/image-viewer-modal.tsx *(changed)*
 - components/legal/legal-page-shell.tsx
-- components/model-card.tsx *(changed)*
+- components/model-card.tsx
 - components/model-form.tsx
 - components/model-gallery.tsx
 - components/model-grid.tsx
@@ -1402,6 +1581,7 @@ Total: 306 JS/TS files scanned.
 - components/offline-sync-indicator.tsx
 - components/photo-engagement-bar.tsx
 - components/photo-owner-edit-button.tsx
+- components/photo-set-viewer.tsx *(changed)*
 - components/photo-share-button.tsx
 - components/pinch-zoom-image.tsx
 - components/profile-about-card.tsx
@@ -1412,26 +1592,29 @@ Total: 306 JS/TS files scanned.
 - components/seo/faq-section.tsx
 - components/seo/indexnow-admin-card.tsx
 - components/seo/json-ld.tsx
-- components/sidebar.tsx *(changed)*
+- components/sidebar.tsx
 - components/sponsor-cta.tsx
 - components/tag-combobox.tsx
+- components/thumbnail-crop-modal.tsx
 - components/ui/button.tsx
-- components/ui/cld-image.tsx *(changed)*
+- components/ui/cld-image.tsx
 - components/user-edit-image-modal.tsx
 - components/user-icon.tsx
 - components/user-management.tsx
 - components/user-rank-badge.tsx
-- components/user-upload-modal.tsx
+- components/user-upload-modal.tsx *(changed)*
 
-### ⚙️ Service (5)
+### ⚙️ Service (7)
 
 - lib/services/iafd-service.ts
+- lib/services/instagram-sync-utils.ts
+- lib/services/instagram-sync.ts
 - lib/services/pornhub-rank-sync.ts
 - lib/services/pornpics.ts
 - lib/services/search-personalization.ts
 - lib/services/search-ranking.ts
 
-### 🗄️ Database (12)
+### 🗄️ Database (13)
 
 - app/(public)/models/[slug]/loading.tsx
 - app/(public)/models/[slug]/page.tsx
@@ -1441,6 +1624,7 @@ Total: 306 JS/TS files scanned.
 - app/api/admin/models/[id]/route.ts
 - app/api/admin/models/iafd/route.ts
 - app/api/admin/models/iafd/sync-all/route.ts
+- app/api/admin/models/proxy-image/route.ts
 - app/api/admin/models/route.ts
 - app/api/admin/models/sync-ranks/route.ts
 - app/api/models/[slug]/route.ts
@@ -1448,10 +1632,10 @@ Total: 306 JS/TS files scanned.
 
 ### 🔧 Config (2)
 
-- next.config.mjs *(changed)*
+- next.config.mjs
 - postcss.config.mjs
 
-### 📄 Unknown (105)
+### 📄 Unknown (101)
 
 - .agents/skills/hallmark/agents/openai.yaml
 - .agents/skills/hallmark/scripts/capture.mjs
@@ -1468,13 +1652,18 @@ Total: 306 JS/TS files scanned.
 - .agents/skills/security-audit/validate-findings.cjs
 - .github/workflows/sync-pornhub-ranks.yml
 - app/manifest.ts
-- app/robots.ts *(changed)*
+- app/robots.ts
 - app/sitemap.ts
+- extensions/instagram-importer/background/service-worker.js
+- extensions/instagram-importer/content/ig-content.js
+- extensions/instagram-importer/content/ig-network-hook.js
+- extensions/instagram-importer/sidepanel/sidepanel.js
 - lib/actions/auth-actions.ts
+- lib/actions/collection-actions.ts
 - lib/actions/comment-actions.ts
-- lib/actions/image-actions.ts
+- lib/actions/image-actions.ts *(changed)*
 - lib/actions/model-actions.ts
-- lib/actions/profile-actions.ts
+- lib/actions/profile-actions.ts *(changed)*
 - lib/actions/taxonomy-actions.ts
 - lib/actions/user-actions.ts
 - lib/admin-guard.ts
@@ -1491,11 +1680,13 @@ Total: 306 JS/TS files scanned.
 - lib/cache/rate-limit.ts
 - lib/cache/redis.ts
 - lib/cache/store.ts
+- lib/cloudinary-batch.ts *(changed)*
 - lib/cloudinary.ts
 - lib/constants/admin-templates.ts
 - lib/data/avatar-styles.ts
-- lib/data/gallery-queries.ts
-- lib/data/public-gallery.ts
+- lib/data/collection-queries.ts
+- lib/data/gallery-queries.ts *(changed)*
+- lib/data/public-gallery.ts *(changed)*
 - lib/event-buffer.ts
 - lib/normalize.ts
 - lib/offline/actions.ts
@@ -1533,17 +1724,6 @@ Total: 306 JS/TS files scanned.
 - scripts/diagnose-mobile-scroll.ts
 - scripts/generate-favicons.mjs
 - scripts/indexnow-submit.mjs
-- scripts/inspect-h2-bottom.js *(changed)*
-- scripts/inspect-h2-full.js *(changed)*
-- scripts/inspect-h2-pos.js *(changed)*
-- scripts/inspect-model-h2.js *(changed)*
-- scripts/inspect-pornpics-css.js *(changed)*
-- scripts/inspect-pornpics-img-size.js *(changed)*
-- scripts/inspect-pornpics.js *(changed)*
-- scripts/inspect-tiles-img.js *(changed)*
-- scripts/inspect-tiles.js *(changed)*
-- scripts/list-all-model-thumbs.js *(changed)*
-- scripts/probe-angela.js *(changed)*
 - scripts/sync-iafd-data.ts
 - scripts/sync-pornhub-ranks.ts
 - scripts/test-all-scrolling.ts

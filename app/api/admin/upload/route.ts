@@ -5,27 +5,23 @@ import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
 import { invalidateAfterImageChange } from '@/lib/cache/invalidate'
 import { submitUrlsToIndexNow } from '@/lib/seo/indexnow'
+import { uploadPhotosToCloudinary, destroyCloudinaryAssets } from '@/lib/cloudinary-batch'
 
 /**
- * Admin-only single-file upload endpoint used by the Bulk Upload queue.
+ * Admin upload endpoint used by the Bulk Upload queue.
  *
- * It mirrors the exact same storage/database flow as the `uploadImage`
- * server action (Cloudinary → images → image_tags) but is exposed as a
- * route handler so the bulk uploader can track real per-file upload
- * progress with XMLHttpRequest progress events — something server
- * actions cannot provide.
- *
- * Tags are internal search metadata: they are accepted as existing tag
- * UUIDs (created/reused up-front through the shared `createTag` server
- * action) and are never returned to the public site.
+ * Supports both single-image uploads (`file`) and multi-photo carousel uploads (`files`),
+ * uploading concurrently to Cloudinary and storing extra slides in `images.extra_images`.
  */
 
 const MAX_FILE_SIZE_MB = 15
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
+const MAX_CAROUSEL_PHOTOS = 20
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
   'image/png',
   'image/webp',
+  'image/gif',
   'image/avif',
 ])
 
@@ -38,7 +34,17 @@ export async function POST(request: Request) {
     }
 
     const formData = await request.formData()
-    const file = formData.get('file') as File | null
+    const rawFiles = formData
+      .getAll('files')
+      .filter((entry): entry is File => entry instanceof File && entry.size > 0)
+    const singleFile = formData.get('file')
+    const files =
+      rawFiles.length > 0
+        ? rawFiles
+        : singleFile instanceof File && singleFile.size > 0
+          ? [singleFile]
+          : []
+
     const title = ((formData.get('title') as string | null) ?? '').trim()
     const altText = ((formData.get('altText') as string | null) ?? '').trim()
     const description = ((formData.get('description') as string | null) ?? '').trim()
@@ -51,60 +57,85 @@ export async function POST(request: Request) {
     const tagIds = Array.from(new Set(formData.getAll('tags').map(String).filter(Boolean)))
 
     // Server-side validation (the client validates first, but never trust it)
-    if (!file || typeof file === 'string') {
+    if (files.length === 0) {
       return NextResponse.json({ error: 'File is required' }, { status: 400 })
     }
-    if (!ALLOWED_MIME_TYPES.has(file.type)) {
-      return NextResponse.json({ error: `Unsupported file type: ${file.type || 'unknown'}` }, { status: 400 })
+    if (files.length > MAX_CAROUSEL_PHOTOS) {
+      return NextResponse.json({ error: `Maximum ${MAX_CAROUSEL_PHOTOS} photos allowed per post` }, { status: 400 })
     }
-    if (file.size > MAX_FILE_SIZE_BYTES) {
-      return NextResponse.json({ error: `File is too large (max ${MAX_FILE_SIZE_MB} MB)` }, { status: 400 })
+    for (const f of files) {
+      if (!ALLOWED_MIME_TYPES.has(f.type)) {
+        return NextResponse.json({ error: `Unsupported file type: ${f.type || 'unknown'}` }, { status: 400 })
+      }
+      if (f.size > MAX_FILE_SIZE_BYTES) {
+        return NextResponse.json({ error: `File "${f.name}" is too large (max ${MAX_FILE_SIZE_MB} MB)` }, { status: 400 })
+      }
     }
 
-    // Upload to Cloudinary (same storage system as the single-image uploader)
-    const arrayBuffer = await file.arrayBuffer()
-    const buffer = Buffer.from(arrayBuffer)
-    const fileUri = `data:${file.type};base64,${buffer.toString('base64')}`
     const uploadFolder = process.env.CLOUDINARY_UPLOAD_FOLDER || 'Home/Girls'
-
     const supabaseAdmin = await createAdminClient()
 
-    let uploadResult
+    let uploadedPhotos
     try {
-      uploadResult = await cloudinary.uploader.upload(fileUri, {
-        folder: uploadFolder,
-      })
+      uploadedPhotos = await uploadPhotosToCloudinary(files, uploadFolder, 3)
     } catch (error: any) {
       console.error('Bulk upload storage error:', error)
       return NextResponse.json({ error: `Storage error: ${error?.message || 'failed to upload file'}` }, { status: 502 })
     }
 
-    // Insert the image record
-    const { data: image, error: imageError } = await supabaseAdmin
+    const uploadedPublicIds = uploadedPhotos.map((p) => p.public_id)
+    const primary = uploadedPhotos[0]
+    const extraImages = uploadedPhotos.slice(1).map((p) => ({
+      url: p.secure_url,
+      public_id: p.public_id,
+      width: p.width,
+      height: p.height,
+    }))
+
+    const basePayload = {
+      title,
+      alt_text: altText || null,
+      description: description || null,
+      image_url: primary.secure_url,
+      cloudinary_public_id: primary.public_id,
+      width: primary.width,
+      height: primary.height,
+      category_id: categoryId || null,
+      model_id: modelId || null,
+      celebrity_id: celebrityId || null,
+      content_creator_id: creatorId || null,
+      creator_id: user!.id,
+      is_published: isPublished,
+    }
+
+    // Insert the image record (gracefully handle unmigrated extra_images column)
+    let { data: image, error: imageError } = await supabaseAdmin
       .from('images')
       .insert({
-        title,
-        alt_text: altText || null,
-        description: description || null,
-        image_url: uploadResult.secure_url,
-        cloudinary_public_id: uploadResult.public_id,
-        width: uploadResult.width,
-        height: uploadResult.height,
-        category_id: categoryId || null,
-        model_id: modelId || null,
-        celebrity_id: celebrityId || null,
-        content_creator_id: creatorId || null,
-        creator_id: user!.id,
-        is_published: isPublished,
+        ...basePayload,
+        ...(extraImages.length > 0 ? { extra_images: extraImages } : {}),
       })
       .select()
       .single()
 
-    if (imageError) {
+    if (imageError && imageError.message?.includes('extra_images')) {
+      const retry = await supabaseAdmin
+        .from('images')
+        .insert(basePayload)
+        .select()
+        .single()
+      image = retry.data
+      imageError = retry.error
+      if (!imageError && extraImages.length > 0) {
+        await destroyCloudinaryAssets(extraImages.map((item) => item.public_id))
+      }
+    }
+
+    if (imageError || !image) {
       // Cleanup Cloudinary if the DB insert fails
-      await cloudinary.uploader.destroy(uploadResult.public_id)
+      await destroyCloudinaryAssets(uploadedPublicIds)
       console.error('Bulk upload database error:', imageError)
-      return NextResponse.json({ error: `Database error: ${imageError.message}` }, { status: 500 })
+      return NextResponse.json({ error: `Database error: ${imageError?.message || 'Insert failed'}` }, { status: 500 })
     }
 
     // Create image_tags relationships (primary key (image_id, tag_id) makes
@@ -120,7 +151,7 @@ export async function POST(request: Request) {
         console.error('Bulk upload tag association error:', tagsError)
         // Cleanup to maintain consistency
         await supabaseAdmin.from('images').delete().eq('id', image.id)
-        await cloudinary.uploader.destroy(uploadResult.public_id)
+        await destroyCloudinaryAssets(uploadedPublicIds)
         return NextResponse.json({ error: `Failed to associate tags: ${tagsError.message}` }, { status: 500 })
       }
     }

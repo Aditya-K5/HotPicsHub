@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-10-31T08:37:35.936Z",
+  "generatedAt": "2026-12-03T07:45:38.169Z",
   "rules": [
     {
       "id": "CONST-API-82D879",
@@ -93,6 +93,78 @@
       "manual": false
     },
     {
+      "id": "CONST-API-B38B96",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/instagram/bootstrap public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/instagram/bootstrap."
+      ],
+      "derivedFrom": [
+        "app/api/admin/instagram/bootstrap/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-B22EE8",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/instagram/categories public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/instagram/categories."
+      ],
+      "derivedFrom": [
+        "app/api/admin/instagram/categories/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-6AFCA1",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/instagram/import-photo public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/instagram/import-photo."
+      ],
+      "derivedFrom": [
+        "app/api/admin/instagram/import-photo/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-28A1E5",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/instagram/sync-entity public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/instagram/sync-entity."
+      ],
+      "derivedFrom": [
+        "app/api/admin/instagram/sync-entity/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
       "id": "CONST-API-34FA4A",
       "category": "API",
       "severity": "HIGH",
@@ -142,6 +214,24 @@
       ],
       "derivedFrom": [
         "app/api/admin/models/iafd/sync-all/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-B7D942",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/models/proxy-image public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/models/proxy-image."
+      ],
+      "derivedFrom": [
+        "app/api/admin/models/proxy-image/route.ts"
       ],
       "relationships": [],
       "manual": false
@@ -286,6 +376,24 @@
       ],
       "derivedFrom": [
         "app/api/auth/register/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-49E9D3",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/collections/upload public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/collections/upload."
+      ],
+      "derivedFrom": [
+        "app/api/collections/upload/route.ts"
       ],
       "relationships": [],
       "manual": false
@@ -615,6 +723,42 @@
       "manual": false
     },
     {
+      "id": "CONST-SCHEMA-BE7A28",
+      "category": "Schema",
+      "severity": "IMMUTABLE",
+      "confidence": 0.95,
+      "source": "sql",
+      "description": "public(collection_id, user_id) primary key must not change type or be removed.",
+      "reason": "SQL PRIMARY KEY. Changing it requires full table migration and breaks all foreign keys.",
+      "whatBreaks": "All tables with FOREIGN KEY referencing public(collection_id, user_id) break.",
+      "examples": [
+        "Do not ALTER or DROP the primary key of table public."
+      ],
+      "derivedFrom": [
+        "scripts/migrations/collections-community-migration.sql"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-SCHEMA-B2B9B6",
+      "category": "Schema",
+      "severity": "IMMUTABLE",
+      "confidence": 0.95,
+      "source": "sql",
+      "description": "public(follower_id, following_id) primary key must not change type or be removed.",
+      "reason": "SQL PRIMARY KEY. Changing it requires full table migration and breaks all foreign keys.",
+      "whatBreaks": "All tables with FOREIGN KEY referencing public(follower_id, following_id) break.",
+      "examples": [
+        "Do not ALTER or DROP the primary key of table public."
+      ],
+      "derivedFrom": [
+        "scripts/migrations/collections-community-migration.sql"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
       "id": "CONST-SCHEMA-CDF268",
       "category": "Schema",
       "severity": "HIGH",
@@ -720,25 +864,28 @@
       "id": "CONST-ARCH-5A618E",
       "category": "Architecture",
       "severity": "HIGH",
-      "confidence": 0.72,
+      "confidence": 0.88,
       "source": "heuristic",
       "description": "UI components cannot import server-only modules.",
       "reason": "Server-only modules may contain secrets or Node.js-only APIs that crash in the browser.",
       "whatBreaks": "Build errors in browser environments. Potential secret exposure.",
       "examples": [
-        "Respect the layer boundary described."
+        "components/admin-instagram-sync-page.tsx → lib/services/instagram-sync.ts"
       ],
-      "derivedFrom": [],
+      "derivedFrom": [
+        "components/admin-instagram-sync-page.tsx",
+        "lib/services/instagram-sync.ts"
+      ],
       "relationships": [],
       "manual": false
     },
     {
-      "id": "CONST-ARCH-84091E",
+      "id": "CONST-ARCH-8CD455",
       "category": "Architecture",
       "severity": "HIGH",
       "confidence": 0.8,
       "source": "heuristic",
-      "description": "High-impact clusters (Other, Components (client), (Public) (image-skeleton)) must not gain new circular dependencies.",
+      "description": "High-impact clusters (Other, 2257 (legal-page-shell), (Public) (image-skeleton)) must not gain new circular dependencies.",
       "reason": "High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.",
       "whatBreaks": "Module resolution fails. Build tools (webpack, esbuild) may hang or produce incorrect output.",
       "examples": [
@@ -797,9 +944,10 @@
       "reason": "These middleware prevent common web security vulnerabilities (XSS, CSRF, clickjacking).",
       "whatBreaks": "Applications become vulnerable to XSS, clickjacking, and CSRF attacks.",
       "examples": [
-        "Found in: lib/auth-security.ts"
+        "Found in: extensions/instagram-importer/content/ig-content.js, lib/auth-security.ts"
       ],
       "derivedFrom": [
+        "extensions/instagram-importer/content/ig-content.js",
         "lib/auth-security.ts"
       ],
       "relationships": [],

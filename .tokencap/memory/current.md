@@ -1,24 +1,24 @@
 # TokenCap Memory
 
-Generated: October 31, 2026 at 02:07 PM
+Generated: December 3, 2026 at 01:15 PM
 
 **Branch:** `main`
 
 ## Current Task
 
-Working on `main` with 47 uncommitted files:
-- app/(public)/celebrities/page.tsx
-- app/(public)/creators/page.tsx
-- app/(public)/page.tsx
-- app/layout.tsx
-- app/robots.ts
+Working on `main` with 20 uncommitted files:
+- app/(public)/photo/[id]/page.tsx
+- app/api/admin/upload/route.ts
+- app/api/images/route.ts
+- app/api/upload/route.ts
+- components/bulk-uploader.tsx
+- components/cloudinary-uploader.tsx
 - components/explore-app.tsx
 - components/gallery-card.tsx
-- components/image-skeleton.tsx
-- components/model-card.tsx
-- components/sidebar.tsx
-- components/ui/cld-image.tsx
-- next.config.mjs
+- components/image-viewer-modal.tsx
+- components/user-upload-modal.tsx
+- lib/actions/image-actions.ts
+- lib/actions/profile-actions.ts
 
 ## Developer Intent
 
@@ -27,17 +27,16 @@ Not inferred from local repository evidence.
 ## Known Issues
 
 - .agents/skills/security-audit/ATTACK-CLASSES.md:114:- Are there any TODO/FIXME/HACK/XXX comments that reference security? (`TODO: add auth`, `FIXME: validate input`, `HACK: skip permission check`)
-- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:21:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:21:-...
-- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:22:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:22:-...
-- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:23:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:23:-...
-- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:24:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:24:-...
-- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:25:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:25:-...
-- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:26:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:26:-...
-- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:32:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:27:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:27:-...
-- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:33:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:28:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:28:-...
-- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:34:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:29:- .tokencap/memory/current.md:37:- .tokencap/memory/current.md:29:-...
-- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:35:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:30:- .tokencap/memory/current.md:38:- .tokencap/memory/current.md:30:-...
-- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:36:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:31:- .tokencap/memory/current.md:39:- .tokencap/memory/current.md:31:-...
+- .tokencap/memory/current.md:29:- .agents/skills/security-audit/ATTACK-CLASSES.md:114:- Are there any TODO/FIXME/HACK/XXX comments that reference security? (`TODO: add auth`, `FIXME: validate input`...
+- .tokencap/memory/dev-notes.md:27:- .agents/skills/security-audit/ATTACK-CLASSES.md:114:- Are there any TODO/FIXME/HACK/XXX comments that reference security? (`TODO: add auth`, `FIXME: validate inpu...
+- .tokencap/memory/dev-notes.md:28:- .tokencap/memory/current.md:29:- .agents/skills/security-audit/ATTACK-CLASSES.md:114:- Are there any TODO/FIXME/HACK/XXX comments that reference security? (`TODO:...
+- .tokencap/memory/dev-notes.md:29:- .tokencap/memory/dev-notes.md:27:- .agents/skills/security-audit/ATTACK-CLASSES.md:114:- Are there any TODO/FIXME/HACK/XXX comments that reference security? (`TOD...
+- .tokencap/memory/dev-notes.md:30:- .tokencap/snapshot.md:47:| TODO notes | 0 |
+- .tokencap/memory/dev-notes.md:31:- .tokencap/snapshot.md:577:## TODO / FIXME / HACK Notes
+- .tokencap/memory/dev-notes.md:32:- .tokencap/snapshot.md:579:No TODO/FIXME/HACK notes found in selected files.
+- .tokencap/snapshot.md:47:| TODO notes | 0 |
+- .tokencap/snapshot.md:498:## TODO / FIXME / HACK Notes
+- .tokencap/snapshot.md:500:No TODO/FIXME/HACK notes found in selected files.
 
 ## Constraints
 
@@ -49,53 +48,26 @@ Not inferred from local repository evidence.
 
 ## Recent Changed Files
 
-- app/(public)/celebrities/page.tsx
-- app/(public)/creators/page.tsx
-- app/(public)/page.tsx
-- app/layout.tsx
-- app/robots.ts
+- app/(public)/photo/[id]/page.tsx
+- app/api/admin/upload/route.ts
+- app/api/images/route.ts
+- app/api/upload/route.ts
+- components/bulk-uploader.tsx
+- components/cloudinary-uploader.tsx
 - components/explore-app.tsx
 - components/gallery-card.tsx
-- components/image-skeleton.tsx
-- components/model-card.tsx
-- components/sidebar.tsx
-- components/ui/cld-image.tsx
-- next.config.mjs
-- test/auth-flow.test.ts
+- components/image-viewer-modal.tsx
+- components/user-upload-modal.tsx
+- lib/actions/image-actions.ts
+- lib/actions/profile-actions.ts
+- lib/data/gallery-queries.ts
+- lib/data/public-gallery.ts
 - tsconfig.tsbuildinfo
-- hotpicshub.online-audit/ACTION-PLAN.md
-- hotpicshub.online-audit/FULL-AUDIT-REPORT.md
-- hotpicshub.online-audit/Google-SEO-Report-hotpicshub.online-full.html
-- hotpicshub.online-audit/audit-data.json
-- hotpicshub.online-audit/findings/content.md
-- hotpicshub.online-audit/findings/geo.md
-- hotpicshub.online-audit/findings/performance.md
-- hotpicshub.online-audit/findings/schema.md
-- hotpicshub.online-audit/findings/technical.md
-- hotpicshub.online-audit/html-analysis-updated.json
-- hotpicshub.online-audit/html-analysis.json
-- hotpicshub.online-audit/json-ld.json
-- hotpicshub.online-audit/pagespeed-mobile.json
-- hotpicshub.online-audit/render-meta.json
-- hotpicshub.online-audit/rendered-homepage.html
-- hotpicshub.online-audit/screenshots/www_hotpicshub_online_desktop.png
-- hotpicshub.online-audit/screenshots/www_hotpicshub_online_laptop.png
-- hotpicshub.online-audit/screenshots/www_hotpicshub_online_mobile.png
-- hotpicshub.online-audit/screenshots/www_hotpicshub_online_tablet.png
-- hotpicshub.online-audit/visual-analysis.json
-- public/llms-full.txt
-- public/llms.txt
-- scripts/inspect-h2-bottom.js
-- scripts/inspect-h2-full.js
-- scripts/inspect-h2-pos.js
-- scripts/inspect-model-h2.js
-- scripts/inspect-pornpics-css.js
-- scripts/inspect-pornpics-img-size.js
-- scripts/inspect-pornpics.js
-- scripts/inspect-tiles-img.js
-- scripts/inspect-tiles.js
-- scripts/list-all-model-thumbs.js
-- scripts/probe-angela.js
+- components/photo-set-viewer.tsx
+- lib/cloudinary-batch.ts
+- lib/utils/gallery-photos.ts
+- lib/utils/image-optimize.ts
+- scripts/migrations/images-carousel-migration.sql
 
 ## Next Steps
 

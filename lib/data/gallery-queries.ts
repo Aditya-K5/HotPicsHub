@@ -7,6 +7,7 @@ import {
 import type { RecommendationProfile } from '@/lib/recommendation/types'
 import { createPublicClient } from '@/lib/supabase/public'
 import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js'
+import { normalizeExtraImages, type ExtraImageItem } from '@/lib/utils/gallery-photos'
 
 let adminClientInstance: SupabaseClient | null = null
 
@@ -82,6 +83,7 @@ export interface PublicImageRow {
   description: string | null
   image_url: string
   cloudinary_public_id: string | null
+  extra_images?: ExtraImageItem[] | null
   width: number | null
   height: number | null
   category_id: string | null
@@ -116,6 +118,7 @@ export interface FormattedPublicImage {
   description: string | null
   image_url: string
   cloudinary_public_id: string | null
+  extra_images?: ExtraImageItem[] | null
   width: number | null
   height: number | null
   category: string
@@ -161,6 +164,7 @@ export interface ModelPageImage {
   description: string | null
   image_url: string
   cloudinary_public_id: string | null
+  extra_images?: ExtraImageItem[] | null
   width: number | null
   height: number | null
   category: string
@@ -271,6 +275,7 @@ export const PUBLIC_IMAGE_LIST_SELECT = `
   description,
   image_url,
   cloudinary_public_id,
+  extra_images,
   width,
   height,
   category_id,
@@ -321,6 +326,7 @@ export const SEARCH_IMAGE_SELECT = `
   description,
   image_url,
   cloudinary_public_id,
+  extra_images,
   width,
   height,
   category_id,
@@ -362,6 +368,7 @@ export function formatPublicImage(row: PublicImageRow): FormattedPublicImage {
     description: row.description,
     image_url: row.image_url,
     cloudinary_public_id: row.cloudinary_public_id,
+    extra_images: normalizeExtraImages((row as any).extra_images),
     width: row.width,
     height: row.height,
     category: category?.name ?? 'Uncategorized',
@@ -528,7 +535,11 @@ export async function fetchPublishedImages(
   if (options.creatorId) query = query.eq('content_creator_id', options.creatorId)
 
   let { data, error } = await query
-  if (error && error.message && error.message.includes('dislikes_count')) {
+  if (
+    error &&
+    error.message &&
+    (error.message.includes('dislikes_count') || error.message.includes('extra_images'))
+  ) {
     // Graceful fallback for environments before migration
     let fallbackQuery = supabase
       .from('images')
@@ -997,6 +1008,7 @@ export interface ImageDetailData {
   description: string | null
   image_url: string
   cloudinary_public_id: string | null
+  extra_images?: ExtraImageItem[] | null
   width: number | null
   height: number | null
   created_at: string
@@ -1026,6 +1038,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
       description,
       image_url,
       cloudinary_public_id,
+      extra_images,
       width,
       height,
       created_at,
@@ -1043,7 +1056,11 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
     .eq('is_published', true)
     .single()
 
-  if (error && error.message && error.message.includes('dislikes_count')) {
+  if (
+    error &&
+    error.message &&
+    (error.message.includes('dislikes_count') || error.message.includes('extra_images'))
+  ) {
     const fallbackRes = await supabase
       .from('images')
       .select(`
@@ -1150,6 +1167,7 @@ export async function fetchImageDetail(id: string): Promise<ImageDetailData | nu
     description: data.description,
     image_url: data.image_url,
     cloudinary_public_id: data.cloudinary_public_id,
+    extra_images: normalizeExtraImages((data as any).extra_images),
     width: data.width,
     height: data.height,
     created_at: data.created_at,
@@ -1193,7 +1211,20 @@ export async function fetchBrowseImages(options: BrowseImagesOptions): Promise<P
 
   if (categorySlug) query = query.eq('category.slug', categorySlug)
 
-  const { data, error, count } = await query.range(from, to)
+  let { data, error, count } = await query.range(from, to)
+  let rowsData = data as PublicImageRow[] | null
+  if (error && error.message?.includes('extra_images')) {
+    let legacyQuery = supabase
+      .from('images')
+      .select(PUBLIC_IMAGE_LIST_SELECT_LEGACY, { count: 'exact' })
+      .eq('is_published', true)
+      .order('created_at', { ascending: false })
+    if (categorySlug) legacyQuery = legacyQuery.eq('category.slug', categorySlug)
+    const legacy = await legacyQuery.range(from, to)
+    rowsData = legacy.data as PublicImageRow[] | null
+    error = legacy.error
+    count = legacy.count
+  }
   if (error) {
     if (error.code === 'PGRST103' || (error.message && error.message.includes('Requested range not satisfiable'))) {
       return {
@@ -1210,7 +1241,7 @@ export async function fetchBrowseImages(options: BrowseImagesOptions): Promise<P
   }
 
   const total = count ?? 0
-  const rows = (data ?? []) as PublicImageRow[]
+  const rows = (rowsData ?? []) as PublicImageRow[]
   await enrichImagesWithCommunityData(rows)
   return {
     images: rows.map(formatPublicImage),
@@ -1233,10 +1264,19 @@ export async function fetchModelImagesPage(
   const from = (page - 1) * limit
   const to = from + limit - 1
 
-  const { data, error, count } = await supabase
-    .from('images')
-    .select(
+  const MODEL_IMAGES_SELECT = `
+      id,
+      title,
+      description,
+      image_url,
+      cloudinary_public_id,
+      extra_images,
+      width,
+      height,
+      favorites_count,
+      category:categories(id, name, slug)
       `
+  const MODEL_IMAGES_SELECT_LEGACY = `
       id,
       title,
       description,
@@ -1246,13 +1286,32 @@ export async function fetchModelImagesPage(
       height,
       favorites_count,
       category:categories(id, name, slug)
-      `,
-      { count: 'exact' }
-    )
+      `
+
+  const firstRes = await supabase
+    .from('images')
+    .select(MODEL_IMAGES_SELECT, { count: 'exact' })
     .eq('model_id', modelId)
     .eq('is_published', true)
     .order('created_at', { ascending: false })
     .range(from, to)
+
+  let rowsData = firstRes.data as PublicImageRow[] | null
+  let error = firstRes.error
+  let count = firstRes.count
+
+  if (error && error.message?.includes('extra_images')) {
+    const legacyRes = await supabase
+      .from('images')
+      .select(MODEL_IMAGES_SELECT_LEGACY, { count: 'exact' })
+      .eq('model_id', modelId)
+      .eq('is_published', true)
+      .order('created_at', { ascending: false })
+      .range(from, to)
+    rowsData = legacyRes.data as PublicImageRow[] | null
+    error = legacyRes.error
+    count = legacyRes.count
+  }
 
   if (error) {
     if (error.code === 'PGRST103' || (error.message && error.message.includes('Requested range not satisfiable'))) {
@@ -1269,7 +1328,7 @@ export async function fetchModelImagesPage(
     throw new Error(`Failed to load model images: ${error.message}`)
   }
 
-  const images = ((data ?? []) as PublicImageRow[]).map<ModelPageImage>((row) => {
+  const images = (rowsData ?? []).map<ModelPageImage>((row) => {
     const category = joinedOne(row.category)
     return {
       id: row.id,
@@ -1277,6 +1336,7 @@ export async function fetchModelImagesPage(
       description: row.description,
       image_url: row.image_url,
       cloudinary_public_id: row.cloudinary_public_id,
+      extra_images: normalizeExtraImages((row as any).extra_images),
       width: row.width,
       height: row.height,
       category: category?.name ?? 'Uncategorized',

@@ -29,12 +29,14 @@ import { shuffleArray, distributeIntoColumns, distributeIntoColumnsIncremental, 
 import { useColumnCount, useGalleryGridSize } from '@/lib/hooks/use-column-count'
 import { GridSizeSelector } from '@/components/grid-size-selector'
 import { useSearchSuggestions } from '@/lib/queries'
+import type { ExtraImageItem } from '@/lib/utils/gallery-photos'
 
 export type GalleryImage = {
   id: string
   title: string
   category: string
   src: string
+  extra_images?: ExtraImageItem[]
   ratio: string
   alt_text?: string
   description?: string

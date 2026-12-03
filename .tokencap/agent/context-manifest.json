@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-31T08:37:38.782Z",
+  "generatedAt": "2026-12-03T07:45:40.942Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -8,41 +8,43 @@
     "architectureStyle": "Component Layer -> Service Layer"
   },
   "clusters": [
-    "components-client",
+    "2257-legal-page-shell",
     "public-image-skeleton",
-    "components-public-gallery",
+    "components-explore-app",
+    "test-public-gallery",
     "frontend",
-    "components-auth-admin",
-    "lib-server",
+    "collections-auth-admin",
+    "services-server",
     "components-button",
-    "test-keys",
     "api",
+    "test-reputation",
     "queries-normalize",
-    "other",
     "security-audit-validate-coverage-ledger",
     "components-back-to-top",
-    "config",
-    "database",
+    "background-sync-helpers",
+    "other",
     "services",
     "testing",
     "utilities",
-    "recommendation-guest-profile"
+    "recommendation-guest-profile",
+    "config",
+    "database"
   ],
   "criticalFiles": [
     "lib/supabase/server.ts",
     "lib/data/public-gallery.ts",
     "components/explore-app.tsx",
-    "components/ui/cld-image.tsx",
-    "lib/auth-admin.ts",
-    "components/ui/button.tsx",
-    "components/seo/breadcrumbs.tsx",
     "lib/admin-guard.ts",
-    "components/image-skeleton.tsx",
-    "lib/cloudinary.ts"
+    "lib/auth-admin.ts",
+    "components/seo/breadcrumbs.tsx",
+    "components/ui/cld-image.tsx",
+    "components/ui/button.tsx",
+    "lib/cloudinary.ts",
+    "components/image-skeleton.tsx"
   ],
   "riskAreas": [
     {
-      "cluster": "components-client",
+      "cluster": "2257-legal-page-shell",
       "level": "HIGH"
     },
     {
@@ -50,7 +52,11 @@
       "level": "HIGH"
     },
     {
-      "cluster": "components-public-gallery",
+      "cluster": "components-explore-app",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "test-public-gallery",
       "level": "HIGH"
     },
     {
@@ -58,33 +64,33 @@
       "level": "HIGH"
     },
     {
-      "cluster": "components-auth-admin",
+      "cluster": "collections-auth-admin",
       "level": "HIGH"
     },
     {
-      "cluster": "lib-server",
+      "cluster": "services-server",
       "level": "HIGH"
     },
     {
       "cluster": "components-button",
       "level": "HIGH"
-    },
-    {
-      "cluster": "test-keys",
-      "level": "HIGH"
     }
   ],
   "reviewGroups": [
     {
-      "name": "Components (client) Review Group",
-      "fileCount": 14
+      "name": "2257 (legal-page-shell) Review Group",
+      "fileCount": 9
     },
     {
       "name": "(Public) (image-skeleton) Review Group",
       "fileCount": 13
     },
     {
-      "name": "Components (public-gallery) Review Group",
+      "name": "Components (explore-app) Review Group",
+      "fileCount": 14
+    },
+    {
+      "name": "Test (public-gallery) Review Group",
       "fileCount": 14
     },
     {
@@ -92,35 +98,27 @@
       "fileCount": 4
     },
     {
-      "name": "Components (auth-admin) Review Group",
+      "name": "Collections (auth-admin) Review Group",
       "fileCount": 14
     },
     {
-      "name": "Lib (server) Review Group",
+      "name": "Services (server) Review Group",
       "fileCount": 14
     },
     {
       "name": "Components (button) Review Group",
       "fileCount": 14
-    },
-    {
-      "name": "Test (keys) Review Group",
-      "fileCount": 14
     }
   ],
   "allowedContext": {
-    "components-client": [
+    "2257-legal-page-shell": [
       "app/(public)/2257/page*",
+      "components/legal/legal-page-shell*",
       "app/(public)/contact/page*",
-      "components/**",
+      "components/contact-form*",
       "app/(public)/dmca/page*",
-      "app/(public)/photo/[id]/page*",
       "app/(public)/privacy/page*",
-      "app/(public)/terms/page*",
-      "lib/actions/comment-actions*",
-      "lib/supabase/client*",
-      "lib/hooks/use-image-reactions*",
-      "test/**"
+      "app/(public)/terms/page*"
     ],
     "public-image-skeleton": [
       "app/(public)/categories/[slug]/loading*",
@@ -138,7 +136,7 @@
       "app/(public)/tags/[slug]/loading*",
       "app/(public)/tags/loading*"
     ],
-    "components-public-gallery": [
+    "components-explore-app": [
       "app/(public)/categories/[slug]/page*",
       "components/**",
       "app/(public)/categories/page*",
@@ -149,13 +147,32 @@
       "app/(public)/models/[slug]/page*",
       "app/(public)/page*",
       "lib/**",
+      "app/(public)/photo/[id]/page*",
       "app/(public)/pornstar/page*",
       "app/(public)/tags/[slug]/page*",
       "app/(public)/tags/page*",
       "app/(public)/upload/page*",
+      "test/**"
+    ],
+    "test-public-gallery": [
+      "lib/data/**",
+      "lib/cache/**",
+      "app/api/contact/route*",
+      "app/api/feedback/route*",
+      "app/api/health/route*",
+      "lib/supabase/public*",
+      "app/api/images/related/route*",
+      "lib/recommendation/**",
+      "app/api/images/route*",
+      "lib/services/**",
+      "app/api/models/[slug]/route*",
+      "app/api/models/route*",
+      "app/api/recommendations/route*",
+      "app/api/search/suggestions/route*",
       "app/feed.xml/route*",
       "app/sitemap-images.xml/route*",
       "app/sitemap*",
+      "lib/event-buffer*",
       "test/**"
     ],
     "frontend": [
@@ -164,12 +181,15 @@
       "app/(public)/models/page*",
       "app/admin/accounts/page*"
     ],
-    "components-auth-admin": [
-      "app/(public)/favorites/page*",
+    "collections-auth-admin": [
+      "app/(public)/collections/[slug]/page*",
       "lib/**",
-      "app/(public)/leaderboard/page*",
-      "components/**",
+      "app/(public)/collections/page*",
+      "app/(public)/community/[slug]/page*",
+      "app/(public)/community/page*",
+      "app/(public)/favorites/page*",
       "app/(public)/login/page*",
+      "components/**",
       "app/(public)/profile/page*",
       "app/(public)/register/page*",
       "app/(public)/user/[id]/page*",
@@ -180,20 +200,30 @@
       "app/admin/users/page*",
       "app/auth/callback/route*",
       "proxy*",
-      "test/**"
+      "test/auth-flow.test*"
     ],
-    "lib-server": [
-      "app/admin/tags/page*",
-      "app/admin/upload/page*",
-      "app/api/admin/celebrities/[id]/route*",
+    "services-server": [
+      "app/admin/bulk-upload/page*",
+      "app/admin/categories/page*",
+      "app/admin/images/page*",
+      "app/admin/instagram/page*",
       "lib/**",
+      "components/admin-instagram-sync-page*",
+      "app/admin/pornpics/page*",
+      "app/admin/tags/page*",
+      "app/api/admin/celebrities/[id]/route*",
       "app/api/admin/celebrities/route*",
       "app/api/admin/creators/[id]/route*",
       "app/api/admin/creators/route*",
       "app/api/admin/indexnow/route*",
+      "app/api/admin/instagram/bootstrap/route*",
+      "app/api/admin/instagram/categories/route*",
+      "app/api/admin/instagram/import-photo/route*",
+      "app/api/admin/instagram/sync-entity/route*",
       "app/api/admin/models/[id]/route*",
       "app/api/admin/models/iafd/route*",
       "app/api/admin/models/iafd/sync-all/route*",
+      "app/api/admin/models/proxy-image/route*",
       "app/api/admin/models/route*",
       "app/api/admin/models/sync-ranks/route*",
       "app/api/admin/pornpics/import-channel/route*",
@@ -202,6 +232,7 @@
       "app/api/auth/login/route*",
       "app/api/auth/logout/route*",
       "app/api/auth/register/route*",
+      "app/api/collections/upload/route*",
       "app/api/cron/sync-pornhub-ranks/route*",
       "app/api/pornpics/gallery/route*",
       "app/api/pornpics/pornstar/route*",
@@ -215,43 +246,23 @@
       "components/**",
       "app/admin/**",
       "lib/constants/admin-templates*",
-      "lib/offline/**"
-    ],
-    "test-keys": [
-      "lib/cache/**",
-      "app/api/contact/route*",
-      "app/api/feedback/route*",
-      "app/api/images/related/route*",
-      "lib/recommendation/**",
-      "app/api/images/route*",
-      "lib/services/search-personalization*",
-      "app/api/models/[slug]/route*",
-      "app/api/models/route*",
-      "app/api/recommendations/route*",
-      "app/api/search/suggestions/route*",
-      "lib/event-buffer*",
-      "test/**"
+      "lib/offline/**",
+      "lib/utils/image-optimize*"
     ],
     "api": [
       "app/api/events/route*",
       "app/api/pornpics/image-proxy/route*",
       "app/api/pornpics/route*"
     ],
-    "queries-normalize": [
-      "app/api/health/route*",
-      "lib/supabase/public*",
-      "lib/queries/**",
-      "lib/data/gallery-queries*",
-      "lib/normalize*",
-      "lib/services/search-ranking*",
+    "test-reputation": [
+      "lib/actions/comment-actions*",
+      "lib/reputation*",
       "test/**"
     ],
-    "other": [
-      ".agents/skills/hallmark/agents/openai*",
-      ".agents/skills/hallmark/scripts/**",
-      ".github/workflows/sync-pornhub-ranks*",
-      "app/**",
-      "scripts/**"
+    "queries-normalize": [
+      "lib/queries/**",
+      "lib/normalize*",
+      "test/react-query.test*"
     ],
     "security-audit-validate-coverage-ledger": [
       ".agents/skills/security-audit/**"
@@ -260,12 +271,18 @@
       "app/layout*",
       "components/**"
     ],
-    "config": [
-      "next-env.d*",
-      "next.config*",
-      "postcss.config*"
+    "background-sync-helpers": [
+      "extensions/instagram-importer/background/service-worker*",
+      "extensions/instagram-importer/shared/sync-helpers*",
+      "extensions/instagram-importer/sidepanel/sidepanel*",
+      "test/instagram-sync.test*"
     ],
-    "database": [
+    "other": [
+      ".agents/skills/hallmark/agents/openai*",
+      ".agents/skills/hallmark/scripts/**",
+      ".github/workflows/sync-pornhub-ranks*",
+      "app/**",
+      "extensions/instagram-importer/content/**",
       "scripts/**"
     ],
     "services": [
@@ -283,10 +300,18 @@
     "recommendation-guest-profile": [
       "lib/recommendation/guest-profile*",
       "test/guest-viewer-modal.test*"
+    ],
+    "config": [
+      "next-env.d*",
+      "next.config*",
+      "postcss.config*"
+    ],
+    "database": [
+      "scripts/test-tools/recommendation-sql-test*"
     ]
   },
   "recommendedReads": {
-    "components-client": [
+    "2257-legal-page-shell": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
@@ -298,7 +323,13 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "components-public-gallery": [
+    "components-explore-app": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
+    "test-public-gallery": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
@@ -310,13 +341,13 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "components-auth-admin": [
+    "collections-auth-admin": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
       "review-rules.md"
     ],
-    "lib-server": [
+    "services-server": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
@@ -328,13 +359,13 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "test-keys": [
+    "api": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
       "review-rules.md"
     ],
-    "api": [
+    "test-reputation": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
@@ -354,19 +385,7 @@
       "architecture.md",
       "rules.md"
     ],
-    "unclassified-app": [
-      "architecture.md",
-      "rules.md"
-    ],
-    "config": [
-      "architecture.md",
-      "rules.md"
-    ],
-    "unclassified-scripts": [
-      "architecture.md",
-      "rules.md"
-    ],
-    "database": [
+    "background-sync-helpers": [
       "architecture.md",
       "rules.md"
     ]

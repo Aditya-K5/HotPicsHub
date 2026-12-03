@@ -30,7 +30,7 @@
 
 > **What breaks:** Applications become vulnerable to XSS, clickjacking, and CSRF attacks.
 
-*Files:* `lib/auth-security.ts`
+*Files:* `extensions/instagram-importer/content/ig-content.js`, `lib/auth-security.ts`
 
 ## 🟠 CONST-SEC-248EB8 — HIGH
 
