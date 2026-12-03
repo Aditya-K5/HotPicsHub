@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-12-03T07:45:40.922Z",
+  "generatedAt": "2026-12-03T17:23:51.285Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -1031,22 +1031,11 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 20,
-    "riskLevel": "CRITICAL",
-    "featuresAdded": [
-      "Application Logic: Cloudinary Batch",
-      "Application Logic: Utils",
-      "Database Layer: Images Carousel Migration"
-    ],
+    "filesChanged": 1,
+    "riskLevel": "HIGH",
+    "featuresAdded": [],
     "featuresModified": [
-      "Frontend Layer: Page",
-      "Frontend Layer",
-      "API Layer: Route",
-      "API Layer: Route",
-      "API Layer: Route",
-      "Application Logic: Actions",
-      "Application Logic: Data",
-      "Configuration: Tsconfig"
+      "Frontend Layer: Page"
     ]
   },
   "rules": [

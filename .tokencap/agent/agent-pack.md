@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-12-03T07:45:33.943Z
+**Generated:** 2026-12-03T17:23:46.342Z
 **Project:** my-project
 **Type:** Next.js
 
