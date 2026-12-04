@@ -227,6 +227,12 @@ export function ExploreApp({
   // ------------------------------------------------------------------
   const [isLoggedIn, setIsLoggedIn] = useState(initialIsLoggedIn)
   const [isAdmin, setIsAdmin] = useState(initialIsAdmin)
+  const canBuildCarousel =
+    isAdmin &&
+    !children &&
+    (pathname.startsWith('/models/') ||
+      pathname.startsWith('/celebrity/') ||
+      pathname.startsWith('/creator/'))
   const [adminCarouselMode, setAdminCarouselMode] = useState(false)
   const [selectedCarouselImages, setSelectedCarouselImages] = useState<GalleryImage[]>([])
   const [carouselModalOpen, setCarouselModalOpen] = useState(false)
@@ -234,6 +240,14 @@ export function ExploreApp({
   const [carouselAltText, setCarouselAltText] = useState('')
   const [carouselKeepOriginals, setCarouselKeepOriginals] = useState(false)
   const [creatingCarousel, setCreatingCarousel] = useState(false)
+
+  useEffect(() => {
+    if (!canBuildCarousel) {
+      setAdminCarouselMode(false)
+      setSelectedCarouselImages([])
+      setCarouselModalOpen(false)
+    }
+  }, [canBuildCarousel])
   const [query, setQuery] = useState('')           // committed search term
   const [input, setInput] = useState('')           // live input value
   const [category, setCategory] = useState('')
@@ -1919,8 +1933,8 @@ export function ExploreApp({
                       Surprise me
                     </button>
 
-                    {/* Admin: Direct Carousel Builder toggle */}
-                    {isAdmin && (
+                    {/* Admin: Direct Carousel Builder toggle (Pornstar / Celebrity / Creator pages) */}
+                    {canBuildCarousel && (
                       <button
                         type="button"
                         onClick={() => {
@@ -1936,7 +1950,7 @@ export function ExploreApp({
                             ? 'border-primary bg-primary text-primary-foreground shadow-sm'
                             : 'border-border bg-muted/60 text-muted-foreground hover:border-foreground/20 hover:bg-muted hover:text-foreground'
                         }`}
-                        title="Select gallery photos directly to build a multi-photo carousel"
+                        title="Arrange and combine photos into a multi-photo carousel"
                       >
                         <Images className="size-3.5" />
                         <span>{adminCarouselMode ? 'Exit Carousel Mode' : 'Make Carousel'}</span>
@@ -2001,7 +2015,7 @@ export function ExploreApp({
                             favoriteCount={favoriteCounts[image.id] ?? image.favorites_count ?? 0}
                             onOpenImage={handleOpenImage}
                             onToggleFavorite={handleToggleFavorite}
-                            adminSelectMode={isAdmin && adminCarouselMode}
+                            adminSelectMode={canBuildCarousel && adminCarouselMode}
                             isSelected={selectedCarouselMap.has(image.id)}
                             selectionOrder={selectedCarouselMap.get(image.id) ?? null}
                             onToggleSelect={toggleCarouselImageSelect}
@@ -2139,7 +2153,7 @@ export function ExploreApp({
       {/* ================================================================
           ADMIN: FLOATING DIRECT CAROUSEL BUILDER BAR
       ================================================================ */}
-      {isAdmin && adminCarouselMode && (
+      {canBuildCarousel && adminCarouselMode && (
         <div className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-primary/40 bg-card/95 p-3 shadow-2xl backdrop-blur-md">
           <div className="flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2217,7 +2231,7 @@ export function ExploreApp({
       {/* ================================================================
           ADMIN: CONFIRM & ORDER CAROUSEL MODAL
       ================================================================ */}
-      {isAdmin && carouselModalOpen && (
+      {canBuildCarousel && carouselModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 overflow-y-auto"
           onClick={() => !creatingCarousel && setCarouselModalOpen(false)}
@@ -2228,9 +2242,9 @@ export function ExploreApp({
           >
             <div className="flex items-start justify-between gap-4 border-b border-border/60 pb-4 mb-4">
               <div>
-                <h2 className="text-lg font-bold">Create Gallery Carousel</h2>
+                <h2 className="text-lg font-bold">Arrange &amp; Create Carousel</h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Reorder slides, choose the Cover image, and publish directly to the main gallery.
+                  Reorder slides, choose the Cover image, and publish to this profile gallery.
                 </p>
               </div>
               <button

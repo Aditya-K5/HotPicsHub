@@ -94,7 +94,7 @@ interface Props {
 }
 
 export function AdminPornpicsImportPage({ categories, models }: Props) {
-  const [activeTab, setActiveTab] = useState<'url' | 'search'>('url');
+  const [activeTab, setActiveTab] = useState<'search' | 'html'>('search');
 
   // --- DIRECT URL TAB STATE ---
   const [directUrl, setDirectUrl] = useState('');
@@ -607,7 +607,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
               </div>
               <p className="mt-1 text-sm text-muted-foreground">Automated gallery scraping, channel feeds, and remote asset ingestion.</p>
               <p className="mt-2 text-sm text-muted-foreground">
-                Paste any gallery link to inspect all photos, choose exactly which ones to import, or search & browse galleries.
+                Browse &amp; search galleries or paste HTML source to inspect and import photos.
               </p>
             </div>
 
@@ -625,18 +625,6 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
               <div className="flex rounded-xl bg-muted/60 p-1 border border-border/40 text-xs">
               <button
                 type="button"
-                onClick={() => setActiveTab('url')}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium transition ${
-                  activeTab === 'url'
-                    ? 'bg-background text-foreground shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                <Layers className="size-3.5" />
-                Paste Link & Pick Photos
-              </button>
-              <button
-                type="button"
                 onClick={() => setActiveTab('search')}
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium transition ${
                   activeTab === 'search'
@@ -645,7 +633,19 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                 }`}
               >
                 <Search className="size-3.5" />
-                Search & Browse
+                Browse &amp; Search
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('html')}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium transition ${
+                  activeTab === 'html'
+                    ? 'bg-background text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <Code className="size-3.5" />
+                Paste HTML Source
               </button>
             </div>
             </div>
@@ -670,8 +670,7 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       <button
                         type="button"
                         onClick={() => {
-                          setActiveTab('url');
-                          setDirectMode('html');
+                          setActiveTab('html');
                           setShowProxyInfo(false);
                         }}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold shadow-sm transition"
@@ -697,77 +696,25 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
             </div>
           )}
 
-          {/* ================= TAB 1: PASTE LINK & CHOOSE PHOTOS ================= */}
-          {activeTab === 'url' && (
+          {/* ================= TAB 2: PASTE HTML SOURCE ================= */}
+          {activeTab === 'html' && (
             <div className="space-y-6">
               {/* Input Card */}
               <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
-                  <div className="flex items-center gap-1.5 bg-muted/60 p-1 rounded-xl border border-border/40">
-                    <button
-                      type="button"
-                      onClick={() => setDirectMode('url')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                        directMode === 'url'
-                          ? 'bg-background text-foreground shadow-sm font-semibold'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      Paste Gallery URL
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDirectMode('html')}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                        directMode === 'html'
-                          ? 'bg-pink-600 text-white shadow-sm font-semibold'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      <Code className="size-3.5" />
-                      Paste HTML Source
-                      <span className="bg-emerald-500/20 text-emerald-400 text-[10px] px-1.5 py-0.5 rounded font-mono font-medium">
-                        100% Free / No Proxy
-                      </span>
-                    </button>
+                  <div className="flex items-center gap-2">
+                    <Code className="size-4 text-pink-400" />
+                    <span className="text-sm font-semibold text-foreground">Paste HTML Source</span>
+                    <span className="bg-emerald-500/20 text-emerald-400 text-[10px] px-1.5 py-0.5 rounded font-mono font-medium">
+                      100% Free / No Proxy
+                    </span>
                   </div>
 
                   <span className="text-xs text-muted-foreground hidden md:inline">
-                    {directMode === 'url' ? 'Direct URL scraper mode' : 'Bypasses Cloudflare & datacenter IP blocks completely'}
+                    Bypasses Cloudflare &amp; datacenter IP blocks completely
                   </span>
                 </div>
 
-                {directMode === 'url' ? (
-                  <div>
-                    <label className="text-sm font-semibold text-foreground block mb-2">
-                      Pornpics Gallery Link
-                    </label>
-                    <div className="flex flex-col sm:flex-row gap-2">
-                      <div className="relative flex-1">
-                        <input
-                          type="text"
-                          value={directUrl}
-                          onChange={(e) => handleUrlChange(e.target.value)}
-                          placeholder="Paste gallery URL (e.g. https://www.pornpics.com/galleries/...)"
-                          className="w-full h-11 px-4 rounded-xl border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                        />
-                      </div>
-                      <Button
-                        type="button"
-                        onClick={() => fetchDirectGallery()}
-                        disabled={urlPreviewLoading || !directUrl.trim()}
-                        className="h-11 px-5 bg-pink-600 hover:bg-pink-700 text-white font-medium shrink-0"
-                      >
-                        {urlPreviewLoading ? (
-                          <Loader2 className="size-4 animate-spin mr-1.5" />
-                        ) : (
-                          <Search className="size-4 mr-1.5" />
-                        )}
-                        Inspect Photos
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
                       <label className="text-sm font-semibold text-foreground">
@@ -803,7 +750,6 @@ export function AdminPornpicsImportPage({ categories, models }: Props) {
                       </Button>
                     </div>
                   </div>
-                )}
               </div>
 
               {/* Photo Selector & Gallery Inspector */}
