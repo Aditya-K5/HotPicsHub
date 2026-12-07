@@ -78,6 +78,7 @@
     "components/gallery-card.tsx",
     "lib/hooks/use-column-count.ts",
     "components/grid-size-selector.tsx",
+    "lib/utils/view-dedupe.ts",
     "lib/hooks/use-image-reactions.ts",
     "components/model-gallery.tsx",
     "components/user-edit-image-modal.tsx",
@@ -314,11 +315,6 @@
     "extensions/instagram-importer/sidepanel/sidepanel.js",
     "test/instagram-sync.test.ts"
   ],
-  "config": [
-    "next-env.d.ts",
-    "next.config.mjs",
-    "postcss.config.mjs"
-  ],
   "other": [
     ".agents/skills/hallmark/agents/openai.yaml",
     ".agents/skills/hallmark/scripts/fixtures/tailwind-fail/Feature.vue",
@@ -367,6 +363,11 @@
   "recommendation (guest-profile)": [
     "lib/recommendation/guest-profile.ts",
     "test/guest-viewer-modal.test.ts"
+  ],
+  "config": [
+    "next-env.d.ts",
+    "next.config.mjs",
+    "postcss.config.mjs"
   ],
   "database": [
     "scripts/test-tools/recommendation-sql-test.mjs"

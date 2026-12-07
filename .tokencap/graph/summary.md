@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 12/3/2026, 11:09:42 PM
+Generated: 12/7/2026, 8:43:25 AM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,24 +8,7 @@ Generated: 12/3/2026, 11:09:42 PM
 
 ## Changed Files
 
-- app/(public)/categories/[slug]/page.tsx
-- app/(public)/categories/page.tsx
-- app/(public)/celebrity/[slug]/page.tsx
-- app/(public)/celebrity/page.tsx
-- app/(public)/creator/[slug]/page.tsx
-- app/(public)/creator/page.tsx
-- app/(public)/models/[slug]/page.tsx
-- app/(public)/page.tsx
-- app/(public)/photo/[id]/page.tsx
-- components/footer.tsx
-- components/photo-share-button.tsx
-- app/(public)/pornstar/page.tsx
-- lib/actions/profile-actions.ts
-- app/(public)/tags/[slug]/page.tsx
-- app/(public)/tags/page.tsx
-- components/admin-pornpics-import-page.tsx
-- app/api/admin/pornpics/import/route.ts
-- next-env.d.ts
+_No changed files detected, or Git is unavailable._
 
 ## File Relationships
 
@@ -572,6 +555,7 @@ components/admin-iafd-sync-card.tsx
 
 components/admin-images.tsx
 → lib/offline/actions.ts
+→ lib/actions/image-actions.ts
 → lib/offline/cache-store.ts
 → components/offline-sync-indicator.tsx
 → components/tag-combobox.tsx
@@ -590,6 +574,7 @@ components/admin-instagram-sync-page.tsx
 components/admin-pornpics-import-page.tsx
 → components/ui/button.tsx
 → components/admin-nav.tsx
+→ components/model-selector.tsx
 
 components/admin-pornstar-rank-sync-card.tsx
 → components/ui/button.tsx
@@ -727,6 +712,7 @@ components/explore-app.tsx
 → components/grid-size-selector.tsx
 → lib/queries/index.ts
 → lib/utils/gallery-photos.ts
+→ lib/utils/view-dedupe.ts
 → components/admin-nav.tsx
 → components/admin-upload-chart.tsx
 
@@ -777,6 +763,7 @@ components/model-gallery.tsx
 → lib/hooks/use-column-count.ts
 → components/grid-size-selector.tsx
 → lib/actions/image-actions.ts
+→ lib/utils/view-dedupe.ts
 → components/ui/cld-image.tsx
 → components/image-skeleton.tsx
 → components/image-viewer-modal.tsx
@@ -1001,11 +988,7 @@ lib/data/public-gallery.ts
 lib/event-buffer.ts
 → lib/recommendation/types.ts
 
-lib/hooks/use-favorite-counts.ts
-→ lib/supabase/client.ts
-
 lib/hooks/use-image-reactions.ts
-→ lib/supabase/client.ts
 → lib/actions/image-actions.ts
 
 lib/offline/actions.ts
@@ -1204,6 +1187,7 @@ test/search-ranking.test.ts
 - lib/utils/image-optimize.ts — utility
 - lib/utils/parse-profile-description.ts — utility
 - lib/utils/redgifs.ts — utility
+- lib/utils/view-dedupe.ts — utility
 - test/admin-invalidation-wiring.test.ts — test
 - test/auth-flow.test.ts — test
 - test/cache-invalidation.test.ts — test
@@ -1225,30 +1209,30 @@ test/search-ranking.test.ts
 - test/reputation-ranking.test.ts — test
 - test/search-ranking.test.ts — test
 - app/(public)/2257/page.tsx — route
-- app/(public)/categories/[slug]/page.tsx — route *(changed)*
-- app/(public)/categories/page.tsx — route *(changed)*
+- app/(public)/categories/[slug]/page.tsx — route
+- app/(public)/categories/page.tsx — route
 - app/(public)/celebrities/page.tsx — route
-- app/(public)/celebrity/[slug]/page.tsx — route *(changed)*
-- app/(public)/celebrity/page.tsx — route *(changed)*
+- app/(public)/celebrity/[slug]/page.tsx — route
+- app/(public)/celebrity/page.tsx — route
 - app/(public)/collections/[slug]/page.tsx — route
 - app/(public)/collections/page.tsx — route
 - app/(public)/community/[slug]/page.tsx — route
 - app/(public)/community/page.tsx — route
 - app/(public)/contact/page.tsx — route
-- app/(public)/creator/[slug]/page.tsx — route *(changed)*
-- app/(public)/creator/page.tsx — route *(changed)*
+- app/(public)/creator/[slug]/page.tsx — route
+- app/(public)/creator/page.tsx — route
 - app/(public)/creators/page.tsx — route
 - app/(public)/dmca/page.tsx — route
 - app/(public)/favorites/page.tsx — route
 - app/(public)/login/page.tsx — route
-- app/(public)/page.tsx — route *(changed)*
-- app/(public)/photo/[id]/page.tsx — route *(changed)*
-- app/(public)/pornstar/page.tsx — route *(changed)*
+- app/(public)/page.tsx — route
+- app/(public)/photo/[id]/page.tsx — route
+- app/(public)/pornstar/page.tsx — route
 - app/(public)/privacy/page.tsx — route
 - app/(public)/profile/page.tsx — route
 - app/(public)/register/page.tsx — route
-- app/(public)/tags/[slug]/page.tsx — route *(changed)*
-- app/(public)/tags/page.tsx — route *(changed)*
+- app/(public)/tags/[slug]/page.tsx — route
+- app/(public)/tags/page.tsx — route
 - app/(public)/terms/page.tsx — route
 - app/(public)/upload/page.tsx — route
 - app/(public)/user/[id]/page.tsx — route
@@ -1280,7 +1264,7 @@ test/search-ranking.test.ts
 - app/api/admin/instagram/import-photo/route.ts — api
 - app/api/admin/instagram/sync-entity/route.ts — api
 - app/api/admin/pornpics/import-channel/route.ts — api
-- app/api/admin/pornpics/import/route.ts — api *(changed)*
+- app/api/admin/pornpics/import/route.ts — api
 - app/api/admin/upload/route.ts — api
 - app/api/auth/login/route.ts — api
 - app/api/auth/logout/route.ts — api
@@ -1325,7 +1309,7 @@ test/search-ranking.test.ts
 - components/admin-images.tsx — component
 - components/admin-instagram-sync-page.tsx — component
 - components/admin-nav.tsx — component
-- components/admin-pornpics-import-page.tsx — component *(changed)*
+- components/admin-pornpics-import-page.tsx — component
 - components/admin-pornstar-rank-sync-card.tsx — component
 - components/admin-tags.tsx — component
 - components/admin-upload-chart.tsx — component
@@ -1358,7 +1342,7 @@ test/search-ranking.test.ts
 - components/explore-app.tsx — component
 - components/favorite-count-badge.tsx — component
 - components/feedback-panel.tsx — component
-- components/footer.tsx — component *(changed)*
+- components/footer.tsx — component
 - components/gallery-card.tsx — component
 - components/grid-size-selector.tsx — component
 - components/image-skeleton.tsx — component
@@ -1376,7 +1360,7 @@ test/search-ranking.test.ts
 - components/photo-engagement-bar.tsx — component
 - components/photo-owner-edit-button.tsx — component
 - components/photo-set-viewer.tsx — component
-- components/photo-share-button.tsx — component *(changed)*
+- components/photo-share-button.tsx — component
 - components/pinch-zoom-image.tsx — component
 - components/profile-about-card.tsx — component
 - components/profile-view.tsx — component
@@ -1405,7 +1389,7 @@ test/search-ranking.test.ts
 - lib/services/search-personalization.ts — service
 - lib/services/search-ranking.ts — service
 - app/(public)/models/[slug]/loading.tsx — database
-- app/(public)/models/[slug]/page.tsx — database *(changed)*
+- app/(public)/models/[slug]/page.tsx — database
 - app/(public)/models/loading.tsx — database
 - app/(public)/models/page.tsx — database
 - app/admin/models/page.tsx — database
@@ -1422,35 +1406,35 @@ test/search-ranking.test.ts
 
 ## All Scanned Files
 
-Total: 328 JS/TS files scanned.
+Total: 329 JS/TS files scanned.
 
 ### 🛣️ Route (46)
 
 - app/(public)/2257/page.tsx
-- app/(public)/categories/[slug]/page.tsx *(changed)*
-- app/(public)/categories/page.tsx *(changed)*
+- app/(public)/categories/[slug]/page.tsx
+- app/(public)/categories/page.tsx
 - app/(public)/celebrities/page.tsx
-- app/(public)/celebrity/[slug]/page.tsx *(changed)*
-- app/(public)/celebrity/page.tsx *(changed)*
+- app/(public)/celebrity/[slug]/page.tsx
+- app/(public)/celebrity/page.tsx
 - app/(public)/collections/[slug]/page.tsx
 - app/(public)/collections/page.tsx
 - app/(public)/community/[slug]/page.tsx
 - app/(public)/community/page.tsx
 - app/(public)/contact/page.tsx
-- app/(public)/creator/[slug]/page.tsx *(changed)*
-- app/(public)/creator/page.tsx *(changed)*
+- app/(public)/creator/[slug]/page.tsx
+- app/(public)/creator/page.tsx
 - app/(public)/creators/page.tsx
 - app/(public)/dmca/page.tsx
 - app/(public)/favorites/page.tsx
 - app/(public)/login/page.tsx
-- app/(public)/page.tsx *(changed)*
-- app/(public)/photo/[id]/page.tsx *(changed)*
-- app/(public)/pornstar/page.tsx *(changed)*
+- app/(public)/page.tsx
+- app/(public)/photo/[id]/page.tsx
+- app/(public)/pornstar/page.tsx
 - app/(public)/privacy/page.tsx
 - app/(public)/profile/page.tsx
 - app/(public)/register/page.tsx
-- app/(public)/tags/[slug]/page.tsx *(changed)*
-- app/(public)/tags/page.tsx *(changed)*
+- app/(public)/tags/[slug]/page.tsx
+- app/(public)/tags/page.tsx
 - app/(public)/terms/page.tsx
 - app/(public)/upload/page.tsx
 - app/(public)/user/[id]/page.tsx
@@ -1485,7 +1469,7 @@ Total: 328 JS/TS files scanned.
 - app/api/admin/instagram/import-photo/route.ts
 - app/api/admin/instagram/sync-entity/route.ts
 - app/api/admin/pornpics/import-channel/route.ts
-- app/api/admin/pornpics/import/route.ts *(changed)*
+- app/api/admin/pornpics/import/route.ts
 - app/api/admin/upload/route.ts
 - app/api/auth/login/route.ts
 - app/api/auth/logout/route.ts
@@ -1533,7 +1517,7 @@ Total: 328 JS/TS files scanned.
 - components/admin-images.tsx
 - components/admin-instagram-sync-page.tsx
 - components/admin-nav.tsx
-- components/admin-pornpics-import-page.tsx *(changed)*
+- components/admin-pornpics-import-page.tsx
 - components/admin-pornstar-rank-sync-card.tsx
 - components/admin-tags.tsx
 - components/admin-upload-chart.tsx
@@ -1566,7 +1550,7 @@ Total: 328 JS/TS files scanned.
 - components/explore-app.tsx
 - components/favorite-count-badge.tsx
 - components/feedback-panel.tsx
-- components/footer.tsx *(changed)*
+- components/footer.tsx
 - components/gallery-card.tsx
 - components/grid-size-selector.tsx
 - components/image-skeleton.tsx
@@ -1584,7 +1568,7 @@ Total: 328 JS/TS files scanned.
 - components/photo-engagement-bar.tsx
 - components/photo-owner-edit-button.tsx
 - components/photo-set-viewer.tsx
-- components/photo-share-button.tsx *(changed)*
+- components/photo-share-button.tsx
 - components/pinch-zoom-image.tsx
 - components/profile-about-card.tsx
 - components/profile-view.tsx
@@ -1619,7 +1603,7 @@ Total: 328 JS/TS files scanned.
 ### 🗄️ Database (13)
 
 - app/(public)/models/[slug]/loading.tsx
-- app/(public)/models/[slug]/page.tsx *(changed)*
+- app/(public)/models/[slug]/page.tsx
 - app/(public)/models/loading.tsx
 - app/(public)/models/page.tsx
 - app/admin/models/page.tsx
@@ -1665,7 +1649,7 @@ Total: 328 JS/TS files scanned.
 - lib/actions/comment-actions.ts
 - lib/actions/image-actions.ts
 - lib/actions/model-actions.ts
-- lib/actions/profile-actions.ts *(changed)*
+- lib/actions/profile-actions.ts
 - lib/actions/taxonomy-actions.ts
 - lib/actions/user-actions.ts
 - lib/admin-guard.ts
@@ -1719,7 +1703,7 @@ Total: 328 JS/TS files scanned.
 - lib/supabase/server.ts
 - lib/supabase/unwrap.ts
 - lib/utils.ts
-- next-env.d.ts *(changed)*
+- next-env.d.ts
 - proxy.ts
 - scripts/cron-weekly-sync.ts
 - scripts/diagnose-masonry.ts

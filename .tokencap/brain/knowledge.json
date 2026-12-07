@@ -1,6 +1,6 @@
 {
   "version": "0.9",
-  "generatedAt": "2026-12-03T17:39:54.535Z",
+  "generatedAt": "2026-12-07T03:13:36.283Z",
   "techStack": {
     "languages": [
       "TypeScript"
@@ -137,6 +137,7 @@
         "components/gallery-card.tsx",
         "lib/hooks/use-column-count.ts",
         "components/grid-size-selector.tsx",
+        "lib/utils/view-dedupe.ts",
         "lib/hooks/use-image-reactions.ts",
         "components/model-gallery.tsx",
         "components/user-edit-image-modal.tsx",
@@ -546,18 +547,6 @@
       "usedBy": []
     },
     {
-      "name": "Config",
-      "files": [
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "risk": "MEDIUM",
-      "centralFile": "next-env.d.ts",
-      "dependsOn": [],
-      "usedBy": []
-    },
-    {
       "name": "Other",
       "files": [
         ".agents/skills/hallmark/agents/openai.yaml",
@@ -642,6 +631,18 @@
       "usedBy": []
     },
     {
+      "name": "Config",
+      "files": [
+        "next-env.d.ts",
+        "next.config.mjs",
+        "postcss.config.mjs"
+      ],
+      "risk": "LOW",
+      "centralFile": "next-env.d.ts",
+      "dependsOn": [],
+      "usedBy": []
+    },
+    {
       "name": "Database",
       "files": [
         "scripts/test-tools/recommendation-sql-test.mjs"
@@ -713,7 +714,7 @@
         "components/model-card.tsx",
         "lib/utils/gallery-photos.ts"
       ],
-      "reason": "Components (explore-app) contains 59 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers)."
+      "reason": "Components (explore-app) contains 60 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers)."
     },
     {
       "cluster": "Test (public-gallery)",
@@ -775,7 +776,8 @@
         "lib/offline/cache-store.ts",
         "components/offline-sync-indicator.tsx",
         "lib/constants/admin-templates.ts",
-        "components/providers/offline-provider.tsx"
+        "components/providers/offline-provider.tsx",
+        "components/model-selector.tsx"
       ],
       "reason": "Components (button) contains 41 modules with elevated risk. Most-connected file: button.tsx (19 importers)."
     },
@@ -847,16 +849,6 @@
         "test/instagram-sync.test.ts"
       ],
       "reason": "Background (sync-helpers) contains 4 modules with elevated risk. Most-connected file: sync-helpers.js (3 importers)."
-    },
-    {
-      "cluster": "Config",
-      "level": "MEDIUM",
-      "files": [
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
     }
   ],
   "reviewGroups": [
@@ -914,7 +906,7 @@
         "app/(public)/collections/page.tsx",
         "app/(public)/community/[slug]/page.tsx"
       ],
-      "reason": "Shared dependency chain (59 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
+      "reason": "Shared dependency chain (60 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk — review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -1001,9 +993,9 @@
         "components/offline-sync-indicator.tsx",
         "lib/constants/admin-templates.ts",
         "components/providers/offline-provider.tsx",
+        "components/model-selector.tsx",
         "components/celebrity-selector.tsx",
         "components/creator-selector.tsx",
-        "components/model-selector.tsx",
         "app/(public)/upload/page.tsx",
         "components/admin-instagram-sync-page.tsx",
         "components/auth-form.tsx",
@@ -1076,28 +1068,10 @@
   ],
   "recentChanges": {
     "branch": "main",
-    "filesChanged": 19,
-    "riskLevel": "CRITICAL",
+    "filesChanged": 0,
+    "riskLevel": "LOW",
     "featuresAdded": [],
-    "featuresModified": [
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer: Page",
-      "Frontend Layer",
-      "Database Layer: Page",
-      "API Layer: Route",
-      "Application Logic: Profile Actions",
-      "Application Logic: Next Env.D",
-      "Configuration: Tsconfig"
-    ]
+    "featuresModified": []
   },
   "rules": [
     "Business logic belongs in services",

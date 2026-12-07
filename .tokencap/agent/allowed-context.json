@@ -169,11 +169,6 @@
     "extensions/instagram-importer/sidepanel/sidepanel*",
     "test/instagram-sync.test*"
   ],
-  "config": [
-    "next-env.d*",
-    "next.config*",
-    "postcss.config*"
-  ],
   "other": [
     ".agents/skills/hallmark/agents/openai*",
     ".agents/skills/hallmark/scripts/**",
@@ -197,6 +192,11 @@
   "recommendation-guest-profile": [
     "lib/recommendation/guest-profile*",
     "test/guest-viewer-modal.test*"
+  ],
+  "config": [
+    "next-env.d*",
+    "next.config*",
+    "postcss.config*"
   ],
   "database": [
     "scripts/test-tools/recommendation-sql-test*"

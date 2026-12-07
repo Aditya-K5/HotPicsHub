@@ -1,27 +1,9 @@
 {
   "version": "1.2",
-  "generatedAt": "2026-10-08T18:55:35.341Z",
+  "generatedAt": "2026-12-07T03:13:33.256Z",
   "rules": [
     {
-      "id": "CONST-API-001",
-      "category": "API",
-      "severity": "HIGH",
-      "confidence": 0.72,
-      "source": "nextjs",
-      "description": "/api/admin/celebrities public response structure must remain backward compatible.",
-      "reason": "Public API endpoints form the contract between this service and its consumers.",
-      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
-      "examples": [
-        "Do not remove or rename fields from the response of /api/admin/celebrities."
-      ],
-      "derivedFrom": [
-        "app/api/admin/celebrities/route.ts"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-002",
+      "id": "CONST-API-82D879",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -39,25 +21,25 @@
       "manual": false
     },
     {
-      "id": "CONST-API-003",
+      "id": "CONST-API-92890C",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
       "source": "nextjs",
-      "description": "/api/admin/creators public response structure must remain backward compatible.",
+      "description": "/api/admin/celebrities public response structure must remain backward compatible.",
       "reason": "Public API endpoints form the contract between this service and its consumers.",
       "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
       "examples": [
-        "Do not remove or rename fields from the response of /api/admin/creators."
+        "Do not remove or rename fields from the response of /api/admin/celebrities."
       ],
       "derivedFrom": [
-        "app/api/admin/creators/route.ts"
+        "app/api/admin/celebrities/route.ts"
       ],
       "relationships": [],
       "manual": false
     },
     {
-      "id": "CONST-API-004",
+      "id": "CONST-API-D65239",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -75,7 +57,25 @@
       "manual": false
     },
     {
-      "id": "CONST-API-005",
+      "id": "CONST-API-9F9C9C",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/creators public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/creators."
+      ],
+      "derivedFrom": [
+        "app/api/admin/creators/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-E52837",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -93,43 +93,79 @@
       "manual": false
     },
     {
-      "id": "CONST-API-006",
+      "id": "CONST-API-B38B96",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
       "source": "nextjs",
-      "description": "/api/admin/models public response structure must remain backward compatible.",
+      "description": "/api/admin/instagram/bootstrap public response structure must remain backward compatible.",
       "reason": "Public API endpoints form the contract between this service and its consumers.",
       "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
       "examples": [
-        "Do not remove or rename fields from the response of /api/admin/models."
+        "Do not remove or rename fields from the response of /api/admin/instagram/bootstrap."
       ],
       "derivedFrom": [
-        "app/api/admin/models/route.ts"
+        "app/api/admin/instagram/bootstrap/route.ts"
       ],
       "relationships": [],
       "manual": false
     },
     {
-      "id": "CONST-API-007",
+      "id": "CONST-API-B22EE8",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
       "source": "nextjs",
-      "description": "/api/admin/models/sync-ranks public response structure must remain backward compatible.",
+      "description": "/api/admin/instagram/categories public response structure must remain backward compatible.",
       "reason": "Public API endpoints form the contract between this service and its consumers.",
       "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
       "examples": [
-        "Do not remove or rename fields from the response of /api/admin/models/sync-ranks."
+        "Do not remove or rename fields from the response of /api/admin/instagram/categories."
       ],
       "derivedFrom": [
-        "app/api/admin/models/sync-ranks/route.ts"
+        "app/api/admin/instagram/categories/route.ts"
       ],
       "relationships": [],
       "manual": false
     },
     {
-      "id": "CONST-API-008",
+      "id": "CONST-API-6AFCA1",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/instagram/import-photo public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/instagram/import-photo."
+      ],
+      "derivedFrom": [
+        "app/api/admin/instagram/import-photo/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-28A1E5",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/instagram/sync-entity public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/instagram/sync-entity."
+      ],
+      "derivedFrom": [
+        "app/api/admin/instagram/sync-entity/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-34FA4A",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -147,7 +183,133 @@
       "manual": false
     },
     {
-      "id": "CONST-API-009",
+      "id": "CONST-API-CB250F",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/models/iafd public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/models/iafd."
+      ],
+      "derivedFrom": [
+        "app/api/admin/models/iafd/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-842EB8",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/models/iafd/sync-all public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/models/iafd/sync-all."
+      ],
+      "derivedFrom": [
+        "app/api/admin/models/iafd/sync-all/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-B7D942",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/models/proxy-image public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/models/proxy-image."
+      ],
+      "derivedFrom": [
+        "app/api/admin/models/proxy-image/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-7A6D9B",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/models public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/models."
+      ],
+      "derivedFrom": [
+        "app/api/admin/models/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-D32C47",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/models/sync-ranks public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/models/sync-ranks."
+      ],
+      "derivedFrom": [
+        "app/api/admin/models/sync-ranks/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-40837A",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/pornpics/import-channel public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/pornpics/import-channel."
+      ],
+      "derivedFrom": [
+        "app/api/admin/pornpics/import-channel/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-5FFAE5",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/admin/pornpics/import public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/admin/pornpics/import."
+      ],
+      "derivedFrom": [
+        "app/api/admin/pornpics/import/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-72A9F6",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -165,7 +327,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-010",
+      "id": "CONST-API-D69E37",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -183,7 +345,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-011",
+      "id": "CONST-API-27F992",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -201,7 +363,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-012",
+      "id": "CONST-API-C44153",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -219,7 +381,43 @@
       "manual": false
     },
     {
-      "id": "CONST-API-013",
+      "id": "CONST-API-49E9D3",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/collections/upload public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/collections/upload."
+      ],
+      "derivedFrom": [
+        "app/api/collections/upload/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-BEC661",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/contact public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/contact."
+      ],
+      "derivedFrom": [
+        "app/api/contact/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-FAF5CA",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -237,7 +435,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-014",
+      "id": "CONST-API-B31A73",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -255,7 +453,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-015",
+      "id": "CONST-API-A629D8",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -273,7 +471,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-016",
+      "id": "CONST-API-C6D48A",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -291,7 +489,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-017",
+      "id": "CONST-API-178CE4",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -309,7 +507,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-018",
+      "id": "CONST-API-9E788A",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -327,25 +525,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-019",
-      "category": "API",
-      "severity": "HIGH",
-      "confidence": 0.72,
-      "source": "nextjs",
-      "description": "/api/models public response structure must remain backward compatible.",
-      "reason": "Public API endpoints form the contract between this service and its consumers.",
-      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
-      "examples": [
-        "Do not remove or rename fields from the response of /api/models."
-      ],
-      "derivedFrom": [
-        "app/api/models/route.ts"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-API-020",
+      "id": "CONST-API-7232A5",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -363,7 +543,133 @@
       "manual": false
     },
     {
-      "id": "CONST-API-021",
+      "id": "CONST-API-E7D262",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/models public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/models."
+      ],
+      "derivedFrom": [
+        "app/api/models/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-584B17",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics/gallery public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/gallery."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/gallery/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-1112B7",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics/image-proxy public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/image-proxy."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/image-proxy/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-5558E9",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics/pornstar public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/pornstar."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/pornstar/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-E7CFC3",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics/pornstars public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/pornstars."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/pornstars/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-C4607E",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-38620B",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/pornpics/search public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/pornpics/search."
+      ],
+      "derivedFrom": [
+        "app/api/pornpics/search/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-API-FA8814",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -381,7 +687,7 @@
       "manual": false
     },
     {
-      "id": "CONST-API-022",
+      "id": "CONST-API-076232",
       "category": "API",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -399,7 +705,79 @@
       "manual": false
     },
     {
-      "id": "CONST-SCHEMA-001",
+      "id": "CONST-API-14A5A6",
+      "category": "API",
+      "severity": "HIGH",
+      "confidence": 0.72,
+      "source": "nextjs",
+      "description": "/api/upload public response structure must remain backward compatible.",
+      "reason": "Public API endpoints form the contract between this service and its consumers.",
+      "whatBreaks": "External integrations, mobile apps, or SDKs break if response shape changes.",
+      "examples": [
+        "Do not remove or rename fields from the response of /api/upload."
+      ],
+      "derivedFrom": [
+        "app/api/upload/route.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-SCHEMA-BE7A28",
+      "category": "Schema",
+      "severity": "IMMUTABLE",
+      "confidence": 0.95,
+      "source": "sql",
+      "description": "public(collection_id, user_id) primary key must not change type or be removed.",
+      "reason": "SQL PRIMARY KEY. Changing it requires full table migration and breaks all foreign keys.",
+      "whatBreaks": "All tables with FOREIGN KEY referencing public(collection_id, user_id) break.",
+      "examples": [
+        "Do not ALTER or DROP the primary key of table public."
+      ],
+      "derivedFrom": [
+        "scripts/migrations/collections-community-migration.sql"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-SCHEMA-B2B9B6",
+      "category": "Schema",
+      "severity": "IMMUTABLE",
+      "confidence": 0.95,
+      "source": "sql",
+      "description": "public(follower_id, following_id) primary key must not change type or be removed.",
+      "reason": "SQL PRIMARY KEY. Changing it requires full table migration and breaks all foreign keys.",
+      "whatBreaks": "All tables with FOREIGN KEY referencing public(follower_id, following_id) break.",
+      "examples": [
+        "Do not ALTER or DROP the primary key of table public."
+      ],
+      "derivedFrom": [
+        "scripts/migrations/collections-community-migration.sql"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-SCHEMA-CDF268",
+      "category": "Schema",
+      "severity": "HIGH",
+      "confidence": 0.85,
+      "source": "sql",
+      "description": "UNIQUE constraint on (user_id, image_id) must not be removed without data audit.",
+      "reason": "SQL UNIQUE constraint prevents duplicate values in these columns.",
+      "whatBreaks": "Data integrity violations. Duplicate values allowed.",
+      "examples": [
+        "Do not DROP UNIQUE constraint on user_id, image_id."
+      ],
+      "derivedFrom": [
+        "scripts/migrations/likes-dislikes-views-migration.sql"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-SCHEMA-F16F01",
       "category": "Schema",
       "severity": "HIGH",
       "confidence": 0.85,
@@ -417,7 +795,7 @@
       "manual": false
     },
     {
-      "id": "CONST-SCHEMA-002",
+      "id": "CONST-SCHEMA-39FE4B",
       "category": "Schema",
       "severity": "IMMUTABLE",
       "confidence": 0.95,
@@ -435,25 +813,7 @@
       "manual": false
     },
     {
-      "id": "CONST-SCHEMA-003",
-      "category": "Schema",
-      "severity": "HIGH",
-      "confidence": 0.85,
-      "source": "sql",
-      "description": "UNIQUE constraint on (user_id, image_id) must not be removed without data audit.",
-      "reason": "SQL UNIQUE constraint prevents duplicate values in these columns.",
-      "whatBreaks": "Data integrity violations. Duplicate values allowed.",
-      "examples": [
-        "Do not DROP UNIQUE constraint on user_id, image_id."
-      ],
-      "derivedFrom": [
-        "scripts/migrations/supabase-schema.sql"
-      ],
-      "relationships": [],
-      "manual": false
-    },
-    {
-      "id": "CONST-ARCH-001",
+      "id": "CONST-ARCH-BD3B55",
       "category": "Architecture",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -469,7 +829,7 @@
       "manual": false
     },
     {
-      "id": "CONST-ARCH-002",
+      "id": "CONST-ARCH-C8FC0E",
       "category": "Architecture",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -485,7 +845,7 @@
       "manual": false
     },
     {
-      "id": "CONST-ARCH-003",
+      "id": "CONST-ARCH-AB5D67",
       "category": "Architecture",
       "severity": "HIGH",
       "confidence": 0.72,
@@ -501,28 +861,31 @@
       "manual": false
     },
     {
-      "id": "CONST-ARCH-004",
+      "id": "CONST-ARCH-5A618E",
       "category": "Architecture",
       "severity": "HIGH",
-      "confidence": 0.72,
+      "confidence": 0.88,
       "source": "heuristic",
       "description": "UI components cannot import server-only modules.",
       "reason": "Server-only modules may contain secrets or Node.js-only APIs that crash in the browser.",
       "whatBreaks": "Build errors in browser environments. Potential secret exposure.",
       "examples": [
-        "Respect the layer boundary described."
+        "components/admin-instagram-sync-page.tsx → lib/services/instagram-sync.ts"
       ],
-      "derivedFrom": [],
+      "derivedFrom": [
+        "components/admin-instagram-sync-page.tsx",
+        "lib/services/instagram-sync.ts"
+      ],
       "relationships": [],
       "manual": false
     },
     {
-      "id": "CONST-ARCH-005",
+      "id": "CONST-ARCH-8CD455",
       "category": "Architecture",
       "severity": "HIGH",
       "confidence": 0.8,
       "source": "heuristic",
-      "description": "High-impact clusters (Other, Database, Frontend) must not gain new circular dependencies.",
+      "description": "High-impact clusters (Other, 2257 (legal-page-shell), (Public) (image-skeleton)) must not gain new circular dependencies.",
       "reason": "High-impact clusters already coordinate many modules. Adding circular imports makes builds fragile.",
       "whatBreaks": "Module resolution fails. Build tools (webpack, esbuild) may hang or produce incorrect output.",
       "examples": [
@@ -533,7 +896,25 @@
       "manual": false
     },
     {
-      "id": "CONST-SEC-001",
+      "id": "CONST-SEC-E58E40",
+      "category": "Security",
+      "severity": "CRITICAL",
+      "confidence": 0.95,
+      "source": "heuristic",
+      "description": "Encryption implementation must remain algorithm-compatible.",
+      "reason": "Changing the encryption algorithm or key derivation method makes all existing encrypted data unreadable.",
+      "whatBreaks": "Encrypted data (tokens, at-rest fields, backups) cannot be decrypted.",
+      "examples": [
+        "Found in: .agents/skills/hallmark/scripts/sloplint.mjs"
+      ],
+      "derivedFrom": [
+        ".agents/skills/hallmark/scripts/sloplint.mjs"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-SEC-C1EDC7",
       "category": "Security",
       "severity": "CRITICAL",
       "confidence": 0.9,
@@ -542,19 +923,38 @@
       "reason": "Secrets committed to source are exposed via version control history and repository access.",
       "whatBreaks": "Security breach. API keys, database credentials, and tokens compromised.",
       "examples": [
-        "Found in: app/api/admin/celebrities/route.ts, app/api/admin/celebrities/[id]/route.ts"
+        "Found in: .agents/skills/hallmark/scripts/capture.mjs, .agents/skills/hallmark/scripts/imagegen.mjs"
       ],
       "derivedFrom": [
-        "app/api/admin/celebrities/route.ts",
-        "app/api/admin/celebrities/[id]/route.ts",
-        "app/api/admin/creators/route.ts",
-        "app/api/admin/creators/[id]/route.ts"
+        ".agents/skills/hallmark/scripts/capture.mjs",
+        ".agents/skills/hallmark/scripts/imagegen.mjs",
+        ".agents/skills/hallmark/scripts/picture.mjs",
+        ".agents/skills/hallmark/scripts/sloplint-render.mjs"
       ],
       "relationships": [],
       "manual": false
     },
     {
-      "id": "CONST-SEC-002",
+      "id": "CONST-SEC-4B0E09",
+      "category": "Security",
+      "severity": "HIGH",
+      "confidence": 0.88,
+      "source": "heuristic",
+      "description": "Security middleware (helmet, CORS, CSRF) must remain enabled.",
+      "reason": "These middleware prevent common web security vulnerabilities (XSS, CSRF, clickjacking).",
+      "whatBreaks": "Applications become vulnerable to XSS, clickjacking, and CSRF attacks.",
+      "examples": [
+        "Found in: extensions/instagram-importer/content/ig-content.js, lib/auth-security.ts"
+      ],
+      "derivedFrom": [
+        "extensions/instagram-importer/content/ig-content.js",
+        "lib/auth-security.ts"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-SEC-248EB8",
       "category": "Security",
       "severity": "HIGH",
       "confidence": 0.82,
@@ -568,14 +968,14 @@
       "derivedFrom": [
         "app/api/auth/login/route.ts",
         "app/api/auth/register/route.ts",
-        "app/api/feedback/route.ts",
-        "lib/cache/index.ts"
+        "app/api/contact/route.ts",
+        "app/api/feedback/route.ts"
       ],
       "relationships": [],
       "manual": false
     },
     {
-      "id": "CONST-SEC-003",
+      "id": "CONST-SEC-A2EA57",
       "category": "Security",
       "severity": "CRITICAL",
       "confidence": 0.99,
@@ -594,7 +994,7 @@
       "manual": false
     },
     {
-      "id": "CONST-COMP-001",
+      "id": "CONST-COMP-1A246E",
       "category": "Compliance",
       "severity": "CRITICAL",
       "confidence": 0.9,
@@ -604,19 +1004,19 @@
       "whatBreaks": "PCI compliance violation. Payment processor account suspension. Legal liability.",
       "examples": [
         "Always review PCI-related code before merging.",
-        "Found in: .tokencap/constitution/compliance-rules.md, .tokencap/constitution/constitution.md"
+        "Found in: .agents/skills/hallmark/references/brand-truth.md, .agents/skills/hallmark/references/flow.md"
       ],
       "derivedFrom": [
-        ".tokencap/constitution/compliance-rules.md",
-        ".tokencap/constitution/constitution.md",
-        ".tokencap/constitution/constitution.yaml",
-        ".tokencap/snapshot.md"
+        ".agents/skills/hallmark/references/brand-truth.md",
+        ".agents/skills/hallmark/references/flow.md",
+        ".agents/skills/hallmark/references/gates.md",
+        ".agents/skills/hallmark/references/imagery.md"
       ],
       "relationships": [],
       "manual": false
     },
     {
-      "id": "CONST-COMP-002",
+      "id": "CONST-COMP-9F837A",
       "category": "Compliance",
       "severity": "CRITICAL",
       "confidence": 0.8,
@@ -626,19 +1026,57 @@
       "whatBreaks": "GDPR violation. Regulatory fines. User data rights cannot be exercised.",
       "examples": [
         "Always review GDPR-related code before merging.",
-        "Found in: .tokencap/constitution/compliance-rules.md, .tokencap/constitution/constitution.md"
+        "Found in: .agents/skills/hallmark/references/redesign.md, .agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md"
       ],
       "derivedFrom": [
-        ".tokencap/constitution/compliance-rules.md",
-        ".tokencap/constitution/constitution.md",
-        ".tokencap/constitution/constitution.yaml",
-        ".tokencap/snapshot.md"
+        ".agents/skills/hallmark/references/redesign.md",
+        ".agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+        ".agents/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+        "PRD.md"
       ],
       "relationships": [],
       "manual": false
     },
     {
-      "id": "CONST-FLOW-001",
+      "id": "CONST-COMP-B625B2",
+      "category": "Compliance",
+      "severity": "CRITICAL",
+      "confidence": 0.75,
+      "source": "heuristic",
+      "description": "HIPAA compliance — protected health information (PHI) handling must remain compliant.",
+      "reason": "HIPAA requires strict access control, audit logging, and encryption for all PHI. Removing protections is illegal.",
+      "whatBreaks": "HIPAA violation. Criminal liability. Patient data exposed.",
+      "examples": [
+        "Always review HIPAA-related code before merging.",
+        "Found in: .agents/skills/hallmark/references/themes/dose.md"
+      ],
+      "derivedFrom": [
+        ".agents/skills/hallmark/references/themes/dose.md"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-COMP-31B2CF",
+      "category": "Compliance",
+      "severity": "HIGH",
+      "confidence": 0.7,
+      "source": "heuristic",
+      "description": "SOC 2 — security event logging and access controls must remain intact.",
+      "reason": "SOC 2 certification requires demonstrable evidence of security controls. Removing them revokes certification.",
+      "whatBreaks": "SOC 2 audit failure. Enterprise customer contracts voided.",
+      "examples": [
+        "Always review SOC2-related code before merging.",
+        "Found in: app/(public)/privacy/page.tsx"
+      ],
+      "derivedFrom": [
+        "app/(public)/privacy/page.tsx"
+      ],
+      "relationships": [],
+      "manual": false
+    },
+    {
+      "id": "CONST-FLOW-88E4F2",
       "category": "CriticalFlow",
       "severity": "CRITICAL",
       "confidence": 0.95,
@@ -655,19 +1093,19 @@
         "app/api/auth/login/route.ts",
         "app/api/auth/logout/route.ts",
         "app/api/auth/register/route.ts",
-        "components/auth-form.tsx"
+        "app/auth/callback/route.ts"
       ],
       "relationships": [
-        "dependsOn:CONST-SEC-001",
-        "dependsOn:CONST-SEC-003",
-        "dependsOn:CONST-API-010",
-        "dependsOn:CONST-API-011",
-        "dependsOn:CONST-API-012"
+        "dependsOn:CONST-SEC-E58E40",
+        "dependsOn:CONST-SEC-C1EDC7",
+        "dependsOn:CONST-SEC-A2EA57",
+        "dependsOn:CONST-API-D69E37",
+        "dependsOn:CONST-API-27F992"
       ],
       "manual": false
     },
     {
-      "id": "CONST-FLOW-002",
+      "id": "CONST-FLOW-FEB65F",
       "category": "CriticalFlow",
       "severity": "CRITICAL",
       "confidence": 0.92,
@@ -684,8 +1122,9 @@
         "app/api/auth/register/route.ts"
       ],
       "relationships": [
-        "dependsOn:CONST-SEC-001",
-        "dependsOn:CONST-SEC-003"
+        "dependsOn:CONST-SEC-E58E40",
+        "dependsOn:CONST-SEC-C1EDC7",
+        "dependsOn:CONST-SEC-A2EA57"
       ],
       "manual": false
     }

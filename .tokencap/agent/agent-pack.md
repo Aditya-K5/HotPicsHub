@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-12-03T17:39:43.903Z
+**Generated:** 2026-12-07T03:13:27.657Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -75,7 +75,7 @@ The import graph supports a **Component Layer -> Service Layer** flow. Observed 
 
 - [HIGH] **2257 (legal-page-shell)** - HIGH: 2257 (legal-page-shell) contains 7 modules with elevated risk. Most-connected file: legal-page-shell.tsx (5 importers).
 - [HIGH] **(Public) (image-skeleton)** - HIGH: (Public) (image-skeleton) contains 14 modules with elevated risk. Most-connected file: image-skeleton.tsx (15 importers).
-- [HIGH] **Components (explore-app)** - HIGH: Components (explore-app) contains 59 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers).
+- [HIGH] **Components (explore-app)** - HIGH: Components (explore-app) contains 60 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers).
 - [HIGH] **Test (public-gallery)** - HIGH: Test (public-gallery) contains 41 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
 - [HIGH] **Frontend** - HIGH: Frontend contains 4 modules with elevated risk.
 - [HIGH] **Collections (auth-admin)** - HIGH: Collections (auth-admin) contains 32 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers).
@@ -114,7 +114,7 @@ Shared dependency chain (14 files). Central file: image-skeleton.tsx with 15 imp
 
 ### [HIGH] Components (explore-app) Review Group
 
-Shared dependency chain (59 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (60 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
 
 - `components/explore-app.tsx`
 - `components/seo/breadcrumbs.tsx`
@@ -184,7 +184,7 @@ Shared dependency chain (41 files). Central file: button.tsx with 19 importers. 
 - `components/offline-sync-indicator.tsx`
 - `lib/constants/admin-templates.ts`
 - `components/providers/offline-provider.tsx`
-- `components/celebrity-selector.tsx`
+- `components/model-selector.tsx`
 
 ### [HIGH] Iafd (iafd-service) Review Group
 

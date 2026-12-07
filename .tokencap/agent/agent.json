@@ -1,7 +1,7 @@
 {
   "version": "0.8",
   "projectName": "my-project",
-  "generatedAt": "2026-12-03T17:39:43.915Z",
+  "generatedAt": "2026-12-07T03:13:27.662Z",
   "projectType": "Next.js",
   "techStack": {
     "languages": [
@@ -36,7 +36,7 @@
     "clusters": [
       {
         "name": "Components (explore-app)",
-        "size": 59,
+        "size": 60,
         "risk": "HIGH",
         "centralFile": "explore-app.tsx"
       },
@@ -145,7 +145,7 @@
       {
         "name": "Config",
         "size": 3,
-        "risk": "MEDIUM",
+        "risk": "LOW",
         "centralFile": "next-env.d.ts"
       },
       {
@@ -222,7 +222,7 @@
         "components/model-card.tsx",
         "lib/utils/gallery-photos.ts"
       ],
-      "reason": "Components (explore-app) contains 59 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers)."
+      "reason": "Components (explore-app) contains 60 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers)."
     },
     {
       "cluster": "Test (public-gallery)",
@@ -284,7 +284,8 @@
         "lib/offline/cache-store.ts",
         "components/offline-sync-indicator.tsx",
         "lib/constants/admin-templates.ts",
-        "components/providers/offline-provider.tsx"
+        "components/providers/offline-provider.tsx",
+        "components/model-selector.tsx"
       ],
       "reason": "Components (button) contains 41 modules with elevated risk. Most-connected file: button.tsx (19 importers)."
     },
@@ -356,16 +357,6 @@
         "test/instagram-sync.test.ts"
       ],
       "reason": "Background (sync-helpers) contains 4 modules with elevated risk. Most-connected file: sync-helpers.js (3 importers)."
-    },
-    {
-      "cluster": "Config",
-      "level": "MEDIUM",
-      "files": [
-        "next-env.d.ts",
-        "next.config.mjs",
-        "postcss.config.mjs"
-      ],
-      "reason": "Configuration controls runtime behavior. Misconfiguration causes outages."
     }
   ],
   "reviewGroups": [
@@ -423,7 +414,7 @@
         "app/(public)/collections/page.tsx",
         "app/(public)/community/[slug]/page.tsx"
       ],
-      "reason": "Shared dependency chain (59 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+      "reason": "Shared dependency chain (60 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
       "risk": "HIGH"
     },
     {
@@ -510,9 +501,9 @@
         "components/offline-sync-indicator.tsx",
         "lib/constants/admin-templates.ts",
         "components/providers/offline-provider.tsx",
+        "components/model-selector.tsx",
         "components/celebrity-selector.tsx",
         "components/creator-selector.tsx",
-        "components/model-selector.tsx",
         "app/(public)/upload/page.tsx",
         "components/admin-instagram-sync-page.tsx",
         "components/auth-form.tsx",

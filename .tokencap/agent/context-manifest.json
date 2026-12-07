@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-03T17:39:54.544Z",
+  "generatedAt": "2026-12-07T03:13:36.307Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -23,12 +23,12 @@
     "security-audit-validate-coverage-ledger",
     "components-back-to-top",
     "background-sync-helpers",
-    "config",
     "other",
     "services",
     "testing",
     "utilities",
     "recommendation-guest-profile",
+    "config",
     "database"
   ],
   "criticalFiles": [
@@ -282,11 +282,6 @@
       "extensions/instagram-importer/sidepanel/sidepanel*",
       "test/instagram-sync.test*"
     ],
-    "config": [
-      "next-env.d*",
-      "next.config*",
-      "postcss.config*"
-    ],
     "other": [
       ".agents/skills/hallmark/agents/openai*",
       ".agents/skills/hallmark/scripts/**",
@@ -310,6 +305,11 @@
     "recommendation-guest-profile": [
       "lib/recommendation/guest-profile*",
       "test/guest-viewer-modal.test*"
+    ],
+    "config": [
+      "next-env.d*",
+      "next.config*",
+      "postcss.config*"
     ],
     "database": [
       "scripts/test-tools/recommendation-sql-test*"
@@ -397,10 +397,6 @@
       "rules.md"
     ],
     "background-sync-helpers": [
-      "architecture.md",
-      "rules.md"
-    ],
-    "config": [
       "architecture.md",
       "rules.md"
     ]
