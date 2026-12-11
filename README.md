@@ -11,7 +11,7 @@
 [![Supabase](https://img.shields.io/badge/Supabase-Auth_&_DB-3FCF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
 [![Upstash Redis](https://img.shields.io/badge/Upstash-Redis_Cache-00E9A3?style=flat-square&logo=redis&logoColor=black)](https://upstash.com/)
 
-[Explore Live](https://www.hotpicshub.online) · [Image Sitemap](https://www.hotpicshub.online/sitemap-images.xml) · [RSS Feed](https://www.hotpicshub.online/feed.xml)
+[Explore Live](https://www.hotpicshub.online) · [Demo Video](https://jumpshare.com/s/ehLax0S6obST9CaqvmtZ) · [Image Sitemap](https://www.hotpicshub.online/sitemap-images.xml) · [RSS Feed](https://www.hotpicshub.online/feed.xml)
 
 </div>
 
@@ -29,6 +29,16 @@
 - **SEO & Structured Data** — Dynamic `Metadata`, OpenGraph tags, `WebSite` / `Organization` / `ImageGallery` JSON-LD schemas, XML image sitemaps (`/sitemap-images.xml`), RSS (`/feed.xml`), and IndexNow indexing support.
 - **Admin Studio** — Dedicated `/admin` workspace for bulk uploads, Pornpics & Instagram import workflows, entity management (models, pornstars, celebrities, creators, categories, tags), and user administration.
 - **Compliance & Community** — Built-in Supabase authentication, user profiles, collections, favorites, public uploads, feedback/contact routing via Resend, and `/2257`, `/dmca`, `/privacy`, and `/terms` pages.
+
+---
+
+## Demo Video
+
+Watch a full walkthrough of **HotPicsHub** — covering the masonry feed, Beeg-style model discovery strip, interactive lightbox, directories, and community hub:
+
+[![Watch HotPicsHub Demo Video](https://previews.jumpshare.com/thumb/4ea2c443a4623ad282087187a00fc42661689d0bee5a049f69317e58a319126c0b23f7fccafc03709fe667f072774112babcd0d7ddab0acc4180c63d10f581bf7903623f2ddfec2465c062c0512178bba1d27f86464699d661dee410ca355d83)](https://jumpshare.com/s/ehLax0S6obST9CaqvmtZ)
+
+**[Watch the Demo Video on Jumpshare →](https://jumpshare.com/s/ehLax0S6obST9CaqvmtZ)**
 
 ---
 
