@@ -334,72 +334,72 @@ export function PhotoEngagementBar({
   // ── Default Showcase Variant (Photo detail page & Main Viewers) ─────
   return (
     <div
-      className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card md:bg-card/60 p-3 sm:px-4 sm:py-3 md:backdrop-blur-md shadow-sm ${className}`}
+      className={`flex flex-nowrap sm:flex-wrap items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-border/80 bg-card md:bg-card/60 p-2 sm:px-4 sm:py-3 md:backdrop-blur-md shadow-sm ${className}`}
     >
       {/* Left: Like & Dislike Segmented Controller */}
-      <div className="flex items-center gap-1 rounded-xl bg-muted/50 p-1 border border-border/40">
+      <div className="flex items-center gap-0.5 sm:gap-1 rounded-xl bg-muted/50 p-1 border border-border/40 min-w-0">
         {/* Like Button */}
         <button
           type="button"
           onClick={() => handleVote('like')}
           aria-label={`Like photo (${likes} likes)`}
-          className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 ${
+          className={`flex h-8 sm:h-9 items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 text-xs sm:text-sm font-semibold transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation ${
             userVote === 'like'
               ? 'bg-foreground text-background shadow-sm font-bold'
               : 'text-foreground/80 hover:bg-muted hover:text-foreground'
           }`}
         >
-          <ThumbsUp className={`size-4 ${userVote === 'like' ? 'fill-current text-background' : 'text-foreground/80'}`} />
+          <ThumbsUp className={`size-4 shrink-0 ${userVote === 'like' ? 'fill-current text-background' : 'text-foreground/80'}`} />
           <span className="tabular-nums">{formatMetricCount(likes)}</span>
           <span className="hidden sm:inline font-normal opacity-80">Like</span>
         </button>
 
-        <div className="h-4 w-px bg-border/60 mx-0.5" />
+        <div className="h-4 w-px bg-border/60 mx-0.5 shrink-0" />
 
         {/* Dislike Button */}
         <button
           type="button"
           onClick={() => handleVote('dislike')}
           aria-label={`Dislike photo (${dislikes} dislikes)`}
-          className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 ${
+          className={`flex h-8 sm:h-9 items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs sm:text-sm font-semibold transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation ${
             userVote === 'dislike'
               ? 'bg-rose-500 text-white shadow-sm font-bold'
               : 'text-foreground/80 hover:bg-muted hover:text-foreground'
           }`}
         >
-          <ThumbsDown className={`size-4 ${userVote === 'dislike' ? 'fill-current text-white' : 'text-rose-500'}`} />
+          <ThumbsDown className={`size-4 shrink-0 ${userVote === 'dislike' ? 'fill-current text-white' : 'text-rose-500'}`} />
           <span className="tabular-nums">{formatMetricCount(dislikes)}</span>
         </button>
 
-        <div className="h-4 w-px bg-border/60 mx-0.5" />
+        <div className="h-4 w-px bg-border/60 mx-0.5 shrink-0" />
 
         {/* Save Button */}
         <button
           type="button"
           onClick={handleToggleSave}
           aria-label={isSaved ? 'Remove from saved' : 'Save photo'}
-          className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 ${
+          className={`flex h-8 sm:h-9 items-center gap-2 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs sm:text-sm font-semibold transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation ${
             isSaved
               ? 'bg-amber-500 text-white shadow-sm font-bold'
               : 'text-foreground/80 hover:bg-muted hover:text-foreground'
           }`}
           title={isSaved ? 'Saved' : 'Save'}
         >
-          <Bookmark className={`size-4 ${isSaved ? 'fill-current text-white' : 'text-amber-500'}`} />
+          <Bookmark className={`size-4 shrink-0 ${isSaved ? 'fill-current text-white' : 'text-amber-500'}`} />
           <span className="hidden sm:inline font-normal opacity-80">{isSaved ? 'Saved' : 'Save'}</span>
         </button>
 
         {photoUrl && (
           <>
-            <div className="h-4 w-px bg-border/60 mx-0.5" />
+            <div className="h-4 w-px bg-border/60 mx-0.5 shrink-0" />
             <button
               type="button"
               onClick={() => setCollectOpen(true)}
               aria-label="Add to collection"
-              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold text-foreground/80 hover:bg-muted hover:text-foreground transition-all duration-200 active:scale-95 cursor-pointer"
+              className="flex h-8 sm:h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs sm:text-sm font-semibold text-foreground/80 hover:bg-muted hover:text-foreground transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation cursor-pointer"
               title="Add to Collection"
             >
-              <FolderPlus className="size-4 text-primary" />
+              <FolderPlus className="size-4 shrink-0 text-primary" />
               <span className="hidden sm:inline font-normal opacity-80">Collect</span>
             </button>
           </>
@@ -408,10 +408,10 @@ export function PhotoEngagementBar({
 
       {/* Right: Total Views pill */}
       <div
-        className="flex items-center gap-2 rounded-xl bg-muted/40 px-3.5 py-1.5 border border-border/40 text-xs sm:text-sm font-medium text-muted-foreground"
+        className="flex h-9 shrink-0 items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-xl bg-muted/40 px-2.5 sm:px-3.5 border border-border/40 text-xs sm:text-sm font-medium text-muted-foreground"
         title={`${views.toLocaleString()} Total Views`}
       >
-        <Eye className="size-4 text-primary" />
+        <Eye className="size-3.5 sm:size-4 shrink-0 text-primary" />
         <span className="tabular-nums font-bold text-foreground">
           {views.toLocaleString()}
         </span>

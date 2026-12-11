@@ -1808,35 +1808,36 @@ export function ExploreApp({
                       </h1>
                     </div>
                   ) : !headerContent ? (
-                    <div>
-                      <h1 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl leading-snug">
+                    <div className="min-w-0">
+                      <h1 className="text-[19px] font-bold tracking-tight sm:text-2xl md:text-3xl leading-snug break-words min-w-0">
                       Hot Pics Hub &mdash; 1,000 of Free HD Adult Photos &amp; Sexy Celebrity Galleries
                       </h1>
                     </div>
                   ) : null}
 
-                  <div className="ml-auto flex items-center gap-2.5 sm:gap-3">
+                  <div className="w-full sm:w-auto sm:ml-auto flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-2.5">
                     {/* Sort By Dropdown (shown on home page / unscoped feed) */}
                     {!headerContent && (
-                      <div className="relative" ref={sortDropdownRef}>
+                      <div className="relative shrink-0" ref={sortDropdownRef}>
                         <button
                           type="button"
                           onClick={() => setSortOpen((prev) => !prev)}
-                          className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
+                          className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-muted/60 px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation cursor-pointer"
                           aria-label="Sort images by"
                           aria-haspopup="listbox"
                           aria-expanded={sortOpen}
                         >
-                          <ArrowUpDown className="size-3.5 text-muted-foreground" />
-                          <span>
-                            Sort: <strong className="font-semibold text-foreground">{SORT_LABELS[sortBy]}</strong>
+                          <ArrowUpDown className="size-3.5 text-muted-foreground shrink-0" />
+                          <span className="flex items-center gap-1">
+                            <span className="hidden sm:inline">Sort:</span>
+                            <strong className="font-semibold text-foreground">{SORT_LABELS[sortBy]}</strong>
                           </span>
-                          <ChevronDown className={`size-3 transition-transform duration-150 ${sortOpen ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`size-3 shrink-0 transition-transform duration-150 ${sortOpen ? 'rotate-180' : ''}`} />
                         </button>
 
                         {sortOpen && (
                           <div
-                            className="absolute right-0 top-full mt-1.5 z-40 w-36 overflow-hidden rounded-xl border border-border/80 bg-popover md:bg-popover/95 p-1 shadow-xl md:backdrop-blur-md animate-in fade-in-0 zoom-in-95"
+                            className="absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 z-40 w-36 overflow-hidden rounded-xl border border-border/80 bg-popover md:bg-popover/95 p-1 shadow-xl md:backdrop-blur-md animate-in fade-in-0 zoom-in-95"
                             role="listbox"
                           >
                             <button
@@ -1940,12 +1941,13 @@ export function ExploreApp({
 
                     {/* Surprise Me button */}
                     <button
+                      type="button"
                       onClick={handleSurpriseMe}
-                      className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
+                      className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-muted/60 px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation cursor-pointer"
                       title="Shuffle the gallery order"
                     >
-                      <Shuffle className="size-3.5" />
-                      Surprise me
+                      <Shuffle className="size-3.5 shrink-0" />
+                      <span>Surprise me</span>
                     </button>
 
                     {/* Admin: Direct Carousel Builder toggle (Pornstar / Celebrity / Creator pages) */}
@@ -1960,14 +1962,14 @@ export function ExploreApp({
                             setAdminCarouselMode(true)
                           }
                         }}
-                        className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-95 cursor-pointer ${
+                        className={`inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation cursor-pointer ${
                           adminCarouselMode
                             ? 'border-primary bg-primary text-primary-foreground shadow-sm'
                             : 'border-border bg-muted/60 text-muted-foreground hover:border-foreground/20 hover:bg-muted hover:text-foreground'
                         }`}
                         title="Arrange and combine photos into a multi-photo carousel"
                       >
-                        <Images className="size-3.5" />
+                        <Images className="size-3.5 shrink-0" />
                         <span>{adminCarouselMode ? 'Exit Carousel Mode' : 'Make Carousel'}</span>
                       </button>
                     )}

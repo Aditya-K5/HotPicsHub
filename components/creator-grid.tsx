@@ -100,30 +100,30 @@ export function CreatorGrid({
         {/* Row 1: Sort Tabs & Search Box */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-2.5">
           {/* Sorting Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0 scrollbar-none">
+          <div className="flex items-center gap-1.5 flex-wrap">
             <button
               type="button"
               onClick={() => setSortBy('alphabetical')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+              className={`inline-flex h-8 sm:h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation ${
                 sortBy === 'alphabetical'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
-              <ArrowDownAZ className="size-3.5" />
+              <ArrowDownAZ className="size-3.5 shrink-0" />
               <span>A–Z</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSortBy('popular')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+              className={`inline-flex h-8 sm:h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation ${
                 sortBy === 'popular'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
-              <ImageIcon className="size-3.5" />
+              <ImageIcon className="size-3.5 shrink-0" />
               <span>Most Photos</span>
             </button>
           </div>
@@ -137,7 +137,7 @@ export function CreatorGrid({
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search creators..."
               aria-label="Search creators in list"
-              className="h-8 w-full rounded-lg border border-border/60 bg-background/80 py-1 pl-8 pr-7 text-xs placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition"
+              className="h-9 w-full rounded-lg border border-border/60 bg-background/80 py-1 pl-8 pr-8 text-sm sm:text-xs placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
             />
             {searchTerm && (
               <button
@@ -153,7 +153,10 @@ export function CreatorGrid({
         </div>
 
         {/* Row 2: Alphabet Quick-Bar */}
-        <div className="flex items-center gap-1 overflow-x-auto pt-2 pb-0.5 border-t border-border/40 scrollbar-none">
+        <div
+          className="flex items-center gap-1 overflow-x-auto pt-2 pb-0.5 pr-6 lg:pr-0 border-t border-border/40 scrollbar-none touch-pan-x [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] lg:[mask-image:none]"
+          style={{ overscrollBehaviorX: 'contain' }}
+        >
           {ALPHABET.map((letter) => {
             const isSelected = selectedLetter === letter
             return (
@@ -161,7 +164,7 @@ export function CreatorGrid({
                 key={letter}
                 type="button"
                 onClick={() => setSelectedLetter(letter)}
-                className={`flex h-6.5 min-w-[26px] sm:h-7 sm:min-w-[28px] shrink-0 items-center justify-center rounded-md px-1 text-xs font-bold transition ${
+                className={`flex h-8 min-w-[30px] sm:h-7 sm:min-w-[28px] shrink-0 items-center justify-center rounded-md px-1 text-xs font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isSelected
                     ? 'bg-primary text-primary-foreground shadow-sm'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'

@@ -43,12 +43,13 @@ export function PhotoShareButton({
   return (
     <>
       <button
+        type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-medium text-foreground transition hover:bg-muted hover:border-foreground/30"
+        className="inline-flex h-9 flex-1 sm:flex-initial items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-muted/60 px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-muted hover:border-foreground/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation cursor-pointer"
         title="Share photo or get forum BBCode / HTML embed"
       >
-        <Share2 className="size-3.5" />
-        Share / Embed
+        <Share2 className="size-3.5 shrink-0" />
+        <span>Share / Embed</span>
       </button>
 
       {open && (

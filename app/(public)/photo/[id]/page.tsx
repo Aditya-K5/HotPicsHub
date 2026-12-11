@@ -292,30 +292,30 @@ export default async function PhotoDetailPage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <div className="min-h-screen bg-background text-foreground flex flex-col justify-between">
         <header className="border-b border-border/60 bg-background md:bg-background/80 md:backdrop-blur sticky top-0 z-30">
-          <div className="mx-auto max-w-[1500px] px-4 py-3 md:px-8 flex items-center justify-between">
+          <div className="mx-auto max-w-[1500px] px-3.5 py-2.5 sm:px-4 sm:py-3 md:px-8 flex items-center justify-between gap-2">
             <Link
               href="/"
-              className="text-lg font-bold tracking-tight uppercase whitespace-nowrap select-none leading-none"
+              className="text-base sm:text-lg font-bold tracking-tight uppercase whitespace-nowrap select-none leading-none"
               style={{ fontFamily: 'var(--font-bankgothic), "Bank Gothic", sans-serif' }}
             >
               HotPicsHub
             </Link>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1 sm:gap-3">
               <Link
                 href="/categories"
-                className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
+                className="inline-flex h-8 items-center rounded-lg px-2 text-xs font-medium text-muted-foreground hover:bg-muted/60 hover:text-foreground transition-colors touch-manipulation"
               >
                 Categories
               </Link>
               <Link
                 href="/models"
-                className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
+                className="inline-flex h-8 items-center rounded-lg px-2 text-xs font-medium text-muted-foreground hover:bg-muted/60 hover:text-foreground transition-colors touch-manipulation"
               >
                 Models
               </Link>
               <Link
                 href="/tags"
-                className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
+                className="inline-flex h-8 items-center rounded-lg px-2 text-xs font-medium text-muted-foreground hover:bg-muted/60 hover:text-foreground transition-colors touch-manipulation"
               >
                 Tags
               </Link>
@@ -361,11 +361,11 @@ export default async function PhotoDetailPage({ params }: Props) {
               </div>
 
               {/* Action bar below image */}
-              <div className="mt-4 flex w-full items-center justify-between gap-3 px-1">
-                <span className="text-xs text-muted-foreground">
+              <div className="mt-3.5 sm:mt-4 flex flex-col sm:flex-row w-full sm:items-center sm:justify-between gap-2.5 px-0.5">
+                <span className="text-xs text-muted-foreground whitespace-nowrap">
                   Photo ID: <span className="font-mono text-foreground/80">{image.id.slice(0, 8)}</span>
                 </span>
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex w-full sm:w-auto items-center gap-2 flex-wrap">
                   <PhotoOwnerEditButton
                     image={{
                       id: image.id,
@@ -391,10 +391,10 @@ export default async function PhotoDetailPage({ params }: Props) {
                     download
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-medium text-foreground transition hover:bg-muted hover:border-foreground/30"
+                    className="inline-flex h-9 flex-1 sm:flex-initial items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-muted/60 px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-muted hover:border-foreground/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation"
                   >
-                    <Download className="size-3.5" />
-                    Download HD
+                    <Download className="size-3.5 shrink-0" />
+                    <span>Download HD</span>
                   </a>
                 </div>
               </div>

@@ -178,58 +178,58 @@ export function ModelGrid({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-2.5">
           {/* Sorting Tabs */}
           <div 
-            className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0 scrollbar-none touch-pan-x"
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0 pr-6 sm:pr-0 scrollbar-none touch-pan-x [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] sm:[mask-image:none]"
             style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}
           >
             <button
               type="button"
               onClick={() => setSortBy('popular')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+              className={`inline-flex h-8 sm:h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation ${
                 sortBy === 'popular'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
-              <Flame className="size-3.5" />
+              <Flame className="size-3.5 shrink-0" />
               <span>Most Popular</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSortBy('trending')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+              className={`inline-flex h-8 sm:h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation ${
                 sortBy === 'trending'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
-              <TrendingUp className="size-3.5" />
+              <TrendingUp className="size-3.5 shrink-0" />
               <span>Trending</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSortBy('photos')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+              className={`inline-flex h-8 sm:h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation ${
                 sortBy === 'photos'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
-              <ImageIcon className="size-3.5" />
+              <ImageIcon className="size-3.5 shrink-0" />
               <span>Most Photos</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSortBy('alphabetical')}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+              className={`inline-flex h-8 sm:h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation ${
                 sortBy === 'alphabetical'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
-              <ArrowDownAZ className="size-3.5" />
+              <ArrowDownAZ className="size-3.5 shrink-0" />
               <span>A to Z</span>
             </button>
           </div>
@@ -242,7 +242,7 @@ export function ModelGrid({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search pornstars..."
-              className="h-8 w-full rounded-lg border border-border/70 bg-background/80 pl-8 pr-7 text-xs outline-none transition placeholder:text-muted-foreground/60 focus:border-foreground/30 focus:ring-2 focus:ring-ring/15"
+              className="h-9 w-full rounded-lg border border-border/70 bg-background/80 pl-8 pr-8 text-sm sm:text-xs outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-foreground/30 focus:ring-2 focus:ring-ring/15"
             />
             {searchTerm && (
               <button
@@ -259,7 +259,7 @@ export function ModelGrid({
 
         {/* Row 2: PornHub A–Z Filter Bar */}
         <div 
-          className="flex items-center gap-1 overflow-x-auto border-t border-border/40 pt-2 pb-0.5 scrollbar-none touch-pan-x"
+          className="flex items-center gap-1 overflow-x-auto border-t border-border/40 pt-2 pb-0.5 pr-6 lg:pr-0 scrollbar-none touch-pan-x [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] lg:[mask-image:none]"
           style={{ overscrollBehaviorX: 'contain', WebkitOverflowScrolling: 'touch' }}
         >
           <span className="text-xs font-medium text-muted-foreground shrink-0 mr-1 hidden sm:inline">
@@ -272,7 +272,7 @@ export function ModelGrid({
                 key={letter}
                 type="button"
                 onClick={() => setSelectedLetter(letter)}
-                className={`grid min-w-[26px] h-6.5 sm:min-w-[28px] sm:h-7 place-items-center rounded px-1 text-xs font-bold transition shrink-0 ${
+                className={`grid min-w-[30px] h-8 sm:min-w-[28px] sm:h-7 place-items-center rounded px-1 text-xs font-bold transition-colors shrink-0 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isActive
                     ? 'bg-primary text-primary-foreground shadow-sm'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'

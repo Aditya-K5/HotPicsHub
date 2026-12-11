@@ -127,11 +127,11 @@ export function GridSizeSelector({
   )
 
   return (
-    <div className={`relative ${className}`} ref={dropdownRef}>
+    <div className={`relative shrink-0 ${className}`} ref={dropdownRef}>
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95"
+        className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-muted/60 px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/20 hover:bg-muted hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation cursor-pointer"
         aria-label="Change gallery grid size"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -145,7 +145,7 @@ export function GridSizeSelector({
           </span>
         )}
         <ChevronDown
-          className={`size-3 text-muted-foreground transition-transform duration-150 ${
+          className={`size-3 shrink-0 text-muted-foreground transition-transform duration-150 ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -153,7 +153,7 @@ export function GridSizeSelector({
 
       {isOpen && (
         <div
-          className="absolute right-0 top-full mt-1.5 z-40 w-56 overflow-hidden rounded-xl border border-border/80 bg-popover md:bg-popover/95 p-1 shadow-xl md:backdrop-blur-md animate-in fade-in-0 zoom-in-95"
+          className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-0 top-full mt-1.5 z-40 w-56 overflow-hidden rounded-xl border border-border/80 bg-popover md:bg-popover/95 p-1 shadow-xl md:backdrop-blur-md animate-in fade-in-0 zoom-in-95"
           role="listbox"
           aria-label="Select gallery grid size"
         >

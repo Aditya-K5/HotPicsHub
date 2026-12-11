@@ -331,10 +331,10 @@ export function HomeDiscoveryNav({
       className={
         showAvatarRow
           ? 'mb-4 border-y border-border/40 py-2'
-          : 'mb-4 rounded-2xl border border-border bg-card px-3 py-2.5'
+          : 'mb-4 rounded-2xl border border-border bg-card px-2 py-2 sm:px-3 sm:py-2.5'
       }
     >
-      <div className={`flex gap-3 ${showAvatarRow ? 'items-start' : 'items-center'}`}>
+      <div className={`flex gap-2 sm:gap-3 ${showAvatarRow ? 'items-start' : 'items-center'}`}>
         {/* Left Dropdown Selector */}
         <div
           ref={dropdownRef}
@@ -345,7 +345,7 @@ export function HomeDiscoveryNav({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-haspopup="listbox"
             aria-expanded={menuOpen}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-full bg-foreground px-3.5 text-xs font-semibold text-background transition-opacity hover:opacity-90 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation cursor-pointer ${
+            className={`inline-flex h-9 items-center gap-1.5 rounded-full bg-foreground px-3 sm:px-3.5 text-xs font-semibold text-background transition-opacity hover:opacity-90 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation cursor-pointer whitespace-nowrap ${
               loading ? 'opacity-85' : ''
             }`}
           >
@@ -393,7 +393,7 @@ export function HomeDiscoveryNav({
         {/* Right: Hashtag Strip OR Beeg-Style Circular Avatar Strip */}
         {!showAvatarRow ? (
           <div
-            className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 touch-pan-x"
+            className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 pr-6 touch-pan-x [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)]"
             style={{ overscrollBehaviorX: 'contain' }}
           >
             {activeItems.map((item) => {
