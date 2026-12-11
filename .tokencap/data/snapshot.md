@@ -1,17 +1,13 @@
-<!-- TokenCap v1.6 Savings: baseline 1,019,099 tok → actual 65,986 tok (93.5% saved) -->
+<!-- TokenCap v1.6 Savings: baseline 1,028,109 tok → actual 65,723 tok (93.6% saved) -->
 # AI ENTRY POINT
 
 This repository has been indexed by TokenCap.
 
 Before analyzing files, read:
 
-.tokencap/agent/START_HERE.md
+.tokencap/PROJECT.md
 
-Use:
-
-- .tokencap/agent/agent-pack.md
-- .tokencap/agent/allowed-context.json
-- .tokencap/agent/context-manifest.json
+For a task, run `tokencap ask "<task>"`; the pack is written to .tokencap/context.md.
 
 Do not rediscover the repository from scratch.
 
@@ -21,12 +17,12 @@ Do not rediscover the repository from scratch.
 
 | Field | Value |
 | --- | --- |
-| Generated | 2026-12-07T05:12:46.947Z |
+| Generated | 2026-12-11T13:27:07.152Z |
 | Workspace | c:\Users\ap106\Downloads\V0-fixed |
 | Profile | balanced |
-| Selected files | 56 |
-| Source bytes | 219990 |
-| Estimated source tokens | 59358 |
+| Selected files | 57 |
+| Source bytes | 219972 |
+| Estimated source tokens | 58922 |
 
 ## Read First
 
@@ -41,13 +37,13 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 | Field | Value |
 | --- | --- |
-| Read order | components/gallery-card.tsx > lib/utils.ts > .agents/skills/hallmark/references/themes/README.md > .context/decisions/README.md > extensions/instagram-importer/README.md |
-| Primary anchors | components/gallery-card.tsx, lib/utils.ts, .agents/skills/hallmark/references/themes/README.md |
-| Changed files | 3 |
+| Read order | README.md > .agents/skills/hallmark/references/themes/README.md > .context/decisions/README.md > extensions/instagram-importer/README.md > next.config.mjs |
+| Primary anchors | README.md, .agents/skills/hallmark/references/themes/README.md, .context/decisions/README.md |
+| Changed files | 5 |
 | TODO notes | 0 |
-| File budget used | 62% |
+| File budget used | 63% |
 | Source budget used | 100% |
-| Token estimate | 59358 |
+| Token estimate | 58922 |
 | Contents mode | enabled |
 
 ## Handoff Guidelines
@@ -66,21 +62,23 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 Recent commits:
 ```text
+41729f1 Merge branch 'main' of https://github.com/Aditya-K5/V0-fixed-1----Copy
+987cf43 chore: initialize TokenCap agent intelligence configuration and project files
+7c142b2 Update README.md
 7383698 Removed the uploader attribution pill from gallery-card.tsx
 2e0034a chore: update next-env.d.ts to reference production types path
 5b3d119 Merge branch 'main' of https://github.com/Aditya-K5/V0-fixed-1----Copy
 fe64e91 chore: initialize TokenCap agent intelligence and context tracking files
 e9d019b Add Netlify status badge to README
-fce10e7 feat: add admin pornpics import page and explore app components
-f73fb4a feat: add image gallery APIs, comment panel, and engagement components
-41e55ea feat: add Pornpics gallery importer and admin image management components
 ```
 
 Status:
 ```text
- M components/gallery-card.tsx
- M lib/utils.ts
- M tsconfig.tsbuildinfo
+ M README.md
+?? docs/screenshots/discovery-pornstar.png
+?? docs/screenshots/home-gallery.png
+?? docs/screenshots/mobile-view.png
+?? docs/screenshots/models-directory.png
 ```
 
 ## Project Map
@@ -224,6 +222,7 @@ extensions/instagram-importer/background/
 extensions/instagram-importer/content/
 extensions/instagram-importer/shared/
 extensions/instagram-importer/sidepanel/
+hooks/
 lib/
 lib/actions/
 lib/cache/
@@ -305,20 +304,17 @@ test-results/
 .agents/skills/hallmark/references/themes/broadside.md
 .agents/skills/hallmark/references/themes/brutal.md
 .agents/skills/hallmark/references/themes/carnival.md
-.agents/skills/hallmark/references/themes/cobalt.md
-... 451 more entries omitted
+... 454 more entries omitted
 ```
 
 ## File Manifest
 
 | File | Bytes | Score | Why |
 | --- | ---: | ---: | --- |
-| components/gallery-card.tsx | 11594 | 120 | changed |
-| lib/utils.ts | 8065 | 120 | changed |
+| README.md | 9730 | 225 | changed, project-metadata, high-signal-doc |
 | .agents/skills/hallmark/references/themes/README.md | 7649 | 105 | project-metadata, high-signal-doc |
 | .context/decisions/README.md | 434 | 105 | project-metadata, high-signal-doc |
 | extensions/instagram-importer/README.md | 3180 | 105 | project-metadata, high-signal-doc |
-| README.md | 164 | 105 | project-metadata, high-signal-doc |
 | next.config.mjs | 2865 | 70 | project-metadata |
 | package.json | 1311 | 70 | project-metadata |
 | tsconfig.json | 680 | 70 | project-metadata |
@@ -364,17 +360,22 @@ test-results/
 | .agents/skills/hallmark/references/design-md.md | 3061 | 0 | context |
 | .agents/skills/hallmark/references/direction.md | 7525 | 0 | context |
 | .agents/skills/hallmark/references/export-formats.md | 6294 | 0 | context |
+| .agents/skills/hallmark/references/fonts.md | 5302 | 0 | context |
 | .agents/skills/hallmark/references/genres/atmospheric.md | 1664 | 0 | context |
 | .agents/skills/hallmark/references/genres/editorial.md | 1372 | 0 | context |
-| .vscode/settings.json | 122 | 0 | context |
+| .agents/skills/hallmark/references/genres/modern-minimal.md | 1551 | 0 | context |
+| .agents/skills/hallmark/references/genres/playful.md | 1610 | 0 | context |
+| .agents/skills/hallmark/references/macrostructures/01-bento-grid.md | 1554 | 0 | context |
+| .agents/skills/hallmark/scripts/fixtures/tailwind-fail/style.css | 213 | 0 | context |
 | public/3e25a933780c41c1b84ffa40e20ff6f2.txt | 32 | 0 | context |
-| public/45243ed2d3724744a0417a0c31bd4f04.txt | 33 | 0 | context |
 
 ## Changed Files
 
--  M components/gallery-card.tsx
--  M lib/utils.ts
--  M tsconfig.tsbuildinfo
+-  M README.md
+- ?? docs/screenshots/discovery-pornstar.png
+- ?? docs/screenshots/home-gallery.png
+- ?? docs/screenshots/mobile-view.png
+- ?? docs/screenshots/models-directory.png
 
 ## Git Diff Snippets
 
@@ -383,324 +384,324 @@ test-results/
 ```diff
 // … lines 1–52
 diff --git a/.tokencap/agent/START_HERE.md b/.tokencap/agent/START_HERE.md
-index 71bf1e7..aff5845 100644
+deleted file mode 100644
+index 530a0bd..0000000
 --- a/.tokencap/agent/START_HERE.md
-+++ b/.tokencap/agent/START_HERE.md
-@@ -1,6 +1,6 @@
- # START HERE - my-project
- 
--> Generated by TokenCap - 2026-12-07T03:13:36.299Z
-+> Generated by TokenCap - 2026-12-07T05:07:37.289Z
- 
- Project type: Next.js + React + TypeScript
- Architecture: Component Layer -> Service Layer
-@@ -15,7 +15,7 @@ Architecture: Component Layer -> Service Layer
- 
- - [HIGH] 2257 (legal-page-shell) - HIGH
- - [HIGH] (Public) (image-skeleton) - HIGH
--- [HIGH] Components (explore-app) - HIGH
-+- [HIGH] Components (public-gallery) - HIGH
- 
- ## Review Groups
- 
++++ /dev/null
+@@ -1,39 +0,0 @@
+-# START HERE - my-project
+-
+-> Generated by TokenCap - 2026-12-07T05:12:53.727Z
+-
+-Project type: Next.js + React + TypeScript
+-Architecture: Component Layer -> Service Layer
+-
+-## Read in This Order
+-
+-1. `allowed-context.json` - locate files for the current task.
+-2. `detail/index.md` - choose only the intelligence needed.
+-3. Use TokenCap MCP for overview, search, impact, memory, and debug context.
+-
+-## Critical Areas
+-
+-- [HIGH] 2257 (legal-page-shell) - HIGH
+-- [HIGH] (Public) (image-skeleton) - HIGH
+-- [HIGH] Components (public-gallery) - HIGH
+-
+-## Review Groups
+-
+-- **2257 (legal-page-shell) Review Group**: legal-page-shell.tsx, contact-form.tsx, page.tsx
+-- **(Public) (image-skeleton) Review Group**: image-skeleton.tsx, loading.tsx, loading.tsx
+-
+-## Non-Negotiable Rules
+-
+-- Business logic belongs in services
+-- Data models are defined in models/ - do not write SQL/ORM queries elsewhere
+-- Custom React hooks live in hooks/ - prefix with 'use'
+-
+-## Detail Map
+-
+-- `agent-pack.md`: full onboarding and architecture context
+-- `architecture.md`: dependency chains and boundaries
+-- `rules.md` and `review-rules.md`: conventions and review scope
+-- `risk-map.md`: high-risk files before editing
+-- `tech-stack.md` and `skills.md`: platform-specific context
+-
+-Do not scan the repository broadly unless the generated context and MCP results are insufficient.
 diff --git a/.tokencap/agent/agent-pack.md b/.tokencap/agent/agent-pack.md
-index 8b0de1f..3af0eb0 100644
+deleted file mode 100644
+index 4296203..0000000
 --- a/.tokencap/agent/agent-pack.md
-+++ b/.tokencap/agent/agent-pack.md
-@@ -4,7 +4,7 @@
- > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
- > to give the AI agent full project intelligence before it touches any code.
- 
--**Generated:** 2026-12-07T03:13:27.657Z
-+**Generated:** 2026-12-07T05:07:33.202Z
- **Project:** my-project
- **Type:** Next.js
- 
-@@ -25,7 +25,7 @@
- Component Layer -> Service Layer
- ```
- 
--The import graph supports a **Component Layer -> Service Layer** flow. Observed imports: explore-app.tsx -> image-actions.ts; explore-app.tsx -> search-history.ts; explore-app.tsx -> client.ts. **Components (explore-app)** is the largest detected subsystem by file count. Detected subsystems: Components (explore-app), Lib (server), Test (public-gallery), Components (button), Collections (auth-admin).
-+The import graph supports a **Component Layer -> Service Layer** flow. Observed imports: explore-app.tsx -> image-actions.ts; explore-app.tsx -> search-history.ts; explore-app.tsx -> client.ts. **Components (public-gallery)** is the largest detected subsystem by file count. Detected subsystems: Components (public-gallery), Lib (server), Components (button), Test (env), Collections (auth-admin).
- 
- **Key dependency chains:**
- 
-@@ -75,10 +75,10 @@ The import graph supports a **Component Layer -> Service Layer** flow. Observed
- 
- - [HIGH] **2257 (legal-page-shell)** - HIGH: 2257 (legal-page-shell) contains 7 modules with elevated risk. Most-connected file: legal-page-shell.tsx (5 importers).
- - [HIGH] **(Public) (image-skeleton)** - HIGH: (Public) (image-skeleton) contains 14 modules with elevated risk. Most-connected file: image-skeleton.tsx (15 importers).
--- [HIGH] **Components (explore-app)** - HIGH: Components (explore-app) contains 60 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers).
--- [HIGH] **Test (public-gallery)** - HIGH: Test (public-gallery) contains 41 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
-+- [HIGH] **Components (public-gallery)** - HIGH: Components (public-gallery) contains 52 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
- - [HIGH] **Frontend** - HIGH: Frontend contains 4 modules with elevated risk.
- - [HIGH] **Collections (auth-admin)** - HIGH: Collections (auth-admin) contains 32 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers).
-// … lines 391–442
-+      "name": "Components (public-gallery) Review Group",
-       "files": [
-+        "lib/data/public-gallery.ts",
-         "components/explore-app.tsx",
-         "components/seo/breadcrumbs.tsx",
-         "components/ui/cld-image.tsx",
-         "components/seo/json-ld.tsx",
--        "lib/supabase/client.ts",
-         "lib/utils.ts",
-         "components/model-card.tsx",
-         "lib/utils/gallery-photos.ts",
-         "components/seo/faq-section.tsx",
-         "lib/utils/parse-profile-description.ts",
--        "lib/data/public-gallery.ts",
-         "app/(public)/collections/[slug]/page.tsx",
-         "app/(public)/collections/page.tsx",
--        "app/(public)/community/[slug]/page.tsx"
++++ /dev/null
+@@ -1,269 +0,0 @@
+-# Agent Pack - my-project
+// … lines 510–561
+-      "level": "HIGH",
+-      "files": [
+-        "components/legal/legal-page-shell.tsx"
 -      ],
--      "reason": "Shared dependency chain (60 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
--      "risk": "HIGH"
+-      "reason": "2257 (legal-page-shell) contains 7 modules with elevated risk. Most-connected file: legal-page-shell.tsx (5 importers)."
 -    },
 -    {
--      "name": "Test (public-gallery) Review Group",
+-      "cluster": "(Public) (image-skeleton)",
+-      "level": "HIGH",
+-      "files": [
+-        "components/image-skeleton.tsx",
+-        "app/(public)/models/[slug]/loading.tsx",
+-        "app/(public)/models/loading.tsx"
+-      ],
+-      "reason": "(Public) (image-skeleton) contains 14 modules with elevated risk. Most-connected file: image-skeleton.tsx (15 importers)."
+-    },
+-    {
+-      "cluster": "Components (public-gallery)",
+-      "level": "HIGH",
 -      "files": [
 -        "lib/data/public-gallery.ts",
--        "test/env.ts",
--        "lib/cache/keys.ts",
--        "lib/cache/index.ts",
--        "lib/cache/policy.ts",
--        "lib/recommendation/types.ts",
--        "lib/cache/logger.ts",
--        "lib/cache/http.ts",
--        "lib/cache/redis.ts",
--        "lib/cache/store.ts",
--        "app/(public)/categories/[slug]/page.tsx",
--        "app/(public)/categories/page.tsx",
--        "app/(public)/celebrity/[slug]/page.tsx",
--        "app/(public)/celebrity/page.tsx"
-+        "app/(public)/community/[slug]/page.tsx",
-+        "app/(public)/community/page.tsx"
-       ],
--      "reason": "Shared dependency chain (41 files). Central file: public-gallery.ts with 28 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
-+      "reason": "Shared dependency chain (52 files). Central file: public-gallery.ts with 28 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
-       "risk": "HIGH"
-     },
-     {
-@@ -491,6 +438,27 @@
-       "reason": "Shared dependency chain (52 files). Central file: server.ts with 51 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
-       "risk": "HIGH"
-     },
-+    {
-+      "name": "Components (client) Review Group",
-// … lines 781–832
-     ],
--    "components-explore-app": [
-+    "components-public-gallery": [
-       "app/(public)/categories/[slug]/page*",
-       "components/**",
-       "app/(public)/categories/page*",
-@@ -153,27 +151,8 @@
-       "app/(public)/tags/[slug]/page*",
-       "app/(public)/tags/page*",
-       "app/(public)/upload/page*",
--      "test/**"
+-        "components/explore-app.tsx",
+-        "components/seo/breadcrumbs.tsx",
+-        "components/ui/cld-image.tsx",
+-        "components/seo/json-ld.tsx",
+-        "lib/utils.ts",
+-        "components/model-card.tsx",
+-        "lib/utils/gallery-photos.ts"
+-      ],
+-      "reason": "Components (public-gallery) contains 52 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers)."
+-    },
+-    {
+-      "cluster": "Frontend",
+-      "level": "HIGH",
+-      "files": [
+-        "app/(public)/models/page.tsx"
+-      ],
+-      "reason": "Frontend contains 4 modules with elevated risk."
+-    },
+-    {
+-      "cluster": "Collections (auth-admin)",
+-      "level": "HIGH",
+-      "files": [
+-        "lib/auth-admin.ts",
+-        "lib/data/collection-queries.ts",
+-        "lib/actions/collection-actions.ts",
+-        "lib/actions/profile-actions.ts",
+-        "app/admin/models/page.tsx"
+-      ],
+-      "reason": "Collections (auth-admin) contains 32 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers)."
+-    },
+-    {
+// … lines 1019–1070
+-    "app/api/pornpics/pornstars/route*",
+-    "app/api/pornpics/search/route*",
+-    "app/api/upload/route*",
+-    "scripts/sync-pornhub-ranks*"
+-  ],
+-  "components-client": [
+-    "components/**",
+-    "app/layout*",
+-    "lib/actions/comment-actions*",
+-    "lib/supabase/client*",
+-    "lib/hooks/use-image-reactions*",
+-    "lib/reputation*",
+-    "test/**"
+-  ],
+-  "components-button": [
+-    "components/**",
+-    "app/admin/**",
+-    "lib/constants/admin-templates*",
+-    "lib/offline/**",
+-    "lib/utils/image-optimize*"
+-  ],
+-  "iafd-iafd-service": [
+-    "app/api/admin/models/iafd/route*",
+-    "lib/services/iafd-service*",
+-    "app/api/admin/models/iafd/sync-all/route*",
+-    "scripts/sync-iafd-data*",
+-    "test/iafd-parsing.test*"
+-  ],
+-  "test-env": [
+-    "lib/cache/**",
+-    "app/api/contact/route*",
+-    "app/api/feedback/route*",
+-    "app/api/health/route*",
+-    "lib/supabase/public*",
+-    "app/api/images/related/route*",
+-    "lib/recommendation/**",
+-    "app/api/images/route*",
+-    "lib/services/**",
+-    "app/api/models/[slug]/route*",
+-    "app/api/models/route*",
+-    "app/api/recommendations/route*",
+-    "app/api/search/suggestions/route*",
+-    "extensions/instagram-importer/background/service-worker*",
+-    "extensions/instagram-importer/shared/sync-helpers*",
+-    "extensions/instagram-importer/sidepanel/sidepanel*",
+-    "lib/data/gallery-queries*",
+-    "lib/event-buffer*",
+-    "test/**"
+-  ],
+-  "api": [
+-    "app/api/events/route*",
+-    "app/api/pornpics/image-proxy/route*",
+// … lines 1528–1579
+-    "lib-server": [
+-      "architecture.md",
+-      "rules.md",
+-      "risk-map.md",
+-      "review-rules.md"
 -    ],
--    "test-public-gallery": [
--      "lib/data/**",
--      "lib/cache/**",
--      "app/api/contact/route*",
--      "app/api/feedback/route*",
--      "app/api/health/route*",
--      "lib/supabase/public*",
--      "app/api/images/related/route*",
--      "lib/recommendation/**",
--      "app/api/images/route*",
--      "lib/services/**",
--      "app/api/models/[slug]/route*",
--      "app/api/models/route*",
--      "app/api/recommendations/route*",
--      "app/api/search/suggestions/route*",
-       "app/feed.xml/route*",
-       "app/sitemap-images.xml/route*",
--      "app/sitemap*",
--      "lib/event-buffer*",
-       "test/**"
-     ],
-     "frontend": [
-@@ -199,6 +178,7 @@
-       "app/admin/models/page*",
-       "app/admin/pornstars/page*",
-       "app/auth/callback/route*",
-+      "app/sitemap*",
-       "proxy*",
-       "test/auth-flow.test*"
-     ],
-@@ -240,6 +220,15 @@
-       "app/api/upload/route*",
-       "scripts/sync-pornhub-ranks*"
-     ],
-+    "components-client": [
-+      "components/**",
-+      "app/layout*",
-+      "lib/actions/comment-actions*",
-+      "lib/supabase/client*",
-+      "lib/hooks/use-image-reactions*",
-// … lines 1171–1222
- ## Summary
- 
--[HIGH] **HIGH clusters:** 2257 (legal-page-shell), (Public) (image-skeleton), Components (explore-app), Test (public-gallery), Frontend, Collections (auth-admin), Lib (server), Components (button), Iafd (iafd-service), API, Test (reputation), Queries (normalize)
-+[HIGH] **HIGH clusters:** 2257 (legal-page-shell), (Public) (image-skeleton), Components (public-gallery), Frontend, Collections (auth-admin), Lib (server), Components (client), Components (button), Iafd (iafd-service), Test (env), API, Queries (normalize)
- 
- ---
- 
-@@ -34,36 +34,21 @@
- - `app/(public)/models/[slug]/loading.tsx`
- - `app/(public)/models/loading.tsx`
- 
--### [HIGH] Components (explore-app)
-+### [HIGH] Components (public-gallery)
- 
- **Risk Level:** HIGH
- 
--**Why:** Components (explore-app) contains 60 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers).
-+**Why:** Components (public-gallery) contains 52 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
- 
- **Key Files:**
- 
-+- `lib/data/public-gallery.ts`
- - `components/explore-app.tsx`
- - `components/seo/breadcrumbs.tsx`
- - `components/ui/cld-image.tsx`
- - `components/seo/json-ld.tsx`
--- `lib/supabase/client.ts`
- - `lib/utils.ts`
- 
--### [HIGH] Test (public-gallery)
+-    "components-client": [
+-      "architecture.md",
+-      "rules.md",
+-      "risk-map.md",
+-      "review-rules.md"
+-    ],
+-    "components-button": [
+-      "architecture.md",
+-      "rules.md",
+-      "risk-map.md",
+-      "review-rules.md"
+-    ],
+-    "iafd-iafd-service": [
+-      "architecture.md",
+-      "rules.md",
+-      "risk-map.md",
+-      "review-rules.md"
+-    ],
+-    "test-env": [
+-      "architecture.md",
+-      "rules.md",
+-      "risk-map.md",
+-      "review-rules.md"
+-    ],
+-    "api": [
+-      "architecture.md",
+-      "rules.md",
+-      "risk-map.md",
+-      "review-rules.md"
+-    ],
+-    "queries-normalize": [
+-      "architecture.md",
+-      "rules.md",
+-      "risk-map.md",
+-      "review-rules.md"
+-    ],
+-    "security-audit-validate-coverage-ledger": [
+-      "architecture.md",
+-      "rules.md"
+-    ]
+-  },
+-  "files": {
+-    "entry": "START_HERE.md",
+-    "intelligence": "agent-pack.md",
+-    "allowedContext": "allowed-context.json",
+-    "modelInstructions": "model-instructions.md",
+// … lines 2037–2088
+-- `lib/utils.ts`
+-
+-### [HIGH] Frontend
 -
 -**Risk Level:** HIGH
 -
--**Why:** Test (public-gallery) contains 41 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
+-**Why:** Frontend contains 4 modules with elevated risk.
 -
 -**Key Files:**
 -
--- `lib/data/public-gallery.ts`
--- `test/env.ts`
--- `lib/cache/keys.ts`
--- `lib/cache/index.ts`
--- `lib/cache/policy.ts`
--- `lib/recommendation/types.ts`
+-- `app/(public)/models/page.tsx`
 -
- ### [HIGH] Frontend
- 
- **Risk Level:** HIGH
-@@ -103,6 +88,18 @@
- - `lib/actions/image-actions.ts`
- - `lib/services/instagram-sync.ts`
- 
-+### [HIGH] Components (client)
-// … lines 1561–1612
-+    "lib/data/gallery-queries.ts",
-+    "lib/services/search-ranking.ts",
-+    "lib/event-buffer.ts",
-+    "lib/recommendation/diversity.ts",
-+    "lib/recommendation/personalized-feed.ts",
-+    "test/admin-invalidation-wiring.test.ts",
-+    "test/env.ts",
-+    "test/cache-invalidation.test.ts",
-+    "test/cache-keys.test.ts",
-+    "test/cache-policy.test.ts",
-+    "test/cache-store.test.ts",
-+    "test/fake-redis.ts",
-+    "test/instagram-sync.test.ts",
-+    "test/profile-activity.test.ts",
-+    "test/rate-limit-and-counters.test.ts",
-+    "test/redis-failure-observability.test.ts",
-+    "test/search-ranking.test.ts"
-+  ],
-   "api": [
-     "app/api/events/route.ts",
-     "app/api/pornpics/image-proxy/route.ts",
-     "app/api/pornpics/route.ts"
-   ],
--  "test (reputation)": [
--    "lib/actions/comment-actions.ts",
--    "lib/reputation.ts",
--    "test/comment-actions.test.ts",
--    "test/leaderboard.test.ts",
--    "test/reputation-ranking.test.ts"
+-### [HIGH] Collections (auth-admin)
+-
+-**Risk Level:** HIGH
+-
+-**Why:** Collections (auth-admin) contains 32 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers).
+-
+-**Key Files:**
+-
+-- `lib/auth-admin.ts`
+-- `lib/data/collection-queries.ts`
+-- `lib/actions/collection-actions.ts`
+-- `lib/actions/profile-actions.ts`
+-- `app/admin/models/page.tsx`
+-
+-### [HIGH] Lib (server)
+-
+-**Risk Level:** HIGH
+-
+-**Why:** Lib (server) contains 52 modules with elevated risk. Most-connected file: server.ts (51 importers).
+-
+-**Key Files:**
+-
+-- `lib/supabase/server.ts`
+-- `lib/admin-guard.ts`
+-- `lib/cloudinary.ts`
+-- `lib/cache/invalidate.ts`
+-- `lib/actions/image-actions.ts`
+-- `lib/services/instagram-sync.ts`
+-
+-### [HIGH] Components (client)
+-
+-**Risk Level:** HIGH
+-
+-**Why:** Components (client) contains 21 modules with elevated risk. Most-connected file: client.ts (8 importers).
+-
+-**Key Files:**
+-
+-- `lib/supabase/client.ts`
+-- `components/user-rank-badge.tsx`
+-- `lib/reputation.ts`
+// … lines 2546–2597
+-    "proxy.ts",
+-    "test/auth-flow.test.ts"
 -  ],
-   "queries (normalize)": [
-     "lib/queries/index.ts",
-     "lib/normalize.ts",
-@@ -303,18 +311,6 @@
-     ".agents/skills/security-audit/validate-findings.cjs",
-     ".agents/skills/security-audit/validate-findings.test.cjs"
-   ],
--  "components (back-to-top)": [
--    "app/layout.tsx",
--    "components/feedback-panel.tsx",
--    "components/back-to-top.tsx",
--    "components/providers/query-provider.tsx"
--  ],
--  "background (sync-helpers)": [
--    "extensions/instagram-importer/background/service-worker.js",
--    "extensions/instagram-importer/shared/sync-helpers.js",
--    "extensions/instagram-importer/sidepanel/sidepanel.js",
--    "test/instagram-sync.test.ts"
--  ],
-   "other": [
-     ".agents/skills/hallmark/agents/openai.yaml",
-     ".agents/skills/hallmark/scripts/fixtures/tailwind-fail/Feature.vue",
-// … lines 1951–2002
-+        "test/env.ts",
-+        "test/cache-invalidation.test.ts",
-+        "test/cache-keys.test.ts",
-+        "test/cache-policy.test.ts",
-+        "test/cache-store.test.ts",
-+        "test/fake-redis.ts",
-+        "test/instagram-sync.test.ts",
-+        "test/profile-activity.test.ts",
-+        "test/rate-limit-and-counters.test.ts",
-+        "test/redis-failure-observability.test.ts",
-+        "test/search-ranking.test.ts"
-+      ],
-+      "risk": "HIGH",
-+      "centralFile": "test/env.ts",
-+      "dependsOn": [
-+        "Lib (server)",
-+        "Components (public-gallery)",
-+        "Queries (normalize)",
-+        "Collections (auth-admin)"
-+      ],
-+      "usedBy": [
-+        "Lib (server)",
-+        "Collections (auth-admin)",
-+        "Components (public-gallery)",
-+        "Components (client)",
-+        "Queries (normalize)"
-+      ]
-+    },
-     {
-       "name": "API",
-       "files": [
-@@ -455,26 +487,6 @@
-       "dependsOn": [],
-       "usedBy": []
-     },
--    {
--      "name": "Test (reputation)",
--      "files": [
--        "lib/actions/comment-actions.ts",
--        "lib/reputation.ts",
--        "test/comment-actions.test.ts",
--        "test/leaderboard.test.ts",
--        "test/reputation-ranking.test.ts"
--      ],
--      "risk": "HIGH",
--      "centralFile": "lib/reputation.ts",
--      "dependsOn": [
--        "Lib (server)",
--        "Test (public-gallery)"
--      ],
--      "usedBy": [
--        "Components (explore-app)",
+-  "lib (server)": [
+-    "lib/supabase/server.ts",
+-    "app/admin/bulk-upload/page.tsx",
+-    "app/admin/categories/page.tsx",
+-    "app/admin/images/page.tsx",
+-    "app/admin/instagram/page.tsx",
+-    "lib/admin-guard.ts",
+-    "lib/services/instagram-sync.ts",
+-    "components/admin-instagram-sync-page.tsx",
+-    "app/admin/pornpics/page.tsx",
+-    "app/admin/tags/page.tsx",
+-    "app/admin/users/page.tsx",
+-    "components/user-management.tsx",
+-    "lib/actions/user-actions.ts",
+-    "app/api/admin/celebrities/[id]/route.ts",
+-    "lib/cloudinary.ts",
+-    "lib/cache/invalidate.ts",
+-    "app/api/admin/celebrities/route.ts",
+-    "app/api/admin/creators/[id]/route.ts",
+-    "app/api/admin/creators/route.ts",
+-    "app/api/admin/indexnow/route.ts",
+-    "lib/seo/indexnow.ts",
+-    "app/api/admin/instagram/bootstrap/route.ts",
+-    "app/api/admin/instagram/categories/route.ts",
+-    "app/api/admin/instagram/import-photo/route.ts",
+-    "app/api/admin/instagram/sync-entity/route.ts",
+-    "lib/services/instagram-sync-utils.ts",
+-    "app/api/admin/models/[id]/route.ts",
+-    "app/api/admin/models/proxy-image/route.ts",
+-    "app/api/admin/models/route.ts",
+-    "app/api/admin/models/sync-ranks/route.ts",
+-    "lib/services/pornhub-rank-sync.ts",
+-    "app/api/admin/pornpics/import-channel/route.ts",
+-    "lib/services/pornpics.ts",
+-    "app/api/admin/pornpics/import/route.ts",
+-    "lib/cloudinary-batch.ts",
+-    "app/api/admin/upload/route.ts",
+-    "app/api/auth/login/route.ts",
+-    "lib/auth-security.ts",
+-    "app/api/auth/logout/route.ts",
+-    "app/api/auth/register/route.ts",
+-    "app/api/collections/upload/route.ts",
+-    "app/api/cron/sync-pornhub-ranks/route.ts",
+-    "app/api/pornpics/gallery/route.ts",
+-    "app/api/pornpics/pornstar/route.ts",
+-    "app/api/pornpics/pornstars/route.ts",
+-    "app/api/pornpics/search/route.ts",
+-    "app/api/upload/route.ts",
+-    "lib/supabase/unwrap.ts",
 
-/* …2032 lines not shown — file has no detected definitions; ask for full content if needed. */
+/* …2747 lines not shown — file has no detected definitions; ask for full content if needed. */
 ```
 
 ## TODO / FIXME / HACK Notes
@@ -709,556 +710,185 @@ No TODO/FIXME/HACK notes found in selected files.
 
 ## Selected File Context
 
-### components/gallery-card.tsx
+### README.md
 
 | Field | Value |
 | --- | --- |
-| Bytes | 11594 |
-| Score | 120 |
-| Why | changed |
+| Bytes | 9730 |
+| Score | 225 |
+| Why | changed, project-metadata, high-signal-doc |
 | Status | Full content |
 
 
-```tsx
-'use client'
+```markdown
+<div align="center">
 
-import React, { useState } from 'react'
-import Link from 'next/link'
-import { Bookmark, Check, ChevronLeft, ChevronRight, Images } from 'lucide-react'
-import { CldImage } from '@/components/ui/cld-image'
-import { FavoriteCountBadge } from '@/components/favorite-count-badge'
-import { UserRankBadge } from '@/components/user-rank-badge'
-import { formatImageAltText } from '@/lib/seo/image-seo'
-import { getGalleryPhotoList } from '@/lib/utils/gallery-photos'
-import { getGalleryCardAspect } from '@/lib/utils'
-import type { GalleryImage } from '@/components/explore-app'
+# HOT PICS HUB
 
-export interface GalleryCardProps {
-  image: GalleryImage
-  idx: number
-  isAboveTheFold: boolean
-  isLcp: boolean
-  isFavorite: boolean
-  favoriteCount: number
-  onOpenImage: (image: GalleryImage) => void
-  onToggleFavorite: (id: string) => void
-  adminSelectMode?: boolean
-  isSelected?: boolean
-  selectionOrder?: number | null
-  onToggleSelect?: (image: GalleryImage) => void
-}
+**High-resolution photo discovery, editorial galleries, and fast CDN media delivery.**
 
-export const GalleryCard = React.memo(function GalleryCard({
-  image,
-  idx,
-  isAboveTheFold,
-  isLcp,
-  isFavorite,
-  favoriteCount,
-  onOpenImage,
-  onToggleFavorite,
-  adminSelectMode = false,
-  isSelected = false,
-  selectionOrder = null,
-  onToggleSelect,
-}: GalleryCardProps) {
-  const photos = getGalleryPhotoList(image.src, image.extra_images, image.width, image.height)
-  const [slideIdx, setSlideIdx] = useState(0)
-  const safeSlideIdx = Math.min(slideIdx, Math.max(0, photos.length - 1))
-  const currentPhoto = photos[safeSlideIdx] || {
-    url: image.src,
-    width: image.width,
-    height: image.height,
-  }
-  const hasCarousel = photos.length > 1
+[![Next.js](https://img.shields.io/badge/Next.js-16.3-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth_&_DB-3FCF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
+[![Upstash Redis](https://img.shields.io/badge/Upstash-Redis_Cache-00E9A3?style=flat-square&logo=redis&logoColor=black)](https://upstash.com/)
 
-  const activeW = currentPhoto.width || image.width
-  const activeH = currentPhoto.height || image.height
+[Explore Live](https://www.hotpicshub.online) · [Image Sitemap](https://www.hotpicshub.online/sitemap-images.xml) · [RSS Feed](https://www.hotpicshub.online/feed.xml)
 
-  const cardAspect = getGalleryCardAspect({
-    width: activeW,
-    height: activeH,
-    ratio: image.ratio,
-  })
-  const itemAspectRatio = cardAspect.ratio.toFixed(4)
+</div>
 
-  const descriptiveAlt = formatImageAltText({
-    altText: image.alt_text,
-    title: image.title,
-    modelName: image.model_name,
-    categoryName: image.category,
-    celebrityName: image.celebrity_name,
-    creatorName: image.creator_name,
-    id: image.id,
-  })
+---
 
-  // Cap thumbnail dimension for gallery masonry cards (~175px mobile, max ~320px desktop).
-  // Even at 2x DPR, 600px width delivers razor-sharp HD while preventing multi-megabyte payloads.
-  const thumbWidth = Math.min(activeW || 600, 600)
-  const thumbHeight =
-    activeW && activeH
-      ? Math.round(thumbWidth * (activeH / activeW))
-      : image.ratio === 'aspect-[4/3]'
-        ? Math.round(thumbWidth * 0.75)
-        : Math.round(thumbWidth * 1.33)
+## Overview
 
-  return (
-    <article
-      data-idx={idx}
-      data-image-id={image.id}
-      className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 md:mb-4 ${
-        isSelected
-          ? 'border-primary ring-2 ring-primary/80 shadow-lg'
-          : 'border-border/60 [@media(hover:hover)]:hover:border-foreground/15'
-      } ${!isAboveTheFold ? 'gallery-card-deferred' : ''}`}
-      style={{
-        contain: 'paint layout',
-      }}
-    >
-      <Link
-        href={`/photo/${image.id}`}
-        onClick={(event) => {
-          if (adminSelectMode && onToggleSelect) {
-            event.preventDefault()
-            onToggleSelect(image)
-            return
-          }
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
-            return
-          }
-          event.preventDefault()
-          onOpenImage(image)
-        }}
-        aria-label={adminSelectMode ? `Select ${descriptiveAlt}` : `View ${descriptiveAlt}`}
-        title={descriptiveAlt}
-        className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
-        style={{ aspectRatio: itemAspectRatio }}
-      >
-        <CldImage
-          src={currentPhoto.url}
-          alt={hasCarousel ? `${descriptiveAlt} (${safeSlideIdx + 1} of ${photos.length})` : descriptiveAlt}
-          width={thumbWidth}
-          height={thumbHeight}
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
-          className={`h-full w-full ${
-            cardAspect.isHorizontal ? 'object-cover' : 'object-contain'
-          } [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]`}
-          priority={isLcp && safeSlideIdx === 0}
-          loading={isAboveTheFold && safeSlideIdx === 0 ? 'eager' : 'lazy'}
-          decoding="async"
-          format="auto"
-          quality="auto"
-        />
-      </Link>
+**HotPicsHub** is a full-stack Next.js App Router media gallery platform built for fast browsing, structured entity discovery, and automated content curation. It pairs a responsive masonry feed and horizontal model discovery strip with server-side Redis caching, hybrid Cloudinary/CDN image delivery, and a complete admin studio.
 
-      {/* Multi-photo carousel controls (when post has 2+ photos) */}
-      {hasCarousel && (
-        <>
-          <span
-            className="pointer-events-none absolute right-13 top-3 z-10 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/80 px-2 py-1 text-[10px] font-semibold text-white tabular-nums"
-            aria-label={`Photo ${safeSlideIdx + 1} of ${photos.length}`}
-          >
-            <Images className="size-3" />
-            {safeSlideIdx + 1}/{photos.length}
-          </span>
+## Highlights
 
-          <button
-            type="button"
-            onClick={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              setSlideIdx((prev) => (prev <= 0 ? photos.length - 1 : prev - 1))
-            }}
-            aria-label="Previous photo in set"
-            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 grid size-7 sm:size-8 place-items-center rounded-full bg-black/75 text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-black/95 transition cursor-pointer"
-          >
-            <ChevronLeft className="size-4" />
-          </button>
+- **Discovery & Masonry Gallery** — Seeded home feed with configurable grid density, instant sorting (`Default`, `Most Liked`, `Most Viewed`, `Newest`, `Oldest`), infinite scroll, and a compact horizontal avatar strip (`Pornstar`, `Bollywood`, `Creators`) powered by server-side `/api/images` filtering.
+- **Hybrid Media Pipeline** — `CldImage` routes Cloudinary assets through `next-cloudinary` (`format="auto"`, `quality="auto"`, `dpr="auto"`) while serving external CDN URLs directly with `referrerPolicy="no-referrer"`, `loading="lazy"`, and automatic `/api/pornpics/image-proxy` fallback.
+- **Layered Caching** — Upstash Redis caching (`lib/cache`) with tag-based invalidation, seeded feed memoization, and `IntersectionObserver`-driven client scroll affordances.
+- **SEO & Structured Data** — Dynamic `Metadata`, OpenGraph tags, `WebSite` / `Organization` / `ImageGallery` JSON-LD schemas, XML image sitemaps (`/sitemap-images.xml`), RSS (`/feed.xml`), and IndexNow indexing support.
+- **Admin Studio** — Dedicated `/admin` workspace for bulk uploads, Pornpics & Instagram import workflows, entity management (models, pornstars, celebrities, creators, categories, tags), and user administration.
+- **Compliance & Community** — Built-in Supabase authentication, user profiles, collections, favorites, public uploads, feedback/contact routing via Resend, and `/2257`, `/dmca`, `/privacy`, and `/terms` pages.
 
-          <button
-            type="button"
-            onClick={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              setSlideIdx((prev) => (prev >= photos.length - 1 ? 0 : prev + 1))
-            }}
-            aria-label="Next photo in set"
-            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 grid size-7 sm:size-8 place-items-center rounded-full bg-black/75 text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-black/95 transition cursor-pointer"
-          >
-            <ChevronRight className="size-4" />
-          </button>
+---
 
-          <div className="pointer-events-auto absolute bottom-11 left-1/2 z-10 -translate-x-1/2 flex items-center gap-1 rounded-full bg-black/65 px-2 py-1">
-            {photos.slice(0, 8).map((_, dotIdx) => (
-              <button
-                key={dotIdx}
-                type="button"
-                aria-label={`Show photo ${dotIdx + 1}`}
-                onClick={(event) => {
-                  event.preventDefault()
-                  event.stopPropagation()
-                  setSlideIdx(dotIdx)
-                }}
-                className={`size-1.5 rounded-full transition cursor-pointer ${
-                  dotIdx === safeSlideIdx ? 'bg-white' : 'bg-white/40 hover:bg-white/75'
-                }`}
-              />
-            ))}
-          </div>
-        </>
-      )}
+## Screenshots
 
-      {/* Admin Carousel Select Overlay Pill (only visible in admin carousel mode) */}
-      {adminSelectMode && onToggleSelect && (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.preventDefault()
-            event.stopPropagation()
-            onToggleSelect(image)
-          }}
-          aria-label={isSelected ? `Remove ${descriptiveAlt} from carousel` : `Add ${descriptiveAlt} to carousel`}
-          className={`absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold shadow-md transition cursor-pointer ${
-            isSelected
-              ? 'border-primary bg-primary text-primary-foreground'
-              : 'border-white/50 bg-black/75 text-white hover:bg-black/95'
-          }`}
-        >
-          {isSelected ? (
-            <>
-              <Check className="size-3.5 stroke-[3]" />
-              <span>{selectionOrder === 1 ? '#1 Cover' : `#${selectionOrder}`}</span>
-            </>
-          ) : (
-            <span>+ Select</span>
-          )}
-        </button>
-      )}
+### Home Gallery & Masonry Feed
+Responsive dark-mode masonry grid with instant sort controls (`Default`, `Most Liked`, `Most Viewed`, `Newest`, `Oldest`), grid density selector (`Normal` / compact), `Surprise me` shuffle, and `Ctrl+K` quick search.
 
-      <button
-        onClick={(event) => {
-          event.stopPropagation()
-          onToggleFavorite(image.id)
-        }}
-        aria-label={isFavorite ? 'Remove from saved' : 'Save photo'}
-        title={isFavorite ? 'Saved' : 'Save'}
-        className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 focus-visible:opacity-100 ${
-          isFavorite
-            ? 'text-amber-500 opacity-100 shadow-sm'
-            : 'text-foreground opacity-100 hover:text-amber-500 md:opacity-60 md:group-hover:opacity-100'
-        }`}
-      >
-        <Bookmark className={`size-4 ${isFavorite ? 'fill-current text-amber-500' : ''}`} />
-      </button>
+![HotPicsHub Home Gallery](./docs/screenshots/home-gallery.png)
 
-      {/* Instagram-style favorite counter + contextual person (celebrity, creator, model) links */}
-      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
-        <FavoriteCountBadge
-          count={favoriteCount}
-          views={image.views ?? 0}
-          dislikes={image.dislikes_count ?? 0}
-          comments={image.comments_count ?? 0}
-          className="pointer-events-auto"
-        />
-        {(image.model_name || image.celebrity_name || image.creator_name) && (
-          <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
-            {image.celebrity_name && image.celebrity_slug && (
-              <Link
-                href={`/celebrity/${image.celebrity_slug}`}
-                onClick={(e) => e.stopPropagation()}
-                className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
-                title={image.celebrity_name}
-              >
-                {image.celebrity_name}
-              </Link>
-            )}
-            {image.creator_name && image.creator_slug && (
-              <Link
-                href={`/creator/${image.creator_slug}`}
-                onClick={(e) => e.stopPropagation()}
-                className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
-                title={image.creator_name}
-              >
-                {image.creator_name}
-              </Link>
-            )}
-            {image.model_name && image.model_slug && (
-              <Link
-                href={`/models/${image.model_slug}`}
-                onClick={(e) => e.stopPropagation()}
-                className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
-                title={image.model_name}
-              >
-                {image.model_name}
-              </Link>
-            )}
-          </div>
-        )}
-      </div>
-    </article>
-  )
-})
+### Beeg-Style Model Discovery Strip
+Switching the discovery dropdown to **Pornstar**, **Bollywood**, or **Creators** reveals a compact horizontal circular avatar strip with hover-expanding profile capsules, edge fades, and server-filtered `/api/images` queries.
+
+![Beeg-Style Pornstar Discovery Strip](./docs/screenshots/discovery-pornstar.png)
+
+### Pornstars & Models Directory
+Dedicated directory pages (`/pornstar`, `/celebrities`, `/creators`) featuring popularity sorting, A–Z index filtering, live search, gallery counts, and verified profile badges.
+
+![Top Pornstars Directory](./docs/screenshots/models-directory.png)
+
+### Mobile-First Responsive Experience
+Adaptive two-column mobile masonry layout with collapsible drawer navigation, touch-friendly horizontal scroll tracks (`overscroll-behavior-x: contain`), and quick bookmarking.
+
+<div align="center">
+  <img src="./docs/screenshots/mobile-view.png" alt="HotPicsHub Mobile View" width="320" />
+</div>
+
+---
+
+## Standout Features
+
+| Feature | How It Works |
+| :--- | :--- |
+| **Server-Side Discovery Filtering** | `useDiscoveryFilter` + `/api/images` filter directly by `section`, `model`, `celebrity`, or `creator` on the server with `AbortController` cancellation and in-memory key caching so switching models is instant. |
+| **Zero-Reflow Carousel Affordances** | `HomeDiscoveryNav` uses `IntersectionObserver` edge sentinels (`startSentinelRef`, `endSentinelRef`) and `React.memo` tracks to render `<` / `>` controls and edge fades without synchronous layout thrashing. |
+| **Smart CDN + Proxy Fallback** | `CldImage` serves Cloudinary assets with automatic format/quality/DPR negotiation and external URLs with `referrerPolicy="no-referrer"`, falling back automatically to `/api/pornpics/image-proxy` on hotlink errors. |
+| **Keyboard-First Search & History** | Global `Ctrl+K` shortcut opens search with debounced live suggestions (`/api/search/suggestions`) and persisted user/local search history. |
+| **Interactive Lightbox & Carousels** | `ImageViewerModal` supports multi-image carousel sets, keyboard navigation, view-count deduplication, favorite/dislike reactions, and related-gallery suggestions (`/api/images/related`). |
+| **Automated Ingestion & SEO Sync** | Admin pipelines import galleries from Pornpics and Instagram, sync model ranks (`sync:ranks`, `sync:iafd`), and notify search engines via IndexNow (`/api/admin/indexnow`). |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Client["Client UI (ExploreApp / HomeDiscoveryNav)"] -->|"GET /api/images?section=...&model=..."| API["Next.js Route Handlers"]
+  Client -->|"Direct CDN or Cloudinary"| Media["CldImage + Image Proxy"]
+  API -->|"Cache Hit / Tag Invalidation"| Redis["Upstash Redis"]
+  API -->|"Query & Auth"| Supabase["Supabase (Postgres + Auth)"]
+  Admin["/admin Studio"] -->|"Upload & Sync"| Cloudinary["Cloudinary"]
+  Admin -->|"Mutations + IndexNow"| Supabase
 ```
 
-### lib/utils.ts
+---
 
-| Field | Value |
-| --- | --- |
-| Bytes | 8065 |
-| Score | 120 |
-| Why | changed |
-| Status | Full content |
+## Tech Stack
 
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | Next.js 16.3.3 (App Router), React 19, TypeScript 5.7 |
+| **Styling & UI** | Tailwind CSS v4, `@base-ui/react`, `lucide-react`, `sonner`, `shadcn` |
+| **Data & State** | `@tanstack/react-query`, custom hooks (`hooks/use-discovery-filter.ts`) |
+| **Database & Auth** | Supabase (`@supabase/ssr`, `@supabase/supabase-js`) |
+| **Media Storage** | Cloudinary (`cloudinary`, `next-cloudinary`) + image proxy route |
+| **Caching & Search** | Upstash Redis (`@upstash/redis`), IndexNow |
+| **Observability & Testing** | Vercel Analytics, Vercel Speed Insights, Playwright |
 
-```ts
-import { clsx, type ClassValue } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+---
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+## Route Structure
 
-/**
- * Unbiased Fisher–Yates shuffle. Returns a NEW array; the input is not mutated.
- */
-export function shuffleArray<T>(items: readonly T[]): T[] {
-  const arr = [...items]
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    const tmp = arr[i]
-    arr[i] = arr[j]
-    arr[j] = tmp
-  }
-  return arr
-}
+| Area | Key Routes |
+| :--- | :--- |
+| **Public Discovery** | `/`, `/models/[slug]`, `/pornstar`, `/celebrity/[slug]`, `/celebrities`, `/creator/[slug]`, `/creators` |
+| **Taxonomies & Media** | `/categories/[slug]`, `/tags/[slug]`, `/collections/[slug]`, `/community/[slug]`, `/photo/[id]` |
+| **User & Auth** | `/login`, `/register`, `/auth/callback`, `/profile`, `/favorites`, `/upload`, `/user/[id]` |
+| **Admin Studio** | `/admin/images`, `/admin/upload`, `/admin/bulk-upload`, `/admin/pornpics`, `/admin/instagram`, `/admin/models`, `/admin/pornstars`, `/admin/celebrities`, `/admin/creators`, `/admin/categories`, `/admin/tags`, `/admin/users`, `/admin/accounts` |
+| **APIs & Feeds** | `/api/images`, `/api/search`, `/api/search/suggestions`, `/api/models/[slug]`, `/api/pornpics/*`, `/api/admin/*`, `/sitemap-images.xml`, `/feed.xml` |
+| **Legal & Support** | `/2257`, `/dmca`, `/privacy`, `/terms`, `/contact` |
 
-/**
- * Pseudo-random generator (Mulberry32) for deterministic seeding.
- */
-function createSeededRandom(seed: number | string) {
-  let s = typeof seed === 'number' ? seed : 0
-  if (typeof seed === 'string') {
-    for (let i = 0; i < seed.length; i++) {
-      s = ((s << 5) - s + seed.charCodeAt(i)) | 0
-    }
-  }
-  return function () {
-    let t = (s += 0x6d2b79f5)
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
+---
 
-/**
- * Deterministic Fisher–Yates shuffle using a seed.
- * Given the same seed and items, produces the exact same permutation.
- * Preserves session consistency across back/forward and multi-page navigation.
- */
-export function seededShuffleArray<T>(items: readonly T[], seed: number | string): T[] {
-  const random = createSeededRandom(seed)
-  const arr = [...items]
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    const tmp = arr[i]
-    arr[i] = arr[j]
-    arr[j] = tmp
-  }
-  return arr
-}
+## Quick Start
 
-/**
- * Restores an image array according to a stored ID order (e.g. from sessionStorage).
- * Any newly added items not present in storedIds are appended at the end.
- */
-export function applyStoredOrder<T extends { id: string }>(
-  items: readonly T[],
-  storedIds: readonly string[]
-): T[] {
-  if (!storedIds || storedIds.length === 0) return [...items]
-  const map = new Map<string, T>()
-  for (const item of items) {
-    map.set(item.id, item)
-  }
-  const ordered: T[] = []
-  for (const id of storedIds) {
-    const item = map.get(id)
-    if (item) {
-      ordered.push(item)
-      map.delete(id)
-    }
-  }
-  for (const remaining of map.values()) {
-    ordered.push(remaining)
-  }
-  return ordered
-}
+### 1. Install dependencies
 
-// ---------------------------------------------------------------------------
-// Masonry packing
-// ---------------------------------------------------------------------------
+```bash
+npm install
+```
 
-/** The aspect information a masonry card needs to be placed. */
-export type AspectRatioInput = {
-  width?: number | null
-  height?: number | null
-  /** Legacy ratio bucket used when the real pixel size is unknown. */
-  ratio?: string | null
-}
+### 2. Configure environment variables
 
-/** Height ÷ width for a portrait (3:4) card — also the safe default. */
-export const PORTRAIT_HEIGHT_RATIO = 4 / 3
-/** Height ÷ width for a landscape (4:3) card. */
-export const LANDSCAPE_HEIGHT_RATIO = 3 / 4
+Copy `.env.local.example` to `.env.local` and fill in your credentials:
 
-/**
- * Compute rendered card aspect ratio (`width / height`).
- * Horizontal (landscape) cards are given a slightly taller frame so they
- * feel balanced next to vertical cards without squishing overlay badges.
- */
-export function getGalleryCardAspect(image: AspectRatioInput): {
-  ratio: number
-  isHorizontal: boolean
-} {
-  if (image.width && image.height && image.width > 0 && image.height > 0) {
-    const natural = image.width / image.height
-    if (natural > 1.02) {
-      const adjusted = Math.min(1.33, Math.max(1.08, natural * 0.85))
-      return { ratio: adjusted, isHorizontal: true }
-    }
-    return { ratio: natural, isHorizontal: false }
-  }
-  if (image.ratio === 'aspect-[4/3]') {
-    return { ratio: 1.15, isHorizontal: true }
-  }
-  return { ratio: 0.75, isHorizontal: false }
-}
+```bash
+cp .env.local.example .env.local
+```
 
-/**
- * Relative height of a card, expressed as `height / width`. This is only used
- * to decide *which column* a card belongs to — the browser still sizes the
- * real card from the image's own `width`/`height`, so the two never disagree.
- */
-export function heightRatio(image: AspectRatioInput): number {
-  return 1 / getGalleryCardAspect(image).ratio
-}
+<details>
+<summary>Environment Variables Reference</summary>
 
-/** Vertical gutter cost in the same units as `heightRatio` (≈16px / 320px). */
-const GUTTER_UNIT = 0.05
+| Variable | Purpose |
+| :--- | :--- |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary media storage & transformations |
+| `CLOUDINARY_UPLOAD_FOLDER` | Target upload folder (defaults to `Home/Girls`) |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Supabase database & SSR authentication |
+| `ADMIN_USER_ID` | Supabase auth user ID granted `/admin` access |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Redis caching & rate limiting (falls back to `UPSTASH_KV_REST_API_*`) |
+| `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_VIDEO_SITE_URL` | Canonical web & video subdomain URLs |
+| `INDEXNOW_API_KEY` | Instant search indexing via IndexNow |
+| `RESEND_API_KEY`, `FEEDBACK_TO_EMAIL`, `FEEDBACK_FROM_EMAIL` | Public contact & feedback email delivery |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | Optional search console verification overrides |
 
-export type MasonryColumn<T> = Array<{ item: T; index: number }>
+</details>
 
-/**
- * Packs `items` into `columnCount` balanced columns the way Pinterest does:
- * every card is appended to whichever column is currently the shortest.
- *
- * Two properties matter for an infinite-scroll gallery:
- *
- *  1. **Prefix stable.** A card's column depends only on the cards before it,
- *     so appending the next page of results never moves a card that is already
- *     on screen — the reader keeps their place while scrolling.
- *  2. **Nothing is skipped.** Cards fill leftover space at the bottom of a
- *     short column instead of waiting for the next row, which is what removes
- *     the vertical holes a CSS multi-column (`columns-*`) grid produces.
- *
- * `index` is the card's position in the input array, so callers can keep using
- * it for `data-idx`, viewer order and impression tracking.
- */
-export function distributeIntoColumns<T>(
-  items: readonly T[],
-  columnCount: number,
-  measure: (item: T) => number = () => 1
-): MasonryColumn<T>[] {
-  const count = Math.max(1, Math.floor(columnCount) || 1)
-  const columns: MasonryColumn<T>[] = Array.from({ length: count }, () => [])
-  const heights = new Array<number>(count).fill(0)
+### 3. Run the development server
 
-  for (let index = 0; index < items.length; index++) {
-    const item = items[index]
-    let shortest = 0
-    for (let c = 1; c < count; c++) {
-      // `- 1e-6` keeps ties going to the left-most column.
-      if (heights[c] < heights[shortest] - 1e-6) shortest = c
-    }
-    heights[shortest] += Math.max(measure(item), 0.01) + GUTTER_UNIT
-    columns[shortest].push({ item, index })
-  }
+```bash
+npm run dev
+```
 
-  return columns
-}
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-export type MasonryState<T> = {
-  columnCount: number
-  columns: MasonryColumn<T>[]
-  heights: number[]
-  itemCount: number
-}
+---
 
-/**
- * Incremental masonry packing: reuses existing column assignments and heights
- * when items are appended, avoiding full O(N) recalculation and preserving
- * object identity for already-rendered items so React can skip virtual DOM diffing.
- */
-export function distributeIntoColumnsIncremental<T>(
-  items: readonly T[],
-  columnCount: number,
-  measure: (item: T) => number = () => 1,
-  prevState?: MasonryState<T> | null
-): { columns: MasonryColumn<T>[]; state: MasonryState<T> } {
-  const count = Math.max(1, Math.floor(columnCount) || 1)
+## Available Scripts
 
-  // Re-use previous state if column count is unchanged and new items are merely appended
-  if (
-    prevState &&
-    prevState.columnCount === count &&
-    prevState.itemCount <= items.length &&
-    prevState.columns.length === count
-  ) {
-    const columns: MasonryColumn<T>[] = prevState.columns.map((col) => [...col])
-    const heights = [...prevState.heights]
-
-    for (let index = prevState.itemCount; index < items.length; index++) {
-      const item = items[index]
-      let shortest = 0
-      for (let c = 1; c < count; c++) {
-        if (heights[c] < heights[shortest] - 1e-6) shortest = c
-      }
-      heights[shortest] += Math.max(measure(item), 0.01) + GUTTER_UNIT
-      columns[shortest].push({ item, index })
-    }
-
-    const state: MasonryState<T> = {
-      columnCount: count,
-      columns,
-      heights,
-      itemCount: items.length,
-    }
-    return { columns, state }
-  }
-
-  // Full recalculation if column count changed or items were replaced/reordered
-  const columns: MasonryColumn<T>[] = Array.from({ length: count }, () => [])
-  const heights = new Array<number>(count).fill(0)
-
-  for (let index = 0; index < items.length; index++) {
-    const item = items[index]
-    let shortest = 0
-    for (let c = 1; c < count; c++) {
-      if (heights[c] < heights[shortest] - 1e-6) shortest = c
-    }
-    heights[shortest] += Math.max(measure(item), 0.01) + GUTTER_UNIT
-    columns[shortest].push({ item, index })
-  }
-
-  const state: MasonryState<T> = {
-    columnCount: count,
-    columns,
-    heights,
-    itemCount: items.length,
-  }
-
-  return { columns, state }
-}
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Start the production server |
+| `npm run sync:ranks` | Run `scripts/sync-pornhub-ranks.ts` once |
+| `npm run sync:ranks:daemon` | Run `scripts/cron-weekly-sync.ts` for scheduled rank sync |
+| `npm run sync:iafd` | Sync model metadata via `scripts/sync-iafd-data.ts` |
+| `npm run diagnose:masonry` | Run `scripts/diagnose-masonry.ts` layout diagnostics |
 ```
 
 ### .agents/skills/hallmark/references/themes/README.md
@@ -1407,20 +1037,6 @@ Open `/admin/instagram` in HotPicsHub Studio (`http://localhost:3000/admin/insta
 ## Configurable Port
 
 Click the gear icon (`⚙`) in the extension Side Panel header to point to a different localhost port (e.g., `http://localhost:3001` or `http://127.0.0.1:3000`).
-```
-
-### README.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 164 |
-| Score | 105 |
-| Why | project-metadata, high-signal-doc |
-| Status | Full content |
-
-
-```markdown
-[![Netlify Status](https://api.netlify.[REDACTED:ENTROPY])](https://app.netlify.com/projects/hotpicshub/deploys)
 ```
 
 ### next.config.mjs
@@ -6451,6 +6067,77 @@ shadcn keeps full colour values in its own variables and maps them in `@theme in
 shadcn's `accent` is a hover surface and its `muted` a quiet background, so its `@theme inline` block defines `--color-accent` and `--color-muted` with meanings that collide with Hallmark's. In a shadcn project, keep Hallmark's two tokens out of `@theme` and let the page CSS reach them through `var()`, or rename them there (`--color-signal`, `--color-ink-3`) and say so in the handoff.
 ```
 
+### .agents/skills/hallmark/references/fonts.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 5302 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Fonts
+
+Loaded on a custom run. A catalog theme has already named its faces; do not read this to second-guess it.
+
+**Needs before reading:** the page's idea and what it shows. **Gives:** a display face, a body face, an optional outlier, and the load rules.
+
+## The rule
+
+One display face and one body face, or one family for both; an optional outlier carries exactly one role (a wordmark, a headline figure, code). A custom run picks a display face no catalog theme sets: `node <skill-dir>/scripts/theme.mjs check --face "<face>"` refuses the ones in use, so run it before writing the token. The lists below already leave those faces out. Choose the class the idea calls for, then two or three faces from it, and decide on the real headline set in each, by shape and colour on the page; a face's name, its reputation or a subject association is not a reason. Free faces only unless the user has confirmed a licence; variable fonts preferred.
+
+## Banned as a default
+
+Every model reaches for these first, so they read as unchosen: Inter, Roboto, Open Sans, Lato, Poppins, Source Sans, Nunito, Montserrat, Raleway, Work Sans, DM Sans, Plus Jakarta Sans, system-ui, Arial and Helvetica as a display or body face; Merriweather, Lora and Georgia as the body serif; Courier New or the system mono. A page may still use one of them when the user asks for it or the pre-flight found it in the project; then the stamp says so.
+
+**Saturated** (fine faces, but the first answer, so they want an argument in the Picks block): Playfair Display, Cormorant Garamond, DM Serif Display, Fraunces, Instrument Serif, Recoleta, Space Grotesk, Hubot Sans, Bebas Neue and Unbounded as display; Geist, Instrument Sans and Mona Sans as the body or the whole page.
+
+## Sources
+
+- **Google Fonts.** Free, served from a CDN, works everywhere. The default source.
+- **Fontshare** (Indian Type Foundry). Free for commercial use, foundry grade. One line: `<link href="https://api.fontshare.com/v2/css?f[]=<family>@<weights>&display=swap" rel="stylesheet">`.
+- **A foundry** (Klim, Pangram Pangram, Production Type, Lineto, Colophon) only when the user has confirmed the licence; then ask which and pick from it directly.
+
+## Display faces the catalog does not use
+
+| Class | Faces (source) |
+| --- | --- |
+| Roman serif | EB Garamond, Cardo, Castoro, Piazzolla, Alegreya, Marcellus (Google); Gambetta, Recia (Fontshare) |
+| High-contrast serif | Gloock, Libre Bodoni, Abril Fatface, Rozha One, Besley (Google); Erode, Melodrama (Fontshare) |
+| Slab serif | Arvo, Hepta Slab, Domine, Alfa Slab One, Solway (Google); Bespoke Slab (Fontshare; old-style figures that ignore `lining-nums`, so figures go in the body face) |
+| Grotesk sans | Rethink Sans, Reddit Sans, Albert Sans (Google); Clash Grotesk, Supreme (Fontshare) |
+| Geometric sans | Lexend, League Spartan, Afacad (Google); Satoshi, Technor, Excon (Fontshare) |
+| Rounded sans | Inclusive Sans, Nunito Sans at 700 only with an argument, Varela Round (Google); Chubbo, Comico (Fontshare) |
+| Condensed and heavy | Teko, Tektur, Michroma, Antonio (Google); Clash Display, Panchang, Khand, Telma, Stardom, Array (Fontshare) |
+| Mono as display | Space Mono, Fragment Mono, Red Hat Mono, Spline Sans Mono, Sometype Mono (Google) |
+| Pixel | Press Start 2P, VT323, Pixelify Sans, Tiny5, DotGothic16, Workbench (Google) |
+| Handwritten | Shantell Sans, Caveat, Gochi Hand, Reenie Beanie (Google); Sharpie (Fontshare) |
+
+## Body faces
+
+A body face may be one the catalog uses; bodies are not a theme's signature. Sans: Hanken Grotesk, IBM Plex Sans, Figtree, Onest, Sofia Sans, Golos Text, Karla, Chivo, Albert Sans, Public Sans, Archivo, Manrope (Google); Switzer, General Sans, Satoshi (Fontshare). Serif: Newsreader, Source Serif 4, Literata, Spectral, Crimson Pro, EB Garamond, Piazzolla (Google); Sentient (Fontshare). Mono for code, figures and measurements: Geist Mono, JetBrains Mono, IBM Plex Mono, DM Mono, Fira Code, Azeret Mono, Chivo Mono, Overpass Mono (Google).
+
+## The wordmark
+
+The wordmark in the nav and footer may take a different face from the body, and on tone-rich pages it should: collapsing it into the body family flattens the hierarchy and the page reads as un-branded. It is the outlier's one role when the page has no other:
+
+```css
+:root { --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Gambetta", ui-serif, serif; }
+.wordmark { font-family: var(--font-outlier); font-weight: 600; letter-spacing: -0.015em; }
+```
+
+Collapse to one family only when the body voice is the brand (a letter, a manifesto, a long document); then the wordmark takes the family's display cut or its heaviest weight. A product page whose wordmark is the body face at 600 is the un-designed default.
+
+## Loading
+
+- Load only the weights the page uses, as one `<link>` per source, with `display=swap`; `<link rel="preconnect">` to the host first.
+- `@font-face` for a self-hosted face carries `font-display: swap` and a metric-matched fallback (`size-adjust`, `ascent-override`, `descent-override`, `line-gap-override`) so the swap does not reflow the fold.
+- Never synthesise bold or italic: `font-synthesis: none`, and load the italic if a head uses it.
+- A variable font loads once and gives every weight; prefer it where the family ships one.
+```
+
 ### .agents/skills/hallmark/references/genres/atmospheric.md
 
 | Field | Value |
@@ -6525,21 +6212,130 @@ A masthead, a quiet edge-aligned bar, a colophon, a letter close. A marquee foot
 Stamp: `genre: editorial`.
 ```
 
-### .vscode/settings.json
+### .agents/skills/hallmark/references/genres/modern-minimal.md
 
 | Field | Value |
 | --- | --- |
-| Bytes | 122 |
+| Bytes | 1551 |
 | Score | 0 |
 | Why | context |
 | Status | Full content |
 
 
-```json
-{
-  "css.lint.unknownAtRules": "ignore",
-  "scss.lint.unknownAtRules": "ignore",
-  "less.lint.unknownAtRules": "ignore"
+```markdown
+# Genre: modern-minimal
+
+The polished product page: SaaS, enterprise, API, platform, developer tool, infra, B2B, dashboards, billing. Minimalism with conviction, not the absence of choice. Also picked when the user names a brand colour and the rest of the prompt is restrained. The deal leans toward this genre's themes.
+
+## Voice
+
+- **Accent:** ink, or one hue on focus rings and one control; colour floods only under a declared posture.
+- **Layout:** two-column heroes (the title and its line beside a big slot), wide product visuals, thin visible borders rather than hairlines.
+- **Motion:** minimal; reveals off; the page is composed.
+- **Copy:** declarative, specific, technical. "Built for X" only when X is concrete.
+
+## Allowed here
+
+Pill controls, filled and outlined, with an ink-filled primary beside an outlined secondary; pure white paper (gate 7b is loosened) and zero-chroma neutrals (gate 22 is loosened); a refined surface with a very subtle border and an 8px radius; large tight-set display.
+
+## Refused here
+
+An italic serif body; hairline-everything; asymmetric prose columns; drop caps, fleurons, ornament; overshoot easing; gradient text; glass; a code or terminal register as decoration when the product is not a developer tool; a monospace label voice (64).
+
+## Chrome that fits
+
+A dense balanced bar, a floating pill, a mega-menu, a visible search pill, or vast space between a wordmark and one action. Broadsheet furniture and marquee footers fight the register. Affinities, not assignments.
+
+Stamp: `genre: modern-minimal`.
+```
+
+### .agents/skills/hallmark/references/genres/playful.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1610 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+# Genre: playful
+
+Pages that should feel alive rather than tidy: a prompt that asks for playful, fun, friendly or soft, or one for kids, games or a community. A consumer or family prompt without that ask stays editorial. The deal leans toward this genre's themes, which run from soft and warm to loud and retro.
+
+## Voice
+
+- **Accent:** soft and low-chroma by default; a declared Full-palette or Drenched posture lifts chroma to 0.24 across three or four named roles, each with a job.
+- **Layout:** rounded surfaces (12px cards, 8px inputs, pills, unless the theme sets its radius), soft offset shadows, tinted alternating bands.
+- **Motion:** responsive to the pointer; one small entrance on the page, its one reveal (`craft.md` § 5); a spring only under a declared spring posture, on the primary CTA and one character moment (gate 12's exception).
+- **Copy:** warm, direct, specific; no quirk for its own sake.
+
+## Allowed here
+
+Soft drop shadows with an offset; hover lifts on cards; a hard-offset shadow when the theme declares it as material; a single character moment; emoji inside a sentence, never as an ornament or icon.
+
+## Refused here
+
+Saturated consumer pinks and violets without a declared posture; Comic-style faces; bounce on anything but the declared moments; glass; gradient text; decorative status dots and sticker-style pills stamped on every element (63, 66).
+
+## Chrome that fits
+
+A heavy slab bar, a dense bar with rounded knobs, a banner, a marquee footer. A masthead or a blurred pill fights the register; a solid pill does not. Affinities, not assignments.
+
+Stamp: `genre: playful`.
+```
+
+### .agents/skills/hallmark/references/macrostructures/01-bento-grid.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 1554 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```markdown
+## 01 · Bento Grid
+
+Modular blocks of varying sizes laid out as an irregular grid. Each block is a feature, a figure the user gave, an image or a supplied quote. Rhythm comes from size variation, not card uniformity.
+
+- **Heading:** a display head over the grid's first row; the hero is one screen and the grid starts inside it or right under it (44c), never a tall empty band.
+- **Body:** asymmetric grid, six to nine blocks of mixed spans (1×1, 2×1, 1×2, 2×2); image-bearing tracks `minmax(0, 1fr)` (50).
+- **Divider:** one gap, `--gap-columns`; no rules; the grid is the rhythm.
+- **Button:** an outlined chip in the hero; inside a tile, a typographic link carrying a verb.
+- **Image:** tightly cropped inside individual blocks; never full-bleed.
+- **Reveal:** none, or one one-shot fade as the grid enters.
+
+Reach for it when the prompt is "many small things to show": a feature page, a SaaS landing, anywhere visitors have several equally valid entry points. A block holding a figure or a quote exists only when the user supplied it (46a).
+
+Avoid when the message is one hero idea. Bento spreads attention; a one-idea page wants Marquee or Stat-Led.
+
+Compositions: Bento and Grid (`layout.md` § 5).
+
+**Sample opening lines** (imitate the specificity, not the wording):
+> *"Distributed tracing that explains itself."* Names the category and the promise in five words (Tracejam).
+> *"An API for sending mail from code."* Names the product class and the reader.
+> *"Everything a small kitchen needs to sell online."* Names the scale and the job.
+```
+
+### .agents/skills/hallmark/scripts/fixtures/tailwind-fail/style.css
+
+| Field | Value |
+| --- | --- |
+| Bytes | 213 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```css
+/* Hallmark · fixture: tailwind-fail · every utility tell, one per element */
+:root {
+  --color-paper: oklch(18% 0.02 270);
+  --color-ink: oklch(95% 0.01 270);
+  --color-glow: oklch(62% 0.25 300 / 0.6);
 }
 ```
 
@@ -6555,18 +6351,4 @@ Stamp: `genre: editorial`.
 
 ```txt
 3e25a933780c41c1b84ffa40e20ff6f2
-```
-
-### public/45243ed2d3724744a0417a0c31bd4f04.txt
-
-| Field | Value |
-| --- | --- |
-| Bytes | 33 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```txt
-45243ed2d3724744a0417a0c31bd4f04
 ```
