@@ -34,27 +34,40 @@
 
 ## Screenshots
 
-### Home Gallery & Masonry Feed
-Responsive dark-mode masonry grid with instant sort controls (`Default`, `Most Liked`, `Most Viewed`, `Newest`, `Oldest`), grid density selector (`Normal` / compact), `Surprise me` shuffle, and `Ctrl+K` quick search.
+### Home Gallery & Compact Masonry Feed
+Dark-mode masonry feed with the quick-discovery `#` bar, `Sort` / `Grid: Compact` / `Surprise me` toolbar, `Ctrl+K` search, and photo cards displaying view and like counters.
 
-![HotPicsHub Home Gallery](./docs/screenshots/home-gallery.png)
+![HotPicsHub Home Gallery](https://i.ibb.co/7tCK7cp8/Screenshot-2026-12-11-190721.png)
 
-### Beeg-Style Model Discovery Strip
-Switching the discovery dropdown to **Pornstar**, **Bollywood**, or **Creators** reveals a compact horizontal circular avatar strip with hover-expanding profile capsules, edge fades, and server-filtered `/api/images` queries.
+### Interactive Lightbox & "More Like This" Viewer
+Split-pane `ImageViewerModal` featuring keyboard/arrow navigation, a vertical engagement rail (like, dislike, bookmark, collect, comments, fullscreen, download, share), uploader rank attribution, and a live **More Like This** / **Comments** side panel.
 
-![Beeg-Style Pornstar Discovery Strip](./docs/screenshots/discovery-pornstar.png)
+![Interactive Lightbox Viewer](https://i.ibb.co/jkqJR4rG/Screenshot-2026-12-11-191259.png)
 
-### Pornstars & Models Directory
-Dedicated directory pages (`/pornstar`, `/celebrities`, `/creators`) featuring popularity sorting, A–Z index filtering, live search, gallery counts, and verified profile badges.
+### Pornstars Directory (`/pornstar`)
+Ranked performer directory featuring `Most Popular`, `Trending`, `Most Photos`, and `A to Z` tabs, an A–Z quick-filter bar, rank/country badges, verified checkmarks, and gallery counts.
 
-![Top Pornstars Directory](./docs/screenshots/models-directory.png)
+![Top Pornstars Directory](https://i.ibb.co/zTgv93WQ/Screenshot-2026-12-11-191035.png)
 
-### Mobile-First Responsive Experience
-Adaptive two-column mobile masonry layout with collapsible drawer navigation, touch-friendly horizontal scroll tracks (`overscroll-behavior-x: contain`), and quick bookmarking.
+### Celebrities Directory (`/celebrities`)
+Curated celebrity gallery directory with `A–Z` and `Most Photos` sorting, live in-page search, alphabet quick-bar, and verified profile cards.
 
-<div align="center">
-  <img src="./docs/screenshots/mobile-view.png" alt="HotPicsHub Mobile View" width="320" />
-</div>
+![Popular Celebrities Directory](https://i.ibb.co/gFSmGW9w/Screenshot-2026-12-11-191053.png)
+
+### Category Galleries (`/categories/[slug]`)
+Dedicated category pages with breadcrumb navigation, related category chips, adjustable grid density (`Large`, `Normal`, `Compact`), and infinite masonry loading.
+
+![Category Gallery View](https://i.ibb.co/Kz3LWZzD/Screenshot-2026-12-11-190840.png)
+
+### Community Hub & Multi-Photo Carousels (`/community`)
+Community feed supporting **Text**, **RedGIFs / Link**, and swipeable **Photo Set** carousels (`1/4`), topic flairs, contributor stats, `Card` / `Compact` layouts, and `Hot` / `New` / `Top` / `Discussed` sorting.
+
+![Community Hub](https://i.ibb.co/jk2P4rVS/Screenshot-2026-12-11-190930.png)
+
+### User Profile & Reputation System (`/profile`)
+Creator and member profile hub displaying reputation rank badges, points, follower counts, and management tabs for **My Posts**, **Collections**, **My Activity**, and **Profile Settings**.
+
+![User Profile & Reputation](https://i.ibb.co/FL0qgjsY/Screenshot-2026-12-11-191148.png)
 
 ---
 
@@ -65,8 +78,10 @@ Adaptive two-column mobile masonry layout with collapsible drawer navigation, to
 | **Server-Side Discovery Filtering** | `useDiscoveryFilter` + `/api/images` filter directly by `section`, `model`, `celebrity`, or `creator` on the server with `AbortController` cancellation and in-memory key caching so switching models is instant. |
 | **Zero-Reflow Carousel Affordances** | `HomeDiscoveryNav` uses `IntersectionObserver` edge sentinels (`startSentinelRef`, `endSentinelRef`) and `React.memo` tracks to render `<` / `>` controls and edge fades without synchronous layout thrashing. |
 | **Smart CDN + Proxy Fallback** | `CldImage` serves Cloudinary assets with automatic format/quality/DPR negotiation and external URLs with `referrerPolicy="no-referrer"`, falling back automatically to `/api/pornpics/image-proxy` on hotlink errors. |
+| **Interactive Lightbox & Related Feed** | `ImageViewerModal` pairs keyboard-navigable full-size viewing with a vertical reaction/save/download rail and a tabbed **More Like This** + **Comments** sidebar. |
+| **Community Hub & Photo Sets** | `/community` lets members publish multi-photo carousels, RedGIFs embeds, and flaired posts with `Card`/`Compact` view switching and real-time sorting. |
+| **Reputation & Collections** | Users earn rank tiers and points, organize favorites into custom collections (`SaveToCollectionModal`), and manage uploads directly from `/profile`. |
 | **Keyboard-First Search & History** | Global `Ctrl+K` shortcut opens search with debounced live suggestions (`/api/search/suggestions`) and persisted user/local search history. |
-| **Interactive Lightbox & Carousels** | `ImageViewerModal` supports multi-image carousel sets, keyboard navigation, view-count deduplication, favorite/dislike reactions, and related-gallery suggestions (`/api/images/related`). |
 | **Automated Ingestion & SEO Sync** | Admin pipelines import galleries from Pornpics and Instagram, sync model ranks (`sync:ranks`, `sync:iafd`), and notify search engines via IndexNow (`/api/admin/indexnow`). |
 
 ---
