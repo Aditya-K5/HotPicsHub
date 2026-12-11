@@ -1,4 +1,4 @@
-<!-- TokenCap v1.6 Savings: baseline 1,019,268 tok → actual 62,928 tok (93.8% saved) -->
+<!-- TokenCap v1.6 Savings: baseline 1,019,099 tok → actual 65,986 tok (93.5% saved) -->
 # AI ENTRY POINT
 
 This repository has been indexed by TokenCap.
@@ -21,12 +21,12 @@ Do not rediscover the repository from scratch.
 
 | Field | Value |
 | --- | --- |
-| Generated | 2026-12-07T03:13:03.428Z |
+| Generated | 2026-12-07T05:12:46.947Z |
 | Workspace | c:\Users\ap106\Downloads\V0-fixed |
 | Profile | balanced |
-| Selected files | 60 |
-| Source bytes | 219978 |
-| Estimated source tokens | 55943 |
+| Selected files | 56 |
+| Source bytes | 219990 |
+| Estimated source tokens | 59358 |
 
 ## Read First
 
@@ -41,13 +41,13 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 | Field | Value |
 | --- | --- |
-| Read order | .agents/skills/hallmark/references/themes/README.md > .context/decisions/README.md > extensions/instagram-importer/README.md > next.config.mjs > package.json |
-| Primary anchors | .agents/skills/hallmark/references/themes/README.md, .context/decisions/README.md, extensions/instagram-importer/README.md |
-| Changed files | 0 |
+| Read order | components/gallery-card.tsx > lib/utils.ts > .agents/skills/hallmark/references/themes/README.md > .context/decisions/README.md > extensions/instagram-importer/README.md |
+| Primary anchors | components/gallery-card.tsx, lib/utils.ts, .agents/skills/hallmark/references/themes/README.md |
+| Changed files | 3 |
 | TODO notes | 0 |
-| File budget used | 67% |
+| File budget used | 62% |
 | Source budget used | 100% |
-| Token estimate | 55943 |
+| Token estimate | 59358 |
 | Contents mode | enabled |
 
 ## Handoff Guidelines
@@ -66,19 +66,21 @@ This file is a compressed coding-session handoff. Read it before editing, then i
 
 Recent commits:
 ```text
+7383698 Removed the uploader attribution pill from gallery-card.tsx
+2e0034a chore: update next-env.d.ts to reference production types path
+5b3d119 Merge branch 'main' of https://github.com/Aditya-K5/V0-fixed-1----Copy
+fe64e91 chore: initialize TokenCap agent intelligence and context tracking files
+e9d019b Add Netlify status badge to README
 fce10e7 feat: add admin pornpics import page and explore app components
 f73fb4a feat: add image gallery APIs, comment panel, and engagement components
 41e55ea feat: add Pornpics gallery importer and admin image management components
-752b75e feat: add TokenCap intelligence files and public gallery pages
-4e9aaf2 chore: add TokenCap agent configuration and project structure files
-d2142ff feat: add cloudinary-uploader component for media ingest
-f274101 feat: add community pages and collection detail components
-d0e1e8a feat: initialize TokenCap agent context and add gallery, upload, and image management features
 ```
 
 Status:
 ```text
-clean or unavailable
+ M components/gallery-card.tsx
+ M lib/utils.ts
+ M tsconfig.tsbuildinfo
 ```
 
 ## Project Map
@@ -304,16 +306,19 @@ test-results/
 .agents/skills/hallmark/references/themes/brutal.md
 .agents/skills/hallmark/references/themes/carnival.md
 .agents/skills/hallmark/references/themes/cobalt.md
-... 450 more entries omitted
+... 451 more entries omitted
 ```
 
 ## File Manifest
 
 | File | Bytes | Score | Why |
 | --- | ---: | ---: | --- |
+| components/gallery-card.tsx | 11594 | 120 | changed |
+| lib/utils.ts | 8065 | 120 | changed |
 | .agents/skills/hallmark/references/themes/README.md | 7649 | 105 | project-metadata, high-signal-doc |
 | .context/decisions/README.md | 434 | 105 | project-metadata, high-signal-doc |
 | extensions/instagram-importer/README.md | 3180 | 105 | project-metadata, high-signal-doc |
+| README.md | 164 | 105 | project-metadata, high-signal-doc |
 | next.config.mjs | 2865 | 70 | project-metadata |
 | package.json | 1311 | 70 | project-metadata |
 | tsconfig.json | 680 | 70 | project-metadata |
@@ -359,32 +364,902 @@ test-results/
 | .agents/skills/hallmark/references/design-md.md | 3061 | 0 | context |
 | .agents/skills/hallmark/references/direction.md | 7525 | 0 | context |
 | .agents/skills/hallmark/references/export-formats.md | 6294 | 0 | context |
-| .agents/skills/hallmark/references/fonts.md | 5302 | 0 | context |
 | .agents/skills/hallmark/references/genres/atmospheric.md | 1664 | 0 | context |
 | .agents/skills/hallmark/references/genres/editorial.md | 1372 | 0 | context |
-| .agents/skills/hallmark/references/genres/modern-minimal.md | 1551 | 0 | context |
-| .agents/skills/hallmark/references/genres/playful.md | 1610 | 0 | context |
-| .agents/skills/hallmark/references/interaction-and-states.md | 6034 | 0 | context |
-| .agents/skills/hallmark/references/macrostructures/01-bento-grid.md | 1554 | 0 | context |
-| .agents/skills/hallmark/references/macrostructures/02-long-document.md | 1833 | 0 | context |
-| .agents/skills/hallmark/references/macrostructures/03-marquee-hero.md | 1649 | 0 | context |
-| .agents/skills/hallmark/scripts/fixtures/tailwind-fail/style.css | 213 | 0 | context |
-| .cursor/mcp.json | 220 | 0 | context |
+| .vscode/settings.json | 122 | 0 | context |
 | public/3e25a933780c41c1b84ffa40e20ff6f2.txt | 32 | 0 | context |
+| public/45243ed2d3724744a0417a0c31bd4f04.txt | 33 | 0 | context |
 
 ## Changed Files
 
-No Git changes found, or this is not a Git repository.
+-  M components/gallery-card.tsx
+-  M lib/utils.ts
+-  M tsconfig.tsbuildinfo
 
 ## Git Diff Snippets
 
-No diff available, or Git is unavailable.
+### Unstaged Changes Diff
+
+```diff
+// … lines 1–52
+diff --git a/.tokencap/agent/START_HERE.md b/.tokencap/agent/START_HERE.md
+index 71bf1e7..aff5845 100644
+--- a/.tokencap/agent/START_HERE.md
++++ b/.tokencap/agent/START_HERE.md
+@@ -1,6 +1,6 @@
+ # START HERE - my-project
+ 
+-> Generated by TokenCap - 2026-12-07T03:13:36.299Z
++> Generated by TokenCap - 2026-12-07T05:07:37.289Z
+ 
+ Project type: Next.js + React + TypeScript
+ Architecture: Component Layer -> Service Layer
+@@ -15,7 +15,7 @@ Architecture: Component Layer -> Service Layer
+ 
+ - [HIGH] 2257 (legal-page-shell) - HIGH
+ - [HIGH] (Public) (image-skeleton) - HIGH
+-- [HIGH] Components (explore-app) - HIGH
++- [HIGH] Components (public-gallery) - HIGH
+ 
+ ## Review Groups
+ 
+diff --git a/.tokencap/agent/agent-pack.md b/.tokencap/agent/agent-pack.md
+index 8b0de1f..3af0eb0 100644
+--- a/.tokencap/agent/agent-pack.md
++++ b/.tokencap/agent/agent-pack.md
+@@ -4,7 +4,7 @@
+ > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
+ > to give the AI agent full project intelligence before it touches any code.
+ 
+-**Generated:** 2026-12-07T03:13:27.657Z
++**Generated:** 2026-12-07T05:07:33.202Z
+ **Project:** my-project
+ **Type:** Next.js
+ 
+@@ -25,7 +25,7 @@
+ Component Layer -> Service Layer
+ ```
+ 
+-The import graph supports a **Component Layer -> Service Layer** flow. Observed imports: explore-app.tsx -> image-actions.ts; explore-app.tsx -> search-history.ts; explore-app.tsx -> client.ts. **Components (explore-app)** is the largest detected subsystem by file count. Detected subsystems: Components (explore-app), Lib (server), Test (public-gallery), Components (button), Collections (auth-admin).
++The import graph supports a **Component Layer -> Service Layer** flow. Observed imports: explore-app.tsx -> image-actions.ts; explore-app.tsx -> search-history.ts; explore-app.tsx -> client.ts. **Components (public-gallery)** is the largest detected subsystem by file count. Detected subsystems: Components (public-gallery), Lib (server), Components (button), Test (env), Collections (auth-admin).
+ 
+ **Key dependency chains:**
+ 
+@@ -75,10 +75,10 @@ The import graph supports a **Component Layer -> Service Layer** flow. Observed
+ 
+ - [HIGH] **2257 (legal-page-shell)** - HIGH: 2257 (legal-page-shell) contains 7 modules with elevated risk. Most-connected file: legal-page-shell.tsx (5 importers).
+ - [HIGH] **(Public) (image-skeleton)** - HIGH: (Public) (image-skeleton) contains 14 modules with elevated risk. Most-connected file: image-skeleton.tsx (15 importers).
+-- [HIGH] **Components (explore-app)** - HIGH: Components (explore-app) contains 60 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers).
+-- [HIGH] **Test (public-gallery)** - HIGH: Test (public-gallery) contains 41 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
++- [HIGH] **Components (public-gallery)** - HIGH: Components (public-gallery) contains 52 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
+ - [HIGH] **Frontend** - HIGH: Frontend contains 4 modules with elevated risk.
+ - [HIGH] **Collections (auth-admin)** - HIGH: Collections (auth-admin) contains 32 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers).
+// … lines 391–442
++      "name": "Components (public-gallery) Review Group",
+       "files": [
++        "lib/data/public-gallery.ts",
+         "components/explore-app.tsx",
+         "components/seo/breadcrumbs.tsx",
+         "components/ui/cld-image.tsx",
+         "components/seo/json-ld.tsx",
+-        "lib/supabase/client.ts",
+         "lib/utils.ts",
+         "components/model-card.tsx",
+         "lib/utils/gallery-photos.ts",
+         "components/seo/faq-section.tsx",
+         "lib/utils/parse-profile-description.ts",
+-        "lib/data/public-gallery.ts",
+         "app/(public)/collections/[slug]/page.tsx",
+         "app/(public)/collections/page.tsx",
+-        "app/(public)/community/[slug]/page.tsx"
+-      ],
+-      "reason": "Shared dependency chain (60 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+-      "risk": "HIGH"
+-    },
+-    {
+-      "name": "Test (public-gallery) Review Group",
+-      "files": [
+-        "lib/data/public-gallery.ts",
+-        "test/env.ts",
+-        "lib/cache/keys.ts",
+-        "lib/cache/index.ts",
+-        "lib/cache/policy.ts",
+-        "lib/recommendation/types.ts",
+-        "lib/cache/logger.ts",
+-        "lib/cache/http.ts",
+-        "lib/cache/redis.ts",
+-        "lib/cache/store.ts",
+-        "app/(public)/categories/[slug]/page.tsx",
+-        "app/(public)/categories/page.tsx",
+-        "app/(public)/celebrity/[slug]/page.tsx",
+-        "app/(public)/celebrity/page.tsx"
++        "app/(public)/community/[slug]/page.tsx",
++        "app/(public)/community/page.tsx"
+       ],
+-      "reason": "Shared dependency chain (41 files). Central file: public-gallery.ts with 28 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
++      "reason": "Shared dependency chain (52 files). Central file: public-gallery.ts with 28 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+       "risk": "HIGH"
+     },
+     {
+@@ -491,6 +438,27 @@
+       "reason": "Shared dependency chain (52 files). Central file: server.ts with 51 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.",
+       "risk": "HIGH"
+     },
++    {
++      "name": "Components (client) Review Group",
+// … lines 781–832
+     ],
+-    "components-explore-app": [
++    "components-public-gallery": [
+       "app/(public)/categories/[slug]/page*",
+       "components/**",
+       "app/(public)/categories/page*",
+@@ -153,27 +151,8 @@
+       "app/(public)/tags/[slug]/page*",
+       "app/(public)/tags/page*",
+       "app/(public)/upload/page*",
+-      "test/**"
+-    ],
+-    "test-public-gallery": [
+-      "lib/data/**",
+-      "lib/cache/**",
+-      "app/api/contact/route*",
+-      "app/api/feedback/route*",
+-      "app/api/health/route*",
+-      "lib/supabase/public*",
+-      "app/api/images/related/route*",
+-      "lib/recommendation/**",
+-      "app/api/images/route*",
+-      "lib/services/**",
+-      "app/api/models/[slug]/route*",
+-      "app/api/models/route*",
+-      "app/api/recommendations/route*",
+-      "app/api/search/suggestions/route*",
+       "app/feed.xml/route*",
+       "app/sitemap-images.xml/route*",
+-      "app/sitemap*",
+-      "lib/event-buffer*",
+       "test/**"
+     ],
+     "frontend": [
+@@ -199,6 +178,7 @@
+       "app/admin/models/page*",
+       "app/admin/pornstars/page*",
+       "app/auth/callback/route*",
++      "app/sitemap*",
+       "proxy*",
+       "test/auth-flow.test*"
+     ],
+@@ -240,6 +220,15 @@
+       "app/api/upload/route*",
+       "scripts/sync-pornhub-ranks*"
+     ],
++    "components-client": [
++      "components/**",
++      "app/layout*",
++      "lib/actions/comment-actions*",
++      "lib/supabase/client*",
++      "lib/hooks/use-image-reactions*",
+// … lines 1171–1222
+ ## Summary
+ 
+-[HIGH] **HIGH clusters:** 2257 (legal-page-shell), (Public) (image-skeleton), Components (explore-app), Test (public-gallery), Frontend, Collections (auth-admin), Lib (server), Components (button), Iafd (iafd-service), API, Test (reputation), Queries (normalize)
++[HIGH] **HIGH clusters:** 2257 (legal-page-shell), (Public) (image-skeleton), Components (public-gallery), Frontend, Collections (auth-admin), Lib (server), Components (client), Components (button), Iafd (iafd-service), Test (env), API, Queries (normalize)
+ 
+ ---
+ 
+@@ -34,36 +34,21 @@
+ - `app/(public)/models/[slug]/loading.tsx`
+ - `app/(public)/models/loading.tsx`
+ 
+-### [HIGH] Components (explore-app)
++### [HIGH] Components (public-gallery)
+ 
+ **Risk Level:** HIGH
+ 
+-**Why:** Components (explore-app) contains 60 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers).
++**Why:** Components (public-gallery) contains 52 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
+ 
+ **Key Files:**
+ 
++- `lib/data/public-gallery.ts`
+ - `components/explore-app.tsx`
+ - `components/seo/breadcrumbs.tsx`
+ - `components/ui/cld-image.tsx`
+ - `components/seo/json-ld.tsx`
+-- `lib/supabase/client.ts`
+ - `lib/utils.ts`
+ 
+-### [HIGH] Test (public-gallery)
+-
+-**Risk Level:** HIGH
+-
+-**Why:** Test (public-gallery) contains 41 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
+-
+-**Key Files:**
+-
+-- `lib/data/public-gallery.ts`
+-- `test/env.ts`
+-- `lib/cache/keys.ts`
+-- `lib/cache/index.ts`
+-- `lib/cache/policy.ts`
+-- `lib/recommendation/types.ts`
+-
+ ### [HIGH] Frontend
+ 
+ **Risk Level:** HIGH
+@@ -103,6 +88,18 @@
+ - `lib/actions/image-actions.ts`
+ - `lib/services/instagram-sync.ts`
+ 
++### [HIGH] Components (client)
+// … lines 1561–1612
++    "lib/data/gallery-queries.ts",
++    "lib/services/search-ranking.ts",
++    "lib/event-buffer.ts",
++    "lib/recommendation/diversity.ts",
++    "lib/recommendation/personalized-feed.ts",
++    "test/admin-invalidation-wiring.test.ts",
++    "test/env.ts",
++    "test/cache-invalidation.test.ts",
++    "test/cache-keys.test.ts",
++    "test/cache-policy.test.ts",
++    "test/cache-store.test.ts",
++    "test/fake-redis.ts",
++    "test/instagram-sync.test.ts",
++    "test/profile-activity.test.ts",
++    "test/rate-limit-and-counters.test.ts",
++    "test/redis-failure-observability.test.ts",
++    "test/search-ranking.test.ts"
++  ],
+   "api": [
+     "app/api/events/route.ts",
+     "app/api/pornpics/image-proxy/route.ts",
+     "app/api/pornpics/route.ts"
+   ],
+-  "test (reputation)": [
+-    "lib/actions/comment-actions.ts",
+-    "lib/reputation.ts",
+-    "test/comment-actions.test.ts",
+-    "test/leaderboard.test.ts",
+-    "test/reputation-ranking.test.ts"
+-  ],
+   "queries (normalize)": [
+     "lib/queries/index.ts",
+     "lib/normalize.ts",
+@@ -303,18 +311,6 @@
+     ".agents/skills/security-audit/validate-findings.cjs",
+     ".agents/skills/security-audit/validate-findings.test.cjs"
+   ],
+-  "components (back-to-top)": [
+-    "app/layout.tsx",
+-    "components/feedback-panel.tsx",
+-    "components/back-to-top.tsx",
+-    "components/providers/query-provider.tsx"
+-  ],
+-  "background (sync-helpers)": [
+-    "extensions/instagram-importer/background/service-worker.js",
+-    "extensions/instagram-importer/shared/sync-helpers.js",
+-    "extensions/instagram-importer/sidepanel/sidepanel.js",
+-    "test/instagram-sync.test.ts"
+-  ],
+   "other": [
+     ".agents/skills/hallmark/agents/openai.yaml",
+     ".agents/skills/hallmark/scripts/fixtures/tailwind-fail/Feature.vue",
+// … lines 1951–2002
++        "test/env.ts",
++        "test/cache-invalidation.test.ts",
++        "test/cache-keys.test.ts",
++        "test/cache-policy.test.ts",
++        "test/cache-store.test.ts",
++        "test/fake-redis.ts",
++        "test/instagram-sync.test.ts",
++        "test/profile-activity.test.ts",
++        "test/rate-limit-and-counters.test.ts",
++        "test/redis-failure-observability.test.ts",
++        "test/search-ranking.test.ts"
++      ],
++      "risk": "HIGH",
++      "centralFile": "test/env.ts",
++      "dependsOn": [
++        "Lib (server)",
++        "Components (public-gallery)",
++        "Queries (normalize)",
++        "Collections (auth-admin)"
++      ],
++      "usedBy": [
++        "Lib (server)",
++        "Collections (auth-admin)",
++        "Components (public-gallery)",
++        "Components (client)",
++        "Queries (normalize)"
++      ]
++    },
+     {
+       "name": "API",
+       "files": [
+@@ -455,26 +487,6 @@
+       "dependsOn": [],
+       "usedBy": []
+     },
+-    {
+-      "name": "Test (reputation)",
+-      "files": [
+-        "lib/actions/comment-actions.ts",
+-        "lib/reputation.ts",
+-        "test/comment-actions.test.ts",
+-        "test/leaderboard.test.ts",
+-        "test/reputation-ranking.test.ts"
+-      ],
+-      "risk": "HIGH",
+-      "centralFile": "lib/reputation.ts",
+-      "dependsOn": [
+-        "Lib (server)",
+-        "Test (public-gallery)"
+-      ],
+-      "usedBy": [
+-        "Components (explore-app)",
+
+/* …2032 lines not shown — file has no detected definitions; ask for full content if needed. */
+```
 
 ## TODO / FIXME / HACK Notes
 
 No TODO/FIXME/HACK notes found in selected files.
 
 ## Selected File Context
+
+### components/gallery-card.tsx
+
+| Field | Value |
+| --- | --- |
+| Bytes | 11594 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
+
+
+```tsx
+'use client'
+
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { Bookmark, Check, ChevronLeft, ChevronRight, Images } from 'lucide-react'
+import { CldImage } from '@/components/ui/cld-image'
+import { FavoriteCountBadge } from '@/components/favorite-count-badge'
+import { UserRankBadge } from '@/components/user-rank-badge'
+import { formatImageAltText } from '@/lib/seo/image-seo'
+import { getGalleryPhotoList } from '@/lib/utils/gallery-photos'
+import { getGalleryCardAspect } from '@/lib/utils'
+import type { GalleryImage } from '@/components/explore-app'
+
+export interface GalleryCardProps {
+  image: GalleryImage
+  idx: number
+  isAboveTheFold: boolean
+  isLcp: boolean
+  isFavorite: boolean
+  favoriteCount: number
+  onOpenImage: (image: GalleryImage) => void
+  onToggleFavorite: (id: string) => void
+  adminSelectMode?: boolean
+  isSelected?: boolean
+  selectionOrder?: number | null
+  onToggleSelect?: (image: GalleryImage) => void
+}
+
+export const GalleryCard = React.memo(function GalleryCard({
+  image,
+  idx,
+  isAboveTheFold,
+  isLcp,
+  isFavorite,
+  favoriteCount,
+  onOpenImage,
+  onToggleFavorite,
+  adminSelectMode = false,
+  isSelected = false,
+  selectionOrder = null,
+  onToggleSelect,
+}: GalleryCardProps) {
+  const photos = getGalleryPhotoList(image.src, image.extra_images, image.width, image.height)
+  const [slideIdx, setSlideIdx] = useState(0)
+  const safeSlideIdx = Math.min(slideIdx, Math.max(0, photos.length - 1))
+  const currentPhoto = photos[safeSlideIdx] || {
+    url: image.src,
+    width: image.width,
+    height: image.height,
+  }
+  const hasCarousel = photos.length > 1
+
+  const activeW = currentPhoto.width || image.width
+  const activeH = currentPhoto.height || image.height
+
+  const cardAspect = getGalleryCardAspect({
+    width: activeW,
+    height: activeH,
+    ratio: image.ratio,
+  })
+  const itemAspectRatio = cardAspect.ratio.toFixed(4)
+
+  const descriptiveAlt = formatImageAltText({
+    altText: image.alt_text,
+    title: image.title,
+    modelName: image.model_name,
+    categoryName: image.category,
+    celebrityName: image.celebrity_name,
+    creatorName: image.creator_name,
+    id: image.id,
+  })
+
+  // Cap thumbnail dimension for gallery masonry cards (~175px mobile, max ~320px desktop).
+  // Even at 2x DPR, 600px width delivers razor-sharp HD while preventing multi-megabyte payloads.
+  const thumbWidth = Math.min(activeW || 600, 600)
+  const thumbHeight =
+    activeW && activeH
+      ? Math.round(thumbWidth * (activeH / activeW))
+      : image.ratio === 'aspect-[4/3]'
+        ? Math.round(thumbWidth * 0.75)
+        : Math.round(thumbWidth * 1.33)
+
+  return (
+    <article
+      data-idx={idx}
+      data-image-id={image.id}
+      className={`group relative mb-3 break-inside-avoid overflow-hidden rounded-[16px] border [@media(hover:hover)]:transition-colors [@media(hover:hover)]:duration-200 md:mb-4 ${
+        isSelected
+          ? 'border-primary ring-2 ring-primary/80 shadow-lg'
+          : 'border-border/60 [@media(hover:hover)]:hover:border-foreground/15'
+      } ${!isAboveTheFold ? 'gallery-card-deferred' : ''}`}
+      style={{
+        contain: 'paint layout',
+      }}
+    >
+      <Link
+        href={`/photo/${image.id}`}
+        onClick={(event) => {
+          if (adminSelectMode && onToggleSelect) {
+            event.preventDefault()
+            onToggleSelect(image)
+            return
+          }
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
+            return
+          }
+          event.preventDefault()
+          onOpenImage(image)
+        }}
+        aria-label={adminSelectMode ? `Select ${descriptiveAlt}` : `View ${descriptiveAlt}`}
+        title={descriptiveAlt}
+        className="relative block w-full cursor-pointer bg-muted/20 p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2"
+        style={{ aspectRatio: itemAspectRatio }}
+      >
+        <CldImage
+          src={currentPhoto.url}
+          alt={hasCarousel ? `${descriptiveAlt} (${safeSlideIdx + 1} of ${photos.length})` : descriptiveAlt}
+          width={thumbWidth}
+          height={thumbHeight}
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
+          className={`h-full w-full ${
+            cardAspect.isHorizontal ? 'object-cover' : 'object-contain'
+          } [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]`}
+          priority={isLcp && safeSlideIdx === 0}
+          loading={isAboveTheFold && safeSlideIdx === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          format="auto"
+          quality="auto"
+        />
+      </Link>
+
+      {/* Multi-photo carousel controls (when post has 2+ photos) */}
+      {hasCarousel && (
+        <>
+          <span
+            className="pointer-events-none absolute right-13 top-3 z-10 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/80 px-2 py-1 text-[10px] font-semibold text-white tabular-nums"
+            aria-label={`Photo ${safeSlideIdx + 1} of ${photos.length}`}
+          >
+            <Images className="size-3" />
+            {safeSlideIdx + 1}/{photos.length}
+          </span>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              setSlideIdx((prev) => (prev <= 0 ? photos.length - 1 : prev - 1))
+            }}
+            aria-label="Previous photo in set"
+            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 grid size-7 sm:size-8 place-items-center rounded-full bg-black/75 text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-black/95 transition cursor-pointer"
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              setSlideIdx((prev) => (prev >= photos.length - 1 ? 0 : prev + 1))
+            }}
+            aria-label="Next photo in set"
+            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 grid size-7 sm:size-8 place-items-center rounded-full bg-black/75 text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-black/95 transition cursor-pointer"
+          >
+            <ChevronRight className="size-4" />
+          </button>
+
+          <div className="pointer-events-auto absolute bottom-11 left-1/2 z-10 -translate-x-1/2 flex items-center gap-1 rounded-full bg-black/65 px-2 py-1">
+            {photos.slice(0, 8).map((_, dotIdx) => (
+              <button
+                key={dotIdx}
+                type="button"
+                aria-label={`Show photo ${dotIdx + 1}`}
+                onClick={(event) => {
+                  event.preventDefault()
+                  event.stopPropagation()
+                  setSlideIdx(dotIdx)
+                }}
+                className={`size-1.5 rounded-full transition cursor-pointer ${
+                  dotIdx === safeSlideIdx ? 'bg-white' : 'bg-white/40 hover:bg-white/75'
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* Admin Carousel Select Overlay Pill (only visible in admin carousel mode) */}
+      {adminSelectMode && onToggleSelect && (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.preventDefault()
+            event.stopPropagation()
+            onToggleSelect(image)
+          }}
+          aria-label={isSelected ? `Remove ${descriptiveAlt} from carousel` : `Add ${descriptiveAlt} to carousel`}
+          className={`absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold shadow-md transition cursor-pointer ${
+            isSelected
+              ? 'border-primary bg-primary text-primary-foreground'
+              : 'border-white/50 bg-black/75 text-white hover:bg-black/95'
+          }`}
+        >
+          {isSelected ? (
+            <>
+              <Check className="size-3.5 stroke-[3]" />
+              <span>{selectionOrder === 1 ? '#1 Cover' : `#${selectionOrder}`}</span>
+            </>
+          ) : (
+            <span>+ Select</span>
+          )}
+        </button>
+      )}
+
+      <button
+        onClick={(event) => {
+          event.stopPropagation()
+          onToggleFavorite(image.id)
+        }}
+        aria-label={isFavorite ? 'Remove from saved' : 'Save photo'}
+        title={isFavorite ? 'Saved' : 'Save'}
+        className={`absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-border/40 bg-background/95 md:bg-background/85 md:backdrop-blur transition duration-200 focus-visible:opacity-100 ${
+          isFavorite
+            ? 'text-amber-500 opacity-100 shadow-sm'
+            : 'text-foreground opacity-100 hover:text-amber-500 md:opacity-60 md:group-hover:opacity-100'
+        }`}
+      >
+        <Bookmark className={`size-4 ${isFavorite ? 'fill-current text-amber-500' : ''}`} />
+      </button>
+
+      {/* Instagram-style favorite counter + contextual person (celebrity, creator, model) links */}
+      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
+        <FavoriteCountBadge
+          count={favoriteCount}
+          views={image.views ?? 0}
+          dislikes={image.dislikes_count ?? 0}
+          comments={image.comments_count ?? 0}
+          className="pointer-events-auto"
+        />
+        {(image.model_name || image.celebrity_name || image.creator_name) && (
+          <div className="flex items-center gap-1 overflow-hidden pointer-events-auto">
+            {image.celebrity_name && image.celebrity_slug && (
+              <Link
+                href={`/celebrity/${image.celebrity_slug}`}
+                onClick={(e) => e.stopPropagation()}
+                className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
+                title={image.celebrity_name}
+              >
+                {image.celebrity_name}
+              </Link>
+            )}
+            {image.creator_name && image.creator_slug && (
+              <Link
+                href={`/creator/${image.creator_slug}`}
+                onClick={(e) => e.stopPropagation()}
+                className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
+                title={image.creator_name}
+              >
+                {image.creator_name}
+              </Link>
+            )}
+            {image.model_name && image.model_slug && (
+              <Link
+                href={`/models/${image.model_slug}`}
+                onClick={(e) => e.stopPropagation()}
+                className="rounded-md bg-background/95 md:bg-background/85 md:backdrop-blur px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-foreground hover:bg-background transition border border-border/50 truncate max-w-[72px] sm:max-w-[100px]"
+                title={image.model_name}
+              >
+                {image.model_name}
+              </Link>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  )
+})
+```
+
+### lib/utils.ts
+
+| Field | Value |
+| --- | --- |
+| Bytes | 8065 |
+| Score | 120 |
+| Why | changed |
+| Status | Full content |
+
+
+```ts
+import { clsx, type ClassValue } from 'clsx'
+import { twMerge } from 'tailwind-merge'
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+
+/**
+ * Unbiased Fisher–Yates shuffle. Returns a NEW array; the input is not mutated.
+ */
+export function shuffleArray<T>(items: readonly T[]): T[] {
+  const arr = [...items]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const tmp = arr[i]
+    arr[i] = arr[j]
+    arr[j] = tmp
+  }
+  return arr
+}
+
+/**
+ * Pseudo-random generator (Mulberry32) for deterministic seeding.
+ */
+function createSeededRandom(seed: number | string) {
+  let s = typeof seed === 'number' ? seed : 0
+  if (typeof seed === 'string') {
+    for (let i = 0; i < seed.length; i++) {
+      s = ((s << 5) - s + seed.charCodeAt(i)) | 0
+    }
+  }
+  return function () {
+    let t = (s += 0x6d2b79f5)
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+/**
+ * Deterministic Fisher–Yates shuffle using a seed.
+ * Given the same seed and items, produces the exact same permutation.
+ * Preserves session consistency across back/forward and multi-page navigation.
+ */
+export function seededShuffleArray<T>(items: readonly T[], seed: number | string): T[] {
+  const random = createSeededRandom(seed)
+  const arr = [...items]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    const tmp = arr[i]
+    arr[i] = arr[j]
+    arr[j] = tmp
+  }
+  return arr
+}
+
+/**
+ * Restores an image array according to a stored ID order (e.g. from sessionStorage).
+ * Any newly added items not present in storedIds are appended at the end.
+ */
+export function applyStoredOrder<T extends { id: string }>(
+  items: readonly T[],
+  storedIds: readonly string[]
+): T[] {
+  if (!storedIds || storedIds.length === 0) return [...items]
+  const map = new Map<string, T>()
+  for (const item of items) {
+    map.set(item.id, item)
+  }
+  const ordered: T[] = []
+  for (const id of storedIds) {
+    const item = map.get(id)
+    if (item) {
+      ordered.push(item)
+      map.delete(id)
+    }
+  }
+  for (const remaining of map.values()) {
+    ordered.push(remaining)
+  }
+  return ordered
+}
+
+// ---------------------------------------------------------------------------
+// Masonry packing
+// ---------------------------------------------------------------------------
+
+/** The aspect information a masonry card needs to be placed. */
+export type AspectRatioInput = {
+  width?: number | null
+  height?: number | null
+  /** Legacy ratio bucket used when the real pixel size is unknown. */
+  ratio?: string | null
+}
+
+/** Height ÷ width for a portrait (3:4) card — also the safe default. */
+export const PORTRAIT_HEIGHT_RATIO = 4 / 3
+/** Height ÷ width for a landscape (4:3) card. */
+export const LANDSCAPE_HEIGHT_RATIO = 3 / 4
+
+/**
+ * Compute rendered card aspect ratio (`width / height`).
+ * Horizontal (landscape) cards are given a slightly taller frame so they
+ * feel balanced next to vertical cards without squishing overlay badges.
+ */
+export function getGalleryCardAspect(image: AspectRatioInput): {
+  ratio: number
+  isHorizontal: boolean
+} {
+  if (image.width && image.height && image.width > 0 && image.height > 0) {
+    const natural = image.width / image.height
+    if (natural > 1.02) {
+      const adjusted = Math.min(1.33, Math.max(1.08, natural * 0.85))
+      return { ratio: adjusted, isHorizontal: true }
+    }
+    return { ratio: natural, isHorizontal: false }
+  }
+  if (image.ratio === 'aspect-[4/3]') {
+    return { ratio: 1.15, isHorizontal: true }
+  }
+  return { ratio: 0.75, isHorizontal: false }
+}
+
+/**
+ * Relative height of a card, expressed as `height / width`. This is only used
+ * to decide *which column* a card belongs to — the browser still sizes the
+ * real card from the image's own `width`/`height`, so the two never disagree.
+ */
+export function heightRatio(image: AspectRatioInput): number {
+  return 1 / getGalleryCardAspect(image).ratio
+}
+
+/** Vertical gutter cost in the same units as `heightRatio` (≈16px / 320px). */
+const GUTTER_UNIT = 0.05
+
+export type MasonryColumn<T> = Array<{ item: T; index: number }>
+
+/**
+ * Packs `items` into `columnCount` balanced columns the way Pinterest does:
+ * every card is appended to whichever column is currently the shortest.
+ *
+ * Two properties matter for an infinite-scroll gallery:
+ *
+ *  1. **Prefix stable.** A card's column depends only on the cards before it,
+ *     so appending the next page of results never moves a card that is already
+ *     on screen — the reader keeps their place while scrolling.
+ *  2. **Nothing is skipped.** Cards fill leftover space at the bottom of a
+ *     short column instead of waiting for the next row, which is what removes
+ *     the vertical holes a CSS multi-column (`columns-*`) grid produces.
+ *
+ * `index` is the card's position in the input array, so callers can keep using
+ * it for `data-idx`, viewer order and impression tracking.
+ */
+export function distributeIntoColumns<T>(
+  items: readonly T[],
+  columnCount: number,
+  measure: (item: T) => number = () => 1
+): MasonryColumn<T>[] {
+  const count = Math.max(1, Math.floor(columnCount) || 1)
+  const columns: MasonryColumn<T>[] = Array.from({ length: count }, () => [])
+  const heights = new Array<number>(count).fill(0)
+
+  for (let index = 0; index < items.length; index++) {
+    const item = items[index]
+    let shortest = 0
+    for (let c = 1; c < count; c++) {
+      // `- 1e-6` keeps ties going to the left-most column.
+      if (heights[c] < heights[shortest] - 1e-6) shortest = c
+    }
+    heights[shortest] += Math.max(measure(item), 0.01) + GUTTER_UNIT
+    columns[shortest].push({ item, index })
+  }
+
+  return columns
+}
+
+export type MasonryState<T> = {
+  columnCount: number
+  columns: MasonryColumn<T>[]
+  heights: number[]
+  itemCount: number
+}
+
+/**
+ * Incremental masonry packing: reuses existing column assignments and heights
+ * when items are appended, avoiding full O(N) recalculation and preserving
+ * object identity for already-rendered items so React can skip virtual DOM diffing.
+ */
+export function distributeIntoColumnsIncremental<T>(
+  items: readonly T[],
+  columnCount: number,
+  measure: (item: T) => number = () => 1,
+  prevState?: MasonryState<T> | null
+): { columns: MasonryColumn<T>[]; state: MasonryState<T> } {
+  const count = Math.max(1, Math.floor(columnCount) || 1)
+
+  // Re-use previous state if column count is unchanged and new items are merely appended
+  if (
+    prevState &&
+    prevState.columnCount === count &&
+    prevState.itemCount <= items.length &&
+    prevState.columns.length === count
+  ) {
+    const columns: MasonryColumn<T>[] = prevState.columns.map((col) => [...col])
+    const heights = [...prevState.heights]
+
+    for (let index = prevState.itemCount; index < items.length; index++) {
+      const item = items[index]
+      let shortest = 0
+      for (let c = 1; c < count; c++) {
+        if (heights[c] < heights[shortest] - 1e-6) shortest = c
+      }
+      heights[shortest] += Math.max(measure(item), 0.01) + GUTTER_UNIT
+      columns[shortest].push({ item, index })
+    }
+
+    const state: MasonryState<T> = {
+      columnCount: count,
+      columns,
+      heights,
+      itemCount: items.length,
+    }
+    return { columns, state }
+  }
+
+  // Full recalculation if column count changed or items were replaced/reordered
+  const columns: MasonryColumn<T>[] = Array.from({ length: count }, () => [])
+  const heights = new Array<number>(count).fill(0)
+
+  for (let index = 0; index < items.length; index++) {
+    const item = items[index]
+    let shortest = 0
+    for (let c = 1; c < count; c++) {
+      if (heights[c] < heights[shortest] - 1e-6) shortest = c
+    }
+    heights[shortest] += Math.max(measure(item), 0.01) + GUTTER_UNIT
+    columns[shortest].push({ item, index })
+  }
+
+  const state: MasonryState<T> = {
+    columnCount: count,
+    columns,
+    heights,
+    itemCount: items.length,
+  }
+
+  return { columns, state }
+}
+```
 
 ### .agents/skills/hallmark/references/themes/README.md
 
@@ -532,6 +1407,20 @@ Open `/admin/instagram` in HotPicsHub Studio (`http://localhost:3000/admin/insta
 ## Configurable Port
 
 Click the gear icon (`⚙`) in the extension Side Panel header to point to a different localhost port (e.g., `http://localhost:3001` or `http://127.0.0.1:3000`).
+```
+
+### README.md
+
+| Field | Value |
+| --- | --- |
+| Bytes | 164 |
+| Score | 105 |
+| Why | project-metadata, high-signal-doc |
+| Status | Full content |
+
+
+```markdown
+[![Netlify Status](https://api.netlify.[REDACTED:ENTROPY])](https://app.netlify.com/projects/hotpicshub/deploys)
 ```
 
 ### next.config.mjs
@@ -5562,77 +6451,6 @@ shadcn keeps full colour values in its own variables and maps them in `@theme in
 shadcn's `accent` is a hover surface and its `muted` a quiet background, so its `@theme inline` block defines `--color-accent` and `--color-muted` with meanings that collide with Hallmark's. In a shadcn project, keep Hallmark's two tokens out of `@theme` and let the page CSS reach them through `var()`, or rename them there (`--color-signal`, `--color-ink-3`) and say so in the handoff.
 ```
 
-### .agents/skills/hallmark/references/fonts.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 5302 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```markdown
-# Fonts
-
-Loaded on a custom run. A catalog theme has already named its faces; do not read this to second-guess it.
-
-**Needs before reading:** the page's idea and what it shows. **Gives:** a display face, a body face, an optional outlier, and the load rules.
-
-## The rule
-
-One display face and one body face, or one family for both; an optional outlier carries exactly one role (a wordmark, a headline figure, code). A custom run picks a display face no catalog theme sets: `node <skill-dir>/scripts/theme.mjs check --face "<face>"` refuses the ones in use, so run it before writing the token. The lists below already leave those faces out. Choose the class the idea calls for, then two or three faces from it, and decide on the real headline set in each, by shape and colour on the page; a face's name, its reputation or a subject association is not a reason. Free faces only unless the user has confirmed a licence; variable fonts preferred.
-
-## Banned as a default
-
-Every model reaches for these first, so they read as unchosen: Inter, Roboto, Open Sans, Lato, Poppins, Source Sans, Nunito, Montserrat, Raleway, Work Sans, DM Sans, Plus Jakarta Sans, system-ui, Arial and Helvetica as a display or body face; Merriweather, Lora and Georgia as the body serif; Courier New or the system mono. A page may still use one of them when the user asks for it or the pre-flight found it in the project; then the stamp says so.
-
-**Saturated** (fine faces, but the first answer, so they want an argument in the Picks block): Playfair Display, Cormorant Garamond, DM Serif Display, Fraunces, Instrument Serif, Recoleta, Space Grotesk, Hubot Sans, Bebas Neue and Unbounded as display; Geist, Instrument Sans and Mona Sans as the body or the whole page.
-
-## Sources
-
-- **Google Fonts.** Free, served from a CDN, works everywhere. The default source.
-- **Fontshare** (Indian Type Foundry). Free for commercial use, foundry grade. One line: `<link href="https://api.fontshare.com/v2/css?f[]=<family>@<weights>&display=swap" rel="stylesheet">`.
-- **A foundry** (Klim, Pangram Pangram, Production Type, Lineto, Colophon) only when the user has confirmed the licence; then ask which and pick from it directly.
-
-## Display faces the catalog does not use
-
-| Class | Faces (source) |
-| --- | --- |
-| Roman serif | EB Garamond, Cardo, Castoro, Piazzolla, Alegreya, Marcellus (Google); Gambetta, Recia (Fontshare) |
-| High-contrast serif | Gloock, Libre Bodoni, Abril Fatface, Rozha One, Besley (Google); Erode, Melodrama (Fontshare) |
-| Slab serif | Arvo, Hepta Slab, Domine, Alfa Slab One, Solway (Google); Bespoke Slab (Fontshare; old-style figures that ignore `lining-nums`, so figures go in the body face) |
-| Grotesk sans | Rethink Sans, Reddit Sans, Albert Sans (Google); Clash Grotesk, Supreme (Fontshare) |
-| Geometric sans | Lexend, League Spartan, Afacad (Google); Satoshi, Technor, Excon (Fontshare) |
-| Rounded sans | Inclusive Sans, Nunito Sans at 700 only with an argument, Varela Round (Google); Chubbo, Comico (Fontshare) |
-| Condensed and heavy | Teko, Tektur, Michroma, Antonio (Google); Clash Display, Panchang, Khand, Telma, Stardom, Array (Fontshare) |
-| Mono as display | Space Mono, Fragment Mono, Red Hat Mono, Spline Sans Mono, Sometype Mono (Google) |
-| Pixel | Press Start 2P, VT323, Pixelify Sans, Tiny5, DotGothic16, Workbench (Google) |
-| Handwritten | Shantell Sans, Caveat, Gochi Hand, Reenie Beanie (Google); Sharpie (Fontshare) |
-
-## Body faces
-
-A body face may be one the catalog uses; bodies are not a theme's signature. Sans: Hanken Grotesk, IBM Plex Sans, Figtree, Onest, Sofia Sans, Golos Text, Karla, Chivo, Albert Sans, Public Sans, Archivo, Manrope (Google); Switzer, General Sans, Satoshi (Fontshare). Serif: Newsreader, Source Serif 4, Literata, Spectral, Crimson Pro, EB Garamond, Piazzolla (Google); Sentient (Fontshare). Mono for code, figures and measurements: Geist Mono, JetBrains Mono, IBM Plex Mono, DM Mono, Fira Code, Azeret Mono, Chivo Mono, Overpass Mono (Google).
-
-## The wordmark
-
-The wordmark in the nav and footer may take a different face from the body, and on tone-rich pages it should: collapsing it into the body family flattens the hierarchy and the page reads as un-branded. It is the outlier's one role when the page has no other:
-
-```css
-:root { --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Gambetta", ui-serif, serif; }
-.wordmark { font-family: var(--font-outlier); font-weight: 600; letter-spacing: -0.015em; }
-```
-
-Collapse to one family only when the body voice is the brand (a letter, a manifesto, a long document); then the wordmark takes the family's display cut or its heaviest weight. A product page whose wordmark is the body face at 600 is the un-designed default.
-
-## Loading
-
-- Load only the weights the page uses, as one `<link>` per source, with `display=swap`; `<link rel="preconnect">` to the host first.
-- `@font-face` for a self-hosted face carries `font-display: swap` and a metric-matched fallback (`size-adjust`, `ascent-override`, `descent-override`, `line-gap-override`) so the swap does not reflow the fold.
-- Never synthesise bold or italic: `font-synthesis: none`, and load the italic if a head uses it.
-- A variable font loads once and gives every weight; prefer it where the family ships one.
-```
-
 ### .agents/skills/hallmark/references/genres/atmospheric.md
 
 | Field | Value |
@@ -5707,322 +6525,11 @@ A masthead, a quiet edge-aligned bar, a colophon, a letter close. A marquee foot
 Stamp: `genre: editorial`.
 ```
 
-### .agents/skills/hallmark/references/genres/modern-minimal.md
+### .vscode/settings.json
 
 | Field | Value |
 | --- | --- |
-| Bytes | 1551 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```markdown
-# Genre: modern-minimal
-
-The polished product page: SaaS, enterprise, API, platform, developer tool, infra, B2B, dashboards, billing. Minimalism with conviction, not the absence of choice. Also picked when the user names a brand colour and the rest of the prompt is restrained. The deal leans toward this genre's themes.
-
-## Voice
-
-- **Accent:** ink, or one hue on focus rings and one control; colour floods only under a declared posture.
-- **Layout:** two-column heroes (the title and its line beside a big slot), wide product visuals, thin visible borders rather than hairlines.
-- **Motion:** minimal; reveals off; the page is composed.
-- **Copy:** declarative, specific, technical. "Built for X" only when X is concrete.
-
-## Allowed here
-
-Pill controls, filled and outlined, with an ink-filled primary beside an outlined secondary; pure white paper (gate 7b is loosened) and zero-chroma neutrals (gate 22 is loosened); a refined surface with a very subtle border and an 8px radius; large tight-set display.
-
-## Refused here
-
-An italic serif body; hairline-everything; asymmetric prose columns; drop caps, fleurons, ornament; overshoot easing; gradient text; glass; a code or terminal register as decoration when the product is not a developer tool; a monospace label voice (64).
-
-## Chrome that fits
-
-A dense balanced bar, a floating pill, a mega-menu, a visible search pill, or vast space between a wordmark and one action. Broadsheet furniture and marquee footers fight the register. Affinities, not assignments.
-
-Stamp: `genre: modern-minimal`.
-```
-
-### .agents/skills/hallmark/references/genres/playful.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1610 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```markdown
-# Genre: playful
-
-Pages that should feel alive rather than tidy: a prompt that asks for playful, fun, friendly or soft, or one for kids, games or a community. A consumer or family prompt without that ask stays editorial. The deal leans toward this genre's themes, which run from soft and warm to loud and retro.
-
-## Voice
-
-- **Accent:** soft and low-chroma by default; a declared Full-palette or Drenched posture lifts chroma to 0.24 across three or four named roles, each with a job.
-- **Layout:** rounded surfaces (12px cards, 8px inputs, pills, unless the theme sets its radius), soft offset shadows, tinted alternating bands.
-- **Motion:** responsive to the pointer; one small entrance on the page, its one reveal (`craft.md` § 5); a spring only under a declared spring posture, on the primary CTA and one character moment (gate 12's exception).
-- **Copy:** warm, direct, specific; no quirk for its own sake.
-
-## Allowed here
-
-Soft drop shadows with an offset; hover lifts on cards; a hard-offset shadow when the theme declares it as material; a single character moment; emoji inside a sentence, never as an ornament or icon.
-
-## Refused here
-
-Saturated consumer pinks and violets without a declared posture; Comic-style faces; bounce on anything but the declared moments; glass; gradient text; decorative status dots and sticker-style pills stamped on every element (63, 66).
-
-## Chrome that fits
-
-A heavy slab bar, a dense bar with rounded knobs, a banner, a marquee footer. A masthead or a blurred pill fights the register; a solid pill does not. Affinities, not assignments.
-
-Stamp: `genre: playful`.
-```
-
-### .agents/skills/hallmark/references/interaction-and-states.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 6034 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```markdown
-# Interaction and states
-
-Loaded for forms and stateful controls. `craft.md` § 9 and gate 39a own the input rules and § 2 owns contrast; this file owns the eight-state table, the field recipe and the overlay patterns.
-
-## The eight states
-
-| State | When | Treatment |
-| --- | --- | --- |
-| Default | At rest | Base styling |
-| Hover | Pointer over, inside `@media (hover: hover)` | One signal: a colour step, a 1px lift or a border step (11) |
-| Focus | Keyboard or programmatic focus | The ring, at once (15, 26a) |
-| Active | During press | A 1px drop or one step darker |
-| Disabled | Not interactive | Three channels together: `opacity: 0.55`, `cursor: not-allowed` and the native `disabled` attribute, or `aria-disabled="true"` where the control must stay focusable (39a) |
-| Loading | Processing | Inline progress; the label stays readable and the width does not jump |
-| Error | Failed | `--color-error` on the border, the message, `aria-invalid`; never colour alone |
-| Success | Completed | The result itself, from the server's answer; an icon from the page's set at most; no toast (16); no success state where no request was made (70) |
-
-An element missing one of these is not finished.
-
-## Focus rings
-
-The scaffold's ring is the page's: `outline: 2px solid var(--color-focus); outline-offset: 2px`, inset on inputs (a negative offset) so it never collides with a neighbouring field. 3:1 against both the element and the page. `:focus-visible`, so it shows for the keyboard; never `outline: none` without a replacement.
-
-## Hit targets
-
-44 x 44 CSS px for anything a finger can reach. Expand a small control without changing its look:
-
-```css
-.icon-btn { position: relative; }
-.icon-btn::before { content: ""; position: absolute; inset: -12px; }
-```
-
-## Forms
-
-- A visible label above every field; never a placeholder as the label.
-- A placeholder shows a format (`01 Jan 2026`), never an instruction.
-- Validate on blur once the field has been touched, then on every input.
-- An error says what broke, why, and what to do, in one sentence where it can; tie it to the field with `aria-describedby` and set `aria-invalid="true"`.
-- Required fields carry `aria-required` and a visible word, never colour alone.
-- Disable submit only while a request is in flight, never at rest.
-
-## The field
-
-Every text input, textarea, select and combobox.
-
-**The border never changes width.** State moves to `background-color`, `border-color`, `outline` or `box-shadow`, never `border-width`; a transparent outline is reserved at rest so the ring appears without a shift.
-
-```css
-.input { border: 1px solid var(--color-muted); outline: 2px solid transparent; outline-offset: -3px; }
-.input:focus-visible { outline-color: var(--color-focus); }
-```
-
-| State | Treatment |
-| --- | --- |
-| Default | 1px `--color-muted` border (a field's edge needs 3:1, which a rule never has), paper background, placeholder in `--color-muted` |
-| Hover | `--color-paper-2` background, border unchanged |
-| Focus | The ring; the border may deepen to `--color-ink-2` at the same width |
-| Filled | As default; the value carries the state |
-| Disabled | The three channels; placeholder dims one step |
-| Error | `--color-error` border, the error text in the helper line, an error icon from the page's set in the right-edge slot |
-| Success | Only after a real check returned; a check icon from the page's set; clears when the user edits |
-| Loading | A small spinner in the right-edge slot; the field stays editable, submit waits |
-
-- **Height:** inputs match the height of the button beside them (44 to 52px on a marketing page, 39); vertical padding is `(height - line-height) / 2`.
-- **Right-edge slot:** reserve about 24px for a clear button, an error glyph or a spinner, so nothing reflows when one appears.
-- **Label** 4 to 8px above; **helper** about 4px below at the label's size, quieter, in a line that reserves `min-height: 1lh` (F14); the error replaces the helper in that line, never adds a second.
-- Never transition `border-width`, `padding` or `height`; never animate the ring.
-
-**Controls.** Textarea: `resize: vertical`, `min-height: 6rem`. Select: native, with a custom chevron on the wrapper; a fully custom select only when it keeps native keyboard and screen-reader behaviour. Checkbox and radio: native, `accent-color` for the cheap correct version, styled by state in CSS, never toggled by script. A switch is a checkbox with the same contract. Range: the thumb takes focus and a 44px hit target. File input: a styled `<label>` is the surface. Combobox: the listbox sits below without pushing content, `aria-expanded` mirrors it, arrows cycle, Enter selects, Escape closes.
-
-## Modals and overlays
-
-- A native `<dialog>` opened with `showModal()`: focus trap, Escape and `::backdrop` for free.
-- Pin it once custom positioning is added, or it can snap to a corner: `position: fixed; inset: 0; margin: auto; height: fit-content; max-height: min(80dvh, 40rem)`. A non-dialog overlay centres with `display: grid; place-items: center` on a fixed container.
-- `inert` on the page behind; close on Escape, backdrop click and a visible close control; first focus to the first interactive element.
-
-## Popovers, menus, tooltips
-
-The Popover API for light-dismiss, stacking and Escape; CSS anchor positioning where available, `position: fixed` with `getBoundingClientRect()` otherwise; flip near the viewport edge; never inside an `overflow: hidden` ancestor that clips it.
-
-## Undo over confirm
-
-Reversible actions run at once and offer Undo for 5 to 10 seconds. Irreversible ones (delete an account, drop a table) keep the confirm, and the user types the name of the thing being destroyed.
-
-## Loading and empty
-
-- A skeleton where the content's shape is known (lists, cards, tables); a spinner only in a button, replacing the label.
-- An empty state is one line naming what is empty, one on why it matters, and one action (`craft.md` § 6). Never a bare *No results*.
-- A disabled control near the user's attention says why it is disabled.
-```
-
-### .agents/skills/hallmark/references/macrostructures/01-bento-grid.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1554 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```markdown
-## 01 · Bento Grid
-
-Modular blocks of varying sizes laid out as an irregular grid. Each block is a feature, a figure the user gave, an image or a supplied quote. Rhythm comes from size variation, not card uniformity.
-
-- **Heading:** a display head over the grid's first row; the hero is one screen and the grid starts inside it or right under it (44c), never a tall empty band.
-- **Body:** asymmetric grid, six to nine blocks of mixed spans (1×1, 2×1, 1×2, 2×2); image-bearing tracks `minmax(0, 1fr)` (50).
-- **Divider:** one gap, `--gap-columns`; no rules; the grid is the rhythm.
-- **Button:** an outlined chip in the hero; inside a tile, a typographic link carrying a verb.
-- **Image:** tightly cropped inside individual blocks; never full-bleed.
-- **Reveal:** none, or one one-shot fade as the grid enters.
-
-Reach for it when the prompt is "many small things to show": a feature page, a SaaS landing, anywhere visitors have several equally valid entry points. A block holding a figure or a quote exists only when the user supplied it (46a).
-
-Avoid when the message is one hero idea. Bento spreads attention; a one-idea page wants Marquee or Stat-Led.
-
-Compositions: Bento and Grid (`layout.md` § 5).
-
-**Sample opening lines** (imitate the specificity, not the wording):
-> *"Distributed tracing that explains itself."* Names the category and the promise in five words (Tracejam).
-> *"An API for sending mail from code."* Names the product class and the reader.
-> *"Everything a small kitchen needs to sell online."* Names the scale and the job.
-```
-
-### .agents/skills/hallmark/references/macrostructures/02-long-document.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1833 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```markdown
-## 02 · Long Document
-
-Reads like a memo, a letter or a journal entry. No marketing structure. Continuous prose with inline section heads. The page is literature about the product.
-
-- **Heading:** inline with the body; section heads emerge from the paragraph flow as short bold phrases.
-- **Body:** single column, line-height 1.65 or more, measure 60 to 65ch.
-- **Divider:** negative space; the gap is the divider; at most one centred ornament for emphasis.
-- **Button:** a typographic link inside a paragraph, carrying a verb, never a separate block. It is the fold's one visible action (44b).
-- **Image:** inline, sized to the measure; never full-bleed.
-- **Reveal:** none. The page is simply there.
-
-Reach for it for case studies, founder posts, mission pages, products whose sale is philosophical. The prompt says "tell a story", not "list features".
-
-Avoid when there is one decisive action to take. Long Document hides its actions inside sentences, which is wrong for a transactional page.
-
-Heading: the inline lead-in of [`../craft.md`](../craft.md) § 7, item 3.
-
-```html
-<article class="prose">
-  <p class="lede">…</p>
-  <h2 class="inline">A small heading.</h2>
-  <p>… <a href="#prices">See the prices</a> …</p>
-</article>
-```
-
-```css
-.prose { max-width: 65ch; }
-.prose h2.inline { display: inline; font: inherit; font-weight: 700; letter-spacing: normal; }
-.prose h2.inline + p { display: inline; }
-```
-
-**Sample opening lines** (imitate the specificity, not the wording):
-> *"Saturday, 6:14 a.m. The dough went in at midnight."* Opens on a time-stamp; the brand introduces itself as a moment in the day (Maple Street Bread).
-> *"A monthly publication for people who still read to the end."* Names the cadence and the reader.
-> *"We build one thing, and we have built it for nine years."* A verb, a count, no claim.
-```
-
-### .agents/skills/hallmark/references/macrostructures/03-marquee-hero.md
-
-| Field | Value |
-| --- | --- |
-| Bytes | 1649 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```markdown
-## 03 · Marquee Hero
-
-The hero is the page above the fold. A single statement or visual fills the viewport. Below the fold the page becomes something else (a list, a grid, prose).
-
-- **Heading:** display fills the fold at `clamp(4rem, 10vw, 9rem)` (`craft.md` § 1), hugging the container's edges; an uppercase head that can wrap keeps `line-height` 1.0 or more (55a).
-- **Body:** below the fold, a list of work or one content block; the hero does not continue.
-- **Divider:** a thick rule between hero and below-fold, or a hard change of paper.
-- **Button:** one action in the fold under the statement, with the one sentence (Floor 12, 13): a typographic link or a single button. The statement owns the screen; the action and the sentence sit small at its foot.
-- **Image:** none in the fold (typography is the visual), or a single full-bleed photograph as the fold's background.
-- **Reveal:** the fold is static; below-fold may sweep in horizontally.
-
-Reach for it when the brand or the person is the message: designer and director portfolios, indie products with one declarative voice, any "this is who we are" page.
-
-Avoid for products whose value needs explaining in seconds. Marquee makes the visitor scroll before they understand.
-
-Compositions: a Poster or Corridor hero (`layout.md` § 6); below it, Rows, Grid or a Showcase (§ 5).
-
-**Sample opening lines** (imitate the specificity, not the wording):
-> *"Type, set with care."* Three words, refusal of the verb, treats type as material.
-> *"A studio for what comes next."* Names the practice without explaining it.
-> *"Print discipline, on screen."* Two phrases, a promise about method.
-```
-
-### .agents/skills/hallmark/scripts/fixtures/tailwind-fail/style.css
-
-| Field | Value |
-| --- | --- |
-| Bytes | 213 |
-| Score | 0 |
-| Why | context |
-| Status | Full content |
-
-
-```css
-/* Hallmark · fixture: tailwind-fail · every utility tell, one per element */
-:root {
-  --color-paper: oklch(18% 0.02 270);
-  --color-ink: oklch(95% 0.01 270);
-  --color-glow: oklch(62% 0.25 300 / 0.6);
-}
-```
-
-### .cursor/mcp.json
-
-| Field | Value |
-| --- | --- |
-| Bytes | 220 |
+| Bytes | 122 |
 | Score | 0 |
 | Why | context |
 | Status | Full content |
@@ -6030,14 +6537,9 @@ Compositions: a Poster or Corridor hero (`layout.md` § 6); below it, Rows, Grid
 
 ```json
 {
-  "mcpServers": {
-    "sitecritic": {
-      "url": "https://www.sitecritic.ai/api/mcp",
-      "headers": {
-        "Authorization": "Bearer [REDACTED:KEY]"
-      }
-    }
-  }
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore"
 }
 ```
 
@@ -6053,4 +6555,18 @@ Compositions: a Poster or Corridor hero (`layout.md` § 6); below it, Rows, Grid
 
 ```txt
 3e25a933780c41c1b84ffa40e20ff6f2
+```
+
+### public/45243ed2d3724744a0417a0c31bd4f04.txt
+
+| Field | Value |
+| --- | --- |
+| Bytes | 33 |
+| Score | 0 |
+| Why | context |
+| Status | Full content |
+
+
+```txt
+45243ed2d3724744a0417a0c31bd4f04
 ```

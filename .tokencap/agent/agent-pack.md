@@ -4,7 +4,7 @@
 > Paste this entire file into ChatGPT, Claude, Gemini, Cursor, Windsurf, Cline, Roo Code, or OpenHands
 > to give the AI agent full project intelligence before it touches any code.
 
-**Generated:** 2026-12-07T03:13:27.657Z
+**Generated:** 2026-12-07T05:12:50.879Z
 **Project:** my-project
 **Type:** Next.js
 
@@ -25,7 +25,7 @@
 Component Layer -> Service Layer
 ```
 
-The import graph supports a **Component Layer -> Service Layer** flow. Observed imports: explore-app.tsx -> image-actions.ts; explore-app.tsx -> search-history.ts; explore-app.tsx -> client.ts. **Components (explore-app)** is the largest detected subsystem by file count. Detected subsystems: Components (explore-app), Lib (server), Test (public-gallery), Components (button), Collections (auth-admin).
+The import graph supports a **Component Layer -> Service Layer** flow. Observed imports: explore-app.tsx -> image-actions.ts; explore-app.tsx -> search-history.ts; explore-app.tsx -> client.ts. **Components (public-gallery)** is the largest detected subsystem by file count. Detected subsystems: Components (public-gallery), Lib (server), Components (button), Test (env), Collections (auth-admin).
 
 **Key dependency chains:**
 
@@ -75,10 +75,10 @@ The import graph supports a **Component Layer -> Service Layer** flow. Observed 
 
 - [HIGH] **2257 (legal-page-shell)** - HIGH: 2257 (legal-page-shell) contains 7 modules with elevated risk. Most-connected file: legal-page-shell.tsx (5 importers).
 - [HIGH] **(Public) (image-skeleton)** - HIGH: (Public) (image-skeleton) contains 14 modules with elevated risk. Most-connected file: image-skeleton.tsx (15 importers).
-- [HIGH] **Components (explore-app)** - HIGH: Components (explore-app) contains 60 modules with elevated risk. Most-connected file: explore-app.tsx (23 importers).
-- [HIGH] **Test (public-gallery)** - HIGH: Test (public-gallery) contains 41 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
+- [HIGH] **Components (public-gallery)** - HIGH: Components (public-gallery) contains 52 modules with elevated risk. Most-connected file: public-gallery.ts (28 importers).
 - [HIGH] **Frontend** - HIGH: Frontend contains 4 modules with elevated risk.
 - [HIGH] **Collections (auth-admin)** - HIGH: Collections (auth-admin) contains 32 modules with elevated risk. Most-connected file: auth-admin.ts (20 importers).
+- [HIGH] **Lib (server)** - HIGH: Lib (server) contains 52 modules with elevated risk. Most-connected file: server.ts (51 importers).
 
 ---
 
@@ -112,31 +112,18 @@ Shared dependency chain (14 files). Central file: image-skeleton.tsx with 15 imp
 - `app/(public)/creator/loading.tsx`
 - `app/(public)/favorites/loading.tsx`
 
-### [HIGH] Components (explore-app) Review Group
+### [HIGH] Components (public-gallery) Review Group
 
-Shared dependency chain (60 files). Central file: explore-app.tsx with 23 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+Shared dependency chain (52 files). Central file: public-gallery.ts with 28 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
 
+- `lib/data/public-gallery.ts`
 - `components/explore-app.tsx`
 - `components/seo/breadcrumbs.tsx`
 - `components/ui/cld-image.tsx`
 - `components/seo/json-ld.tsx`
-- `lib/supabase/client.ts`
 - `lib/utils.ts`
 - `components/model-card.tsx`
 - `lib/utils/gallery-photos.ts`
-
-### [HIGH] Test (public-gallery) Review Group
-
-Shared dependency chain (41 files). Central file: public-gallery.ts with 28 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
-
-- `lib/data/public-gallery.ts`
-- `test/env.ts`
-- `lib/cache/keys.ts`
-- `lib/cache/index.ts`
-- `lib/cache/policy.ts`
-- `lib/recommendation/types.ts`
-- `lib/cache/logger.ts`
-- `lib/cache/http.ts`
 
 ### [HIGH] Frontend Review Group
 
@@ -173,6 +160,19 @@ Shared dependency chain (52 files). Central file: server.ts with 51 importers. C
 - `lib/seo/indexnow.ts`
 - `lib/services/pornpics.ts`
 
+### [HIGH] Components (client) Review Group
+
+Shared dependency chain (21 files). Central file: client.ts with 8 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+
+- `lib/supabase/client.ts`
+- `components/user-rank-badge.tsx`
+- `lib/reputation.ts`
+- `lib/hooks/use-image-reactions.ts`
+- `components/user-edit-image-modal.tsx`
+- `components/comments-panel.tsx`
+- `components/back-to-top.tsx`
+- `components/collections/save-to-collection-modal.tsx`
+
 ### [HIGH] Components (button) Review Group
 
 Shared dependency chain (41 files). Central file: button.tsx with 19 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
@@ -198,6 +198,19 @@ Shared dependency chain (5 files). Central file: iafd-service.ts with 4 importer
 - `lib/admin-guard.ts`
 - `lib/utils/parse-profile-description.ts`
 
+### [HIGH] Test (env) Review Group
+
+Shared dependency chain (41 files). Central file: env.ts with 14 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
+
+- `test/env.ts`
+- `lib/cache/keys.ts`
+- `lib/cache/index.ts`
+- `lib/cache/policy.ts`
+- `lib/recommendation/types.ts`
+- `lib/cache/logger.ts`
+- `lib/cache/http.ts`
+- `lib/cache/redis.ts`
+
 ### [HIGH] API Review Group
 
 Shared dependency chain (3 files). Central file: route.ts with 0 importers. Changes in this group carry HIGH risk - review all listed files together.
@@ -205,19 +218,6 @@ Shared dependency chain (3 files). Central file: route.ts with 0 importers. Chan
 - `app/api/events/route.ts`
 - `app/api/pornpics/image-proxy/route.ts`
 - `app/api/pornpics/route.ts`
-
-### [HIGH] Test (reputation) Review Group
-
-Shared dependency chain (5 files). Central file: reputation.ts with 5 importers. Changes here affect 4 neighboring module(s) outside this cluster. Changes in this group carry HIGH risk - review all listed files together.
-
-- `lib/reputation.ts`
-- `lib/actions/comment-actions.ts`
-- `test/comment-actions.test.ts`
-- `test/leaderboard.test.ts`
-- `test/reputation-ranking.test.ts`
-- `components/comments-panel.tsx`
-- `lib/supabase/server.ts`
-- `components/user-rank-badge.tsx`
 
 ### [HIGH] Queries (normalize) Review Group
 
@@ -236,14 +236,14 @@ Shared dependency chain (10 files). Central file: normalize.ts with 8 importers.
 
 ## 7. Core Features
 
-- Components (explore-app)
+- Components (public-gallery)
 - Lib (server)
-- Test (public-gallery)
 - Components (button)
+- Test (env)
 - Collections (auth-admin)
+- Components (client)
 - (Public) (image-skeleton)
 - Queries (normalize)
-- 2257 (legal-page-shell)
 
 ---
 

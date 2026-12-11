@@ -7,11 +7,39 @@ import { loadSearchPersonalization } from '@/lib/services/search-personalization
 import { createClient, hasSupabaseAuthCookie } from '@/lib/supabase/server'
 import { seededShuffleArray } from '@/lib/utils'
 
+interface SeededGalleryItem {
+  id: string
+  title: string
+  alt_text?: string
+  description: string
+  category: string
+  category_slug?: string
+  model_name?: string
+  model_slug?: string
+  celebrity_name?: string
+  celebrity_slug?: string
+  creator_name?: string
+  creator_slug?: string
+  image_url: string
+  src: string
+  extra_images?: string[]
+  ratio: 'aspect-[4/3]' | 'aspect-[3/4]'
+  favorites_count: number
+  dislikes_count: number
+  views: number
+  created_at: string
+  width?: number
+  height?: number
+}
+
 /** In-memory memoization for seeded feeds to make next-page pagination instantaneous (<5ms) */
 const SEEDED_FEED_TTL_MS = 60_000
-const seededFeedCache = new Map<string, { images: any[]; expiresAt: number }>()
+const seededFeedCache = new Map<string, { images: SeededGalleryItem[]; expiresAt: number }>()
 
-async function getCachedSeededImages(seed: string, categorySlug?: string | null) {
+async function getCachedSeededImages(
+  seed: string,
+  categorySlug?: string | null
+): Promise<SeededGalleryItem[]> {
   const memoKey = `${seed}:${categorySlug || ''}`
   const now = Date.now()
   const hit = seededFeedCache.get(memoKey)
@@ -20,15 +48,21 @@ async function getCachedSeededImages(seed: string, categorySlug?: string | null)
   }
 
   const allImages = await getGalleryImages({ categorySlug: categorySlug ?? undefined })
-  const baseImages = allImages.map((img) => {
+  const baseImages: SeededGalleryItem[] = allImages.map((img) => {
     const cat = Array.isArray(img.category) ? img.category[0] : img.category
     const mdl = Array.isArray(img.model) ? img.model[0] : img.model
     const cel = Array.isArray(img.celebrity) ? img.celebrity[0] : img.celebrity
     const cre = Array.isArray(img.creator) ? img.creator[0] : img.creator
+    const record = img as typeof img & {
+      alt_text?: string | null
+      extra_images?: string[] | null
+      dislikes_count?: number | null
+      views?: number | null
+    }
     return {
       id: img.id,
       title: img.title,
-      alt_text: (img as any).alt_text || undefined,
+      alt_text: record.alt_text || undefined,
       description: img.description || '',
       category: cat?.name || 'Uncategorized',
       category_slug: cat?.slug || undefined,
@@ -40,11 +74,11 @@ async function getCachedSeededImages(seed: string, categorySlug?: string | null)
       creator_slug: cre?.slug || undefined,
       image_url: img.image_url,
       src: img.image_url,
-      extra_images: (img as any).extra_images || undefined,
+      extra_images: record.extra_images || undefined,
       ratio: (img.width || 1) >= (img.height || 1) ? 'aspect-[4/3]' : 'aspect-[3/4]',
       favorites_count: img.favorites_count ?? 0,
-      dislikes_count: (img as any).dislikes_count ?? 0,
-      views: (img as any).views ?? 0,
+      dislikes_count: record.dislikes_count ?? 0,
+      views: record.views ?? 0,
       created_at: img.created_at,
       width: img.width ?? undefined,
       height: img.height ?? undefined,
@@ -58,24 +92,7 @@ async function getCachedSeededImages(seed: string, categorySlug?: string | null)
 /**
  * Public images API.
  *
- * GET /api/images?q=<query>&page=<n>&limit=<n>&category=<slug>
- *
- * Caching
- * -------
- * The response depends only on the query parameters — never on the caller's
- * identity, session, favorites or permissions — so it is safe to serve from a
- * shared cache:
- *
- *   * Redis mirrors the Supabase result for 60s and is invalidated by the admin
- *     mutations (`images` tag, plus the category/model tags involved).
- *   * Vercel's CDN keeps the JSON for 30s and revalidates in the background.
- *   * The request is answered with a cookie-less anon client, so the response
- *     cannot vary by user and cannot set cookies.
- *
- * Tags are internal search metadata managed from the admin dashboard. They are
- * intentionally excluded from this API's response — the `q` search matches
- * against hidden tags server-side (via the image_tags join), but the tag data
- * itself never leaves the database.
+ * GET /api/images?q=<query>&page=<n>&limit=<n>&category=<slug>&section=<pornstar|bollywood|creators>&model=<slug>&celebrity=<slug>&creator=<slug>
  */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
@@ -87,12 +104,14 @@ export async function GET(request: Request) {
   const maxLimit = rawQuery.trim() ? 300 : 100
   const limit = Math.min(maxLimit, Math.max(1, parseInt(searchParams.get('limit') || '20', 10) || 20))
 
+  const section = (searchParams.get('section') || '').trim().toLowerCase()
+  const modelSlug = (searchParams.get('model') || '').trim().toLowerCase()
+  const celebritySlug = (searchParams.get('celebrity') || '').trim().toLowerCase()
+  const creatorSlug = (searchParams.get('creator') || '').trim().toLowerCase()
+  const hasDiscoveryFilter = Boolean(section || modelSlug || celebritySlug || creatorSlug)
+
   try {
-    // Normalise: collapse whitespace, strip PostgREST/LIKE special chars.
-    // Both branches share the same cached accessors, so a search and a browse
-    // request can never disagree about pagination or ordering.
     if (rawQuery.trim()) {
-      // Authentication is checked only when an auth cookie is present.
       let user = null
       if (await hasSupabaseAuthCookie()) {
         const supabase = await createClient()
@@ -115,25 +134,47 @@ export async function GET(request: Request) {
     }
 
     const seed = searchParams.get('seed')
-    if (seed) {
-      const cacheKey = cacheKeys.imagesBrowse({ page, limit, seed, category: categorySlug ?? '' })
+    if (seed || hasDiscoveryFilter) {
+      const effectiveSeed = seed || 'landing-feed'
+      const cacheKey = cacheKeys.imagesBrowse({
+        page,
+        limit,
+        seed: effectiveSeed,
+        category: categorySlug ?? '',
+        section,
+        model: modelSlug,
+        celebrity: celebritySlug,
+        creator: creatorSlug,
+      })
       const tags = [CACHE_TAG.images, ...(categorySlug ? [CACHE_TAG.category(categorySlug)] : [])]
 
       const payload = await getOrSetCache(
         cacheKey,
         CACHE_TTL.imagesBrowse,
         async () => {
-          const shuffled = await getCachedSeededImages(seed, categorySlug)
+          const shuffled = await getCachedSeededImages(effectiveSeed, categorySlug)
+          const filtered = hasDiscoveryFilter
+            ? shuffled.filter((img) => {
+                if (modelSlug) return (img.model_slug || '').toLowerCase() === modelSlug
+                if (celebritySlug) return (img.celebrity_slug || '').toLowerCase() === celebritySlug
+                if (creatorSlug) return (img.creator_slug || '').toLowerCase() === creatorSlug
+                if (section === 'pornstar') return Boolean(img.model_slug)
+                if (section === 'bollywood') return Boolean(img.celebrity_slug)
+                if (section === 'creators') return Boolean(img.creator_slug)
+                return true
+              })
+            : shuffled
+
           const from = (page - 1) * limit
           const to = from + limit
           return {
-            images: shuffled.slice(from, to),
+            images: filtered.slice(from, to),
             pagination: {
               page,
               limit,
-              total: shuffled.length,
-              totalPages: Math.ceil(shuffled.length / limit),
-              hasMore: to < shuffled.length,
+              total: filtered.length,
+              totalPages: Math.ceil(filtered.length / limit),
+              hasMore: to < filtered.length,
             },
           }
         },

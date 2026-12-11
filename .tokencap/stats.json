@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "runCount": 41,
-  "totalTokensSaved": 21423248,
-  "lastBuildSavings": 956340,
-  "lastBuildAt": "2026-12-07T03:13:24.709Z",
+  "runCount": 43,
+  "totalTokensSaved": 23331752,
+  "lastBuildSavings": 953113,
+  "lastBuildAt": "2026-12-07T05:12:49.604Z",
   "notifiedMilestones": [
     50000,
     100000,
@@ -113,16 +113,25 @@
     20800000,
     21000000,
     21200000,
-    21400000
+    21400000,
+    21600000,
+    21800000,
+    22000000,
+    22200000,
+    22400000,
+    22600000,
+    22800000,
+    23000000,
+    23200000
   ],
   "newMilestones": [
-    20600000,
-    20800000,
-    21000000,
-    21200000,
-    21400000
+    22400000,
+    22600000,
+    22800000,
+    23000000,
+    23200000
   ],
-  "notice": "TokenCap has saved 21,423,248 context tokens across 41 builds.",
+  "notice": "TokenCap has saved 23,331,752 context tokens across 43 builds.",
   "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression.",
   "tokenizerProfile": "tokencap-estimate-v1",
   "runs": [
@@ -492,6 +501,24 @@
       "baselineTokens": 1019268,
       "snapshotTokens": 62928,
       "savedTokens": 956340,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-12-07T05:07:31.880Z",
+      "profile": "balanced",
+      "baselineTokens": 1019099,
+      "snapshotTokens": 63708,
+      "savedTokens": 955391,
+      "tokenizerProfile": "tokencap-estimate-v1",
+      "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
+    },
+    {
+      "generatedAt": "2026-12-07T05:12:49.604Z",
+      "profile": "balanced",
+      "baselineTokens": 1019099,
+      "snapshotTokens": 65986,
+      "savedTokens": 953113,
       "tokenizerProfile": "tokencap-estimate-v1",
       "baselineDefinition": "Eligible redacted text source files before ranking, selection, or compression."
     }

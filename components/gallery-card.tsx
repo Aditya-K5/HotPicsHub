@@ -8,6 +8,7 @@ import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { UserRankBadge } from '@/components/user-rank-badge'
 import { formatImageAltText } from '@/lib/seo/image-seo'
 import { getGalleryPhotoList } from '@/lib/utils/gallery-photos'
+import { getGalleryCardAspect } from '@/lib/utils'
 import type { GalleryImage } from '@/components/explore-app'
 
 export interface GalleryCardProps {
@@ -52,12 +53,12 @@ export const GalleryCard = React.memo(function GalleryCard({
   const activeW = currentPhoto.width || image.width
   const activeH = currentPhoto.height || image.height
 
-  const itemAspectRatio =
-    activeW && activeH && activeW > 0 && activeH > 0
-      ? `${activeW} / ${activeH}`
-      : image.ratio === 'aspect-[4/3]'
-        ? '4 / 3'
-        : '3 / 4'
+  const cardAspect = getGalleryCardAspect({
+    width: activeW,
+    height: activeH,
+    ratio: image.ratio,
+  })
+  const itemAspectRatio = cardAspect.ratio.toFixed(4)
 
   const descriptiveAlt = formatImageAltText({
     altText: image.alt_text,
@@ -117,7 +118,9 @@ export const GalleryCard = React.memo(function GalleryCard({
           width={thumbWidth}
           height={thumbHeight}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1536px) 25vw, 320px"
-          className="h-full w-full object-contain [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+          className={`h-full w-full ${
+            cardAspect.isHorizontal ? 'object-cover' : 'object-contain'
+          } [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-200 [@media(hover:hover)]:ease-out [@media(hover:hover)]:group-hover:scale-[1.02]`}
           priority={isLcp && safeSlideIdx === 0}
           loading={isAboveTheFold && safeSlideIdx === 0 ? 'eager' : 'lazy'}
           decoding="async"

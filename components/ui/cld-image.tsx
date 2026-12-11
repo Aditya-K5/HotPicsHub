@@ -44,10 +44,12 @@ export function CldImage({
       sizes,
       onLoad,
       onError,
-      ...restProps
-    } = props as any;
+      id,
+      title,
+      draggable,
+    } = props
 
-    const computedStyle: React.CSSProperties = fill
+    const computedStyle: React.CSSProperties | undefined = fill
       ? {
           position: "absolute",
           height: "100%",
@@ -68,7 +70,7 @@ export function CldImage({
         ? `/api/pornpics/image-proxy?url=${encodeURIComponent(src)}`
         : src;
 
-    const handleLoad = (e: any) => {
+    const handleLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
       hasTriggeredLoadRef.current = true;
       if (onLoad) onLoad(e);
     };
@@ -78,9 +80,15 @@ export function CldImage({
         ref={(el) => {
           if (el && el.complete && el.naturalWidth > 0 && !hasTriggeredLoadRef.current) {
             hasTriggeredLoadRef.current = true;
-            if (onLoad) onLoad({ currentTarget: el, target: el } as any);
+            if (onLoad) {
+              const syntheticEvent = { currentTarget: el, target: el } as unknown as React.SyntheticEvent<HTMLImageElement>;
+              onLoad(syntheticEvent);
+            }
           }
         }}
+        id={id}
+        title={title}
+        draggable={draggable}
         src={finalSrc}
         alt={alt || ""}
         width={fill ? undefined : width}
@@ -100,7 +108,6 @@ export function CldImage({
             onError(e);
           }
         }}
-        {...restProps}
       />
     );
   }

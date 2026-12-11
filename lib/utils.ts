@@ -99,16 +99,36 @@ export const PORTRAIT_HEIGHT_RATIO = 4 / 3
 export const LANDSCAPE_HEIGHT_RATIO = 3 / 4
 
 /**
+ * Compute rendered card aspect ratio (`width / height`).
+ * Horizontal (landscape) cards are given a slightly taller frame so they
+ * feel balanced next to vertical cards without squishing overlay badges.
+ */
+export function getGalleryCardAspect(image: AspectRatioInput): {
+  ratio: number
+  isHorizontal: boolean
+} {
+  if (image.width && image.height && image.width > 0 && image.height > 0) {
+    const natural = image.width / image.height
+    if (natural > 1.02) {
+      // Make width slightly wider relative to height for horizontal cards (e.g. 4:3 -> ~1.46, 3:2 -> ~1.65)
+      const adjusted = Math.min(1.9, Math.max(1.4, natural * 1.1))
+      return { ratio: adjusted, isHorizontal: true }
+    }
+    return { ratio: natural, isHorizontal: false }
+  }
+  if (image.ratio === 'aspect-[4/3]') {
+    return { ratio: 1.48, isHorizontal: true }
+  }
+  return { ratio: 0.75, isHorizontal: false }
+}
+
+/**
  * Relative height of a card, expressed as `height / width`. This is only used
  * to decide *which column* a card belongs to — the browser still sizes the
  * real card from the image's own `width`/`height`, so the two never disagree.
  */
 export function heightRatio(image: AspectRatioInput): number {
-  if (image.width && image.height && image.width > 0 && image.height > 0) {
-    return image.height / image.width
-  }
-  if (image.ratio === 'aspect-[4/3]') return LANDSCAPE_HEIGHT_RATIO
-  return PORTRAIT_HEIGHT_RATIO
+  return 1 / getGalleryCardAspect(image).ratio
 }
 
 /** Vertical gutter cost in the same units as `heightRatio` (≈16px / 320px). */

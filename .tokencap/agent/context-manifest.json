@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-07T03:13:36.307Z",
+  "generatedAt": "2026-12-07T05:12:53.728Z",
   "entry": "START_HERE.md",
   "project": {
     "name": "my-project",
@@ -10,19 +10,17 @@
   "clusters": [
     "2257-legal-page-shell",
     "public-image-skeleton",
-    "components-explore-app",
-    "test-public-gallery",
+    "components-public-gallery",
     "frontend",
     "collections-auth-admin",
     "lib-server",
+    "components-client",
     "components-button",
     "iafd-iafd-service",
+    "test-env",
     "api",
-    "test-reputation",
     "queries-normalize",
     "security-audit-validate-coverage-ledger",
-    "components-back-to-top",
-    "background-sync-helpers",
     "other",
     "services",
     "testing",
@@ -53,11 +51,7 @@
       "level": "HIGH"
     },
     {
-      "cluster": "components-explore-app",
-      "level": "HIGH"
-    },
-    {
-      "cluster": "test-public-gallery",
+      "cluster": "components-public-gallery",
       "level": "HIGH"
     },
     {
@@ -70,6 +64,10 @@
     },
     {
       "cluster": "lib-server",
+      "level": "HIGH"
+    },
+    {
+      "cluster": "components-client",
       "level": "HIGH"
     },
     {
@@ -87,11 +85,7 @@
       "fileCount": 13
     },
     {
-      "name": "Components (explore-app) Review Group",
-      "fileCount": 14
-    },
-    {
-      "name": "Test (public-gallery) Review Group",
+      "name": "Components (public-gallery) Review Group",
       "fileCount": 14
     },
     {
@@ -104,6 +98,10 @@
     },
     {
       "name": "Lib (server) Review Group",
+      "fileCount": 14
+    },
+    {
+      "name": "Components (client) Review Group",
       "fileCount": 14
     },
     {
@@ -137,7 +135,7 @@
       "app/(public)/tags/[slug]/loading*",
       "app/(public)/tags/loading*"
     ],
-    "components-explore-app": [
+    "components-public-gallery": [
       "app/(public)/categories/[slug]/page*",
       "components/**",
       "app/(public)/categories/page*",
@@ -153,27 +151,8 @@
       "app/(public)/tags/[slug]/page*",
       "app/(public)/tags/page*",
       "app/(public)/upload/page*",
-      "test/**"
-    ],
-    "test-public-gallery": [
-      "lib/data/**",
-      "lib/cache/**",
-      "app/api/contact/route*",
-      "app/api/feedback/route*",
-      "app/api/health/route*",
-      "lib/supabase/public*",
-      "app/api/images/related/route*",
-      "lib/recommendation/**",
-      "app/api/images/route*",
-      "lib/services/**",
-      "app/api/models/[slug]/route*",
-      "app/api/models/route*",
-      "app/api/recommendations/route*",
-      "app/api/search/suggestions/route*",
       "app/feed.xml/route*",
       "app/sitemap-images.xml/route*",
-      "app/sitemap*",
-      "lib/event-buffer*",
       "test/**"
     ],
     "frontend": [
@@ -199,6 +178,7 @@
       "app/admin/models/page*",
       "app/admin/pornstars/page*",
       "app/auth/callback/route*",
+      "app/sitemap*",
       "proxy*",
       "test/auth-flow.test*"
     ],
@@ -240,6 +220,15 @@
       "app/api/upload/route*",
       "scripts/sync-pornhub-ranks*"
     ],
+    "components-client": [
+      "components/**",
+      "app/layout*",
+      "lib/actions/comment-actions*",
+      "lib/supabase/client*",
+      "lib/hooks/use-image-reactions*",
+      "lib/reputation*",
+      "test/**"
+    ],
     "components-button": [
       "components/**",
       "app/admin/**",
@@ -254,15 +243,31 @@
       "scripts/sync-iafd-data*",
       "test/iafd-parsing.test*"
     ],
+    "test-env": [
+      "lib/cache/**",
+      "app/api/contact/route*",
+      "app/api/feedback/route*",
+      "app/api/health/route*",
+      "lib/supabase/public*",
+      "app/api/images/related/route*",
+      "lib/recommendation/**",
+      "app/api/images/route*",
+      "lib/services/**",
+      "app/api/models/[slug]/route*",
+      "app/api/models/route*",
+      "app/api/recommendations/route*",
+      "app/api/search/suggestions/route*",
+      "extensions/instagram-importer/background/service-worker*",
+      "extensions/instagram-importer/shared/sync-helpers*",
+      "extensions/instagram-importer/sidepanel/sidepanel*",
+      "lib/data/gallery-queries*",
+      "lib/event-buffer*",
+      "test/**"
+    ],
     "api": [
       "app/api/events/route*",
       "app/api/pornpics/image-proxy/route*",
       "app/api/pornpics/route*"
-    ],
-    "test-reputation": [
-      "lib/actions/comment-actions*",
-      "lib/reputation*",
-      "test/**"
     ],
     "queries-normalize": [
       "lib/queries/**",
@@ -271,16 +276,6 @@
     ],
     "security-audit-validate-coverage-ledger": [
       ".agents/skills/security-audit/**"
-    ],
-    "components-back-to-top": [
-      "app/layout*",
-      "components/**"
-    ],
-    "background-sync-helpers": [
-      "extensions/instagram-importer/background/service-worker*",
-      "extensions/instagram-importer/shared/sync-helpers*",
-      "extensions/instagram-importer/sidepanel/sidepanel*",
-      "test/instagram-sync.test*"
     ],
     "other": [
       ".agents/skills/hallmark/agents/openai*",
@@ -328,13 +323,7 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "components-explore-app": [
-      "architecture.md",
-      "rules.md",
-      "risk-map.md",
-      "review-rules.md"
-    ],
-    "test-public-gallery": [
+    "components-public-gallery": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
@@ -358,6 +347,12 @@
       "risk-map.md",
       "review-rules.md"
     ],
+    "components-client": [
+      "architecture.md",
+      "rules.md",
+      "risk-map.md",
+      "review-rules.md"
+    ],
     "components-button": [
       "architecture.md",
       "rules.md",
@@ -370,13 +365,13 @@
       "risk-map.md",
       "review-rules.md"
     ],
-    "api": [
+    "test-env": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
       "review-rules.md"
     ],
-    "test-reputation": [
+    "api": [
       "architecture.md",
       "rules.md",
       "risk-map.md",
@@ -389,14 +384,6 @@
       "review-rules.md"
     ],
     "security-audit-validate-coverage-ledger": [
-      "architecture.md",
-      "rules.md"
-    ],
-    "components-back-to-top": [
-      "architecture.md",
-      "rules.md"
-    ],
-    "background-sync-helpers": [
       "architecture.md",
       "rules.md"
     ]

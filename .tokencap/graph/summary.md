@@ -1,6 +1,6 @@
 # TokenCap Project Graph
 
-Generated: 12/7/2026, 8:43:25 AM
+Generated: 12/7/2026, 10:42:49 AM
 
 > **Language Support Note**: The graph only parses JS/TS imports
 > (`.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`). Files in other languages
@@ -8,7 +8,8 @@ Generated: 12/7/2026, 8:43:25 AM
 
 ## Changed Files
 
-_No changed files detected, or Git is unavailable._
+- lib/utils.ts
+- components/gallery-card.tsx
 
 ## File Relationships
 
@@ -725,6 +726,7 @@ components/gallery-card.tsx
 → components/user-rank-badge.tsx
 → lib/seo/image-seo.ts
 → lib/utils/gallery-photos.ts
+→ lib/utils.ts
 → components/explore-app.tsx
 
 components/grid-size-selector.tsx
@@ -1343,7 +1345,7 @@ test/search-ranking.test.ts
 - components/favorite-count-badge.tsx — component
 - components/feedback-panel.tsx — component
 - components/footer.tsx — component
-- components/gallery-card.tsx — component
+- components/gallery-card.tsx — component *(changed)*
 - components/grid-size-selector.tsx — component
 - components/image-skeleton.tsx — component
 - components/image-viewer-modal.tsx — component
@@ -1551,7 +1553,7 @@ Total: 329 JS/TS files scanned.
 - components/favorite-count-badge.tsx
 - components/feedback-panel.tsx
 - components/footer.tsx
-- components/gallery-card.tsx
+- components/gallery-card.tsx *(changed)*
 - components/grid-size-selector.tsx
 - components/image-skeleton.tsx
 - components/image-viewer-modal.tsx
@@ -1702,7 +1704,7 @@ Total: 329 JS/TS files scanned.
 - lib/supabase/public.ts
 - lib/supabase/server.ts
 - lib/supabase/unwrap.ts
-- lib/utils.ts
+- lib/utils.ts *(changed)*
 - next-env.d.ts
 - proxy.ts
 - scripts/cron-weekly-sync.ts

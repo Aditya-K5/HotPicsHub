@@ -1,10 +1,10 @@
 # TokenCap Constitution Engine
-# Generated: 2026-12-07T03:13:33.256Z
+# Generated: 2026-12-07T05:12:52.333Z
 # Version: 1.2
 
 constitution:
   version: "1.2"
-  generated_at: "2026-12-07T03:13:33.256Z"
+  generated_at: "2026-12-07T05:12:52.333Z"
   rule_count: 61
 
   score:
@@ -107,6 +107,7 @@ constitution:
       what_breaks: |-
         All secrets in .env become public. Immediate security incident.
       derived_from:
+        - ".env"
         - ".env.local"
 
     - id: "CONST-COMP-1A246E"

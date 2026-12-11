@@ -50,4 +50,4 @@
 
 > **What breaks:** All secrets in .env become public. Immediate security incident.
 
-*Files:* `.env.local`
+*Files:* `.env`, `.env.local`

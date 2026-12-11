@@ -166,7 +166,7 @@
 
 **What breaks:** All secrets in .env become public. Immediate security incident.
 
-**Derived from:** `.env.local`
+**Derived from:** `.env`, `.env.local`
 
 #### 🟠 CONST-SEC-4B0E09
 

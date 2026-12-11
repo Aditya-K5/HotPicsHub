@@ -1,5 +1,14 @@
 import { ExploreApp, type GalleryImage } from '@/components/explore-app'
-import { getGalleryImages, getCategoryList, mapToGalleryImage } from '@/lib/data/public-gallery'
+import {
+  getGalleryImages,
+  getCategoryList,
+  getModelsWithCounts,
+  getCelebritiesWithCounts,
+  getCreatorsWithCounts,
+  getTagsWithCounts,
+  mapToGalleryImage,
+} from '@/lib/data/public-gallery'
+import type { HomeDiscoveryData } from '@/components/home-discovery-nav'
 import type { Metadata } from 'next'
 
 export const revalidate = 3600
@@ -39,10 +48,67 @@ import { seededShuffleArray } from '@/lib/utils'
 export default async function Page() {
   const gallerySeed = 'landing-feed'
 
-  const [images, categories] = await Promise.all([
+  const [images, categories, models, celebrities, creators, tags] = await Promise.all([
     getGalleryImages(),
     getCategoryList(),
+    getModelsWithCounts().catch(() => []),
+    getCelebritiesWithCounts().catch(() => []),
+    getCreatorsWithCounts().catch(() => []),
+    getTagsWithCounts().catch(() => []),
   ])
+
+  const sortByCount = <T extends { image_count?: number }>(list: T[]) =>
+    [...list].sort((a, b) => (b.image_count ?? 0) - (a.image_count ?? 0))
+
+  const discoveryData: HomeDiscoveryData = {
+    pornstars: sortByCount(models)
+      .slice(0, 30)
+      .map((m) => ({
+        id: m.id,
+        name: m.name,
+        slug: m.slug,
+        thumbnail_url: m.thumbnail_url,
+        href: `/models/${m.slug}`,
+        kind: 'pornstar',
+      })),
+    bollywood: sortByCount(celebrities)
+      .slice(0, 30)
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        slug: c.slug,
+        thumbnail_url: c.thumbnail_url,
+        href: `/celebrity/${c.slug}`,
+        kind: 'bollywood',
+      })),
+    creators: sortByCount(creators)
+      .slice(0, 30)
+      .map((cr) => ({
+        id: cr.id,
+        name: cr.name,
+        slug: cr.slug,
+        thumbnail_url: cr.thumbnail_url,
+        href: `/creator/${cr.slug}`,
+        kind: 'creator',
+      })),
+    categories: (categories || []).slice(0, 18).map((cat) => ({
+      id: cat.id,
+      name: cat.name,
+      slug: cat.slug,
+      thumbnail_url: cat.thumbnail_url ?? null,
+      href: `/categories/${cat.slug}`,
+      kind: 'category',
+    })),
+    tags: sortByCount(tags)
+      .slice(0, 18)
+      .map((t) => ({
+        id: t.id,
+        name: t.name,
+        slug: t.slug,
+        href: `/tags/${t.slug}`,
+        kind: 'tag',
+      })),
+  }
 
   // Format images for the frontend (with complete uploader attribution and community comments)
   const baseImages: GalleryImage[] = images.map(mapToGalleryImage)
@@ -105,6 +171,7 @@ export default async function Page() {
         totalCount={formattedImages.length}
         gallerySeed={gallerySeed}
         initialCategories={categories || []}
+        discoveryData={discoveryData}
         footerContent={
           <section
             key="about-hotpicshub"

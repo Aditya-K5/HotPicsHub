@@ -24,7 +24,7 @@
     "app/(public)/tags/[slug]/loading*",
     "app/(public)/tags/loading*"
   ],
-  "components-explore-app": [
+  "components-public-gallery": [
     "app/(public)/categories/[slug]/page*",
     "components/**",
     "app/(public)/categories/page*",
@@ -40,27 +40,8 @@
     "app/(public)/tags/[slug]/page*",
     "app/(public)/tags/page*",
     "app/(public)/upload/page*",
-    "test/**"
-  ],
-  "test-public-gallery": [
-    "lib/data/**",
-    "lib/cache/**",
-    "app/api/contact/route*",
-    "app/api/feedback/route*",
-    "app/api/health/route*",
-    "lib/supabase/public*",
-    "app/api/images/related/route*",
-    "lib/recommendation/**",
-    "app/api/images/route*",
-    "lib/services/**",
-    "app/api/models/[slug]/route*",
-    "app/api/models/route*",
-    "app/api/recommendations/route*",
-    "app/api/search/suggestions/route*",
     "app/feed.xml/route*",
     "app/sitemap-images.xml/route*",
-    "app/sitemap*",
-    "lib/event-buffer*",
     "test/**"
   ],
   "frontend": [
@@ -86,6 +67,7 @@
     "app/admin/models/page*",
     "app/admin/pornstars/page*",
     "app/auth/callback/route*",
+    "app/sitemap*",
     "proxy*",
     "test/auth-flow.test*"
   ],
@@ -127,6 +109,15 @@
     "app/api/upload/route*",
     "scripts/sync-pornhub-ranks*"
   ],
+  "components-client": [
+    "components/**",
+    "app/layout*",
+    "lib/actions/comment-actions*",
+    "lib/supabase/client*",
+    "lib/hooks/use-image-reactions*",
+    "lib/reputation*",
+    "test/**"
+  ],
   "components-button": [
     "components/**",
     "app/admin/**",
@@ -141,15 +132,31 @@
     "scripts/sync-iafd-data*",
     "test/iafd-parsing.test*"
   ],
+  "test-env": [
+    "lib/cache/**",
+    "app/api/contact/route*",
+    "app/api/feedback/route*",
+    "app/api/health/route*",
+    "lib/supabase/public*",
+    "app/api/images/related/route*",
+    "lib/recommendation/**",
+    "app/api/images/route*",
+    "lib/services/**",
+    "app/api/models/[slug]/route*",
+    "app/api/models/route*",
+    "app/api/recommendations/route*",
+    "app/api/search/suggestions/route*",
+    "extensions/instagram-importer/background/service-worker*",
+    "extensions/instagram-importer/shared/sync-helpers*",
+    "extensions/instagram-importer/sidepanel/sidepanel*",
+    "lib/data/gallery-queries*",
+    "lib/event-buffer*",
+    "test/**"
+  ],
   "api": [
     "app/api/events/route*",
     "app/api/pornpics/image-proxy/route*",
     "app/api/pornpics/route*"
-  ],
-  "test-reputation": [
-    "lib/actions/comment-actions*",
-    "lib/reputation*",
-    "test/**"
   ],
   "queries-normalize": [
     "lib/queries/**",
@@ -158,16 +165,6 @@
   ],
   "security-audit-validate-coverage-ledger": [
     ".agents/skills/security-audit/**"
-  ],
-  "components-back-to-top": [
-    "app/layout*",
-    "components/**"
-  ],
-  "background-sync-helpers": [
-    "extensions/instagram-importer/background/service-worker*",
-    "extensions/instagram-importer/shared/sync-helpers*",
-    "extensions/instagram-importer/sidepanel/sidepanel*",
-    "test/instagram-sync.test*"
   ],
   "other": [
     ".agents/skills/hallmark/agents/openai*",

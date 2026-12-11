@@ -32,6 +32,8 @@ import { GridSizeSelector } from '@/components/grid-size-selector'
 import { useSearchSuggestions } from '@/lib/queries'
 import type { ExtraImageItem } from '@/lib/utils/gallery-photos'
 import { scheduleImageViewCount } from '@/lib/utils/view-dedupe'
+import { HomeDiscoveryNav, type HomeDiscoveryData } from '@/components/home-discovery-nav'
+import { useDiscoveryFilter, mapApiImageToGalleryImage, type ApiGalleryImage } from '@/hooks/use-discovery-filter'
 
 export type GalleryImage = {
   id: string
@@ -192,6 +194,7 @@ export function ExploreApp({
   headerContent,
   footerContent,
   compactHeader = false,
+  discoveryData,
   personalizedFeed = false,
   recommendationUserId,
   children,
@@ -201,6 +204,7 @@ export function ExploreApp({
   totalCount?: number;
   gallerySeed?: string;
   initialCategories?: Array<{ id: string; name: string; slug?: string }>;
+  discoveryData?: HomeDiscoveryData;
   initialFavorites?: string[];
   initialShowFavorites?: boolean;
   isLoggedIn?: boolean;
@@ -369,6 +373,21 @@ export function ExploreApp({
       }
     }
     return initialImages
+  })
+
+  const {
+    discoverySection,
+    discoveryEntitySlug,
+    discoveryEntityName,
+    loadingDiscoveryPool,
+    matchesDiscovery,
+    handleSelectDiscoverySection,
+    handleSelectDiscoveryEntity,
+    clearDiscoveryFilter,
+  } = useDiscoveryFilter({
+    isLandingFeed: pathname === '/',
+    gallerySeed,
+    setEffectiveImages,
   })
 
   useEffect(() => {
@@ -817,9 +836,11 @@ export function ExploreApp({
         (image) =>
           (!category || image.category === category) &&
           (!query || matchesQuery(image, query)) &&
-          (!showFavorites || favorites.includes(image.id))
+          (!showFavorites || favorites.includes(image.id)) &&
+          matchesDiscovery(image)
       ),
-    [effectiveImages, category, query, showFavorites, favorites]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [effectiveImages, category, query, showFavorites, favorites, discoverySection, discoveryEntitySlug]
   )
 
   // When a search is active, use server results (includes tag matches).
@@ -832,7 +853,8 @@ export function ExploreApp({
         ? searchResults.filter(
           (image) =>
             (!category || image.category === category) &&
-            (!showFavorites || favorites.includes(image.id))
+            (!showFavorites || favorites.includes(image.id)) &&
+            matchesDiscovery(image)
         )
         : visibleImages
 
@@ -881,6 +903,8 @@ export function ExploreApp({
     visibleImages,
     sortBy,
     favoriteCounts,
+    discoverySection,
+    discoveryEntitySlug,
   ])
 
   useEffect(() => {
@@ -927,6 +951,13 @@ export function ExploreApp({
       setShuffledImages(null)
     }
   }, [category, query, showFavorites, shuffledImages])
+
+  useEffect(() => {
+    if (shuffledImages !== null) {
+      setShuffledImages(null)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [discoverySection, discoveryEntitySlug])
 
   const selectedCarouselMap = useMemo(
     () => new Map(selectedCarouselImages.map((img, i) => [img.id, i + 1])),
@@ -1059,7 +1090,7 @@ export function ExploreApp({
   // Reset visibleCount whenever the user explicitly changes filters, search, sort, or shuffle
   useEffect(() => {
     setVisibleCount(INITIAL_BATCH_SIZE)
-  }, [category, query, showFavorites, sortBy, shuffledImages])
+  }, [category, query, showFavorites, sortBy, shuffledImages, discoverySection, discoveryEntitySlug])
 
   // The slice actually rendered in the DOM
   const renderedImages = useMemo(() => {
@@ -1125,30 +1156,11 @@ export function ExploreApp({
       if (gallerySeed) queryParams.set('seed', gallerySeed)
       const res = await fetch(`/api/images?${queryParams.toString()}`)
       if (!res.ok) throw new Error('Failed to load next page')
-      const data = await res.json()
-      const newItems: GalleryImage[] = (data.images || []).map((img: any) => ({
-        id: img.id,
-        title: img.title ?? '',
-        category: img.category ?? 'Uncategorized',
-        category_slug: img.category_slug ?? undefined,
-        model_name: img.model_name ?? undefined,
-        model_slug: img.model_slug ?? undefined,
-        celebrity_name: img.celebrity_name ?? undefined,
-        celebrity_slug: img.celebrity_slug ?? undefined,
-        creator_name: img.creator_name ?? undefined,
-        creator_slug: img.creator_slug ?? undefined,
-        uploader_id: img.uploader_id ?? undefined,
-        uploader_name: img.uploader_name ?? undefined,
-        src: img.image_url || img.src,
-        ratio: img.ratio,
-        description: img.description ?? '',
-        width: img.width,
-        height: img.height,
-        favorites_count: img.favorites_count ?? 0,
-        dislikes_count: img.dislikes_count ?? 0,
-        views: img.views ?? 0,
-        created_at: img.created_at,
-      }))
+      const data = (await res.json()) as {
+        images?: ApiGalleryImage[]
+        pagination?: { hasMore?: boolean }
+      }
+      const newItems: GalleryImage[] = (data.images || []).map(mapApiImageToGalleryImage)
 
       if (newItems.length > 0) {
         setEffectiveImages((prev) => {
@@ -1253,7 +1265,9 @@ export function ExploreApp({
     window.history.replaceState(state, '', url.toString())
   }
 
-  const hasActiveFilters = !!(query || category || showFavorites)
+  const hasActiveFilters = !!(
+    query || category || showFavorites || discoverySection !== 'all' || discoveryEntitySlug
+  )
   // Dropdown content: previous searches when the box is clicked while empty,
   // live server suggestions while typing.
   const inputEmpty = !input.trim()
@@ -1270,6 +1284,7 @@ export function ExploreApp({
     setQuery('')
     setInput('')
     setCategory('')
+    clearDiscoveryFilter()
     setShowFavorites(false)
     pushSearchUrl('')
   }
@@ -1992,9 +2007,45 @@ export function ExploreApp({
                           {category}<X className="size-3" />
                         </button>
                       )}
+                      {(discoverySection !== 'all' || discoveryEntitySlug) && (
+                        <button
+                          type="button"
+                          onClick={clearDiscoveryFilter}
+                          className="flex items-center gap-1.5 rounded-full bg-primary/15 text-primary px-3 py-1.5 text-xs font-medium cursor-pointer"
+                        >
+                          {discoveryEntityName
+                            ? discoveryEntityName
+                            : discoverySection === 'pornstar'
+                              ? 'Pornstars'
+                              : discoverySection === 'bollywood'
+                                ? 'Bollywood'
+                                : 'Creators'}
+                          <X className="size-3" />
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
+
+                {/* ── Home Discovery Nav Bar (Dropdown + Hashtags / Avatars) ── */}
+                {!headerContent && discoveryData && (
+                  <HomeDiscoveryNav
+                    data={discoveryData}
+                    section={discoverySection}
+                    activeEntitySlug={discoveryEntitySlug}
+                    activeCategory={category}
+                    activeQuery={query}
+                    loading={loadingDiscoveryPool}
+                    onSelectSection={handleSelectDiscoverySection}
+                    onSelectEntity={handleSelectDiscoveryEntity}
+                    onSelectCategory={(catName) => setCategory(catName)}
+                    onQuickSearch={(term) => {
+                      setInput(term)
+                      setQuery(term)
+                      pushSearchUrl(term)
+                    }}
+                  />
+                )}
 
                 {/* ── Masonry gallery (personalized recommendations are
             interleaved seamlessly — no separate section) ─────────── */}
