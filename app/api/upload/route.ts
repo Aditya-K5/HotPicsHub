@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
 import { invalidateAfterImageChange, invalidateAfterTagChange } from '@/lib/cache/invalidate'
 import { unwrapJoin } from '@/lib/supabase/unwrap'
+import { resolveAndAttachImageTags } from '@/lib/services/tag-resolver'
 
 const MAX_FILE_SIZE_MB = 15
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
@@ -80,10 +81,11 @@ export async function POST(request: Request) {
     let uploaded: Awaited<ReturnType<typeof uploadPhotosToCloudinary>>
     try {
       uploaded = await uploadPhotosToCloudinary(files, uploadFolder, 3)
-    } catch (uploadError: any) {
+    } catch (uploadError: unknown) {
       console.error('[API /upload] Cloudinary error:', uploadError)
+      const message = uploadError instanceof Error ? uploadError.message : 'network error'
       return NextResponse.json(
-        { error: `Upload storage failed: ${uploadError?.message || 'network error'}` },
+        { error: `Upload storage failed: ${message}` },
         { status: 502 }
       )
     }
@@ -151,69 +153,20 @@ export async function POST(request: Request) {
       )
     }
 
-    // 6. Associate tags if provided
-    let hadNewTag = false
-    if (rawTags.length > 0) {
-      const resolvedTagIds: string[] = []
-      const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
-      for (const rawTag of rawTags) {
-        if (uuidRegex.test(rawTag)) {
-          resolvedTagIds.push(rawTag)
-          continue
-        }
-
-        const normalizedName = rawTag.toLowerCase().replace(/\s+/g, ' ')
-        const slug = normalizedName.replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
-        if (!slug) continue
-
-        const { data: existingTag } = await supabaseAdmin
-          .from('tags')
-          .select('id')
-          .eq('slug', slug)
-          .maybeSingle()
-
-        if (existingTag?.id) {
-          resolvedTagIds.push(existingTag.id)
-        } else {
-          const { data: newTag, error: tagInsertErr } = await supabaseAdmin
-            .from('tags')
-            .insert({ name: normalizedName, slug })
-            .select('id')
-            .single()
-
-          if (newTag?.id) {
-            resolvedTagIds.push(newTag.id)
-            hadNewTag = true
-          } else {
-            console.warn('[API /upload] Tag creation error:', tagInsertErr)
-          }
-        }
-      }
-
-      const uniqueTagIds = Array.from(new Set(resolvedTagIds))
-      if (uniqueTagIds.length > 0) {
-        const tagRecords = uniqueTagIds.map((tId) => ({
-          image_id: image.id,
-          tag_id: tId,
-        }))
-        try {
-          await supabaseAdmin.from('image_tags').upsert(tagRecords, {
-            onConflict: 'image_id,tag_id',
-            ignoreDuplicates: true,
-          })
-        } catch (tErr) {
-          console.warn('[API /upload] Tag association warning:', tErr)
-        }
-      }
-    }
+    // 6. Batch-resolve and associate tags (at most 3 DB roundtrips)
+    const { hadNewTag } = await resolveAndAttachImageTags({
+      supabaseAdmin,
+      imageId: image.id,
+      rawTags,
+    })
 
     if (hadNewTag) {
       await invalidateAfterTagChange()
     }
 
     // 7. Revalidate and invalidate caches
-    const catSlug = (unwrapJoin(image.category) as any)?.slug
+    const resolvedCategory = unwrapJoin(image.category) as { slug?: string; name?: string } | null
+    const catSlug = resolvedCategory?.slug
     revalidatePath('/')
     revalidatePath('/profile')
     revalidatePath(`/user/${user.id}`)
@@ -231,6 +184,8 @@ export async function POST(request: Request) {
       searchChanged: true,
     })
 
+    const savedExtraImages = (image as typeof image & { extra_images?: unknown }).extra_images ?? extraImages
+
     return NextResponse.json({
       success: true,
       image: {
@@ -238,17 +193,17 @@ export async function POST(request: Request) {
         title: image.title,
         description: image.description || '',
         image_url: image.image_url,
-        extra_images: (image as any).extra_images || extraImages,
+        extra_images: savedExtraImages,
         category_id: image.category_id,
-        category: unwrapJoin(image.category) as any,
+        category: resolvedCategory,
         created_at: image.created_at,
         tags: rawTags,
       },
     })
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('[API /upload] Unhandled error:', err)
     return NextResponse.json(
-      { error: err?.message || 'An unexpected error occurred during upload.' },
+      { error: err instanceof Error ? err.message : 'An unexpected error occurred during upload.' },
       { status: 500 }
     )
   }

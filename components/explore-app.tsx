@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Search, Bookmark, X, Upload, Images, Tags, Grid3x3, Layers, BarChart3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, ArrowRight, User, Star, CheckCircle2, Video, ArrowUpDown, ChevronDown, Check, Eye, Film, ThumbsUp, Users } from 'lucide-react'
+import { Search, Bookmark, X, Upload, Images, Grid3x3, ImageOff, Loader2, Shuffle, Clock, ArrowLeft, User, CheckCircle2, Video, ArrowUpDown, ChevronDown, Check, Eye, Film, ThumbsUp } from 'lucide-react'
 import { ImageViewerModal } from '@/components/image-viewer-modal'
 import { FavoriteCountBadge } from '@/components/favorite-count-badge'
 import { useFavoriteCounts } from '@/lib/hooks/use-favorite-counts'
@@ -18,8 +18,18 @@ import {
   recordSearchQuery,
   getSearchHistory,
   deleteSearchHistoryItem,
-  mergeImagesIntoCarousel,
 } from '@/lib/actions/image-actions'
+import {
+  getStoredLandingGallery,
+  saveLandingGalleryToStorage,
+  getUrlSort,
+  getUrlQuery,
+  getUrlImageId,
+  pushSearchUrl,
+  pushImageUrl,
+} from '@/lib/storage/landing-gallery-cache'
+import { useAdminCarouselBuilder } from '@/hooks/use-admin-carousel-builder'
+import { AdminCarouselFloatingBar, AdminCarouselModal } from '@/components/admin-carousel-builder'
 import { readLocalSearchHistory, addLocalSearchHistory, removeLocalSearchHistory } from '@/lib/search-history'
 import { createClient } from '@/lib/supabase/client'
 import { CldImage } from '@/components/ui/cld-image'
@@ -75,104 +85,6 @@ const SORT_LABELS: Record<SortOption, string> = {
   most_viewed: 'Most Viewed',
   newest: 'Newest',
   oldest: 'Oldest',
-}
-
-function getUrlSort(): SortOption {
-  if (typeof window === 'undefined') return 'default'
-  const s = new URLSearchParams(window.location.search).get('sort')?.toLowerCase()
-  if (s === 'oldest') return 'oldest'
-  if (s === 'most_viewed' || s === 'most-viewed' || s === 'views' || s === 'popular') return 'most_viewed'
-  if (s === 'most_liked' || s === 'most-liked' || s === 'liked' || s === 'likes' || s === 'like') return 'most_liked'
-  if (s === 'newest') return 'newest'
-  return 'default'
-}
-
-// ---------------------------------------------------------------------------
-// Utility: read the current ?q= from the browser URL (client-side only)
-// ---------------------------------------------------------------------------
-function getUrlQuery(): string {
-  if (typeof window === 'undefined') return ''
-  return new URLSearchParams(window.location.search).get('q')?.trim() ?? ''
-}
-
-function getUrlImageId(): string {
-  if (typeof window === 'undefined') return ''
-  return new URLSearchParams(window.location.search).get('img')?.trim() ?? ''
-}
-
-// ---------------------------------------------------------------------------
-// Utility: push a search query into the browser history without navigation
-// ---------------------------------------------------------------------------
-function pushSearchUrl(q: string) {
-  if (typeof window === 'undefined') return
-  const url = new URL(window.location.href)
-  if (q) {
-    url.searchParams.set('q', q)
-  } else {
-    url.searchParams.delete('q')
-  }
-  const state = typeof window.history.state === 'object' && window.history.state !== null ? window.history.state : {}
-  window.history.replaceState(state, '', url.toString())
-}
-
-function pushImageUrl(imgId: string | null) {
-  if (typeof window === 'undefined') return
-  const url = new URL(window.location.href)
-  if (imgId) {
-    url.searchParams.set('img', imgId)
-  } else {
-    url.searchParams.delete('img')
-  }
-  const state = typeof window.history.state === 'object' && window.history.state !== null ? window.history.state : {}
-  window.history.replaceState(state, '', url.toString())
-}
-
-// ---------------------------------------------------------------------------
-// Landing gallery session storage & consistent ordering
-// ---------------------------------------------------------------------------
-const LANDING_GALLERY_STORAGE_KEY = 'hph_landing_gallery_data'
-
-export function getStoredLandingGallery(): {
-  seed?: string
-  imageIds?: string[]
-  images?: GalleryImage[]
-  timestamp?: number
-} | null {
-  if (typeof window === 'undefined') return null
-  try {
-    const raw = sessionStorage.getItem(LANDING_GALLERY_STORAGE_KEY)
-    if (!raw) return null
-    return JSON.parse(raw)
-  } catch {
-    return null
-  }
-}
-
-export function saveLandingGalleryToStorage(
-  seed: string | undefined,
-  images: GalleryImage[]
-) {
-  if (typeof window === 'undefined' || !images || images.length === 0) return
-  try {
-    const payload = {
-      seed,
-      imageIds: images.map((img) => img.id),
-      images,
-      timestamp: Date.now(),
-    }
-    sessionStorage.setItem(LANDING_GALLERY_STORAGE_KEY, JSON.stringify(payload))
-  } catch {
-    try {
-      sessionStorage.setItem(
-        LANDING_GALLERY_STORAGE_KEY,
-        JSON.stringify({
-          seed,
-          imageIds: images.map((img) => img.id),
-          timestamp: Date.now(),
-        })
-      )
-    } catch {}
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -231,27 +143,6 @@ export function ExploreApp({
   // ------------------------------------------------------------------
   const [isLoggedIn, setIsLoggedIn] = useState(initialIsLoggedIn)
   const [isAdmin, setIsAdmin] = useState(initialIsAdmin)
-  const canBuildCarousel =
-    isAdmin &&
-    !children &&
-    (pathname.startsWith('/models/') ||
-      pathname.startsWith('/celebrity/') ||
-      pathname.startsWith('/creator/'))
-  const [adminCarouselMode, setAdminCarouselMode] = useState(false)
-  const [selectedCarouselImages, setSelectedCarouselImages] = useState<GalleryImage[]>([])
-  const [carouselModalOpen, setCarouselModalOpen] = useState(false)
-  const [carouselTitle, setCarouselTitle] = useState('')
-  const [carouselAltText, setCarouselAltText] = useState('')
-  const [carouselKeepOriginals, setCarouselKeepOriginals] = useState(false)
-  const [creatingCarousel, setCreatingCarousel] = useState(false)
-
-  useEffect(() => {
-    if (!canBuildCarousel) {
-      setAdminCarouselMode(false)
-      setSelectedCarouselImages([])
-      setCarouselModalOpen(false)
-    }
-  }, [canBuildCarousel])
   const [query, setQuery] = useState('')           // committed search term
   const [input, setInput] = useState('')           // live input value
   const [category, setCategory] = useState('')
@@ -457,6 +348,37 @@ export function ExploreApp({
   const [searchResults, setSearchResults] = useState<GalleryImage[] | null>(null)
   const [searching, setSearching] = useState(false)
   const searchSeq = useRef(0)
+  const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
+
+  const {
+    canBuildCarousel,
+    adminCarouselMode,
+    setAdminCarouselMode,
+    selectedCarouselImages,
+    setSelectedCarouselImages,
+    selectedCarouselMap,
+    totalSelectedSlides,
+    carouselModalOpen,
+    setCarouselModalOpen,
+    carouselTitle,
+    setCarouselTitle,
+    carouselAltText,
+    setCarouselAltText,
+    carouselKeepOriginals,
+    setCarouselKeepOriginals,
+    creatingCarousel,
+    toggleCarouselImageSelect,
+    moveCarouselSelection,
+    openCarouselModal,
+    handleCreateCarousel,
+  } = useAdminCarouselBuilder({
+    isAdmin,
+    hasChildren: Boolean(children),
+    pathname,
+    setEffectiveImages,
+    setSearchResults,
+    setShuffledImages,
+  })
 
   // Realtime favorite counters (Instagram-style like count per image)
   const allImages = useMemo(() => {
@@ -934,8 +856,6 @@ export function ExploreApp({
     }
   }, [displayed])
 
-  // "Surprise Me" shuffle state — null means use the natural `displayed` order
-  const [shuffledImages, setShuffledImages] = useState<GalleryImage[] | null>(null)
   const lastFilterRef = useRef({ category, query, showFavorites })
 
   // Keep shuffle scoped to explicit user actions. If filters change, reset to natural order.
@@ -958,117 +878,6 @@ export function ExploreApp({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [discoverySection, discoveryEntitySlug])
-
-  const selectedCarouselMap = useMemo(
-    () => new Map(selectedCarouselImages.map((img, i) => [img.id, i + 1])),
-    [selectedCarouselImages]
-  )
-
-  const totalSelectedSlides = useMemo(
-    () =>
-      selectedCarouselImages.reduce(
-        (sum, img) => sum + 1 + (Array.isArray(img.extra_images) ? img.extra_images.length : 0),
-        0
-      ),
-    [selectedCarouselImages]
-  )
-
-  const toggleCarouselImageSelect = useCallback((image: GalleryImage) => {
-    setSelectedCarouselImages((prev) => {
-      if (prev.some((item) => item.id === image.id)) {
-        return prev.filter((item) => item.id !== image.id)
-      }
-      const existingSlides = prev.reduce(
-        (sum, img) => sum + 1 + (Array.isArray(img.extra_images) ? img.extra_images.length : 0),
-        0
-      )
-      if (existingSlides >= 20) {
-        toast.warning('Maximum 20 photos allowed per carousel')
-        return prev
-      }
-      return [...prev, image]
-    })
-  }, [])
-
-  function moveCarouselSelection(fromIdx: number, toIdx: number) {
-    setSelectedCarouselImages((prev) => {
-      if (toIdx < 0 || toIdx >= prev.length) return prev
-      const next = [...prev]
-      const [moved] = next.splice(fromIdx, 1)
-      next.splice(toIdx, 0, moved)
-      return next
-    })
-  }
-
-  function openCarouselModal() {
-    if (selectedCarouselImages.length < 2) {
-      toast.error('Select at least 2 photos to create a carousel')
-      return
-    }
-    const lead = selectedCarouselImages[0]
-    setCarouselTitle(lead?.title || '')
-    setCarouselAltText(lead?.alt_text || '')
-    setCarouselKeepOriginals(false)
-    setCarouselModalOpen(true)
-  }
-
-  async function handleCreateCarousel() {
-    if (creatingCarousel || selectedCarouselImages.length < 2) return
-    setCreatingCarousel(true)
-    try {
-      const lead = selectedCarouselImages[0]
-      const res = await mergeImagesIntoCarousel({
-        imageIds: selectedCarouselImages.map((img) => img.id),
-        coverImageId: lead.id,
-        title: carouselTitle,
-        altText: carouselAltText,
-        keepOriginals: carouselKeepOriginals,
-      })
-
-      if (res.error || !res.success || !res.imageId) {
-        toast.error(res.error || 'Failed to create carousel')
-        return
-      }
-
-      const removedSet = new Set(res.removedIds || [])
-      const mergedCard: GalleryImage = {
-        ...lead,
-        id: res.imageId,
-        title: res.title ?? carouselTitle.trim(),
-        alt_text: res.altText ?? (carouselAltText.trim() || undefined),
-        src: res.primarySlide?.url || lead.src,
-        width: res.primarySlide?.width ?? lead.width,
-        height: res.primarySlide?.height ?? lead.height,
-        extra_images: res.extraImages || [],
-      }
-
-      const patchGalleryList = (list: GalleryImage[]): GalleryImage[] => {
-        if (carouselKeepOriginals) {
-          return [mergedCard, ...list]
-        }
-        return list
-          .filter((img) => !removedSet.has(img.id))
-          .map((img) => (img.id === lead.id ? mergedCard : img))
-      }
-
-      setEffectiveImages(patchGalleryList)
-      setSearchResults((prev) => (prev ? patchGalleryList(prev) : prev))
-      setShuffledImages((prev) => (prev ? patchGalleryList(prev) : prev))
-
-      try {
-        sessionStorage.removeItem(LANDING_GALLERY_STORAGE_KEY)
-      } catch {}
-
-      toast.success(`Created carousel post with ${res.slidesCount} photos!`)
-      setCarouselModalOpen(false)
-      setSelectedCarouselImages([])
-      setAdminCarouselMode(false)
-    } catch (err: any) {
-      toast.error(err?.message || 'Failed to create carousel')
-    } finally {
-      setCreatingCarousel(false)
-    }
-  }
 
   // Full active image dataset (shuffled or natural order)
   const allCurrentImages = useMemo(() => {
@@ -2203,369 +2012,37 @@ export function ExploreApp({
         />
       )}
 
-      {/* ================================================================
-          ADMIN: FLOATING DIRECT CAROUSEL BUILDER BAR
-      ================================================================ */}
       {canBuildCarousel && adminCarouselMode && (
-        <div className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-primary/40 bg-card/95 p-3 shadow-2xl backdrop-blur-md">
-          <div className="flex flex-col gap-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 font-bold text-primary-foreground">
-                  <Images className="size-3.5" />
-                  Carousel Builder
-                </span>
-                <span className="text-muted-foreground">
-                  {selectedCarouselImages.length === 0
-                    ? 'Click any 2+ photos in the gallery to combine them (first selected = Cover).'
-                    : `${selectedCarouselImages.length} post${selectedCarouselImages.length === 1 ? '' : 's'} selected (${Math.min(totalSelectedSlides, 20)}/20 slides)`}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                {selectedCarouselImages.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCarouselImages([])}
-                    className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition cursor-pointer"
-                  >
-                    Clear
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAdminCarouselMode(false)
-                    setSelectedCarouselImages([])
-                  }}
-                  className="rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  disabled={selectedCarouselImages.length < 2}
-                  onClick={openCarouselModal}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-40 transition cursor-pointer"
-                >
-                  <Check className="size-3.5" />
-                  Create Carousel ({selectedCarouselImages.length})
-                </button>
-              </div>
-            </div>
-
-            {selectedCarouselImages.length > 0 && (
-              <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                {selectedCarouselImages.map((img, i) => (
-                  <div
-                    key={img.id}
-                    className="relative size-14 shrink-0 overflow-hidden rounded-lg border border-border bg-black/50 group/thumb"
-                  >
-                    <img src={img.src} alt={img.title || 'Selected'} className="h-full w-full object-cover" />
-                    <span className="absolute left-0.5 top-0.5 rounded bg-black/80 px-1 text-[9px] font-bold text-white">
-                      {i === 0 ? 'Cover' : i + 1}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => toggleCarouselImageSelect(img)}
-                      aria-label="Remove from carousel"
-                      className="absolute right-0.5 top-0.5 grid size-4 place-items-center rounded-full bg-black/80 text-white hover:bg-destructive cursor-pointer"
-                    >
-                      <X className="size-2.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
+        <AdminCarouselFloatingBar
+          selectedImages={selectedCarouselImages}
+          totalSelectedSlides={totalSelectedSlides}
+          onClear={() => setSelectedCarouselImages([])}
+          onCancel={() => {
+            setAdminCarouselMode(false)
+            setSelectedCarouselImages([])
+          }}
+          onOpenModal={openCarouselModal}
+          onToggleSelect={toggleCarouselImageSelect}
+        />
       )}
 
-      {/* ================================================================
-          ADMIN: CONFIRM & ORDER CAROUSEL MODAL
-      ================================================================ */}
       {canBuildCarousel && carouselModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 overflow-y-auto"
-          onClick={() => !creatingCarousel && setCarouselModalOpen(false)}
-        >
-          <div
-            className="w-full max-w-2xl rounded-2xl border border-border bg-card p-5 sm:p-6 my-auto shadow-2xl max-h-[90dvh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-border/60 pb-4 mb-4">
-              <div>
-                <h2 className="text-lg font-bold">Arrange &amp; Create Carousel</h2>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Reorder slides, choose the Cover image, and publish to this profile gallery.
-                </p>
-              </div>
-              <button
-                type="button"
-                disabled={creatingCarousel}
-                onClick={() => setCarouselModalOpen(false)}
-                className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              {/* Ordered slide grid */}
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
-                {selectedCarouselImages.map((img, idx) => (
-                  <div
-                    key={img.id}
-                    className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-border bg-black/50"
-                  >
-                    <img src={img.src} alt={img.title || `Slide ${idx + 1}`} className="h-full w-full object-cover" />
-                    <span className="absolute left-1.5 top-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                      {idx === 0 ? 'Cover' : `#${idx + 1}`}
-                    </span>
-                    <button
-                      type="button"
-                      disabled={creatingCarousel || selectedCarouselImages.length <= 2}
-                      onClick={() => toggleCarouselImageSelect(img)}
-                      title="Remove slide"
-                      className="absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-black/75 text-white hover:bg-destructive disabled:opacity-40 cursor-pointer"
-                    >
-                      <X className="size-3" />
-                    </button>
-                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-1.5">
-                      <div className="flex items-center gap-1">
-                        {idx > 0 && (
-                          <button
-                            type="button"
-                            disabled={creatingCarousel}
-                            onClick={() => moveCarouselSelection(idx, idx - 1)}
-                            className="grid size-6 place-items-center rounded bg-black/75 text-white hover:bg-black cursor-pointer"
-                            title="Move left"
-                          >
-                            <ArrowLeft className="size-3" />
-                          </button>
-                        )}
-                        {idx < selectedCarouselImages.length - 1 && (
-                          <button
-                            type="button"
-                            disabled={creatingCarousel}
-                            onClick={() => moveCarouselSelection(idx, idx + 1)}
-                            className="grid size-6 place-items-center rounded bg-black/75 text-white hover:bg-black cursor-pointer"
-                            title="Move right"
-                          >
-                            <ArrowRight className="size-3" />
-                          </button>
-                        )}
-                      </div>
-                      {idx > 0 && (
-                        <button
-                          type="button"
-                          disabled={creatingCarousel}
-                          onClick={() => moveCarouselSelection(idx, 0)}
-                          className="inline-flex h-6 items-center gap-0.5 rounded bg-black/75 px-1.5 text-[10px] font-semibold text-white hover:bg-primary cursor-pointer"
-                          title="Set as Cover"
-                        >
-                          <Star className="size-2.5" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="font-medium">Carousel Title <span className="text-xs text-muted-foreground font-normal">(Optional)</span></span>
-                <input
-                  type="text"
-                  value={carouselTitle}
-                  onChange={(e) => setCarouselTitle(e.target.value)}
-                  placeholder="Enter carousel title..."
-                  className="h-10 rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10"
-                />
-              </label>
-
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="font-medium">Alt Text <span className="text-xs text-muted-foreground font-normal">(SEO, Optional)</span></span>
-                <input
-                  type="text"
-                  value={carouselAltText}
-                  onChange={(e) => setCarouselAltText(e.target.value)}
-                  placeholder="Descriptive alt text for search engines..."
-                  className="h-10 rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-4 focus:ring-ring/10"
-                />
-              </label>
-
-              <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={carouselKeepOriginals}
-                  onChange={(e) => setCarouselKeepOriginals(e.target.checked)}
-                  className="rounded border-input text-primary focus:ring-primary"
-                />
-                <span>Keep original standalone photos in the gallery as well (default merges them into 1 post)</span>
-              </label>
-
-              <div className="flex items-center justify-end gap-2 border-t border-border/60 pt-4">
-                <button
-                  type="button"
-                  disabled={creatingCarousel}
-                  onClick={() => setCarouselModalOpen(false)}
-                  className="rounded-xl border border-border px-4 py-2 text-xs font-semibold hover:bg-muted cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  disabled={creatingCarousel || selectedCarouselImages.length < 2}
-                  onClick={handleCreateCarousel}
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50 cursor-pointer"
-                >
-                  {creatingCarousel && <Loader2 className="size-3.5 animate-spin" />}
-                  <span>Publish Carousel ({Math.min(totalSelectedSlides, 20)} slides)</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <AdminCarouselModal
+          selectedImages={selectedCarouselImages}
+          totalSelectedSlides={totalSelectedSlides}
+          carouselTitle={carouselTitle}
+          carouselAltText={carouselAltText}
+          carouselKeepOriginals={carouselKeepOriginals}
+          creatingCarousel={creatingCarousel}
+          onTitleChange={setCarouselTitle}
+          onAltTextChange={setCarouselAltText}
+          onKeepOriginalsChange={setCarouselKeepOriginals}
+          onToggleSelect={toggleCarouselImageSelect}
+          onMoveSelection={moveCarouselSelection}
+          onClose={() => setCarouselModalOpen(false)}
+          onPublish={handleCreateCarousel}
+        />
       )}
-    </div>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Admin dashboard
-// ---------------------------------------------------------------------------
-import { AdminSidebar, AdminMobileNav } from '@/components/admin-nav'
-import { AdminUploadChart, type UploadActivityDay } from '@/components/admin-upload-chart'
-
-export type AdminDashboardStats = {
-  published: number
-  takenDown?: number
-  categories?: number
-  models?: number
-  celebrities?: number
-  creators?: number
-  tags?: number
-  users?: number
-}
-
-const uploadButtonClass =
-  'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition select-none hover:bg-primary/80 shadow-sm'
-
-export function AdminDashboard({
-  stats = { published: 0 },
-  libraryActivity = Array(30).fill(0),
-  activityData,
-  children,
-}: {
-  stats?: AdminDashboardStats
-  libraryActivity?: number[]
-  activityData?: UploadActivityDay[]
-  children?: React.ReactNode
-}) {
-  return (
-    <div className="min-h-screen bg-background text-foreground">
-      <AdminMobileNav />
-
-      <div className="flex min-h-screen w-full">
-        <AdminSidebar />
-
-        {/* Main */}
-        <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
-          <div className="max-w-7xl w-full mx-auto">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Studio Dashboard</h1>
-              <p className="mt-1 text-sm text-muted-foreground">Platform health, live library counts, and automated ingestion pipelines.</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <a href="/admin/upload" className={uploadButtonClass}>
-                <Upload className="size-4" />Upload image
-              </a>
-              <a href="/admin/bulk-upload" className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-border bg-card px-3.5 text-sm font-medium transition hover:bg-muted">
-                <Layers className="size-4 text-blue-400" />Bulk upload
-              </a>
-            </div>
-          </div>
-
-          {/* Executive Stats Grid */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
-            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-xs font-medium">Live Photos</span>
-                <Images className="size-4 text-emerald-400" />
-              </div>
-              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{stats.published.toLocaleString()}</p>
-              {stats.takenDown !== undefined && stats.takenDown > 0 ? (
-                <p className="mt-1 text-[11px] text-rose-400 font-medium">+{stats.takenDown} taken down</p>
-              ) : (
-                <p className="mt-1 text-[11px] text-muted-foreground">In public gallery</p>
-              )}
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-xs font-medium">Accounts</span>
-                <Users className="size-4 text-violet-400" />
-              </div>
-              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.users ?? 0).toLocaleString()}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">Registered users</p>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-xs font-medium">Pornstars</span>
-                <User className="size-4 text-purple-400" />
-              </div>
-              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.models ?? 0).toLocaleString()}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">Indexed models</p>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-xs font-medium">Celebrities</span>
-                <Star className="size-4 text-amber-400" />
-              </div>
-              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.celebrities ?? 0).toLocaleString()}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">Star profiles</p>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-xs font-medium">Creators</span>
-                <Video className="size-4 text-pink-400" />
-              </div>
-              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.creators ?? 0).toLocaleString()}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">Content creators</p>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-xs font-medium">Categories</span>
-                <Grid3x3 className="size-4 text-blue-400" />
-              </div>
-              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.categories ?? 0).toLocaleString()}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">Curated genres</p>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-4 transition hover:border-foreground/20">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-xs font-medium">Search Tags</span>
-                <Tags className="size-4 text-indigo-400" />
-              </div>
-              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{(stats.tags ?? 0).toLocaleString()}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">Internal keywords</p>
-            </div>
-          </div>
-
-          {/* Interactive Library Activity & Upload Chart */}
-          <div className="mt-8">
-            <AdminUploadChart data={activityData} legacyActivity={libraryActivity} />
-          </div>
-
-          {children}
-          </div>
-        </main>
-      </div>
     </div>
   )
 }

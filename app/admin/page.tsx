@@ -1,4 +1,4 @@
-import { AdminDashboard } from '@/components/explore-app'
+import { AdminDashboard } from '@/components/admin-dashboard'
 import { createAdminClient } from '@/lib/supabase/server'
 
 import { IndexNowAdminCard } from '@/components/seo/indexnow-admin-card'
