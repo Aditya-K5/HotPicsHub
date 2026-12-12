@@ -626,411 +626,409 @@ export function BulkUploader({ categories = [], allTags = [] }: { categories?: C
         <AdminSidebar />
         <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
           <div className="max-w-7xl w-full mx-auto">
-          <div className="mb-8">
-            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Bulk Photo Ingest</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Batch upload ZIP archives and image queues with unified tagging, automated deduplication, and progress tracking.
-            </p>
-          </div>
+            <div className="mb-8">
+              <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">Bulk Photo Upload</h1>
+              
+            </div>
 
-          {/* Drag & drop zone */}
-          <div
-            role="button"
-            tabIndex={0}
-            aria-label="Drop images here or click to browse"
-            onClick={() => !isRunning && isOnline && fileInputRef.current?.click()}
-            onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') fileInputRef.current?.click() }}
-            onDragOver={event => { event.preventDefault(); if (!isRunning) setIsDragging(true) }}
-            onDragLeave={event => { event.preventDefault(); setIsDragging(false) }}
-            onDrop={async event => {
-              event.preventDefault()
-              setIsDragging(false)
-              if (isRunning) return
-              const files = await filesFromDataTransfer(event.dataTransfer)
-              addFiles(files)
-            }}
-            className={`flex cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-10 text-center transition md:p-14 ${isDragging ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/50 hover:bg-muted/40'
-              } ${isRunning ? 'pointer-events-none opacity-60' : ''}`}
-          >
-            <span className="grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
-              <UploadCloud className="size-7" />
-            </span>
-            <div>
-              <p className="font-medium">Drag &amp; drop images or a whole folder here</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                JPEG, PNG, WebP, GIF or AVIF · up to {MAX_FILE_SIZE_MB} MB each
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3" onClick={event => event.stopPropagation()}>
-              <Button type="button" className="rounded-xl" onClick={() => fileInputRef.current?.click()} disabled={isRunning}>
-                <UploadCloud className="mr-2 size-4" /> Select Images
-              </Button>
-              <Button type="button" variant="outline" className="rounded-xl" onClick={() => folderInputRef.current?.click()} disabled={isRunning}>
-                <FolderOpen className="mr-2 size-4" /> Select Folder
-              </Button>
-            </div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
-              multiple
-              hidden
-              onChange={event => {
-                addFiles(Array.from(event.target.files || []))
-                event.target.value = ''
+            {/* Drag & drop zone */}
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label="Drop images here or click to browse"
+              onClick={() => !isRunning && isOnline && fileInputRef.current?.click()}
+              onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') fileInputRef.current?.click() }}
+              onDragOver={event => { event.preventDefault(); if (!isRunning) setIsDragging(true) }}
+              onDragLeave={event => { event.preventDefault(); setIsDragging(false) }}
+              onDrop={async event => {
+                event.preventDefault()
+                setIsDragging(false)
+                if (isRunning) return
+                const files = await filesFromDataTransfer(event.dataTransfer)
+                addFiles(files)
               }}
-            />
-            <input
-              ref={folderInputRef}
-              type="file"
-              multiple
-              hidden
-              onChange={event => {
-                addFiles(Array.from(event.target.files || []))
-                event.target.value = ''
-              }}
-            />
-          </div>
-
-          {/* Bulk metadata — optionally applied to every queued image */}
-          {items.length > 0 && (
-            <div className="mt-8 rounded-2xl border border-border bg-card p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold">Bulk metadata</h2>
-                <p className="text-xs text-muted-foreground">Applied to all {items.length} queued image{items.length === 1 ? '' : 's'}</p>
+              className={`flex cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-10 text-center transition md:p-14 ${isDragging ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/50 hover:bg-muted/40'
+                } ${isRunning ? 'pointer-events-none opacity-60' : ''}`}
+            >
+              <span className="grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
+                <UploadCloud className="size-7" />
+              </span>
+              <div>
+                <p className="font-medium">Drag &amp; drop images or a whole folder here</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  JPEG, PNG, WebP, GIF or AVIF · up to {MAX_FILE_SIZE_MB} MB each
+                </p>
               </div>
-
-              <div className="mt-5 grid gap-5 md:grid-cols-2">
-                <label className="flex flex-col gap-2 text-sm">
-                  <span>Title prefix</span>
-                  <input
-                    type="text"
-                    value={titlePrefix}
-                    onChange={event => setTitlePrefix(event.target.value)}
-                    placeholder="e.g. Anime Wallpaper"
-                    disabled={!applyTitle}
-                    className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 disabled:opacity-50"
-                  />
-                  <span className="text-xs text-muted-foreground">Each image becomes this prefix.</span>
-                </label>
-
-                <label className="flex flex-col gap-2 text-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 font-medium">
-                      Alt Text
-                      <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-primary">SEO</span>
-                      <span className="text-muted-foreground font-normal">(Optional)</span>
-                    </span>
-                    <label className="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={applyAltText}
-                        onChange={e => setApplyAltText(e.target.checked)}
-                        className="rounded border-input text-primary focus:ring-primary size-3.5"
-                      />
-                      Apply to all
-                    </label>
-                  </div>
-                  <input
-                    type="text"
-                    value={bulkAltText}
-                    onChange={event => setBulkAltText(event.target.value)}
-                    placeholder="e.g. Eva Elfie photoshoot"
-                    disabled={!applyAltText}
-                    className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 disabled:opacity-50 text-sm"
-                  />
-                  <span className="text-xs text-muted-foreground">SEO alt description applied to all queued images.</span>
-                </label>
-
-                <label className="flex flex-col gap-2 text-sm">
-                  <span>Category</span>
-                  <select
-                    value={bulkCategoryId}
-                    onChange={event => setBulkCategoryId(event.target.value)}
-                    className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10"
-                  >
-                    <option value="">No category</option>
-                    {categories.map(category => (
-                      <option key={category.id} value={category.id}>{category.name}</option>
-                    ))}
-                  </select>
-                </label>
-
-                <div className="flex flex-col gap-2 text-sm">
-                  <span>Pornstar <span className="text-muted-foreground font-normal">(Optional)</span></span>
-                  <ModelSelector
-                    value={bulkModel}
-                    onChange={setBulkModel}
-                    placeholder="Select pornstar"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-2 text-sm">
-                  <span>Celebrity <span className="text-muted-foreground font-normal">(Optional)</span></span>
-                  <CelebritySelector
-                    value={bulkCelebrity}
-                    onChange={setBulkCelebrity}
-                    placeholder="Select celebrity"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-2 text-sm">
-                  <span>Creator <span className="text-muted-foreground font-normal">(Optional)</span></span>
-                  <CreatorSelector
-                    value={bulkCreator}
-                    onChange={setBulkCreator}
-                    placeholder="Select creator"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-2 text-sm md:col-span-2">
-                  <span>Search Tags <span className="text-muted-foreground font-normal">(Private — used only for search, never shown to visitors)</span></span>
-                  <TagCombobox
-                    allTags={tagPool}
-                    selected={bulkTags}
-                    onChange={setBulkTags}
-                    onTagCreated={addTagToPool}
-                    inputId="bulk-tags-input"
-                    placeholder="Add search tag..."
-                  />
-                </div>
+              <div className="flex flex-wrap items-center justify-center gap-3" onClick={event => event.stopPropagation()}>
+                <Button type="button" className="rounded-xl" onClick={() => fileInputRef.current?.click()} disabled={isRunning}>
+                  <UploadCloud className="mr-2 size-4" /> Select Images
+                </Button>
+                <Button type="button" variant="outline" className="rounded-xl" onClick={() => folderInputRef.current?.click()} disabled={isRunning}>
+                  <FolderOpen className="mr-2 size-4" /> Select Folder
+                </Button>
               </div>
-
-              <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-5">
-                <label className="flex items-center gap-2 text-sm cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={applyTitle}
-                    onChange={event => setApplyTitle(event.target.checked)}
-                    className="rounded border-input text-primary focus:ring-primary"
-                  />
-                  Apply title prefix to all
-                </label>
-
-                <label className="flex items-center gap-2 text-sm cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={applyTags}
-                    onChange={event => setApplyTags(event.target.checked)}
-                    className="rounded border-input text-primary focus:ring-primary"
-                  />
-                  Apply tags to all
-                </label>
-                <label className="flex items-center gap-2 text-sm cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={uploadAsCarousel}
-                    onChange={event => setUploadAsCarousel(event.target.checked)}
-                    disabled={isRunning}
-                    className="rounded border-input text-primary focus:ring-primary"
-                  />
-                  <span>Group as multi-photo carousel <span className="text-xs text-muted-foreground">(up to 20/post)</span></span>
-                </label>
-                <label className="flex items-center gap-2 text-sm cursor-pointer md:ml-auto">
-                  <input
-                    type="checkbox"
-                    checked={isPublished}
-                    onChange={event => setIsPublished(event.target.checked)}
-                    className="rounded border-input text-primary focus:ring-primary"
-                  />
-                  Publish immediately
-                </label>
-              </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                multiple
+                hidden
+                onChange={event => {
+                  addFiles(Array.from(event.target.files || []))
+                  event.target.value = ''
+                }}
+              />
+              <input
+                ref={folderInputRef}
+                type="file"
+                multiple
+                hidden
+                onChange={event => {
+                  addFiles(Array.from(event.target.files || []))
+                  event.target.value = ''
+                }}
+              />
             </div>
-          )}
 
-          {/* Upload queue */}
-          {items.length > 0 && (
-            <div className="mt-8 rounded-2xl border border-border bg-card">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-5">
-                <h2 className="text-lg font-semibold">
-                  Queue <span className="text-sm font-normal text-muted-foreground">({items.length} image{items.length === 1 ? '' : 's'})</span>
-                </h2>
-                <div className="flex flex-wrap gap-2">
-                  {stats.failed > 0 && !isRunning && (
-                    <Button type="button" variant="outline" size="sm" className="rounded-xl" onClick={retryFailed}>
-                      <RotateCcw className="mr-2 size-4" /> Retry Failed ({stats.failed})
-                    </Button>
-                  )}
-                  <Button type="button" variant="outline" size="sm" className="rounded-xl" onClick={clearAll} disabled={isRunning}>
-                    <Trash2 className="mr-2 size-4" /> Clear All
-                  </Button>
+            {/* Bulk metadata — optionally applied to every queued image */}
+            {items.length > 0 && (
+              <div className="mt-8 rounded-2xl border border-border bg-card p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-lg font-semibold">Bulk metadata</h2>
+                  <p className="text-xs text-muted-foreground">Applied to all {items.length} queued image{items.length === 1 ? '' : 's'}</p>
                 </div>
-              </div>
 
-              <ul className="divide-y divide-border">
-                {items.map((item, idx) => (
-                  <li key={item.id} className="flex items-center gap-4 p-4 transition-colors hover:bg-muted/30">
-                    <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
-                      {item.thumbUrl ? (
-                        <img src={item.thumbUrl} alt="" className="h-full w-full object-cover" />
-                      ) : (
-                        <span className="grid h-full w-full place-items-center text-muted-foreground">
-                          <Images className="size-5" />
-                        </span>
-                      )}
+                <div className="mt-5 grid gap-5 md:grid-cols-2">
+                  <label className="flex flex-col gap-2 text-sm">
+                    <span>Title prefix</span>
+                    <input
+                      type="text"
+                      value={titlePrefix}
+                      onChange={event => setTitlePrefix(event.target.value)}
+                      placeholder="e.g. Anime Wallpaper"
+                      disabled={!applyTitle}
+                      className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 disabled:opacity-50"
+                    />
+                    <span className="text-xs text-muted-foreground">Each image becomes this prefix.</span>
+                  </label>
+
+                  <label className="flex flex-col gap-2 text-sm">
+                    <div className="flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 font-medium">
+                        Alt Text
+                        <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-primary">SEO</span>
+                        <span className="text-muted-foreground font-normal">(Optional)</span>
+                      </span>
+                      <label className="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={applyAltText}
+                          onChange={e => setApplyAltText(e.target.checked)}
+                          className="rounded border-input text-primary focus:ring-primary size-3.5"
+                        />
+                        Apply to all
+                      </label>
                     </div>
+                    <input
+                      type="text"
+                      value={bulkAltText}
+                      onChange={event => setBulkAltText(event.target.value)}
+                      placeholder="e.g. Eva Elfie photoshoot"
+                      disabled={!applyAltText}
+                      className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10 disabled:opacity-50 text-sm"
+                    />
+                    <span className="text-xs text-muted-foreground">SEO alt description applied to all queued images.</span>
+                  </label>
 
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        {uploadAsCarousel && (
-                          <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
-                            {idx % 20 === 0 ? 'Cover' : `#${(idx % 20) + 1}`}
-                          </span>
-                        )}
-                        <p className="truncate font-medium" title={item.name}>{item.name}</p>
-                        <span className="shrink-0 text-xs text-muted-foreground">{formatBytes(item.size)}</span>
-                        {statusBadge(item)}
-                      </div>
+                  <label className="flex flex-col gap-2 text-sm">
+                    <span>Category</span>
+                    <select
+                      value={bulkCategoryId}
+                      onChange={event => setBulkCategoryId(event.target.value)}
+                      className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus:ring-4 focus:ring-ring/10"
+                    >
+                      <option value="">No category</option>
+                      {categories.map(category => (
+                        <option key={category.id} value={category.id}>{category.name}</option>
+                      ))}
+                    </select>
+                  </label>
 
-                      {(item.status === 'uploading' || item.status === 'processing') && (
-                        <div className="mt-2 h-1.5 w-full max-w-md overflow-hidden rounded-full bg-muted">
-                          <div
-                            className="h-full rounded-full bg-primary transition-[width] duration-200"
-                            style={{ width: `${item.progress}%` }}
-                          />
-                        </div>
-                      )}
-
-                      {item.status === 'failed' && item.error && (
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-destructive">
-                          <XCircle className="size-3.5 shrink-0" /> {item.error}
-                        </p>
-                      )}
-
-                      {item.status === 'ready' && (item.tags.length > 0 || item.titleOverride || item.categoryId) && (
-                        <p className="mt-1 text-xs text-muted-foreground">Custom metadata set — edit to review</p>
-                      )}
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-1">
-                      {uploadAsCarousel && !isRunning && item.status === 'ready' && idx > 0 && (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="rounded-xl text-xs"
-                          onClick={() => moveItem(idx, idx - 1)}
-                          title="Move earlier in carousel"
-                        >
-                          ↑
-                        </Button>
-                      )}
-                      {uploadAsCarousel && !isRunning && item.status === 'ready' && idx < items.length - 1 && (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="rounded-xl text-xs"
-                          onClick={() => moveItem(idx, idx + 1)}
-                          title="Move later in carousel"
-                        >
-                          ↓
-                        </Button>
-                      )}
-                      {item.status === 'failed' && !isRunning && (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="rounded-xl text-destructive hover:text-destructive"
-                          onClick={() => { patchItem(item.id, { status: 'ready', progress: 0, error: undefined }) }}
-                        >
-                          <RotateCcw className="size-4" />
-                          <span className="sr-only">Retry {item.name}</span>
-                        </Button>
-                      )}
-                      <Button type="button" variant="ghost" size="sm" className="rounded-xl" onClick={() => setEditingId(item.id)} disabled={isRunning}>
-                        <Pencil className="size-4" />
-                        <span className="sr-only">Edit {item.name}</span>
-                      </Button>
-                      <Button type="button" variant="ghost" size="sm" className="rounded-xl" onClick={() => removeItem(item.id)} disabled={isRunning}>
-                        <X className="size-4" />
-                        <span className="sr-only">Remove {item.name}</span>
-                      </Button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Action bar: overall progress + start/cancel */}
-          {items.length > 0 && (
-            <div className="sticky bottom-4 mt-6 rounded-2xl border border-border bg-card/95 p-4 shadow-lg backdrop-blur">
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>
-                      {stats.ready} ready · {stats.active} in progress · {stats.uploaded} uploaded
-                      {stats.failed > 0 ? ` · ${stats.failed} failed` : ''}
-                    </span>
-                    <span>{stats.overallProgress}% overall</span>
+                  <div className="flex flex-col gap-2 text-sm">
+                    <span>Pornstar <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                    <ModelSelector
+                      value={bulkModel}
+                      onChange={setBulkModel}
+                      placeholder="Select pornstar"
+                    />
                   </div>
-                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
-                    <div
-                      className="h-full rounded-full bg-primary transition-[width] duration-300"
-                      style={{ width: `${stats.overallProgress}%` }}
+
+                  <div className="flex flex-col gap-2 text-sm">
+                    <span>Celebrity <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                    <CelebritySelector
+                      value={bulkCelebrity}
+                      onChange={setBulkCelebrity}
+                      placeholder="Select celebrity"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2 text-sm">
+                    <span>Creator <span className="text-muted-foreground font-normal">(Optional)</span></span>
+                    <CreatorSelector
+                      value={bulkCreator}
+                      onChange={setBulkCreator}
+                      placeholder="Select creator"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2 text-sm md:col-span-2">
+                    <span>Search Tags <span className="text-muted-foreground font-normal">(Private — used only for search, never shown to visitors)</span></span>
+                    <TagCombobox
+                      allTags={tagPool}
+                      selected={bulkTags}
+                      onChange={setBulkTags}
+                      onTagCreated={addTagToPool}
+                      inputId="bulk-tags-input"
+                      placeholder="Add search tag..."
                     />
                   </div>
                 </div>
-                {isRunning ? (
-                  <Button type="button" variant="outline" className="rounded-xl" onClick={cancelUpload}>
-                    <X className="mr-2 size-4" /> Cancel
-                  </Button>
-                ) : (
-                  <Button type="button" className="rounded-xl" onClick={startUpload} disabled={stats.ready === 0 || !isOnline} title={!isOnline ? 'Internet connection required to upload' : undefined}>
-                    {stats.ready === 0 ? (
-                      'All images processed'
-                    ) : (
-                      <><UploadCloud className="mr-2 size-4" /> {uploadAsCarousel && stats.ready > 1 ? `Upload Carousel (${stats.ready})` : `Start Upload (${stats.ready})`}</>
+
+                <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-5">
+                  <label className="flex items-center gap-2 text-sm cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={applyTitle}
+                      onChange={event => setApplyTitle(event.target.checked)}
+                      className="rounded border-input text-primary focus:ring-primary"
+                    />
+                    Apply title prefix to all
+                  </label>
+
+                  <label className="flex items-center gap-2 text-sm cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={applyTags}
+                      onChange={event => setApplyTags(event.target.checked)}
+                      className="rounded border-input text-primary focus:ring-primary"
+                    />
+                    Apply tags to all
+                  </label>
+                  <label className="flex items-center gap-2 text-sm cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={uploadAsCarousel}
+                      onChange={event => setUploadAsCarousel(event.target.checked)}
+                      disabled={isRunning}
+                      className="rounded border-input text-primary focus:ring-primary"
+                    />
+                    <span>Group as multi-photo carousel <span className="text-xs text-muted-foreground">(up to 20/post)</span></span>
+                  </label>
+                  <label className="flex items-center gap-2 text-sm cursor-pointer md:ml-auto">
+                    <input
+                      type="checkbox"
+                      checked={isPublished}
+                      onChange={event => setIsPublished(event.target.checked)}
+                      className="rounded border-input text-primary focus:ring-primary"
+                    />
+                    Publish immediately
+                  </label>
+                </div>
+              </div>
+            )}
+
+            {/* Upload queue */}
+            {items.length > 0 && (
+              <div className="mt-8 rounded-2xl border border-border bg-card">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-5">
+                  <h2 className="text-lg font-semibold">
+                    Queue <span className="text-sm font-normal text-muted-foreground">({items.length} image{items.length === 1 ? '' : 's'})</span>
+                  </h2>
+                  <div className="flex flex-wrap gap-2">
+                    {stats.failed > 0 && !isRunning && (
+                      <Button type="button" variant="outline" size="sm" className="rounded-xl" onClick={retryFailed}>
+                        <RotateCcw className="mr-2 size-4" /> Retry Failed ({stats.failed})
+                      </Button>
                     )}
-                  </Button>
-                )}
+                    <Button type="button" variant="outline" size="sm" className="rounded-xl" onClick={clearAll} disabled={isRunning}>
+                      <Trash2 className="mr-2 size-4" /> Clear All
+                    </Button>
+                  </div>
+                </div>
+
+                <ul className="divide-y divide-border">
+                  {items.map((item, idx) => (
+                    <li key={item.id} className="flex items-center gap-4 p-4 transition-colors hover:bg-muted/30">
+                      <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
+                        {item.thumbUrl ? (
+                          <img src={item.thumbUrl} alt="" className="h-full w-full object-cover" />
+                        ) : (
+                          <span className="grid h-full w-full place-items-center text-muted-foreground">
+                            <Images className="size-5" />
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          {uploadAsCarousel && (
+                            <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+                              {idx % 20 === 0 ? 'Cover' : `#${(idx % 20) + 1}`}
+                            </span>
+                          )}
+                          <p className="truncate font-medium" title={item.name}>{item.name}</p>
+                          <span className="shrink-0 text-xs text-muted-foreground">{formatBytes(item.size)}</span>
+                          {statusBadge(item)}
+                        </div>
+
+                        {(item.status === 'uploading' || item.status === 'processing') && (
+                          <div className="mt-2 h-1.5 w-full max-w-md overflow-hidden rounded-full bg-muted">
+                            <div
+                              className="h-full rounded-full bg-primary transition-[width] duration-200"
+                              style={{ width: `${item.progress}%` }}
+                            />
+                          </div>
+                        )}
+
+                        {item.status === 'failed' && item.error && (
+                          <p className="mt-1 flex items-center gap-1.5 text-xs text-destructive">
+                            <XCircle className="size-3.5 shrink-0" /> {item.error}
+                          </p>
+                        )}
+
+                        {item.status === 'ready' && (item.tags.length > 0 || item.titleOverride || item.categoryId) && (
+                          <p className="mt-1 text-xs text-muted-foreground">Custom metadata set — edit to review</p>
+                        )}
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-1">
+                        {uploadAsCarousel && !isRunning && item.status === 'ready' && idx > 0 && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="rounded-xl text-xs"
+                            onClick={() => moveItem(idx, idx - 1)}
+                            title="Move earlier in carousel"
+                          >
+                            ↑
+                          </Button>
+                        )}
+                        {uploadAsCarousel && !isRunning && item.status === 'ready' && idx < items.length - 1 && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="rounded-xl text-xs"
+                            onClick={() => moveItem(idx, idx + 1)}
+                            title="Move later in carousel"
+                          >
+                            ↓
+                          </Button>
+                        )}
+                        {item.status === 'failed' && !isRunning && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="rounded-xl text-destructive hover:text-destructive"
+                            onClick={() => { patchItem(item.id, { status: 'ready', progress: 0, error: undefined }) }}
+                          >
+                            <RotateCcw className="size-4" />
+                            <span className="sr-only">Retry {item.name}</span>
+                          </Button>
+                        )}
+                        <Button type="button" variant="ghost" size="sm" className="rounded-xl" onClick={() => setEditingId(item.id)} disabled={isRunning}>
+                          <Pencil className="size-4" />
+                          <span className="sr-only">Edit {item.name}</span>
+                        </Button>
+                        <Button type="button" variant="ghost" size="sm" className="rounded-xl" onClick={() => removeItem(item.id)} disabled={isRunning}>
+                          <X className="size-4" />
+                          <span className="sr-only">Remove {item.name}</span>
+                        </Button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* Empty state */}
-          {items.length === 0 && (
-            <div className="mt-8 rounded-2xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
-              No images queued yet — select or drop some above to get started.
-            </div>
-          )}
+            {/* Action bar: overall progress + start/cancel */}
+            {items.length > 0 && (
+              <div className="sticky bottom-4 mt-6 rounded-2xl border border-border bg-card/95 p-4 shadow-lg backdrop-blur">
+                <div className="flex flex-wrap items-center gap-4">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span>
+                        {stats.ready} ready · {stats.active} in progress · {stats.uploaded} uploaded
+                        {stats.failed > 0 ? ` · ${stats.failed} failed` : ''}
+                      </span>
+                      <span>{stats.overallProgress}% overall</span>
+                    </div>
+                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
+                      <div
+                        className="h-full rounded-full bg-primary transition-[width] duration-300"
+                        style={{ width: `${stats.overallProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                  {isRunning ? (
+                    <Button type="button" variant="outline" className="rounded-xl" onClick={cancelUpload}>
+                      <X className="mr-2 size-4" /> Cancel
+                    </Button>
+                  ) : (
+                    <Button type="button" className="rounded-xl" onClick={startUpload} disabled={stats.ready === 0 || !isOnline} title={!isOnline ? 'Internet connection required to upload' : undefined}>
+                      {stats.ready === 0 ? (
+                        'All images processed'
+                      ) : (
+                        <><UploadCloud className="mr-2 size-4" /> {uploadAsCarousel && stats.ready > 1 ? `Upload Carousel (${stats.ready})` : `Start Upload (${stats.ready})`}</>
+                      )}
+                    </Button>
+                  )}
+                </div>
+              </div>
+            )}
 
-          {/* Upload summary */}
-          {showSummary && !isRunning && items.length > 0 && (
-            <div className="mt-6 rounded-2xl border border-border bg-card p-6">
-              <h2 className="text-lg font-semibold">Bulk Upload Complete</h2>
-              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-                <span className="inline-flex items-center gap-1.5 font-medium text-green-600 dark:text-green-400">
-                  <CheckCircle2 className="size-4" /> {stats.uploaded} uploaded
-                </span>
-                {stats.failed > 0 && (
-                  <span className="inline-flex items-center gap-1.5 font-medium text-destructive">
-                    <XCircle className="size-4" /> {stats.failed} failed
+            {/* Empty state */}
+            {items.length === 0 && (
+              <div className="mt-8 rounded-2xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
+                No images queued yet — select or drop some above to get started.
+              </div>
+            )}
+
+            {/* Upload summary */}
+            {showSummary && !isRunning && items.length > 0 && (
+              <div className="mt-6 rounded-2xl border border-border bg-card p-6">
+                <h2 className="text-lg font-semibold">Bulk Upload Complete</h2>
+                <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-green-600 dark:text-green-400">
+                    <CheckCircle2 className="size-4" /> {stats.uploaded} uploaded
                   </span>
-                )}
-                <span className="text-muted-foreground">Total: {items.length}</span>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-3">
-                {stats.failed > 0 && (
-                  <Button type="button" className="rounded-xl" onClick={retryFailed}>
-                    <RotateCcw className="mr-2 size-4" /> Retry Failed ({stats.failed})
+                  {stats.failed > 0 && (
+                    <span className="inline-flex items-center gap-1.5 font-medium text-destructive">
+                      <XCircle className="size-4" /> {stats.failed} failed
+                    </span>
+                  )}
+                  <span className="text-muted-foreground">Total: {items.length}</span>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {stats.failed > 0 && (
+                    <Button type="button" className="rounded-xl" onClick={retryFailed}>
+                      <RotateCcw className="mr-2 size-4" /> Retry Failed ({stats.failed})
+                    </Button>
+                  )}
+                  <a
+                    href="/admin/images"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-input bg-background px-4 text-sm font-medium transition hover:bg-muted"
+                  >
+                    <Images className="size-4" /> View Uploaded Images
+                  </a>
+                  <Button type="button" variant="outline" className="rounded-xl" onClick={uploadMore}>
+                    <UploadCloud className="mr-2 size-4" /> Upload More
                   </Button>
-                )}
-                <a
-                  href="/admin/images"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-input bg-background px-4 text-sm font-medium transition hover:bg-muted"
-                >
-                  <Images className="size-4" /> View Uploaded Images
-                </a>
-                <Button type="button" variant="outline" className="rounded-xl" onClick={uploadMore}>
-                  <UploadCloud className="mr-2 size-4" /> Upload More
-                </Button>
+                </div>
               </div>
-            </div>
-          )}
+            )}
           </div>
         </main>
       </div>
